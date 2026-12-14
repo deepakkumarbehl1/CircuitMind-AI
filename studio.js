@@ -20,7 +20,7 @@ $('reviewChanges').onclick=()=>{
  changes.forEach((change,i)=>reviewLine('proposed','Change '+(i+1),change))
  const physical=$('physicalCorrection'),sourceSelect=$('correctionSource'),targetSelect=$('correctionTarget'),groundSelect=$('correctionGround'),approve=$('approvePhysicalCorrection')
  if(physical&&dependencyFindings.some(f=>f.kind==='voltage-divider')){
-  physical.hidden=false;const terminals=[{i:-1,pad:'',label:d.name+' board'}].concat(d.loads.flatMap((l,i)=>Parts.model(l).pads.map(p=>({i,pad:p.id,label:l.name+' · '+p.label}))))
+  physical.hidden=false;const boardPads=Parts.model(d,true).pads.map(p=>({i:-1,pad:p.id,label:d.name+' · '+p.label}));const terminals=boardPads.concat(d.loads.flatMap((l,i)=>Parts.model(l).pads.map(p=>({i,pad:p.id,label:l.name+' · '+p.label}))))
   const options=terminals.filter(x=>x.pad).map(x=>new Option(x.label,JSON.stringify({i:x.i,pad:x.pad})))
   for(const s of [sourceSelect,targetSelect,groundSelect])s.replaceChildren(...options.map(o=>new Option(o.textContent,o.value)))
   const stale=version;const refresh=()=>{const plan=window.CircuitMindCorrections.planVoltageDivider(d,{source:JSON.parse(sourceSelect.value||'null'),target:JSON.parse(targetSelect.value||'null'),ground:JSON.parse(groundSelect.value||'null')});$('correctionValues').textContent=plan.values?'Preview: '+plan.values.rTop+' Ω / '+plan.values.rBottom+' Ω · '+plan.values.actualVolts.toFixed(3)+' V nominal output. Verify tolerance, leakage and rise time.':'Select documented source, target and ground terminals.';approve.disabled=!plan.values||stale!==version;approve.onclick=()=>{if(stale!==version)return;plan.approved=true;const result=window.approveVoltageDividerCorrection(plan);if(result.status==='applied')$('corrections').close()}}
