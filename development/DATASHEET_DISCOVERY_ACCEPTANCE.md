@@ -9,5 +9,5 @@
 | Inspector action and progress | Find manufacturer datasheet button displays discovery/download/analysis states | Implemented |
 | Persistence and audit refresh | Enriched profile is stored on the selected load and `cmElectricalProfiles`; existing `edit()` path reruns audit | Implemented |
 | Negative and cache tests | `manufacturer-docs.test.js` covers cache, malformed/HTML, redirects and private URLs | Implemented |
-| Browser acceptance | `tools/browser-datasheet-smoke.cjs` covers upload path; discovery path requires a running local server and reachable source | Pending environment verification |
+| Browser acceptance | `tools/browser-datasheet-smoke.cjs` covers upload path; Chrome launch succeeded but this sandbox denied loopback navigation (`ERR_NETWORK_ACCESS_DENIED`) | Blocked by browser sandbox |
 | Five live variants across three categories | Requires reachable manufacturer PDF sources; no claim made without live evidence | Pending external access |
