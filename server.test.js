@@ -27,3 +27,13 @@ test('quota exhausted stops without retry',async()=>{
  const r=await call('/explain',async()=>{calls++;return {ok:false,status:429}})
  assert.equal(calls,1);assert.match(r.data.error,/quota/)
 })
+test('document retrieval endpoint rejects unsafe URLs before network access',async()=>{
+ const handler=server('fake',()=>{throw Error('network must not run')},()=>true).listeners('request')[0]
+ const req=Object.assign(['{"url":"https://127.0.0.1/private.pdf"}'],{url:'/document',method:'POST',headers:{host:'127.0.0.1:4178',origin:'http://127.0.0.1:4178','content-type':'application/json'}})
+ let code;await handler(req,{writeHead(n){code=n},end(){}});assert.equal(code,502)
+})
+test('row enrichment keeps the exact selected variant identity',async()=>{
+ const handler=server('fake',()=>{},()=>true).listeners('request')[0]
+ const req=Object.assign([JSON.stringify({variant:'BME280-MOD-REV2',source:'manufacturer.pdf',rows:[{page:4,text:'Operating voltage: 3.3 V',tags:['Voltage']} ]})],{url:'/enrich-rows',method:'POST',headers:{host:'127.0.0.1:4178',origin:'http://127.0.0.1:4178','content-type':'application/json'}})
+ let data;await handler(req,{writeHead(){},end(body){data=JSON.parse(body)}});assert.equal(data.identity,'BME280-MOD-REV2');assert.equal(data.evidence[0].page,4)
+})
