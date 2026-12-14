@@ -41,7 +41,12 @@
       })
       stage.append(svg)
     }
-    panel.querySelector('#placeUniversal').onclick = () => { if (selected) { placed.push(selected); renderStage() } }
+    panel.querySelector('#placeUniversal').onclick = () => {
+      if (!selected) return
+      const physical = window.CircuitMindParts?.definitions?.find(definition => definition.name === selected.identity.variant || definition.name.includes(selected.identity.variant))
+      if (physical && typeof window.chooseHardware === 'function') { window.chooseHardware(physical); return }
+      placed.push(selected); renderStage()
+    }
     function update() {
       const query = document.getElementById('filter')?.value || ''
       const matches = window.CircuitMindRegistry.search(query)

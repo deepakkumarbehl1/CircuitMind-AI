@@ -243,4 +243,5 @@ if($('boardMenu'))for(const p of Parts.definitions)$('boardMenu').add(new Option
 if($('viewBoards'))$('viewBoards').onclick=()=>{$('library').open=true;$('filter').value='ESP32';$('vendor').value='built';library();$('filter').focus();$('filter').select()}
 
 renderCanvas()
+if(typeof window!=='undefined')window.chooseHardware=chooseHardware
 
