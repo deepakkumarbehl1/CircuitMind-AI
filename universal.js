@@ -1,6 +1,7 @@
 // Universal registry bridge. It adds variant discovery to the existing library UI.
 (function () {
-  if (typeof createRegistry !== 'function' || typeof normalizeComponent !== 'function') return
+  if (typeof createRegistry !== 'function' || !window.CircuitMindSchema?.normalizeComponent) return
+  const normalizeComponent = window.CircuitMindSchema.normalizeComponent
   const registry = createRegistry()
   const boardPins = names => names.map((label, i) => ({ id: 'pin-' + i, label: String(label), number: String(label), kind: /GND/i.test(label) ? 'ground' : /3V3|5V|VIN|VCC/i.test(label) ? 'power' : 'gpio', x: i < Math.ceil(names.length / 2) ? 8 : 112, y: 18 + (i % Math.ceil(names.length / 2)) * 18 }))
   const definitions = [
