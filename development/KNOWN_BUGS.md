@@ -1,0 +1,1 @@
+Generic board maps are illustrative. Manual maps now allow 512 entries. No authoritative physical netlist, isolated public build, RP core or physical telemetry. ESP32-S3 failed to finish and two ignored temporary build directories remain from interrupted jobs. P4 build unverified. No confirmed submission date. Browser projects visible to guests.

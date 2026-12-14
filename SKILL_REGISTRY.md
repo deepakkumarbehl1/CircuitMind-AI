@@ -1,0 +1,28 @@
+# Project skills
+Open CircuitMind-AI as the repository and invoke the listed dollar name. Each entry lives at .agents/skills/<name>/SKILL.md. Local version 1 is project code with no separate redistribution license. All entries require AGENTS.md. External entries are adapted reference editions from the official installer download, restricted to text and CSV with licenses. No scripts, hooks, MCP, native engines or browser dependencies enabled. Validation below covers structure only.
+
+- `$scrapling-official` | [D4Vinci/Scrapling](https://github.com/D4Vinci/Scrapling/tree/47eb841fe5c8873d629f9dc5b5a09dddedc0f259) 47eb841fe5c8873d629f9dc5b5a09dddedc0f259 BSD-3-Clause | Review permitted component parsing patterns. No browser automation or bypass. | skill-creator validation passed
+- `$ui-ux-pro-max` | [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/tree/dc798091282c826f85948d65968ac75492e62b9d) dc798091282c826f85948d65968ac75492e62b9d MIT | Compare typography and layout with the local design data. | skill-creator validation passed
+- `$impeccable` | [pbakaus/impeccable](https://github.com/pbakaus/impeccable/tree/f62fb69834780a3794a15656a1121ed51e915c05) f62fb69834780a3794a15656a1121ed51e915c05 Apache-2.0 | Critique hierarchy and accessibility manually. No native engine downloads. | skill-creator validation passed
+- `$diagram-design` | [cathrynlavery/diagram-design](https://github.com/cathrynlavery/diagram-design/tree/649625125295c9befca4151a6c06838d2f735fd4) 649625125295c9befca4151a6c06838d2f735fd4 MIT | Plan diagram spacing and labels. No render services or browser scripts. | skill-creator validation passed
+- `$circuitmind-architecture` | CircuitMind-AI v1 | Plan schema and project migrations. Map engine.js to studio.js consumers, version physical and logical identities separately, test legacy round trips and document rollback. | skill-creator validation passed
+- `$circuitmind-discovery` | CircuitMind-AI v1 | Extend lookup.js and discovery.js. Normalize exact variants, limit requests to approved sources, test empty queries and partial provider failure. Keep supplier hits provisional. | skill-creator validation passed
+- `$circuitmind-datasheets` | CircuitMind-AI v1 | Change sheets.js extraction. Bound bytes and pages, preserve page and revision evidence, quarantine conflicts and test malformed files without sending PDFs externally. | skill-creator validation passed
+- `$circuitmind-electrical` | CircuitMind-AI v1 | Review engine.js rules against HARDWARE_SAFETY and RECURSIVE_COMPLETENESS. Trace connected nets, onboard protection and unknown ratings. Test both fault and corrected fixtures plus dependency cycles. | skill-creator validation passed
+- `$circuitmind-gpio` | CircuitMind-AI v1 | Change GPIO allocation in engine.js. Check physical exposure, reserved UART, pin direction and bus sharing. Test GPIO zero, duplicate addresses and infeasible requests. | skill-creator validation passed
+- `$circuitmind-power` | CircuitMind-AI v1 | Review power calculations in engine.js. Trace rails and units, separate peak and continuous scenarios and propagate unknown loads. Test headroom boundaries and shared capacity. | skill-creator validation passed
+- `$circuitmind-firmware` | CircuitMind-AI v1 | Update firmware.js and compiler.js. Derive assignments from the current circuit, preserve drafts, reject arbitrary source on the server and record actual target and build outcome. Never flash. | skill-creator validation passed
+- `$circuitmind-ui` | CircuitMind-AI v1 | Change index.html, glass.css or studio.js. Check keyboard operation, narrow layouts, readable unknown states and offline mode. Exercise edit, save and reopen before reporting success. | skill-creator validation passed
+- `$circuitmind-security` | CircuitMind-AI v1 | Audit server.js, lookup.js, compiler.js and sheets.js. Test access denial, limits, malformed files and safe failures with local fixtures. Run npm audit and review vendored files separately. Redact logs. | skill-creator validation passed
+- `$circuitmind-performance` | CircuitMind-AI v1 | Benchmark search or validation with labeled fixtures. Record machine, seed, warmups, sample size and p95. Compare results for correctness before optimizing. | skill-creator validation passed
+- `$circuitmind-testing` | CircuitMind-AI v1 | Create regression cases with independent expected outputs. Run node --test, reproduce the UI path offline and on loopback and record skipped hardware or compiler checks. | skill-creator validation passed
+- `$circuitmind-competition` | CircuitMind-AI v1 | Check the official GeeksforGeeks rules against the submission checklist. Update dated journal, evidence, commits and human contributions. Keep unverified dates explicit and never publish automatically. | skill-creator validation passed
+
+## Reviewed separately
+- openai/skills 49f948faa9258a0c61caceaf225e179651397431 None — Used bundled installer and creator. Curated skills have individual licenses.
+- DietrichGebert/ponytail 5cc61361772831d090f2f4c37129580d3be692ff MIT — Generic coding trigger conflicts with domain checks.
+- mvanhorn/last30days-skill 5a014cefb19d0078a3e30d5a921b368126744490 MIT — Social research requires external access and optional credentials.
+- onyx-dot-app/onyx 54e2b891971193b0444e73d59e4f1380975c78f5 NOASSERTION — Heavy service stack and mixed licensing.
+- morluto/rea 2b7c92e2cdbaa4657c7ffdba06bd0d9e74775e6e MIT — Reverse engineering MCP permissions unnecessary.
+
+2026-12-14 — Local Codex app-server skills/list returned all 16 enabled project entries. External SKILL.md files are retained as upstream.md behind scoped entry points. Scripts mentioned there are intentionally unavailable.

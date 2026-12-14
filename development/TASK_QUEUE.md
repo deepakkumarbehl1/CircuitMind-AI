@@ -1,0 +1,1 @@
+0. Stabilization and access controls → 1. Versioned project, component and evidence schemas → 2. Documented board profiles → 3. Persistent electrical nets → 4. Dependency checks and recursive scans → 5–9. Follow architecture §46. Preserve independent firmware previews.

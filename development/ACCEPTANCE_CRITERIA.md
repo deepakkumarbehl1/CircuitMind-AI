@@ -1,0 +1,1 @@
+Require independent fixtures for each linked section and architecture §50. M0 requires startup, preserved edits, passing baseline, security tests and documented limitations. M1 requires validated versioned pin identity across save and restore. Hardware gates require HARDWARE_SAFETY §30 A–J and RECURSIVE_COMPLETENESS §8. No whole-section signoff from a single passing fixture.

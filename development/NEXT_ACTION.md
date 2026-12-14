@@ -1,0 +1,1 @@
+Begin M1 by defining physical connector IDs separately from GPIO numbers. Migrate a copy of the P4 J1 subset and test revision-locked save/reload, then add source-backed S3 variants. Independently retest isolated ESP builds and Windows timeout cleanup.

@@ -1,0 +1,1 @@
+2026-12-14 — Keep static offline editing and local-only advanced APIs. Limit external skills to non-executable references. Prioritize documented variants above bulk listings. Follow architecture §46 for dependent work.

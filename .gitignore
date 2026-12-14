@@ -1,2 +1,6 @@
 .env*
 node_modules/
+.arduino/
+.build/
+.review/
+.private/

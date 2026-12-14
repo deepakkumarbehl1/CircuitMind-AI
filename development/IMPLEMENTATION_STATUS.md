@@ -1,0 +1,2 @@
+# Milestone 0 — local stabilization checked, M1 next
+Baseline a0f4306 passed 46 tests. See TEST_REPORT.md for 54 passing tests and browser observations. Firmware, single-owner access and project scan are previews. engine.js remains authoritative for circuit checks, studio.js for interaction, sheets.js for provisional evidence. Recursive checks are limited to modeled dependencies. Six supplied directives and earlier discovery request preserved. 16 local skills detected by Codex. No release signoff.
