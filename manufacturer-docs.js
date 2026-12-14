@@ -1,4 +1,4 @@
-const crypto=require('node:crypto')
+const crypto=require('node:crypto'),fs=require('node:fs'),path=require('node:path')
 const MAX=25*1024*1024
 const cache=new Map()
 function privateHost(host){
@@ -18,9 +18,12 @@ function documentIdentityMatches(url,variant){
  if(!wanted)return false
  return String(url).toLowerCase().replace(/[^a-z0-9]/g,'').includes(wanted)
 }
-async function retrieve(url,{fetchImpl=globalThis.fetch,timeoutMs=15000,maxBytes=MAX}={}){
+async function retrieve(url,{fetchImpl=globalThis.fetch,timeoutMs=15000,maxBytes=MAX,cacheDir}={}){
  const u=validateUrl(url),key=u.href
  if(cache.has(key))return {...cache.get(key),cached:true}
+ const dir=cacheDir||process.env.CIRCUITMIND_DOC_CACHE||path.join('.build','datasheets')
+ const diskKey=crypto.createHash('sha256').update(key).digest('hex'),pdfPath=path.join(dir,diskKey+'.pdf'),metaPath=path.join(dir,diskKey+'.json')
+ try{const meta=JSON.parse(fs.readFileSync(metaPath,'utf8'));const bytes=fs.readFileSync(pdfPath);if(meta.url===key&&bytes.length<=maxBytes&&bytes.subarray(0,5).toString('ascii')==='%PDF-'){const hit={bytes,hash:meta.hash,url:key,contentType:meta.contentType||'application/pdf'};cache.set(key,hit);return {...hit,cached:true}}}catch{}
  const signal=AbortSignal.timeout(timeoutMs)
  const res=await fetchImpl(key,{redirect:'manual',signal,headers:{'User-Agent':'CircuitMind-Documentation/1.0','Accept':'application/pdf'}})
  if(res.status>=300&&res.status<400)throw Error('Redirected documentation URLs are rejected for safety.')
@@ -36,6 +39,7 @@ async function retrieve(url,{fetchImpl=globalThis.fetch,timeoutMs=15000,maxBytes
  const bytes=Buffer.concat(chunks)
  if(bytes.length<5||bytes.subarray(0,5).toString('ascii')!=='%PDF-')throw Error('Documentation is not a valid PDF.')
  const result={bytes,hash:crypto.createHash('sha256').update(bytes).digest('hex'),url:key,contentType:type||'application/pdf'}
+ try{fs.mkdirSync(dir,{recursive:true});const tmp=pdfPath+'.tmp-'+process.pid;fs.writeFileSync(tmp,bytes,{flag:'wx'});fs.renameSync(tmp,pdfPath);fs.writeFileSync(metaPath,JSON.stringify({url:key,hash:result.hash,contentType:result.contentType}),{encoding:'utf8'})}catch{}
  cache.set(key,result)
  return {...result,cached:false}
 }
