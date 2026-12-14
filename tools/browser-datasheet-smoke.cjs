@@ -5,7 +5,8 @@ const url = process.env.CIRCUITMIND_URL || 'http://127.0.0.1:4178/';
 const pdf = process.env.DATASHEET_PDF;
 if (!pdf || !fs.existsSync(pdf)) { console.error('Set DATASHEET_PDF to a local manufacturer PDF.'); process.exit(2); }
 (async () => {
-  const browser = await chromium.launch({ headless: true });
+  const executablePath = process.env.CHROME_PATH || 'C:/Program Files/Google/Chrome/Application/chrome.exe';
+  const browser = await chromium.launch({ headless: true, executablePath });
   const page = await browser.newPage();
   await page.goto(url, { waitUntil: 'domcontentloaded' });
   const input = page.locator('#electricalInspector input[type=file]');
