@@ -11,3 +11,10 @@ Studio iteration — Browser drag of rear sonar from 4 to 6 changed three findin
 I2C iteration — Reviewed Adafruit breakout guides. Verified the offline three-sensor preview and insertion, duplicate 0x76 alert and undo in browser. 16 tests passed. Ollama generation and hardware remain untested.
 Stage 2 — Indexed 4896 RoboCraze and 6127 QuartzComponents URLs. Robu returned 403. Fixed short-token false positives in ESP32 P4 search. 20 tests passed. Browser confirmed seven P4 links for both spellings and missing-part form prefill. No physical verification.
 Stage 3 — Tested ESP32 P4 and TPS7A02 through real network calls. Browser confirmed an offline miss for TPS7A02, TI PDF retrieval, correct save form prefill, and stale result clearing after query changes. 26 automated tests passed, including mock failures and origin enforcement.
+
+Stage 4 iteration — 12,204 product URLs imported from two Evelta public product sitemaps, bringing total indexed links to 23,227. ESP32-P4 returned 5 Evelta links. Browser test retrieved a TPS7A02 PDF through live discovery, scanned 48 pages, returned 520 candidate lines, selected a line and rendered page 1. Not a count of verified specifications. 31 automated tests passed. Local file picker and saved evidence persistence have not been exercised end to end.
+
+Scope review against original 15 features
+- Partial: visual builder, two-sensor architect, limited automatic pin allocation, single-rail estimates, limited safety audit, datasheet evidence, signal diagram, JSON export.
+- Missing: firmware generator, compiler, serial debugger, owned-stock inventory, BOM, decision history, live hardware dashboard.
+- Next integration target: one documented controller and two modules through editing, audit, firmware generation, compile, report and hardware validation. Multiple controllers and cross-circuit checks are still open.

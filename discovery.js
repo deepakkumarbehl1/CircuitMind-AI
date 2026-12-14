@@ -8,8 +8,8 @@ function validLink(url){
 }
 function indexParts(data){
  return Object.entries(data).flatMap(([host,slugs])=>slugs.map(slug=>{
- const name=slug.replaceAll('-',' ')
- return {name,host,key:cleanPart(name),url:'https://'+host+'/products/'+slug}
+ const name=slug.replace(/\/$/,'').replaceAll('-',' ')
+ return {name,host,key:cleanPart(name),url:'https://'+host+(host==='evelta.com'?'/':'/products/')+slug}
  }))
 }
 function findParts(index,q,host){
@@ -21,7 +21,7 @@ function findParts(index,q,host){
 }
 if(typeof module!=='undefined')module.exports={findParts,indexParts,matchesPart,validLink}
 else{
- const index=indexParts(typeof suppliers==='undefined'?{}:suppliers)
+ const index=indexParts({...typeof suppliers==='undefined'?{}:suppliers,'evelta.com':typeof evelta==='undefined'?[]:evelta})
  const el=id=>document.getElementById(id)
  let saved=[]
  try{saved=JSON.parse(localStorage.cmParts||'[]')}catch{}
@@ -47,10 +47,19 @@ else{
  const i=Number(form.dataset.index)
  const next=saved.slice()
  if(next.some((p,j)=>j!==i&&p.name.toLowerCase()===name.toLowerCase())){message.textContent='Already saved. Edit your record or specify a different variant.';return}
- next[i<0?next.length:i]={name,url,role}
+ next[i<0?next.length:i]={...next[i],name,url,role}
  try{localStorage.cmParts=JSON.stringify(next)}catch{message.textContent='Browser storage unavailable. Record not saved.';return}
  saved=next;form.hidden=true;el('vendor').value='saved';el('filter').value=name.slice(0,120);library()
  message.textContent='Saved locally · Unverified'
+ }
+ window.saveEvidence=profile=>{
+ const i=saved.findIndex(p=>p.name.toLowerCase()===profile.name.toLowerCase())
+ if(i>=0&&!confirm('Attach the selected evidence to this existing part and replace any earlier evidence?'))return false
+ const next=saved.slice()
+ next[i<0?next.length:i]={role:0,url:profile.url,...next[i],name:profile.name,profile}
+ localStorage.cmParts=JSON.stringify(next);saved=next
+ el('vendor').value='saved';el('filter').value=profile.name.slice(0,120);library()
+ return true
  }
  el('vendor').onchange=()=>library()
  let pending
@@ -76,6 +85,7 @@ else{
  const line=document.createElement('section'),title=document.createElement('div'),small=document.createElement('small')
  title.textContent=item.name;small.textContent=item.kind;title.append(small)
  line.append(title,link('Review ↗',item.url),action('Save reference',()=>openPart(item.name,item.url)))
+ if(item.kind.includes('Manufacturer PDF'))line.append(action('Analyze PDF',()=>readSheet(item)))
  live.append(line)
  }
  if(!data.results.length)live.append(action('Create unverified record',()=>openPart(query)))
@@ -95,6 +105,7 @@ else{
  if(!v||v==='saved')saved.forEach((p,i)=>{
  if(!matchesPart(p.name,q))return
  const buttons=[action('Edit',()=>openPart(p.name,p.url,p.role,i))]
+ if(p.profile)buttons.push(action('Evidence ('+p.profile.rows.length+')',()=>showEvidence(p.profile)))
  if(validLink(p.url))buttons.push(link('Source ↗',p.url))
  if(p.role>=2)buttons.push(action('Add signal',()=>addCustom(p)))
  row(p.name,'Unverified · '+el('partRole').options[p.role].text,...buttons)
@@ -117,7 +128,7 @@ else{
  more()
  if(q){
  const term=encodeURIComponent(q)
- links.append('Search online',link('Datasheets ↗','https://www.google.com/search?q='+term+'+manufacturer+datasheet'),link('Robu ↗','https://robu.in/?s='+term+'&post_type=product'),link('RoboCraze ↗','https://robocraze.com/search?q='+term),link('Quartz ↗','https://quartzcomponents.com/search?q='+term))
+ links.append('Search online',link('Datasheets ↗','https://www.google.com/search?q='+term+'+manufacturer+datasheet'),link('Robu ↗','https://robu.in/?s='+term+'&post_type=product'),link('RoboCraze ↗','https://robocraze.com/search?q='+term),link('Quartz ↗','https://quartzcomponents.com/search?q='+term),link('Evelta ↗','https://evelta.com/search.php?search_query='+term))
  }
  }
 }

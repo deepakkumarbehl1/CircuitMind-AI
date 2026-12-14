@@ -1,0 +1,142 @@
+function extractRows(lines,page){
+ const rows=[]
+ const types={Voltage:/\b(?:voltage|VDD\w*|VCC\w*|VIN|VOH|VOL|VIH|VIL)\b/i,Current:/\b(?:current|IDD|ICC|IOH|IOL)\b/i,Pin:/\b(?:GPIO[_ ]?\d+|SDA\d*|SCL\d*|MOSI|MISO|TXD?\d*|RXD?\d*|GND|VSS|RESET|EN|CS|SCK)\b/i,Interface:/\b(?:I[²2]C|SPI|UART|USB|CAN|I2S|SDIO)\d*\b/i,Temperature:/temperature|°\s*C\b/i,Frequency:/\bfrequency\b/i}
+ for(const raw of lines){
+ const text=raw.replace(/\s+/g,' ').trim().slice(0,450)
+ if(text.length<2)continue
+ const values=[...text.matchAll(/([−+-]?\d+(?:\.\d+)?)\s*(mV|V|nA|µA|μA|uA|mA|A|°\s*C|[kMG]?Hz)\b/g)].map(m=>({value:Number(m[1].replace('−','-')),unit:m[2]}))
+ const tags=Object.keys(types).filter(t=>types[t].test(text))
+ for(const {unit} of values)tags.push(unit.endsWith('V')?'Voltage':unit.endsWith('A')?'Current':unit.endsWith('C')?'Temperature':'Frequency')
+ if(!tags.length)continue
+ const pins=[...text.matchAll(/\b(?:GPIO[_ ]?\d+|SDA\d*|SCL\d*|MOSI|MISO|TXD?\d*|RXD?\d*|GND|VSS|RESET|EN|CS|SCK)\b/gi)].map(m=>m[0])
+ rows.push({page,text,tags:[...new Set(tags)],values,pins,flag:/absolute maximum|stress rating/i.test(text)?'Limit warning':values.length>1?'Check range and conditions':values.length?'Check units and context':'Context only'})
+ }
+ return rows
+}
+function pageLines(items){
+ const lines=[]
+ let line='',y
+ for(const item of items){
+ if(typeof item.str!=='string')continue
+ if(line&&Math.abs(item.transform[5]-y)>2.5){lines.push(line);line=''}
+ y=item.transform[5]
+ line+=' '+item.str
+ if(item.hasEOL){lines.push(line);line=''}
+ }
+ return [...new Set([...lines,line])]
+}
+function differences(rows){
+ const seen=new Map(),issues=new Set()
+ for(const r of rows){
+ const label=r.text.match(/\b(VDD\w*|VCC\w*|VIN|VIH|VIL|VOH|VOL|ICC|IDD)\b/i)?.[0]?.toUpperCase()
+ if(!label||!r.values.length)continue
+ const values=JSON.stringify(r.values)
+ if(seen.has(label)&&seen.get(label)!==values)issues.add(label)
+ seen.set(label,values)
+ }
+ return [...issues]
+}
+if(typeof module!=='undefined')module.exports={extractRows,pageLines,differences}
+else{
+ const ui=id=>document.getElementById(id),status=ui('sheetStatus'),msg=ui('sheetMsg')
+ let pdf,token=0,source,rows=[],selected=new Set(),render,previewId=0
+ function reset(){
+ token++;previewId++;render?.cancel();pdf?.destroy();pdf=null;rows=[];selected.clear()
+ ui('pageImage').width=0;ui('viewer').open=false;ui('review').hidden=true;ui('evidence').replaceChildren()
+ ui('category').value='All';ui('evidenceFilter').value='';msg.textContent=status.textContent=''
+ }
+ function count(){
+ ui('selected').textContent=selected.size+' selected'
+ ui('saveSheet').disabled=ui('exportSheet').disabled=!selected.size
+ }
+ async function page(n){
+ const id=++previewId
+ render?.cancel()
+ try{
+ const p=await pdf.getPage(n)
+ if(id!==previewId)return
+ const canvas=ui('pageImage'),scale=Math.min(2,1300/p.view[2],1800/p.view[3]),viewport=p.getViewport({scale})
+ canvas.width=viewport.width;canvas.height=viewport.height
+ render=p.render({canvasContext:canvas.getContext('2d'),viewport})
+ await render.promise
+ if(id!==previewId)return
+ ui('viewer').open=true;ui('viewer').querySelector('summary').textContent='PDF page '+n
+ ui('viewer').scrollIntoView({block:'start'})
+ }catch{if(id===previewId)msg.textContent='Open the original file to inspect this page.'}
+ }
+ function list(){
+ const q=ui('evidenceFilter').value.toLowerCase(),tag=ui('category').value,box=ui('evidence')
+ const hits=rows.filter(r=>(tag==='All'||r.tags.includes(tag))&&r.text.toLowerCase().includes(q))
+ box.replaceChildren()
+ ui('summaryText').textContent=hits.length+' matching lines · All candidates unverified'
+ let i=0
+ function more(){
+ for(const r of hits.slice(i,i+40)){
+ const line=document.createElement('div'),label=document.createElement('label'),check=document.createElement('input'),note=document.createElement('small'),btn=document.createElement('button')
+ check.type='checkbox';check.checked=selected.has(r)
+ check.onchange=()=>{if(check.checked)selected.add(r);else selected.delete(r);count()}
+ label.append(check,r.text)
+ note.textContent=r.tags.join(' / ')+' · '+r.flag
+ btn.textContent='p. '+r.page;btn.disabled=!pdf;btn.onclick=()=>page(r.page)
+ line.append(btn,label,note);box.append(line)
+ }
+ i+=40
+ if(i<hits.length){const b=document.createElement('button');b.textContent='More evidence';b.onclick=()=>{b.remove();more()};box.append(b)}
+ }
+ more();count()
+ }
+ function show(){
+ ui('modelName').value=source.name;ui('review').hidden=false
+ const warnings=differences(rows)
+ if(warnings.length)status.textContent+=' Different values for '+warnings.slice(0,8).join(', ')+'. Check conditions before selecting.'
+ list()
+ }
+ window.showEvidence=p=>{
+ reset();source=p;rows=p.rows;selected=new Set(rows);ui('sheets').open=true
+ status.textContent='Saved evidence · '+p.file+' · Reopen the original PDF to render pages.'
+ show();ui('sheets').scrollIntoView()
+ }
+ window.readSheet=async item=>{
+ reset();const id=token
+ ui('sheets').open=true;ui('sheets').scrollIntoView()
+ status.textContent='Opening PDF…'
+ try{
+ if(location.protocol==='file:')throw Error('Run node server.js and open http://127.0.0.1:4178 for PDF processing.')
+ if(item.size>25*1024*1024)throw Error('Please use a PDF under 25 MB.')
+ const lib=await import('./pdf.min.mjs')
+ lib.GlobalWorkerOptions.workerSrc='./pdf.worker.min.mjs'
+ const local=item instanceof File
+ const file=local?item:await fetch('/datasheet',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({part:item.name})})
+ if(!local&&!file.ok)throw Error('Could not retrieve this PDF. Try choosing a local copy under 25 MB.')
+ const data=await file.arrayBuffer()
+ if(id!==token)return
+ const doc=await lib.getDocument({data,isEvalSupported:false,stopAtErrors:false}).promise
+ if(id!==token){doc.destroy();return}
+ pdf=doc
+ source={name:item.name.replace(/\.pdf$/i,'').slice(0,150),file:item.name,url:local?'':item.url,pages:doc.numPages}
+ const end=Math.min(doc.numPages,400)
+ for(let n=1;n<=end;n++){
+ if(id!==token)return
+ status.textContent='Reading page '+n+' of '+end
+ const p=await doc.getPage(n),content=await p.getTextContent()
+ if(id!==token)return
+ rows.push(...extractRows(pageLines(content.items),n));p.cleanup()
+ }
+ status.textContent=source.file+' · '+end+' of '+doc.numPages+' pages scanned. '+(rows.length?'Select evidence to save.':'No matching text. Scanned images need OCR.')
+ show()
+ }catch(e){if(id===token)status.textContent=e.message.startsWith('Run node')||e.message.startsWith('Please use')||e.message.startsWith('Could not retrieve')?e.message:'PDF could not be read. Check that the file is valid and unlocked. '+e.message.slice(0,100)}
+ }
+ ui('closeSheet').onclick=()=>{reset();ui('pdfFile').value=''}
+ ui('pdfFile').onchange=e=>{const f=e.target.files[0];if(f)readSheet(f);e.target.value=''}
+ ui('category').onchange=ui('evidenceFilter').oninput=list
+ function profile(){return {...source,name:ui('modelName').value.trim(),status:'unverified',rows:[...selected],possibleDifferences:differences([...selected])}}
+ ui('saveSheet').onclick=()=>{
+ if(!profile().name){msg.textContent='Enter a part name first.';return}
+ try{if(saveEvidence(profile()))msg.textContent='Evidence saved locally under My parts.'}catch{msg.textContent='Browser storage unavailable. Export JSON instead.'}
+ }
+ ui('exportSheet').onclick=()=>{
+ const a=document.createElement('a')
+ a.download='component-evidence.json';a.href=URL.createObjectURL(new Blob([JSON.stringify(profile(),null,2)],{type:'application/json'}))
+ a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)
+ }
+}

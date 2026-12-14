@@ -45,3 +45,13 @@ button:disabled{opacity:.45;cursor:default;transform:none}
 #liveResults section{padding:10px;border-top:1px solid #fff8}
 #liveResults div{flex:1;min-width:165px;overflow-wrap:anywhere}
 #liveResults small{display:block}
+#sheets{padding:14px 18px;margin-bottom:12px}
+#sheets summary{font-weight:600}
+#sheets label{min-width:160px}
+#evidence{max-height:350px;overflow:auto;margin:14px 0}
+#evidence div{background:#fff6;padding:10px;margin-bottom:5px;border-radius:12px;overflow-wrap:anywhere}
+#evidence label{display:block;font-size:14px;color:#301c27;cursor:pointer}
+#evidence input{display:inline;width:auto;margin-right:10px}
+#evidence button{float:right;padding:5px 12px}
+#pageImage{width:100%;height:auto}
+#liveResults{max-height:230px}

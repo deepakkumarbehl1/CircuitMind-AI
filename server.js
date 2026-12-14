@@ -1,7 +1,8 @@
 const http=require('node:http'),fs=require('node:fs')
 const files=new Map([['/','index.html'],['/glass.css','glass.css'],['/engine.js','engine.js'],['/studio.js','studio.js']])
 const host='127.0.0.1:4178'
-const {makeLookup}=require('./lookup')
+const {makeLookup,documents}=require('./lookup')
+for(const asset of ['pdf.min.mjs','pdf.worker.min.mjs','sheets.js','evelta.js'])files.set('/'+asset,asset)
 files.set('/suppliers.js','suppliers.js')
 files.set('/discovery.js','discovery.js')
 function createServer(key=process.env.OPENROUTER_API_KEY,request=fetch){
@@ -14,8 +15,30 @@ function createServer(key=process.env.OPENROUTER_API_KEY,request=fetch){
  res.writeHead(200,{'Content-Type':file.endsWith('css')?'text/css':file.endsWith('js')?'text/javascript':'text/html; charset=utf-8','X-Content-Type-Options':'nosniff'})
  return res.end(fs.readFileSync(__dirname+'/'+file))
  }
- if(!['/quota','/explain','/discover'].includes(req.url))return send(404,{})
+ if(!['/quota','/explain','/discover','/datasheet'].includes(req.url))return send(404,{})
  if(req.method!=='POST'||req.headers.origin!=='http://'+host||req.headers['content-type']!=='application/json')return send(403,{})
+ if(req.url==='/datasheet'){
+  try{
+   let raw=''
+   for await(const chunk of req){raw+=chunk;if(raw.length>500)return send(413,{})}
+   const {part}=JSON.parse(raw)
+   const url=typeof part==='string'&&/^[A-Za-z0-9-]{2,80}$/.test(part)&&documents(part)[0]?.[2]
+   if(!url)return send(400,{})
+   const pdf=await request(url,{redirect:'error',signal:AbortSignal.timeout(30000)})
+   if(!pdf.ok||!pdf.headers.get('content-type')?.includes('application/pdf'))return send(502,{})
+   const chunks=[]
+   let size=0
+   for await(const chunk of pdf.body){
+    size+=chunk.length
+    if(size>25*1024*1024)return send(413,{})
+    chunks.push(chunk)
+   }
+   const bytes=Buffer.concat(chunks)
+   if(bytes.toString('ascii',0,5)!=='%PDF-')return send(502,{})
+   res.writeHead(200,{'Content-Type':'application/pdf','Cache-Control':'no-store'})
+   return res.end(bytes)
+  }catch{return send(502,{})}
+ }
  if(req.url==='/discover'){
   let body=''
   try{

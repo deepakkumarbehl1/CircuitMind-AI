@@ -11,9 +11,19 @@
 <p>Try “two BME280 and one SHT31-D”. Only these Adafruit profiles are supported. Review the matched parts before adding them.</p>
 <section><input id=brief aria-label="Circuit description" maxlength=300 value="Two BME280 and one SHT31-D"><button id=draft class=primary>Draft offline</button><button id=aiDraft>Draft with Ollama</button></section>
 <p id=proposal role=status></p><button hidden id=apply>Add to canvas</button></details>
+<details id=sheets class=card><summary>Datasheet Intelligence · Review a PDF</summary>
+<p>Choose a text PDF up to 25 MB or use Analyze PDF in live discovery. Local files stay on this device. Check each candidate against the original table, units and operating conditions.</p>
+<section><input id=pdfFile type=file accept=".pdf,application/pdf" aria-label="Datasheet PDF"><button id=closeSheet>Clear</button></section>
+<p role=status id=sheetStatus></p>
+<div id=review hidden>
+<section><label>Component and revision<input id=modelName maxlength=150></label><label>Filter evidence<input type=search id=evidenceFilter placeholder="GPIO, VDD, I2C…"></label><select id=category aria-label="Evidence type"><option>All</option><option>Voltage</option><option>Current</option><option>Pin</option><option>Interface</option><option>Temperature</option><option>Frequency</option></select></section>
+<p id=summaryText></p><div id=evidence></div>
+<section><button id=saveSheet class=primary>Save selected to My parts</button><button id=exportSheet>Export JSON</button><span id=selected></span></section>
+<p id=sheetMsg role=status></p><details id=viewer><summary>Source page</summary><canvas id=pageImage></canvas></details>
+</div></details>
 <details id=library class=card open><summary>Component library · <span id=size></span></summary>
 <section><input type=search id=filter placeholder="Search ESP32 P4, RP2040, BME280…" aria-label="Find components" maxlength=120>
-<select id=vendor aria-label="Filter library"><option value="">All sources</option><option value="saved">My parts</option><option value="built">Canvas profiles</option><option>robocraze.com</option><option>quartzcomponents.com</option></select>
+<select id=vendor aria-label="Filter library"><option value="">All sources</option><option value="saved">My parts</option><option value="built">Canvas profiles</option><option>robocraze.com</option><option>quartzcomponents.com</option><option>evelta.com</option></select>
 <button id=custom>＋ Missing part</button></section>
 <div id=parts></div>
 <div id=online hidden><section><button class=primary id=lookup>Discover online ↗</button><small>Shares the search term with GitHub and matching chip vendors. Searches Adafruit too. No API key needed.</small></section>
@@ -32,7 +42,7 @@
 <div class=view id=Tutor hidden><article><div class=card><h2>Free cloud tutor</h2><p>OpenRouter selects an available free model. Send only the preview below to OpenRouter and its provider. Check AI advice independently.</p><details><summary>Setup & privacy</summary><p>Run Start-Cloud.ps1 with your own <a href="https://openrouter.ai/keys" target=_blank rel=noopener>OpenRouter key</a> and open http://127.0.0.1:4178. No paid fallback. Quota checks send no circuit data.</p></details><pre id=preview></pre><button id=quota>Check quota</button> <button class=primary id=cloud>Send & explain</button><p id=result role=status></p></div>
 <div class=card><h2>Local tutor</h2><p>Run Ollama with a downloaded local model to explain findings on your computer.</p><button id=scan>Find models</button> <select hidden id=models aria-label="Ollama model"></select> <button hidden id=ask>Explain</button><p id=reply></p><hr><h2>Offline calculations</h2><div id=math></div></div></article></div>
 <footer>Educational estimates · Verify ratings and pin capabilities against datasheets before connecting hardware.</footer></main>
-<script src=engine.js></script><script src=suppliers.js></script><script src=discovery.js></script><script src=studio.js></script></body></html>
+<script src=engine.js></script><script src=suppliers.js></script><script src=evelta.js></script><script src=sheets.js></script><script src=discovery.js></script><script src=studio.js></script></body></html>
 
 
 
