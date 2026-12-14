@@ -1,0 +1,5 @@
+const fs=require('node:fs'),path=require('node:path'),{execFileSync}=require('node:child_process'),{parseFootprint}=require('../kicad-footprint')
+const repo=path.resolve('.review','kicad-footprints'),out='assets/parts';fs.mkdirSync(out,{recursive:true})
+const files=execFileSync('git',['-C',repo,'ls-tree','-r','--name-only','HEAD'],{encoding:'utf8',maxBuffer:20*1024*1024}).trim().split(/\r?\n/).filter(x=>x.endsWith('.kicad_mod'));const rows=[],bad=[]
+for(const file of files){try{const raw=execFileSync('git',['-C',repo,'show','HEAD:'+file],{encoding:'utf8',maxBuffer:3*1024*1024}),p=parseFootprint(raw,path.basename(file,'.kicad_mod'));rows.push([file,p.name,p.pads.length,p.w,p.h,p.pads])}catch(e){bad.push([file,e.message.slice(0,80)])}}
+fs.writeFileSync('kicadPackageInventory.json',JSON.stringify({sourceRevision:execFileSync('git',['-C',repo,'rev-parse','HEAD'],{encoding:'utf8'}).trim(),files:rows,rejected:bad,license:'CC BY-SA 4.0 with KiCad exception'}));console.log({sourceFiles:files.length,accepted:rows.length,rejected:bad.length})
