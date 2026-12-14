@@ -115,7 +115,7 @@ else{
  const doc=await lib.getDocument({data,isEvalSupported:false,stopAtErrors:false}).promise
  if(id!==token){doc.destroy();return}
  pdf=doc
- source={name:item.name.replace(/\.pdf$/i,'').slice(0,150),file:item.name,url:local?'':item.url,revision:local?'':file.headers?.get('x-document-revision')||'',pages:doc.numPages}
+ source={name:item.name.replace(/\.pdf$/i,'').slice(0,150),file:item.name,url:local?'':item.url,revision:local?'':file.headers?.get('x-document-revision')||'',hash:local?'':file.headers?.get('x-document-sha256')||'',pages:doc.numPages}
  const end=Math.min(doc.numPages,400)
  for(let n=1;n<=end;n++){
  if(id!==token)return
