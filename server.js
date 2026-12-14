@@ -8,10 +8,14 @@ files.set('/account.js','account.js')
 files.set('/schema.js','schema.js')
 files.set('/registry.js','registry.js')
 files.set('/physical-assets.js','physical-assets.js')
+files.set('/coreLibrary.js','coreLibrary.js')
+files.set('/adafruitLibrary.js','adafruitLibrary.js')
+files.set('/catalog.js','catalog.js')
 files.set('/universal.js','universal.js')
 files.set('/universal-canvas.js','universal-canvas.js')
 files.set('/assets/components/esp32-s3-generated.png','assets/components/esp32-s3-generated.png')
 for(const asset of ['ds3231-breakout.svg','drv8833-breakout.svg','resistor-axial.svg','liion-2s-pack.svg','hc-sr04-module.svg'])files.set('/assets/components/'+asset,'assets/components/'+asset)
+files.set('/assets/components/xl6009-ane.svg','assets/components/xl6009-ane.svg')
 files.set('/editor.js','editor.js')
 for(const asset of ['pdf.min.mjs','pdf.worker.min.mjs','sheets.js','evelta.js'])files.set('/'+asset,asset)
 for(const asset of ['components.js','art.js','kicad.js','symbol-data.js','canvas.js'])files.set('/'+asset,asset)
@@ -29,6 +33,11 @@ function createServer(key=process.env.OPENROUTER_API_KEY,request=fetch,guard=req
  if(file){
  res.writeHead(200,{'Content-Type':file.endsWith('css')?'text/css':file.endsWith('js')?'text/javascript':'text/html; charset=utf-8','X-Content-Type-Options':'nosniff'})
  return res.end(fs.readFileSync(__dirname+'/'+file))
+ }
+ if(req.url.startsWith('/assets/parts/')){
+  const name=req.url.slice('/assets/parts/'.length)
+  if(!/^[a-f0-9]{64}\.svg$/.test(name))return send(404,{})
+  try{res.writeHead(200,{'Content-Type':'image/svg+xml','Cache-Control':'public,max-age=31536000,immutable','X-Content-Type-Options':'nosniff'});return res.end(fs.readFileSync(__dirname+'/assets/parts/'+name))}catch{return send(404,{})}
  }
  if(!['/session','/login','/register','/logout','/compile','/quota','/explain','/discover','/datasheet'].includes(req.url))return send(404,{})
  if(req.method!=='POST'||req.headers.origin!=='http://'+host||req.headers['content-type']!=='application/json')return send(403,{})

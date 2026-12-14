@@ -1,5 +1,5 @@
 <!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>CircuitMind AI</title><link rel=stylesheet href=glass.css>
-<body><div id=splash><strong>⌘</strong>CircuitMind AI</div>
+<body><script src=coreLibrary.js></script><script src=adafruitLibrary.js></script><script src=catalog.js></script><div id=splash><strong>⌘</strong>CircuitMind AI</div>
 <main><nav id=nav aria-label="Workspace"></nav>
 <header><strong>CircuitMind AI</strong><small id=status></small><select id=projectPick aria-label="Active project"></select><button id=newProject>＋ Project</button><button id=exportBtn>Export project ↓</button><button id=account hidden>Sign in</button></header>
 <dialog id=ownerDialog aria-labelledby=ownerHeading><form id=ownerForm><h2 id=ownerHeading>Local owner access</h2><p>Unlock cloud AI and local compilation for one hour. The first password sets up this server. Browser projects remain visible to guests.</p><label>Password (12–128 characters)<input id=passphrase type=password required minlength=12 maxlength=128 autofocus></label><p id=accountError role=alert></p><button type=button id=cancelOwner>Cancel</button> <button class=primary id=ownerSubmit>Sign in</button></form></dialog>

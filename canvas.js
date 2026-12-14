@@ -128,6 +128,9 @@ function renderCanvas(){
  if($('boardInfo'))$('boardInfo').textContent=b.name+' · '+b.pads.length+' pads · '+d.ports.length+' GPIO on map'
  if($('boardSource'))sourceLink($('boardSource'),b)
  const key=n=>n.i+':'+n.pad
+ // Keep a generous screen-space target without changing the documented terminal.
+ // The radius is expressed in world units and adapts to the current view scale.
+ const hitRadius=Math.max(14,Math.min(44,view.w/760*20))
  const linked=new Set(connections.flat().map(key)),spots=new Map()
  let bodies='',contacts='',wires=''
  for(const o of all){
@@ -139,7 +142,7 @@ function renderCanvas(){
   p.pads.forEach((a,j)=>{
    const id=key({i,pad:a.id})
    spots.set(id,world(o,p,a,o.angle))
-   contacts+=HardwareArt.socket(p,a,'data-node="'+i+'" data-pad="'+j+'"',linked.has(id)||selectedPad&&key(selectedPad)===id)
+   contacts+=HardwareArt.socket(p,a,'data-node="'+i+'" data-pad="'+j+'"',linked.has(id)||selectedPad&&key(selectedPad)===id,hitRadius)
   })
   contacts+='</g>'
  }
@@ -157,6 +160,11 @@ function padNode(t){
  if(!t?.matches('[data-node]'))return null
  const i=Number(t.dataset.node),p=Parts.model(i<0?d:d.loads[i],i<0)
  return {i,pad:p.pads[Number(t.dataset.pad)].id}
+}
+function padAtPoint(x,y){
+ const nodes=document.elementsFromPoint(x,y)
+ for(const node of nodes){const hit=node.closest?.('[data-node]');if(hit){const n=padNode(hit);if(n)return n}}
+ return null
 }
 function describe(n){
  const r=Parts.ref(d,n)
@@ -220,7 +228,7 @@ map.onpointerup=e=>{
  const g=gesture
  if(!g||g.id!==e.pointerId)return
  gesture=null
- const end=padNode(document.elementFromPoint(e.clientX,e.clientY))
+ const end=padAtPoint(e.clientX,e.clientY)||padNode(document.elementFromPoint(e.clientX,e.clientY))
  if(g.node){
   if(end&&(end.i!==g.node.i||end.pad!==g.node.pad))wire(g.node,end)
   else wire(selectedPad,g.node)

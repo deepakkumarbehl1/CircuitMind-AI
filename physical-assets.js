@@ -1,37 +1,127 @@
-// Safe, reusable physical-asset manifest and SVG import adapter.
-// Imported SVG is treated as untrusted data and is never executed.
-(function () {
-  const ALLOWED = new Set(['image/svg+xml', 'image/png', 'image/jpeg', 'image/webp'])
-  const hash = value => {
-    let h = 2166136261
-    for (const ch of String(value)) { h ^= ch.charCodeAt(0); h = Math.imul(h, 16777619) }
-    return ('00000000' + (h >>> 0).toString(16)).slice(-8)
+// Reviewed build inputs and local file imports use the same inert SVG subset.
+;(function(){
+ const node=typeof module!=='undefined'
+ const {DOMParser,XMLSerializer}=node?require('@xmldom/xmldom'):window
+ function parse(source,root){
+  if(typeof source!=='string'||source.length>2000000||/<!ENTITY|<!DOCTYPE[^>]*\[|<\?xml-stylesheet/i.test(source))throw Error('Unsupported XML')
+  const doc=new DOMParser(node?{onError(level,msg){if(level!=='warning')throw Error(msg)}}:undefined)
+    .parseFromString(source.replace(/<!DOCTYPE[^>]*>/gi,''),'application/xml')
+  if(!doc||doc.documentElement.localName!==root||doc.getElementsByTagName('parsererror').length)throw Error('Malformed '+root)
+  return doc.documentElement
+ }
+ const elements=new Set('svg g defs path rect line polyline polygon circle ellipse text tspan title desc linearGradient radialGradient stop clipPath'.split(' '))
+ const attrs=new Set('id viewBox width height x y x1 y1 x2 y2 cx cy fx fy rx ry r d points transform offset gradientUnits gradientTransform fill fill-opacity fill-rule stroke stroke-width stroke-opacity stroke-linecap stroke-linejoin stroke-miterlimit stroke-dasharray opacity font-family font-weight font-size text-anchor letter-spacing stop-color stop-opacity clip-path clip-rule'.split(' '))
+ function sanitizeSvg(source){
+  const root=parse(source,'svg')
+  const dest=parse('<svg xmlns="http://www.w3.org/2000/svg"/>','svg')
+  let count=0
+  function clean(el,out,depth){
+   if(++count>28000||depth>48)throw Error('Complex graphic')
+   const put=(key,value)=>{
+    if(!attrs.has(key)||/[\\<>&\u0000-\u001f]|@|:|\/\*/.test(value))return
+    if(/[()]/.test(value)&&!/^url\(#[\w.-]+\)$|^rgb\([\d.,% ]+\)$|^(?:(?:matrix|scale|translate|rotate|skew[XY])\([0-9 .+eE,\-]+\)\s*)+$/.test(value))return
+    out.setAttribute(key,value)
+   }
+   for(const a of Array.from(el.attributes))put(a.name,a.value.trim())
+   for(const decl of (el.getAttribute('style')||'').split(';')){
+    const [key,value]=decl.split(':')
+    if(value&&/^(?:fill|stroke|font|stop|opacity|text-anchor)/.test(key.trim()))put(key.trim(),value.trim())
+   }
+   for(const child of Array.from(el.childNodes)){
+    if(child.nodeType===3&&['text','tspan','title','desc'].includes(el.localName))out.appendChild(dest.ownerDocument.createTextNode(child.data))
+    if(child.nodeType!==1||!elements.has(child.localName)||child.localName==='svg')continue
+    const copy=dest.ownerDocument.createElementNS(dest.namespaceURI,child.localName)
+    clean(child,copy,depth+1);out.appendChild(copy)
+   }
   }
-  function sanitizeSvg(source, limit = 2 * 1024 * 1024) {
-    if (typeof source !== 'string' || source.length > limit || !/<svg[\s>]/i.test(source)) throw new TypeError('Only bounded SVG assets are accepted.')
-    const clean = source
-      .replace(/<!--[\s\S]*?-->/g, '')
-      .replace(/<script[\s\S]*?<\/script>/gi, '')
-      .replace(/<foreignObject[\s\S]*?<\/foreignObject>/gi, '')
-      .replace(/\son[a-z]+\s*=\s*(?:(['"]).*?\1|[^\s>]+)/gi, '')
-      .replace(/\s(?:href|xlink:href)\s*=\s*(['"])(?!data:image\/(?:png|jpeg|webp);)(.*?)\1/gi, '')
-    if (/<script|javascript:|data:text\/html|data:image\/svg|foreignObject/i.test(clean)) throw new TypeError('Unsafe SVG content.')
-    return { content: clean, hash: hash(clean), bytes: clean.length, mimeType: 'image/svg+xml' }
+  clean(root,dest,0)
+  const content=new XMLSerializer().serializeToString(dest)
+  return {content,hash:node?require('node:crypto').createHash('sha256').update(content).digest('hex'):null,mimeType:'image/svg+xml'}
+ }
+ function center(el,root){
+  const n=k=>Number(el.getAttribute(k)||0)
+  let x,y
+  if(el.localName==='rect'){x=n('x')+n('width')/2;y=n('y')+n('height')/2}
+  else if(['circle','ellipse'].includes(el.localName)){x=n('cx');y=n('cy')}
+  else if(el.localName==='line'){x=(n('x1')+n('x2'))/2;y=(n('y1')+n('y2'))/2}
+  else if(['polyline','polygon'].includes(el.localName)){
+   const values=el.getAttribute('points').trim().split(/[\s,]+/).map(Number)
+   if(values.length>5000||values.length%2)throw Error('Invalid polygon')
+   const mid=vs=>(Math.min(...vs)+Math.max(...vs))/2
+   x=mid(values.filter((_,i)=>i%2===0));y=mid(values.filter((_,i)=>i%2))
   }
-  function assetRecord(path, options = {}) {
-    const mimeType = options.mimeType || (path.endsWith('.svg') ? 'image/svg+xml' : 'application/octet-stream')
-    if (!ALLOWED.has(mimeType)) throw new TypeError('Unsupported physical asset type.')
-    return Object.freeze({ path, mimeType, hash: options.hash || null, license: options.license || null, attribution: options.attribution || null, status: options.status || 'unknown' })
+  else if(el.localName==='path'&&node){
+   const d=el.getAttribute('d')
+   if(!/^[a-zA-Z0-9, .+\-]+$/.test(d))throw Error('Invalid path')
+   const box=new (require('@resvg/resvg-js').Resvg)('<svg xmlns="http://www.w3.org/2000/svg" width="4096" height="4096"><path d="'+d+'"/></svg>',{font:{loadSystemFonts:false}}).getBBox()
+   x=box.x+box.width/2;y=box.y+box.height/2
+  }else throw Error('Unsupported terminal geometry')
+  for(;el!==root;el=el.parentNode){
+   const transform=el.getAttribute('transform')||''
+   const pattern=/(matrix|translate|scale|rotate)\(([^()]*)\)/g
+   if(transform.replace(pattern,'').trim())throw Error('Unsupported connector transform')
+   for(const [,kind,values] of [...transform.matchAll(pattern)].reverse()){
+    const [a,b,c,d,e,f]=values.trim().split(/[ ,]+/).map(Number)
+    if(kind==='matrix')[x,y]=[a*x+c*y+e,b*x+d*y+f]
+    if(kind==='translate'){x+=a;y+=b??0}
+    if(kind==='scale'){x*=a;y*=b??a}
+    if(kind==='rotate'){
+     const r=a*Math.PI/180,u=b??0,v=c??0
+     ;[x,y]=[u+(x-u)*Math.cos(r)-(y-v)*Math.sin(r),v+(x-u)*Math.sin(r)+(y-v)*Math.cos(r)]
+    }
+   }
   }
-  const manifest = Object.freeze([
-    assetRecord('/assets/components/esp32-s3-generated.png', { mimeType: 'image/png', status: 'illustrative-generated' }),
-    assetRecord('/assets/components/ds3231-breakout.svg', { license: 'CC0-equivalent project-authored vector', status: 'provisional-asset' }),
-    assetRecord('/assets/components/drv8833-breakout.svg', { license: 'CC0-equivalent project-authored vector', status: 'provisional-asset' }),
-    assetRecord('/assets/components/resistor-axial.svg', { license: 'CC0-equivalent project-authored vector', status: 'provisional-asset' }),
-    assetRecord('/assets/components/liion-2s-pack.svg', { license: 'CC0-equivalent project-authored vector', status: 'provisional-asset' }),
-    assetRecord('/assets/components/hc-sr04-module.svg', { license: 'CC0-equivalent project-authored vector', status: 'provisional-asset' })
-  ])
-  const api = { manifest, sanitizeSvg, assetRecord }
-  if (typeof module !== 'undefined') module.exports = api
-  if (typeof window !== 'undefined') window.CircuitMindAssets = api
-}())
+  return {x,y}
+ }
+ function fritzing(fzp,svg){
+  const part=parse(fzp,'module'),asset=sanitizeSvg(svg),root=parse(asset.content,'svg')
+  const [left,top,w,h]=(root.getAttribute('viewBox')||'').trim().split(/[ ,]+/).map(Number)
+  if(!(w>0&&h>0&&w/h<30&&h/w<30&&w<100000&&h<100000))throw Error('Missing or invalid SVG viewBox')
+  const ids=new Map()
+  for(const el of Array.from(root.getElementsByTagName('*'))){
+   const id=el.getAttribute('id')
+   if(id)ids.set(id,ids.has(id)?null:el)
+  }
+  const first=(el,k)=>el?.getElementsByTagName(k)[0],value=k=>first(part,k)?.textContent?.trim().slice(0,120)
+  const pins=new Set(),pads=Array.from(part.getElementsByTagName('connector')).map(c=>{
+   const id=c.getAttribute('id'),label=c.getAttribute('name')||id
+   const mapping=first(first(c,'breadboardView'),'p')
+   const terminal=mapping?.getAttribute('terminalId'),pin=mapping?.getAttribute('svgId')
+   const el=ids.get(terminal)||ids.get(pin)
+   if(!el||!id||!/^[-\w.]{1,72}$/.test(id)||pins.has(id)||pins.size>=512)throw Error('Missing or ambiguous breadboard terminal '+id)
+   pins.add(id)
+   const p=center(el,root),x=p.x-left,y=p.y-top
+   if(!(x>=-w*.01&&x<=w*1.01&&y>=-h*.01&&y<=h*1.01))throw Error('Terminal outside artwork '+id)
+   return {id,label:label.slice(0,52),x:Math.max(0,Math.min(w,x)),y:Math.max(0,Math.min(h,y)),terminal:el.getAttribute('id'),kind:'unknown'}
+  })
+  if(!pads.length||!value('title'))throw Error('Missing part metadata')
+  const internal=Array.from(part.getElementsByTagName('bus')).map(b=>Array.from(b.getElementsByTagName('nodeMember')).map(n=>n.getAttribute('connectorId')))
+  if(internal.flat().some(k=>!pins.has(k)))throw Error('Invalid bus')
+  const mm=k=>{
+   const m=root.getAttribute(k)?.match(/^([\d.]+)(in|mm)$/)
+   return m?+m[1]*(m[2]==='in'?25.4:1):null
+  }
+  return {name:value('title'),author:value('author'),revision:value('version'),moduleId:part.getAttribute('moduleId'),w,h,widthMM:mm('width'),heightMM:mm('height'),pads,internal,asset}
+ }
+ const order=['physical-svg','manufacturer-cad','open-hardware','pcb','photo','pin-layout','provisional']
+ const ALLOWED=new Set(['image/svg+xml','image/png','image/jpeg','image/webp'])
+ function assetRecord(path,options={}){
+  const mimeType=options.mimeType||(String(path).toLowerCase().endsWith('.svg')?'image/svg+xml':'application/octet-stream')
+  if(!ALLOWED.has(mimeType))throw new TypeError('Unsupported physical asset type.')
+  return Object.freeze({path,mimeType,hash:options.hash||null,license:options.license||null,attribution:options.attribution||null,status:options.status||'unknown'})
+ }
+ const manifest=Object.freeze([
+  assetRecord('/assets/components/esp32-s3-generated.png',{mimeType:'image/png',status:'illustrative-generated'}),
+  assetRecord('/assets/components/ds3231-breakout.svg',{status:'provisional-asset'}),
+  assetRecord('/assets/components/drv8833-breakout.svg',{status:'provisional-asset'}),
+  assetRecord('/assets/components/resistor-axial.svg',{status:'provisional-asset'}),
+  assetRecord('/assets/components/liion-2s-pack.svg',{status:'provisional-asset'}),
+  assetRecord('/assets/components/hc-sr04-module.svg',{status:'provisional-asset'})
+ ])
+ function selectAsset(variant,assets){
+  return order.map(format=>assets.find(a=>a.variant===variant&&a.format===format&&a.license&&a.source&&a.path)).find(Boolean)||null
+ }
+ const api={manifest,sanitizeSvg,assetRecord,fritzing,selectAsset}
+ if(node)module.exports=api
+ else window.CircuitMindAssets=api
+})()
