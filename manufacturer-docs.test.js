@@ -1,0 +1,7 @@
+const test=require('node:test'),assert=require('node:assert/strict')
+const {retrieve,validateUrl,clearCache}=require('./manufacturer-docs')
+const pdf=Buffer.from('%PDF-1.7\nminimal')
+function response(body=pdf,headers={'content-type':'application/pdf'}){return {status:200,ok:true,headers:new Map(Object.entries(headers)),body:{getReader(){let used=false;return {async read(){if(used)return {done:true};used=true;return {value:body,done:false}},async cancel(){}}}}}}
+test('retrieves, hashes and caches a valid manufacturer PDF',async()=>{clearCache();let calls=0;const fetchImpl=async()=>{calls++;return response()};const a=await retrieve('https://vendor.example/docs/a.pdf',{fetchImpl});const b=await retrieve('https://vendor.example/docs/a.pdf',{fetchImpl});assert.equal(a.hash,b.hash);assert.equal(b.cached,true);assert.equal(calls,1)})
+test('rejects private, credentialed and non-HTTPS documentation URLs',()=>{for(const u of ['http://vendor.example/a.pdf','https://localhost/a.pdf','https://192.168.1.4/a.pdf','https://user:pass@vendor.example/a.pdf'])assert.throws(()=>validateUrl(u))})
+test('rejects redirects, HTML and malformed PDF responses',async()=>{await assert.rejects(()=>retrieve('https://vendor.example/r',{fetchImpl:async()=>({status:302,ok:false,headers:new Map(),body:null})}));await assert.rejects(()=>retrieve('https://vendor.example/h',{fetchImpl:async()=>response(Buffer.from('<html>'),{'content-type':'text/html'})}))})

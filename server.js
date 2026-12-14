@@ -48,7 +48,7 @@ function createServer(key=process.env.OPENROUTER_API_KEY,request=fetch,guard=req
   if(!/^[a-f0-9]{64}\.svg$/.test(name))return send(404,{})
   try{res.writeHead(200,{'Content-Type':'image/svg+xml','Cache-Control':'public,max-age=31536000,immutable','X-Content-Type-Options':'nosniff'});return res.end(fs.readFileSync(__dirname+'/assets/parts/'+name))}catch{return send(404,{})}
  }
- if(!['/session','/login','/register','/logout','/compile','/quota','/explain','/discover','/datasheet','/enrich','/enrich-rows'].includes(req.url))return send(404,{})
+ if(!['/session','/login','/register','/logout','/compile','/quota','/explain','/discover','/datasheet','/document','/enrich','/enrich-rows'].includes(req.url))return send(404,{})
  if(req.method!=='POST'||req.headers.origin!=='http://'+host||req.headers['content-type']!=='application/json')return send(403,{})
  try{if(await guard(req,res,send)!==true)return}catch{return send(500,{error:'Local access unavailable.'})}
  if(req.url==='/compile'){
@@ -87,6 +87,9 @@ function createServer(key=process.env.OPENROUTER_API_KEY,request=fetch,guard=req
    res.writeHead(200,{'Content-Type':'application/pdf','Cache-Control':'no-store'})
    return res.end(bytes)
   }catch{return send(502,{})}
+ }
+ if(req.url==='/document'){
+  try{let raw='';for await(const chunk of req){raw+=chunk;if(raw.length>4000)return send(413,{})};const body=JSON.parse(raw);if(typeof body.url!=='string'||body.url.length>1000)return send(400,{});const d=await require('./manufacturer-docs').retrieve(body.url);res.writeHead(200,{'Content-Type':'application/pdf','Cache-Control':'no-store','X-Document-SHA256':d.hash});return res.end(d.bytes)}catch(e){return send(502,{error:e.message==='Documentation source unavailable.'?e.message:'Unable to retrieve documentation safely.'})}
  }
  if(req.url==='/enrich'){
   try{let raw='';for await(const chunk of req){raw+=chunk;if(raw.length>120000)return send(413,{error:'Evidence exceeds the bounded enrichment limit.'})};const body=JSON.parse(raw);if(typeof body.text!=='string'||body.text.length<3||body.text.length>100000)return send(400,{error:'Provide bounded document text.'});if(typeof body.source!=='string'||body.source.length>500)return send(400,{});return send(200,require('./datasheet-engine').extract(body.text,body.source,typeof body.variant==='string'?body.variant.slice(0,160):'unknown'))}catch{return send(400,{error:'Unable to safely extract electrical evidence.'})}

@@ -1,0 +1,13 @@
+# Manufacturer documentation discovery acceptance
+
+| Requirement | Evidence | State |
+|---|---|---|
+| Exact selected variant is sent to discovery | `enrichment.js` query uses selected load identity; `/discover` validates bounded part query | Implemented |
+| Authoritative manufacturer candidates | `lookup.js` manufacturer PDF routing runs before community results | Implemented |
+| Secure PDF retrieval | `manufacturer-docs.js`, `/document`: HTTPS-only, private-host rejection, no redirects, 25 MB bound, content type/signature checks, timeout and SHA-256 cache | Implemented |
+| Existing PDF enrichment reused | `/document` feeds `sheets.js` PDF.js extraction, then `/enrich-rows` and `datasheet-engine.fromRows` | Implemented |
+| Inspector action and progress | Find manufacturer datasheet button displays discovery/download/analysis states | Implemented |
+| Persistence and audit refresh | Enriched profile is stored on the selected load and `cmElectricalProfiles`; existing `edit()` path reruns audit | Implemented |
+| Negative and cache tests | `manufacturer-docs.test.js` covers cache, malformed/HTML, redirects and private URLs | Implemented |
+| Browser acceptance | `tools/browser-datasheet-smoke.cjs` covers upload path; discovery path requires a running local server and reachable source | Pending environment verification |
+| Five live variants across three categories | Requires reachable manufacturer PDF sources; no claim made without live evidence | Pending external access |

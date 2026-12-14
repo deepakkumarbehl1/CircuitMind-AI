@@ -107,7 +107,7 @@ else{
  lib.GlobalWorkerOptions.workerSrc='./pdf.worker.min.mjs'
  const local=item instanceof File
  if(local&&(!/\.pdf$/i.test(item.name)||(item.type&&item.type!=='application/pdf')))throw Error('Please use a PDF file.')
- const file=local?item:await fetch('/datasheet',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({part:item.name})})
+ const file=local?item:await fetch(item.url?'/document':'/datasheet',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(item.url?{url:item.url}:{part:item.name})})
  if(!local&&!file.ok)throw Error('Could not retrieve this PDF. Try choosing a local copy under 25 MB.')
  const data=await file.arrayBuffer()
  if(data.byteLength>25*1024*1024||new TextDecoder().decode(data.slice(0,5))!=='%PDF-')throw Error('Please use a valid PDF under 25 MB.')
