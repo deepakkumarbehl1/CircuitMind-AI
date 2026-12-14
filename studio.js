@@ -5,7 +5,30 @@ try{
  else if(localStorage.cmStudy)workspace=initialWorkspace(JSON.parse(localStorage.cmStudy,(k,v)=>v==='unknown'?NaN:v))
 }catch{storageOK=false}
 let project=workspace.projects[workspace.active],d=project.circuits[project.current],idx=0,version=0
-const currentAudit=()=>audit(d,reservations(project,project.current))
+const currentAudit=()=>verifyCircuit(project,project.current,d)
+function reviewLine(parent,title,detail){
+ const line=document.createElement('div'),head=document.createElement('b'),body=document.createElement('small')
+ head.textContent=title;body.textContent=detail;line.append(head,body);$(parent).append(line)
+}
+$('reviewChanges').onclick=()=>{
+ const revision=version
+ const {before,after,candidate,changes}=planCorrections(project,project.current)
+ $('delta').textContent=d.name+' · Findings '+before.issues.length+' → '+after.issues.length
+ $('proposed').replaceChildren();$('remaining').replaceChildren()
+ if(!candidate)$('proposed').textContent='No automatic change would reduce findings. Review missing ratings, hardware limits and available pins manually.'
+ changes.forEach((change,i)=>reviewLine('proposed','Change '+(i+1),change))
+ for(const [type,msg] of after.issues)reviewLine('remaining',type,msg)
+ if(!after.issues.length)$('remaining').textContent='No remaining findings within modeled checks.'
+ $('applyFix').disabled=!candidate
+ $('applyFix').onclick=()=>{
+ $('corrections').close()
+ if(!candidate||revision!==version){$('reviewNote').textContent='Design changed. Preview again.';return}
+ remember();d=candidate;edit()
+ $('reviewNote').textContent='Changes applied: '+changes.length+'. Remaining findings: '+currentAudit().issues.length+'. Use Undo to restore.'
+ }
+ $('corrections').showModal()
+}
+$('cancelFix').onclick=()=>$('corrections').close()
 function field(parent,obj,key,title){
  const label=document.createElement('label'),input=document.createElement('input')
  label.textContent=title
@@ -42,9 +65,11 @@ function edit(){
  }else{
  field('fields',l,'pin','GPIO')
  if(l.volts!==null)field('fields',l,'volts','Signal in (V)')
+ else field('fields',l,'inputLimit','Receiver max (V)')
  field('fields',l,'count','Units');field('fields',l,'ma','mA per unit')
  }
  field('rail',d,'limit','GPIO input limit (V)');field('rail',d,'budget','Rail capacity (mA)')
+ field('rail',d,'outputHigh','Controller output high (V)')
  $('remove').disabled=$('pick').disabled=!l
  draw()
 }
@@ -53,7 +78,13 @@ function draw(){
  project.circuits[project.current]=d
  refreshWorkspace()
  try{if(!storageOK)throw Error();localStorage.cmWorkspace=encodeWorkspace(workspace);$('status').textContent='● Saved locally'}catch{$('status').textContent='Session only'}
- const {issues,total}=currentAudit()
+ const {issues,total,checks}=currentAudit()
+ $('reviewNote').textContent=''
+ $('checks').replaceChildren()
+ for(const check of checks)reviewLine('checks',check.item+' · '+check.status,check.detail)
+ const critical=issues.filter(([k])=>k==='Critical').length
+ const open=issues.filter(([k])=>['Unknown','Unverified','Review'].includes(k)).length
+ $('checkStatus').textContent='Critical '+critical+' · Missing evidence '+open+' · Other '+(issues.length-critical-open)
  $('num').textContent=issues.length+' findings'
  $('findings').replaceChildren()
  for(const [type,msg] of issues){

@@ -150,10 +150,103 @@ function initialWorkspace(study){
 function reservations(project,i){
  return project.links.flatMap(l=>l.from===i?[l.tx]:l.to===i?[l.rx]:[])
 }
-function reportFor(project){
- return {scope:'Illustrative GPIO and independent 5 V rail estimates. UART pin allocation only. No safety certification.',project,
- audits:project.circuits.map((c,i)=>({circuit:c.name,j1:j1Map(c),...audit(c,reservations(project,i))}))}
+const positive=n=>Number.isFinite(n)&&n>0
+function verifyCircuit(project,i,c=project.circuits[i]){
+ const result=audit(c,reservations(project,i))
+ const checks=[]
+ const finding=(type,msg)=>result.issues.push([type,msg])
+ const check=(item,status,detail)=>checks.push({item,status,detail})
+ const voltage=(path,high,limit)=>{
+ if(!positive(high)||!positive(limit)){
+ finding('Unknown',path+' requires a positive signal high and receiver limit.')
+ check(path,'Incomplete','Enter both ratings before comparison.')
+ }else{
+ const detail=high+' V high / '+limit+' V maximum input'
+ if(high>limit)finding('Critical',path+' exceeds the receiver limit. '+detail+'.')
+ check(path,high>limit?'Exceeded':'Compared',detail)
+ }
+ }
+ const buses=new Map()
+ const board=j1Map(c)
+ check(c.board,c.boardEvidence?'Provisional':board&&board.every(p=>p.position)?'Source-backed':'Illustrative',
+ c.boardEvidence?'Selected PDF evidence requires review.':board?'J1 header positions only. Check reserved functions.':'GPIO capabilities have not been verified.')
+ if(Number.isFinite(c.limit)&&!positive(c.limit))finding('Unknown','Controller input limit must be positive.')
+ c.loads.forEach((l,j)=>{
+ const label=l.name+' #'+(j+1)
+ if(l.signals){
+ check(label,'Provisional','PDF or manual labels. Signal direction and voltage are unknown.')
+ if(l.evidence?.possibleDifferences?.length)finding('Review',label+' has differing source values for '+l.evidence.possibleDifferences.join(', ')+'. Check operating conditions.')
+ return
+ }
+ if(l.volts===null){
+ voltage(label+' · output',c.outputHigh,l.inputLimit)
+ return
+ }
+ const ok=positive(l.volts)&&positive(c.limit)
+ if(Number.isFinite(l.volts)&&l.volts<=0)finding('Unknown',label+' signal high must be positive.')
+ check(label,ok?(l.volts>c.limit?'Exceeded':'Compared'):'Incomplete',ok?l.volts+' V high / '+c.limit+' V maximum input':'Input level comparison lacks valid ratings.')
+ if(!l.bus)return
+ const addresses=profiles[l.name]?.addresses||[]
+ check(label+' · address',addresses.includes(l.addr)?'Source-backed':'Unverified','Supported options: '+addresses.join(', ')+'. Confirm the physical selection.')
+ if(!Number.isInteger(l.pin)||!Number.isInteger(l.clock)||!positive(l.volts))return
+ const key=l.pin+'/'+l.clock
+ if(buses.has(key)&&buses.get(key)!==l.volts)finding('Review','I²C GPIO '+key+' has inconsistent bus highs of '+buses.get(key)+' V and '+l.volts+' V. Check pull-ups and bus segments.')
+ else buses.set(key,l.volts)
+ })
+ for(const link of project.links.filter(l=>l.to===i)){
+ const sender=project.circuits[link.from]
+ voltage(sender.name+' TX '+link.tx+' → '+c.name+' RX '+link.rx,sender.outputHigh,c.limit)
+ }
+ const excluded=c.loads.filter(l=>l.signals||l.bus).length
+ const valid=positive(c.budget)&&Number.isFinite(result.total)
+ if(c.budget===0)finding('Unknown','Enter a positive rail capacity.')
+ check('5 V current budget',!valid?'Incomplete':result.total>c.budget?'Exceeded':excluded?'Partial':'Calculated',
+ (valid?Number((c.budget-result.total).toFixed(3))+' mA margin. ':'Missing ratings. ')+excluded+' loads excluded, plus controller, losses and transients.')
+ return {...result,checks}
 }
+function planCorrections(project,i){
+ const original=project.circuits[i],candidate=structuredClone(original)
+ const before=verifyCircuit(project,i),changes=[]
+ const reserved=reservations(project,i)
+ const occupied=new Set([...reserved,...original.loads.flatMap(signalPins)])
+ const available=original.ports.filter(n=>!occupied.has(n))
+ const taken=new Set([...reserved,...original.loads.filter(l=>l.bus).flatMap(signalPins)])
+ const addresses=new Map()
+ for(const [j,l] of candidate.loads.entries()){
+ const label=l.name+' #'+(j+1)
+ if(l.bus){
+ if(!candidate.ports.includes(l.pin)||!candidate.ports.includes(l.clock)||l.pin===l.clock)continue
+ const key=l.pin+'/'+l.clock
+ if(!addresses.has(key))addresses.set(key,new Set())
+ const used=addresses.get(key)
+ if(used.has(l.addr)){
+ const replacement=profiles[l.name]?.addresses.find(a=>!candidate.loads.some(p=>p.bus&&p.pin===l.pin&&p.clock===l.clock&&p.addr===a))
+ if(replacement){
+ changes.push(label+' · I²C address '+l.addr+' → '+replacement+' (requires a matching hardware setting)')
+ l.addr=replacement
+ }
+ }
+ used.add(l.addr)
+ continue
+ }
+ for(const s of l.signals||[l]){
+ if((!candidate.ports.includes(s.pin)||taken.has(s.pin))&&available.length){
+ const replacement=available.shift()
+ changes.push(label+(l.signals?' '+s.name:'')+' · '+(Number.isInteger(s.pin)?'GPIO '+s.pin:'Unassigned')+' → GPIO '+replacement)
+ s.pin=replacement
+ }
+ taken.add(s.pin)
+ }
+ }
+ const after=verifyCircuit(project,i,candidate)
+ if(after.issues.length>=before.issues.length)return {before,after:before,changes:[],candidate:null}
+ return {before,after,changes,candidate}
+}
+function reportFor(project){
+ return {scope:'GPIO allocation, high-level overvoltage comparisons and partial 5 V estimates. No physical verification or safety certification.',project,
+ audits:project.circuits.map((c,i)=>({circuit:c.name,j1:j1Map(c),...verifyCircuit(project,i)}))}
+}
+if(typeof module!=='undefined')Object.assign(module.exports,{verifyCircuit,planCorrections})
 const encodeWorkspace=value=>JSON.stringify(value,(key,v)=>Number.isNaN(v)?{unknownNumber:true}:v)
 const decodeWorkspace=text=>JSON.parse(text,(key,v)=>v?.unknownNumber===true?NaN:v)
 if(typeof module!=='undefined')Object.assign(module.exports,{parsePorts,makeCircuit,initialWorkspace,reservations,reportFor,encodeWorkspace,decodeWorkspace})

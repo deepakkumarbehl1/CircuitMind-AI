@@ -5,7 +5,7 @@
 <section><div><h1 id=title>Overview</h1><small id=breadcrumb></small></div><button id=add class=primary>＋ Components</button></section>
 <section id=circuits><div id=circuitTabs></div><button id=newCircuit>＋ Circuit</button><button id=settings>Settings</button></section>
 <details id=system class=card><summary id=systemTitle>System connections</summary>
-<p>Model a one-way UART signal between two circuits. Add a second link for the reverse direction. Only pin use is checked. Voltage, common ground and UART capability require separate verification.</p>
+<p>Model one UART direction per link. Set the sender’s output high and receiver’s input limit under Power. Common ground, logic thresholds and UART capability require separate verification.</p>
 <form id=linkForm><section><label>From<select id=sender required></select></label><label>TX GPIO<select id=tx></select></label><span>→</span><label>To<select id=receiver required></select></label><label>RX GPIO<select id=rx></select></label><button class=primary id=connect>Add link</button></section></form>
 <div id=connections></div><div id=systemReview></div></details>
 <dialog id=manager><form id=projectForm><h2 id=formTitle></h2>
@@ -59,7 +59,15 @@
 <button class=primary>Save to my parts</button> <button type=button id=cancelPart>Cancel</button></form>
 <div id=notice role=status></div></details><article><div class=card><section id=tools><button id=undo>↶ Undo</button><button id=redo>↷ Redo</button><button id=minus aria-label="Zoom out">−</button><button id=fit>Fit</button><button id=plus aria-label="Zoom in">＋</button></section><div id=map></div><p id=hint role=status></p>
 <section><select aria-label="Select load" id=pick></select><button id=detach>Disconnect</button><button id=remove>Remove</button></section><p class=row id=fields></p><div id=source></div><button data-go=Power>Edit rail & controller ↗</button></div>
-<aside class=card><section><h2>CircuitGuard</h2><small id=num></small></section><div id=findings></div><button data-go=Tutor>Explain findings ↗</button></aside></article></div>
+<aside class=card><section><h2>CircuitGuard</h2><small id=num></small></section>
+<p id=checkStatus></p><button class=primary id=reviewChanges>Preview corrections</button>
+<div id=reviewNote role=status></div>
+<details id=coverage><summary>Evidence & coverage</summary><p>Comparisons use entered values, including sample ratings. A matching value does not establish logic compatibility. Check physical wiring, tolerances and pin capabilities separately.</p><div id=checks></div></details>
+<div id=findings></div><button data-go=Tutor>Explain findings ↗</button></aside></article></div>
+<dialog id=corrections><h2>Review circuit changes</h2><p id=delta></p><div id=proposed></div>
+<p>Only the model will change. Verify GPIO functions and hardware address settings before using the new assignments. Existing electrical ratings stay unchanged.</p>
+<details open><summary>Remaining findings</summary><div id=remaining></div></details>
+<section><button id=cancelFix>Cancel</button><button id=applyFix class=primary>Apply to model</button></section></dialog>
 <div class=view id=Power hidden><div class=card><h2>Shared 5 V rail</h2><section id=rail></section><p id=power></p><meter id=gauge></meter><div id=breakdown></div><p>Listed loads only. Controller, losses and transients excluded.</p><button data-go=Studio>Edit loads ↗</button></div></div>
 <div class=view id=Tutor hidden><article><div class=card><h2>Free cloud tutor</h2><p>OpenRouter selects an available free model. Send only the preview below to OpenRouter and its provider. Check AI advice independently.</p><details><summary>Setup & privacy</summary><p>Run Start-Cloud.ps1 with your own <a href="https://openrouter.ai/keys" target=_blank rel=noopener>OpenRouter key</a> and open http://127.0.0.1:4178. No paid fallback. Quota checks send no circuit data.</p></details><pre id=preview></pre><button id=quota>Check quota</button> <button class=primary id=cloud>Send & explain</button><p id=result role=status></p></div>
 <div class=card><h2>Local tutor</h2><p>Run Ollama with a downloaded local model to explain findings on your computer.</p><button id=scan>Find models</button> <select hidden id=models aria-label="Ollama model"></select> <button hidden id=ask>Explain</button><p id=reply></p><hr><h2>Offline calculations</h2><div id=math></div></div></article></div>
