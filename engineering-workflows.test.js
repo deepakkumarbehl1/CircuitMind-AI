@@ -1,0 +1,3 @@
+const test=require('node:test'),assert=require('node:assert/strict'),{engineeringBom}=require('./engineering-bom'),{proposeEngineeringCorrections}=require('./engineering-corrections')
+test('BOM deduplicates repeated missing requirements',()=>{const b=engineeringBom([{kind:'pull-up',reason:'I2C',component:'RTC'},{kind:'pull-up',reason:'I2C',component:'GPIO expander'}]);assert.equal(b[0].quantity,2);assert.equal(b[0].reasons.length,1)})
+test('uncertain correction remains conditional and unapproved',()=>{const p=proposeEngineeringCorrections([{kind:'voltage-divider',reason:'logic mismatch',component:'sensor'}]);assert.equal(p[0].approved,false);assert.equal(p[0].confidence,'conditional')})
