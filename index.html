@@ -68,6 +68,7 @@
 <details id=coverage><summary>Evidence & coverage</summary><p>Comparisons use entered values, including sample ratings. A matching value does not establish logic compatibility. Check physical wiring, tolerances and pin capabilities separately.</p><div id=checks></div></details>
 <div id=findings></div><details open><summary>Engineering coverage & missing-component BOM</summary><div id=coverageStats></div><div id=missingBom></div></details><button data-go=Tutor>Explain findings ↗</button></aside></article></div>
 <dialog id=corrections><h2>Review circuit changes</h2><p id=delta></p><div id=proposed></div>
+<details id=physicalCorrection hidden><summary>Physical correction preview</summary><p id=physicalCorrectionStatus></p><section><label>Source terminal<select id=correctionSource></select></label><label>Protected input<select id=correctionTarget></select></label><label>Ground terminal<select id=correctionGround></select></label></section><p id=correctionValues></p><button type=button id=rejectPhysicalCorrection>Reject correction</button> <button type=button class=primary id=approvePhysicalCorrection>Approve and place components</button></details>
 <p>Only the model will change. Verify GPIO functions and hardware address settings before using the new assignments. Existing electrical ratings stay unchanged.</p>
 <details open><summary>Remaining findings</summary><div id=remaining></div></details>
 <section><button id=cancelFix>Cancel</button><button id=applyFix class=primary>Apply to model</button></section></dialog>
