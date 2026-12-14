@@ -13,6 +13,11 @@ function validateUrl(value){
  if(u.protocol!=='https:'||u.username||u.password||privateHost(u.hostname))throw Error('Documentation URL is not a permitted public HTTPS source.')
  return u
 }
+function documentIdentityMatches(url,variant){
+ const wanted=String(variant||'').toLowerCase().replace(/[^a-z0-9]/g,'')
+ if(!wanted)return false
+ return String(url).toLowerCase().replace(/[^a-z0-9]/g,'').includes(wanted)
+}
 async function retrieve(url,{fetchImpl=globalThis.fetch,timeoutMs=15000,maxBytes=MAX}={}){
  const u=validateUrl(url),key=u.href
  if(cache.has(key))return {...cache.get(key),cached:true}
@@ -35,4 +40,4 @@ async function retrieve(url,{fetchImpl=globalThis.fetch,timeoutMs=15000,maxBytes
  return {...result,cached:false}
 }
 function clearCache(){cache.clear()}
-module.exports={MAX,privateHost,validateUrl,retrieve,clearCache}
+module.exports={MAX,privateHost,validateUrl,documentIdentityMatches,retrieve,clearCache}

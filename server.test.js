@@ -32,6 +32,11 @@ test('document retrieval endpoint rejects unsafe URLs before network access',asy
  const req=Object.assign(['{"url":"https://127.0.0.1/private.pdf"}'],{url:'/document',method:'POST',headers:{host:'127.0.0.1:4178',origin:'http://127.0.0.1:4178','content-type':'application/json'}})
  let code;await handler(req,{writeHead(n){code=n},end(){}});assert.equal(code,502)
 })
+test('document retrieval endpoint rejects a different variant',async()=>{
+ const handler=server('fake',()=>{throw Error('network must not run')},()=>true).listeners('request')[0]
+ const req=Object.assign(['{"url":"https://vendor.example/esp32-c6-datasheet.pdf","variant":"ESP32-C3"}'],{url:'/document',method:'POST',headers:{host:'127.0.0.1:4178',origin:'http://127.0.0.1:4178','content-type':'application/json'}})
+ let code;await handler(req,{writeHead(n){code=n},end(){}});assert.equal(code,409)
+})
 test('row enrichment keeps the exact selected variant identity',async()=>{
  const handler=server('fake',()=>{},()=>true).listeners('request')[0]
  const req=Object.assign([JSON.stringify({variant:'BME280-MOD-REV2',source:'manufacturer.pdf',rows:[{page:4,text:'Operating voltage: 3.3 V',tags:['Voltage']} ]})],{url:'/enrich-rows',method:'POST',headers:{host:'127.0.0.1:4178',origin:'http://127.0.0.1:4178','content-type':'application/json'}})
