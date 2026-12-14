@@ -173,6 +173,7 @@ function verifyCircuit(project,i,c=project.circuits[i]){
  if(Number.isFinite(c.limit)&&!positive(c.limit))finding('Unknown','Controller input limit must be positive.')
  c.loads.forEach((l,j)=>{
  const label=l.name+' #'+(j+1)
+ if(l.electricalProfile?.validation&&!l.electricalProfile.validation.valid)finding('Unverified',label+' has contradictory or implausible documented electrical evidence. Review validation findings before relying on this profile.')
  if(l.signals){
  check(label,'Provisional','PDF or manual labels. Signal direction and voltage are unknown.')
  if(l.evidence?.possibleDifferences?.length)finding('Review',label+' has differing source values for '+l.evidence.possibleDifferences.join(', ')+'. Check operating conditions.')

@@ -49,3 +49,4 @@ test('allocate GPIO zero and preserve user evidence',()=>{
  assert.equal(candidate.loads[0].signals[0].pin,0)
  assert.ok(after.issues.some(x=>x[0]==='Review'))
 })
+test('invalid electrical evidence remains an explicit CircuitGuard finding',()=>{const p=sample(),c=p.circuits[0];c.loads=[{name:'Documented sensor',pin:4,volts:3.3,count:1,ma:10,electricalProfile:{validation:{valid:false,findings:[{kind:'contradictory-range'}]}}}];const result=verifyCircuit(p,0);assert.ok(result.issues.some(([t,m])=>t==='Unverified'&&m.includes('contradictory')))} )
