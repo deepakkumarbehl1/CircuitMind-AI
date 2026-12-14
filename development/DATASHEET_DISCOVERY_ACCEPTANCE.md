@@ -11,3 +11,7 @@
 | Negative and cache tests | `manufacturer-docs.test.js` covers cache, malformed/HTML, redirects and private URLs | Implemented |
 | Browser acceptance | `tools/browser-datasheet-smoke.cjs` covers upload path; Chrome launch succeeded but this sandbox denied loopback navigation (`ERR_NETWORK_ACCESS_DENIED`) | Blocked by browser sandbox |
 | Five live variants across three categories | Requires reachable manufacturer PDF sources; no claim made without live evidence | Pending external access |
+
+## Verified authoritative source map
+
+The discovery routes include official manufacturer documents for ESP32-C3 (Espressif), LM2596 and DRV8833 (Texas Instruments), BME280 (Bosch Sensortec), and RP2040 (Raspberry Pi). URL availability and PDF retrieval remain environment-dependent; these routes are not counted as successful live ingestion until retrieval and enrichment are observed locally.
