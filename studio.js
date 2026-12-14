@@ -13,15 +13,30 @@ function edit(){
  $('pick').selectedIndex=idx
  const l=d.loads[idx]
  $('fields').replaceChildren();$('rail').replaceChildren()
+ $('source').replaceChildren()
+ if(l.bus){
+ field('fields',l,'pin','SDA GPIO')
+ field('fields',l,'clock','SCL GPIO')
+ field('fields',l,'volts','Bus high (V)')
+ const sel=document.createElement('select'),a=document.createElement('a')
+ sel.setAttribute('aria-label','I²C address')
+ for(const addr of profiles[l.name].addresses)sel.add(new Option(addr,addr))
+ sel.value=l.addr
+ sel.onchange=()=>{remember();l.addr=sel.value;draw()}
+ a.href='https://learn.adafruit.com/'+profiles[l.name].guide+'/pinouts'
+ a.target='_blank';a.rel='noopener';a.textContent='Adafruit pinout ↗'
+ $('source').append('Address ',sel,' ',a,' · Verify hardware address and pull-ups. Supply and ground omitted.')
+ }else{
  field('fields',l,'pin','GPIO')
  if(l.volts!==null)field('fields',l,'volts','Signal in (V)')
  field('fields',l,'count','Units');field('fields',l,'ma','mA per unit')
+ }
  field('rail',d,'limit','GPIO input limit (V)');field('rail',d,'budget','Rail capacity (mA)')
  $('remove').disabled=d.loads.length===1
  draw()
 }
 function draw(){
- version++;dashboard();$('reply').textContent=''
+ $('apply').hidden=true;$('proposal').textContent='';version++;dashboard();$('reply').textContent=''
  try{localStorage.cmStudy=JSON.stringify(d,(k,v)=>Number.isNaN(v)?'unknown':v);$('status').textContent='● Saved locally'}catch{$('status').textContent='Session only'}
  const {issues,total}=audit(d)
  $('num').textContent=issues.length+' findings'
@@ -83,7 +98,7 @@ const fmt=n=>Number.isFinite(n)?String(+n.toFixed(2)):'?'
 function rows(){
  $('list').replaceChildren();$('breakdown').replaceChildren()
  d.loads.forEach((l,i)=>{
- const pin='GPIO '+fmt(l.pin)
+ const pin=l.bus?'SDA '+fmt(l.pin)+' / SCL '+fmt(l.clock):'GPIO '+fmt(l.pin)
  const line=l.name+' · '+fmt(l.count)+' × '+fmt(l.ma)+' mA'
  for(const id of ['list','breakdown']){
  if(id==='list'&&!(l.name+' '+pin).toLowerCase().includes($('search').value.trim().toLowerCase()))continue
@@ -103,9 +118,9 @@ function dashboard(){
  $('ring').style.setProperty('--usage',(Number.isFinite(pct)?Math.min(100,pct):0)+'%')
  $('percent').textContent=fmt(Math.round(pct))+'%'
  $('legend').innerHTML='<b>'+fmt(total)+' mA</b> listed<br>'+fmt(d.budget)+' mA capacity<br>'+fmt(d.budget-total)+' mA margin'
- $('tiles').innerHTML=[['Studio','Loads',d.loads.length],['Pins','Unique pins',new Set(d.loads.map(l=>l.pin).filter(n=>Number.isInteger(n)&&n>=0)).size,'Studio'],['Issues','Findings',issues.length,'Studio'],['Power','Listed power',fmt(total/200)+' W'],['Power','Rail limit',fmt(d.budget/1000)+' A'],['Tutor','AI tutor','Open ↗']].map(([k,label,val,page])=>'<button data-go="'+(page||k)+'">'+icon(k)+'<strong>'+val+'</strong>'+label+'</button>').join('')
- $('math').textContent=d.loads.map(l=>fmt(l.count)+' × '+fmt(l.ma)).join(' + ')+' = '+fmt(total)+' mA. At 5 V this is '+fmt(total/200)+' W.'
- $('preview').textContent=JSON.stringify({railV:5,limitV:d.limit,budgetMA:d.budget,totalMA:total,findings:issues.map(x=>x[0]),loads:d.loads.map(({pin,volts,count,ma})=>({pin,direction:volts===null?'output':'input',volts,count,ma}))},null,1)
+ $('tiles').innerHTML=[['Studio','Loads',d.loads.length],['Pins','Unique pins',new Set(d.loads.flatMap(l=>[l.pin,l.clock]).filter(n=>Number.isInteger(n)&&n>=0)).size,'Studio'],['Issues','Findings',issues.length,'Studio'],['Power','Listed power',fmt(total/200)+' W'],['Power','Rail limit',fmt(d.budget/1000)+' A'],['Tutor','AI tutor','Open ↗']].map(([k,label,val,page])=>'<button data-go="'+(page||k)+'">'+icon(k)+'<strong>'+val+'</strong>'+label+'</button>').join('')
+ $('math').textContent=d.loads.filter(l=>!l.bus).map(l=>fmt(l.count)+' × '+fmt(l.ma)).join(' + ')+' = '+fmt(total)+' mA. At 5 V this is '+fmt(total/200)+' W.'
+ $('preview').textContent=JSON.stringify({railV:5,limitV:d.limit,budgetMA:d.budget,totalMA:total,findings:issues.map(x=>x[0]),loads:d.loads.map(({pin,volts,count,ma,bus,clock,addr})=>bus?{pin,clock,addr,volts,excludedFromRail:true}:{pin,direction:volts===null?'output':'input',volts,count,ma})},null,1)
  $('result').textContent=''
  rows()
 }
@@ -136,13 +151,13 @@ function travel(from,to){
 }
 $('undo').onclick=()=>travel(past,future)
 $('redo').onclick=()=>travel(future,past)
-$('detach').onclick=()=>{remember();d.loads[idx].pin=NaN;edit()}
+$('detach').onclick=()=>{remember();d.loads[idx].pin=NaN;if(d.loads[idx].bus)d.loads[idx].clock=NaN;edit()}
 document.addEventListener('keydown',e=>{
  if($('Studio').hidden||e.target.matches('input,select')||!(e.ctrlKey||e.metaKey))return
  const key=e.key.toLowerCase()
  if(['z','y'].includes(key)){e.preventDefault();$(key==='y'||e.shiftKey?'redo':'undo').click()}
 })
-const catalog=['Sonar echo','PIR sensor','Push button','Limit switch','Hall sensor','IR receiver','Light sensor','Tilt switch','Encoder A','Reed switch','Pulse sensor','Touch sensor','LED chain','Servo signal','Buzzer input','Relay input','PWM dimmer','Status LED']
+const catalog=['Sonar echo','PIR sensor','Push button','Limit switch','Hall sensor','IR receiver','Light sensor','Tilt switch','Encoder A','Reed switch','Pulse sensor','Touch sensor','LED chain','Servo signal','Buzzer input','Relay input','PWM dimmer','Status LED',...Object.keys(profiles)]
 const map=$('map')
 const view={x:0,y:0,w:760,h:430}
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v))
@@ -154,7 +169,7 @@ function insert(i,p){
  if(!catalog[i])return
  remember()
  idx=d.loads.length
- d.loads.push({name:catalog[i],count:1,ma:NaN,pin:NaN,volts:i>=12?null:NaN,...(p?{x:p.x-88,y:p.y-40}:nextSlot(d.loads.map(coords)))})
+ d.loads.push({...(i>=18?sensor(catalog[i]):{name:catalog[i],count:1,ma:NaN,pin:NaN,volts:i>=12?null:NaN}),...(p?{x:p.x-88,y:p.y-40}:nextSlot(d.loads.map(coords)))})
  edit()
  if(!p)fit(); $('map').scrollIntoView({block:'nearest'})
 }
@@ -163,7 +178,7 @@ function library(){
  catalog.forEach((name,i)=>{
  if(!name.toLowerCase().includes($('filter').value.trim().toLowerCase()))return
  const btn=document.createElement('button')
- btn.textContent=(i<12?'← ':'→ ')+name
+ btn.textContent=(i>=18?'I²C · ':i<12?'← ':'→ ')+name
  btn.draggable=true
  btn.ondragstart=e=>e.dataTransfer.setData('application/x-circuit',String(i))
  btn.onclick=()=>insert(i)
@@ -204,7 +219,7 @@ function route(x,y,u,v){
 }
 function renderCanvas(){
  $('undo').disabled=!past.length;$('redo').disabled=!future.length
- $('detach').disabled=!Number.isInteger(d.loads[idx].pin)
+ $('detach').disabled=!Number.isInteger(d.loads[idx].pin)&&!Number.isInteger(d.loads[idx].clock)
  $('hint').textContent='Drag a GPIO to a signal socket or back. Drag the grid to pan. Example pins only.'
  const active=d.loads[idx].pin
  const port=(x,y,attr,c)=>'<circle '+attr+' cx="'+x+'" cy="'+y+'" r="10" fill="#191628" stroke="'+c+'" stroke-width="4"/>'
@@ -214,6 +229,15 @@ function renderCanvas(){
  d.loads.forEach((l,i)=>{
  const {x,y}=coords(l,i),slot=pins.indexOf(l.pin)
  const c=i===idx?'#ff91b2':'#84e1d9'
+ if(l.bus){
+ const lines=[l.pin,l.clock].map((n,j)=>{
+ const k=pins.indexOf(n),dy=41+j*30,color=j?'#ffca75':c
+ if(k>=0)wires+='<path d="'+route(243,pinY(k),x,y+dy)+'" stroke="'+color+'" stroke-width="3" fill="none"/>'
+ return port(0,dy,'data-socket="'+i+'" data-role="'+(j?'clock':'pin')+'"',color)+'<text x="17" y="'+(dy+5)+'" fill="'+color+'">'+(j?'SCL':'SDA')+' · '+(k>=0?n:Number.isInteger(n)?'off map':'—')+'</text>'
+ }).join('')
+ blocks+='<g transform="translate('+x+' '+y+')" data-load="'+i+'"><rect width="182" height="92" rx="12" fill="#18394a" stroke="'+c+'" stroke-width="2"/><text class="name" x="16" y="21"></text><rect x="121" y="30" width="39" height="30" rx="4" fill="#111e28" stroke="#c6a06a"/><text x="120" y="80">'+(profiles[l.name]?.addresses.includes(l.addr)?l.addr:'?')+'</text>'+lines+'</g>'
+ return
+ }
  if(slot>=0)wires+='<path d="'+route(243,pinY(slot),x,y+43)+'" stroke="'+c+'" stroke-width="3" fill="none"/>'
  blocks+='<g transform="translate('+x+' '+y+')" data-load="'+i+'"><rect width="182" height="86" rx="12" fill="#2f2439" stroke="'+c+'" stroke-width="2"/><text x="19" y="25" font-size="16" class="name"></text><text x="19" y="49" fill="'+c+'">'+(l.volts===null?'OUT':'IN')+' · '+(slot>=0?'GPIO '+l.pin:Number.isInteger(l.pin)?'off map':'unwired')+'</text><text x="19" y="71" fill="#dbcbd5">'+fmt(l.count*l.ma)+' mA</text>'+port(0,43,'data-socket="'+i+'"',c)+'</g>'
  })
@@ -227,7 +251,7 @@ map.onpointerdown=e=>{
  map.setPointerCapture(e.pointerId)
  const g=gesture={id:e.pointerId,p,start:{...view},state:snapshot()}
  if(t.hasAttribute('data-pin'))g.pin=Number(t.dataset.pin)
- else if(t.hasAttribute('data-socket'))g.socket=Number(t.dataset.socket)
+ else if(t.hasAttribute('data-socket')){g.socket=Number(t.dataset.socket);g.role=t.dataset.role}
  else if(t.closest('[data-load]')){
  idx=g.load=Number(t.closest('[data-load]').dataset.load)
  g.origin=coords(d.loads[idx],idx)
@@ -256,7 +280,7 @@ map.onpointerup=e=>{
  const t=document.elementFromPoint(e.clientX,e.clientY)
  const pin=g.pin??Number(t?.dataset.pin),socket=g.socket??Number(t?.dataset.socket)
  if((g.pin!==undefined||g.socket!==undefined)&&pins.includes(pin)&&d.loads[socket]){
- remember(g.state);idx=socket;d.loads[idx].pin=pin
+ remember(g.state);idx=socket;d.loads[idx][(g.role??t?.dataset.role)==='clock'?'clock':'pin']=pin
  }else if(g.moved)remember(g.state)
  edit()
 }
@@ -264,9 +288,39 @@ map.onpointercancel=()=>{
  if(!gesture)return
  d=gesture.state.d;idx=gesture.state.idx;gesture=null;edit()
 }
+let draftParts=[]
+$('brief').oninput=()=>{$('apply').hidden=true;$('proposal').textContent=''}
+async function generate(ai){
+ const v=version,text=$('brief').value
+ $('apply').hidden=true
+ $('aiDraft').disabled=$('draft').disabled=true
+ $('proposal').textContent='Preparing draft…'
+ try{
+ let names=plan(text)
+ if(ai){
+ if(!$('models').value)throw Error('Open Tutor → Find models and select a local Ollama model first.')
+ const r=await local('chat',{model:$('models').value,stream:false,format:'json',messages:[{role:'system',content:'Return JSON {"parts":[]} with one string per requested sensor. Only BME280 and SHT31-D are supported. Use empty parts for unsupported requests.'},{role:'user',content:text}]})
+ names=JSON.parse(r.message.content).parts
+ }
+ if(v!==version||text!==$('brief').value)return
+ draftParts=propose(d,names)
+ $('proposal').textContent=draftParts.map(l=>l.name+' '+l.addr).join(' · ')+' — SDA '+draftParts[0].pin+', SCL '+draftParts[0].clock+'. Example pins only. Verify address selection, board compatibility and bus voltage.'
+ $('apply').hidden=false
+ }catch(e){$('proposal').textContent=ai&&!e.message.startsWith('Open Tutor')?'No valid AI proposal. Try Draft offline.':e.message}
+ finally{$('aiDraft').disabled=$('draft').disabled=false}
+}
+$('draft').onclick=()=>generate(false)
+$('aiDraft').onclick=()=>generate(true)
+$('apply').onclick=()=>{
+ remember();idx=d.loads.length
+ for(const part of draftParts)d.loads.push({...part,...nextSlot(d.loads.map(coords))})
+ $('architect').open=false;edit();fit()
+}
 library()
 edit()
 fit()
 go('Studio')
+
+
 
 

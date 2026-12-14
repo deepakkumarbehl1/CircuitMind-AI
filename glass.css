@@ -30,3 +30,4 @@ label{flex:1;min-width:90px}label input{width:100%;display:block;color:#321a26;f
 #hint{font-size:13px}
 button:disabled{opacity:.45;cursor:default;transform:none}
 @media(max-width:950px){#Studio article{grid-template-columns:1fr}}
+#architect{margin-bottom:12px;padding:15px 18px}#architect summary{font-weight:600;color:#702544}#brief{flex:1;min-width:180px}#source:not(:empty){margin-bottom:14px;line-height:2}
