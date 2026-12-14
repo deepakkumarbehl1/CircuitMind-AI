@@ -38,3 +38,10 @@ button:disabled{opacity:.45;cursor:default;transform:none}
 #library a{color:#692045;font-weight:600}#links:not(:empty),#partForm:not([hidden]){margin-top:12px}
 #partForm label{min-width:150px}#partForm select{display:block}
 #notice:not(:empty){margin-top:8px;font-weight:600}
+#online{margin:10px 0;padding:12px;background:#fff4;border-radius:16px}
+#online small{flex:1;min-width:180px}
+#lookupStatus:empty{display:none}
+#liveResults{max-height:310px;overflow:auto}
+#liveResults section{padding:10px;border-top:1px solid #fff8}
+#liveResults div{flex:1;min-width:165px;overflow-wrap:anywhere}
+#liveResults small{display:block}

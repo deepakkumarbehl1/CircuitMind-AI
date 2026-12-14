@@ -53,9 +53,40 @@ else{
  message.textContent='Saved locally · Unverified'
  }
  el('vendor').onchange=()=>library()
+ let pending
+ const live=el('liveResults'),status=el('lookupStatus'),lookup=el('lookup')
+ lookup.onclick=async()=>{
+ const query=el('filter').value.trim()
+ if(location.origin!=='http://127.0.0.1:4178'){
+ status.textContent='Run node server.js and open http://127.0.0.1:4178 for live discovery. Offline search remains available.'
+ return
+ }
+ const job=pending=new AbortController()
+ lookup.disabled=true;live.replaceChildren()
+ status.textContent='Looking for manufacturer documents, products and community references…'
+ try{
+ const response=await fetch('/discover',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({query}),signal:job.signal})
+ const data=await response.json()
+ if(job!==pending)return
+ if(data.error){status.textContent=data.error;return}
+ const summary=data.results.length?data.results.length+(data.results.length===1?' candidate':' candidates')+' · Verify the part and revision.':data.checked.length?'No candidates found in responding sources.':'No sources responded.'
+ status.textContent=[summary,data.checked.length?'Checked '+data.checked.join(', '):'',data.failed.length?'Unavailable: '+data.failed.join(', '):'',(data.cached?'Cached · ':'')+new Date(data.time).toLocaleTimeString()].filter(Boolean).join('  ')
+ for(const item of data.results){
+ if(!validLink(item.url))continue
+ const line=document.createElement('section'),title=document.createElement('div'),small=document.createElement('small')
+ title.textContent=item.name;small.textContent=item.kind;title.append(small)
+ line.append(title,link('Review ↗',item.url),action('Save reference',()=>openPart(item.name,item.url)))
+ live.append(line)
+ }
+ if(!data.results.length)live.append(action('Create unverified record',()=>openPart(query)))
+ }catch{if(job===pending)status.textContent='Online discovery unavailable. Retry or use the supplier links below.'}
+ finally{if(job===pending)lookup.disabled=false}
+ }
  el('size').textContent=index.length.toLocaleString('en-US')+' supplier links'
  window.discover=()=>{
  const q=el('filter').value.trim(),v=el('vendor').value,out=el('matches'),links=el('links')
+ pending?.abort();pending=null;live.replaceChildren();status.textContent=''
+ el('online').hidden=!q;lookup.disabled=q.length<2
  el('notice').textContent='';out.replaceChildren();links.replaceChildren()
  const row=(title,info,...controls)=>{
  const line=document.createElement('section'),label=document.createElement('div'),small=document.createElement('small')
@@ -75,7 +106,7 @@ else{
  }
  const hits=findParts(index,q,v)
  const label=document.createElement('p')
- label.textContent=hits.length?hits.length+' supplier links · Names inferred from URLs. Pinouts and stock unverified.':'No supplier matches. Try a shorter model number or save a missing part.'
+ label.textContent=hits.length?hits.length+' offline supplier links · Names inferred from URLs. Pinouts and stock unverified.':'No matches in the offline supplier index.'
  out.append(label)
  let pos=0
  function more(){

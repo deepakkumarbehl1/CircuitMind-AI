@@ -15,7 +15,10 @@
 <section><input type=search id=filter placeholder="Search ESP32 P4, RP2040, BME280…" aria-label="Find components" maxlength=120>
 <select id=vendor aria-label="Filter library"><option value="">All sources</option><option value="saved">My parts</option><option value="built">Canvas profiles</option><option>robocraze.com</option><option>quartzcomponents.com</option></select>
 <button id=custom>＋ Missing part</button></section>
-<div id=parts></div><div id=matches></div><section id=links></section>
+<div id=parts></div>
+<div id=online hidden><section><button class=primary id=lookup>Discover online ↗</button><small>Shares the search term with GitHub and matching chip vendors. Searches Adafruit too. No API key needed.</small></section>
+<p id=lookupStatus role=status></p><div id=liveResults></div></div>
+<div id=matches></div><section id=links></section>
 <form id=partForm hidden><h2>Unverified part</h2>
 <section><label>Exact part or variant<input id=partName required maxlength=150></label>
 <label>Datasheet or product URL (optional)<input id=partUrl type=url placeholder="https://…" maxlength=1500></label>
