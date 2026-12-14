@@ -24,7 +24,7 @@ function plan(text){
 const signalPins=l=>l.signals?l.signals.map(s=>s.pin):l.bus?[l.pin,l.clock]:[l.pin]
 function symbolPins(text,controller=false){
  const names=text.split(',').map(s=>s.trim().toUpperCase().replace(/^GPIO[ _]+/,'GPIO'))
- if(names.length>10||names.some(n=>!/^([A-Z][A-Z0-9_]{0,13})$/.test(n))||new Set(names).size!==names.length)throw Error('Enter 1–10 unique signal labels, using letters, digits and underscores.')
+ if(names.length>512||names.some(n=>!/^([A-Z][A-Z0-9_]{0,13})$/.test(n))||new Set(names).size!==names.length)throw Error('Enter 1–512 unique signal labels, using letters, digits and underscores.')
  if(names.some(n=>/^(?:VDD|VCC|GND|VSS|VIN|VOUT|AVDD|AGND|DGND|VBAT|NC|POWER|PVDD|DVDD)/.test(n)))throw Error('Supply, ground and NC pins cannot be assigned to GPIO sockets.')
  if(controller){
  if(names.some(n=>!/^GPIO\d+$/.test(n)))throw Error('Use GPIO numbers such as GPIO4, GPIO7 for a controller.')
@@ -137,7 +137,7 @@ function j1Map(c){
 if(typeof module!=='undefined')module.exports.j1Map=j1Map
 function parsePorts(text){
  const parts=text.split(',').map(x=>x.trim()),ports=parts.map(Number)
- if(ports.length>10||parts.some(x=>!/^\d{1,4}$/.test(x))||new Set(ports).size!==ports.length)throw Error('Use 1–10 unique GPIO numbers between 0 and 9999.')
+ if(ports.length>512||parts.some(x=>!/^\d{1,4}$/.test(x))||new Set(ports).size!==ports.length)throw Error('Use 1–512 unique GPIO numbers between 0 and 9999.')
  return ports
 }
 function makeCircuit(name,board,ports,study){
@@ -242,9 +242,57 @@ function planCorrections(project,i){
  if(after.issues.length>=before.issues.length)return {before,after:before,changes:[],candidate:null}
  return {before,after,changes,candidate}
 }
+// Version 1. Inputs are owner observations, never manufacturer verification.
+function walkRequirements(roots,max=512){
+ const found=new Map(),stack=new Set(),warnings=new Set()
+ function visit(node,depth){
+  if(stack.has(node.id)){warnings.add('Cycle at '+node.id);return}
+  if(depth>12){warnings.add('Depth limit reached');return}
+  if(found.has(node.id)){
+   if(found.get(node.id).state!==node.state)warnings.add('Conflicting evidence for '+node.id)
+   return
+  }
+  if(found.size>=max){warnings.add('Requirement limit reached');return}
+  const {children=[],...entry}=node
+  found.set(node.id,{...entry,requires:children.map(c=>c.id)})
+  stack.add(node.id)
+  for(const child of children)visit(child,depth+1)
+  stack.delete(node.id)
+ }
+ roots.forEach(n=>visit(n,0))
+ return {version:1,requirements:[...found.values()],warnings:[...warnings]}
+}
+function dependencies(c,audit,linked){
+ const roots=[]
+ const need=(id,state,detail,children=[])=>({id,state:state||'Unknown',detail,children})
+ const status=v=>v==='present'?'Reported present':v==='missing'?'Missing':'Unknown'
+ if(c.loads.length||linked)roots.push(need('reference',status(c.ground),'Check return paths for non-isolated signals. Review intentional isolation separately.'))
+ if(c.loads.length){
+ const excess=audit.issues.some(([k])=>k==='Over budget')
+ const upstream=need('upstream',null,'Check input range, available power and thermal limits against the selected converter.')
+ const supply=need('supply',excess?'Insufficient':null,'Verify the source including controller and peak loads.',c.converter==='present'?[upstream]:[])
+ roots.push(need('rail',excess?'Over budget':null,'Check shared 5 V capacity and voltage under load.',[supply]))
+ }
+ c.loads.forEach((l,i)=>{
+ const label=l.name+' #'+(i+1)
+ if(l.signals)roots.push(need('symbol-'+i,null,label+' needs direction, supply and pin evidence.'))
+ if(l.bus)roots.push(need('bus-'+i,status(l.pullups),label+' · Check combined pull-ups and bus voltage before adding parts.'))
+ if(l.motor==='present')roots.push(need('motor-'+i,positive(l.stall)?'Driver review':'Unknown',label+(positive(l.stall)?' · Compare '+l.stall+' mA stall with the documented driver limits.':' · Stall current unavailable. Driver compatibility unresolved.')))
+ if(!l.signals&&positive(l.volts)&&positive(c.limit)&&l.volts>c.limit){
+ roots.push(need('signal-'+i,'Incompatible',label+' · Review the modeled high at the receiver.',[
+ need('translation-'+i,'Required',l.bus?'Verify bidirectional translation or change the bus voltage.':'Review level translation or a compatible signal source.',[
+ need('translator-supply-'+i,null,'If using a powered translator, check its supply domains and input thresholds.')])]))
+ }
+ })
+ return walkRequirements(roots)
+}
+if(typeof module!=='undefined')Object.assign(module.exports,{dependencies,walkRequirements})
 function reportFor(project){
  return {scope:'GPIO allocation, high-level overvoltage comparisons and partial 5 V estimates. No physical verification or safety certification.',project,
- audits:project.circuits.map((c,i)=>({circuit:c.name,j1:j1Map(c),...verifyCircuit(project,i)}))}
+ audits:project.circuits.map((c,i)=>{
+ const result=verifyCircuit(project,i)
+ return {circuit:c.name,j1:j1Map(c),...result,scan:dependencies(c,result,reservations(project,i).length)}
+ })}
 }
 if(typeof module!=='undefined')Object.assign(module.exports,{verifyCircuit,planCorrections})
 const encodeWorkspace=value=>JSON.stringify(value,(key,v)=>Number.isNaN(v)?{unknownNumber:true}:v)

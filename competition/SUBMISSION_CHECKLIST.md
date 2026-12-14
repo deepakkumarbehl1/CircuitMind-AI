@@ -1,0 +1,1 @@
+Confirm attendance, date, eligibility, original work, permissions for supplier data and assets, clean public repository, reproducible installation, release URL, demo, evidence and final form. No submission made.

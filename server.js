@@ -2,12 +2,19 @@ const http=require('node:http'),fs=require('node:fs')
 const files=new Map([['/','index.html'],['/glass.css','glass.css'],['/engine.js','engine.js'],['/studio.js','studio.js']])
 const host='127.0.0.1:4178'
 const {makeLookup,documents}=require('./lookup')
+const {compile}=require('./compiler')
+files.set('/firmware.js','firmware.js')
+files.set('/account.js','account.js')
+files.set('/editor.js','editor.js')
 for(const asset of ['pdf.min.mjs','pdf.worker.min.mjs','sheets.js','evelta.js'])files.set('/'+asset,asset)
 files.set('/suppliers.js','suppliers.js')
 files.set('/discovery.js','discovery.js')
-function createServer(key=process.env.OPENROUTER_API_KEY,request=fetch){
+function createServer(key=process.env.OPENROUTER_API_KEY,request=fetch,guard=require('./access')()){
  const lookup=makeLookup(request)
  return http.createServer(async(req,res)=>{
+ res.setHeader?.('Content-Security-Policy',"default-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self' http://localhost:11434; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'; img-src 'self' data: blob:")
+ res.setHeader?.('Referrer-Policy','no-referrer')
+ res.setHeader?.('X-Content-Type-Options','nosniff')
  const send=(status,obj)=>{res.writeHead(status,{'Content-Type':'application/json','Cache-Control':'no-store'});res.end(JSON.stringify(obj))}
  if(req.headers.host!==host)return send(403,{})
  const file=files.get(req.url)
@@ -15,8 +22,24 @@ function createServer(key=process.env.OPENROUTER_API_KEY,request=fetch){
  res.writeHead(200,{'Content-Type':file.endsWith('css')?'text/css':file.endsWith('js')?'text/javascript':'text/html; charset=utf-8','X-Content-Type-Options':'nosniff'})
  return res.end(fs.readFileSync(__dirname+'/'+file))
  }
- if(!['/quota','/explain','/discover','/datasheet'].includes(req.url))return send(404,{})
+ if(!['/session','/login','/register','/logout','/compile','/quota','/explain','/discover','/datasheet'].includes(req.url))return send(404,{})
  if(req.method!=='POST'||req.headers.origin!=='http://'+host||req.headers['content-type']!=='application/json')return send(403,{})
+ try{if(await guard(req,res,send)!==true)return}catch{return send(500,{error:'Local access unavailable.'})}
+ if(req.url==='/compile'){
+  try{
+   const chunks=[]
+   let size=0
+   for await(const chunk of req){size+=chunk.length;if(size>130000)return send(413,{error:'Sketch too large.'});chunks.push(chunk)}
+   let generated
+   try{
+    const {circuit,links,code}=JSON.parse(Buffer.concat(chunks).toString())
+    if(!Array.isArray(links)||links.length>512||!Array.isArray(circuit.loads)||circuit.loads.length>500||!Array.isArray(circuit.ports)||circuit.ports.length>512)throw Error()
+    generated=require('./firmware').generateSketch(circuit,links)
+    if(!generated.target||!generated.code||generated.code!==code)throw Error()
+   }catch{return send(400,{error:'Only unchanged generated sketches can be built locally.'})}
+   return send(200,await compile(generated))
+  }catch{return send(500,{error:'Build unavailable. Check the local Arduino CLI and project directory.'})}
+ }
  if(req.url==='/datasheet'){
   try{
    let raw=''
@@ -55,7 +78,8 @@ function createServer(key=process.env.OPENROUTER_API_KEY,request=fetch){
  const headers={Authorization:'Bearer '+key,'Content-Type':'application/json'}
  const options={headers,redirect:'error',signal:AbortSignal.timeout(40000)}
  if(!quota){
- const {summary}=JSON.parse(raw)
+ let summary
+ try{summary=JSON.parse(raw).summary}catch{return send(400,{})}
  if(typeof summary!=='string'||!summary.trim())return send(400,{})
  options.method='POST'
  options.body=JSON.stringify({model:'openrouter/free',provider:{data_collection:'deny'},max_tokens:650,messages:[

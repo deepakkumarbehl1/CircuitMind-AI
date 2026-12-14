@@ -1,0 +1,1 @@
+Run node server.js, choose a new V4 rover sample and scan. Show the modeled high, rail overload and conflicting pin. Preview a correction, apply and undo. Select an Uno circuit and draft BME280 and SHT31-D using 18 and 19. Inspect generated code and export. Local compilation requires owner access and libraries. No hardware steps.

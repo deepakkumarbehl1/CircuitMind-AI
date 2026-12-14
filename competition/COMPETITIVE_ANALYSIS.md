@@ -1,0 +1,3 @@
+# Benchmark candidates
+[Flux](https://docs.flux.ai/flux/reference/design-verification) and [Cadstrom](https://www.cadstrom.io/) document design review. [Cirkit Designer](https://docs.cirkitdesigner.com/getting-started/simulating-your-circuit) documents simulation. [Circuit Mind](https://www.circuitmind.io/platform) markets electronics design automation under a similar name. [Soldr](https://soldr.ai/ai-electronics-project-designer) describes project and parts list generation. These vendor descriptions support no ranking. Review project naming before release.
+Compare the same two-controller fixture for documented evidence, propagation of unknowns and correction reversibility. No competing product was benchmarked here.

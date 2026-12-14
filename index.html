@@ -1,9 +1,12 @@
 <!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>CircuitMind AI</title><link rel=stylesheet href=glass.css>
 <body><div id=splash><strong>⌘</strong>CircuitMind AI</div>
 <main><nav id=nav aria-label="Workspace"></nav>
-<header><strong>CircuitMind AI</strong><small id=status></small><select id=projectPick aria-label="Active project"></select><button id=newProject>＋ Project</button><button id=exportBtn>Export project ↓</button></header>
+<header><strong>CircuitMind AI</strong><small id=status></small><select id=projectPick aria-label="Active project"></select><button id=newProject>＋ Project</button><button id=exportBtn>Export project ↓</button><button id=account hidden>Sign in</button></header>
+<dialog id=ownerDialog aria-labelledby=ownerHeading><form id=ownerForm><h2 id=ownerHeading>Local owner access</h2><p>Unlock cloud AI and local compilation for one hour. The first password sets up this server. Browser projects remain visible to guests.</p><label>Password (12–128 characters)<input id=passphrase type=password required minlength=12 maxlength=128 autofocus></label><p id=accountError role=alert></p><button type=button id=cancelOwner>Cancel</button> <button class=primary id=ownerSubmit>Sign in</button></form></dialog>
 <section><div><h1 id=title>Overview</h1><small id=breadcrumb></small></div><button id=add class=primary>＋ Components</button></section>
 <section id=circuits><div id=circuitTabs></div><button id=newCircuit>＋ Circuit</button><button id=settings>Settings</button></section>
+<button id=scanProject class=primary>Scan Entire Project</button>
+<dialog id=scanDialog aria-labelledby=scanHeading><h2 id=scanHeading>Engineering review</h2><p id=scanSummary></p><div id=scanDetails></div><form method=dialog><button>Close</button></form></dialog>
 <details id=system class=card><summary id=systemTitle>System connections</summary>
 <p>Model one UART direction per link. Set the sender’s output high and receiver’s input limit under Power. Common ground, logic thresholds and UART capability require separate verification.</p>
 <form id=linkForm><section><label>From<select id=sender required></select></label><label>TX GPIO<select id=tx></select></label><span>→</span><label>To<select id=receiver required></select></label><label>RX GPIO<select id=rx></select></label><button class=primary id=connect>Add link</button></section></form>
@@ -14,8 +17,8 @@
 <label>Circuit name<input id=circuitName required maxlength=48></label>
 <label>Controller or processor<select id=boardChoice></select></label>
 <label id=customLabel>Custom model<input id=customName maxlength=42></label>
-<label>Canvas GPIO numbers<input id=pinList required maxlength=90></label>
-<small>Enter 1–10 distinct numbers separated by commas. These are illustrative ports. Confirm your board revision, electrical limits and reserved pins. Changing ports keeps existing assignments visible in the audit.</small>
+<label>Canvas GPIO numbers<input id=pinList required maxlength=3072></label>
+<small>Enter 1–512 distinct numbers separated by commas. These are illustrative ports. Confirm your board revision, electrical limits and reserved pins. Changing ports keeps existing assignments visible in the audit.</small>
 <p role=alert id=formError></p><section><button type=button id=dismiss>Cancel</button><button class=primary id=submitProject>Save</button></section></form></dialog>
 <div class=view id=Overview>
 <div class=grid><div class=card><section><h2>Rail usage</h2><button data-go=Power>Details ↗</button></section><div class=row><div id=ring><strong id=percent></strong></div><div id=legend></div></div></div>
@@ -36,7 +39,7 @@
 <dialog id=symbolEditor><form id=symbolForm><h2>Review symbol</h2>
 <label>Part and revision<input required maxlength=100 id=symbolName></label>
 <label>Use as<select id=symbolRole><option value=part>Peripheral · dedicated signals</option><option value=board>Controller · new circuit</option></select></label>
-<p id=detected></p><label>Signal names, separated by commas<input required id=signalNames maxlength=170 placeholder="TX, RX, EN"></label>
+<p id=detected></p><label>Signal names, separated by commas<input required id=signalNames maxlength=8192 placeholder="TX, RX, EN"></label>
 <div id=symbolPreview></div>
 <small>Use up to ten signal pins. Confirm every label against the package pin table. Edited labels are provisional. Power pins and shared buses are outside this symbol.</small>
 <p role=alert id=symbolError></p><section><button type=button id=cancelSymbol>Cancel</button><button class=primary id=addSymbol>Add to canvas</button></section>
@@ -71,8 +74,16 @@
 <div class=view id=Power hidden><div class=card><h2>Shared 5 V rail</h2><section id=rail></section><p id=power></p><meter id=gauge></meter><div id=breakdown></div><p>Listed loads only. Controller, losses and transients excluded.</p><button data-go=Studio>Edit loads ↗</button></div></div>
 <div class=view id=Tutor hidden><article><div class=card><h2>Free cloud tutor</h2><p>OpenRouter selects an available free model. Send only the preview below to OpenRouter and its provider. Check AI advice independently.</p><details><summary>Setup & privacy</summary><p>Run Start-Cloud.ps1 with your own <a href="https://openrouter.ai/keys" target=_blank rel=noopener>OpenRouter key</a> and open http://127.0.0.1:4178. No paid fallback. Quota checks send no circuit data.</p></details><pre id=preview></pre><button id=quota>Check quota</button> <button class=primary id=cloud>Send & explain</button><p id=result role=status></p></div>
 <div class=card><h2>Local tutor</h2><p>Run Ollama with a downloaded local model to explain findings on your computer.</p><button id=scan>Find models</button> <select hidden id=models aria-label="Ollama model"></select> <button hidden id=ask>Explain</button><p id=reply></p><hr><h2>Offline calculations</h2><div id=math></div></div></article></div>
+<div class=view id=Firmware hidden>
+<article><div class=card>
+<section><strong>CircuitMind.ino</strong><button id=regenerate>Regenerate</button><button id=downloadCode>Download .ino</button><button id=compileCode class=primary>Compile</button></section>
+<p id=codeState role=status></p>
+<div id=editor><pre id=lineNumbers aria-hidden=true></pre><textarea spellcheck=false wrap=off id=sketch aria-label="Arduino sketch" placeholder="Resolve the listed issues to generate firmware."></textarea></div>
+<section><small id=cursor></small><small>Arduino C++ · 115200 baud</small></section>
+<h2>Build output</h2><pre id=buildOutput role=status></pre></div>
+<aside class=card><h2>Build target</h2><p id=targetName></p><h2>Libraries</h2><p id=dependencies></p><h2>Generation checks</h2><div id=codeWarnings></div><button data-go=Studio>Review wiring ↗</button><p>Compilation checks the sketch for the selected board. It does not upload firmware or validate electrical safety.</p></aside></article></div>
 <footer>Educational estimates · Verify ratings and pin capabilities against datasheets before connecting hardware.</footer></main>
-<script src=engine.js></script><script src=suppliers.js></script><script src=evelta.js></script><script src=sheets.js></script><script src=discovery.js></script><script src=studio.js></script></body></html>
+<script src=engine.js></script><script src=suppliers.js></script><script src=evelta.js></script><script src=sheets.js></script><script src=discovery.js></script><script src=firmware.js></script><script src=studio.js></script><script src=editor.js></script><script src=account.js></script></body></html>
 
 
 

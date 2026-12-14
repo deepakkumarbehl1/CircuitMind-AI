@@ -1,0 +1,1 @@
+Owner-directed V4 workflow with Codex-assisted development. Vendored PDF.js has a separate license. See SKILL_REGISTRY.md for external reference sources. Supplier content rights and naming clearance remain unverified.

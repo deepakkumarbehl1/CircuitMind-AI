@@ -1,0 +1,2 @@
+# Current data
+A project has circuits, active index current and directed links with from, to, tx, rx. Each circuit owns board, name, ports, loads and optional ground and converter observations. Loads use pin, signals or bus with clock and addr. Optional motor, stall (mA) and pullups are user reports. Unknown numbers round-trip via encodeWorkspace. Dependency reports are version 1, scoped by circuit. Physical identities, revision locking and authoritative evidence remain open.

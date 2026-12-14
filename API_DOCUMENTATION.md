@@ -1,0 +1,2 @@
+# Loopback API
+POST JSON with same origin on 127.0.0.1:4178. Limits per process per route per minute. 429 indicates exhaustion. /register (3) and /login (5) take password. /logout and /session (30) use cookies. /compile (3) requires circuit, links and matching code. /quota (10) and /explain (6, summary) require configured OpenRouter. These last three require an owner session. Guest /discover (20, query) and /datasheet (6, part) use controlled upstream sources. PDF success returns binary. Other responses use JSON.

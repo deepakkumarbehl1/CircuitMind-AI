@@ -106,9 +106,11 @@ else{
  const lib=await import('./pdf.min.mjs')
  lib.GlobalWorkerOptions.workerSrc='./pdf.worker.min.mjs'
  const local=item instanceof File
+ if(local&&(!/\.pdf$/i.test(item.name)||(item.type&&item.type!=='application/pdf')))throw Error('Please use a PDF file.')
  const file=local?item:await fetch('/datasheet',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({part:item.name})})
  if(!local&&!file.ok)throw Error('Could not retrieve this PDF. Try choosing a local copy under 25 MB.')
  const data=await file.arrayBuffer()
+ if(data.byteLength>25*1024*1024||new TextDecoder().decode(data.slice(0,5))!=='%PDF-')throw Error('Please use a valid PDF under 25 MB.')
  if(id!==token)return
  const doc=await lib.getDocument({data,isEvalSupported:false,stopAtErrors:false}).promise
  if(id!==token){doc.destroy();return}
@@ -124,7 +126,7 @@ else{
  }
  status.textContent=source.file+' · '+end+' of '+doc.numPages+' pages scanned. '+(rows.length?'Select evidence to save.':'No matching text. Scanned images need OCR.')
  show()
- }catch(e){if(id===token)status.textContent=e.message.startsWith('Run node')||e.message.startsWith('Please use')||e.message.startsWith('Could not retrieve')?e.message:'PDF could not be read. Check that the file is valid and unlocked. '+e.message.slice(0,100)}
+ }catch(e){if(id===token)status.textContent=e.message.startsWith('Run node')||e.message.startsWith('Please use')||e.message.startsWith('Could not retrieve')?e.message:'PDF could not be read. Check that the file is valid and unlocked.'}
  }
  ui('closeSheet').onclick=()=>{reset();ui('pdfFile').value=''}
  ui('pdfFile').onchange=e=>{const f=e.target.files[0];if(f)readSheet(f);e.target.value=''}
@@ -151,8 +153,8 @@ else{
  function suggest(){
  const board=ui('symbolRole').value==='board'
  const names=suggestedPins(draft.rows).filter(n=>!board||/^GPIO\d+$/.test(n))
- ui('detected').textContent=names.length?names.length+' candidate labels from selected lines. '+(names.length>10?'Showing the first ten.':''):'No matching signal labels found. Enter them manually after review.'
- ui('signalNames').value=names.slice(0,10).join(', ')
+ ui('detected').textContent=names.length?names.length+' candidate labels from selected lines. '+(names.length>512?'Showing the first 512.':''):'No matching signal labels found. Enter them manually after review.'
+ ui('signalNames').value=names.slice(0,512).join(', ')
  previewSymbol()
  }
  ui('symbolRole').onchange=suggest

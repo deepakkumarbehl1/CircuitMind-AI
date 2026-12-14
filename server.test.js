@@ -1,7 +1,7 @@
 const test=require('node:test'),assert=require('node:assert/strict')
 const server=require('./server')
 async function call(url,request,origin='http://127.0.0.1:4178'){
- const handler=server('fake',request).listeners('request')[0]
+ const handler=server('fake',request,()=>true).listeners('request')[0]
  const req=Object.assign([JSON.stringify({summary:'test'})],{url,method:'POST',headers:{host:'127.0.0.1:4178',origin,'content-type':'application/json'}})
  let code,data
  await handler(req,{writeHead(n){code=n},end(body){data=JSON.parse(body)}})

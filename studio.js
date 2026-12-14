@@ -36,6 +36,14 @@ function field(parent,obj,key,title){
  input.oninput=()=>{remember();obj[key]=input.valueAsNumber;draw()}
  label.append(input);$(parent).append(label)
 }
+function observation(parent,obj,key,title,yes,no){
+ const label=document.createElement('label'),select=document.createElement('select')
+ label.textContent=title
+ for(const [value,text] of [['','Unknown'],['present',yes],['missing',no]])select.add(new Option(text,value))
+ select.value=obj[key]||''
+ select.onchange=()=>{remember();obj[key]=select.value;edit()}
+ label.append(select);$(parent).append(label)
+}
 function edit(){
  $('pick').replaceChildren(...d.loads.map((l,i)=>new Option(l.name+' #'+(i+1),i)))
  $('pick').selectedIndex=idx
@@ -67,6 +75,13 @@ function edit(){
  if(l.volts!==null)field('fields',l,'volts','Signal in (V)')
  else field('fields',l,'inputLimit','Receiver max (V)')
  field('fields',l,'count','Units');field('fields',l,'ma','mA per unit')
+ }
+ observation('rail',d,'ground','Non-isolated signal returns','All confirmed by user','Missing reference')
+ observation('rail',d,'converter','Rail uses converter','Yes','No')
+ if(l?.bus)observation('fields',l,'pullups','Suitable bus pull-ups','Present','Missing')
+ if(l&&!l.bus&&!l.signals){
+ observation('fields',l,'motor','Motor subsystem','Yes','No')
+ if(l.motor==='present')field('fields',l,'stall','Stall current (mA)')
  }
  field('rail',d,'limit','GPIO input limit (V)');field('rail',d,'budget','Rail capacity (mA)')
  field('rail',d,'outputHigh','Controller output high (V)')
@@ -129,13 +144,15 @@ $('ask').onclick=async()=>{
 
 const icons={Overview:'M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z',Studio:'M5 5h14v14H5z M9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3M19 9h3m-3 6h3M9 9h6v6H9z',Power:'M14 2L4 14h7l-1 8 10-12h-7z',Tutor:'M12 2Q12 12 22 12Q12 12 12 22Q12 12 2 12Q12 12 12 2Z',Issues:'M12 3L2 21h20z M12 9v5m0 2v1',Pins:'M3 6h18M3 12h18M3 18h18M7 3v6m9 0v6m-7 0v6'}
 const icon=k=>'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="'+icons[k]+'"/></svg>'
-const pages=['Overview','Studio','Power','Tutor']
+icons.Firmware='M8 6L2 12L8 18M16 6L22 12L16 18M14 3L10 21'
+const pages=['Overview','Studio','Firmware','Power','Tutor']
 $('nav').innerHTML='<strong>⌘</strong>'+pages.map(k=>'<button aria-label="'+k+'" data-go="'+k+'">'+icon(k)+'<span>'+k+'</span></button>').join('')
 function go(k){
  if(!pages.includes(k))k='Overview'
  for(const page of pages)$(page).hidden=k!==page
  for(const btn of $('nav').querySelectorAll('button'))btn.classList.toggle('active',btn.dataset.go===k)
  $('title').textContent=k==='Studio'?'Circuit Studio':k==='Tutor'?'AI tutor':k
+ if(k==='Firmware'){openEditor();$('title').textContent='Firmware Studio'}
  document.title='CircuitMind AI · '+k
  window.scrollTo(0,0)
 }
@@ -266,14 +283,14 @@ function addReviewedSymbol(evidence,names,board){
 function fit(){
  const points=d.loads.map(coords)
  const x=Math.min(0,...points.map(p=>p.x-25)),y=Math.min(0,...points.map(p=>p.y-25))
- const w=Math.max(760,...points.map(p=>p.x+210))-x,h=Math.max(430,...points.map(p=>p.y+p.height+23))-y
+ const w=Math.max(760,...points.map(p=>p.x+210))-x,h=Math.max(430,130+d.ports.length*30,...points.map(p=>p.y+p.height+23))-y
  const scale=Math.max(w/760,h/430)
  Object.assign(view,{x,y,w:760*scale,h:430*scale})
  renderCanvas()
 }
 $('fit').onclick=fit
 function zoom(f){
- if(view.w*f<260||view.w*f>16000)return
+ if(view.w*f<260||view.w*f>40000)return
  view.x+=view.w*(1-f)/2;view.y+=view.h*(1-f)/2;view.w*=f;view.h*=f
  renderCanvas()
 }
@@ -293,7 +310,7 @@ function renderCanvas(){
  $('hint').textContent='Drag a GPIO to a signal socket or back. Drag the grid to pan. Example pins only.'
  const active=d.loads[idx]?signalPins(d.loads[idx]):[]
  const port=(x,y,attr,c)=>'<circle '+attr+' cx="'+x+'" cy="'+y+'" r="10" fill="#191628" stroke="'+c+'" stroke-width="4"/>'
- const board='<rect x="35" y="22" width="208" height="388" rx="16" fill="#16383b" stroke="#4f938c" stroke-width="2"/><text x="56" y="54" font-size="16" id="boardText"></text><rect x="56" y="84" width="92" height="125" rx="6" fill="#b4c2bf"/><path d="M66 122V98h12v18h12V98h12v18h12V98h12v24" stroke="#58605e" stroke-width="4" fill="none"/><text x="71" y="172" fill="#354642">CONTROL</text><rect x="73" y="241" width="54" height="54" rx="5" fill="#101a22"/><rect x="77" y="363" width="58" height="46" rx="6" fill="#acbabe"/>'+
+ const board='<rect x="35" y="22" width="208" height="'+Math.max(388,80+30*pins.length)+'" rx="16" fill="#16383b" stroke="#4f938c" stroke-width="2"/><text x="56" y="54" font-size="16" id="boardText"></text><rect x="56" y="84" width="92" height="125" rx="6" fill="#b4c2bf"/><path d="M66 122V98h12v18h12V98h12v18h12V98h12v24" stroke="#58605e" stroke-width="4" fill="none"/><text x="71" y="172" fill="#354642">CONTROL</text><rect x="73" y="241" width="54" height="54" rx="5" fill="#101a22"/><rect x="77" y="363" width="58" height="46" rx="6" fill="#acbabe"/>'+
  pins.map((n,i)=>'<rect x="166" y="'+(pinY(i)-6)+'" width="9" height="12" fill="#eac47a"/><text x="209" y="'+(pinY(i)+5)+'" text-anchor="end">'+n+'</text>'+port(243,pinY(i),'data-pin="'+n+'"',active.includes(n)?'#ff91b2':'#93e8db')).join('')
  let wires='',blocks=''
  d.loads.forEach((l,i)=>{
@@ -431,7 +448,7 @@ $('dismiss').onclick=()=>$('manager').close()
 $('boardChoice').onchange=()=>{
  const model=$('boardChoice').value
  $('customLabel').hidden=model!=='Custom'
- $('pinList').value=(model===evBoard||model==='ESP32-P4'?[2,3,4,5,6,8,20,21,22,23]:standardPorts).join(', ')
+ $('pinList').value=(model===evBoard||model==='ESP32-P4'?[2,3,4,5,6,8,20,21,22,23]:model==='Arduino Uno'?[18,19,2,3,4,5,6,7,8,9]:model.startsWith('RP')?[4,5,8,9,12,13,16,17,20,21]:standardPorts).join(', ')
 }
 $('starter').onchange=()=>{
  const sample=$('starter').value==='demo'
@@ -548,3 +565,21 @@ library()
 edit()
 fit()
 go('Studio')
+
+$('scanProject').onclick=()=>{
+ const report=reportFor(project)
+ $('scanDetails').replaceChildren()
+ let count=0
+ report.audits.forEach(({circuit,issues,scan,checks},i)=>{
+  const button=document.createElement('button')
+  button.textContent=circuit+' · '+checks.length+' checks · '+issues.length+' findings ↗'
+  button.onclick=()=>{$('scanDialog').close();selectCircuit(i);go('Studio')}
+  $('scanDetails').append(button)
+  for(const [kind,text] of issues)reviewLine('scanDetails',kind,text)
+  for(const item of scan.requirements)reviewLine('scanDetails',item.state+' · '+item.id,item.detail)
+  for(const warning of scan.warnings)reviewLine('scanDetails','Incomplete',warning)
+  count+=scan.requirements.length
+ })
+ $('scanSummary').textContent=report.audits.length+' circuits reviewed · '+count+' dependency checks. Ratings and return paths are user inputs. Battery protection, transients and actual wiring remain unverified.'
+ $('scanDialog').showModal()
+}
