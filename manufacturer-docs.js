@@ -24,7 +24,7 @@ async function retrieve(url,{fetchImpl=globalThis.fetch,timeoutMs=15000,maxBytes
  if(cache.has(key))return {...cache.get(key),cached:true}
  const dir=cacheDir||process.env.CIRCUITMIND_DOC_CACHE||path.join('.build','datasheets')
  const diskKey=crypto.createHash('sha256').update(key).digest('hex'),pdfPath=path.join(dir,diskKey+'.pdf'),metaPath=path.join(dir,diskKey+'.json')
- try{const meta=JSON.parse(fs.readFileSync(metaPath,'utf8'));const bytes=fs.readFileSync(pdfPath);if(meta.url===key&&bytes.length<=maxBytes&&bytes.subarray(0,5).toString('ascii')==='%PDF-'){const hit={bytes,hash:meta.hash,url:key,contentType:meta.contentType||'application/pdf'};cache.set(key,hit);return {...hit,cached:true}}}catch{}
+ try{const meta=JSON.parse(fs.readFileSync(metaPath,'utf8'));const bytes=fs.readFileSync(pdfPath);if(meta.url===key&&bytes.length<=maxBytes&&bytes.subarray(0,5).toString('ascii')==='%PDF-'){const hit={bytes,hash:meta.hash,url:key,contentType:meta.contentType||'application/pdf',revision:meta.revision||null};cache.set(key,hit);return {...hit,cached:true}}}catch{}
  let res,lastError
  for(let attempt=0;attempt<2;attempt++){
   try{const signal=AbortSignal.timeout(timeoutMs);res=await fetchImpl(key,{redirect:'manual',signal,headers:{'User-Agent':'CircuitMind-Documentation/1.0','Accept':'application/pdf'}});break}catch(e){lastError=e;if(attempt===1)throw e}
@@ -43,11 +43,12 @@ async function retrieve(url,{fetchImpl=globalThis.fetch,timeoutMs=15000,maxBytes
  const bytes=Buffer.concat(chunks)
  if(bytes.length<5||bytes.subarray(0,5).toString('ascii')!=='%PDF-')throw Error('Documentation is not a valid PDF.')
  const hash=crypto.createHash('sha256').update(bytes).digest('hex'),duplicate=hashCache.get(hash)
- const result={bytes,hash,url:key,contentType:type||'application/pdf',duplicateOf:duplicate&&duplicate!==key?duplicate:null}
+ const result={bytes,hash,url:key,contentType:type||'application/pdf',revision:res.headers.get('etag')||res.headers.get('last-modified')||null,duplicateOf:duplicate&&duplicate!==key?duplicate:null}
  hashCache.set(hash,key)
- try{fs.mkdirSync(dir,{recursive:true});const tmp=pdfPath+'.tmp-'+process.pid;fs.writeFileSync(tmp,bytes,{flag:'wx'});fs.renameSync(tmp,pdfPath);fs.writeFileSync(metaPath,JSON.stringify({url:key,hash:result.hash,contentType:result.contentType}),{encoding:'utf8'});trimDisk(dir)}catch{}
+ try{fs.mkdirSync(dir,{recursive:true});const tmp=pdfPath+'.tmp-'+process.pid;fs.writeFileSync(tmp,bytes,{flag:'wx'});fs.renameSync(tmp,pdfPath);fs.writeFileSync(metaPath,JSON.stringify({url:key,hash:result.hash,contentType:result.contentType,revision:result.revision}),{encoding:'utf8'});trimDisk(dir)}catch{}
  cache.set(key,result)
  return {...result,cached:false}
 }
 function clearCache(){cache.clear();hashCache.clear()}
 module.exports={MAX,privateHost,validateUrl,documentIdentityMatches,retrieve,clearCache}
+
