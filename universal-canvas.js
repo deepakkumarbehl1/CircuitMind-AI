@@ -5,10 +5,11 @@
     const library = document.getElementById('library')
     const panel = document.createElement('div')
     panel.id = 'universalCanvasPanel'
-    panel.innerHTML = '<div class="universal-toolbar"><b>Universal component preview</b><span id="universalSelection">Choose an exact variant</span></div><div id="universalPreview" role="img" aria-label="Selected component preview"></div><div id="universalPins"></div>'
+    panel.innerHTML = '<div class="universal-toolbar"><b>Physical component canvas</b><span id="universalSelection">Choose an exact variant</span></div><div id="universalPreview" role="img" aria-label="Selected component preview"></div><button type="button" id="placeUniversal">Place on circuit canvas</button><div id="universalPins"></div><div id="universalStage" aria-label="Placed physical components"></div>'
     library.append(panel)
     const preview = panel.querySelector('#universalPreview'), pins = panel.querySelector('#universalPins'), selection = panel.querySelector('#universalSelection')
     let selected = null
+    const placed = []
     const escape = value => String(value).replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char])
     function draw(def) {
       selected = def
@@ -21,10 +22,26 @@
       }).join('')
       const image = def.physical.asset ? '<image href="' + escape(def.physical.asset) + '" x="' + (width * .2) + '" y="24" width="' + (width * .6) + '" height="' + (height - 30) + '" preserveAspectRatio="xMidYMid meet"></image>' : ''
       preview.innerHTML = '<svg viewBox="0 0 ' + width + ' ' + height + '" role="img" aria-label="' + escape(def.identity.variant) + '"><rect x="2" y="2" width="' + (width - 4) + '" height="' + (height - 4) + '" rx="12" fill="#1c3544" stroke="#6ad4c7" stroke-width="2"></rect><text x="' + (width / 2) + '" y="16" text-anchor="middle" fill="#ffffff" font-size="11">' + escape(def.identity.variant) + '</text>' + image + points + '</svg>'
-      selection.textContent = def.identity.variant + ' · ' + def.pins.length + ' pins loaded automatically'
+      selection.textContent = def.identity.variant + ' · ' + def.pins.length + ' pins loaded automatically · ' + (def.evidence.status === 'illustrative-generated' ? 'illustrative asset' : 'source-backed')
       pins.replaceChildren()
       def.pins.forEach(pin => { const item = document.createElement('span'); item.className = 'universal-pin-row'; item.textContent = pin.label + ' · ' + pin.kind + (pin.reserved ? ' · reserved' : ''); pins.append(item) })
     }
+    function renderStage() {
+      const stage = panel.querySelector('#universalStage'); stage.replaceChildren()
+      if (!placed.length) { stage.textContent = 'Placed components appear here with their physical pin labels.'; return }
+      const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); svg.setAttribute('viewBox', '0 0 760 360'); svg.setAttribute('role', 'img'); svg.classList.add('physical-stage')
+      placed.forEach((def, index) => {
+        const x = 24 + (index % 3) * 245, y = 24 + Math.floor(index / 3) * 170, width = Math.min(210, def.physical.width || 210), height = Math.min(140, def.physical.height || 140)
+        const group = document.createElementNS('http://www.w3.org/2000/svg', 'g'); group.setAttribute('transform', 'translate(' + x + ' ' + y + ')')
+        const image = document.createElementNS('http://www.w3.org/2000/svg', 'image'); if (def.physical.asset) image.setAttribute('href', def.physical.asset); image.setAttribute('x', width * .18); image.setAttribute('y', 20); image.setAttribute('width', width * .64); image.setAttribute('height', height - 22); image.setAttribute('preserveAspectRatio', 'xMidYMid meet'); group.append(image)
+        const rect = document.createElementNS('http://www.w3.org/2000/svg', 'rect'); rect.setAttribute('width', width); rect.setAttribute('height', height); rect.setAttribute('rx', 10); rect.setAttribute('fill', 'transparent'); rect.setAttribute('stroke', '#68d7c8'); group.append(rect)
+        const title = document.createElementNS('http://www.w3.org/2000/svg', 'text'); title.textContent = def.identity.variant; title.setAttribute('x', width / 2); title.setAttribute('y', 13); title.setAttribute('text-anchor', 'middle'); title.setAttribute('fill', '#fff'); title.setAttribute('font-size', '10'); group.append(title)
+        def.pins.forEach(pin => { const dot = document.createElementNS('http://www.w3.org/2000/svg', 'circle'); dot.setAttribute('cx', pin.x <= (def.physical.width || 220) / 2 ? 8 : width - 8); dot.setAttribute('cy', Math.min(height - 9, Math.max(22, pin.y || 22))); dot.setAttribute('r', 5); dot.setAttribute('fill', pin.kind === 'ground' ? '#a8b8d1' : pin.kind === 'power' ? '#ff727d' : '#58dfc2'); dot.setAttribute('tabindex', '0'); dot.setAttribute('aria-label', pin.label + ' on ' + def.identity.variant); group.append(dot) })
+        svg.append(group)
+      })
+      stage.append(svg)
+    }
+    panel.querySelector('#placeUniversal').onclick = () => { if (selected) { placed.push(selected); renderStage() } }
     function update() {
       const query = document.getElementById('filter')?.value || ''
       const matches = window.CircuitMindRegistry.search(query)
@@ -35,7 +52,7 @@
       if (!selected && matches[0]) draw(matches[0])
     }
     document.getElementById('filter')?.addEventListener('input', update)
-    update()
+    update(); renderStage()
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot)
   else boot()
