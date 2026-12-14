@@ -94,6 +94,8 @@ function draw(){
  refreshWorkspace()
  try{if(!storageOK)throw Error();localStorage.cmWorkspace=encodeWorkspace(workspace);$('status').textContent='● Saved locally'}catch{$('status').textContent='Session only'}
  const {issues,total,checks}=currentAudit()
+ const dependencyFindings=typeof reviewCircuit==='function'?reviewCircuit(d):[]
+ for(const finding of dependencyFindings)issues.push([finding.severity||'Review',(finding.component||'Component')+': '+finding.reason+' Add or verify '+finding.kind+'.'])
  $('reviewNote').textContent=''
  $('checks').replaceChildren()
  for(const check of checks)reviewLine('checks',check.item+' · '+check.status,check.detail)
@@ -280,118 +282,6 @@ function addReviewedSymbol(evidence,names,board){
  edit();fit()
  }
 }
-function fit(){
- const points=d.loads.map(coords)
- const x=Math.min(0,...points.map(p=>p.x-25)),y=Math.min(0,...points.map(p=>p.y-25))
- const w=Math.max(760,...points.map(p=>p.x+210))-x,h=Math.max(430,130+d.ports.length*30,...points.map(p=>p.y+p.height+23))-y
- const scale=Math.max(w/760,h/430)
- Object.assign(view,{x,y,w:760*scale,h:430*scale})
- renderCanvas()
-}
-$('fit').onclick=fit
-function zoom(f){
- if(view.w*f<260||view.w*f>40000)return
- view.x+=view.w*(1-f)/2;view.y+=view.h*(1-f)/2;view.w*=f;view.h*=f
- renderCanvas()
-}
-$('plus').onclick=()=>zoom(.8)
-$('minus').onclick=()=>zoom(1.25)
-let pins=d.ports
-const pinY=i=>80+30*i
-let gesture=null
-function route(x,y,u,v){
- const bend=Math.max(50,Math.abs(u-x)*.5)
- return 'M'+x+' '+y+' C'+(x+bend)+' '+y+' '+(u-bend)+' '+v+' '+u+' '+v
-}
-function renderCanvas(){
- pins=d.ports
- $('undo').disabled=!past.length;$('redo').disabled=!future.length
- $('detach').disabled=!d.loads[idx]||!signalPins(d.loads[idx]).some(Number.isInteger)
- $('hint').textContent='Drag a GPIO to a signal socket or back. Drag the grid to pan. Example pins only.'
- const active=d.loads[idx]?signalPins(d.loads[idx]):[]
- const port=(x,y,attr,c)=>'<circle '+attr+' cx="'+x+'" cy="'+y+'" r="10" fill="#191628" stroke="'+c+'" stroke-width="4"/>'
- const board='<rect x="35" y="22" width="208" height="'+Math.max(388,80+30*pins.length)+'" rx="16" fill="#16383b" stroke="#4f938c" stroke-width="2"/><text x="56" y="54" font-size="16" id="boardText"></text><rect x="56" y="84" width="92" height="125" rx="6" fill="#b4c2bf"/><path d="M66 122V98h12v18h12V98h12v18h12V98h12v24" stroke="#58605e" stroke-width="4" fill="none"/><text x="71" y="172" fill="#354642">CONTROL</text><rect x="73" y="241" width="54" height="54" rx="5" fill="#101a22"/><rect x="77" y="363" width="58" height="46" rx="6" fill="#acbabe"/>'+
- pins.map((n,i)=>'<rect x="166" y="'+(pinY(i)-6)+'" width="9" height="12" fill="#eac47a"/><text x="209" y="'+(pinY(i)+5)+'" text-anchor="end">'+n+'</text>'+port(243,pinY(i),'data-pin="'+n+'"',active.includes(n)?'#ff91b2':'#93e8db')).join('')
- let wires='',blocks=''
- d.loads.forEach((l,i)=>{
- const {x,y}=coords(l,i),slot=pins.indexOf(l.pin)
- const c=i===idx?'#ff91b2':'#84e1d9'
- if(l.signals){
- const lines=l.signals.map((s,j)=>{
- const k=pins.indexOf(s.pin),dy=43+28*j
- if(k>=0)wires+='<path d="'+route(243,pinY(k),x,y+dy)+'" stroke="'+c+'" stroke-width="3" fill="none"/>'
- return port(0,dy,'data-socket="'+i+'" data-role="'+j+'"',k<0?'#ffca75':c)+'<text class="signalLabel" x="16" y="'+(dy+4)+'" font-size="12" fill="'+c+'"></text>'
- }).join('')
- blocks+='<g transform="translate('+x+' '+y+')" data-load="'+i+'"><rect width="182" height="'+coords(l,i).height+'" rx="10" fill="#392439" stroke="'+c+'" stroke-width="2"/><text class="name" x="16" y="21"></text>'+lines+'</g>'
- return
- }
- if(l.bus){
- const lines=[l.pin,l.clock].map((n,j)=>{
- const k=pins.indexOf(n),dy=41+j*30,color=j?'#ffca75':c
- if(k>=0)wires+='<path d="'+route(243,pinY(k),x,y+dy)+'" stroke="'+color+'" stroke-width="3" fill="none"/>'
- return port(0,dy,'data-socket="'+i+'" data-role="'+(j?'clock':'pin')+'"',color)+'<text x="17" y="'+(dy+5)+'" fill="'+color+'">'+(j?'SCL':'SDA')+' · '+(k>=0?n:Number.isInteger(n)?'off map':'—')+'</text>'
- }).join('')
- blocks+='<g transform="translate('+x+' '+y+')" data-load="'+i+'"><rect width="182" height="92" rx="12" fill="#18394a" stroke="'+c+'" stroke-width="2"/><text class="name" x="16" y="21"></text><rect x="121" y="30" width="39" height="30" rx="4" fill="#111e28" stroke="#c6a06a"/><text x="120" y="80">'+(profiles[l.name]?.addresses.includes(l.addr)?l.addr:'?')+'</text>'+lines+'</g>'
- return
- }
- if(slot>=0)wires+='<path d="'+route(243,pinY(slot),x,y+43)+'" stroke="'+c+'" stroke-width="3" fill="none"/>'
- blocks+='<g transform="translate('+x+' '+y+')" data-load="'+i+'"><rect width="182" height="86" rx="12" fill="#2f2439" stroke="'+c+'" stroke-width="2"/><text x="19" y="25" font-size="16" class="name"></text><text x="19" y="49" fill="'+c+'">'+(l.volts===null?'OUT':'IN')+' · '+(slot>=0?'GPIO '+l.pin:Number.isInteger(l.pin)?'off map':'unwired')+'</text><text x="19" y="71" fill="#dbcbd5">'+fmt(l.count*l.ma)+' mA</text>'+port(0,43,'data-socket="'+i+'"',c)+'</g>'
- })
- map.innerHTML='<svg viewBox="'+[view.x,view.y,view.w,view.h].join(' ')+'" fill="#fff" font-family="monospace" font-size="14">'+wires+board+blocks+'<path id="ghost" fill="none" stroke="#fff" stroke-width="3" pointer-events="none"/></svg>'
- $('boardText').textContent=d.board.length>17?d.board.slice(0,16)+'…':d.board
- map.querySelectorAll('.signalLabel').forEach(el=>{
- const signal=d.loads[Number(el.parentNode.dataset.load)].signals[Number(el.previousElementSibling.dataset.role)]
- el.textContent=signal.name+' · '+(pins.includes(signal.pin)?signal.pin:Number.isInteger(signal.pin)?'off':'—')
- })
- map.querySelectorAll('.name').forEach((el,i)=>el.textContent=d.loads[i].name.length>15?d.loads[i].name.slice(0,14)+'…':d.loads[i].name)
-}
-
-map.onpointerdown=e=>{
- if(gesture||e.button!==0)return
- const p=point(e),t=e.target
- map.setPointerCapture(e.pointerId)
- const g=gesture={id:e.pointerId,p,start:{...view},state:snapshot()}
- if(t.hasAttribute('data-pin'))g.pin=Number(t.dataset.pin)
- else if(t.hasAttribute('data-socket')){g.socket=Number(t.dataset.socket);g.role=t.dataset.role}
- else if(t.closest('[data-load]')){
- idx=g.load=Number(t.closest('[data-load]').dataset.load)
- g.origin=coords(d.loads[idx],idx)
- renderCanvas()
- }
-}
-map.onpointermove=e=>{
- const g=gesture
- if(!g||g.id!==e.pointerId)return
- const p=point(e)
- if(g.pin!==undefined||g.socket!==undefined){
- $('ghost').setAttribute('d',route(g.p.x,g.p.y,p.x,p.y))
- }else if(g.load!==undefined){
- const l=d.loads[g.load]
- l.x=Math.round(g.origin.x+p.x-g.p.x)
- l.y=Math.round(g.origin.y+p.y-g.p.y)
- g.moved=true;renderCanvas()
- }else{
- view.x+=g.p.x-p.x;view.y+=g.p.y-p.y;renderCanvas()
- }
-}
-map.onpointerup=e=>{
- const g=gesture
- if(!g||g.id!==e.pointerId)return
- gesture=null
- const t=document.elementFromPoint(e.clientX,e.clientY)
- const pin=g.pin??Number(t?.dataset.pin),socket=g.socket??Number(t?.dataset.socket)
- if((g.pin!==undefined||g.socket!==undefined)&&pins.includes(pin)&&d.loads[socket]){
- remember(g.state);idx=socket
- const role=g.role??t?.dataset.role
- if(d.loads[idx].signals)d.loads[idx].signals[Number(role)].pin=pin
- else d.loads[idx][role==='clock'?'clock':'pin']=pin
- }else if(g.moved)remember(g.state)
- edit()
-}
-map.onpointercancel=()=>{
- if(!gesture)return
- d=gesture.state.d;idx=gesture.state.idx;gesture=null;edit()
-}
 let draftParts=[]
 $('brief').oninput=()=>{$('apply').hidden=true;$('proposal').textContent=''}
 async function generate(ai){
@@ -560,26 +450,4 @@ function refreshWorkspace(){
  del.textContent='Remove link';del.onclick=()=>{project.links.splice(i,1);draw()}
  row.append(del);$('connections').append(row)
  })
-}
-library()
-edit()
-fit()
-go('Studio')
-
-$('scanProject').onclick=()=>{
- const report=reportFor(project)
- $('scanDetails').replaceChildren()
- let count=0
- report.audits.forEach(({circuit,issues,scan,checks},i)=>{
-  const button=document.createElement('button')
-  button.textContent=circuit+' · '+checks.length+' checks · '+issues.length+' findings ↗'
-  button.onclick=()=>{$('scanDialog').close();selectCircuit(i);go('Studio')}
-  $('scanDetails').append(button)
-  for(const [kind,text] of issues)reviewLine('scanDetails',kind,text)
-  for(const item of scan.requirements)reviewLine('scanDetails',item.state+' · '+item.id,item.detail)
-  for(const warning of scan.warnings)reviewLine('scanDetails','Incomplete',warning)
-  count+=scan.requirements.length
- })
- $('scanSummary').textContent=report.audits.length+' circuits reviewed · '+count+' dependency checks. Ratings and return paths are user inputs. Battery protection, transients and actual wiring remain unverified.'
- $('scanDialog').showModal()
 }
