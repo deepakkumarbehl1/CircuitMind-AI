@@ -6,7 +6,8 @@ try{
  else if(localStorage.cmStudy)workspace=initialWorkspace(JSON.parse(localStorage.cmStudy,(k,v)=>v==='unknown'?NaN:v))
 }catch{storageOK=false}
 let project=workspace.projects[workspace.active],d=project.circuits[project.current],idx=0,version=0
-const currentAudit=()=>verifyCircuit(project,project.current,d)
+const applyElectricalEvidence=window.CircuitMindElectricalBridge?.applyElectricalEvidence||(()=>{})
+const currentAudit=()=>{d.loads.forEach(applyElectricalEvidence);return verifyCircuit(project,project.current,d)}
 function reviewLine(parent,title,detail){
  const line=document.createElement('div'),head=document.createElement('b'),body=document.createElement('small')
  head.textContent=title;body.textContent=detail;line.append(head,body);$(parent).append(line)
@@ -467,4 +468,5 @@ function refreshWorkspace(){
  row.append(del);$('connections').append(row)
  })
 }
+
 

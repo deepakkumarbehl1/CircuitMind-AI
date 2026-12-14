@@ -1,0 +1,2 @@
+const test=require('node:test'),assert=require('node:assert/strict'),{evidenceNumber,applyElectricalEvidence}=require('./electrical-bridge')
+test('source-backed evidence fills only unknown audit inputs',()=>{const l={ma:NaN,volts:NaN,limit:NaN,electricalEvidence:{fields:{current:{value:'30 mA'},operatingVoltage:{value:'3.3 V'},logicVoltage:{value:'3.3 V'}}}};applyElectricalEvidence(l);assert.equal(l.ma,30);assert.equal(l.volts,3.3);assert.equal(l.limit,3.3);l.ma=99;applyElectricalEvidence(l);assert.equal(l.ma,99);assert.equal(evidenceNumber({value:'unknown'}),NaN)})
