@@ -32,7 +32,15 @@
 <div id=review hidden>
 <section><label>Component and revision<input id=modelName maxlength=150></label><label>Filter evidence<input type=search id=evidenceFilter placeholder="GPIO, VDD, I2C…"></label><select id=category aria-label="Evidence type"><option>All</option><option>Voltage</option><option>Current</option><option>Pin</option><option>Interface</option><option>Temperature</option><option>Frequency</option></select></section>
 <p id=summaryText></p><div id=evidence></div>
-<section><button id=saveSheet class=primary>Save selected to My parts</button><button id=exportSheet>Export JSON</button><span id=selected></span></section>
+<section><button id=buildSymbol class=primary>Build symbol</button><button id=saveSheet>Save selected to My parts</button><button id=exportSheet>Export JSON</button><span id=selected></span></section>
+<dialog id=symbolEditor><form id=symbolForm><h2>Review symbol</h2>
+<label>Part and revision<input required maxlength=100 id=symbolName></label>
+<label>Use as<select id=symbolRole><option value=part>Peripheral · dedicated signals</option><option value=board>Controller · new circuit</option></select></label>
+<p id=detected></p><label>Signal names, separated by commas<input required id=signalNames maxlength=170 placeholder="TX, RX, EN"></label>
+<div id=symbolPreview></div>
+<small>Use up to ten signal pins. Confirm every label against the package pin table. Edited labels are provisional. Power pins and shared buses are outside this symbol.</small>
+<p role=alert id=symbolError></p><section><button type=button id=cancelSymbol>Cancel</button><button class=primary id=addSymbol>Add to canvas</button></section>
+</form></dialog>
 <p id=sheetMsg role=status></p><details id=viewer><summary>Source page</summary><canvas id=pageImage></canvas></details>
 </div></details>
 <details id=library class=card><summary>Component library · <span id=size></span></summary>

@@ -21,6 +21,12 @@ function edit(){
  $('source').replaceChildren()
  if(!l){
  $('source').textContent='Empty circuit · Use Components or Circuit Architect to add your first part.'
+ }else if(l.signals){
+ for(const signal of l.signals)field('fields',signal,'pin',signal.name+' GPIO')
+ const evidence=document.createElement('button')
+ evidence.textContent='Review source · '+l.evidence.rows.length+' lines'
+ evidence.onclick=()=>showEvidence(l.evidence)
+ $('source').append(evidence)
  }else if(l.bus){
  field('fields',l,'pin','SDA GPIO')
  field('fields',l,'clock','SCL GPIO')
@@ -107,12 +113,12 @@ const fmt=n=>Number.isFinite(n)?String(+n.toFixed(2)):'?'
 function rows(){
  $('list').replaceChildren();$('breakdown').replaceChildren()
  d.loads.forEach((l,i)=>{
- const pin=l.bus?'SDA '+fmt(l.pin)+' / SCL '+fmt(l.clock):'GPIO '+fmt(l.pin)
- const line=l.name+' · '+fmt(l.count)+' × '+fmt(l.ma)+' mA'
+ const pin=l.signals?l.signals.map(s=>s.name+' GPIO '+fmt(s.pin)).join(' / '):l.bus?'SDA '+fmt(l.pin)+' / SCL '+fmt(l.clock):'GPIO '+fmt(l.pin)
+ const line=l.signals?l.name+' · excluded':l.name+' · '+fmt(l.count)+' × '+fmt(l.ma)+' mA'
  for(const id of ['list','breakdown']){
  if(id==='list'&&!(l.name+' '+pin).toLowerCase().includes($('search').value.trim().toLowerCase()))continue
  const btn=document.createElement('button')
- for(const t of [id==='list'?l.name:line,pin,fmt(l.count*l.ma)+' mA','↗']){
+ for(const t of [id==='list'?l.name:line,pin,l.signals?'Excluded':fmt(l.count*l.ma)+' mA','↗']){
  const span=document.createElement('span');span.textContent=t;btn.append(span)
  }
  btn.onclick=()=>{idx=i;edit();go('Studio')}
@@ -127,9 +133,9 @@ function dashboard(){
  $('ring').style.setProperty('--usage',(Number.isFinite(pct)?Math.min(100,pct):0)+'%')
  $('percent').textContent=fmt(Math.round(pct))+'%'
  $('legend').innerHTML='<b>'+fmt(total)+' mA</b> listed<br>'+fmt(d.budget)+' mA capacity<br>'+fmt(d.budget-total)+' mA margin'
- $('tiles').innerHTML=[['Studio','Loads',d.loads.length],['Pins','Unique pins',new Set(d.loads.flatMap(l=>[l.pin,l.clock]).filter(n=>Number.isInteger(n)&&n>=0)).size,'Studio'],['Issues','Findings',issues.length,'Studio'],['Power','Listed power',fmt(total/200)+' W'],['Power','Rail limit',fmt(d.budget/1000)+' A'],['Tutor','AI tutor','Open ↗']].map(([k,label,val,page])=>'<button data-go="'+(page||k)+'">'+icon(k)+'<strong>'+val+'</strong>'+label+'</button>').join('')
- $('math').textContent=(d.loads.filter(l=>!l.bus).map(l=>fmt(l.count)+' × '+fmt(l.ma)).join(' + ')||'0')+' = '+fmt(total)+' mA. At 5 V this is '+fmt(total/200)+' W.'
- $('preview').textContent=JSON.stringify({railV:5,limitV:d.limit,budgetMA:d.budget,totalMA:total,findings:issues.map(x=>x[0]),loads:d.loads.map(({pin,volts,count,ma,bus,clock,addr})=>bus?{pin,clock,addr,volts,excludedFromRail:true}:{pin,direction:volts===null?'output':'input',volts,count,ma})},null,1)
+ $('tiles').innerHTML=[['Studio','Loads',d.loads.length],['Pins','Unique pins',new Set(d.loads.flatMap(signalPins).filter(n=>Number.isInteger(n)&&n>=0)).size,'Studio'],['Issues','Findings',issues.length,'Studio'],['Power','Listed power',fmt(total/200)+' W'],['Power','Rail limit',fmt(d.budget/1000)+' A'],['Tutor','AI tutor','Open ↗']].map(([k,label,val,page])=>'<button data-go="'+(page||k)+'">'+icon(k)+'<strong>'+val+'</strong>'+label+'</button>').join('')
+ $('math').textContent=(d.loads.filter(l=>!l.bus&&!l.signals).map(l=>fmt(l.count)+' × '+fmt(l.ma)).join(' + ')||'0')+' = '+fmt(total)+' mA. At 5 V this is '+fmt(total/200)+' W.'
+ $('preview').textContent=JSON.stringify({railV:5,limitV:d.limit,budgetMA:d.budget,totalMA:total,findings:issues.map(x=>x[0]),loads:d.loads.map(({pin,volts,count,ma,bus,clock,addr,signals})=>signals?{mappedPins:signals.map(s=>s.pin),excludedFromRail:true}:bus?{pin,clock,addr,volts,excludedFromRail:true}:{pin,direction:volts===null?'output':'input',volts,count,ma})},null,1)
  $('result').textContent=''
  rows()
 }
@@ -160,7 +166,7 @@ function travel(from,to){
 }
 $('undo').onclick=()=>travel(past,future)
 $('redo').onclick=()=>travel(future,past)
-$('detach').onclick=()=>{remember();d.loads[idx].pin=NaN;if(d.loads[idx].bus)d.loads[idx].clock=NaN;edit()}
+$('detach').onclick=()=>{remember();if(d.loads[idx].signals)d.loads[idx].signals.forEach(s=>s.pin=NaN);else d.loads[idx].pin=NaN;if(d.loads[idx].bus)d.loads[idx].clock=NaN;edit()}
 document.addEventListener('keydown',e=>{
  if($('Studio').hidden||e.target.matches('input,select')||!(e.ctrlKey||e.metaKey))return
  const key=e.key.toLowerCase()
@@ -208,11 +214,28 @@ map.ondrop=e=>{
  const value=e.dataTransfer.getData('application/x-circuit')
  if(value!=='')insert(Number(value),point(e))
 }
-const coords=(l,i)=>({x:l.x??515,y:l.y??35+i*130})
+const coords=(l,i)=>({x:l.x??515,y:l.y??35+i*130,height:l.signals?42+28*l.signals.length:92})
+function addReviewedSymbol(evidence,names,board){
+ if(board){
+ let name=evidence.name
+ for(let n=2;project.circuits.some(c=>c.name===name);n++)name=evidence.name+' '+n
+ const circuit=makeCircuit(name,evidence.name,names)
+ circuit.boardEvidence=evidence
+ project.current=project.circuits.push(circuit)-1
+ commitView()
+ }else{
+ remember()
+ idx=d.loads.length
+ const signals=names.map(name=>({name,pin:NaN}))
+ const point=nextSlot(d.loads.map(coords),42+28*signals.length)
+ d.loads.push({name:evidence.name,signals,evidence,...point})
+ edit();fit()
+ }
+}
 function fit(){
  const points=d.loads.map(coords)
  const x=Math.min(0,...points.map(p=>p.x-25)),y=Math.min(0,...points.map(p=>p.y-25))
- const w=Math.max(760,...points.map(p=>p.x+210))-x,h=Math.max(430,...points.map(p=>p.y+115))-y
+ const w=Math.max(760,...points.map(p=>p.x+210))-x,h=Math.max(430,...points.map(p=>p.y+p.height+23))-y
  const scale=Math.max(w/760,h/430)
  Object.assign(view,{x,y,w:760*scale,h:430*scale})
  renderCanvas()
@@ -235,16 +258,25 @@ function route(x,y,u,v){
 function renderCanvas(){
  pins=d.ports
  $('undo').disabled=!past.length;$('redo').disabled=!future.length
- $('detach').disabled=!Number.isInteger(d.loads[idx]?.pin)&&!Number.isInteger(d.loads[idx]?.clock)
+ $('detach').disabled=!d.loads[idx]||!signalPins(d.loads[idx]).some(Number.isInteger)
  $('hint').textContent='Drag a GPIO to a signal socket or back. Drag the grid to pan. Example pins only.'
- const active=d.loads[idx]?.pin
+ const active=d.loads[idx]?signalPins(d.loads[idx]):[]
  const port=(x,y,attr,c)=>'<circle '+attr+' cx="'+x+'" cy="'+y+'" r="10" fill="#191628" stroke="'+c+'" stroke-width="4"/>'
  const board='<rect x="35" y="22" width="208" height="388" rx="16" fill="#16383b" stroke="#4f938c" stroke-width="2"/><text x="56" y="54" font-size="16" id="boardText"></text><rect x="56" y="84" width="92" height="125" rx="6" fill="#b4c2bf"/><path d="M66 122V98h12v18h12V98h12v18h12V98h12v24" stroke="#58605e" stroke-width="4" fill="none"/><text x="71" y="172" fill="#354642">CONTROL</text><rect x="73" y="241" width="54" height="54" rx="5" fill="#101a22"/><rect x="77" y="363" width="58" height="46" rx="6" fill="#acbabe"/>'+
- pins.map((n,i)=>'<rect x="166" y="'+(pinY(i)-6)+'" width="9" height="12" fill="#eac47a"/><text x="209" y="'+(pinY(i)+5)+'" text-anchor="end">'+n+'</text>'+port(243,pinY(i),'data-pin="'+n+'"',n===active?'#ff91b2':'#93e8db')).join('')
+ pins.map((n,i)=>'<rect x="166" y="'+(pinY(i)-6)+'" width="9" height="12" fill="#eac47a"/><text x="209" y="'+(pinY(i)+5)+'" text-anchor="end">'+n+'</text>'+port(243,pinY(i),'data-pin="'+n+'"',active.includes(n)?'#ff91b2':'#93e8db')).join('')
  let wires='',blocks=''
  d.loads.forEach((l,i)=>{
  const {x,y}=coords(l,i),slot=pins.indexOf(l.pin)
  const c=i===idx?'#ff91b2':'#84e1d9'
+ if(l.signals){
+ const lines=l.signals.map((s,j)=>{
+ const k=pins.indexOf(s.pin),dy=43+28*j
+ if(k>=0)wires+='<path d="'+route(243,pinY(k),x,y+dy)+'" stroke="'+c+'" stroke-width="3" fill="none"/>'
+ return port(0,dy,'data-socket="'+i+'" data-role="'+j+'"',k<0?'#ffca75':c)+'<text class="signalLabel" x="16" y="'+(dy+4)+'" font-size="12" fill="'+c+'"></text>'
+ }).join('')
+ blocks+='<g transform="translate('+x+' '+y+')" data-load="'+i+'"><rect width="182" height="'+coords(l,i).height+'" rx="10" fill="#392439" stroke="'+c+'" stroke-width="2"/><text class="name" x="16" y="21"></text>'+lines+'</g>'
+ return
+ }
  if(l.bus){
  const lines=[l.pin,l.clock].map((n,j)=>{
  const k=pins.indexOf(n),dy=41+j*30,color=j?'#ffca75':c
@@ -259,6 +291,10 @@ function renderCanvas(){
  })
  map.innerHTML='<svg viewBox="'+[view.x,view.y,view.w,view.h].join(' ')+'" fill="#fff" font-family="monospace" font-size="14">'+wires+board+blocks+'<path id="ghost" fill="none" stroke="#fff" stroke-width="3" pointer-events="none"/></svg>'
  $('boardText').textContent=d.board.length>17?d.board.slice(0,16)+'…':d.board
+ map.querySelectorAll('.signalLabel').forEach(el=>{
+ const signal=d.loads[Number(el.parentNode.dataset.load)].signals[Number(el.previousElementSibling.dataset.role)]
+ el.textContent=signal.name+' · '+(pins.includes(signal.pin)?signal.pin:Number.isInteger(signal.pin)?'off':'—')
+ })
  map.querySelectorAll('.name').forEach((el,i)=>el.textContent=d.loads[i].name.length>15?d.loads[i].name.slice(0,14)+'…':d.loads[i].name)
 }
 
@@ -297,7 +333,10 @@ map.onpointerup=e=>{
  const t=document.elementFromPoint(e.clientX,e.clientY)
  const pin=g.pin??Number(t?.dataset.pin),socket=g.socket??Number(t?.dataset.socket)
  if((g.pin!==undefined||g.socket!==undefined)&&pins.includes(pin)&&d.loads[socket]){
- remember(g.state);idx=socket;d.loads[idx][(g.role??t?.dataset.role)==='clock'?'clock':'pin']=pin
+ remember(g.state);idx=socket
+ const role=g.role??t?.dataset.role
+ if(d.loads[idx].signals)d.loads[idx].signals[Number(role)].pin=pin
+ else d.loads[idx][role==='clock'?'clock':'pin']=pin
  }else if(g.moved)remember(g.state)
  edit()
 }
@@ -333,7 +372,7 @@ $('apply').onclick=()=>{
  for(const part of draftParts)d.loads.push({...part,...nextSlot(d.loads.map(coords))})
  $('architect').open=false;edit();fit()
 }
-const boards=['ESP32-S3','ESP32-P4','RP2040','RP2350','Arduino Uno','STM32','Custom']
+const boards=[evBoard,'ESP32-S3','ESP32-P4','RP2040','RP2350','Arduino Uno','STM32','Custom']
 for(const model of boards)$('boardChoice').add(new Option(model,model))
 let mode
 function showManager(kind){
@@ -361,7 +400,7 @@ $('dismiss').onclick=()=>$('manager').close()
 $('boardChoice').onchange=()=>{
  const model=$('boardChoice').value
  $('customLabel').hidden=model!=='Custom'
- $('pinList').value=(model==='ESP32-P4'?[2,3,4,5,6,8,20,21,22,23]:standardPorts).join(', ')
+ $('pinList').value=(model===evBoard||model==='ESP32-P4'?[2,3,4,5,6,8,20,21,22,23]:standardPorts).join(', ')
 }
 $('starter').onchange=()=>{
  const sample=$('starter').value==='demo'
@@ -396,6 +435,7 @@ $('projectForm').onsubmit=e=>{
  if(workspace.projects.some(p=>(mode==='project'||p!==project)&&same(p.name,title)))throw Error('Use a distinct project name.')
  if(mode!=='project'&&project.circuits.some(c=>(mode!=='settings'||c!==d)&&same(c.name,name)))throw Error('Use a distinct circuit name.')
  if(mode==='settings'){
+ if(d.board!==board)delete d.boardEvidence
  project.name=title;Object.assign(d,{name,board,ports})
  }else{
  const c=makeCircuit(name,board,ports,$('starter').value==='demo'?demo():null)
@@ -422,7 +462,21 @@ $('linkForm').onsubmit=e=>{
  }
 }
 function refreshWorkspace(){
- $('breadcrumb').textContent=d.name+' / '+d.board+' · Illustrative GPIO map'
+ $('breadcrumb').textContent=d.name+' / '+d.board+' · '+(d.boardEvidence?'Provisional map':d.board===evBoard?'J1 subset':'Illustrative GPIO map')
+ if(d.boardEvidence){
+ const b=document.createElement('button');b.textContent='Controller evidence'
+ b.onclick=()=>{go('Studio');showEvidence(d.boardEvidence)}
+ $('breadcrumb').append(' ',b)
+ }
+ if(j1Map(d)){
+ const a=document.createElement('a')
+ a.href='https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32p4/esp32-p4-function-ev-board/user_guide.html'
+ a.textContent='Espressif J1 pinout ↗';a.target='_blank';a.rel='noopener'
+ $('breadcrumb').append(' ',a)
+ const positions=document.createElement('div')
+ positions.textContent=j1Map(d).map(({gpio,position})=>'GPIO'+gpio+' → J1 '+(position??'unconfirmed')).join(' · ')
+ $('breadcrumb').append(positions)
+ }
  $('projectPick').replaceChildren(...workspace.projects.map((p,i)=>new Option(p.name,i)))
  $('projectPick').selectedIndex=workspace.active
  const circuits=project.circuits

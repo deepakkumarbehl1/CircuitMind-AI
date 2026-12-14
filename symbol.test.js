@@ -1,0 +1,26 @@
+const test=require('node:test'),assert=require('node:assert/strict')
+const {suggestedPins,symbolPins,makeCircuit,audit,propose,nextSlot,encodeWorkspace,decodeWorkspace}=require('./engine')
+test('normalize pin candidates and exclude power',()=>{
+ assert.deepEqual(suggestedPins([{pins:['GPIO 8','GPIO_8','VSS','GND','SCL','VDD','EN']}]),['GPIO8','SCL','EN'])
+ assert.deepEqual(symbolPins('gpio 0, GPIO_4',true),[0,4])
+ for(const invalid of ['GPIO1, GPIO1','GND','VCC','<tag>',''])assert.throws(()=>symbolPins(invalid))
+ assert.throws(()=>symbolPins('SDA',true))
+})
+test('multi-signal model blocks reuse, warns and preserves evidence',()=>{
+ const d=makeCircuit('A','MCU',[0,1,2,3])
+ d.loads.push({name:'Part',signals:[{name:'A',pin:0},{name:'B',pin:0},{name:'C',pin:NaN}],evidence:{rows:[{page:8}]}})
+ const result=audit(d)
+ assert.ok(result.issues.some(x=>x[0]==='Conflict'))
+ assert.ok(result.issues.some(x=>x[1].includes('unassigned')))
+ assert.equal(propose(d,['BME280'])[0].pin,1)
+ assert.deepEqual(decodeWorkspace(encodeWorkspace(d)),d)
+})
+test('tall symbols reserve space',()=>{
+ const p=nextSlot([{x:515,y:35,height:322},{x:760,y:35,height:322}])
+ assert.ok(p.y>357)
+})
+test('J1 references are specific to the EV board variant',()=>{
+ const {j1Map}=require('./engine')
+ assert.equal(j1Map({board:'ESP32-P4',ports:[8]}),null)
+ assert.deepEqual(j1Map({board:'ESP32-P4 Function EV v1.5.2',ports:[8,23,99]}).map(x=>x.position),[5,7,null])
+})

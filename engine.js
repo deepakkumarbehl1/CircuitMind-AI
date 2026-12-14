@@ -21,9 +21,23 @@ function plan(text){
  if(!names.length&&/humidity|temperature/i.test(text))names.push('SHT31-D')
  return names
 }
+const signalPins=l=>l.signals?l.signals.map(s=>s.pin):l.bus?[l.pin,l.clock]:[l.pin]
+function symbolPins(text,controller=false){
+ const names=text.split(',').map(s=>s.trim().toUpperCase().replace(/^GPIO[ _]+/,'GPIO'))
+ if(names.length>10||names.some(n=>!/^([A-Z][A-Z0-9_]{0,13})$/.test(n))||new Set(names).size!==names.length)throw Error('Enter 1–10 unique signal labels, using letters, digits and underscores.')
+ if(names.some(n=>/^(?:VDD|VCC|GND|VSS|VIN|VOUT|AVDD|AGND|DGND|VBAT|NC|POWER|PVDD|DVDD)/.test(n)))throw Error('Supply, ground and NC pins cannot be assigned to GPIO sockets.')
+ if(controller){
+ if(names.some(n=>!/^GPIO\d+$/.test(n)))throw Error('Use GPIO numbers such as GPIO4, GPIO7 for a controller.')
+ return parsePorts(names.map(n=>n.slice(4)).join(','))
+ }
+ return names
+}
+function suggestedPins(rows){
+ return [...new Set(rows.flatMap(r=>r.pins||[]).map(n=>n.toUpperCase().replace(/^GPIO[ _]+/,'GPIO')))].filter(n=>{try{symbolPins(n);return true}catch{return false}})
+}
 function propose(d,names,reserved=[]){
  if(!Array.isArray(names)||!names.length||names.length>8||names.some(n=>typeof n!=='string'||!Object.hasOwn(profiles,n)))throw Error('Specify BME280, SHT31-D, weather or humidity.')
- const used=[...reserved,...d.loads.flatMap(l=>[l.pin,l.clock])]
+ const used=[...reserved,...d.loads.flatMap(signalPins)]
  const ports=d.ports||[8,9,5,6,7,10,1,2]
  const bus=d.loads.find(l=>l.bus&&ports.includes(l.pin)&&ports.includes(l.clock)&&!reserved.includes(l.pin)&&!reserved.includes(l.clock)&&l.pin!==l.clock)
  const free=ports.filter(p=>!used.includes(p))
@@ -52,8 +66,18 @@ function audit(d,reserved=[]){
  const valid=n=>Number.isFinite(n)&&n>=0
  d.loads.forEach((l,i)=>{
  const label=l.name+' #'+(i+1)
- if(d.ports)for(const n of l.bus?[l.pin,l.clock]:[l.pin]){
+ if(d.ports)for(const n of signalPins(l)){
  if(Number.isInteger(n)&&!d.ports.includes(n))issues.push(['Off map',label+' uses GPIO '+n+' outside this controller map.'])
+ }
+ if(l.signals){
+ issues.push(['Unverified',label+' is a provisional symbol. Signal direction, voltage, supply and ground are not checked. Current excluded.'])
+ for(const s of l.signals){
+ const id=label+' '+s.name
+ if(!Number.isInteger(s.pin)||s.pin<0)issues.push(['Unknown',id+' is unassigned.'])
+ else if(pins.has(s.pin))issues.push(['Conflict',id+' shares GPIO '+s.pin+' with '+pins.get(s.pin)+'.'])
+ else pins.set(s.pin,id)
+ }
+ return
  }
  if(l.custom)issues.push(['Unverified',label+' is a custom single-signal model. Verify ratings, wiring and pin functions independently.'])
  if(!l.bus){
@@ -67,6 +91,7 @@ function audit(d,reserved=[]){
  }
  if(!l.bus)total+=valid(l.ma)&&Number.isSafeInteger(l.count)&&l.count>0?l.ma*l.count:NaN
  })
+ if(d.boardEvidence)issues.push(['Unverified','Review the controller GPIO selection against the board revision and reserved functions.'])
  const lines=new Map()
  for(const l of buses){
  const key=l.pin+'/'+l.clock
@@ -88,11 +113,11 @@ function audit(d,reserved=[]){
  return {issues,total}
 }
 if(typeof module!=='undefined')module.exports={demo,audit}
-function nextSlot(positions){
- for(let row=0;row<=positions.length*2;row++){
+function nextSlot(positions,height=92){
+ for(let row=0;row<=positions.length*6;row++){
   for(const x of [515,760]){
    const y=35+row*130
-   if(positions.every(p=>Math.abs(p.x-x)>=200||Math.abs(p.y-y)>=100))return {x,y}
+   if(positions.every(p=>Math.abs(p.x-x)>=200||p.y+(p.height??92)+8<=y||y+height+8<=p.y))return {x,y}
   }
  }
  return {x:515,y:35+(positions.length*2+1)*130}
@@ -100,9 +125,16 @@ function nextSlot(positions){
 if(typeof module!=='undefined')module.exports.nextSlot=nextSlot
 
 
-if(typeof module!=='undefined')Object.assign(module.exports,{plan,propose,sensor})
+if(typeof module!=='undefined')Object.assign(module.exports,{plan,propose,sensor,signalPins,symbolPins,suggestedPins})
 
 const standardPorts=[1,2,3,4,5,6,7,8,9,10]
+const evBoard='ESP32-P4 Function EV v1.5.2'
+const evHeader={2:21,3:19,4:18,5:16,6:15,8:5,20:13,21:11,22:12,23:7}
+function j1Map(c){
+ if(c.board!==evBoard||c.boardEvidence)return null
+ return c.ports.map(gpio=>({gpio,position:evHeader[gpio]??null}))
+}
+if(typeof module!=='undefined')module.exports.j1Map=j1Map
 function parsePorts(text){
  const parts=text.split(',').map(x=>x.trim()),ports=parts.map(Number)
  if(ports.length>10||parts.some(x=>!/^\d{1,4}$/.test(x))||new Set(ports).size!==ports.length)throw Error('Use 1–10 unique GPIO numbers between 0 and 9999.')
@@ -120,7 +152,7 @@ function reservations(project,i){
 }
 function reportFor(project){
  return {scope:'Illustrative GPIO and independent 5 V rail estimates. UART pin allocation only. No safety certification.',project,
- audits:project.circuits.map((c,i)=>({circuit:c.name,...audit(c,reservations(project,i))}))}
+ audits:project.circuits.map((c,i)=>({circuit:c.name,j1:j1Map(c),...audit(c,reservations(project,i))}))}
 }
 const encodeWorkspace=value=>JSON.stringify(value,(key,v)=>Number.isNaN(v)?{unknownNumber:true}:v)
 const decodeWorkspace=text=>JSON.parse(text,(key,v)=>v?.unknownNumber===true?NaN:v)

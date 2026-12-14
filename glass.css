@@ -74,3 +74,12 @@ button:disabled{opacity:.45;cursor:default;transform:none}
 #formError{color:#932141}#manager [hidden],#linkForm[hidden]{display:none}
 #breadcrumb{overflow-wrap:anywhere}
 @media(max-width:700px){#projectPick{max-width:145px}#circuits button{font-size:12px}}
+#symbolEditor{width:min(94vw,530px);border:1px solid white;border-radius:22px;background:#fff0f0;color:#38192d;padding:22px}
+#symbolEditor::backdrop{background:#24092095;backdrop-filter:blur(6px)}
+#symbolEditor label{display:block;margin:10px 0}
+#symbolEditor select{display:block;width:100%}
+#symbolError{color:#9f2240}
+#symbolPreview{display:grid;grid-template-columns:1fr 1fr;gap:8px;background:#301b30;color:#ffc4d4;padding:14px;font:13px monospace;border-radius:14px;margin:12px 0}
+#symbolPreview:empty{display:none}
+#symbolPreview span:before{content:"◉ ";color:#7de8c9}
+#symbolPreview span{overflow-wrap:anywhere}

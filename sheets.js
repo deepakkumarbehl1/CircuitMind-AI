@@ -47,7 +47,7 @@ else{
  }
  function count(){
  ui('selected').textContent=selected.size+' selected'
- ui('saveSheet').disabled=ui('exportSheet').disabled=!selected.size
+ ui('buildSymbol').disabled=ui('saveSheet').disabled=ui('exportSheet').disabled=!selected.size
  }
  async function page(n){
  const id=++previewId
@@ -130,6 +130,53 @@ else{
  ui('pdfFile').onchange=e=>{const f=e.target.files[0];if(f)readSheet(f);e.target.value=''}
  ui('category').onchange=ui('evidenceFilter').oninput=list
  function profile(){return {...source,name:ui('modelName').value.trim(),status:'unverified',rows:[...selected],possibleDifferences:differences([...selected])}}
+ let draft
+ function previewSymbol(){
+ const board=ui('symbolRole').value==='board'
+ ui('addSymbol').textContent=board?'Create circuit':'Add to canvas'
+ const box=ui('symbolPreview')
+ box.replaceChildren()
+ try{
+ const names=symbolPins(ui('signalNames').value,board)
+ for(const n of names){
+ const label=document.createElement('span')
+ const name=board?'GPIO'+n:n
+ const row=draft.rows.find(r=>suggestedPins([r]).includes(name))
+ label.textContent=name+(row?' · p. '+row.page:' · manual')
+ box.append(label)
+ }
+ ui('symbolError').textContent=''
+ }catch(e){ui('symbolError').textContent=e.message}
+ }
+ function suggest(){
+ const board=ui('symbolRole').value==='board'
+ const names=suggestedPins(draft.rows).filter(n=>!board||/^GPIO\d+$/.test(n))
+ ui('detected').textContent=names.length?names.length+' candidate labels from selected lines. '+(names.length>10?'Showing the first ten.':''):'No matching signal labels found. Enter them manually after review.'
+ ui('signalNames').value=names.slice(0,10).join(', ')
+ previewSymbol()
+ }
+ ui('symbolRole').onchange=suggest
+ ui('signalNames').oninput=previewSymbol
+ ui('buildSymbol').onclick=()=>{
+ draft=profile()
+ ui('symbolName').value=draft.name.slice(0,100)
+ ui('symbolRole').value=suggestedPins(draft.rows).some(n=>/^GPIO\d+$/.test(n))?'board':'part'
+ suggest();ui('symbolEditor').showModal()
+ }
+ ui('cancelSymbol').onclick=()=>ui('symbolEditor').close()
+ ui('symbolForm').onsubmit=e=>{
+ e.preventDefault()
+ try{
+ const board=ui('symbolRole').value==='board'
+ const name=ui('symbolName').value.trim()
+ if(!name)throw Error('Enter the exact part name.')
+ const names=symbolPins(ui('signalNames').value,board)
+ addReviewedSymbol({...draft,name},names,board)
+ ui('symbolEditor').close()
+ ui('sheets').open=false
+ ui('map').scrollIntoView({block:'center'})
+ }catch(err){ui('symbolError').textContent=err.message}
+ }
  ui('saveSheet').onclick=()=>{
  if(!profile().name){msg.textContent='Enter a part name first.';return}
  try{if(saveEvidence(profile()))msg.textContent='Evidence saved locally under My parts.'}catch{msg.textContent='Browser storage unavailable. Export JSON instead.'}
