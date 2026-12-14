@@ -1,6 +1,8 @@
 const http=require('node:http'),fs=require('node:fs')
 const files=new Map([['/','index.html'],['/glass.css','glass.css'],['/engine.js','engine.js'],['/studio.js','studio.js']])
 const host='127.0.0.1:4178'
+files.set('/suppliers.js','suppliers.js')
+files.set('/discovery.js','discovery.js')
 function createServer(key=process.env.OPENROUTER_API_KEY,request=fetch){
  return http.createServer(async(req,res)=>{
  const send=(status,obj)=>{res.writeHead(status,{'Content-Type':'application/json','Cache-Control':'no-store'});res.end(JSON.stringify(obj))}

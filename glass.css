@@ -31,3 +31,10 @@ label{flex:1;min-width:90px}label input{width:100%;display:block;color:#321a26;f
 button:disabled{opacity:.45;cursor:default;transform:none}
 @media(max-width:950px){#Studio article{grid-template-columns:1fr}}
 #architect{margin-bottom:12px;padding:15px 18px}#architect summary{font-weight:600;color:#702544}#brief{flex:1;min-width:180px}#source:not(:empty){margin-bottom:14px;line-height:2}
+#library #filter{flex:1;min-width:180px;margin:0}#library summary{margin-bottom:10px}
+#matches{max-height:295px;overflow:auto}#matches section{padding:9px 12px;background:#fff4;margin:5px 0;border-radius:15px}
+#matches section div{flex:1;min-width:140px;overflow-wrap:anywhere;text-transform:capitalize}
+#matches small{display:block;text-transform:none}
+#library a{color:#692045;font-weight:600}#links:not(:empty),#partForm:not([hidden]){margin-top:12px}
+#partForm label{min-width:150px}#partForm select{display:block}
+#notice:not(:empty){margin-top:8px;font-weight:600}

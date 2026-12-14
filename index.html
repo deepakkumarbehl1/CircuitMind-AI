@@ -10,14 +10,26 @@
 <div class=view id=Studio hidden><details class=card id=architect><summary>✦ Circuit Architect · Draft an I²C bus</summary>
 <p>Try “two BME280 and one SHT31-D”. Only these Adafruit profiles are supported. Review the matched parts before adding them.</p>
 <section><input id=brief aria-label="Circuit description" maxlength=300 value="Two BME280 and one SHT31-D"><button id=draft class=primary>Draft offline</button><button id=aiDraft>Draft with Ollama</button></section>
-<p id=proposal role=status></p><button hidden id=apply>Add to canvas</button></details><details id=library class=card><summary>Component library · Click or drag onto canvas</summary><input type=search id=filter placeholder="Find components" aria-label="Find components"><div id=parts></div><small>I²C breakouts and single-signal blocks. Enter verified ratings for each part.</small></details><article><div class=card><section id=tools><button id=undo>↶ Undo</button><button id=redo>↷ Redo</button><button id=minus aria-label="Zoom out">−</button><button id=fit>Fit</button><button id=plus aria-label="Zoom in">＋</button></section><div id=map></div><p id=hint role=status></p>
+<p id=proposal role=status></p><button hidden id=apply>Add to canvas</button></details>
+<details id=library class=card open><summary>Component library · <span id=size></span></summary>
+<section><input type=search id=filter placeholder="Search ESP32 P4, RP2040, BME280…" aria-label="Find components" maxlength=120>
+<select id=vendor aria-label="Filter library"><option value="">All sources</option><option value="saved">My parts</option><option value="built">Canvas profiles</option><option>robocraze.com</option><option>quartzcomponents.com</option></select>
+<button id=custom>＋ Missing part</button></section>
+<div id=parts></div><div id=matches></div><section id=links></section>
+<form id=partForm hidden><h2>Unverified part</h2>
+<section><label>Exact part or variant<input id=partName required maxlength=150></label>
+<label>Datasheet or product URL (optional)<input id=partUrl type=url placeholder="https://…" maxlength=1500></label>
+<label>Role<select id=partRole><option>Reference only</option><option>Controller / processor</option><option>Signal into GPIO</option><option>Signal from GPIO</option></select></label></section>
+<p>Saved in this browser. Signal templates have one pin with unknown ratings. Controller records are references only.</p>
+<button class=primary>Save to my parts</button> <button type=button id=cancelPart>Cancel</button></form>
+<div id=notice role=status></div></details><article><div class=card><section id=tools><button id=undo>↶ Undo</button><button id=redo>↷ Redo</button><button id=minus aria-label="Zoom out">−</button><button id=fit>Fit</button><button id=plus aria-label="Zoom in">＋</button></section><div id=map></div><p id=hint role=status></p>
 <section><select aria-label="Select load" id=pick></select><button id=detach>Disconnect</button><button id=remove>Remove</button></section><p class=row id=fields></p><div id=source></div><button data-go=Power>Edit rail & controller ↗</button></div>
 <aside class=card><section><h2>CircuitGuard</h2><small id=num></small></section><div id=findings></div><button data-go=Tutor>Explain findings ↗</button></aside></article></div>
 <div class=view id=Power hidden><div class=card><h2>Shared 5 V rail</h2><section id=rail></section><p id=power></p><meter id=gauge></meter><div id=breakdown></div><p>Listed loads only. Controller, losses and transients excluded.</p><button data-go=Studio>Edit loads ↗</button></div></div>
 <div class=view id=Tutor hidden><article><div class=card><h2>Free cloud tutor</h2><p>OpenRouter selects an available free model. Send only the preview below to OpenRouter and its provider. Check AI advice independently.</p><details><summary>Setup & privacy</summary><p>Run Start-Cloud.ps1 with your own <a href="https://openrouter.ai/keys" target=_blank rel=noopener>OpenRouter key</a> and open http://127.0.0.1:4178. No paid fallback. Quota checks send no circuit data.</p></details><pre id=preview></pre><button id=quota>Check quota</button> <button class=primary id=cloud>Send & explain</button><p id=result role=status></p></div>
 <div class=card><h2>Local tutor</h2><p>Run Ollama with a downloaded local model to explain findings on your computer.</p><button id=scan>Find models</button> <select hidden id=models aria-label="Ollama model"></select> <button hidden id=ask>Explain</button><p id=reply></p><hr><h2>Offline calculations</h2><div id=math></div></div></article></div>
 <footer>Educational estimates · Verify ratings and pin capabilities against datasheets before connecting hardware.</footer></main>
-<script src=engine.js></script><script src=studio.js></script></body></html>
+<script src=engine.js></script><script src=suppliers.js></script><script src=discovery.js></script><script src=studio.js></script></body></html>
 
 
 

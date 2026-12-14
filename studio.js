@@ -173,10 +173,16 @@ function insert(i,p){
  edit()
  if(!p)fit(); $('map').scrollIntoView({block:'nearest'})
 }
+function addCustom(p){
+ remember()
+ idx=d.loads.length
+ d.loads.push({name:p.name,custom:true,source:p.url,pin:NaN,volts:p.role===2?NaN:null,ma:NaN,count:1,...nextSlot(d.loads.map(coords))})
+ edit();fit();$('library').open=false;$('map').scrollIntoView({block:'nearest'})
+}
 function library(){
  $('parts').replaceChildren()
  catalog.forEach((name,i)=>{
- if(!name.toLowerCase().includes($('filter').value.trim().toLowerCase()))return
+ if(!['','built'].includes($('vendor').value)||!matchesPart(name,$('filter').value))return
  const btn=document.createElement('button')
  btn.textContent=(i>=18?'I²C · ':i<12?'← ':'→ ')+name
  btn.draggable=true
@@ -184,7 +190,7 @@ function library(){
  btn.onclick=()=>insert(i)
  $('parts').append(btn)
  })
- if(!$('parts').children.length)$('parts').textContent='No matching components'
+ discover()
 }
 $('filter').oninput=library
 map.ondragover=e=>e.preventDefault()
@@ -242,7 +248,7 @@ function renderCanvas(){
  blocks+='<g transform="translate('+x+' '+y+')" data-load="'+i+'"><rect width="182" height="86" rx="12" fill="#2f2439" stroke="'+c+'" stroke-width="2"/><text x="19" y="25" font-size="16" class="name"></text><text x="19" y="49" fill="'+c+'">'+(l.volts===null?'OUT':'IN')+' · '+(slot>=0?'GPIO '+l.pin:Number.isInteger(l.pin)?'off map':'unwired')+'</text><text x="19" y="71" fill="#dbcbd5">'+fmt(l.count*l.ma)+' mA</text>'+port(0,43,'data-socket="'+i+'"',c)+'</g>'
  })
  map.innerHTML='<svg viewBox="'+[view.x,view.y,view.w,view.h].join(' ')+'" fill="#fff" font-family="monospace" font-size="14">'+wires+board+blocks+'<path id="ghost" fill="none" stroke="#fff" stroke-width="3" pointer-events="none"/></svg>'
- map.querySelectorAll('.name').forEach((el,i)=>el.textContent=d.loads[i].name)
+ map.querySelectorAll('.name').forEach((el,i)=>el.textContent=d.loads[i].name.length>15?d.loads[i].name.slice(0,14)+'…':d.loads[i].name)
 }
 
 map.onpointerdown=e=>{

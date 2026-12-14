@@ -45,6 +45,7 @@ function audit(d){
  const valid=n=>Number.isFinite(n)&&n>=0
  d.loads.forEach((l,i)=>{
  const label=l.name+' #'+(i+1)
+ if(l.custom)issues.push(['Unverified',label+' is a custom single-signal model. Verify ratings, wiring and pin functions independently.'])
  if(!l.bus){
  if(!Number.isInteger(l.pin)||l.pin<0)issues.push(['Unknown',label+' needs a GPIO number'])
  else if(pins.has(l.pin))issues.push(['Conflict',label+' shares dedicated GPIO '+l.pin+' with '+pins.get(l.pin)+'. Choose a distinct verified pin.'])
