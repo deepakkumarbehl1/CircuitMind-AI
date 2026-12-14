@@ -6,3 +6,4 @@ Select a sensor on the map, edit the example inputs and watch findings change. E
 The sample is hypothetical. Each row represents one dedicated signal and a load group on a single rail. Units multiply current only. Example values are not measured or verified specifications. No physical wiring, ground, pin capability, transient, battery or full-board checks yet.
 
 Run node --test with Node 22 or newer. See EVIDENCE.md for progress.
+Optional cloud tutor on Windows: stop the regular server and run .\Start-Cloud.ps1 from this folder. Enter your own OpenRouter key in the hidden terminal prompt. Open http://127.0.0.1:4178 and select Tutor. Check quota or send the previewed circuit summary. The server uses openrouter/free exclusively. Provider availability and quotas vary. Restart without the key to disable cloud access.

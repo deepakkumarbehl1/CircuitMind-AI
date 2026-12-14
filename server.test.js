@@ -1,0 +1,29 @@
+const test=require('node:test'),assert=require('node:assert/strict')
+const server=require('./server')
+async function call(url,request,origin='http://127.0.0.1:4178'){
+ const handler=server('fake',request).listeners('request')[0]
+ const req=Object.assign([JSON.stringify({summary:'test'})],{url,method:'POST',headers:{host:'127.0.0.1:4178',origin,'content-type':'application/json'}})
+ let code,data
+ await handler(req,{writeHead(n){code=n},end(body){data=JSON.parse(body)}})
+ return {code,data}
+}
+test('free model only',async()=>{
+ let payload
+ const r=await call('/explain',async(url,opts)=>{
+ payload=JSON.parse(opts.body)
+ return {ok:true,json:async()=>({model:'sample',choices:[{message:{content:'ok'}}]})}
+ })
+ assert.equal(payload.model,'openrouter/free')
+ assert.equal(payload.provider.data_collection,'deny')
+ assert.equal(r.data.text,'ok')
+})
+test('quota exposes counters only',async()=>{
+ const r=await call('/quota',async()=>({ok:true,json:async()=>({data:{secret:'hidden',free_model_daily_requests:{limit:50,remaining:8}}})}))
+ assert.deepEqual(r.data,{limit:50,remaining:8})
+})
+test('cross origin blocked',async()=>assert.equal((await call('/quota',()=>{},'https://example.org')).code,403))
+test('quota exhausted stops without retry',async()=>{
+ let calls=0
+ const r=await call('/explain',async()=>{calls++;return {ok:false,status:429}})
+ assert.equal(calls,1);assert.match(r.data.error,/quota/)
+})
