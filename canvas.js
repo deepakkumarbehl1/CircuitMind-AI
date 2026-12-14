@@ -121,12 +121,12 @@ $('minus').onclick=()=>zoom(1.25)
 $('plus').onclick=()=>zoom(.8)
 function renderCanvas(){
  const all=layout(),b=all[0].p,connections=Parts.edges(d)
- $('undo').disabled=!past.length;$('redo').disabled=!future.length
- $('detach').disabled=!connections.some(pair=>pair.some(n=>n.i===idx))
- $('rotatePart').disabled=!d.loads[idx]
+ if($('undo'))$('undo').disabled=!past.length;if($('redo'))$('redo').disabled=!future.length
+ if($('detach'))$('detach').disabled=!connections.some(pair=>pair.some(n=>n.i===idx))
+ if($('rotatePart'))$('rotatePart').disabled=!d.loads[idx]
  $('hint').textContent='Click two pads or drag between them. Click a wire to disconnect. Drag a board to move it.'
- $('boardInfo').textContent=b.name+' · '+b.pads.length+' pads · '+d.ports.length+' GPIO on map'
- sourceLink($('boardSource'),b)
+ if($('boardInfo'))$('boardInfo').textContent=b.name+' · '+b.pads.length+' pads · '+d.ports.length+' GPIO on map'
+ if($('boardSource'))sourceLink($('boardSource'),b)
  const key=n=>n.i+':'+n.pad
  const linked=new Set(connections.flat().map(key)),spots=new Map()
  let bodies='',contacts='',wires=''
