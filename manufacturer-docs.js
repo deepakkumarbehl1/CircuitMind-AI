@@ -1,6 +1,7 @@
 const crypto=require('node:crypto'),fs=require('node:fs'),path=require('node:path')
 const MAX=25*1024*1024
 const cache=new Map(),hashCache=new Map()
+function trimDisk(dir,limit=128){try{const entries=fs.readdirSync(dir).filter(x=>x.endsWith('.json')).map(name=>({name,time:fs.statSync(path.join(dir,name)).mtimeMs})).sort((a,b)=>b.time-a.time);for(const old of entries.slice(limit)){const stem=old.name.slice(0,-5);try{fs.unlinkSync(path.join(dir,old.name));fs.unlinkSync(path.join(dir,stem+'.pdf'))}catch{}}}catch{}}
 function privateHost(host){
  const h=host.toLowerCase().replace(/[\[\]]/g,'')
  if(h==='localhost'||h.endsWith('.localhost')||h.endsWith('.local')||h==='::1')return true
@@ -44,7 +45,7 @@ async function retrieve(url,{fetchImpl=globalThis.fetch,timeoutMs=15000,maxBytes
  const hash=crypto.createHash('sha256').update(bytes).digest('hex'),duplicate=hashCache.get(hash)
  const result={bytes,hash,url:key,contentType:type||'application/pdf',duplicateOf:duplicate&&duplicate!==key?duplicate:null}
  hashCache.set(hash,key)
- try{fs.mkdirSync(dir,{recursive:true});const tmp=pdfPath+'.tmp-'+process.pid;fs.writeFileSync(tmp,bytes,{flag:'wx'});fs.renameSync(tmp,pdfPath);fs.writeFileSync(metaPath,JSON.stringify({url:key,hash:result.hash,contentType:result.contentType}),{encoding:'utf8'})}catch{}
+ try{fs.mkdirSync(dir,{recursive:true});const tmp=pdfPath+'.tmp-'+process.pid;fs.writeFileSync(tmp,bytes,{flag:'wx'});fs.renameSync(tmp,pdfPath);fs.writeFileSync(metaPath,JSON.stringify({url:key,hash:result.hash,contentType:result.contentType}),{encoding:'utf8'});trimDisk(dir)}catch{}
  cache.set(key,result)
  return {...result,cached:false}
 }
