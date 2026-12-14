@@ -24,8 +24,11 @@ async function retrieve(url,{fetchImpl=globalThis.fetch,timeoutMs=15000,maxBytes
  const dir=cacheDir||process.env.CIRCUITMIND_DOC_CACHE||path.join('.build','datasheets')
  const diskKey=crypto.createHash('sha256').update(key).digest('hex'),pdfPath=path.join(dir,diskKey+'.pdf'),metaPath=path.join(dir,diskKey+'.json')
  try{const meta=JSON.parse(fs.readFileSync(metaPath,'utf8'));const bytes=fs.readFileSync(pdfPath);if(meta.url===key&&bytes.length<=maxBytes&&bytes.subarray(0,5).toString('ascii')==='%PDF-'){const hit={bytes,hash:meta.hash,url:key,contentType:meta.contentType||'application/pdf'};cache.set(key,hit);return {...hit,cached:true}}}catch{}
- const signal=AbortSignal.timeout(timeoutMs)
- const res=await fetchImpl(key,{redirect:'manual',signal,headers:{'User-Agent':'CircuitMind-Documentation/1.0','Accept':'application/pdf'}})
+ let res,lastError
+ for(let attempt=0;attempt<2;attempt++){
+  try{const signal=AbortSignal.timeout(timeoutMs);res=await fetchImpl(key,{redirect:'manual',signal,headers:{'User-Agent':'CircuitMind-Documentation/1.0','Accept':'application/pdf'}});break}catch(e){lastError=e;if(attempt===1)throw e}
+ }
+ if(!res)throw lastError||Error('Documentation source unavailable.')
  if(res.status>=300&&res.status<400)throw Error('Redirected documentation URLs are rejected for safety.')
  if(!res.ok)throw Error('Documentation source unavailable.')
  const type=(res.headers.get('content-type')||'').toLowerCase()
