@@ -1,3 +1,4 @@
+if(!window.setElectricalInspectorLoad){const s=document.createElement('script');s.src='enrichment.js';document.head.append(s)}
 const $=id=>document.getElementById(id)
 let workspace=initialWorkspace(),storageOK=true
 try{
@@ -57,6 +58,7 @@ function edit(){
  $('pick').replaceChildren(...d.loads.map((l,i)=>new Option(l.name+' #'+(i+1),i)))
  $('pick').selectedIndex=idx
  const l=d.loads[idx]
+ if(typeof window.setElectricalInspectorLoad==='function')window.setElectricalInspectorLoad(l)
  $('fields').replaceChildren();$('rail').replaceChildren()
  $('source').replaceChildren()
  if(!l){
