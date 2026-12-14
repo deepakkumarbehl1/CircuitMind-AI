@@ -1,6 +1,6 @@
 const crypto=require('node:crypto'),fs=require('node:fs'),path=require('node:path')
 const MAX=25*1024*1024
-const cache=new Map()
+const cache=new Map(),hashCache=new Map()
 function privateHost(host){
  const h=host.toLowerCase().replace(/[\[\]]/g,'')
  if(h==='localhost'||h.endsWith('.localhost')||h.endsWith('.local')||h==='::1')return true
@@ -41,10 +41,12 @@ async function retrieve(url,{fetchImpl=globalThis.fetch,timeoutMs=15000,maxBytes
  else chunks.push(Buffer.from(await res.arrayBuffer()))
  const bytes=Buffer.concat(chunks)
  if(bytes.length<5||bytes.subarray(0,5).toString('ascii')!=='%PDF-')throw Error('Documentation is not a valid PDF.')
- const result={bytes,hash:crypto.createHash('sha256').update(bytes).digest('hex'),url:key,contentType:type||'application/pdf'}
+ const hash=crypto.createHash('sha256').update(bytes).digest('hex'),duplicate=hashCache.get(hash)
+ const result={bytes,hash,url:key,contentType:type||'application/pdf',duplicateOf:duplicate&&duplicate!==key?duplicate:null}
+ hashCache.set(hash,key)
  try{fs.mkdirSync(dir,{recursive:true});const tmp=pdfPath+'.tmp-'+process.pid;fs.writeFileSync(tmp,bytes,{flag:'wx'});fs.renameSync(tmp,pdfPath);fs.writeFileSync(metaPath,JSON.stringify({url:key,hash:result.hash,contentType:result.contentType}),{encoding:'utf8'})}catch{}
  cache.set(key,result)
  return {...result,cached:false}
 }
-function clearCache(){cache.clear()}
+function clearCache(){cache.clear();hashCache.clear()}
 module.exports={MAX,privateHost,validateUrl,documentIdentityMatches,retrieve,clearCache}
