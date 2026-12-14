@@ -13,9 +13,9 @@
       .replace(/<!--[\s\S]*?-->/g, '')
       .replace(/<script[\s\S]*?<\/script>/gi, '')
       .replace(/<foreignObject[\s\S]*?<\/foreignObject>/gi, '')
-      .replace(/\son[a-z]+\s*=\s*(['"]).*?\1/gi, '')
-      .replace(/\s(?:href|xlink:href)\s*=\s*(['"])(?!data:image\/)(.*?)\1/gi, '')
-    if (/<script|javascript:|data:text\/html|foreignObject/i.test(clean)) throw new TypeError('Unsafe SVG content.')
+      .replace(/\son[a-z]+\s*=\s*(?:(['"]).*?\1|[^\s>]+)/gi, '')
+      .replace(/\s(?:href|xlink:href)\s*=\s*(['"])(?!data:image\/(?:png|jpeg|webp);)(.*?)\1/gi, '')
+    if (/<script|javascript:|data:text\/html|data:image\/svg|foreignObject/i.test(clean)) throw new TypeError('Unsafe SVG content.')
     return { content: clean, hash: hash(clean), bytes: clean.length, mimeType: 'image/svg+xml' }
   }
   function assetRecord(path, options = {}) {
