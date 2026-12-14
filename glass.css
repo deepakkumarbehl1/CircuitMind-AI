@@ -26,6 +26,7 @@ label{flex:1;min-width:90px}label input{width:100%;display:block;color:#321a26;f
 #map svg{width:100%;min-width:0}
 #map circle{cursor:crosshair}
 #map circle:hover{fill:#fff}
+#universalVariants{display:grid;gap:8px;margin:10px 0}.universal-variant{display:grid;text-align:left;gap:3px;padding:10px;border:1px solid #ffffff22;border-radius:10px;background:#ffffff0d;color:inherit}.universal-variant small{opacity:.72}
 #map g{cursor:move}
 #hint{font-size:13px}
 button:disabled{opacity:.45;cursor:default;transform:none}

@@ -1,1 +1,1 @@
-Begin M1 by defining physical connector IDs separately from GPIO numbers. Migrate a copy of the P4 J1 subset and test revision-locked save/reload, then add source-backed S3 variants. Independently retest isolated ESP builds and Windows timeout cleanup.
+Complete the generic canvas migration. Replace legacy per-load rendering with schema-driven component definitions, preserve legacy project conversion, then browser-test variant selection, automatic pin loading, wiring and reload. Integrate imported KiCad records only after the generic renderer is stable.
