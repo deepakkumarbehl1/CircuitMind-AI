@@ -186,3 +186,6 @@ CM-DS07 | [7. Self-expanding component library](../specifications/DISCOVERY_REQU
 CM-DS08 | [8. Supporting advanced robotics projects](../specifications/DISCOVERY_REQUEST.md#L104) | P1 | M1 | In progress | discovery.js, lookup.test.js, sheets.test.js
 CM-DS09 | [9. Technology and execution plan](../specifications/DISCOVERY_REQUEST.md#L131) | P1 | M1 | In progress | discovery.js, lookup.test.js, sheets.test.js
 CM-DS10 | [10. Development roadmap](../specifications/DISCOVERY_REQUEST.md#L147) | P1 | M1 | In progress | discovery.js, lookup.test.js, sheets.test.js
+CM-VIS01 | Owner request for Cirkit-style workspace, extension 63 | P0 | M1 | In progress | studio.js, components.js, physical.test.js
+CM-VIS02 | [Visual and electrical correction](../specifications/VISUAL_ELECTRICAL_CORRECTION.md) repeated on Dec 14, [execution reset](../specifications/EXECUTION_RESET.md) | P0 | VIS01 | In progress | Replace duplicate preview, preserve offline editing, verify on loopback
+CM-EI01 | Universal electrical specification extraction and validation | P0 | dd970f3 | Implemented locally; external retrieval/browser acceptance pending | datasheet-engine.js, electrical-bridge.js, enrichment.js, development/ELECTRICAL_INTELLIGENCE_ACCEPTANCE.md
