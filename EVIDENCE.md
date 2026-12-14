@@ -1,0 +1,8 @@
+# December 14, 2026 — first prototype
+Understand — Students may have no API budget or GPU. The rover example needs repeatable engineering checks.
+Plan — Run rules in the browser and isolate optional local explanations from findings.
+Build — Codex created a standalone Git repository, static editor, audit engine, optional Ollama adapter and local server.
+Test — node --test passed 6 cases on Node 26.13.0. HTTP smoke check returned 200 for the page and both scripts and 404 for /.git/config.
+Review — Initial test failed due to inherited module settings. Added independent package configuration and reran tests.
+Document — README includes limitations and startup instructions.
+Pending — Browser interaction, live model and hardware verification, formal review, shipping and automation. Capture actual model and effort settings from session records before submission. No score or completion claim.
