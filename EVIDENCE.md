@@ -7,3 +7,4 @@ Review — Initial test failed due to inherited module settings. Added independe
 Document — README includes limitations and startup instructions.
 Pending — Browser interaction, live model and hardware verification, formal review, shipping and automation. Capture actual model and effort settings from session records before submission. No score or completion claim.
 Dashboard iteration — Adapted the Dashboard V60 reel to circuit data. Verified Overview, Studio findings, Power and missing-key feedback in a browser. Tested OpenRouter routing, quota filtering, rate limits and origin enforcement with mocks. No live provider key used.
+Studio iteration — Browser drag of rear sonar from 4 to 6 changed three findings to two. Undo, redo, component insertion and reload verified. Restored original study. Click insertion overlap addressed with an empty-slot search. All 12 Node tests passed including placement and conflict regression.

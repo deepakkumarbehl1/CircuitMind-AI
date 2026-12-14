@@ -2,16 +2,17 @@
 <body><div id=splash><strong>⌘</strong>CircuitMind AI</div>
 <main><nav id=nav aria-label="Workspace"></nav>
 <header><strong>CircuitMind AI</strong><small id=status></small><button id=reset>Reset demo</button><button id=exportBtn>Export ↓</button></header>
-<section><div><h1 id=title>Overview</h1><small>V4 rover &nbsp; / &nbsp; ESP32-S3 &nbsp; / &nbsp; Example ratings</small></div><button id=add class=primary>＋ Add sensor</button></section>
+<section><div><h1 id=title>Overview</h1><small>V4 rover &nbsp; / &nbsp; ESP32-S3 &nbsp; / &nbsp; Example ratings</small></div><button id=add class=primary>＋ Components</button></section>
 <div class=view id=Overview>
 <div class=grid><div class=card><section><h2>Rail usage</h2><button data-go=Power>Details ↗</button></section><div class=row><div id=ring><strong id=percent></strong></div><div id=legend></div></div></div>
 <div><h2>Workspace</h2><div id=tiles></div></div></div>
 <div class=card><section><h2>Connected loads</h2><input id=search type=search placeholder="Search loads or GPIO" aria-label="Search loads or GPIO"></section><div id=list></div></div></div>
-<div class=view id=Studio hidden><article><div class=card><section><h2>Signal map</h2><small>Choose a component to edit</small></section><div id=map></div>
-<section><select aria-label="Select load" id=pick></select><button id=remove>Remove</button></section><p class=row id=fields></p><button data-go=Power>Edit rail & controller ↗</button></div>
+<div class=view id=Studio hidden><details id=library class=card><summary>Component library · Click or drag onto canvas</summary><input type=search id=filter placeholder="Find components" aria-label="Find components"><div id=parts></div><small>Single-signal study blocks. Enter verified ratings for each part.</small></details><article><div class=card><section id=tools><button id=undo>↶ Undo</button><button id=redo>↷ Redo</button><button id=minus aria-label="Zoom out">−</button><button id=fit>Fit</button><button id=plus aria-label="Zoom in">＋</button></section><div id=map></div><p id=hint role=status></p>
+<section><select aria-label="Select load" id=pick></select><button id=detach>Disconnect</button><button id=remove>Remove</button></section><p class=row id=fields></p><button data-go=Power>Edit rail & controller ↗</button></div>
 <aside class=card><section><h2>CircuitGuard</h2><small id=num></small></section><div id=findings></div><button data-go=Tutor>Explain findings ↗</button></aside></article></div>
 <div class=view id=Power hidden><div class=card><h2>Shared 5 V rail</h2><section id=rail></section><p id=power></p><meter id=gauge></meter><div id=breakdown></div><p>Listed loads only. Controller, losses and transients excluded.</p><button data-go=Studio>Edit loads ↗</button></div></div>
 <div class=view id=Tutor hidden><article><div class=card><h2>Free cloud tutor</h2><p>OpenRouter selects an available free model. Send only the preview below to OpenRouter and its provider. Check AI advice independently.</p><details><summary>Setup & privacy</summary><p>Run Start-Cloud.ps1 with your own <a href="https://openrouter.ai/keys" target=_blank rel=noopener>OpenRouter key</a> and open http://127.0.0.1:4178. No paid fallback. Quota checks send no circuit data.</p></details><pre id=preview></pre><button id=quota>Check quota</button> <button class=primary id=cloud>Send & explain</button><p id=result role=status></p></div>
 <div class=card><h2>Local tutor</h2><p>Run Ollama with a downloaded local model to explain findings on your computer.</p><button id=scan>Find models</button> <select hidden id=models aria-label="Ollama model"></select> <button hidden id=ask>Explain</button><p id=reply></p><hr><h2>Offline calculations</h2><div id=math></div></div></article></div>
 <footer>Educational estimates · Verify ratings and pin capabilities against datasheets before connecting hardware.</footer></main>
 <script src=engine.js></script><script src=studio.js></script></body></html>
+

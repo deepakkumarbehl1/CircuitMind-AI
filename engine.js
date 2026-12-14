@@ -23,3 +23,13 @@ function audit(d){
  return {issues,total}
 }
 if(typeof module!=='undefined')module.exports={demo,audit}
+function nextSlot(positions){
+ for(let row=0;row<=positions.length*2;row++){
+  for(const x of [515,760]){
+   const y=35+row*130
+   if(positions.every(p=>Math.abs(p.x-x)>=200||Math.abs(p.y-y)>=100))return {x,y}
+  }
+ }
+ return {x:515,y:35+(positions.length*2+1)*130}
+}
+if(typeof module!=='undefined')module.exports.nextSlot=nextSlot

@@ -1,11 +1,11 @@
 const $=id=>document.getElementById(id)
 let d=demo(),idx=0,version=0
-try{d=JSON.parse(localStorage.cmStudy)||d}catch{}
+try{d=JSON.parse(localStorage.cmStudy,(k,v)=>v==='unknown'?NaN:v)||d}catch{}
 function field(parent,obj,key,title){
  const label=document.createElement('label'),input=document.createElement('input')
  label.textContent=title
  input.type='number';input.min=0;input.step='any';input.value=Number.isFinite(obj[key])?obj[key]:''
- input.oninput=()=>{obj[key]=input.valueAsNumber;draw()}
+ input.oninput=()=>{remember();obj[key]=input.valueAsNumber;draw()}
  label.append(input);$(parent).append(label)
 }
 function edit(){
@@ -33,21 +33,12 @@ function draw(){
  if(!issues.length)$('findings').textContent='No findings in these three checks.'
  $('power').textContent=(Number.isFinite(total)?+total.toFixed(3):'?')+' mA listed / '+(Number.isFinite(d.budget)?d.budget:'?')+' mA available'
  $('gauge').value=d.budget>0&&Number.isFinite(total)?Math.min(total/d.budget,1):0
- const h=Math.max(240,d.loads.length*86),y=h/2
- $('map').innerHTML='<svg viewBox="0 0 600 '+h+'" width="100%" font-family="monospace" fill="#dbeaf7"><rect x="28" y="'+(y-67)+'" width="175" height="134" rx="10" fill="#113536" stroke="#42dbc0"/><text x="52" y="'+y+'" font-size="21">ESP32-S3</text><text x="52" y="'+(y+26)+'" fill="#62ecd0">CONTROLLER</text>'+
- d.loads.map((l,i)=>{
- const a=y+(i-(d.loads.length-1)/2)*110/d.loads.length,b=(i+.5)*h/d.loads.length,c=idx===i?'#62ecd0':'#7897bb'
- return '<path d="M203 '+a+' C305 '+a+' 304 '+b+' 410 '+b+'" stroke="'+c+'" fill="none" stroke-width="2"/><circle cx="203" cy="'+a+'" r="4" fill="'+c+'"/><g data-i="'+i+'" style="cursor:pointer"><rect x="410" y="'+(b-31)+'" width="170" height="62" rx="8" fill="#192533" stroke="'+c+'"/><text x="427" y="'+(b-5)+'"></text><text x="427" y="'+(b+17)+'" fill="'+c+'" font-size="12"></text></g>'
- }).join('')+'</svg>'
- $('map').querySelectorAll('g').forEach((g,i)=>{
- const l=d.loads[i];g.children[1].textContent=l.name;g.children[2].textContent='GPIO '+(Number.isInteger(l.pin)?l.pin:'?')+' · '+(l.volts===null?'OUT':'IN')
- g.onclick=()=>{idx=i;edit()}
- })
+ renderCanvas()
 }
 $('pick').onchange=e=>{idx=e.target.selectedIndex;edit()}
-$('add').onclick=()=>{go('Studio');idx=d.loads.push({name:'Sensor',pin:NaN,volts:NaN,count:1,ma:NaN})-1;edit()}
-$('remove').onclick=()=>{d.loads.splice(idx,1);idx=0;edit()}
-$('reset').onclick=()=>{if(confirm('Replace your saved study with the example?')){d=demo();idx=0;edit()}}
+$('add').onclick=()=>{go('Studio');$('library').open=true;$('filter').focus()}
+$('remove').onclick=()=>{remember();d.loads.splice(idx,1);idx=0;edit()}
+$('reset').onclick=()=>{if(confirm('Replace your saved study with the example?')){remember();d=demo();idx=0;edit()}}
 $('exportBtn').onclick=()=>{
  const a=document.createElement('a')
  a.href=URL.createObjectURL(new Blob([JSON.stringify({scope:'Illustrative dedicated GPIO and listed loads on one 5 V rail only. No safety certification.',design:d,...audit(d)},null,2)],{type:'application/json'}))
@@ -130,5 +121,152 @@ for(const id of ['cloud','quota'])$(id).onclick=async()=>{
  }catch{if(v===version)$('result').textContent='Service unavailable. Offline analysis is still active.'}
  finally{$('cloud').disabled=$('quota').disabled=false}
 }
+const past=[],future=[]
+function snapshot(){return structuredClone({d,idx})}
+function remember(state=snapshot()){
+ past.push(state)
+ if(past.length>80)past.shift()
+ future.length=0
+}
+function travel(from,to){
+ if(!from.length)return
+ to.push(snapshot())
+ const state=from.pop()
+ d=state.d;idx=state.idx;edit()
+}
+$('undo').onclick=()=>travel(past,future)
+$('redo').onclick=()=>travel(future,past)
+$('detach').onclick=()=>{remember();d.loads[idx].pin=NaN;edit()}
+document.addEventListener('keydown',e=>{
+ if($('Studio').hidden||e.target.matches('input,select')||!(e.ctrlKey||e.metaKey))return
+ const key=e.key.toLowerCase()
+ if(['z','y'].includes(key)){e.preventDefault();$(key==='y'||e.shiftKey?'redo':'undo').click()}
+})
+const catalog=['Sonar echo','PIR sensor','Push button','Limit switch','Hall sensor','IR receiver','Light sensor','Tilt switch','Encoder A','Reed switch','Pulse sensor','Touch sensor','LED chain','Servo signal','Buzzer input','Relay input','PWM dimmer','Status LED']
+const map=$('map')
+const view={x:0,y:0,w:760,h:430}
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v))
+function point(e){
+ const svg=map.querySelector('svg')
+ return new DOMPoint(e.clientX,e.clientY).matrixTransform(svg.getScreenCTM().inverse())
+}
+function insert(i,p){
+ if(!catalog[i])return
+ remember()
+ idx=d.loads.length
+ d.loads.push({name:catalog[i],count:1,ma:NaN,pin:NaN,volts:i>=12?null:NaN,...(p?{x:p.x-88,y:p.y-40}:nextSlot(d.loads.map(coords)))})
+ edit()
+ if(!p)fit(); $('map').scrollIntoView({block:'nearest'})
+}
+function library(){
+ $('parts').replaceChildren()
+ catalog.forEach((name,i)=>{
+ if(!name.toLowerCase().includes($('filter').value.trim().toLowerCase()))return
+ const btn=document.createElement('button')
+ btn.textContent=(i<12?'← ':'→ ')+name
+ btn.draggable=true
+ btn.ondragstart=e=>e.dataTransfer.setData('application/x-circuit',String(i))
+ btn.onclick=()=>insert(i)
+ $('parts').append(btn)
+ })
+ if(!$('parts').children.length)$('parts').textContent='No matching components'
+}
+$('filter').oninput=library
+map.ondragover=e=>e.preventDefault()
+map.ondrop=e=>{
+ e.preventDefault()
+ const value=e.dataTransfer.getData('application/x-circuit')
+ if(value!=='')insert(Number(value),point(e))
+}
+const coords=(l,i)=>({x:l.x??515,y:l.y??35+i*130})
+function fit(){
+ const points=d.loads.map(coords)
+ const x=Math.min(0,...points.map(p=>p.x-25)),y=Math.min(0,...points.map(p=>p.y-25))
+ const w=Math.max(760,...points.map(p=>p.x+210))-x,h=Math.max(430,...points.map(p=>p.y+115))-y
+ const scale=Math.max(w/760,h/430)
+ Object.assign(view,{x,y,w:760*scale,h:430*scale})
+ renderCanvas()
+}
+$('fit').onclick=fit
+function zoom(f){
+ if(view.w*f<260||view.w*f>16000)return
+ view.x+=view.w*(1-f)/2;view.y+=view.h*(1-f)/2;view.w*=f;view.h*=f
+ renderCanvas()
+}
+$('plus').onclick=()=>zoom(.8)
+$('minus').onclick=()=>zoom(1.25)
+const pins=[1,2,3,4,5,6,7,8,9,10]
+const pinY=i=>80+30*i
+let gesture=null
+function route(x,y,u,v){
+ const bend=Math.max(50,Math.abs(u-x)*.5)
+ return 'M'+x+' '+y+' C'+(x+bend)+' '+y+' '+(u-bend)+' '+v+' '+u+' '+v
+}
+function renderCanvas(){
+ $('undo').disabled=!past.length;$('redo').disabled=!future.length
+ $('detach').disabled=!Number.isInteger(d.loads[idx].pin)
+ $('hint').textContent='Drag a GPIO to a signal socket or back. Drag the grid to pan. Example pins only.'
+ const active=d.loads[idx].pin
+ const port=(x,y,attr,c)=>'<circle '+attr+' cx="'+x+'" cy="'+y+'" r="10" fill="#191628" stroke="'+c+'" stroke-width="4"/>'
+ const board='<rect x="35" y="22" width="208" height="388" rx="16" fill="#16383b" stroke="#4f938c" stroke-width="2"/><text x="56" y="54" font-size="20">ESP32-S3</text><rect x="56" y="84" width="92" height="125" rx="6" fill="#b4c2bf"/><path d="M66 122V98h12v18h12V98h12v18h12V98h12v24" stroke="#58605e" stroke-width="4" fill="none"/><text x="71" y="172" fill="#354642">ESPRESSIF</text><rect x="73" y="241" width="54" height="54" rx="5" fill="#101a22"/><rect x="77" y="363" width="58" height="46" rx="6" fill="#acbabe"/>'+
+ pins.map((n,i)=>'<rect x="166" y="'+(pinY(i)-6)+'" width="9" height="12" fill="#eac47a"/><text x="209" y="'+(pinY(i)+5)+'" text-anchor="end">'+n+'</text>'+port(243,pinY(i),'data-pin="'+n+'"',n===active?'#ff91b2':'#93e8db')).join('')
+ let wires='',blocks=''
+ d.loads.forEach((l,i)=>{
+ const {x,y}=coords(l,i),slot=pins.indexOf(l.pin)
+ const c=i===idx?'#ff91b2':'#84e1d9'
+ if(slot>=0)wires+='<path d="'+route(243,pinY(slot),x,y+43)+'" stroke="'+c+'" stroke-width="3" fill="none"/>'
+ blocks+='<g transform="translate('+x+' '+y+')" data-load="'+i+'"><rect width="182" height="86" rx="12" fill="#2f2439" stroke="'+c+'" stroke-width="2"/><text x="19" y="25" font-size="16" class="name"></text><text x="19" y="49" fill="'+c+'">'+(l.volts===null?'OUT':'IN')+' · '+(slot>=0?'GPIO '+l.pin:Number.isInteger(l.pin)?'off map':'unwired')+'</text><text x="19" y="71" fill="#dbcbd5">'+fmt(l.count*l.ma)+' mA</text>'+port(0,43,'data-socket="'+i+'"',c)+'</g>'
+ })
+ map.innerHTML='<svg viewBox="'+[view.x,view.y,view.w,view.h].join(' ')+'" fill="#fff" font-family="monospace" font-size="14">'+wires+board+blocks+'<path id="ghost" fill="none" stroke="#fff" stroke-width="3" pointer-events="none"/></svg>'
+ map.querySelectorAll('.name').forEach((el,i)=>el.textContent=d.loads[i].name)
+}
+
+map.onpointerdown=e=>{
+ if(gesture||e.button!==0)return
+ const p=point(e),t=e.target
+ map.setPointerCapture(e.pointerId)
+ const g=gesture={id:e.pointerId,p,start:{...view},state:snapshot()}
+ if(t.hasAttribute('data-pin'))g.pin=Number(t.dataset.pin)
+ else if(t.hasAttribute('data-socket'))g.socket=Number(t.dataset.socket)
+ else if(t.closest('[data-load]')){
+ idx=g.load=Number(t.closest('[data-load]').dataset.load)
+ g.origin=coords(d.loads[idx],idx)
+ renderCanvas()
+ }
+}
+map.onpointermove=e=>{
+ const g=gesture
+ if(!g||g.id!==e.pointerId)return
+ const p=point(e)
+ if(g.pin!==undefined||g.socket!==undefined){
+ $('ghost').setAttribute('d',route(g.p.x,g.p.y,p.x,p.y))
+ }else if(g.load!==undefined){
+ const l=d.loads[g.load]
+ l.x=Math.round(g.origin.x+p.x-g.p.x)
+ l.y=Math.round(g.origin.y+p.y-g.p.y)
+ g.moved=true;renderCanvas()
+ }else{
+ view.x+=g.p.x-p.x;view.y+=g.p.y-p.y;renderCanvas()
+ }
+}
+map.onpointerup=e=>{
+ const g=gesture
+ if(!g||g.id!==e.pointerId)return
+ gesture=null
+ const t=document.elementFromPoint(e.clientX,e.clientY)
+ const pin=g.pin??Number(t?.dataset.pin),socket=g.socket??Number(t?.dataset.socket)
+ if((g.pin!==undefined||g.socket!==undefined)&&pins.includes(pin)&&d.loads[socket]){
+ remember(g.state);idx=socket;d.loads[idx].pin=pin
+ }else if(g.moved)remember(g.state)
+ edit()
+}
+map.onpointercancel=()=>{
+ if(!gesture)return
+ d=gesture.state.d;idx=gesture.state.idx;gesture=null;edit()
+}
+library()
 edit()
-go('Overview')
+fit()
+go('Studio')
+
+
