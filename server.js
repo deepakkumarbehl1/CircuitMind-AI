@@ -12,6 +12,7 @@ files.set('/universal-canvas.js','universal-canvas.js')
 files.set('/assets/components/esp32-s3-generated.png','assets/components/esp32-s3-generated.png')
 files.set('/editor.js','editor.js')
 for(const asset of ['pdf.min.mjs','pdf.worker.min.mjs','sheets.js','evelta.js'])files.set('/'+asset,asset)
+for(const asset of ['components.js','art.js','kicad.js','symbol-data.js','canvas.js'])files.set('/'+asset,asset)
 files.set('/suppliers.js','suppliers.js')
 files.set('/discovery.js','discovery.js')
 function createServer(key=process.env.OPENROUTER_API_KEY,request=fetch,guard=require('./access')()){

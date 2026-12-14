@@ -1,0 +1,246 @@
+// One canvas for documented boards, imported symbols and legacy projects.
+let gesture=null,selectedPad=null
+const norm=s=>s.toLowerCase().replace(/[^a-z0-9]/g,'')
+const symbols=[]
+function indexLibrary(rows,origin){
+ for(const r of rows)for(const name of r[1])symbols.push({r,name,origin,search:norm(name+' '+r[0])})
+}
+indexLibrary(symbolData,'KiCad')
+const boardProfiles=Parts.definitions.filter(p=>p.type==='board')
+function chooseHardware(p,at){
+ if(p.type==='board'){
+  let name=p.name
+  for(let n=2;project.circuits.some(c=>c.name===name);n++)name=p.name+' '+n
+  project.current=project.circuits.push(Parts.board(p,name))-1
+  commitView()
+ }else{
+  remember();idx=d.loads.length
+  const pos=at?{x:at.x-p.w/2,y:at.y-p.h/2}:{x:440,y:40+Math.max(0,...d.loads.map((l,i)=>coords(l,i).y+coords(l,i).height))}
+  d.loads.push({...Parts.peripheral(p),...pos})
+  $('library').open=false;edit();fit()
+ }
+ $('map').scrollIntoView({block:'nearest'})
+}
+let results=[]
+function hardwareLibrary(){
+ const box=$('hardwareParts')
+ box.replaceChildren();results=[]
+ if(!['','built'].includes($('vendor').value))return
+ const q=norm($('filter').value)
+ const hits=Parts.definitions.filter(p=>norm((p.type==='board'?'Espressif ':'')+p.name+' '+p.note).includes(q))
+ const found=symbols.filter(s=>s.search.includes(q))
+ if(q)found.sort((a,b)=>Number(norm(b.name)===q)-Number(norm(a.name)===q))
+ results=hits.concat(found.slice(0,20).map(s=>Parts.symbol(s.r,s.name,s.origin)))
+ $('partNote').textContent=hits.length+' illustrated variants · '+found.length+' symbol matches'+(found.length>20?' · first 20 shown':'')+'. Select an exact board to create a circuit. Symbols have no verified physical layout.'
+ results.forEach((p,i)=>{
+  const btn=document.createElement('button')
+  btn.className='hardwareCard'
+  const sub=p.type==='board'?'New circuit':p.art==='symbol'?p.category+' · symbol':'Breakout'
+  btn.innerHTML='<svg aria-hidden="true" viewBox="-6 -12 '+(p.w+12)+' '+(p.h+22)+'">'+HardwareArt.defs+HardwareArt.art(p)+p.pads.map(a=>'<circle cx="'+a.x+'" cy="'+a.y+'" r="7" fill="#e8bb73"/>').join('')+'</svg><span><b></b><small></small></span>'
+  btn.querySelector('b').textContent=p.name
+  btn.querySelector('small').textContent=p.pads.length+' pads · '+sub
+  btn.title=p.note
+  btn.draggable=true
+  btn.ondragstart=e=>e.dataTransfer.setData('application/x-profile',String(i))
+  btn.onclick=()=>chooseHardware(p)
+  box.append(btn)
+ })
+}
+if($('importLib'))$('importLib').onchange=async e=>{
+ const f=e.target.files[0]
+ if(!f)return
+ try{
+  if(f.size>4*1024*1024||!f.name.toLowerCase().endsWith('.lib'))throw Error()
+  const rows=readSymbols(await f.text(),'Imported')
+  if(!rows.length||rows.length>2000||rows.reduce((n,r)=>n+r[1].length,0)>4000)throw Error()
+  indexLibrary(rows,f.name)
+  $('filter').value=rows[0][1][0];$('vendor').value='';library()
+  $('importStatus').textContent=rows.length+' single-unit symbols loaded this session. Placed parts are saved with the project.'
+ }catch{$('importStatus').textContent='Choose a legacy .lib up to 4 MiB and 2,000 single-unit definitions.'}
+ e.target.value=''
+}
+function sourceLink(el,p){
+ el.replaceChildren()
+ el.append(p.note||'Unknown profile')
+ if(p.source){
+  const a=document.createElement('a')
+  a.href=p.source;a.target='_blank';a.rel='noopener';a.textContent=' · Pin reference ↗';el.append(a)
+ }
+}
+function physicalFields(l){
+ const b=Parts.model(d,true),p=Parts.model(l)
+ sourceLink($('source'),p)
+ for(const [j,a] of p.pads.entries()){
+  const label=document.createElement('label'),select=document.createElement('select')
+  label.textContent=(a.number||a.id)+' · '+a.label
+  select.add(new Option('Unwired',''))
+  for(const h of b.pads.filter(h=>h.kind===a.kind&&!h.locked))select.add(new Option(h.id+' · '+(h.kind==='gpio'?'IO':'')+h.label,h.id))
+  const node={i:idx,pad:a.id}
+  const current=Parts.edges(d).find(([x,y])=>x.i===-1&&y.i===idx&&y.pad===a.id)?.[0]
+  select.value=current?.pad||''
+  select.disabled=a.locked||select.length===1
+  select.onchange=()=>{
+   remember()
+   if(current)Parts.connect(d,current,node,true)
+   if(select.value)Parts.connect(d,{i:-1,pad:select.value},node)
+   edit()
+  }
+  label.append(select);$('fields').append(label)
+ }
+}
+function layout(){
+ return [d,...d.loads].map((item,k)=>{
+  const i=k-1,p=Parts.model(item,i===-1),angle=item.angle||0
+  const {x,y}=i===-1?{x:d.boardX??57,y:d.boardY??25}:coords(item,i)
+  const w=angle%180?p.h:p.w,h=angle%180?p.w:p.h
+  return {p,i,item,x,y,angle,left:x+(p.w-w)/2,top:y+(p.h-h)/2,w,h}
+ })
+}
+function world(origin,p,a,angle=0){
+ const x=a.x-p.w/2,y=a.y-p.h/2
+ const [u,v]=[[x,y],[-y,x],[-x,-y],[y,-x]][angle/90]
+ return {x:origin.x+p.w/2+u,y:origin.y+p.h/2+v}
+}
+function transformPart(origin,p,angle=0){
+ return 'translate('+origin.x+' '+origin.y+') rotate('+angle+' '+p.w/2+' '+p.h/2+')'
+}
+
+function fit(){
+ const all=layout(),x=Math.min(...all.map(o=>o.left))-45,y=Math.min(...all.map(o=>o.top))-36
+ const w=Math.max(...all.map(o=>o.left+o.w))-x+48,h=Math.max(...all.map(o=>o.top+o.h))-y+42
+ const scale=Math.max(w/760,h/490,.68)
+ Object.assign(view,{x:x-(760*scale-w)/2,y:y-(490*scale-h)/2,w:760*scale,h:490*scale})
+ renderCanvas()
+}
+$('fit').onclick=fit
+function zoom(f){
+ if(view.w*f<160||view.w*f>40000)return
+ view.x+=view.w*(1-f)/2;view.y+=view.h*(1-f)/2;view.w*=f;view.h*=f;renderCanvas()
+}
+$('minus').onclick=()=>zoom(1.25)
+$('plus').onclick=()=>zoom(.8)
+function renderCanvas(){
+ const all=layout(),b=all[0].p,connections=Parts.edges(d)
+ $('undo').disabled=!past.length;$('redo').disabled=!future.length
+ $('detach').disabled=!connections.some(pair=>pair.some(n=>n.i===idx))
+ $('rotatePart').disabled=!d.loads[idx]
+ $('hint').textContent='Click two pads or drag between them. Click a wire to disconnect. Drag a board to move it.'
+ $('boardInfo').textContent=b.name+' · '+b.pads.length+' pads · '+d.ports.length+' GPIO on map'
+ sourceLink($('boardSource'),b)
+ const key=n=>n.i+':'+n.pad
+ const linked=new Set(connections.flat().map(key)),spots=new Map()
+ let bodies='',contacts='',wires=''
+ for(const o of all){
+  const {p,i}=o,transform=transformPart(o,p,o.angle)
+  bodies+='<g data-part="'+i+'" transform="'+transform+'">'+HardwareArt.art(p)
+  if(p.art==='symbol'||p.art==='generic')bodies+='<text x="'+(p.art==='generic'?85:p.w/2)+'" y="24" font-size="13" text-anchor="middle" fill="#fff">'+HardwareArt.esc(p.name.slice(0,24))+'</text>'
+  bodies+='</g>'
+  contacts+='<g transform="'+transform+'">'
+  p.pads.forEach((a,j)=>{
+   const id=key({i,pad:a.id})
+   spots.set(id,world(o,p,a,o.angle))
+   contacts+=HardwareArt.socket(p,a,'data-node="'+i+'" data-pad="'+j+'"',linked.has(id)||selectedPad&&key(selectedPad)===id)
+  })
+  contacts+='</g>'
+ }
+ connections.forEach(([a,z],i)=>{
+  const from=spots.get(key(a)),to=spots.get(key(z))
+  if(!from||!to)return
+  const h=Parts.ref(d,a).pad,t=Parts.ref(d,z).pad
+  const color=({ground:'#a3b6ce',power:'#ff6c78'})[h.kind]||(t.label==='SCL'?'#fac85d':'#53e5c1')
+  const path='M'+from.x+' '+from.y+' C'+(from.x+75)+' '+from.y+' '+(to.x-75)+' '+to.y+' '+to.x+' '+to.y
+  wires+='<g data-wire="'+i+'"><title>'+HardwareArt.esc(h.id+' '+h.label+' → '+t.label)+' · Disconnect</title><path d="'+path+'" stroke="#0d1421" stroke-width="8" fill="none"/><path d="'+path+'" stroke="'+color+'" stroke-width="4" fill="none"/></g>'
+ })
+ map.innerHTML='<svg viewBox="'+[view.x,view.y,view.w,view.h].join(' ')+'" font-family="monospace">'+HardwareArt.defs+bodies+wires+contacts+'<path id="ghost" fill="none" stroke="#ffdf89" stroke-width="3" pointer-events="none"/></svg>'
+}
+function padNode(t){
+ if(!t?.matches('[data-node]'))return null
+ const i=Number(t.dataset.node),p=Parts.model(i<0?d:d.loads[i],i<0)
+ return {i,pad:p.pads[Number(t.dataset.pad)].id}
+}
+function describe(n){
+ const r=Parts.ref(d,n)
+ return r.item.name+' · '+r.pad.id+' · '+r.pad.label+' · '+(r.pad.detail||r.pad.kind)
+}
+function wire(first,last){
+ if(!first||!last||first.i===last.i&&first.pad===last.pad){
+  selectedPad=last||first;renderCanvas()
+  $('hint').textContent=describe(selectedPad)+' — select another pad or press Escape.'
+  return
+ }
+ selectedPad=null
+ try{
+  const state=snapshot()
+  Parts.connect(d,first,last)
+  remember(state);idx=Math.max(first.i,last.i,0);edit()
+  $('hint').textContent=describe(first)+' → '+describe(last)
+ }catch(e){renderCanvas();$('hint').textContent=e.message}
+}
+map.onkeydown=e=>{
+ if(['Enter',' '].includes(e.key)&&padNode(e.target)){
+  e.preventDefault();const t=e.target,sel='[data-node="'+t.dataset.node+'"][data-pad="'+t.dataset.pad+'"]'
+  wire(selectedPad,padNode(t));map.querySelector(sel)?.focus()
+ }
+}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&selectedPad){selectedPad=null;renderCanvas()}})
+map.onmouseover=map.onfocusin=e=>{
+ const n=padNode(e.target)
+ if(n&&!selectedPad)$('hint').textContent=describe(n)
+}
+map.onpointerdown=e=>{
+ if(gesture||e.button!==0)return
+ const p=point(e),t=e.target,node=padNode(t)
+ const wire=t.closest('[data-wire]')
+ if(wire){
+  const pair=Parts.edges(d)[Number(wire.dataset.wire)]
+  remember();Parts.connect(d,...pair,true);edit();return
+ }
+ const part=t.closest('[data-part]')
+ map.setPointerCapture(e.pointerId)
+ const g=gesture={id:e.pointerId,p,state:snapshot(),node}
+ if(part){
+  g.i=Number(part.dataset.part);g.origin=layout()[g.i+1]
+  if(g.i>=0)idx=g.i
+ }
+}
+map.onpointermove=e=>{
+ const g=gesture
+ if(!g||g.id!==e.pointerId)return
+ const p=point(e)
+ if(g.node){$('ghost').setAttribute('d','M'+g.p.x+' '+g.p.y+' L'+p.x+' '+p.y);return}
+ if(g.origin){
+  const x=Math.round(g.origin.x+p.x-g.p.x),y=Math.round(g.origin.y+p.y-g.p.y)
+  if(g.i<0)Object.assign(d,{boardX:x,boardY:y})
+  else Object.assign(d.loads[g.i],{x,y})
+  g.moved=true
+ }else{view.x+=g.p.x-p.x;view.y+=g.p.y-p.y}
+ renderCanvas()
+}
+map.onpointerup=e=>{
+ const g=gesture
+ if(!g||g.id!==e.pointerId)return
+ gesture=null
+ const end=padNode(document.elementFromPoint(e.clientX,e.clientY))
+ if(g.node){
+  if(end&&(end.i!==g.node.i||end.pad!==g.node.pad))wire(g.node,end)
+  else wire(selectedPad,g.node)
+  return
+ }
+ if(g.moved)remember(g.state)
+ edit()
+}
+map.onpointercancel=()=>{
+ if(gesture){d=gesture.state.d;idx=gesture.state.idx;gesture=null;edit()}
+}
+if($('rotateBoard'))$('rotateBoard').onclick=()=>{remember();d.angle=((d.angle||0)+90)%360;edit();fit()}
+if($('rotatePart'))$('rotatePart').onclick=()=>{const l=d.loads[idx];remember();l.angle=((l.angle||0)+90)%360;edit();fit()}
+if($('boardMenu'))$('boardMenu').onchange=e=>{
+ const p=Parts.get(e.target.value)
+ if(p)chooseHardware(p)
+ e.target.value=''
+}
+if($('boardMenu'))for(const p of Parts.definitions)$('boardMenu').add(new Option((p.type==='board'?'New circuit · ':'Add · ')+p.name,p.id))
+if($('viewBoards'))$('viewBoards').onclick=()=>{$('library').open=true;$('filter').value='ESP32';$('vendor').value='built';library();$('filter').focus();$('filter').select()}
+
+renderCanvas()
+
