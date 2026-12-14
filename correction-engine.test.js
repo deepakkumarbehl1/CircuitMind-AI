@@ -1,0 +1,4 @@
+const test=require('node:test'),assert=require('node:assert/strict'),{calculateDivider,planVoltageDivider,applyCorrection}=require('./correction-engine'),Parts=require('./components')
+test('calculates safe nominal divider values',()=>{const v=calculateDivider(5,3.3);assert.equal(v.rTop,10000);assert.ok(v.actualVolts<=3.3)})
+test('rejects incomplete topology',()=>{assert.equal(planVoltageDivider({},{}).status,'insufficient-evidence')})
+test('approved correction inserts two physical components and wires',()=>{const c={loads:[],wires:[]},p=planVoltageDivider(c,{source:{i:-1,pad:'S'},target:{i:0,pad:'T'},ground:{i:-1,pad:'G'}});p.approved=true;const fake={peripheral:x=>({...x}),connect:(c,a,b)=>c.wires.push([a,b])};const r=applyCorrection(c,p,fake);assert.equal(r.inserted.length,2);assert.equal(c.loads.length,2);assert.equal(c.wires.length,3)})
