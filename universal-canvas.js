@@ -43,7 +43,15 @@
     }
     panel.querySelector('#placeUniversal').onclick = () => {
       if (!selected) return
-      let physical = window.CircuitMindParts?.definitions?.find(definition => definition.name === selected.identity.variant || definition.name.includes(selected.identity.variant))
+      const defs = window.CircuitMindParts?.definitions || []
+      const wanted = String(selected.identity.variant).toLowerCase()
+      let physical = defs.find(definition => definition.name.toLowerCase() === wanted || definition.name.toLowerCase().includes(wanted))
+      if (!physical && selected.identity.category === 'board') {
+        const family = String(selected.identity.family || selected.identity.manufacturer || '').toLowerCase()
+        const sku = wanted.match(/esp32-(s3|c3|c6|p4)/)?.[1]
+        physical = defs.find(definition => sku && definition.name.toLowerCase().includes('esp32-' + sku))
+      }
+      if (physical && selected.physical.asset && !physical.asset) physical = { ...physical, asset: selected.physical.asset, assetStatus: selected.evidence.status }
       if (!physical && typeof window.chooseHardware === 'function') {
         physical = { type: selected.identity.category === 'board' ? 'board' : 'module', name: selected.identity.variant, w: selected.physical.width || 220, h: selected.physical.height || 140, asset: selected.physical.asset, pads: selected.pins.map((pin, index) => ({ id: pin.id, label: pin.label, gpio: Number(String(pin.label).replace(/^GPIO/i, '')) || null, kind: pin.kind, x: pin.x, y: pin.y, locked: pin.reserved })), source: selected.evidence.sources[0] || null, art: selected.identity.category === 'board' ? 'generic' : 'symbol' }
       }

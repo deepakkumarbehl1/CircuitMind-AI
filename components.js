@@ -87,7 +87,7 @@ const Parts=(()=>{
  const ports=p=>p.pads.filter(a=>a.kind==='gpio'&&!a.locked).map(a=>a.gpio)
  function board(p,name=p.name){
   if(p.type!=='board')throw Error('Select a controller')
-  return {name,board:p.name,profile:p.id,ports:ports(p),loads:[],limit:NaN,budget:NaN}
+  return {name,board:p.name,profile:p.id,asset:p.asset||null,source:p.source||null,art:p.art||'generic',w:p.w,h:p.h,ports:ports(p),loads:[],limit:NaN,budget:NaN}
  }
  function symbol([category,names,pins],name=names[0],origin='KiCad'){
   if(!pins.length||pins.length>512||!names.includes(name))throw Error('Invalid symbol')
@@ -104,7 +104,12 @@ const Parts=(()=>{
   return {...common,signals:p.pads.filter(a=>a.kind==='gpio').map(a=>({name:a.label,id:a.id,pin:NaN}))}
  }
  function model(item,controller=false){
-  const p=get(item.profile)||item.definition
+  let p=get(item.profile)||item.definition
+  if(!p&&controller&&item.board){
+   const text=String(item.board).toLowerCase()
+   const family=text.match(/esp32[- ]?(s3|c3|c6|p4)/)?.[1]
+   if(family)p=definitions.find(def=>def.name.toLowerCase().includes('esp32-'+family))
+  }
   if(p)return p
   if(controller){
    const pads=item.ports.map((gpio,i)=>({id:'IO'+gpio,gpio,label:String(gpio),kind:'gpio',x:194,y:20+i*25}))
