@@ -20,6 +20,7 @@ function normalizeComponent(input) {
     physical: Object.freeze({ width: Number.isFinite(physical.width) ? physical.width : null, height: Number.isFinite(physical.height) ? physical.height : null, asset: physical.asset ?? null, thumbnail: physical.thumbnail ?? null }),
     pins: Object.freeze(pins.map(pin => Object.freeze({ id: pin.id, label: pin.label ?? pin.id, number: pin.number ?? null, kind: pin.kind ?? 'unknown', signal: pin.signal ?? null, x: pin.x, y: pin.y, reserved: Boolean(pin.reserved), evidence: pin.evidence ?? null }))),
     electrical: Object.freeze({ operatingVoltage: electrical.operatingVoltage ?? null, logicVoltage: electrical.logicVoltage ?? null, current: electrical.current ?? null, interfaces: Object.freeze(Array.isArray(electrical.interfaces) ? electrical.interfaces.map(String) : []) }),
+    electricalProfile: input.electricalProfile && typeof input.electricalProfile === 'object' ? Object.freeze(input.electricalProfile) : null,
     evidence: Object.freeze({ status: input.evidence?.status ?? 'unknown', sources: Object.freeze(Array.isArray(input.evidence?.sources) ? input.evidence.sources.map(String) : []), license: input.evidence?.license ?? null }),
     assets: Object.freeze(input.assets || {}), firmware: Object.freeze(input.firmware || {}), simulation: Object.freeze(input.simulation || {}), dependencies: Object.freeze(Array.isArray(input.dependencies) ? input.dependencies : [])
   })
