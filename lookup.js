@@ -12,6 +12,8 @@ function documents(q){
  return [['Analog Devices',id,'https://www.analog.com/media/en/technical-documentation/data-sheets/'+id+'.pdf']]
  if(/^rp(2040|2350)$/.test(id))
  return [['Raspberry Pi',id,'https://datasheets.raspberrypi.com/'+id+'/'+id+'-datasheet.pdf']]
+ if(id==='bme280')
+ return [['Bosch Sensortec',id,'https://www.bosch-sensortec.com/media/boschsensortec/downloads/datasheets/bst-bme280-ds002.pdf']]
  if(/^stm(8|32)/.test(id))
  return [['STMicroelectronics',id,'https://www.st.com/resource/en/datasheet/'+id+'.pdf']]
  return []
