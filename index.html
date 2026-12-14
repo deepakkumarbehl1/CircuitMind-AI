@@ -1,8 +1,22 @@
 <!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>CircuitMind AI</title><link rel=stylesheet href=glass.css>
 <body><div id=splash><strong>⌘</strong>CircuitMind AI</div>
 <main><nav id=nav aria-label="Workspace"></nav>
-<header><strong>CircuitMind AI</strong><small id=status></small><button id=reset>Reset demo</button><button id=exportBtn>Export ↓</button></header>
-<section><div><h1 id=title>Overview</h1><small>V4 rover &nbsp; / &nbsp; ESP32-S3 &nbsp; / &nbsp; Example ratings</small></div><button id=add class=primary>＋ Components</button></section>
+<header><strong>CircuitMind AI</strong><small id=status></small><select id=projectPick aria-label="Active project"></select><button id=newProject>＋ Project</button><button id=exportBtn>Export project ↓</button></header>
+<section><div><h1 id=title>Overview</h1><small id=breadcrumb></small></div><button id=add class=primary>＋ Components</button></section>
+<section id=circuits><div id=circuitTabs></div><button id=newCircuit>＋ Circuit</button><button id=settings>Settings</button></section>
+<details id=system class=card><summary id=systemTitle>System connections</summary>
+<p>Model a one-way UART signal between two circuits. Add a second link for the reverse direction. Only pin use is checked. Voltage, common ground and UART capability require separate verification.</p>
+<form id=linkForm><section><label>From<select id=sender required></select></label><label>TX GPIO<select id=tx></select></label><span>→</span><label>To<select id=receiver required></select></label><label>RX GPIO<select id=rx></select></label><button class=primary id=connect>Add link</button></section></form>
+<div id=connections></div><div id=systemReview></div></details>
+<dialog id=manager><form id=projectForm><h2 id=formTitle></h2>
+<label id=projectLabel>Project name<input id=projectName maxlength=60 required></label>
+<label id=starterLabel>Start with<select id=starter><option value=blank>Blank circuit</option><option value=demo>V4 rover sample</option></select></label>
+<label>Circuit name<input id=circuitName required maxlength=48></label>
+<label>Controller or processor<select id=boardChoice></select></label>
+<label id=customLabel>Custom model<input id=customName maxlength=42></label>
+<label>Canvas GPIO numbers<input id=pinList required maxlength=90></label>
+<small>Enter 1–10 distinct numbers separated by commas. These are illustrative ports. Confirm your board revision, electrical limits and reserved pins. Changing ports keeps existing assignments visible in the audit.</small>
+<p role=alert id=formError></p><section><button type=button id=dismiss>Cancel</button><button class=primary id=submitProject>Save</button></section></form></dialog>
 <div class=view id=Overview>
 <div class=grid><div class=card><section><h2>Rail usage</h2><button data-go=Power>Details ↗</button></section><div class=row><div id=ring><strong id=percent></strong></div><div id=legend></div></div></div>
 <div><h2>Workspace</h2><div id=tiles></div></div></div>
@@ -21,7 +35,7 @@
 <section><button id=saveSheet class=primary>Save selected to My parts</button><button id=exportSheet>Export JSON</button><span id=selected></span></section>
 <p id=sheetMsg role=status></p><details id=viewer><summary>Source page</summary><canvas id=pageImage></canvas></details>
 </div></details>
-<details id=library class=card open><summary>Component library · <span id=size></span></summary>
+<details id=library class=card><summary>Component library · <span id=size></span></summary>
 <section><input type=search id=filter placeholder="Search ESP32 P4, RP2040, BME280…" aria-label="Find components" maxlength=120>
 <select id=vendor aria-label="Filter library"><option value="">All sources</option><option value="saved">My parts</option><option value="built">Canvas profiles</option><option>robocraze.com</option><option>quartzcomponents.com</option><option>evelta.com</option></select>
 <button id=custom>＋ Missing part</button></section>

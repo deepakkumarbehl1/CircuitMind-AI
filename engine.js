@@ -21,13 +21,14 @@ function plan(text){
  if(!names.length&&/humidity|temperature/i.test(text))names.push('SHT31-D')
  return names
 }
-function propose(d,names){
+function propose(d,names,reserved=[]){
  if(!Array.isArray(names)||!names.length||names.length>8||names.some(n=>typeof n!=='string'||!Object.hasOwn(profiles,n)))throw Error('Specify BME280, SHT31-D, weather or humidity.')
- const used=d.loads.flatMap(l=>[l.pin,l.clock])
- const bus=d.loads.find(l=>l.bus&&Number.isInteger(l.pin)&&Number.isInteger(l.clock)&&l.pin!==l.clock)
- const free=[8,9,5,6,7,10,1,2].filter(p=>!used.includes(p))
+ const used=[...reserved,...d.loads.flatMap(l=>[l.pin,l.clock])]
+ const ports=d.ports||[8,9,5,6,7,10,1,2]
+ const bus=d.loads.find(l=>l.bus&&ports.includes(l.pin)&&ports.includes(l.clock)&&!reserved.includes(l.pin)&&!reserved.includes(l.clock)&&l.pin!==l.clock)
+ const free=ports.filter(p=>!used.includes(p))
  const pin=bus?bus.pin:free[0],clock=bus?bus.clock:free[1]
- if(!pin||!clock)throw Error('No available example pair. Review GPIO assignments.')
+ if(pin===undefined||clock===undefined)throw Error('No available example pair. Review GPIO assignments.')
  const added=[]
  for(const name of names){
  const occupied=[...d.loads,...added].filter(l=>l.bus&&l.pin===pin&&l.clock===clock).map(l=>l.addr)
@@ -37,14 +38,23 @@ function propose(d,names){
  }
  return added
 }
-function audit(d){
+function audit(d,reserved=[]){
  const buses=[],addresses=new Set()
  for(const [i,l] of d.loads.entries())if(l.bus)buses.push({...l,label:l.name+' #'+(i+1)})
  const issues=[],pins=new Map()
+ for(const n of reserved){
+ if(pins.has(n))issues.push(['Conflict','Multiple UART signals use GPIO '+n+'.'])
+ if(d.ports&&!d.ports.includes(n))issues.push(['Off map','UART GPIO '+n+' is outside this controller map.'])
+ pins.set(n,'a UART connection')
+ }
+ if(d.ports&&!Number.isFinite(d.limit))issues.push(['Unknown','Enter the controller input limit under Power.'])
  let total=0
  const valid=n=>Number.isFinite(n)&&n>=0
  d.loads.forEach((l,i)=>{
  const label=l.name+' #'+(i+1)
+ if(d.ports)for(const n of l.bus?[l.pin,l.clock]:[l.pin]){
+ if(Number.isInteger(n)&&!d.ports.includes(n))issues.push(['Off map',label+' uses GPIO '+n+' outside this controller map.'])
+ }
  if(l.custom)issues.push(['Unverified',label+' is a custom single-signal model. Verify ratings, wiring and pin functions independently.'])
  if(!l.bus){
  if(!Number.isInteger(l.pin)||l.pin<0)issues.push(['Unknown',label+' needs a GPIO number'])
@@ -91,3 +101,27 @@ if(typeof module!=='undefined')module.exports.nextSlot=nextSlot
 
 
 if(typeof module!=='undefined')Object.assign(module.exports,{plan,propose,sensor})
+
+const standardPorts=[1,2,3,4,5,6,7,8,9,10]
+function parsePorts(text){
+ const parts=text.split(',').map(x=>x.trim()),ports=parts.map(Number)
+ if(ports.length>10||parts.some(x=>!/^\d{1,4}$/.test(x))||new Set(ports).size!==ports.length)throw Error('Use 1–10 unique GPIO numbers between 0 and 9999.')
+ return ports
+}
+function makeCircuit(name,board,ports,study){
+ return {name,board,ports:[...ports],...(study||{limit:NaN,budget:NaN,loads:[]})}
+}
+function initialWorkspace(study){
+ const circuit=makeCircuit(study?'Main controller':'Main','ESP32-S3',standardPorts,study)
+ return {active:0,projects:[{name:study?'V4 rover':'Untitled project',current:0,circuits:[circuit],links:[]}]}
+}
+function reservations(project,i){
+ return project.links.flatMap(l=>l.from===i?[l.tx]:l.to===i?[l.rx]:[])
+}
+function reportFor(project){
+ return {scope:'Illustrative GPIO and independent 5 V rail estimates. UART pin allocation only. No safety certification.',project,
+ audits:project.circuits.map((c,i)=>({circuit:c.name,...audit(c,reservations(project,i))}))}
+}
+const encodeWorkspace=value=>JSON.stringify(value,(key,v)=>Number.isNaN(v)?{unknownNumber:true}:v)
+const decodeWorkspace=text=>JSON.parse(text,(key,v)=>v?.unknownNumber===true?NaN:v)
+if(typeof module!=='undefined')Object.assign(module.exports,{parsePorts,makeCircuit,initialWorkspace,reservations,reportFor,encodeWorkspace,decodeWorkspace})

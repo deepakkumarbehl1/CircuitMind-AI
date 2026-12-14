@@ -18,3 +18,5 @@ Scope review against original 15 features
 - Partial: visual builder, two-sensor architect, limited automatic pin allocation, single-rail estimates, limited safety audit, datasheet evidence, signal diagram, JSON export.
 - Missing: firmware generator, compiler, serial debugger, owned-stock inventory, BOM, decision history, live hardware dashboard.
 - Next integration target: one documented controller and two modules through editing, audit, firmware generation, compile, report and hardware validation. Multiple controllers and cross-circuit checks are still open.
+
+Workspace iteration — Migrated the existing rover locally and confirmed the three original findings and GPIO 4, 4 and 8 assignments. Browser-created a separate Dual-controller example with Main (ESP32-P4) and Sensors (RP2040), reload-tested one UART link and switched between projects. Offline draft used GPIO 2 and 3 after GPIO 1 was reserved. Three example sensors added. Unknown inputs remain open. Node test suite passed 36 tests. This is a logical example without hardware validation.

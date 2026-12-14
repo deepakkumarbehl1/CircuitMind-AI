@@ -55,3 +55,22 @@ button:disabled{opacity:.45;cursor:default;transform:none}
 #evidence button{float:right;padding:5px 12px}
 #pageImage{width:100%;height:auto}
 #liveResults{max-height:230px}
+#circuits{margin:18px 0 12px;justify-content:flex-start;gap:8px}
+#circuitTabs{display:flex;flex-wrap:wrap;gap:6px;max-width:100%}
+#circuitTabs button{overflow-wrap:anywhere}
+#circuitTabs [aria-pressed=true]{background:#59283e;color:white}
+#projectPick{max-width:210px}
+#system{padding:12px 16px;margin-bottom:12px}
+#system summary{font-weight:600}
+#systemReview{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:12px}
+#systemReview p{background:#fff5;border-radius:16px;padding:12px;overflow-wrap:anywhere}
+#systemReview small{display:block;margin-top:6px}
+#connections section{margin-top:10px}
+#manager{width:min(94vw,460px);border:1px solid #fffb;border-radius:24px;background:#fae8e8;color:#331c2a;padding:26px}
+#manager::backdrop{background:#30132685;backdrop-filter:blur(6px)}
+#manager label:not([hidden]){display:block;margin:12px 0}
+#manager select,#linkForm select{display:block;width:100%;margin-top:4px}
+#manager input,#manager select{background:#fffc}
+#formError{color:#932141}#manager [hidden],#linkForm[hidden]{display:none}
+#breadcrumb{overflow-wrap:anywhere}
+@media(max-width:700px){#projectPick{max-width:145px}#circuits button{font-size:12px}}

@@ -1,6 +1,11 @@
 const $=id=>document.getElementById(id)
-let d=demo(),idx=0,version=0
-try{d=JSON.parse(localStorage.cmStudy,(k,v)=>v==='unknown'?NaN:v)||d}catch{}
+let workspace=initialWorkspace(),storageOK=true
+try{
+ if(localStorage.cmWorkspace)workspace=decodeWorkspace(localStorage.cmWorkspace)
+ else if(localStorage.cmStudy)workspace=initialWorkspace(JSON.parse(localStorage.cmStudy,(k,v)=>v==='unknown'?NaN:v))
+}catch{storageOK=false}
+let project=workspace.projects[workspace.active],d=project.circuits[project.current],idx=0,version=0
+const currentAudit=()=>audit(d,reservations(project,project.current))
 function field(parent,obj,key,title){
  const label=document.createElement('label'),input=document.createElement('input')
  label.textContent=title
@@ -14,7 +19,9 @@ function edit(){
  const l=d.loads[idx]
  $('fields').replaceChildren();$('rail').replaceChildren()
  $('source').replaceChildren()
- if(l.bus){
+ if(!l){
+ $('source').textContent='Empty circuit · Use Components or Circuit Architect to add your first part.'
+ }else if(l.bus){
  field('fields',l,'pin','SDA GPIO')
  field('fields',l,'clock','SCL GPIO')
  field('fields',l,'volts','Bus high (V)')
@@ -32,20 +39,22 @@ function edit(){
  field('fields',l,'count','Units');field('fields',l,'ma','mA per unit')
  }
  field('rail',d,'limit','GPIO input limit (V)');field('rail',d,'budget','Rail capacity (mA)')
- $('remove').disabled=d.loads.length===1
+ $('remove').disabled=$('pick').disabled=!l
  draw()
 }
 function draw(){
  $('apply').hidden=true;$('proposal').textContent='';version++;dashboard();$('reply').textContent=''
- try{localStorage.cmStudy=JSON.stringify(d,(k,v)=>Number.isNaN(v)?'unknown':v);$('status').textContent='● Saved locally'}catch{$('status').textContent='Session only'}
- const {issues,total}=audit(d)
+ project.circuits[project.current]=d
+ refreshWorkspace()
+ try{if(!storageOK)throw Error();localStorage.cmWorkspace=encodeWorkspace(workspace);$('status').textContent='● Saved locally'}catch{$('status').textContent='Session only'}
+ const {issues,total}=currentAudit()
  $('num').textContent=issues.length+' findings'
  $('findings').replaceChildren()
  for(const [type,msg] of issues){
  const el=document.createElement('div'),p=document.createElement('p')
  el.className='issue '+type;el.textContent=type;p.textContent=msg;el.append(p);$('findings').append(el)
  }
- if(!issues.length)$('findings').textContent='No findings in these three checks.'
+ if(!issues.length)$('findings').textContent='No conflicts found in modeled signals.'
  $('power').textContent=(Number.isFinite(total)?+total.toFixed(3):'?')+' mA listed / '+(Number.isFinite(d.budget)?d.budget:'?')+' mA available'
  $('gauge').value=d.budget>0&&Number.isFinite(total)?Math.min(total/d.budget,1):0
  renderCanvas()
@@ -53,11 +62,11 @@ function draw(){
 $('pick').onchange=e=>{idx=e.target.selectedIndex;edit()}
 $('add').onclick=()=>{go('Studio');$('library').open=true;$('filter').focus()}
 $('remove').onclick=()=>{remember();d.loads.splice(idx,1);idx=0;edit()}
-$('reset').onclick=()=>{if(confirm('Replace your saved study with the example?')){remember();d=demo();idx=0;edit()}}
+
 $('exportBtn').onclick=()=>{
  const a=document.createElement('a')
- a.href=URL.createObjectURL(new Blob([JSON.stringify({scope:'Illustrative dedicated GPIO and listed loads on one 5 V rail only. No safety certification.',design:d,...audit(d)},null,2)],{type:'application/json'}))
- a.download='circuitmind-audit.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)
+ a.href=URL.createObjectURL(new Blob([JSON.stringify(reportFor(project),null,2)],{type:'application/json'}))
+ a.download='circuitmind-project.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)
 }
 async function local(path,body){
  const res=await fetch('http://localhost:11434/api/'+path,{method:body?'POST':'GET',headers:body?{'Content-Type':'application/json'}:{},body:JSON.stringify(body),signal:AbortSignal.timeout(60000)})
@@ -75,7 +84,7 @@ $('scan').onclick=async()=>{
 $('ask').onclick=async()=>{
  const v=version;$('ask').disabled=true;$('reply').textContent='Thinking locally…'
  try{
- const r=await local('chat',{model:$('models').value,stream:false,messages:[{role:'user',content:'Explain these audit findings briefly for a student. Flag uncertainty. Do not certify safety. '+JSON.stringify(audit(d).issues)}]})
+ const r=await local('chat',{model:$('models').value,stream:false,messages:[{role:'user',content:'Explain these audit findings briefly for a student. Flag uncertainty. Do not certify safety. '+JSON.stringify(currentAudit().issues)}]})
  if(v===version)$('reply').textContent='AI explanation · verify independently\n'+r.message.content
  }catch{if(v===version)$('reply').textContent='Model unavailable or timed out.'}
  finally{$('ask').disabled=false}
@@ -114,12 +123,12 @@ function rows(){
 }
 $('search').oninput=rows
 function dashboard(){
- const {issues,total}=audit(d),pct=d.budget>0?total*100/d.budget:NaN
+ const {issues,total}=currentAudit(),pct=d.budget>0?total*100/d.budget:NaN
  $('ring').style.setProperty('--usage',(Number.isFinite(pct)?Math.min(100,pct):0)+'%')
  $('percent').textContent=fmt(Math.round(pct))+'%'
  $('legend').innerHTML='<b>'+fmt(total)+' mA</b> listed<br>'+fmt(d.budget)+' mA capacity<br>'+fmt(d.budget-total)+' mA margin'
  $('tiles').innerHTML=[['Studio','Loads',d.loads.length],['Pins','Unique pins',new Set(d.loads.flatMap(l=>[l.pin,l.clock]).filter(n=>Number.isInteger(n)&&n>=0)).size,'Studio'],['Issues','Findings',issues.length,'Studio'],['Power','Listed power',fmt(total/200)+' W'],['Power','Rail limit',fmt(d.budget/1000)+' A'],['Tutor','AI tutor','Open ↗']].map(([k,label,val,page])=>'<button data-go="'+(page||k)+'">'+icon(k)+'<strong>'+val+'</strong>'+label+'</button>').join('')
- $('math').textContent=d.loads.filter(l=>!l.bus).map(l=>fmt(l.count)+' × '+fmt(l.ma)).join(' + ')+' = '+fmt(total)+' mA. At 5 V this is '+fmt(total/200)+' W.'
+ $('math').textContent=(d.loads.filter(l=>!l.bus).map(l=>fmt(l.count)+' × '+fmt(l.ma)).join(' + ')||'0')+' = '+fmt(total)+' mA. At 5 V this is '+fmt(total/200)+' W.'
  $('preview').textContent=JSON.stringify({railV:5,limitV:d.limit,budgetMA:d.budget,totalMA:total,findings:issues.map(x=>x[0]),loads:d.loads.map(({pin,volts,count,ma,bus,clock,addr})=>bus?{pin,clock,addr,volts,excludedFromRail:true}:{pin,direction:volts===null?'output':'input',volts,count,ma})},null,1)
  $('result').textContent=''
  rows()
@@ -216,7 +225,7 @@ function zoom(f){
 }
 $('plus').onclick=()=>zoom(.8)
 $('minus').onclick=()=>zoom(1.25)
-const pins=[1,2,3,4,5,6,7,8,9,10]
+let pins=d.ports
 const pinY=i=>80+30*i
 let gesture=null
 function route(x,y,u,v){
@@ -224,12 +233,13 @@ function route(x,y,u,v){
  return 'M'+x+' '+y+' C'+(x+bend)+' '+y+' '+(u-bend)+' '+v+' '+u+' '+v
 }
 function renderCanvas(){
+ pins=d.ports
  $('undo').disabled=!past.length;$('redo').disabled=!future.length
- $('detach').disabled=!Number.isInteger(d.loads[idx].pin)&&!Number.isInteger(d.loads[idx].clock)
+ $('detach').disabled=!Number.isInteger(d.loads[idx]?.pin)&&!Number.isInteger(d.loads[idx]?.clock)
  $('hint').textContent='Drag a GPIO to a signal socket or back. Drag the grid to pan. Example pins only.'
- const active=d.loads[idx].pin
+ const active=d.loads[idx]?.pin
  const port=(x,y,attr,c)=>'<circle '+attr+' cx="'+x+'" cy="'+y+'" r="10" fill="#191628" stroke="'+c+'" stroke-width="4"/>'
- const board='<rect x="35" y="22" width="208" height="388" rx="16" fill="#16383b" stroke="#4f938c" stroke-width="2"/><text x="56" y="54" font-size="20">ESP32-S3</text><rect x="56" y="84" width="92" height="125" rx="6" fill="#b4c2bf"/><path d="M66 122V98h12v18h12V98h12v18h12V98h12v24" stroke="#58605e" stroke-width="4" fill="none"/><text x="71" y="172" fill="#354642">ESPRESSIF</text><rect x="73" y="241" width="54" height="54" rx="5" fill="#101a22"/><rect x="77" y="363" width="58" height="46" rx="6" fill="#acbabe"/>'+
+ const board='<rect x="35" y="22" width="208" height="388" rx="16" fill="#16383b" stroke="#4f938c" stroke-width="2"/><text x="56" y="54" font-size="16" id="boardText"></text><rect x="56" y="84" width="92" height="125" rx="6" fill="#b4c2bf"/><path d="M66 122V98h12v18h12V98h12v18h12V98h12v24" stroke="#58605e" stroke-width="4" fill="none"/><text x="71" y="172" fill="#354642">CONTROL</text><rect x="73" y="241" width="54" height="54" rx="5" fill="#101a22"/><rect x="77" y="363" width="58" height="46" rx="6" fill="#acbabe"/>'+
  pins.map((n,i)=>'<rect x="166" y="'+(pinY(i)-6)+'" width="9" height="12" fill="#eac47a"/><text x="209" y="'+(pinY(i)+5)+'" text-anchor="end">'+n+'</text>'+port(243,pinY(i),'data-pin="'+n+'"',n===active?'#ff91b2':'#93e8db')).join('')
  let wires='',blocks=''
  d.loads.forEach((l,i)=>{
@@ -248,6 +258,7 @@ function renderCanvas(){
  blocks+='<g transform="translate('+x+' '+y+')" data-load="'+i+'"><rect width="182" height="86" rx="12" fill="#2f2439" stroke="'+c+'" stroke-width="2"/><text x="19" y="25" font-size="16" class="name"></text><text x="19" y="49" fill="'+c+'">'+(l.volts===null?'OUT':'IN')+' · '+(slot>=0?'GPIO '+l.pin:Number.isInteger(l.pin)?'off map':'unwired')+'</text><text x="19" y="71" fill="#dbcbd5">'+fmt(l.count*l.ma)+' mA</text>'+port(0,43,'data-socket="'+i+'"',c)+'</g>'
  })
  map.innerHTML='<svg viewBox="'+[view.x,view.y,view.w,view.h].join(' ')+'" fill="#fff" font-family="monospace" font-size="14">'+wires+board+blocks+'<path id="ghost" fill="none" stroke="#fff" stroke-width="3" pointer-events="none"/></svg>'
+ $('boardText').textContent=d.board.length>17?d.board.slice(0,16)+'…':d.board
  map.querySelectorAll('.name').forEach((el,i)=>el.textContent=d.loads[i].name.length>15?d.loads[i].name.slice(0,14)+'…':d.loads[i].name)
 }
 
@@ -309,7 +320,7 @@ async function generate(ai){
  names=JSON.parse(r.message.content).parts
  }
  if(v!==version||text!==$('brief').value)return
- draftParts=propose(d,names)
+ draftParts=propose(d,names,reservations(project,project.current))
  $('proposal').textContent=draftParts.map(l=>l.name+' '+l.addr).join(' · ')+' — SDA '+draftParts[0].pin+', SCL '+draftParts[0].clock+'. Example pins only. Verify address selection, board compatibility and bus voltage.'
  $('apply').hidden=false
  }catch(e){$('proposal').textContent=ai&&!e.message.startsWith('Open Tutor')?'No valid AI proposal. Try Draft offline.':e.message}
@@ -322,11 +333,133 @@ $('apply').onclick=()=>{
  for(const part of draftParts)d.loads.push({...part,...nextSlot(d.loads.map(coords))})
  $('architect').open=false;edit();fit()
 }
+const boards=['ESP32-S3','ESP32-P4','RP2040','RP2350','Arduino Uno','STM32','Custom']
+for(const model of boards)$('boardChoice').add(new Option(model,model))
+let mode
+function showManager(kind){
+ mode=kind
+ const create=mode==='project',settings=mode==='settings'
+ $('formTitle').textContent=create?'New project':settings?'Project & circuit settings':'Add a circuit'
+ $('projectLabel').hidden=mode==='circuit'
+ $('starterLabel').hidden=!create
+ $('starter').value='blank'
+ $('projectName').value=create?'':project.name
+ $('projectName').required=mode!=='circuit'
+ $('circuitName').value=settings?d.name:create?'Main':'Circuit '+(project.circuits.length+1)
+ $('boardChoice').value=settings?(boards.includes(d.board)?d.board:'Custom'):'ESP32-S3'
+ $('customName').value=settings?d.board:''
+ $('boardChoice').onchange()
+ if(settings)$('pinList').value=d.ports.join(', ')
+ $('starter').onchange()
+ $('formError').textContent=''
+ $('manager').showModal()
+}
+$('newProject').onclick=()=>showManager('project')
+$('newCircuit').onclick=()=>showManager('circuit')
+$('settings').onclick=()=>showManager('settings')
+$('dismiss').onclick=()=>$('manager').close()
+$('boardChoice').onchange=()=>{
+ const model=$('boardChoice').value
+ $('customLabel').hidden=model!=='Custom'
+ $('pinList').value=(model==='ESP32-P4'?[2,3,4,5,6,8,20,21,22,23]:standardPorts).join(', ')
+}
+$('starter').onchange=()=>{
+ const sample=$('starter').value==='demo'
+ $('boardChoice').disabled=$('pinList').disabled=sample
+ if(sample){$('boardChoice').value='ESP32-S3';$('boardChoice').onchange()}
+}
+function commitView(){
+ past.length=future.length=0
+ idx=0;gesture=null
+ d=project.circuits[project.current]
+ $('brief').oninput();$('search').value=''
+ $('system').open=false;$('architect').open=false;$('library').open=false
+ $('sheets').open=false;$('filter').value='';$('vendor').value='';$('partForm').hidden=true
+ library();edit();fit();go('Studio')
+}
+function selectCircuit(i){
+ project.current=i;commitView()
+}
+$('projectPick').onchange=()=>{
+ workspace.active=$('projectPick').selectedIndex
+ project=workspace.projects[workspace.active]
+ commitView()
+}
+$('projectForm').onsubmit=e=>{
+ e.preventDefault()
+ try{
+ const title=$('projectName').value.trim(),name=$('circuitName').value.trim()
+ const board=$('boardChoice').value==='Custom'?$('customName').value.trim():$('boardChoice').value
+ const ports=parsePorts($('pinList').value)
+ if(!name||!board||!title)throw Error('Enter names for the project, circuit and controller.')
+ const same=(a,b)=>a.toLowerCase()===b.toLowerCase()
+ if(workspace.projects.some(p=>(mode==='project'||p!==project)&&same(p.name,title)))throw Error('Use a distinct project name.')
+ if(mode!=='project'&&project.circuits.some(c=>(mode!=='settings'||c!==d)&&same(c.name,name)))throw Error('Use a distinct circuit name.')
+ if(mode==='settings'){
+ project.name=title;Object.assign(d,{name,board,ports})
+ }else{
+ const c=makeCircuit(name,board,ports,$('starter').value==='demo'?demo():null)
+ if(mode==='project'){
+ project={name:title,current:0,links:[],circuits:[c]}
+ workspace.active=workspace.projects.push(project)-1
+ }else project.current=project.circuits.push(c)-1
+ }
+ $('manager').close();commitView()
+ }catch(err){$('formError').textContent=err.message}
+}
+function connectionPins(select,field){
+ const circuit=project.circuits[Number($(select).value)]
+ $(field).replaceChildren(...circuit.ports.map(n=>new Option(n,n)))
+ $('connect').disabled=$('sender').value===$('receiver').value
+}
+$('sender').onchange=()=>connectionPins('sender','tx')
+$('receiver').onchange=()=>connectionPins('receiver','rx')
+$('linkForm').onsubmit=e=>{
+ e.preventDefault()
+ const link={from:Number($('sender').value),to:Number($('receiver').value),tx:Number($('tx').value),rx:Number($('rx').value)}
+ if(link.from!==link.to&&!project.links.some(l=>JSON.stringify(l)===JSON.stringify(link))){
+ project.links.push(link);draw()
+ }
+}
+function refreshWorkspace(){
+ $('breadcrumb').textContent=d.name+' / '+d.board+' · Illustrative GPIO map'
+ $('projectPick').replaceChildren(...workspace.projects.map((p,i)=>new Option(p.name,i)))
+ $('projectPick').selectedIndex=workspace.active
+ const circuits=project.circuits
+ $('circuitTabs').replaceChildren()
+ $('systemReview').replaceChildren()
+ const report=reportFor(project)
+ let total=0
+ circuits.forEach((c,i)=>{
+ const tab=document.createElement('button')
+ tab.textContent=c.name+' · '+c.board
+ tab.setAttribute('aria-pressed',String(i===project.current))
+ tab.onclick=()=>selectCircuit(i)
+ $('circuitTabs').append(tab)
+ const issues=report.audits[i].issues
+ total+=issues.length
+ const line=document.createElement('p')
+ line.textContent=c.name+' · '+c.loads.length+' loads · '+issues.length+' findings'
+ for(const [type,msg] of issues){
+ const note=document.createElement('small');note.textContent=type+' — '+msg;line.append(note)
+ }
+ $('systemReview').append(line)
+ })
+ $('systemTitle').textContent='System review · '+circuits.length+' circuit'+(circuits.length===1?'':'s')+' · '+project.links.length+' UART link'+(project.links.length===1?'':'s')+' · '+total+' findings'
+ $('linkForm').hidden=circuits.length<2
+ for(const id of ['sender','receiver'])$(id).replaceChildren(...circuits.map((c,i)=>new Option(c.name,i)))
+ $('sender').selectedIndex=project.current
+ $('receiver').selectedIndex=(project.current+1)%circuits.length
+ $('sender').onchange();$('receiver').onchange()
+ $('connections').replaceChildren()
+ project.links.forEach((l,i)=>{
+ const row=document.createElement('section'),del=document.createElement('button')
+ row.textContent=circuits[l.from].name+' TX '+l.tx+' → '+circuits[l.to].name+' RX '+l.rx
+ del.textContent='Remove link';del.onclick=()=>{project.links.splice(i,1);draw()}
+ row.append(del);$('connections').append(row)
+ })
+}
 library()
 edit()
 fit()
 go('Studio')
-
-
-
-

@@ -16,3 +16,9 @@ Stage 3 — Run node server.js and open http://127.0.0.1:4178. Search for a mode
 Start node server.js and open http://127.0.0.1:4178. Select a local PDF or choose Analyze PDF on a manufacturer result. PDF.js 6.5.438 runs in the browser. See PDFJS-LICENSE.txt. Local documents are not uploaded. The server retrieves only known manufacturer paths for live PDFs. Limit 25 MB, first 400 pages, text PDFs only. No OCR. Select candidate lines, view PDF page numbers, and save unverified evidence under My parts or export JSON. The original file is not stored. Differing values can be due to unrelated operating conditions. Pin tokens do not constitute a validated pin map. No extracted number changes engineering limits automatically.
 
 Evelta listing refresh uses node evelta.mjs separately from node refresh.mjs. Listings are URL-derived search references only.
+
+## Project workspace
+
+Use + Project to start empty or choose the V4 rover sample. Existing cmStudy data is copied on first use. The old record stays unchanged. Projects persist in this browser origin. Settings renames a project or circuit and edits its illustrative controller and GPIO map. Select + Circuit to add a controller to the current project. Each circuit has its own 5 V load estimate and unknown input limit and current budget until entered in Power.
+
+System review creates directed UART pin reservations. GPIO numbers may repeat on different controllers. Circuit Architect avoids reserved pins. The audit flags overlap with dedicated loads, I2C lines and other UART endpoints. Links are logical only. No real UART assignment, board capability, grounding, level, timing or shared supply validation is implied. Controller labels and up to ten user-editable ports are schematic examples only. Changing circuits clears canvas undo history. Export project downloads one JSON report containing all circuits, links and audits. The report is not a restorable backup.
