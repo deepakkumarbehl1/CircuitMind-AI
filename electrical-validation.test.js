@@ -1,0 +1,3 @@
+const test=require('node:test'),assert=require('node:assert/strict'),{extract}=require('./datasheet-engine'),{validateElectricalProfile}=require('./electrical-validation')
+test('validation flags contradictory operating and absolute limits',()=>{const p=extract('Recommended operating voltage: 0–5 V\nAbsolute maximum: 3.6 V','doc.pdf','U1');const r=validateElectricalProfile(p);assert.equal(r.valid,false);assert.equal(r.findings[0].kind,'operating-exceeds-absolute')})
+test('validation preserves valid ranges and unknown fields',()=>{const p=extract('Operating voltage: 3.0–3.6 V\nQuiescent current: 120 uA','doc.pdf','U2');const r=validateElectricalProfile(p);assert.equal(r.valid,true);assert.equal(r.findings.length,0);assert.equal(p.fields.absoluteMaximum,undefined)})

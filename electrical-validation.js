@@ -1,0 +1,17 @@
+// Deterministic validation of extracted evidence. It reports uncertainty; it does not repair or invent ratings.
+function validateElectricalProfile(profile){
+ const findings=[]
+ const fields=profile?.fields||{}
+ for(const [name,field] of Object.entries(fields)){
+  const n=field?.normalized
+  if(!n)continue
+  for(const key of ['minimum','typical','maximum'])if(Number.isFinite(n[key])&&!Number.isFinite(n[key]))findings.push({kind:'invalid-number',field:name,detail:'Non-finite numeric value.'})
+  if(Number.isFinite(n.minimum)&&Number.isFinite(n.maximum)&&n.minimum>n.maximum)findings.push({kind:'contradictory-range',field:name,detail:'Minimum exceeds maximum.'})
+  if(['operatingVoltage','logicVoltage','current','quiescentCurrent','peakCurrent','outputCurrent','resistance','capacitance','powerRating'].includes(name)&&[n.minimum,n.typical,n.maximum].some(v=>Number.isFinite(v)&&v<0))findings.push({kind:'implausible-negative',field:name,detail:'This electrical quantity cannot be negative.'})
+ }
+ const op=fields.operatingVoltage?.normalized,max=fields.absoluteMaximum?.normalized
+ const opMax=op?.maximum??op?.typical,maxMax=max?.maximum??max?.typical
+ if(Number.isFinite(opMax)&&Number.isFinite(maxMax)&&opMax>maxMax)findings.push({kind:'operating-exceeds-absolute',field:'operatingVoltage',detail:'Recommended operating maximum exceeds absolute maximum.'})
+ return {valid:findings.length===0,findings}
+}
+if(typeof module!=='undefined')module.exports={validateElectricalProfile}
