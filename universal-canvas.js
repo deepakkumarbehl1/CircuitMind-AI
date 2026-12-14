@@ -46,6 +46,8 @@
       const defs = window.CircuitMindParts?.definitions || []
       const wanted = String(selected.identity.variant).toLowerCase()
       let physical = defs.find(definition => definition.name.toLowerCase() === wanted || definition.name.toLowerCase().includes(wanted))
+      const exactProfiles = { 'ds3231-adafruit-breakout': 'rtc@1', 'drv8833-adafruit-breakout': 'drv@1' }
+      if (!physical && exactProfiles[selected.identity.id]) physical = defs.find(definition => definition.id === exactProfiles[selected.identity.id])
       if (!physical && selected.identity.category === 'board') {
         const family = String(selected.identity.family || selected.identity.manufacturer || '').toLowerCase()
         const sku = wanted.match(/esp32-(s3|c3|c6|p4)/)?.[1]

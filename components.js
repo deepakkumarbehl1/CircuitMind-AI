@@ -99,12 +99,12 @@ const Parts=(()=>{
   return {schema:1,type:'module',art:'symbol',name,category,origin,w:238,h:66+25*rows,pads,note:origin+' · '+category+' · generated symbol, verify physical layout and electrical limits'}
  }
  function peripheral(p){
-  const common={...(p.id?{profile:p.id}:{definition:p}),name:p.chip||p.name,ma:NaN,volts:NaN,count:1}
+  const common={...(p.id?{profile:p.id,definition:p}:{definition:p}),name:p.chip||p.name,ma:NaN,volts:NaN,count:1}
   if(p.bus)return {...common,bus:true,addr:p.address,pin:NaN,clock:NaN}
   return {...common,signals:p.pads.filter(a=>a.kind==='gpio').map(a=>({name:a.label,id:a.id,pin:NaN}))}
  }
  function model(item,controller=false){
-  let p=get(item.profile)||item.definition
+  let p=(item.definition&&item.definition.asset)?item.definition:(get(item.profile)||item.definition)
   if(!p&&controller&&item.board){
    const text=String(item.board).toLowerCase()
    const family=text.match(/esp32[- ]?(s3|c3|c6|p4)/)?.[1]

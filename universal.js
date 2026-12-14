@@ -10,8 +10,17 @@
     ['esp32-c6-devkitc1-v12', 'Espressif', 'ESP32-C6-DevKitC-1 v1.2', 'board', ['3V3', 'GND', 'GPIO0', 'GPIO1', 'GPIO2', 'GPIO3', 'GPIO4', 'GPIO5', 'GPIO6', 'GPIO7', 'GPIO8', 'GPIO9', 'GPIO10', 'GPIO11', 'GPIO12', 'GPIO13', 'GPIO15', 'GPIO18', 'GPIO19', 'GPIO20', 'GPIO21', 'GPIO22', 'GPIO23', '5V']],
     ['esp32-p4-function-ev-v152', 'Espressif', 'ESP32-P4-Function-EV v1.5.2', 'board', ['3V3', '5V', 'GND', 'GPIO0', 'GPIO1', 'GPIO2', 'GPIO3', 'GPIO4', 'GPIO5', 'GPIO6', 'GPIO7', 'GPIO8', 'GPIO20', 'GPIO21', 'GPIO22', 'GPIO23', 'GPIO26', 'GPIO27', 'GPIO32', 'GPIO33', 'GPIO36', 'GPIO37', 'GPIO38', 'GPIO46', 'GPIO47', 'GPIO48', 'GPIO53', 'GPIO54']],
     ['ds3231-adafruit-breakout', 'Adafruit', 'DS3231 Precision RTC Breakout', 'sensor', ['VIN', 'GND', 'SCL', 'SDA', 'BAT', '32K', 'SQW', 'RST']],
-    ['drv8833-adafruit-breakout', 'Adafruit', 'DRV8833 Motor Driver Breakout', 'motor-driver', ['VMOTOR', 'GND', 'AIN1', 'AIN2', 'BIN1', 'BIN2', 'SLEEP', 'NFAULT', 'AOUT1', 'AOUT2', 'BOUT1', 'BOUT2']]
-  ].map(([id, manufacturer, variant, category, labels]) => normalizeDefinition({ schemaVersion: 1, identity: { id, manufacturer, family: variant.split(' ')[0], variant, category, aliases: [variant.split(' ')[0]] }, physical: { width: category === 'board' ? 220 : 150, height: Math.max(90, Math.ceil(labels.length / 2) * 22 + 30), asset: id === 'esp32-s3-devkitc1-v11' ? '/assets/components/esp32-s3-generated.png' : null }, pins: boardPins(labels), electrical: { operatingVoltage: null, logicVoltage: null, interfaces: [] }, evidence: { status: id === 'esp32-s3-devkitc1-v11' ? 'illustrative-generated' : 'source-backed', sources: [] } }))
+    ['drv8833-adafruit-breakout', 'Adafruit', 'DRV8833 Motor Driver Breakout', 'motor-driver', ['VMOTOR', 'GND', 'AIN1', 'AIN2', 'BIN1', 'BIN2', 'SLEEP', 'NFAULT', 'AOUT1', 'AOUT2', 'BOUT1', 'BOUT2']],
+    ['hc-sr04-ultrasonic-module', 'Elecfreaks', 'HC-SR04 Ultrasonic Module', 'sensor', ['VCC', 'TRIG', 'ECHO', 'GND']],
+    ['resistor-axial-1k', 'Generic', '1 kΩ Axial Resistor', 'passive', ['A', 'B']],
+    ['liion-2s-pack', 'Generic', '2S Li-ion Battery Pack', 'battery', ['B+', 'BM', 'B-']],
+    ['buck-5v-module', 'Generic', '5 V Buck Converter Module', 'regulator', ['VIN+', 'VIN-', 'VOUT+', 'VOUT-']]
+  ].map(([id, manufacturer, variant, category, labels]) => {
+    const assets = { 'esp32-s3-devkitc1-v11': '/assets/components/esp32-s3-generated.png', 'ds3231-adafruit-breakout': '/assets/components/ds3231-breakout.svg', 'drv8833-adafruit-breakout': '/assets/components/drv8833-breakout.svg', 'hc-sr04-ultrasonic-module': '/assets/components/hc-sr04-module.svg', 'resistor-axial-1k': '/assets/components/resistor-axial.svg', 'liion-2s-pack': '/assets/components/liion-2s-pack.svg' }
+    const asset = assets[id] || null
+    const status = id === 'esp32-s3-devkitc1-v11' ? 'illustrative-generated' : asset ? 'provisional-asset' : 'unknown'
+    return normalizeDefinition({ schemaVersion: 1, identity: { id, manufacturer, family: variant.split(' ')[0], variant, category, aliases: [variant.split(' ')[0]] }, physical: { width: category === 'board' ? 220 : 180, height: Math.max(90, Math.ceil(labels.length / 2) * 22 + 30), asset }, pins: boardPins(labels), electrical: { operatingVoltage: null, logicVoltage: null, interfaces: [] }, evidence: { status, sources: [] } })
+  })
   registry.addMany(definitions)
   window.CircuitMindRegistry = registry
   function render() {

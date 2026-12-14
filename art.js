@@ -11,7 +11,10 @@ const HardwareArt=(()=>{
  function art(p){
   let body=box(0,0,p.w,p.h,p.type==='board'?'#142d32':p.art==='rtc'?'#165d87':'#4b327d',10)
   const hole=(x,y)=>circle(x,y,10,'#e4ba79')+circle(x,y,7,'#151d2b')
-  if(p.art==='symbol'||p.art==='generic'){
+  if(p.asset){
+   body+=box(3,3,p.w-6,p.h-6,'#132b37',8)
+   body+='<image href="'+String(p.asset).replace(/"/g,'&quot;')+'" x="6" y="6" width="'+(p.w-12)+'" height="'+(p.h-12)+'" preserveAspectRatio="xMidYMid meet"/>'
+  }else if(p.art==='symbol'||p.art==='generic'){
    body+=box(3,3,p.w-6,p.h-6,p.art==='generic'?'#173637':'#213b50',8)
    if(p.art==='generic'){if(p.asset)body+='<image href="'+String(p.asset).replace(/"/g,'&quot;')+'" x="18" y="24" width="'+(p.w-36)+'" height="'+(p.h-48)+'" preserveAspectRatio="xMidYMid meet"/>';else body+=chip(36,55,86,98,12)+txt(78,108,'MCU',16)+box(51,p.h-36,57,38,metal)}
   }else if(p.art==='p4'){
