@@ -45,7 +45,7 @@
       if (!selected) return
       let physical = window.CircuitMindParts?.definitions?.find(definition => definition.name === selected.identity.variant || definition.name.includes(selected.identity.variant))
       if (!physical && typeof window.chooseHardware === 'function') {
-        physical = { type: selected.identity.category === 'board' ? 'board' : 'module', name: selected.identity.variant, w: selected.physical.width || 220, h: selected.physical.height || 140, pads: selected.pins.map((pin, index) => ({ id: pin.id, label: pin.label, gpio: Number(String(pin.label).replace(/^GPIO/i, '')) || null, kind: pin.kind, x: pin.x, y: pin.y, locked: pin.reserved })), source: selected.evidence.sources[0] || null, art: selected.identity.category === 'board' ? 'generic' : 'symbol' }
+        physical = { type: selected.identity.category === 'board' ? 'board' : 'module', name: selected.identity.variant, w: selected.physical.width || 220, h: selected.physical.height || 140, asset: selected.physical.asset, pads: selected.pins.map((pin, index) => ({ id: pin.id, label: pin.label, gpio: Number(String(pin.label).replace(/^GPIO/i, '')) || null, kind: pin.kind, x: pin.x, y: pin.y, locked: pin.reserved })), source: selected.evidence.sources[0] || null, art: selected.identity.category === 'board' ? 'generic' : 'symbol' }
       }
       if (physical && typeof window.chooseHardware === 'function') { window.chooseHardware(physical); return }
       placed.push(selected); renderStage()
