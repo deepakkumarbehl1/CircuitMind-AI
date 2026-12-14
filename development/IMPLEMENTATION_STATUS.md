@@ -1,2 +1,6 @@
 # Milestone 0 — local stabilization checked, M1 next
+
+## Datasheet intelligence — binary PDF workflow (2026-12-15)
+
+The Electrical Intelligence inspector now accepts binary PDF uploads through the existing PDF.js document pipeline. Selectable text is reduced to bounded, page-labelled evidence rows and sent to `/enrich-rows`; the enrichment engine preserves field confidence, source pages, conflicts and explicit unknown/scanned-content status. Enriched profiles are attached to the selected variant, persisted with the project edit path and trigger the normal CircuitGuard reassessment. Uploads retain the existing 25 MB PDF/signature checks; the backend applies bounded JSON and row limits and returns safe errors. `node --test` passes 77 tests. Browser acceptance is reproducible with `tools/browser-datasheet-smoke.cjs` but remains pending where loopback/browser sandbox access is unavailable.
 Baseline a0f4306 passed 46 tests. See TEST_REPORT.md for 54 passing tests and browser observations. Firmware, single-owner access and project scan are previews. engine.js remains authoritative for circuit checks, studio.js for interaction, sheets.js for provisional evidence. Recursive checks are limited to modeled dependencies. Six supplied directives and earlier discovery request preserved. 16 local skills detected by Codex. No release signoff.

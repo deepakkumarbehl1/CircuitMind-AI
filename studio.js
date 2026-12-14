@@ -58,7 +58,7 @@ function edit(){
  $('pick').replaceChildren(...d.loads.map((l,i)=>new Option(l.name+' #'+(i+1),i)))
  $('pick').selectedIndex=idx
  const l=d.loads[idx]
- if(typeof window.setElectricalInspectorLoad==='function')window.setElectricalInspectorLoad(l)
+ if(typeof window.setElectricalInspectorLoad==='function')window.setElectricalInspectorLoad(l);else window.__circuitmindPendingLoad=l
  $('fields').replaceChildren();$('rail').replaceChildren()
  $('source').replaceChildren()
  if(!l){
@@ -467,3 +467,4 @@ function refreshWorkspace(){
  row.append(del);$('connections').append(row)
  })
 }
+
