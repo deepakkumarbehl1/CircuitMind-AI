@@ -48,7 +48,7 @@ function createServer(key=process.env.OPENROUTER_API_KEY,request=fetch,guard=req
   if(!/^[a-f0-9]{64}\.svg$/.test(name))return send(404,{})
   try{res.writeHead(200,{'Content-Type':'image/svg+xml','Cache-Control':'public,max-age=31536000,immutable','X-Content-Type-Options':'nosniff'});return res.end(fs.readFileSync(__dirname+'/assets/parts/'+name))}catch{return send(404,{})}
  }
- if(!['/session','/login','/register','/logout','/compile','/quota','/explain','/discover','/datasheet','/enrich'].includes(req.url))return send(404,{})
+ if(!['/session','/login','/register','/logout','/compile','/quota','/explain','/discover','/datasheet','/enrich','/enrich-rows'].includes(req.url))return send(404,{})
  if(req.method!=='POST'||req.headers.origin!=='http://'+host||req.headers['content-type']!=='application/json')return send(403,{})
  try{if(await guard(req,res,send)!==true)return}catch{return send(500,{error:'Local access unavailable.'})}
  if(req.url==='/compile'){
@@ -90,6 +90,9 @@ function createServer(key=process.env.OPENROUTER_API_KEY,request=fetch,guard=req
  }
  if(req.url==='/enrich'){
   try{let raw='';for await(const chunk of req){raw+=chunk;if(raw.length>120000)return send(413,{error:'Evidence exceeds the bounded enrichment limit.'})};const body=JSON.parse(raw);if(typeof body.text!=='string'||body.text.length<3||body.text.length>100000)return send(400,{error:'Provide bounded document text.'});if(typeof body.source!=='string'||body.source.length>500)return send(400,{});return send(200,require('./datasheet-engine').extract(body.text,body.source,typeof body.variant==='string'?body.variant.slice(0,160):'unknown'))}catch{return send(400,{error:'Unable to safely extract electrical evidence.'})}
+ }
+ if(req.url==='/enrich-rows'){
+  try{let raw='';for await(const chunk of req){raw+=chunk;if(raw.length>180000)return send(413,{})};const body=JSON.parse(raw);if(!Array.isArray(body.rows)||body.rows.length>20000||typeof body.source!=='string')return send(400,{});return send(200,require('./datasheet-engine').fromRows(body.rows,body.source,typeof body.variant==='string'?body.variant.slice(0,160):'unknown'))}catch{return send(400,{error:'Unable to safely process extracted PDF evidence.'})}
  }
  if(req.url==='/discover'){
   let body=''

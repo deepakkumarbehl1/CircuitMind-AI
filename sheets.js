@@ -126,6 +126,7 @@ else{
  }
  status.textContent=source.file+' · '+end+' of '+doc.numPages+' pages scanned. '+(rows.length?'Select evidence to save.':'No matching text. Scanned images need OCR.')
  show()
+ window.dispatchEvent(new CustomEvent('datasheet-extracted',{detail:{source,rows:[...rows]}}))
  }catch(e){if(id===token)status.textContent=e.message.startsWith('Run node')||e.message.startsWith('Please use')||e.message.startsWith('Could not retrieve')?e.message:'PDF could not be read. Check that the file is valid and unlocked.'}
  }
  ui('closeSheet').onclick=()=>{reset();ui('pdfFile').value=''}
