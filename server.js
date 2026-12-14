@@ -1,6 +1,6 @@
 const http=require('node:http'),fs=require('node:fs')
 const files=new Map([['/','index.html'],['/glass.css','glass.css'],['/engine.js','engine.js'],['/studio.js','studio.js']])
-const host='127.0.0.1:4178'
+const host=process.env.CIRCUITMIND_HOST||'127.0.0.1:4178'
 const {makeLookup,documents}=require('./lookup')
 const {compile}=require('./compiler')
 files.set('/firmware.js','firmware.js')
@@ -107,6 +107,6 @@ function createServer(key=process.env.OPENROUTER_API_KEY,request=fetch,guard=req
  }catch{send(502,{error:'No usable response. Offline calculations are still available.'})}
  })
 }
-if(require.main===module)createServer().listen(4178,'127.0.0.1',()=>console.log('http://127.0.0.1:4178'))
+if(require.main===module){const [bindHost,bindPort]=host.split(':');createServer().listen(Number(bindPort),bindHost,()=>console.log('http://'+host))}
 module.exports=createServer
 

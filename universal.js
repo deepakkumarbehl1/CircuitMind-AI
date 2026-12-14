@@ -1,7 +1,7 @@
 // Universal registry bridge. It adds variant discovery to the existing library UI.
 (function () {
   if (typeof createRegistry !== 'function' || !window.CircuitMindSchema?.normalizeComponent) return
-  const normalizeComponent = window.CircuitMindSchema.normalizeComponent
+  const normalizeDefinition = window.CircuitMindSchema.normalizeComponent
   const registry = createRegistry()
   const boardPins = names => names.map((label, i) => ({ id: 'pin-' + i, label: String(label), number: String(label), kind: /GND/i.test(label) ? 'ground' : /3V3|5V|VIN|VCC/i.test(label) ? 'power' : 'gpio', x: i < Math.ceil(names.length / 2) ? 8 : 112, y: 18 + (i % Math.ceil(names.length / 2)) * 18 }))
   const definitions = [
@@ -11,7 +11,7 @@
     ['esp32-p4-function-ev-v152', 'Espressif', 'ESP32-P4-Function-EV v1.5.2', 'board', ['3V3', '5V', 'GND', 'GPIO0', 'GPIO1', 'GPIO2', 'GPIO3', 'GPIO4', 'GPIO5', 'GPIO6', 'GPIO7', 'GPIO8', 'GPIO20', 'GPIO21', 'GPIO22', 'GPIO23', 'GPIO26', 'GPIO27', 'GPIO32', 'GPIO33', 'GPIO36', 'GPIO37', 'GPIO38', 'GPIO46', 'GPIO47', 'GPIO48', 'GPIO53', 'GPIO54']],
     ['ds3231-adafruit-breakout', 'Adafruit', 'DS3231 Precision RTC Breakout', 'sensor', ['VIN', 'GND', 'SCL', 'SDA', 'BAT', '32K', 'SQW', 'RST']],
     ['drv8833-adafruit-breakout', 'Adafruit', 'DRV8833 Motor Driver Breakout', 'motor-driver', ['VMOTOR', 'GND', 'AIN1', 'AIN2', 'BIN1', 'BIN2', 'SLEEP', 'NFAULT', 'AOUT1', 'AOUT2', 'BOUT1', 'BOUT2']]
-  ].map(([id, manufacturer, variant, category, labels]) => normalizeComponent({ schemaVersion: 1, identity: { id, manufacturer, family: variant.split(' ')[0], variant, category, aliases: [variant.split(' ')[0]] }, physical: { width: category === 'board' ? 220 : 150, height: Math.max(90, Math.ceil(labels.length / 2) * 22 + 30), asset: id === 'esp32-s3-devkitc1-v11' ? '/assets/components/esp32-s3-generated.png' : null }, pins: boardPins(labels), electrical: { operatingVoltage: null, logicVoltage: null, interfaces: [] }, evidence: { status: id === 'esp32-s3-devkitc1-v11' ? 'illustrative-generated' : 'source-backed', sources: [] } }))
+  ].map(([id, manufacturer, variant, category, labels]) => normalizeDefinition({ schemaVersion: 1, identity: { id, manufacturer, family: variant.split(' ')[0], variant, category, aliases: [variant.split(' ')[0]] }, physical: { width: category === 'board' ? 220 : 150, height: Math.max(90, Math.ceil(labels.length / 2) * 22 + 30), asset: id === 'esp32-s3-devkitc1-v11' ? '/assets/components/esp32-s3-generated.png' : null }, pins: boardPins(labels), electrical: { operatingVoltage: null, logicVoltage: null, interfaces: [] }, evidence: { status: id === 'esp32-s3-devkitc1-v11' ? 'illustrative-generated' : 'source-backed', sources: [] } }))
   registry.addMany(definitions)
   window.CircuitMindRegistry = registry
   function render() {
