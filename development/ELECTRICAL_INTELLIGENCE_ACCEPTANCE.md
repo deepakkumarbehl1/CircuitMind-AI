@@ -12,6 +12,7 @@ Implemented:
 - documented input limits may inform CircuitGuard, while operating voltage/current ratings never overwrite user/topology measurements;
 - normalized range details are displayed in the Electrical Intelligence inspector;
 - deterministic validation reports contradictory ranges, implausible negatives and operating values exceeding absolute maximums;
+- row evidence records when a selected variant is not explicitly named in a family document, leaving applicability for review;
 - generalized regression coverage across evidence extraction, variant conflicts and CircuitGuard semantics.
 
 Verification: `node --test` — 96 passing tests.

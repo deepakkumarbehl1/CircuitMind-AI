@@ -2,6 +2,9 @@
 function validateElectricalProfile(profile){
  const findings=[]
  const fields=profile?.fields||{}
+ const identity=String(profile?.identity||'unknown').trim()
+ const evidenceText=[...(profile?.evidence||[])].map(x=>x.text||'').join(' ')
+ if(identity&&identity!=='unknown'&&evidenceText&& !evidenceText.toLowerCase().includes(identity.toLowerCase()))findings.push({kind:'variant-not-explicit',field:'identity',detail:'Selected variant was not found verbatim in extracted document evidence; family applicability requires review.'})
  for(const [name,field] of Object.entries(fields)){
   const n=field?.normalized
   if(!n)continue
