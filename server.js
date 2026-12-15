@@ -38,6 +38,7 @@ files.set('/suppliers.js','suppliers.js')
 files.set('/discovery.js','discovery.js')
 files.set('/academy.js','academy.js')
 files.set('/simulation.js','simulation.js')
+files.set('/mentor-ui.js','mentor-ui.js')
 function createServer(key=process.env.OPENROUTER_API_KEY,request=fetch,guard=require('./access')()){
  const lookup=makeLookup(request,{local:discoveryFixtures,cachePath:__dirname+'/.review/physical/discovery-cache.json'})
  return http.createServer(async(req,res)=>{

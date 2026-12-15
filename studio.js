@@ -1,5 +1,8 @@
 const $=id=>document.getElementById(id)
+function setupShellControls(){const main=document.querySelector('main'),theme=$('themeToggle'),inspector=$('toggleInspector'),size=$('panelSize');if(!main||!theme)return;const saved=localStorage.cmTheme==='light';if(saved)document.body.classList.add('theme-light');theme.setAttribute('aria-pressed',String(saved));theme.textContent=saved?'Dark theme':'Light theme';theme.onclick=()=>{const light=!document.body.classList.contains('theme-light');document.body.classList.toggle('theme-light',light);theme.setAttribute('aria-pressed',String(light));theme.textContent=light?'Dark theme':'Light theme';try{localStorage.cmTheme=light?'light':'dark'}catch{}};inspector.onclick=()=>{const collapsed=main.dataset.inspector==='collapsed';main.dataset.inspector=collapsed?'open':'collapsed';inspector.setAttribute('aria-pressed',String(!collapsed))};size.oninput=()=>main.style.setProperty('--inspector-width',size.value+'px')}
+window.addEventListener('load',()=>setTimeout(setupShellControls,0))
 if(!window.CircuitMindAcademy){const script=document.createElement('script');script.src='academy.js';document.head.append(script)}
+if(!window.CircuitMindMentorUI){const script=document.createElement('script');script.src='mentor-ui.js';document.head.append(script)}
 if(!window.CircuitMindSimulation){const script=document.createElement('script');script.src='simulation.js';document.head.append(script)}
 let workspace=initialWorkspace(),storageOK=true
 try{
@@ -865,6 +868,7 @@ function refreshWorkspace(){
  row.append(del);$('connections').append(row)
  })
  renderArchitecture(circuits)
+ window.CircuitMindMentorUI?.updateMentorContext({project:{name:project.name,active:project.current},circuit:{name:d.name,loads:d.loads.length,wires:d.wires.length},workspace:'CircuitMind',findings:currentAudit().issues})
 }
 function renderArchitecture(circuits){const host=$('architectureMap');if(!host)return;host.replaceChildren();circuits.forEach((c,i)=>{const node=document.createElement('button');node.className='architecture-node';node.innerHTML='<strong>'+c.name+'</strong><small>'+c.loads.length+' loads · '+c.ports.length+' ports</small>';node.onclick=()=>{selectCircuit(i);go('Architect')};host.append(node)});if(!project.links.length){const note=document.createElement('small');note.className='architecture-link';note.textContent='No subsystem links yet. Add one below to create a shared architecture relationship.';host.append(note)}else project.links.forEach(link=>{const line=document.createElement('div');line.className='architecture-link';line.textContent=circuits[link.from].name+' TX '+link.tx+' → '+circuits[link.to].name+' RX '+link.rx;host.append(line)})}
 
