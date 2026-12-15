@@ -23,14 +23,17 @@ const fixtures={
 }
 const root=fs.mkdtempSync(path.join(os.tmpdir(),'circuitmind-compiler-matrix-')),cache=path.join(root,'cache.json')
 async function compileItem(item){
- const result=await compile({target:item.target,code:item.code,dependencies:item.libraries||[],cachePath:cache,cacheTtlMs:1})
+ const result=await compile({target:item.target,code:item.code,dependencies:item.libraries||[],cachePath:cache,cacheTtlMs:Number(process.env.CIRCUITMIND_CACHE_TTL_MS)||600000,deadlineMs:Number(process.env.CIRCUITMIND_DEADLINE_MS)||900000,onProgress:progress=>{if(process.env.CIRCUITMIND_PROGRESS==='1')console.error(JSON.stringify(progress))}})
  return {target:item.target,libraries:item.libraries||[],ok:result.ok,error:result.error||null,log:result.log,diagnostics:result.diagnostics,compilerCorrections:result.compilerCorrections}
 }
 ;(async()=>{
  const discovered=installedPlatforms(),platforms=Array.isArray(discovered)?discovered:[],supported=[]
  for(const [family,adapter] of Object.entries(platformAdapters)){
   const install=platformForTarget(adapter.target,platforms),fixture=fixtures[family]||{ports:[],loads:[]},generated=generateSketch({board:family,...fixture})
-  supported.push({family,target:adapter.target,platform:adapter.id,installation:install,generated:{libraries:generated.libraries,protocols:generated.protocols,assignments:generated.assignments},compile:await compileItem({...generated})})
+  const selectedTargets=(process.env.CIRCUITMIND_ACCEPT_TARGETS||'').split(',').map(value=>value.trim()).filter(Boolean)
+  const selected=!selectedTargets.length||selectedTargets.includes(family)||selectedTargets.includes(adapter.target)
+  const existing=selected?null:{status:'not-selected',reason:'Selective acceptance excluded this target'}
+  supported.push({family,target:adapter.target,platform:adapter.id,installation:install,generated:{libraries:generated.libraries,protocols:generated.protocols,assignments:generated.assignments},compile:selected?await compileItem({...generated}):existing})
  }
  const installed=supported.filter(item=>item.installation.installed&&item.installation.board),selected=supported.filter(item=>item.installation.installed).map(item=>item.family).slice(0,2)
  let multiController={status:'skipped',reason:'Fewer than two installed supported controller targets'}

@@ -24,6 +24,7 @@ function describeCompilerInvocation({target,sketchDir,buildPath,librariesPath=pa
 }
 function cacheKey(target,code,identity={}){return crypto.createHash('sha256').update(JSON.stringify({target,code,toolchain:identity.toolchain||null,dependencies:[...(identity.dependencies||[])].sort(),compiler:identity.compiler||null})).digest('hex')}
 function readCache(cachePath){try{const data=JSON.parse(fs.readFileSync(cachePath,'utf8'));return data?.version===1&&Array.isArray(data.entries)?data.entries:[]}catch{return []}}
+function cachedEntry(cachePath,key,now=Date.now(),ttl=600000){return readCache(cachePath).find(entry=>entry.key===key&&entry.result?.ok===true&&now-entry.createdAt<ttl)}
 function writeCache(cachePath,entries){try{fs.mkdirSync(path.dirname(cachePath),{recursive:true});const tmp=cachePath+'.tmp';fs.writeFileSync(tmp,JSON.stringify({version:1,entries:entries.slice(-32)}));fs.renameSync(tmp,cachePath)}catch{}
 }
 function validate(target,code){
@@ -60,10 +61,12 @@ function proposeCorrections({log='',code='',target='',dependencies=[]}={}){
  const classified=classifyDiagnostics(log)
  return classified.map((item,index)=>({id:'compiler-correction-'+(index+1),kind:item.kind,severity:item.severity,line:item.line||null,column:item.column||null,action:item.action,dependency:item.dependency||null,manual:item.manual||null,requiresApproval:true,reversible:true,sourceCode:code,target,dependencies:[...dependencies]}))
 }
-async function compile({target,code,dependencies=[],cachePath=defaultCachePath,cacheTtlMs=600000}){
+const COMPILER_MIN_DEADLINE_MS=1000,COMPILER_MAX_DEADLINE_MS=900000,COMPILER_DEFAULT_DEADLINE_MS=900000
+function boundedDeadline(value){const parsed=Number(value);return Number.isFinite(parsed)?Math.max(COMPILER_MIN_DEADLINE_MS,Math.min(COMPILER_MAX_DEADLINE_MS,parsed)):COMPILER_DEFAULT_DEADLINE_MS}
+async function compile({target,code,dependencies=[],cachePath=defaultCachePath,cacheTtlMs=600000,deadlineMs=COMPILER_DEFAULT_DEADLINE_MS,signal,onProgress}={}){
  const error=validate(target,code)
  if(error)return {error,toolchain:toolchainStatus()}
- const status=toolchainStatus(),key=cacheKey(target,code,{toolchain:status,dependencies}),now=Date.now(),cached=readCache(cachePath).find(entry=>entry.key===key&&now-entry.createdAt<cacheTtlMs)
+ const status=toolchainStatus(),key=cacheKey(target,code,{toolchain:status,dependencies}),cached=cachedEntry(cachePath,key,Date.now(),cacheTtlMs)
  if(cached)return {...cached.result,cached:true,toolchain:toolchainStatus()}
  if(busy)return {error:'Another build is running. Retry when it finishes.'}
  busy=true
@@ -77,24 +80,29 @@ async function compile({target,code,dependencies=[],cachePath=defaultCachePath,c
  fs.writeFileSync(path.join(sketch,'CircuitMind.ino'),code)
  const libs=path.join(__dirname,'.arduino','libraries')
  const invocation=describeCompilerInvocation({target,sketchDir:sketch,buildPath:path.join(dir,'out'),librariesPath:libs})
+ const deadline=boundedDeadline(deadlineMs),startedAt=Date.now()
  const result=await new Promise(resolve=>{
- let expired=false
- const child=execFile(invocation.executable,invocation.args,{cwd:invocation.cwd,env:invocation.environment,windowsHide:true,timeout:255000,maxBuffer:2**21},(err,out,errors)=>{
- clearTimeout(timer)
- const log=(errors+'\n'+out).trim().replaceAll(dir,'<build>').replaceAll(home,'~').slice(0,18000)
- if(err?.code==='ENOENT')return resolve({error:'Arduino CLI missing. Install it or set ARDUINO_CLI to its executable path.'})
- const finalLog=expired||err?.killed?'Build timed out after four minutes.':log||(err?'Build failed. Check the installed toolchain.':'Build completed.')
- const result={ok:!err&&!expired,log:finalLog,diagnostics:diagnostics(finalLog),compilerCorrections:proposeCorrections({log:finalLog,code,target,dependencies}),target,toolchain:toolchainStatus()}
- const entries=readCache(cachePath).filter(entry=>entry.key!==key);entries.push({key,createdAt:Date.now(),result});writeCache(cachePath,entries)
- resolve(result)
+ let expired=false,cancelled=false,settled=false,stdout='',stderr=''
+ const finish=(value)=>{if(!settled){settled=true;clearTimeout(timer);signal?.removeEventListener('abort',cancel);resolve(value)}}
+ const emit=(phase='compiling',detail='')=>onProgress?.({phase,target,elapsedMs:Date.now()-startedAt,deadlineMs:deadline,detail})
+ const cancel=()=>{cancelled=true;emit('cancelling','Compilation cancelled by caller.');kill()}
+ const kill=()=>{if(process.platform==='win32'&&child.pid)execFile(path.join(process.env.SystemRoot,'System32','taskkill.exe'),['/PID',String(child.pid),'/T','/F'],{windowsHide:true,timeout:8000},err=>{if(err)child.kill()});else child.kill()}
+ const child=execFile(invocation.executable,invocation.args,{cwd:invocation.cwd,env:invocation.environment,windowsHide:true,maxBuffer:2**21},(err,out,errors)=>{
+ stdout+=out||'';stderr+=errors||''
+ const log=(stderr+'\n'+stdout).trim().replaceAll(dir,'<build>').replaceAll(home,'~').slice(0,18000)
+ if(err?.code==='ENOENT')return finish({error:'Arduino CLI missing. Install it or set ARDUINO_CLI to its executable path.',status:'environment-failure',target,toolchain:toolchainStatus()})
+ const statusName=cancelled?'cancelled':expired?'timeout':err?'compiler-error':'completed'
+ const finalLog=cancelled?'Build cancelled by caller.':expired?`Build timed out after ${Math.round(deadline/60000)} minutes.`:log||(err?'Build failed. Check the installed toolchain.':'Build completed.')
+ const result={ok:!err&&!expired&&!cancelled,status:statusName,elapsedMs:Date.now()-startedAt,deadlineMs:deadline,log:finalLog,diagnostics:diagnostics(finalLog),compilerCorrections:proposeCorrections({log:finalLog,code,target,dependencies}),target,toolchain:toolchainStatus()}
+ if(result.ok) {const entries=readCache(cachePath).filter(entry=>entry.key!==key);entries.push({key,createdAt:Date.now(),result});writeCache(cachePath,entries)}
+ finish(result)
  })
- const timer=setTimeout(()=>{
-  if(child.exitCode!==null||!child.pid)return
-  expired=true
-  if(process.platform==='win32'){
-   execFile(path.join(process.env.SystemRoot,'System32','taskkill.exe'),['/PID',String(child.pid),'/T','/F'],{windowsHide:true,timeout:8000},err=>{if(err)child.kill()})
-  }else child.kill()
- },240000)
+ child.stdout?.on('data',chunk=>{stdout+=chunk.toString();emit('compiling',chunk.toString().trim().split(/\r?\n/).filter(Boolean).slice(-1)[0]||'')})
+ child.stderr?.on('data',chunk=>{stderr+=chunk.toString();emit('compiling',chunk.toString().trim().split(/\r?\n/).filter(Boolean).slice(-1)[0]||'')})
+ emit('started',`Compiling ${target}`)
+ const timer=setTimeout(()=>{if(child.exitCode!==null||!child.pid)return;expired=true;emit('timeout',`Deadline reached (${deadline} ms).`);kill()},deadline)
+ signal?.addEventListener('abort',cancel,{once:true})
+ if(signal?.aborted)cancel()
  })
  return result
  }finally{
@@ -107,12 +115,13 @@ async function compile({target,code,dependencies=[],cachePath=defaultCachePath,c
 async function compileProject(project,generate,options={}){
  const results=[]
  const maxAttempts=Math.max(1,Math.min(2,Number(options.maxAttempts)||1))
- for(const item of (generate(project)?.firmware||[])){
+ const generated=generate(project)?.firmware||[]
+ for(const item of generated){
   if(!item.code){results.push({name:item.name,ok:false,error:'Generation blocked by preflight.',diagnostics:item.errors.map(message=>({severity:'error',message}))});continue}
   let result,source=item.code,corrections=[]
-  for(let attempt=1;attempt<=maxAttempts;attempt++){result=await compile({target:item.target,code:source,dependencies:item.libraries||[]});result.attempt=attempt;result.corrections=corrections;if(result.ok||result.error)break;const fixed=safeCorrection(source);if(!fixed.corrections.length)break;source=fixed.code;corrections.push(...fixed.corrections)}
+  for(let attempt=1;attempt<=maxAttempts;attempt++){result=await compile({target:item.target,code:source,dependencies:item.libraries||[],deadlineMs:options.deadlineMs,signal:options.signal,onProgress:options.onProgress});result.attempt=attempt;result.corrections=corrections;if(result.ok||result.error||result.status==='timeout'||result.status==='cancelled')break;const fixed=safeCorrection(source);if(!fixed.corrections.length)break;source=fixed.code;corrections.push(...fixed.corrections)}
   results.push({name:item.name,...result})
  }
  return {results,ok:results.length>0&&results.every(item=>item.ok)}
 }
-module.exports={compile,validate,diagnostics,classifyDiagnostics,proposeCorrections,safeCorrection,compileProject,cacheKey,readCache,writeCache,toolchainStatus,compilerEnvironment,describeCompilerInvocation}
+module.exports={compile,validate,diagnostics,classifyDiagnostics,proposeCorrections,safeCorrection,compileProject,cacheKey,readCache,writeCache,cachedEntry,toolchainStatus,compilerEnvironment,describeCompilerInvocation,boundedDeadline}
