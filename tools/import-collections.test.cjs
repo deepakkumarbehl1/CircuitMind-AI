@@ -16,6 +16,7 @@ test('manifest runner imports available collections and reports pending sources'
   const second=await importCollections({root,manifest,libraryFile:path.join(root,'imported-library.js'),reportFile:path.join(root,'report.json'),checkpointDir:path.join(root,'checkpoints'),assetsDir:path.join(root,'assets')})
   assert.equal(second.totals.imported,0)
   assert.equal(second.totals.reused,1)
+  assert.deepEqual(second.sources[0].rejectedReasons,[])
   assert.equal(JSON.parse(fs.readFileSync(path.join(root,'report.json'),'utf8')).totalDefinitions,1)
  }finally{fs.rmSync(root,{recursive:true,force:true})}
 })

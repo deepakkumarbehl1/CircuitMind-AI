@@ -23,7 +23,7 @@ async function importCollections(options={}){
   if(!input){pending.push({id:source.id,name:source.name,status:'unavailable',reason:'no local archive or extracted directory supplied',repository:source.repository||null});continue}
   const report=await importArchive(input,{sourceName:source.name,sourceUrl:source.repository||null,revision:source.revision||null,license:source.license||null,previousRows:rows,assetsDir,checkpointDir,cacheName:'collection-'+source.id})
   rows=report.rows
-  reports.push({id:source.id,name:source.name,input,revision:source.revision||null,imported:report.imported,reused:report.reused,rejected:report.rejected.length,duplicates:report.duplicates.length,checkpoint:report.checkpoint})
+  reports.push({id:source.id,name:source.name,input,revision:source.revision||null,imported:report.imported,reused:report.reused,rejected:report.rejected.length,rejectedReasons:report.rejected,duplicates:report.duplicates.length,duplicateReasons:report.duplicates,checkpoint:report.checkpoint})
  }
  if(reports.length||options.writeEmpty)writeLibrary(libraryFile,rows,options.libraryVariable||'importedLibrary')
  const result={schemaVersion:1,root,sources:reports,pending,libraryFile,totals:{imported:reports.reduce((n,r)=>n+r.imported,0),reused:reports.reduce((n,r)=>n+r.reused,0),rejected:reports.reduce((n,r)=>n+r.rejected,0),duplicates:reports.reduce((n,r)=>n+r.duplicates,0)},totalDefinitions:rows.length}
