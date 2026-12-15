@@ -16,6 +16,46 @@ const stressOperatingFields = {
  motor:['runningCurrentA','startupCurrentA','startupDurationS','stallCurrentA','stallDurationS']
 }
 
+// Only explicit, unconditional scalar ratings are eligible for automatic binding.
+const documentStressFields = {
+ resistor:{'nominal resistance':['resistanceOhms','Ω'],'resistance tolerance':['toleranceFraction','%']},
+ capacitor:{'rated dc voltage':['voltageMax','V']},
+ diode:{'maximum continuous forward current':['forwardCurrentMaxA','A'],'maximum dc reverse voltage':['reverseVoltageMax','V']},
+ mosfet:{'maximum drain-source voltage':['drainVoltageMax','V']},
+ fuse:{'maximum dc interrupt current':['interruptCurrentMaxA','A'],'maximum dc voltage':['voltageMax','V']}
+}
+
+function bindDocumentStress(load) {
+ const profile = load.stressRatings
+ const evidence = load.electricalEvidence
+ const fields = documentStressFields[profile?.kind]
+ if (!fields || !evidence?.source || evidence.identity !== (load.name || load.profile) ||
+     evidence.conflicts?.length || !Array.isArray(evidence.evidence)) return profile
+ const modelRows = evidence.evidence.filter(row => /^part number\s*:/i.test(row.text))
+ if (!modelRows.length || modelRows.some(row => row.text.split(':').slice(1).join(':').trim() !== evidence.identity)) return profile
+ const result = {...profile}
+ const candidates = new Map()
+ for (const row of evidence.evidence) {
+  if (!Number.isInteger(row.page) || row.page < 1 || typeof row.text !== 'string') continue
+  const match = row.text.trim().match(/^([a-z -]+):\s*(\d+(?:\.\d+)?)\s*(Ω|%|V|A)$/i)
+  if (!match) continue
+  const spec = fields[match[1].toLowerCase()]
+  if (!spec || spec[1] !== match[3]) continue
+  const value = Number(match[2]) / (spec[1] === '%' ? 100 : 1)
+  if (!Number.isFinite(value)) continue
+  const [key] = spec
+  const previous = candidates.get(key)
+  candidates.set(key,{value,source:evidence.source + ' · p. ' + row.page,
+   conflict:Boolean(previous && (previous.conflict || previous.value !== value))})
+ }
+ for (const [key,field] of candidates) {
+  if (result[key] && (field.conflict || result[key].value !== field.value)) {
+   result[key]={...result[key],conflict:true}
+  } else if (!result[key]) result[key]=field
+ }
+ return result
+}
+
 // Operating conditions are circuit inputs, never inferred from component ratings.
 function inspectComponentStress(load, nets, add, loads = []) {
  const profile = load.stressRatings
@@ -126,4 +166,4 @@ function inspectComponentStress(load, nets, add, loads = []) {
  }
 }
 
-if (typeof module !== 'undefined') module.exports = {inspectComponentStress}
+if (typeof module !== 'undefined') module.exports = {inspectComponentStress,bindDocumentStress}

@@ -1,6 +1,9 @@
 const componentStressCheck = typeof module !== 'undefined'
  ? require('./component-stress.js').inspectComponentStress
  : inspectComponentStress
+const componentStressBinding = typeof module !== 'undefined'
+ ? require('./component-stress.js').bindDocumentStress
+ : bindDocumentStress
 
 // Studio indexes endpoints by instance and pad. Union physical wires into electrical nets.
 function studioSafetyTopology(circuit, edges, resolvePad) {
@@ -39,7 +42,9 @@ function studioSafetyTopology(circuit, edges, resolvePad) {
   const consistent = first && values.every(value => value.volts === first.volts && value.reference === first.reference)
   return consistent ? {terminals, actualVoltage:first.volts, reference:first.reference} : {terminals}
  })
- return {loads:circuit.loads.map((load,index) => ({...load,id:'instance:' + index})),nets}
+ return {loads:circuit.loads.map((load,index) => ({
+  ...load,id:'instance:' + index,stressRatings:componentStressBinding(load)
+ })),nets}
 }
 // Generic topology-aware electrical safety rules. Unknowns remain findings; absence of a warning is not proof of safety.
 function inspectElectricalSafety(circuit={}){

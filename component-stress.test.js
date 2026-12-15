@@ -2,6 +2,23 @@ const test = require('node:test')
 const assert = require('node:assert/strict')
 const {inspectElectricalSafety,studioSafetyTopology} = require('./electrical-safety')
 const {encodeWorkspace,decodeWorkspace} = require('./engine')
+const {bindDocumentStress} = require('./component-stress')
+
+test('document stress binding requires exact part identity, explicit units and consistent page evidence', () => {
+ const load={name:'D42',stressRatings:{kind:'diode'},electricalEvidence:{
+  identity:'D42',source:'Fixture PDF',evidence:[
+   {page:1,text:'Part number: D42'},
+   {page:3,text:'Maximum continuous forward current: 2 A'},
+   {page:3,text:'Maximum DC reverse voltage: 20 V at 25 C'}
+  ]
+ }}
+ assert.deepEqual(bindDocumentStress(load).forwardCurrentMaxA,{value:2,source:'Fixture PDF · p. 3',conflict:false})
+ assert.equal(bindDocumentStress(load).reverseVoltageMax,undefined)
+ load.electricalEvidence.evidence.push({page:4,text:'Maximum continuous forward current: 3 A'})
+ assert.equal(bindDocumentStress(load).forwardCurrentMaxA.conflict,true)
+ load.electricalEvidence.evidence[0].text='Part number: D43'
+ assert.equal(bindDocumentStress(load).forwardCurrentMaxA,undefined)
+})
 
 test('Studio physical wire chains propagate operating evidence and quarantine conflicting potentials', () => {
  const circuit={loads:[
