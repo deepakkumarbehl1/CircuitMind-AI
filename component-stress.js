@@ -6,8 +6,8 @@ const stressFields = {
  fuse:['continuousCurrentMaxA','voltageMax','interruptCurrentMaxA','clearingTestCurrentA','clearingTimeMaxS','downstreamWithstandTimeS'],
  motor:['motorOperatingVoltageMax'],
  'motor-driver':['continuousCurrentMaxA','peakCurrentMaxA','peakDurationMaxS'],
- battery:['chemistry','chargeMethod','seriesCells','chargeVoltageMax','chargeCurrentMaxA'],
- charger:['chemistry','chargeMethod','seriesCells','chargeVoltageMax','chargeCurrentMaxA']
+ battery:['chemistry','chargeMethod','seriesCells','chargeVoltageMin','chargeVoltageMax','chargeCurrentMaxA'],
+ charger:['chemistry','chargeMethod','seriesCells','chargeVoltageMin','chargeVoltageMax','chargeCurrentMaxA']
 }
 const stressOperatingFields = {
  diode:['forwardCurrentA'],
@@ -177,6 +177,28 @@ function inspectComponentStress(load, nets, add, loads = []) {
   }
   compare('CM-CHARGE-002', rating('chargeVoltageMax', charger || {}), rating('chargeVoltageMax'), 'Documented charger output voltage (V)', 'chargeVoltageMax')
   compare('CM-CHARGE-003', rating('chargeCurrentMaxA', charger || {}), rating('chargeCurrentMaxA'), 'Documented charger output current (A)', 'chargeCurrentMaxA')
+  if(profile.chargeVoltageMin){
+   const minimum=rating('chargeVoltageMin')
+   const low=rating('chargeVoltageMin',charger||{})
+   const high=rating('chargeVoltageMax',charger||{})
+   const packMaximum=rating('chargeVoltageMax')
+   if(!number(minimum)||!number(low)||!number(high)||!number(packMaximum)||low>high||minimum>packMaximum){
+    add('CM-CHARGE-005','Unknown','Charge voltage windows require ordered, documented minimum and maximum regulation limits.',{affected,verification:'unknown'})
+   }else if(low<minimum){
+    add('CM-CHARGE-005','Review','The charger’s minimum regulated voltage is below the documented pack charge window.',{affected,source:profile.chargeVoltageMin.source})
+   }
+  }
+  const balancing=profile.balancingRequirement
+  if(balancing?.source&&!balancing.conflict&&balancing.value==='required'){
+   const status=operating.balancingStatus
+   if(status==='absent'){
+    add('CM-CHARGE-006','Critical','Documented cell balancing is absent in the declared charging scenario.',
+     {affected,source:balancing.source,missingComponent:'cell-balancing'})
+   }else{
+    add('CM-CHARGE-006','Unknown','Verify balancing connections and compatibility with the documented pack.',
+     {affected,source:balancing.source,verification:'unknown'})
+   }
+  }
   break
  }
  case 'resistor': {

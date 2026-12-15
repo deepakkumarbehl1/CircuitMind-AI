@@ -255,6 +255,18 @@ test('charging compares verified pack and connected charger fields and retains c
  const reversed=inspectPair('battery',profile,'charger',{...profile,pins:['-','+']},{charging:true})
  assert.equal(reversed.find(f=>f.rule==='CM-CHARGE-004').severity,'Critical')
 })
+
+test('charging checks lower regulation bound and only lists confirmed missing balancing',()=>{
+ const pack={chemistry:rating('fixture chemistry'),chargeMethod:rating('fixture method'),seriesCells:rating(2),
+  chargeVoltageMin:rating(7.9),chargeVoltageMax:rating(8),chargeCurrentMaxA:rating(1),
+  balancingRequirement:rating('required')}
+ const check=(charger,status)=>inspectPair('battery',pack,'charger',charger,{charging:true,balancingStatus:status})
+ assert.deepEqual(check(pack,'present').map(f=>[f.rule,f.severity]),[['CM-CHARGE-006','Unknown']])
+ const low={...pack,chargeVoltageMin:rating(7.8)}
+ assert.deepEqual(check(low,'absent').map(f=>[f.rule,f.severity]),[['CM-CHARGE-005','Review'],['CM-CHARGE-006','Critical']])
+ assert.deepEqual(engineeringBom(safetyBomRequirements(check(low,'absent'))).map(x=>x.kind),['cell-balancing'])
+ assert.equal(check({...pack,chargeVoltageMin:rating(8.1)},'present')[0].severity,'Unknown')
+})
 function inspect(profile, voltage, operating = {}) {
  const load = {id:'part', stressRatings:{pins:['a','b'], ...profile},
   stressOperating:{reference:'return', ...operating}}

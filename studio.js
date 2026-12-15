@@ -201,6 +201,8 @@ function renderStressInspector(load){
   const powerState=option(form,'Receiver power in this scenario',[['on','Powered'],['off','Unpowered']],operating.powerState)
   const protection=option(form,'Documented external battery protection',[['required','Required']],profile.externalProtection?.value)
   const protectionStatus=option(form,'External protection in this circuit',[['absent','Confirmed absent'],['present','Present, connection or rating needs review']],operating.protectionStatus)
+  const balancing=option(form,'Documented cell balancing',[['required','Required']],profile.balancingRequirement?.value)
+  const balancingStatus=option(form,'Cell balancing in this circuit',[['absent','Confirmed absent'],['present','Present, connection or rating needs review']],operating.balancingStatus)
   const polarized=option(form,'Documented capacitor polarity',[['yes','Polarized']],profile.polarized?'yes':'')
   const save=document.createElement('button'), message=document.createElement('p')
   save.textContent='Save electrical inputs'
@@ -258,6 +260,10 @@ function renderStressInspector(load){
     next.externalProtection=profile.externalProtection||{value:protection.value,source:value(source)}
     if(!next.externalProtection.source){message.textContent='Enter a source and page for the external protection requirement.';return}
    }
+   if(kind.value==='battery' && balancing.value){
+    next.balancingRequirement=profile.balancingRequirement||{value:balancing.value,source:value(source)}
+    if(!next.balancingRequirement.source){message.textContent='Enter a source and page for the balancing requirement.';return}
+   }
    if(first.value && first.value===second.value){message.textContent='Choose two distinct terminals.';return}
    if(next.polarized){
     next.polaritySource=profile.polarized?profile.polaritySource||value(source):value(source)
@@ -278,7 +284,7 @@ function renderStressInspector(load){
     else{message.textContent='Enter a source and page for each new or changed documented rating.';return}
    }
    const scenario={reference:value(reference),charging:charging.value==='yes',powerState:powerState.value,pinFunctions,pinFrequencyHz,
-    protectionStatus:protectionStatus.value,terminalVoltages:Object.create(null)}
+    protectionStatus:protectionStatus.value,balancingStatus:balancingStatus.value,terminalVoltages:Object.create(null)}
    for(const [key,input] of Object.entries(conditions))scenario[key]=value(input)
    for(const [pad,input] of voltages){
     const volts=value(input)
