@@ -25,5 +25,6 @@ The existing Code workspace firmware project export/compiler path remains author
 | Live Studio dialog | Chromium through `http://127.0.0.1:4178/` | Dialog visible; live preview showed 3 circuits, 6 component records, 1 system connection and 3 unresolved ground-return risks |
 | Actual artifact | Browser download via BOM CSV control | `C:\Users\darsh\Downloads\circuitmind-bom.csv`, readable CSV with controller and BME280/SHT31-D rows |
 | Portable round trip | Browser portable JSON download, file-input import, active-project inspection | `C:\Users\darsh\Downloads\circuitmind-project-portable.json` imported as a new third project; all three original circuits were present and selected project state was preserved |
+| Engineering PDF | Browser report control followed by byte inspection | `C:\Users\darsh\Downloads\circuitmind-engineering-report.pdf`; `%PDF-1.4`, 2,333 bytes, one `/Type /Page` object |
 
 The direct browser acceptance route remains subject to the repository's existing environment restrictions; this run used the available local server browser surface. No firmware compilation, network retrieval or hardware verification was repeated.
