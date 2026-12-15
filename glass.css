@@ -107,9 +107,12 @@ button:disabled{opacity:.45;cursor:default;transform:none}
 #Firmware h2:first-child{margin-top:0}
 #Firmware aside{overflow-wrap:anywhere}
 #dependencies{white-space:pre-line}
-#editor{display:flex;border-radius:14px;background:#211724;overflow:hidden;margin-bottom:10px}
+#editor{display:flex;position:relative;border-radius:14px;background:#211724;overflow:hidden;margin-bottom:10px}
 #sketch,#lineNumbers{box-sizing:border-box;font:14px/22px Consolas,monospace;tab-size:2;white-space:pre;height:clamp(320px,48vh,680px);margin:0;padding:16px 10px;border:0;color:#fae8ee;background:transparent}
 #sketch{resize:none;flex:1;min-width:0;outline-offset:-3px;caret-color:#ff9ab7}
+#syntaxHighlight{position:absolute;z-index:0;left:58px;right:0;top:0;height:clamp(320px,48vh,680px);box-sizing:border-box;margin:0;padding:16px 10px;color:#fae8ee;overflow:hidden;pointer-events:none}
+#syntaxHighlight .kw{color:#e2a8ff}#syntaxHighlight .str{color:#9de5b6}#syntaxHighlight .com{color:#a98ca6}
+#sketch{position:relative;z-index:1;color:transparent;text-shadow:0 0 0 transparent;background:transparent}
 #lineNumbers{color:#c59eb1;background:#312033;text-align:right;overflow:hidden;padding-bottom:45px}
 #buildOutput{background:#261a2a;color:#d9fbea;min-height:70px;max-height:280px;white-space:pre-wrap}
 #codeWarnings{max-height:330px;overflow:auto}

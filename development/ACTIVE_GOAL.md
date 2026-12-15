@@ -8,6 +8,7 @@ Current Goal: develop CircuitMind AI's circuit-aware firmware generation and dev
 - `compiler.js` now returns structured compiler diagnostics and bounded project compilation orchestration while retaining the existing server-side unchanged-generated-sketch boundary.
 - `node --test firmware.test.js access.test.js server.test.js`: 19 passed, including actual topology-derived generation, non-blocking timing, declared dependencies, unresolved electrical requirements, multi-controller contracts, project compile preflight, structured diagnostics and exact-source compile-cache reuse.
 - Firmware Studio now exports a structured multi-controller firmware project manifest and shows a bounded line-change preview before replacing edited drafts.
+- Firmware Studio now includes a local syntax-highlight layer synchronized with the editable sketch and line-number viewport.
 - One bounded Arduino CLI compile attempt reached the local toolchain after redirecting its data directory to `.arduino-data`, but initialization failed because the CLI attempted an unavailable `downloads.arduino.cc` index fetch and has no local package index. No successful compilation or hardware upload is claimed. Serial/upload remain hardware-dependent interfaces and are kept separate from generation and preflight; no further network retry is planned.
 
 ## Current checkpoint evidence (2026-12-15)

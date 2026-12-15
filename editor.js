@@ -15,8 +15,16 @@ function cursorInfo(){
  const before=codeBox.value.slice(0,codeBox.selectionStart)
  $('cursor').textContent='Line '+before.split('\n').length+' · Column '+(before.length-before.lastIndexOf('\n'))
 }
+function highlightCode(code){
+ const target=$('syntaxHighlight');if(!target)return
+ const escape=value=>String(value).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')
+ const token=/(\/\/.*|"(?:\\.|[^"])*"|\b(?:void|const|unsigned|long|int|bool|if|else|return|true|false|include|Serial|Wire)\b)/g
+ target.innerHTML=String(code||'').split('\n').map(line=>escape(line).replace(token,match=>{const kind=match.startsWith('//')?'com':match.startsWith('&quot;')?'str':'kw';return '<span class="'+kind+'">'+match+'</span>'})).join('\n')||' '
+ target.scrollTop=codeBox.scrollTop
+}
 function drawCode(){
  const code=codeBox.value
+ highlightCode(code)
  $('lineNumbers').textContent=code.split('\n').map((_,i)=>i+1).join('\n')
  codeBox.onscroll()
  cursorInfo()
@@ -61,7 +69,7 @@ async function connectSerial(){
  }catch(error){state.textContent=error?.name==='NotFoundError'?'Serial selection cancelled.':'Serial monitor unavailable: '+(error?.message||'permission or device error')}
  finally{if(serialReader===null&&serialPort){await serialPort.close().catch(()=>{});serialPort=null}}
 }
-codeBox.onscroll=()=>{$('lineNumbers').scrollTop=codeBox.scrollTop}
+codeBox.onscroll=()=>{$('lineNumbers').scrollTop=codeBox.scrollTop;$('syntaxHighlight').scrollTop=codeBox.scrollTop;$('syntaxHighlight').scrollLeft=codeBox.scrollLeft}
 codeBox.onkeyup=codeBox.onclick=cursorInfo
 codeBox.oninput=()=>{
  editEpoch++
