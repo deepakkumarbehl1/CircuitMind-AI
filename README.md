@@ -34,3 +34,11 @@ Set the maximum controller input voltage, controller output high and 5 V current
 Run node server.js and open http://127.0.0.1:4178 on a trusted computer. Choose Sign in to create the first local password. Owner access gates compilation and OpenRouter, including quota. Guests can read browser projects. See SECURITY.md.
 Scan Entire Project reviews all circuits and exports dependency results via Export project. Enter return path and converter observations under Power. Mark a motor or pull-ups in the load editor. Reports are partial and depend on those observations.
 Firmware generates Arduino sketches per circuit. Changes persist locally. Download edited sketches for IDE builds. Local compilation accepts unchanged generated code only. Install Arduino CLI on PATH or set ARDUINO_CLI. Reference versions include arduino:avr 1.8.8, Adafruit BME280 Library 2.3.0, Adafruit SHT31 Library 2.2.2, BusIO 1.17.4 and Unified Sensor 1.1.15. Install libraries in the CLI environment or .arduino/libraries. No automatic upload.
+
+## Universal physical archive imports
+
+The Studio registry is fed by `coreLibrary.js`, `adafruitLibrary.js`, KiCad package data and the optional `imported-library.js`. To add a licensed local collection without network access, run:
+
+`node tools/import-physical-archive.cjs path/to/library.zip "Source name" "revision" imported-library.js`
+
+The archive adapter accepts FZP/FZPZ parts and KiCad `.kicad_mod` footprints, validates safe ZIP entries, maps documented terminals, writes hashed artwork, resumes from content-hash checkpoints and preserves rejected entries. The generated library is loaded by the same generic registry and renderer; schematic-only symbols and unpaired graphics are not counted as interactive components.

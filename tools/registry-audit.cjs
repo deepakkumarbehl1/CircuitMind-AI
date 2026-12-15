@@ -9,6 +9,7 @@ const sources = [
   ['coreLibrary.js', 'coreLibrary', 'Fritzing core'],
   ['adafruitLibrary.js', 'adafruitLibrary', 'Adafruit Fritzing'],
   ['kicadPackageLibrary.js', 'kicadPackageLibrary', 'KiCad packages'],
+  ['imported-library.js', 'importedLibrary', 'Local imported archives'],
   ['expandedLibrary.js', 'expandedLibrary', 'expanded library'],
   ['additionalLibrary.js', 'additionalLibrary', 'additional library'],
   ['packageLibrary.js', 'packageLibrary', 'package library']
@@ -38,7 +39,8 @@ const sourceDetails = sourceReport.map(item => {
   const sourceRows = records.filter(r => r.file === item.file)
   const valid = sourceRows.filter(validTerminals)
   const graphicRows = sourceRows.filter(validGraphics)
-  const licenses=item.label==='KiCad packages'?['CC BY-SA 4.0 with KiCad exception']:sourceRows.length?['CC BY-SA 3.0']:[]
+  const licenses=[...new Set(sourceRows.map(r=>r.row[15]).filter(Boolean))]
+  if(!licenses.length&&sourceRows.length)licenses.push(item.label==='KiCad packages'?'CC BY-SA 4.0 with KiCad exception':'CC BY-SA 3.0')
   return {...item, imported: sourceRows.length, rejected: sourceRows.length-valid.length, physicalGraphics: graphicRows.length, documentedTerminals: valid.reduce((n,r)=>n+r.row[9].length,0), uniqueVariants:new Set(sourceRows.map(key)).size, licenses}
 })
 const report = {

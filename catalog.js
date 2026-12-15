@@ -2,10 +2,12 @@
  const core=(typeof coreLibrary!=='undefined'?coreLibrary:window.CircuitMindCoreLibrary)||[]
  const ada=(typeof adafruitLibrary!=='undefined'?adafruitLibrary:window.CircuitMindAdafruitLibrary)||[]
  const kicad=(typeof kicadPackageLibrary!=='undefined'?kicadPackageLibrary:window.kicadPackageLibrary)||[]
- const optional=[window.expandedLibrary,window.additionalLibrary,window.packageLibrary].filter(Array.isArray).flat()
+ const imported=(typeof importedLibrary!=='undefined'?importedLibrary:window.importedLibrary)||[]
+ const optional=[window.expandedLibrary,window.additionalLibrary,window.packageLibrary,imported].filter(Array.isArray).flat()
  const rows=[...core,...ada,...kicad,...optional]
  const normalize=v=>String(v??'').toLowerCase().replace(/[^a-z0-9]+/g,'')
- const sourceFor=(author,file)=>{
+ const sourceFor=(author,file,recordSource,recordLicense)=>{
+  if(/^https:\/\//i.test(String(recordSource||'')))return {name:String(author||'Imported archive'),url:String(recordSource),license:recordLicense||'unknown'}
   const text=String(author||'')+' '+String(file||'')
   if(/kicad/i.test(text))return {name:'KiCad physical packages',url:'https://github.com/KiCad/kicad-footprints',license:'CC BY-SA 4.0 with KiCad exception'}
   if(/adafruit|fritzing-library/i.test(text))return {name:'Adafruit Fritzing Library',url:'https://github.com/adafruit/Fritzing-Library',license:'CC BY-SA 3.0'}
@@ -13,8 +15,8 @@
   return {name:'Fritzing core',url:'https://github.com/fritzing/fritzing-parts',license:'CC BY-SA 3.0'}
  }
  function profile(row){
-  const [key,name,,file,author,moduleId,hash,w,h,pads=[],internal=[],widthMM,heightMM,props=[],revision]=row
-  const source=sourceFor(author,file), variant=moduleId||name||key
+  const [key,name,,file,author,moduleId,hash,w,h,pads=[],internal=[],widthMM,heightMM,props=[],revision,recordLicense]=row
+  const source=sourceFor(author,file,file,recordLicense), variant=moduleId||name||key
   const safePads=(Array.isArray(pads)?pads:[]).map((pad,i)=>{
    const [id,label,x,y,kind,detail]=Array.isArray(pad)?pad:[]
    const labelText=String(label||id||i+1)

@@ -1,0 +1,112 @@
+#!/usr/bin/env node
+/*
+ * Universal offline archive adapter.
+ *
+ * It accepts a supplied Fritzing (.fzp/.fzpz), KiCad footprint (.kicad_mod)
+ * or mixed ZIP archive and emits the same legacy tuples consumed by
+ * catalog.js.  It never fetches a repository and never treats an unpaired
+ * graphic or schematic-only record as a physical component.
+ */
+const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto')
+const {unzipSync,strFromU8}=require('fflate')
+const {Resvg}=require('@resvg/resvg-js')
+const {fritzing}=require('../physical-assets')
+const {parseFootprint}=require('../kicad-footprint')
+const {create,mapLimit}=require('./import-cache.cjs')
+
+const MAX_ARCHIVE=256*1024*1024,MAX_ENTRY=8*1024*1024,MAX_ENTRIES=100000
+const safeName=name=>typeof name==='string'&&name.length>0&&name.length<512&&!name.includes('\0')&&!/(^|[\\/])\.\.([\\/]|$)/.test(name)&&!path.isAbsolute(name)
+function safeArchiveEntries(buffer){
+ if(!(Buffer.isBuffer(buffer)||buffer instanceof Uint8Array)||buffer.length>MAX_ARCHIVE)throw Error('Archive exceeds the bounded import limit.')
+ if(!Buffer.isBuffer(buffer))buffer=Buffer.from(buffer)
+ let files
+ try{files=unzipSync(buffer,{filter:entry=>{if(entry.originalSize>MAX_ENTRY)throw Error('Archive entry exceeds the bounded import limit.');return true}})}catch(error){if(String(error.message).includes('bounded import limit'))throw error;throw Error('Malformed or unsupported ZIP archive.')}
+ const entries=Object.entries(files)
+ if(entries.length>MAX_ENTRIES)throw Error('Archive contains too many entries.')
+ for(const [name,bytes] of entries){if(!safeName(name)||bytes.length>MAX_ENTRY)throw Error('Archive contains an unsafe or oversized entry.')}
+ return entries
+}
+const digest=bytes=>crypto.createHash('sha256').update(bytes).digest('hex')
+const cleanText=value=>String(value||'').replace(/[\u0000-\u001f]+/g,' ').trim().slice(0,160)
+function packageSvg(p){
+ const title=String(p.name).replace(/[<>&"']/g,'')
+ return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+p.w+' '+p.h+'"><title>'+title+'</title><rect x="2" y="2" width="'+Math.max(1,p.w-4)+'" height="'+Math.max(1,p.h-4)+'" rx="5" fill="#263746" stroke="#d0a86e"/>'+p.pads.map(a=>'<circle cx="'+a.x+'" cy="'+a.y+'" r="4" fill="#e6b86e"><title>Pad '+String(a.label).replace(/[<>&"']/g,'')+'</title></circle>').join('')+'</svg>'
+}
+function tuple({identity,name,file,author,hash,w,h,pads,props=[],revision,sourceName,sourceRef,license}){
+ return [identity.slice(0,20),cleanText(name),file,sourceRef||sourceName,cleanText(author)||sourceName,identity,hash,w,h,pads.map(a=>[String(a.id),cleanText(a.label||a.id),Number(a.x),Number(a.y)]),[],null,null,props.map(cleanText),revision||null,license||null]
+}
+function writeAsset(assetDir,hash,svg,makePng=true){
+ fs.mkdirSync(assetDir,{recursive:true})
+ const svgPath=path.join(assetDir,hash+'.svg')
+ if(!fs.existsSync(svgPath))fs.writeFileSync(svgPath,svg)
+ if(makePng){
+  const pngPath=path.join(assetDir,hash+'.png')
+  if(!fs.existsSync(pngPath)){
+   const render=new Resvg(svg,{font:{loadSystemFonts:false}})
+   fs.writeFileSync(pngPath,render.render().asPng())
+  }
+ }
+}
+function writeLibrary(file,rows,variable='importedLibrary'){
+ if(!/^[A-Za-z_$][\w$]*$/.test(variable))throw Error('Invalid library variable.')
+ const target=path.resolve(file),tmp=target+'.tmp-'+process.pid
+ fs.mkdirSync(path.dirname(target),{recursive:true})
+ fs.writeFileSync(tmp,'// Generated from a licensed local physical archive. Preserve source and license metadata.\nconst '+variable+'='+JSON.stringify(rows)+'\n')
+ fs.renameSync(tmp,target)
+ return target
+}
+function resolveFritzing(entries,entryName,raw){
+ let fzp=raw,svg=null,svgName=null
+ const image=raw.match(/<breadboardView[^>]*\bimage=['"]([^'"]+)['"]/i)?.[1]||raw.match(/<breadboardView[^>]*>[\s\S]*?\bimage=['"]([^'"]+)['"]/i)?.[1]
+ if(image){
+  const wanted=path.posix.normalize(image).replace(/^\.?\//,'')
+  const found=entries.find(([name])=>name.endsWith(wanted)||name.endsWith('/'+wanted)||/breadboard[^/]*\.svg$/i.test(name))
+  if(found){svgName=found[0];svg=strFromU8(found[1])}
+ }
+ return {fzp,svg,svgName,entryName}
+}
+async function importArchive(input,options={}){
+ const buffer=Buffer.isBuffer(input)?input:fs.readFileSync(input)
+ const entries=safeArchiveEntries(buffer),sourceName=options.sourceName||'Local physical archive',sourceRef=options.sourceUrl||sourceName,license=options.license||(/kicad/i.test(sourceName)?'CC BY-SA 4.0 with KiCad exception':'CC BY-SA 3.0'),revision=options.revision||null
+ const archiveHash=digest(buffer),cacheName=options.cacheName||'universal-physical-'+archiveHash.slice(0,12)
+ const checkpointDir=options.checkpointDir||path.resolve('.review','physical'),cache=create(cacheName,{directory:checkpointDir})
+ const assetDir=options.assetsDir||path.resolve('assets','parts'),oldRows=Array.isArray(options.previousRows)?options.previousRows.slice():[]
+ const rows=[...oldRows],rejected=[],duplicates=[],existing=new Set(rows.map(r=>String(r[5]||r[1]||r[0]))),seen=new Set(existing)
+ const candidates=entries.filter(([name])=>/\.kicad_mod$/i.test(name)||/\.fzp(?:z)?$/i.test(name))
+ const worker=async([name,bytes])=>{
+  const key=name+'@'+digest(bytes)
+  if(cache.has(key)){const saved=cache.state.completed[key];return saved?.row?{row:saved.row,reused:true}:null}
+  try{
+   let result
+   if(/\.kicad_mod$/i.test(name)){
+    const p=parseFootprint(strFromU8(bytes),path.basename(name,'.kicad_mod')),svg=packageSvg(p),hash=digest(svg)
+    if(options.writeAssets!==false)writeAsset(assetDir,hash,svg,true)
+    const identity=path.basename(name,'.kicad_mod')
+    result={row:tuple({identity,name:p.name,file:name,author:'KiCad community',hash,w:p.w,h:p.h,pads:p.pads,revision,sourceName,sourceRef,license})}
+   }else{
+    let fzpBytes=bytes,innerEntries=[]
+    if(/\.fzpz$/i.test(name)){innerEntries=safeArchiveEntries(bytes);const f=innerEntries.find(([n])=>/\.fzp$/i.test(n));if(!f)throw Error('FZPZ has no part metadata.');fzpBytes=f[1]}
+    const context=resolveFritzing(innerEntries,name,strFromU8(fzpBytes)),svg=context.svg
+    if(!svg)throw Error('FZP metadata has no paired breadboard SVG.')
+    const p=fritzing(context.fzp,svg),hash=p.asset.hash
+    if(options.writeAssets!==false)writeAsset(assetDir,hash,p.asset.content,true)
+    const identity=p.moduleId||name
+    result={row:tuple({identity,name:p.name,file:name,author:p.author,hash,w:p.w,h:p.h,pads:p.pads,props:[p.widthMM&&p.widthMM+' mm',p.heightMM&&p.heightMM+' mm'],revision:p.revision||revision,sourceName,sourceRef,license})}
+   }
+   const identity=String(result.row[5])
+   if(seen.has(identity)){duplicates.push({entry:name,identity,reason:'duplicate component identity'});cache.mark(key,{status:'duplicate',identity});return null}
+   seen.add(identity);cache.mark(key,{status:'imported',identity,row:result.row});return result
+  }catch(error){const reason=String(error.message||error).slice(0,180);rejected.push({entry:name,reason});cache.mark(key,{status:'rejected',reason});return null}
+ }
+ const results=await mapLimit(candidates,Math.max(1,Math.min(8,Number(options.concurrency)||4)),worker)
+ for(const item of results)if(item?.row&&(!item.reused||!existing.has(String(item.row[5]||item.row[1]||item.row[0]))))rows.push(item.row)
+ const report={schemaVersion:1,source:sourceName,revision,archiveHash,entries:candidates.length,imported:rows.length-oldRows.length,reused:results.filter(x=>x?.reused).length,rejected,duplicates,rows,assetDirectory:assetDir,checkpoint:cacheName}
+ if(options.outputFile){const file=path.resolve(options.outputFile),tmp=file+'.tmp-'+process.pid;fs.mkdirSync(path.dirname(file),{recursive:true});fs.writeFileSync(tmp,JSON.stringify(report,null,2));fs.renameSync(tmp,file)}
+ if(options.libraryFile)writeLibrary(options.libraryFile,rows,options.libraryVariable||'importedLibrary')
+ return report
+}
+if(require.main===module){
+ const file=process.argv[2];if(!file)throw Error('Usage: node tools/import-physical-archive.cjs <archive.zip> [source] [revision]')
+ importArchive(file,{sourceName:process.argv[3]||path.basename(file),revision:process.argv[4]||null,libraryFile:process.argv[5]||null,sourceUrl:process.argv[6]||null}).then(report=>console.log(JSON.stringify({...report,rows:report.rows.length},null,2))).catch(error=>{console.error(error.message);process.exitCode=1})
+}
+module.exports={importArchive,safeArchiveEntries,packageSvg,writeLibrary}

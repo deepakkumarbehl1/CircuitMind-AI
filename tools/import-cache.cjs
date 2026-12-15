@@ -1,6 +1,6 @@
 const fs=require('node:fs'),path=require('node:path')
-function create(name){
- const dir=path.resolve('.review','physical'),file=path.join(dir,name+'-checkpoint.json');fs.mkdirSync(dir,{recursive:true})
+function create(name,options={}){
+ const dir=path.resolve(options.directory||path.join('.review','physical')),file=path.join(dir,name+'-checkpoint.json');fs.mkdirSync(dir,{recursive:true})
  let state={version:1,source:name,completed:{},hashes:{},startedAt:new Date().toISOString()}
  try{state={...state,...JSON.parse(fs.readFileSync(file,'utf8'))}}catch{}
  const save=()=>{const tmp=file+'.tmp-'+process.pid;fs.writeFileSync(tmp,JSON.stringify({...state,updatedAt:new Date().toISOString()}));fs.renameSync(tmp,file)}

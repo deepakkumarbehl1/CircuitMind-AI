@@ -6,7 +6,7 @@ const vm = require('node:vm')
 test('legacy source records normalize into one searchable, placeable registry', () => {
   const context = { window: { addEventListener() {} }, document: { getElementById() { return null } } }
   vm.createContext(context)
-  for (const file of ['coreLibrary.js', 'adafruitLibrary.js', 'kicadPackageLibrary.js']) vm.runInContext(fs.readFileSync(file, 'utf8'), context)
+  for (const file of ['coreLibrary.js', 'adafruitLibrary.js', 'kicadPackageLibrary.js', 'imported-library.js']) vm.runInContext(fs.readFileSync(file, 'utf8'), context)
   vm.runInContext(fs.readFileSync('catalog.js', 'utf8'), context)
   const library = context.window.CircuitMindPhysicalLibrary
   assert.equal(library.stats.sourceDefinitions, 2316)
@@ -25,4 +25,12 @@ test('legacy source records normalize into one searchable, placeable registry', 
   assert.ok(part.sourceName)
   assert.ok(part.pads.every(pin => Number.isFinite(pin.x) && Number.isFinite(pin.y)))
   assert.equal(part.id.startsWith('physical:'), true)
+})
+
+test('generated local archive definitions join the same universal registry',()=>{
+ const hash='a'.repeat(64),context={window:{addEventListener(){}},document:{getElementById(){return null}},coreLibrary:[],adafruitLibrary:[],kicadPackageLibrary:[],importedLibrary:[['local-key','Archive resistor','fixture.fzp','https://github.com/sparkfun/Fritzing-Library','SparkFun','Archive resistor',hash,40,20,[['1','1',4,10],['2','2',36,10]],[],null,null,['resistor'],'r1','CC BY-SA 3.0']]}
+ vm.createContext(context);vm.runInContext(fs.readFileSync('catalog.js','utf8'),context)
+ assert.equal(context.window.CircuitMindPhysicalLibrary.stats.sourceDefinitions,1)
+ assert.equal(context.window.CircuitMindPhysicalLibrary.search('Archive resistor').length,1)
+ assert.equal(context.window.CircuitMindPhysicalLibrary.search('sparkfun').length,1)
 })
