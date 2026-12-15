@@ -43,7 +43,7 @@ function classifyDiagnostics(log=''){
 }
 function proposeCorrections({log='',code='',target='',dependencies=[]}={}){
  const classified=classifyDiagnostics(log)
- return classified.map((item,index)=>({id:'compiler-correction-'+(index+1),kind:item.kind,severity:item.severity,line:item.line||null,column:item.column||null,action:item.action,requiresApproval:true,reversible:true,sourceCode:code,target,dependencies:[...dependencies]}))
+ return classified.map((item,index)=>({id:'compiler-correction-'+(index+1),kind:item.kind,severity:item.severity,line:item.line||null,column:item.column||null,action:item.action,dependency:item.dependency||null,manual:item.manual||null,requiresApproval:true,reversible:true,sourceCode:code,target,dependencies:[...dependencies]}))
 }
 async function compile({target,code,dependencies=[],cachePath=defaultCachePath,cacheTtlMs=600000}){
  const error=validate(target,code)
@@ -74,7 +74,7 @@ async function compile({target,code,dependencies=[],cachePath=defaultCachePath,c
  const log=(errors+'\n'+out).trim().replaceAll(dir,'<build>').replaceAll(home,'~').slice(0,18000)
  if(err?.code==='ENOENT')return resolve({error:'Arduino CLI missing. Install it or set ARDUINO_CLI to its executable path.'})
  const finalLog=expired||err?.killed?'Build timed out after four minutes.':log||(err?'Build failed. Check the installed toolchain.':'Build completed.')
- const result={ok:!err&&!expired,log:finalLog,diagnostics:diagnostics(finalLog),compilerCorrections:proposeCorrections({log:finalLog,code,target}),target,toolchain:toolchainStatus()}
+ const result={ok:!err&&!expired,log:finalLog,diagnostics:diagnostics(finalLog),compilerCorrections:proposeCorrections({log:finalLog,code,target,dependencies}),target,toolchain:toolchainStatus()}
  const entries=readCache(cachePath).filter(entry=>entry.key!==key);entries.push({key,createdAt:Date.now(),result});writeCache(cachePath,entries)
  resolve(result)
  })
