@@ -1,12 +1,17 @@
-const platformAdapters=Object.freeze({
+const platformAdapters={
  'Arduino Uno':Object.freeze({id:'arduino-avr',target:'arduino:avr:uno',serial:'Serial',i2c:'fixed',libraries:Object.freeze({BME280:['Adafruit_BME280','Adafruit_BusIO','Adafruit_Unified_Sensor'],SHT31:['Adafruit_SHT31','Adafruit_BusIO']}),validatePair:(pin,clock)=>pin===18&&clock===19}),
  'ESP32-S3':Object.freeze({id:'esp32-arduino',target:'esp32:esp32:esp32s3',serial:'Serial',i2c:'assignable',libraries:Object.freeze({BME280:['Adafruit_BME280','Adafruit_BusIO','Adafruit_Unified_Sensor'],SHT31:['Adafruit_SHT31','Adafruit_BusIO']}),validatePair:(pin,clock)=>pin!==clock}),
  'ESP32-P4':Object.freeze({id:'esp32-arduino',target:'esp32:esp32:esp32p4',serial:'Serial',i2c:'assignable',libraries:Object.freeze({BME280:['Adafruit_BME280','Adafruit_BusIO','Adafruit_Unified_Sensor'],SHT31:['Adafruit_SHT31','Adafruit_BusIO']}),validatePair:(pin,clock)=>pin!==clock}),
  'RP2040':Object.freeze({id:'rp2040-arduino',target:'rp2040:rp2040:rpipico',serial:'Serial',i2c:'assignable',libraries:Object.freeze({BME280:['Adafruit_BME280','Adafruit_BusIO','Adafruit_Unified_Sensor'],SHT31:['Adafruit_SHT31','Adafruit_BusIO']}),validatePair:(pin,clock)=>[0,4,8,12,16,20].includes(pin)&&clock===pin+1}),
  'RP2350':Object.freeze({id:'rp2040-arduino',target:'rp2040:rp2040:rpipico2',serial:'Serial',i2c:'assignable',libraries:Object.freeze({BME280:['Adafruit_BME280','Adafruit_BusIO','Adafruit_Unified_Sensor'],SHT31:['Adafruit_SHT31','Adafruit_BusIO']}),validatePair:(pin,clock)=>[0,4,8,12,16,20].includes(pin)&&clock===pin+1})
-})
+}
 const targets=Object.freeze(Object.fromEntries(Object.entries(platformAdapters).map(([name,adapter])=>[name,adapter.target])))
 function platformFor(board){return platformAdapters[board]||null}
+function registerPlatformAdapter(name,adapter){
+ if(typeof name!=='string'||!/^[A-Za-z0-9][A-Za-z0-9 ._-]{1,60}$/.test(name)||!adapter||typeof adapter!=='object'||typeof adapter.id!=='string'||typeof adapter.target!=='string'||typeof adapter.validatePair!=='function')throw Error('Platform adapter requires a name, id, target and pin validator.')
+ platformAdapters[name]=Object.freeze({...adapter,libraries:Object.freeze({...adapter.libraries})})
+ return platformAdapters[name]
+}
 function firmwarePreflight(c,links=[]){
  const adapter=platformFor(c?.board==='ESP32-P4 Function EV v1.5.2'?'ESP32-P4':c?.board)
  const errors=[],warnings=[],libraries=new Set(['Arduino']),headers=new Set(['Arduino']),protocols=new Set(),assignments=[]
@@ -131,4 +136,5 @@ function generateFirmwareProject(project){
  const errors=firmware.flatMap(item=>item.errors.map(error=>item.name+': '+error)).concat(contracts.filter(x=>x.status==='unresolved').map(x=>x.id+' has unresolved TX/RX assignments'))
  return {schemaVersion:1,firmware,contracts,errors:[...new Set(errors)],ready:errors.length===0}
 }
-if(typeof module!=='undefined')module.exports={targets,platformAdapters,platformFor,firmwarePreflight,generateSketch,generateFirmwareProject}
+if(typeof module!=='undefined')module.exports={targets,platformAdapters,platformFor,registerPlatformAdapter,firmwarePreflight,generateSketch,generateFirmwareProject}
+if(typeof window!=='undefined')window.CircuitMindFirmware={targets,platformAdapters,platformFor,registerPlatformAdapter,firmwarePreflight,generateSketch,generateFirmwareProject}
