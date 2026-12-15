@@ -9,11 +9,11 @@ The selected component remains the source of truth for hardware identity. A prof
 ## Runtime path
 
 1. Circuit Studio selects a placed component and loads the Electrical Intelligence inspector.
-2. The inspector exposes the existing PDF upload control from `sheets.js` and accepts a bounded PDF under 25 MB.
+2. The inspector exposes the existing PDF upload control from `sheets.js`, a credential-free official PDF-link control, and accepts a bounded PDF under 25 MB.
 3. PDF.js extracts selectable text page by page. Rows preserve page number, labels, values and evidence flags. Scanned or graphical-only pages are reported as unsupported rather than silently interpreted.
 4. `/enrich-rows` passes bounded rows into `datasheet-engine.fromRows`. Rating classes distinguish recommended operating conditions from absolute maximum limits. Normalized values, source documents, page evidence, conflicts and unknown fields remain in the versioned profile.
-5. `component-intelligence.js` verifies exact identity before attachment. `electrical-enrichment.js` preserves provenance and unknown fields.
-6. The profile is stored on the selected load and in `cmElectricalProfiles`. Studio reruns its existing CircuitGuard audit, and the inspector reports before/after finding counts and a short reassessment summary.
+5. `component-intelligence.js` verifies exact identity before attachment, including component kind where both sides document it. `electrical-enrichment.js` preserves provenance and unknown fields; user-created unknown parts are explicitly unverified and non-placeable.
+6. The profile is stored on the selected load and in `cmElectricalProfiles`. `electrical-bridge.js` preserves validation/evidence metadata and maps only explicitly source-backed component ratings into the existing stress contracts. Studio reruns CircuitGuard, power/dependency consumers see the same profile, and the inspector reports before/after finding counts and a short reassessment summary without converting ratings into measured operating inputs.
 
 ## Safety and failure handling
 
@@ -25,10 +25,10 @@ The selected component remains the source of truth for hardware identity. A prof
 
 ## Verification evidence
 
-- Focused datasheet/intelligence/server/startup checks: 28 passing tests.
-- Full isolated-worktree regression: 282 passing tests, 0 failures.
+- Focused datasheet/intelligence/bridge/server/startup checks: 33 passing tests.
+- Full isolated-worktree regression: 287 passing tests, 0 failures.
 - Acceptance validator: 25 gates valid, including `APP-DATASHEET-INTELLIGENCE`.
-- Handler-routed Chromium: `node tools/browser-datasheet-local.cjs` passed with `DATASHEET-TEST-REV-A.pdf`, one evidence page, exact variant attachment, persisted profile/reassessment across reload, CircuitGuard reassessment, zero page errors and zero failed requests. Evidence is recorded in `browser-datasheet-local.json`; the screenshot is stored under `.review/visual/`.
+- Handler-routed Chromium: `node tools/browser-datasheet-local.cjs` passed with `DATASHEET-TEST-REV-A.pdf`, one evidence page, exact variant attachment, the official-link control, persisted profile/reassessment across reload, CircuitGuard reassessment, zero page errors and zero failed requests. Evidence is recorded in `browser-datasheet-local.json`; the screenshot is stored under `.review/visual/`.
 
 ## Remaining limitations
 

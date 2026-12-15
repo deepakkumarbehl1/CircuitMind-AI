@@ -5,6 +5,7 @@ test('exact variant matching rejects similarly named hardware',()=>{
  const selected={manufacturer:'Example',partNumber:'ABC123',variant:'ABC123 breakout',revision:'B'}
  assert.equal(intelligence.compareIdentity(selected,{manufacturer:'Example',partNumber:'ABC123',variant:'ABC123 bare IC',revision:'B'}).status,'mismatch')
  assert.equal(intelligence.compareIdentity(selected,{manufacturer:'Example',partNumber:'ABC123',variant:'ABC123 breakout',revision:'B'}).status,'exact')
+ assert.equal(intelligence.compareIdentity({...selected,componentKind:'breakout-board'},{...selected,componentKind:'bare-ic'}).status,'mismatch')
 })
 
 test('unknown component registration remains unverified and non-placeable',()=>{
@@ -22,4 +23,13 @@ test('profile attachment preserves identity and rejects the wrong selected insta
 test('reassessment explains resolved and introduced findings',()=>{
  const before={issues:[['Critical','Echo is overvoltage'],['Review','Common ground unknown']]},after={issues:[['Review','Common ground unknown']]}
  const result=intelligence.reassessment(before,after);assert.equal(result.beforeCount,2);assert.equal(result.afterCount,1);assert.equal(result.resolved.length,1);assert.equal(result.introduced.length,0);assert.equal(result.changed,true);assert.match(result.summary,/resolved/)
+})
+
+test('attached profiles preserve validation, evidence and registry provenance',()=>{
+ const component={name:'SENSOR-REV-A',variant:'SENSOR-REV-A'}
+ intelligence.attachElectricalProfile(component,{identity:'SENSOR-REV-A',fields:{},validation:{valid:false,findings:[{kind:'conflict'}]},evidence:[{page:4,text:'Operating voltage: 3.3 V'}],unknownFields:['pinFunctions'],document:{revision:'B'},registryProfile:{version:2}})
+ assert.equal(component.electricalProfile.validation.valid,false)
+ assert.equal(component.electricalProfile.evidence[0].page,4)
+ assert.deepEqual(component.electricalProfile.unknownFields,['pinFunctions'])
+ assert.equal(component.electricalProfile.registryProfile.version,2)
 })

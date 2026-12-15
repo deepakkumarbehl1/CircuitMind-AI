@@ -2,7 +2,7 @@
 // This module does not invent artwork, terminals, dimensions or electrical values.
 (function(root){
  'use strict'
- const VERSION=1
+ const VERSION=2
  const clean=value=>String(value??'').normalize('NFKC').trim()
  const key=value=>clean(value).toLowerCase().replace(/[^a-z0-9]+/g,'')
  function identityRecord(input={}){
@@ -15,6 +15,8 @@
   const a=identityRecord(selected),b=identityRecord(candidate),fields=['manufacturer','partNumber','variant','revision']
   const mismatches=fields.filter(field=>a[field]&&b[field]&&key(a[field])!==key(b[field]))
   if(mismatches.length)return {status:'mismatch',mismatches,selected:a,candidate:b}
+  if(a.componentKind!=='unknown'&&b.componentKind!=='unknown'&&a.componentKind!==b.componentKind)
+   return {status:'mismatch',mismatches:['componentKind'],selected:a,candidate:b}
   if(!a.variant||!b.variant)return {status:'ambiguous',mismatches:[],selected:a,candidate:b}
   if(key(a.variant)!==key(b.variant))return {status:'mismatch',mismatches:['variant'],selected:a,candidate:b}
   return {status:'exact',mismatches:[],selected:a,candidate:b}
@@ -30,7 +32,7 @@
   const match=compareIdentity(selected,provided)
   if(match.status!=='exact')throw Error('Electrical evidence does not match the selected hardware variant.')
   component.electricalEvidence=profile
-  component.electricalProfile={identity:profile.identity||selected.variant,variant:selected.variant,fields:profile.fields||{},conditions:profile.conditions||[],sources:profile.sources||[profile.source].filter(Boolean),conflicts:profile.conflicts||[],status:profile.status||'unknown'}
+  component.electricalProfile={identity:profile.identity||selected.variant,variant:selected.variant,identityRecord:profile.identityRecord||provided,fields:profile.fields||{},conditions:profile.conditions||[],sources:profile.sources||[profile.source].filter(Boolean),conflicts:profile.conflicts||[],validation:profile.validation||null,evidence:profile.evidence||[],unknownFields:profile.unknownFields||[],document:profile.document||null,registryProfile:profile.registryProfile||null,status:profile.status||'unknown'}
   component.registryElectricalProfile=profile.registryProfile||null
   return component
  }

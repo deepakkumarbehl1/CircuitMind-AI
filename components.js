@@ -87,7 +87,7 @@ const Parts=(()=>{
  const ports=p=>p.pads.filter(a=>a.kind==='gpio'&&!a.locked).map(a=>a.gpio)
  function board(p,name=p.name){
   if(p.type!=='board')throw Error('Select a controller')
-  return {name,board:p.name,profile:p.id,asset:p.asset||null,source:p.source||null,art:p.art||'generic',w:p.w,h:p.h,ports:ports(p),loads:[],limit:NaN,budget:NaN}
+  return {name,board:p.name,profile:p.id,variant:p.variant||p.name,manufacturer:p.manufacturer||null,componentKind:p.componentKind||'board',asset:p.asset||null,source:p.source||null,art:p.art||'generic',w:p.w,h:p.h,ports:ports(p),loads:[],limit:NaN,budget:NaN}
  }
  function symbol([category,names,pins],name=names[0],origin='KiCad'){
   if(!pins.length||pins.length>512||!names.includes(name))throw Error('Invalid symbol')
@@ -99,7 +99,7 @@ const Parts=(()=>{
   return {schema:1,type:'module',art:'symbol',name,category,origin,w:238,h:66+25*rows,pads,note:origin+' · '+category+' · generated symbol, verify physical layout and electrical limits'}
  }
  function peripheral(p){
-  const common={...(p.id?{profile:p.id,definition:p}:{definition:p}),name:p.chip||p.name,ma:NaN,volts:NaN,count:1}
+  const common={...(p.id?{profile:p.id,definition:p}:{definition:p}),name:p.chip||p.name,variant:p.variant||p.name,manufacturer:p.manufacturer||null,componentKind:p.componentKind||'unknown',ma:NaN,volts:NaN,count:1}
   if(p.bus)return {...common,bus:true,addr:p.address,pin:NaN,clock:NaN}
   return {...common,signals:p.pads.filter(a=>a.kind==='gpio').map(a=>({name:a.label,id:a.id,pin:NaN}))}
  }
