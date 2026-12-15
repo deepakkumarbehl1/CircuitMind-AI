@@ -1,5 +1,10 @@
 # Active Goal
 
+## Repository boundary checkpoint (2026-12-15)
+
+- The intended runtime is `CircuitMind-AI` at the repository root; its `npm start` runs the local `server.js`. The parent directory is a separate Sigma application and contains preserved, out-of-repository CircuitMind-named copies from an earlier wrong working directory. Registered parallel worktrees are historical or parallel sources; all completed feature checkpoints are ancestors of `main`.
+- The detailed findings, untracked user artifacts and permission-restricted worktree paths are recorded in `development/REPOSITORY_AUDIT_2026-12-15.md`. No files were deleted or moved.
+
 ## Functional Studio repair and professional IDE checkpoint (2026-12-15)
 
 - Completed a real user-journey repair pass for the generic physical Studio path. The production HTML now loads `mentor-ui.js` after the UI-independent Mentor engine, so the contextual dock is connected in the served application rather than only in isolated tests.
