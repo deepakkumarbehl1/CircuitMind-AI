@@ -31,11 +31,12 @@ function studioSafetyTopology(circuit, edges, resolvePad) {
   grouped.get(group).push(endpoint)
  }
  const nets = Array.from(grouped.values(), group => {
-  const terminals = group.map(endpoint => ({
-   component: 'instance:' + endpoint.i,
-   pin: endpoint.pad,
-   role: resolvePad(endpoint).kind === 'ground' ? 'ground' : 'unknown'
-  }))
+  const terminals = group.map(endpoint => {
+   const part=endpoint.i<0?circuit:circuit.loads[endpoint.i]
+   return {component:'instance:' + endpoint.i,pin:endpoint.pad,
+    role:resolvePad(endpoint).kind==='ground'?'ground':'unknown',
+    inputLimit:part?.stressRatings?.inputLimits?.[endpoint.pad]}
+  })
   const values = group.map(endpoint => circuit.loads[endpoint.i]?.stressOperating?.terminalVoltages?.[endpoint.pad])
    .filter(value => Number.isFinite(value?.volts) && typeof value.reference === 'string' && value.reference)
   const first = values[0]
@@ -55,6 +56,16 @@ function inspectElectricalSafety(circuit={}){
  for(const l of loads){const name=l.name||l.id||'component';if(l.polarity==='reversed')add('CM-POWER-005','Critical',name+' has reversed supply polarity.',{affected:[name],correction:'Correct positive and return terminals before energizing.'});if(l.requiresBatteryProtection&&!l.batteryProtection)add('CM-BATTERY-001','Critical',name+' lacks verified battery protection.',{affected:[name],correction:'Add documented over-charge, over-discharge and over-current protection.'})}
  const buses=new Map();for(const l of loads){if(l.bus&&l.address!=null){const key=String(l.sda)+'/'+String(l.scl),list=buses.get(key)||[];if(list.some(x=>x.address===l.address))add('CM-I2C-001','Critical',(l.name||l.id||'I2C device')+' conflicts at address '+l.address+' on bus '+key,{affected:[l.name||l.id],correction:'Change the documented address or isolate the device on another bus.'});list.push(l);buses.set(key,list)}if(l.adcInput&&Number.isFinite(l.actualVoltage)&&Number.isFinite(l.adcMaximum)&&l.actualVoltage>l.adcMaximum)add('CM-ADC-001','Critical',(l.name||l.id||'ADC input')+' exceeds the documented ADC input limit.',{affected:[l.name||l.id]});if(l.uart&&l.txConnectedTo&&l.txConnectedTo.direction==='tx')add('CM-UART-001','Critical',(l.name||l.id||'UART')+' TX is connected to another TX instead of RX.',{affected:[l.name||l.id]});if(l.spi&&l.requiresChipSelect&&!l.chipSelectConnected)add('CM-SPI-001','Critical',(l.name||l.id||'SPI device')+' has no connected chip-select.',{affected:[l.name||l.id]});if(l.pwmRequired&&l.pwmCapable===false)add('CM-GPIO-002','Critical',(l.name||l.id||'PWM device')+' is assigned to a pin without documented hardware PWM.',{affected:[l.name||l.id]})}
  for (const load of loads) componentStressCheck(load, nets, add, loads)
+ for (const net of nets) for(const terminal of net.terminals||[]) {
+  const limit=terminal.inputLimit
+  if(!limit)continue
+  const extra={affected:[terminal.component],terminals:[terminal],source:limit.source}
+  if(!limit.source||limit.conflict||!Number.isFinite(limit.value)||!Number.isFinite(net.actualVoltage)){
+   add('CM-PIN-001','Unknown','Terminal input voltage cannot be verified from the available net and rating evidence.',{...extra,verification:'unknown'})
+  }else if(net.actualVoltage>limit.value){
+   add('CM-PIN-001','Critical','Terminal voltage exceeds its documented input maximum.',extra)
+  }
+ }
  if(!loads.length&&!nets.length)add('CM-COVERAGE-000','Unknown','No connected electrical topology was supplied; circuit safety is unverified.',{verification:'unknown'})
  return {findings,coverage:{rulesEvaluated:8,findings:findings.length,verified:findings.every(f=>f.severity!=='Unknown')}}
 }

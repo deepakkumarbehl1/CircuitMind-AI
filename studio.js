@@ -159,6 +159,7 @@ function renderStressInspector(load){
   const withstandRatingCondition=kind.value==='fuse'?field(form,'Documented downstream withstand test conditions','text',profile.downstreamWithstandTimeS?.condition):null
   const reference=field(form,'Common voltage reference identifier','text',operating.reference)
   const voltages=pads.map(pad=>[pad.id,field(form,(pad.label||pad.id)+' operating voltage (V)','number',operating.terminalVoltages?.[pad.id]?.volts)])
+  const inputLimits=pads.map(pad=>[pad.id,field(form,(pad.label||pad.id)+' documented input maximum (V)','number',profile.inputLimits?.[pad.id]?.value)])
   const conditions={}
   for(const key of [...(stressOperatingFields[kind.value]||[]),'ambientC','totalDissipationW','thermalCondition','onResistanceCondition']){
    conditions[key]=field(form,labelFor(key)+' (operating input)',key.endsWith('Condition')?'text':'number',operating[key])
@@ -174,7 +175,15 @@ function renderStressInspector(load){
   const value=input=>input.value.trim()===''?undefined:input.type==='number'?input.valueAsNumber:input.value.trim()
   form.onsubmit=event=>{
    event.preventDefault()
-   const next={kind:kind.value,pins:[first.value,second.value],polarized:polarized.value==='yes'}
+   const next={kind:kind.value,pins:[first.value,second.value],polarized:polarized.value==='yes',inputLimits:Object.create(null)}
+   for(const [pad,control] of inputLimits){
+    const maximum=value(control)
+    if(maximum===undefined)continue
+    const previous=profile.inputLimits?.[pad]
+    if(previous?.value===maximum)next.inputLimits[pad]=previous
+    else if(value(source))next.inputLimits[pad]={value:maximum,source:value(source)}
+    else{message.textContent='Enter a source and page for the terminal input maximum.';return}
+   }
    if(kind.value==='battery' && protection.value){
     next.externalProtection=profile.externalProtection||{value:protection.value,source:value(source)}
     if(!next.externalProtection.source){message.textContent='Enter a source and page for the external protection requirement.';return}
@@ -204,7 +213,7 @@ function renderStressInspector(load){
     scenario.terminalVoltages[pad]={volts,reference:scenario.reference}
    }
    remember()
-   load.stressRatings=kind.value?next:undefined
+   load.stressRatings=kind.value||Object.keys(next.inputLimits).length?next:undefined
    load.stressOperating=scenario
    edit()
   }

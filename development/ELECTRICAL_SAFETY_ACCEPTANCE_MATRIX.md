@@ -43,6 +43,8 @@ Physical protection follow-up: CM-FUSE-005/006 distinguish a hardwired bypass, p
 
 Divider qualification follow-up: 137 full regression tests passed and the acceptance validator ran 17 behavior tests.
 
+Physical correction regression: CM-PIN-001 checks an explicit per-terminal input limit against operating evidence on its actual net. The correction fixture uses Studio's real `Parts.connect` and `Parts.edges`, then saves and reloads the result. The original direct overvoltage no longer applies, the midpoint remains explicitly unknown until operating evidence is available, and the unrelated bypassed-fuse finding remains critical. Browser undo and redo verification stays in the external backlog.
+
 Local verification: `node tools/verify-acceptance-gates.cjs` passed nine behavior tests and five record gates. `node --test` passed 132 tests. `studioSafetyTopology` groups wires into nets and propagates explicit operating voltages when the evidence agrees. The inspector saves source-attributed ratings separately from operating inputs. Workspace serialization preserves the finding. `bindDocumentStress` also consumes supported scalar PDF rows with explicit page and exact part number. Tests cover the accepted row format, conflicts, unsupported conditional values and incorrect variants. Arbitrary tables, broader unit coverage and browser acceptance remain open.
 
 Power-tree acceptance handoff: provide common-reference voltage bounds for each operating state, branch current bounds for startup/stall/charging, fault current at protection devices, and explicit unknowns for unsolved rails. Time-current clearing, pulse SOA, charger/pack matching and thermal models still need dedicated checks even after those operating values are available.

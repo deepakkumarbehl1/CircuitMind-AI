@@ -38,3 +38,34 @@ test('qualifies tolerances, logic thresholds, loading, drive, timing and sequenc
   assert.equal(qualifyDivider({...evidence,...limits}),null)
  }
 })
+
+test('real Studio wires preserve an unrelated fault across correction and project reload',()=>{
+ const Parts=require('./components')
+ const {encodeWorkspace,decodeWorkspace}=require('./engine')
+ const {inspectElectricalSafety,studioSafetyTopology}=require('./electrical-safety')
+ const pad=id=>({id,label:id,kind:'passive',x:0,y:0})
+ const part=(name,ids)=>Parts.peripheral({name,pads:ids.map(pad)})
+ const driver=part('Source',['out','return'])
+ driver.stressOperating={terminalVoltages:{out:{volts:5,reference:'ground'}}}
+ const receiver=part('Receiver',['input'])
+ receiver.stressRatings={inputLimits:{input:{value:3.3,source:'Receiver fixture'}}}
+ const fuse=part('Fuse',['a','b'])
+ fuse.stressRatings={kind:'fuse',pins:['a','b']}
+ const circuit={ports:[],loads:[driver,receiver,fuse],wires:[]}
+ const source={i:0,pad:'out'},target={i:1,pad:'input'},ground={i:0,pad:'return'}
+ const bypass=[{i:2,pad:'a'},{i:2,pad:'b'}]
+ Parts.connect(circuit,source,target)
+ Parts.connect(circuit,...bypass)
+ const audit=state=>inspectElectricalSafety(studioSafetyTopology(state,Parts.edges(state),
+  endpoint=>Parts.ref(state,endpoint)?.pad)).findings
+ const focused=state=>audit(state).filter(f=>['CM-PIN-001','CM-FUSE-005'].includes(f.rule)).map(f=>[f.rule,f.severity])
+ assert.deepEqual(focused(circuit),[['CM-FUSE-005','Critical'],['CM-PIN-001','Critical']])
+ const plan=planVoltageDivider(circuit,{source,target,ground,evidence,edges:Parts.edges(circuit)})
+ const result=applyCorrection(circuit,{...plan,approved:true},Parts)
+ assert.deepEqual(circuit.wires[0],bypass)
+ const reopened=decodeWorkspace(encodeWorkspace(circuit))
+ assert.deepEqual(reopened.wires,circuit.wires)
+ assert.deepEqual(focused(reopened),[['CM-FUSE-005','Critical'],['CM-PIN-001','Unknown']])
+ assert.deepEqual(focused(result.before),[['CM-FUSE-005','Critical'],['CM-PIN-001','Critical']])
+ assert.deepEqual(focused(result.after),focused(reopened))
+})
