@@ -1,9 +1,10 @@
-const test=require('node:test'),assert=require('node:assert/strict'),{calculateDivider,planVoltageDivider,applyCorrection,qualifyDivider}=require('./correction-engine')
+const test=require('node:test'),assert=require('node:assert/strict'),{calculateDivider,calculateBiasResistor,planVoltageDivider,applyCorrection,qualifyDivider}=require('./correction-engine')
 const evidence={source:'Synthetic operating limits fixture',unidirectional:true,sequenceSafe:true,
  highMin:4.8,highMax:5.2,lowMax:0.3,inputMin:-0.1,inputMax:3.3,vih:2,vil:0.8,
  driveA:0.002,sourceOhms:30,leakageA:1e-6,capacitanceF:20e-12,
  riseS:1e-6,tolerance:0.01,watts:0.125}
 test('calculates safe nominal divider values',()=>{const v=calculateDivider(5,3.3);assert.equal(v.rTop,10000);assert.ok(v.actualVolts<=3.3)})
+test('calculates an evidence-backed pull-up or pull-down resistance interval',()=>{const v=calculateBiasResistor({supplyVolts:3.3,highMinVolts:2.4,lowMaxVolts:.4,leakageA:50e-6,sinkCurrentA:4e-3});assert.ok(v.minimumOhms<v.nominalOhms&&v.nominalOhms<v.maximumOhms);assert.equal(v.calculation.method,'open-drain bias interval');assert.equal(calculateBiasResistor({supplyVolts:3.3,highMinVolts:2.4,lowMaxVolts:.4,leakageA:undefined,sinkCurrentA:4e-3}),null)})
 test('rejects incomplete topology',()=>{assert.equal(planVoltageDivider({},{}).status,'insufficient-evidence')})
 test('approved correction connects the target to the midpoint and preserves an unrelated wire', () => {
  const source={i:-1,pad:'S'}, target={i:0,pad:'T'}, ground={i:-1,pad:'G'}

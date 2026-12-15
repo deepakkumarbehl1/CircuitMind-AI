@@ -1,5 +1,6 @@
 // Reusable, approval-gated physical correction engine.
 function calculateDivider(sourceVolts,targetMaxVolts){if(!(sourceVolts>targetMaxVolts&&targetMaxVolts>0))return null;const rTop=10000,rBottom=Math.max(100,Math.floor(rTop*targetMaxVolts/(sourceVolts-targetMaxVolts))-1),actual=sourceVolts*rBottom/(rTop+rBottom);if(actual>targetMaxVolts)return null;return {rTop,rBottom,actualVolts:actual,tolerance:'nominal values; verify resistor tolerance and input transient'}}
+function calculateBiasResistor({supplyVolts,highMinVolts,lowMaxVolts,leakageA,sinkCurrentA}={}){if(![supplyVolts,highMinVolts,lowMaxVolts,leakageA,sinkCurrentA].every(Number.isFinite)||supplyVolts<=0||leakageA<=0||sinkCurrentA<=0||!(lowMaxVolts<highMinVolts&&highMinVolts<supplyVolts))return null;const minimum=(supplyVolts-lowMaxVolts)/sinkCurrentA,maximum=(supplyVolts-highMinVolts)/leakageA;if(!(minimum>0&&maximum>=minimum))return null;const nominal=Math.sqrt(minimum*maximum);return {minimumOhms:minimum,maximumOhms:maximum,nominalOhms:nominal,calculation:{supplyVolts,highMinVolts,lowMaxVolts,leakageA,sinkCurrentA,method:'open-drain bias interval'}}}
 const terminalKey = terminal => JSON.stringify([terminal.i,terminal.pad])
 function correctionTopology(circuit, source, target, ground, edges=circuit.wires||[]) {
  const [from,to,reference]=[source,target,ground].map(terminalKey)
@@ -95,4 +96,4 @@ function applyCorrection(circuit, plan, parts) {
  circuit.wires = draft.wires
  return result
 }
-if(typeof module!=='undefined')module.exports={calculateDivider,planVoltageDivider,applyCorrection,qualifyDivider};else window.CircuitMindCorrections={calculateDivider,planVoltageDivider,applyCorrection,dividerInputs}
+if(typeof module!=='undefined')module.exports={calculateDivider,calculateBiasResistor,planVoltageDivider,applyCorrection,qualifyDivider};else window.CircuitMindCorrections={calculateDivider,calculateBiasResistor,planVoltageDivider,applyCorrection,dividerInputs}
