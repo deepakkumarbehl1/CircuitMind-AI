@@ -10,3 +10,7 @@ The additive session evidence records are indexed in [`sessions/README.md`](sess
 ## Electrical integration checkpoint (2026-12-15)
 
 Checkpoint `63964c7` was integrated with the current main application without replacing newer physical-library, discovery, firmware, simulation or virtual-instrument work. The bounded power-tree module is loaded before CircuitGuard, served through the existing static allowlist and exposed through Studio coverage. The combined integration suite recorded 80 passing tests and 0 failures across electrical safety, power-tree analysis, startup/static serving, firmware/access, simulation and server compatibility. Browser, hardware and outbound-network limitations remain separately recorded; no unsupported acceptance is claimed.
+
+## AI Engineering Mentor integration checkpoint (2026-12-15)
+
+Checkpoint `4d828ba` was integrated into the latest main application without replacing the parallel six-workspace UI. The stable `MENTOR_API.md` contracts are consumed by `mentor-ui.js`; Studio supplies project topology, CircuitGuard findings, registry data and simulation context, while approved correction proposals route to the existing review workflow. The static `/mentor.js` resource is served by the existing allowlist. `node --test mentor.test.js mentor-ui.test.js server.test.js startup.test.js` passed 20/20. Browser loopback remains separately blocked and no browser pass is claimed.

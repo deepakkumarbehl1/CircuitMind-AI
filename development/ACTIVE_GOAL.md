@@ -1,5 +1,12 @@
 # Active Goal
 
+## Mentor integration checkpoint (2026-12-15)
+
+- Integrated the UI-independent Mentor engine from checkpoint `4d828ba` into the current application without replacing the six-workspace shell or shared UI files owned by the parallel redesign thread.
+- `mentor.js` is served through the existing static allowlist and documented in `MENTOR_API.md`. `mentor-ui.js` now registers an engine-backed adapter for recommendations, architecture, compatibility, BOM/shopping, troubleshooting and approval-gated corrections.
+- Studio supplies the current project, circuit topology, CircuitGuard audit, physical registry and simulation snapshot. A `mentor:ready` event refreshes context when the dynamically loaded dock becomes available, and correction previews dispatch to the existing review dialog.
+- `node --test mentor.test.js mentor-ui.test.js server.test.js startup.test.js`: 20 focused tests passed. Browser loopback remains blocked by the existing external acceptance backlog; no browser pass is claimed.
+
 Current Goal: transform CircuitMind AI into a professional beginner-friendly interactive electronics and robotics learning platform while preserving the existing engines, registry, projects and evidence.
 
 ## Unified workspace checkpoint (2026-12-15)
