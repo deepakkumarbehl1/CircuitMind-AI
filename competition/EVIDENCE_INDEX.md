@@ -13,6 +13,7 @@ This is the central additive index for the final Evidence Pack. Detailed records
 | Human contributions and manual setup | [`HUMAN_CONTRIBUTIONS.md`](HUMAN_CONTRIBUTIONS.md), [`MODEL_USAGE.md`](MODEL_USAGE.md) | Preserved; unavailable model/reasoning/session metadata is identified there |
 | Blockers and resolutions | [`../development/EXTERNAL_BLOCKERS.md`](../development/EXTERNAL_BLOCKERS.md) | Preserved with reproduction and required input |
 | Technical acceptance evidence | [`../development/ACCEPTANCE_GATES.md`](../development/ACCEPTANCE_GATES.md), [`../development/ACCEPTANCE_GATES.json`](../development/ACCEPTANCE_GATES.json) | Canonical gate register |
+| Firmware toolchain matrix | [`../development/FIRMWARE_TOOLCHAIN_MATRIX.md`](../development/FIRMWARE_TOOLCHAIN_MATRIX.md) | Exact CircuitMind FQBNs, observed package state, dependencies and manual commands |
 | Electrical evidence | [`../development/ELECTRICAL_SAFETY_ACCEPTANCE_MATRIX.md`](../development/ELECTRICAL_SAFETY_ACCEPTANCE_MATRIX.md) | Canonical safety/calculation limitations and results |
 | Browser screenshots/reports | [`../.review/visual/`](../.review/visual/), root `browser-*-acceptance.json` files | Preserve generated reports and screenshots; direct-socket limitations remain explicit |
 | Architecture and decisions | [`../development/ACTIVE_GOAL.md`](../development/ACTIVE_GOAL.md), [`../development/DECISION_LOG.md`](../development/DECISION_LOG.md) | Canonical implementation history |
