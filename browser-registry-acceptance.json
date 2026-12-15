@@ -63,6 +63,12 @@
     "splashHidden": true,
     "physicalCount": 3182
   },
+  "registryIntegrity": {
+    "total": 3182,
+    "rendered": 3182,
+    "validTerminals": 3182,
+    "placementEligible": 3182
+  },
   "placed": 8,
   "visible": 9,
   "terminals": 135,

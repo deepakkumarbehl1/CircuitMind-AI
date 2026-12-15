@@ -39,13 +39,29 @@ async function main() {
     await route.fulfill(result)
   })
   const samples = pickRecords()
-  const diagnostics = { transport: 'server-handler', selected: [], startup: null, placed: 0, visible: 0, terminals: 0, wired: false, rotation: null, undoRedo: false, reloaded: false, persisted: false, failedRequests: 0, errors }
+  const diagnostics = { transport: 'server-handler', selected: [], startup: null, registryIntegrity: null, placed: 0, visible: 0, terminals: 0, wired: false, rotation: null, undoRedo: false, reloaded: false, persisted: false, failedRequests: 0, errors }
   try {
     await page.goto('http://127.0.0.1:4178/', { waitUntil: 'domcontentloaded', timeout: 30000 })
     await page.waitForFunction(() => document.documentElement.dataset.startup === 'ready')
     diagnostics.startup = await page.evaluate(() => ({ state: document.documentElement.dataset.startup, splashHidden: document.getElementById('splash')?.hidden, physicalCount: window.CircuitMindPhysicalLibrary?.stats?.searchIndexedDefinitions || 0 }))
     assert.equal(diagnostics.startup.state, 'ready')
     assert.ok(diagnostics.startup.physicalCount >= 2000)
+    diagnostics.registryIntegrity = await page.evaluate(() => {
+      const all = []
+      for (let offset = 0; ; offset += 500) {
+        const batch = window.CircuitMindPhysicalLibrary.search('', { offset, limit: 500 })
+        all.push(...batch)
+        if (batch.length < 500) break
+      }
+      const rendered = all.filter(profile => typeof HardwareArt?.art === 'function' && String(HardwareArt.art(profile) || '').length > 0)
+      const terminals = all.filter(profile => window.CircuitMindPhysicalLibrary.validate.terminals(profile))
+      const eligible = all.filter(profile => window.CircuitMindPhysicalLibrary.validate.terminals(profile) && window.CircuitMindPhysicalLibrary.validate.graphics(profile))
+      return { total: all.length, rendered: rendered.length, validTerminals: terminals.length, placementEligible: eligible.length }
+    })
+    assert.equal(diagnostics.registryIntegrity.total, diagnostics.startup.physicalCount)
+    assert.equal(diagnostics.registryIntegrity.rendered, diagnostics.registryIntegrity.total)
+    assert.equal(diagnostics.registryIntegrity.validTerminals, diagnostics.registryIntegrity.total)
+    assert.equal(diagnostics.registryIntegrity.placementEligible, diagnostics.registryIntegrity.total)
     await page.getByRole('button', { name: 'Architect' }).click()
     const filter = page.locator('#filter')
     for (const sample of samples) {
