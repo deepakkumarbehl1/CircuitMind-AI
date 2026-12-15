@@ -9,7 +9,7 @@ const targets=Object.freeze(Object.fromEntries(Object.entries(platformAdapters).
 function platformFor(board){return platformAdapters[board]||null}
 function firmwarePreflight(c,links=[]){
  const adapter=platformFor(c?.board==='ESP32-P4 Function EV v1.5.2'?'ESP32-P4':c?.board)
- const errors=[],warnings=[],libraries=new Set(['Arduino']),protocols=new Set(),assignments=[]
+ const errors=[],warnings=[],libraries=new Set(['Arduino']),headers=new Set(['Arduino']),protocols=new Set(),assignments=[]
  if(!adapter)errors.push('Unsupported controller platform: '+String(c?.board||'unknown')+'.')
  const ports=Array.isArray(c?.ports)?c.ports:[]
  const validPin=n=>Number.isInteger(n)&&ports.includes(n)
@@ -17,6 +17,7 @@ function firmwarePreflight(c,links=[]){
  for(const [i,load] of (Array.isArray(c?.loads)?c.loads:[]).entries()){
   if(load?.requiresElectrical===true&&!load.electricalProfile)errors.push('Unresolved electrical requirements on '+String(load.name||'component')+' #'+(i+1)+'.')
   if(Array.isArray(load?.firmware?.libraries))for(const library of load.firmware.libraries){if(typeof library==='string'&&/^[A-Za-z0-9_.+ -]{1,100}$/.test(library))libraries.add(library);else errors.push('Invalid declared firmware library on '+String(load.name||'component')+'.')}
+  if(Array.isArray(load?.firmware?.headers))for(const header of load.firmware.headers){if(typeof header==='string'&&/^[A-Za-z0-9_.-]{1,100}$/.test(header))headers.add(header);else errors.push('Invalid declared firmware header on '+String(load.name||'component')+'.')}
   if(typeof load?.firmware?.protocol==='string'){
    if(!/^[A-Za-z0-9_.-]{1,32}$/.test(load.firmware.protocol))errors.push('Invalid firmware protocol declaration on '+String(load.name||'component')+'.')
    else protocols.add(load.firmware.protocol)
@@ -42,13 +43,13 @@ function firmwarePreflight(c,links=[]){
  }
  for(const link of Array.isArray(c?.links)?c.links:[])if(!link?.protocol||!Number.isInteger(link.tx)||!Number.isInteger(link.rx))errors.push('Inter-controller link requires protocol, TX and RX assignments.')
  if(links.length)protocols.add('UART')
- return {adapter,errors:[...new Set(errors)],warnings:[...new Set(warnings)],libraries:[...libraries],protocols:[...protocols],assignments}
+ return {adapter,errors:[...new Set(errors)],warnings:[...new Set(warnings)],libraries:[...libraries],headers:[...headers],protocols:[...protocols],assignments}
 }
 function generateSketch(c,links=[]){
  const board=c.board==='ESP32-P4 Function EV v1.5.2'?'ESP32-P4':c.board
  const adapter=platformFor(board),target=adapter?.target||''
  const preflight=firmwarePreflight({...c,board},links)
- const warnings=[...preflight.warnings],errors=[...preflight.errors],libs=new Set(preflight.libraries),headers=new Set(['Arduino'])
+ const warnings=[...preflight.warnings],errors=[...preflight.errors],libs=new Set(preflight.libraries),headers=new Set(preflight.headers||['Arduino'])
  const declarations=[],setup=[],loop=[]
  const requestedInterval=c?.firmware?.loopIntervalMs??c?.loopIntervalMs??1000
  const loopInterval=Number(requestedInterval)
