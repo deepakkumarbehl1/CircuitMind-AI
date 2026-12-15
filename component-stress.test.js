@@ -5,6 +5,29 @@ const {encodeWorkspace,decodeWorkspace} = require('./engine')
 const {bindDocumentStress} = require('./component-stress')
 const {engineeringBom,safetyBomRequirements} = require('./engineering-bom')
 
+test('wired ADC and logic limits distinguish equality, incompatible levels and unknown states',()=>{
+ const circuit={loads:[
+  {stressOperating:{terminalVoltages:{out:{volts:2,reference:'g',logicState:'high'}}}},
+  {stressRatings:{pinLimits:{in:{
+   adcMinimum:rating(0),adcMaximum:rating(2),logicHighMinimum:rating(2),logicLowMaximum:rating(0.8)
+  }}}}
+ ]}
+ const voltage=circuit.loads[0].stressOperating.terminalVoltages.out
+ const wires=[[{i:0,pad:'out'},{i:1,pad:'in'}]]
+ const audit=(edges=wires)=>inspectElectricalSafety(studioSafetyTopology(circuit,edges,()=>({kind:'passive'}))).findings
+ assert.deepEqual(audit(),[])
+ voltage.volts=1.9
+ assert.equal(audit()[0].rule,'CM-LOGIC-001')
+ voltage.volts=2.1
+ assert.equal(audit()[0].rule,'CM-ADC-002')
+ voltage.volts=1
+ voltage.logicState='low'
+ assert.equal(audit()[0].rule,'CM-LOGIC-002')
+ delete voltage.logicState
+ assert.equal(audit()[0].severity,'Unknown')
+ assert.ok(audit([]).some(f=>f.rule==='CM-ADC-002'&&f.severity==='Unknown'))
+})
+
 test('missing-component BOM includes confirmed pack-specific protection gaps only', () => {
  const makePack=(id,protectionStatus,source='Pack manual p. 6')=>({
   id,stressRatings:{kind:'battery',externalProtection:{value:'required',source}},

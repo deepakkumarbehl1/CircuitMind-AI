@@ -35,14 +35,24 @@ function studioSafetyTopology(circuit, edges, resolvePad) {
    const part=endpoint.i<0?circuit:circuit.loads[endpoint.i]
    return {component:'instance:' + endpoint.i,pin:endpoint.pad,
     role:resolvePad(endpoint).kind==='ground'?'ground':'unknown',
-    inputLimit:part?.stressRatings?.inputLimits?.[endpoint.pad]}
+    inputLimit:part?.stressRatings?.inputLimits?.[endpoint.pad],
+    pinLimits:part?.stressRatings?.pinLimits?.[endpoint.pad]}
   })
   const values = group.map(endpoint => circuit.loads[endpoint.i]?.stressOperating?.terminalVoltages?.[endpoint.pad])
    .filter(value => Number.isFinite(value?.volts) && typeof value.reference === 'string' && value.reference)
   const first = values[0]
   const consistent = first && values.every(value => value.volts === first.volts && value.reference === first.reference)
-  return consistent ? {terminals, actualVoltage:first.volts, reference:first.reference} : {terminals}
+  const states=values.map(value=>value.logicState).filter(state=>state==='high'||state==='low')
+  const logicState=states.length && states.every(state=>state===states[0])?states[0]:undefined
+  return consistent ? {terminals, actualVoltage:first.volts, reference:first.reference,logicState} : {terminals}
  })
+ for (const [i,part] of [[-1,circuit],...circuit.loads.entries()]) {
+  const {inputLimits={},pinLimits={}}=part.stressRatings||{}
+  for(const pin of new Set([...Object.keys(inputLimits),...Object.keys(pinLimits)])){
+   if(endpoints.has(key({i,pad:pin})))continue
+   nets.push({terminals:[{component:'instance:'+i,pin,inputLimit:inputLimits[pin],pinLimits:pinLimits[pin]}]})
+  }
+ }
  return {loads:circuit.loads.map((load,index) => ({
   ...load,id:'instance:' + index,stressRatings:componentStressBinding(load)
  })),nets}
@@ -57,13 +67,30 @@ function inspectElectricalSafety(circuit={}){
  const buses=new Map();for(const l of loads){if(l.bus&&l.address!=null){const key=String(l.sda)+'/'+String(l.scl),list=buses.get(key)||[];if(list.some(x=>x.address===l.address))add('CM-I2C-001','Critical',(l.name||l.id||'I2C device')+' conflicts at address '+l.address+' on bus '+key,{affected:[l.name||l.id],correction:'Change the documented address or isolate the device on another bus.'});list.push(l);buses.set(key,list)}if(l.adcInput&&Number.isFinite(l.actualVoltage)&&Number.isFinite(l.adcMaximum)&&l.actualVoltage>l.adcMaximum)add('CM-ADC-001','Critical',(l.name||l.id||'ADC input')+' exceeds the documented ADC input limit.',{affected:[l.name||l.id]});if(l.uart&&l.txConnectedTo&&l.txConnectedTo.direction==='tx')add('CM-UART-001','Critical',(l.name||l.id||'UART')+' TX is connected to another TX instead of RX.',{affected:[l.name||l.id]});if(l.spi&&l.requiresChipSelect&&!l.chipSelectConnected)add('CM-SPI-001','Critical',(l.name||l.id||'SPI device')+' has no connected chip-select.',{affected:[l.name||l.id]});if(l.pwmRequired&&l.pwmCapable===false)add('CM-GPIO-002','Critical',(l.name||l.id||'PWM device')+' is assigned to a pin without documented hardware PWM.',{affected:[l.name||l.id]})}
  for (const load of loads) componentStressCheck(load, nets, add, loads)
  for (const net of nets) for(const terminal of net.terminals||[]) {
-  const limit=terminal.inputLimit
-  if(!limit)continue
-  const extra={affected:[terminal.component],terminals:[terminal],source:limit.source}
-  if(!limit.source||limit.conflict||!Number.isFinite(limit.value)||!Number.isFinite(net.actualVoltage)){
-   add('CM-PIN-001','Unknown','Terminal input voltage cannot be verified from the available net and rating evidence.',{...extra,verification:'unknown'})
-  }else if(net.actualVoltage>limit.value){
-   add('CM-PIN-001','Critical','Terminal voltage exceeds its documented input maximum.',extra)
+  const limits=terminal.pinLimits||{}
+  const verify=(rule,field,passes,label,actual=net.actualVoltage)=>{
+   if(!field)return
+   const extra={affected:[terminal.component],terminals:[terminal],source:field.source}
+   if(!field.source||field.conflict||!Number.isFinite(field.value)||!Number.isFinite(actual)){
+    add(rule,'Unknown',label+' cannot be verified from the net and rating evidence.',{...extra,verification:'unknown'})
+   }else if(!passes(actual,field.value)){
+    add(rule,'Critical',label+' falls outside the documented input limit.',extra)
+   }
+  }
+  const upper=(volts,limit)=>volts<=limit, lower=(volts,limit)=>volts>=limit
+  verify('CM-PIN-001',terminal.inputLimit,upper,'Terminal voltage')
+  if(Number.isFinite(limits.adcMinimum?.value)&&Number.isFinite(limits.adcMaximum?.value)&&
+     limits.adcMinimum.value>limits.adcMaximum.value){
+   add('CM-ADC-002','Unknown','Documented ADC input bounds conflict.',{affected:[terminal.component],terminals:[terminal],verification:'unknown'})
+  }else{
+   verify('CM-ADC-002',limits.adcMinimum,lower,'ADC input voltage')
+   verify('CM-ADC-002',limits.adcMaximum,upper,'ADC input voltage')
+  }
+  if(net.logicState==='high')verify('CM-LOGIC-001',limits.logicHighMinimum,lower,'Logic-high voltage')
+  else if(net.logicState==='low')verify('CM-LOGIC-002',limits.logicLowMaximum,upper,'Logic-low voltage')
+  else if(limits.logicHighMinimum||limits.logicLowMaximum) {
+   add('CM-LOGIC-003','Unknown','Provide an explicit high or low operating scenario for the wired input.',
+    {affected:[terminal.component],terminals:[terminal],verification:'unknown'})
   }
  }
  if(!loads.length&&!nets.length)add('CM-COVERAGE-000','Unknown','No connected electrical topology was supplied; circuit safety is unverified.',{verification:'unknown'})

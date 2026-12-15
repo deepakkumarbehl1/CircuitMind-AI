@@ -160,6 +160,23 @@ function renderStressInspector(load){
   const reference=field(form,'Common voltage reference identifier','text',operating.reference)
   const voltages=pads.map(pad=>[pad.id,field(form,(pad.label||pad.id)+' operating voltage (V)','number',operating.terminalVoltages?.[pad.id]?.volts)])
   const inputLimits=pads.map(pad=>[pad.id,field(form,(pad.label||pad.id)+' documented input maximum (V)','number',profile.inputLimits?.[pad.id]?.value)])
+  const signalLimits=document.createElement('details'), signalSummary=document.createElement('summary')
+  signalSummary.textContent='ADC bounds and digital logic states'
+  signalLimits.append(signalSummary)
+  form.append(signalLimits)
+  const pinChecks=pads.map(pad=>{
+   const group=document.createElement('fieldset'), title=document.createElement('legend')
+   title.textContent=pad.label||pad.id
+   group.append(title)
+   signalLimits.append(group)
+   const controls={}
+   for(const [key,label] of Object.entries({adcMinimum:'ADC minimum (V)',adcMaximum:'ADC maximum (V)',
+    logicHighMinimum:'Logic-high minimum (V)',logicLowMaximum:'Logic-low maximum (V)'})){
+    controls[key]=field(group,label,'number',profile.pinLimits?.[pad.id]?.[key]?.value)
+   }
+   return [pad.id,controls,option(group,'Operating logic state',[['high','High'],['low','Low']],
+    operating.terminalVoltages?.[pad.id]?.logicState)]
+  })
   const conditions={}
   for(const key of [...(stressOperatingFields[kind.value]||[]),'ambientC','totalDissipationW','thermalCondition','onResistanceCondition']){
    conditions[key]=field(form,labelFor(key)+' (operating input)',key.endsWith('Condition')?'text':'number',operating[key])
@@ -175,7 +192,16 @@ function renderStressInspector(load){
   const value=input=>input.value.trim()===''?undefined:input.type==='number'?input.valueAsNumber:input.value.trim()
   form.onsubmit=event=>{
    event.preventDefault()
-   const next={kind:kind.value,pins:[first.value,second.value],polarized:polarized.value==='yes',inputLimits:Object.create(null)}
+   const next={kind:kind.value,pins:[first.value,second.value],polarized:polarized.value==='yes',
+    inputLimits:Object.create(null),pinLimits:Object.create(null)}
+   for(const [pad,controls] of pinChecks)for(const [key,control] of Object.entries(controls)){
+    const volts=value(control)
+    if(volts===undefined)continue
+    const previous=profile.pinLimits?.[pad]?.[key]
+    if(previous?.value!==volts && !value(source)){message.textContent='Enter a documented source and page for ADC and logic limits.';return}
+    const limits=next.pinLimits[pad]||=(Object.create(null))
+    limits[key]=previous?.value===volts?previous:{value:volts,source:value(source)}
+   }
    for(const [pad,control] of inputLimits){
     const maximum=value(control)
     if(maximum===undefined)continue
@@ -212,8 +238,12 @@ function renderStressInspector(load){
     if(!scenario.reference){message.textContent='Enter a common reference for terminal voltages.';return}
     scenario.terminalVoltages[pad]={volts,reference:scenario.reference}
    }
+   for(const [pad,,control] of pinChecks)if(control.value){
+    if(!scenario.terminalVoltages[pad]){message.textContent='Enter an operating voltage for each selected logic state.';return}
+    scenario.terminalVoltages[pad].logicState=control.value
+   }
    remember()
-   load.stressRatings=kind.value||Object.keys(next.inputLimits).length?next:undefined
+   load.stressRatings=kind.value||Object.keys(next.inputLimits).length||Object.keys(next.pinLimits).length?next:undefined
    load.stressOperating=scenario
    edit()
   }
