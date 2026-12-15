@@ -15,6 +15,6 @@ Implemented:
 - row evidence records when a selected variant is not explicitly named in a family document, leaving applicability for review;
 - generalized regression coverage across evidence extraction, variant conflicts and CircuitGuard semantics.
 
-Verification: `node --test` — 96 passing tests.
+Verification: `node --test` — 104 passing tests.
 
 Pending external acceptance remains unchanged: live manufacturer HTTPS retrieval and browser loopback verification require network/browser permissions unavailable in the current sandbox. These are not counted as passed.
