@@ -42,3 +42,10 @@ test('firmware uses actual bus and rejects conflicting assignments',()=>{
  c.loads.push(c.loads[0])
  assert.equal(generateSketch(c).code,'')
 })
+test('project compilation endpoint rejects unresolved multi-controller contracts before toolchain work',async t=>{
+ const call=fixture(t),data={password:require('node:crypto').randomBytes(20).toString('hex')}
+ const login=await call('/register',data),cookie=login['Set-Cookie'].split(';')[0]
+ const response=await call('/compile-project',{project:{circuits:[{name:'A',board:'ESP32-S3',ports:[4],loads:[]}],links:[{from:0,to:0,protocol:'UART'}]}},cookie)
+ assert.equal(response.status,400)
+ assert.match(response.result.error,/preflight|bounded/i)
+})

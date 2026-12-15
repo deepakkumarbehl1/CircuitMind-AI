@@ -3,7 +3,7 @@ const files=new Map([['/','index.html'],['/glass.css','glass.css'],['/engine.js'
 const host=process.env.CIRCUITMIND_HOST||'127.0.0.1:4178'
 const {makeLookup,documents}=require('./lookup')
 const discoveryFixtures=JSON.parse(fs.readFileSync(__dirname+'/discovery-fixtures.json','utf8'))
-const {compile}=require('./compiler')
+const {compile,compileProject}=require('./compiler')
 files.set('/firmware.js','firmware.js')
 files.set('/account.js','account.js')
 files.set('/schema.js','schema.js')
@@ -55,7 +55,7 @@ function createServer(key=process.env.OPENROUTER_API_KEY,request=fetch,guard=req
   if(!/^[a-f0-9]{64}\.(?:svg|png)$/.test(name))return send(404,{})
   try{let assetPath=__dirname+'/assets/parts/'+name;if(!fs.existsSync(assetPath)&&name.endsWith('.png'))assetPath=assetPath.slice(0,-4)+'.svg';const type=assetPath.endsWith('.png')?'image/png':'image/svg+xml';res.writeHead(200,{'Content-Type':type,'Cache-Control':'public,max-age=31536000,immutable','X-Content-Type-Options':'nosniff'});return res.end(fs.readFileSync(assetPath))}catch{return send(404,{})}
  }
- if(!['/session','/login','/register','/logout','/compile','/quota','/explain','/discover','/datasheet','/document','/enrich','/enrich-rows'].includes(req.url))return send(404,{})
+if(!['/session','/login','/register','/logout','/compile','/compile-project','/quota','/explain','/discover','/datasheet','/document','/enrich','/enrich-rows'].includes(req.url))return send(404,{})
  if(req.method!=='POST'||req.headers.origin!=='http://'+host||req.headers['content-type']!=='application/json')return send(403,{})
  try{if(await guard(req,res,send)!==true)return}catch{return send(500,{error:'Local access unavailable.'})}
  if(req.url==='/compile'){
@@ -72,6 +72,17 @@ function createServer(key=process.env.OPENROUTER_API_KEY,request=fetch,guard=req
    }catch{return send(400,{error:'Only unchanged generated sketches can be built locally.'})}
    return send(200,await compile(generated))
   }catch{return send(500,{error:'Build unavailable. Check the local Arduino CLI and project directory.'})}
+ }
+ if(req.url==='/compile-project'){
+  try{
+   const chunks=[];let size=0
+   for await(const chunk of req){size+=chunk.length;if(size>180000)return send(413,{error:'Project firmware request too large.'});chunks.push(chunk)}
+   const body=JSON.parse(Buffer.concat(chunks).toString()),project=body.project
+   if(!project||!Array.isArray(project.circuits)||project.circuits.length>16||!Array.isArray(project.links)||project.links.length>512||project.circuits.some(c=>!c||!Array.isArray(c.loads)||c.loads.length>500||!Array.isArray(c.ports)||c.ports.length>512))throw Error()
+   const generated=require('./firmware').generateFirmwareProject(project)
+   if(!generated.ready)return send(400,{error:'Project firmware preflight failed.',generation:generated})
+   return send(200,await compileProject(project,require('./firmware').generateFirmwareProject,{maxAttempts:1}))
+  }catch(error){return send(400,{error:'Only bounded circuit projects with validated generated firmware can be compiled.'})}
  }
  if(req.url==='/datasheet'){
   try{

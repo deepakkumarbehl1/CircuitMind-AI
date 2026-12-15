@@ -6,7 +6,7 @@ Current Goal: develop CircuitMind AI's circuit-aware firmware generation and dev
 
 - `firmware.js` now exposes data-driven platform adapters, bounded preflight assignment checks, protocol/library requirements, exact pin assignments and multi-controller project generation with explicit inter-controller contracts.
 - `compiler.js` now returns structured compiler diagnostics and bounded project compilation orchestration while retaining the existing server-side unchanged-generated-sketch boundary.
-- `node --test firmware.test.js access.test.js`: 7 passed, including actual topology-derived generation, unsupported-platform/driver rejection, multi-controller contracts and diagnostics validation.
+- `node --test firmware.test.js access.test.js server.test.js`: 17 passed, including actual topology-derived generation, unsupported-platform/driver rejection, multi-controller contracts, project compile preflight and structured diagnostics validation.
 - One bounded Arduino CLI compile attempt reached the local toolchain after redirecting its data directory to `.arduino-data`, but initialization failed because the CLI attempted an unavailable `downloads.arduino.cc` index fetch and has no local package index. No successful compilation or hardware upload is claimed. Serial/upload remain hardware-dependent interfaces and are kept separate from generation and preflight; no further network retry is planned.
 
 ## Current checkpoint evidence (2026-12-15)

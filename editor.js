@@ -105,3 +105,15 @@ buildButton.onclick=async()=>{
  if(output.textContent==='Build in progress…')output.textContent='An earlier build finished. Compile this version to see its results.'
  }
 }
+const projectBuildButton=$('compileProject')
+if(projectBuildButton)projectBuildButton.onclick=async()=>{
+ const output=$('buildOutput')
+ if(codeBox.value!==original){output.textContent='Save or export the edited current sketch before compiling all generated controllers.';return}
+ const plan=typeof generateFirmwareProject==='function'?generateFirmwareProject(project):null
+ if(!plan||!plan.ready){output.textContent=(plan?.errors||['Project firmware preflight failed.']).join('\n');return}
+ if(location.origin!=='http://127.0.0.1:4178'){output.textContent='Run node server.js and open http://127.0.0.1:4178 for compilation.';return}
+ projectBuildButton.disabled=true;output.textContent='Compiling all controller sketches…'
+ try{const response=await fetch('/compile-project',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({project})});const result=await response.json();output.textContent=result.error||result.results.map(item=>item.name+' · '+(item.ok?'Build passed · No upload':'Build failed')+'\n'+(item.log||item.diagnostics?.map(d=>d.message).join('\n')||'')).join('\n\n')}
+ catch{output.textContent='Local project compiler unavailable. Check that the CircuitMind server is running.'}
+ finally{projectBuildButton.disabled=false}
+}
