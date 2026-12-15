@@ -19,6 +19,7 @@ files.set('/electrical-safety.js','electrical-safety.js')
 files.set('/power-tree.js','power-tree.js')
 for(const script of ['startup.js','component-stress.js','electrical-bridge.js','electrical-validation-ui.js','supporting-requirements-ui.js'])files.set('/'+script,script)
 files.set('/datasheet-engine.js','datasheet-engine.js')
+files.set('/component-intelligence.js','component-intelligence.js')
 files.set('/engineering-review.js','engineering-review.js')
 files.set('/engineering-bom.js','engineering-bom.js')
 files.set('/engineering-corrections.js','engineering-corrections.js')
@@ -55,7 +56,7 @@ function createServer(key=process.env.OPENROUTER_API_KEY,request=fetch,guard=req
  if(file){
  let content
  try{content=fs.readFileSync(__dirname+'/'+file)}catch{return send(404,{error:'Application resource unavailable.'})}
- res.writeHead(200,{'Content-Type':file.endsWith('css')?'text/css':file.endsWith('js')?'text/javascript':'text/html; charset=utf-8','X-Content-Type-Options':'nosniff'})
+ res.writeHead(200,{'Content-Type':file.endsWith('css')?'text/css':/\.(?:js|mjs)$/i.test(file)?'text/javascript':'text/html; charset=utf-8','X-Content-Type-Options':'nosniff'})
  return res.end(content)
  }
  if(req.url.startsWith('/assets/parts/')){

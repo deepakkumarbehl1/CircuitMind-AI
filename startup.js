@@ -60,7 +60,7 @@ startCircuitMind()
 
 requestAnimationFrame(()=>setTimeout(()=>{
  if(document.documentElement.dataset.startup!=='ready')return
- window.loadCircuitMindScript('enrichment.js').then(()=>{
+ window.loadCircuitMindScript('component-intelligence.js').then(()=>window.loadCircuitMindScript('enrichment.js')).then(()=>{
   if(typeof window.setElectricalInspectorLoad!=='function')throw Error('Electrical inspector unavailable')
   window.setElectricalInspectorLoad(d.loads[idx])
   return Promise.allSettled(['electrical-validation-ui.js','supporting-requirements-ui.js','enrichment-dashboard.js']

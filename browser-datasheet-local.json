@@ -1,0 +1,10 @@
+{
+  "transport": "server-handler",
+  "variant": "DATASHEET-TEST-REV-A",
+  "evidencePages": 1,
+  "reassessment": true,
+  "persisted": true,
+  "screenshot": ".review/visual/datasheet-local-1366.png",
+  "pageErrors": [],
+  "failedRequests": []
+}
