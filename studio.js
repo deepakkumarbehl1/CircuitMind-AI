@@ -36,7 +36,45 @@ $('reviewChanges').onclick=()=>{
   physical.hidden=false;const boardPads=Parts.model(d,true).pads.map(p=>({i:-1,pad:p.id,label:d.name+' · '+p.label}));const terminals=boardPads.concat(d.loads.flatMap((l,i)=>Parts.model(l).pads.map(p=>({i,pad:p.id,label:l.name+' · '+p.label}))))
   const options=terminals.filter(x=>x.pad).map(x=>new Option(x.label,JSON.stringify({i:x.i,pad:x.pad})))
   for(const s of [sourceSelect,targetSelect,groundSelect])s.replaceChildren(...options.map(o=>new Option(o.textContent,o.value)))
-  const stale=version;const refresh=()=>{const plan=window.CircuitMindCorrections.planVoltageDivider(d,{edges:Parts.edges(d),source:JSON.parse(sourceSelect.value||'null'),target:JSON.parse(targetSelect.value||'null'),ground:JSON.parse(groundSelect.value||'null')});$('correctionValues').textContent=plan.values?'Preview: '+plan.values.rTop+' Ω / '+plan.values.rBottom+' Ω · '+plan.values.actualVolts.toFixed(3)+' V nominal output. Verify tolerance, leakage and rise time.':plan.reason;approve.disabled=!plan.values||stale!==version;approve.onclick=()=>{if(stale!==version)return;plan.approved=true;const result=window.approveVoltageDividerCorrection(plan);if(result.status==='applied')$('corrections').close()}}
+  physical.querySelector('[data-divider-evidence]')?.remove()
+  const evidenceInputs=document.createElement('details'), heading=document.createElement('summary')
+  evidenceInputs.dataset.dividerEvidence='true'
+  heading.textContent='Documented electrical limits'
+  evidenceInputs.append(heading)
+  physical.append(evidenceInputs)
+  const fields={}
+  const input=(key,name,type)=>{
+   const label=document.createElement('label'), control=document.createElement('input')
+   control.type=type
+   if(type==='number'){control.step='any';if(key!=='inputMin')control.min='0'}
+   if(type==='text')control.maxLength=500
+   label.append(name+' ',control)
+   evidenceInputs.append(label)
+   fields[key]=control
+  }
+  for(const [key,name] of Object.entries(window.CircuitMindCorrections.dividerInputs))input(key,name,'number')
+  input('source','Sources and pages for limits, conditions and resistor ratings','text')
+  input('unidirectional','Confirmed unidirectional push-pull signal, nonnegative levels and common return','checkbox')
+  input('sequenceSafe','Documented power sequence keeps both devices within their input limits','checkbox')
+  const stale=version
+  const refresh=()=>{
+   const evidence=Object.fromEntries(Object.entries(fields).map(([key,control])=>[
+    key,control.type==='checkbox'?control.checked:control.type==='number'?control.valueAsNumber:control.value
+   ]))
+   const plan=window.CircuitMindCorrections.planVoltageDivider(d,{edges:Parts.edges(d),
+    source:JSON.parse(sourceSelect.value||'null'),target:JSON.parse(targetSelect.value||'null'),
+    ground:JSON.parse(groundSelect.value||'null'),evidence})
+   $('correctionValues').textContent=plan.values
+    ? 'Preview: '+plan.values.rTop+' Ω / '+plan.values.rBottom+' Ω · worst-case high '+plan.values.minimumHigh.toFixed(2)+'–'+plan.values.maximumHigh.toFixed(2)+' V.'
+    : plan.reason
+   approve.disabled=!plan.values||stale!==version
+   approve.onclick=()=>{
+    if(stale!==version||!plan.values)return
+    plan.approved=true
+    if(window.approveVoltageDividerCorrection(plan).status==='applied')$('corrections').close()
+   }
+  }
+  for(const control of Object.values(fields))control.oninput=refresh
   [sourceSelect,targetSelect,groundSelect].forEach(s=>s.onchange=refresh);$('rejectPhysicalCorrection').onclick=()=>{physical.hidden=true;approve.onclick=null};refresh()
  }else if(physical)physical.hidden=true
  for(const [type,msg] of after.issues)reviewLine('remaining',type,msg)
