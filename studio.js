@@ -116,6 +116,9 @@ function renderStressInspector(load){
   }
   const thermalRatingCondition=field(form,'Documented thermal mounting condition','text',profile.thermalResistanceCPerW?.condition)
   const resistanceRatingCondition=field(form,'Documented on-resistance condition','text',profile.onResistanceOhms?.condition)
+  const soaRatingCondition=kind.value==='mosfet'?field(form,'Documented SOA conditions (temperature, single or repetitive pulse)','text',profile.soaCurrentMaxA?.condition):null
+  const clearingRatingCondition=kind.value==='fuse'?field(form,'Documented fuse clearing test conditions','text',profile.clearingTimeMaxS?.condition):null
+  const withstandRatingCondition=kind.value==='fuse'?field(form,'Documented downstream withstand test conditions','text',profile.downstreamWithstandTimeS?.condition):null
   const reference=field(form,'Common voltage reference identifier','text',operating.reference)
   const voltages=pads.map(pad=>[pad.id,field(form,(pad.label||pad.id)+' operating voltage (V)','number',operating.terminalVoltages?.[pad.id]?.volts)])
   const conditions={}
@@ -146,7 +149,9 @@ function renderStressInspector(load){
    for(const [key,input] of Object.entries(ratings)){
     const measured=value(input)
     if(measured===undefined)continue
-    const condition=key==='thermalResistanceCPerW'?value(thermalRatingCondition):key==='onResistanceOhms'?value(resistanceRatingCondition):undefined
+    const conditionInputs={thermalResistanceCPerW:thermalRatingCondition,onResistanceOhms:resistanceRatingCondition,
+     soaCurrentMaxA:soaRatingCondition,clearingTimeMaxS:clearingRatingCondition,downstreamWithstandTimeS:withstandRatingCondition}
+    const condition=conditionInputs[key]?value(conditionInputs[key]):undefined
     const previous=profile[key]
     if(kind.value===profile.kind && previous?.value===measured && previous.condition===condition)next[key]=previous
     else if(value(source))next[key]={value:measured,source:value(source),condition}

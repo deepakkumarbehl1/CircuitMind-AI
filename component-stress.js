@@ -2,8 +2,8 @@ const stressFields = {
  resistor:['resistanceOhms','toleranceFraction','powerWatts'],
  capacitor:['voltageMax'],
  diode:['forwardCurrentMaxA','reverseVoltageMax'],
- mosfet:['drainVoltageMax','drainCurrentMaxA','onResistanceOhms','powerWatts'],
- fuse:['continuousCurrentMaxA','voltageMax','interruptCurrentMaxA'],
+ mosfet:['drainVoltageMax','drainCurrentMaxA','onResistanceOhms','powerWatts','soaDrainVoltage','soaPulseDurationS','soaCurrentMaxA'],
+ fuse:['continuousCurrentMaxA','voltageMax','interruptCurrentMaxA','clearingTestCurrentA','clearingTimeMaxS','downstreamWithstandTimeS'],
  motor:[],
  'motor-driver':['continuousCurrentMaxA','peakCurrentMaxA','peakDurationMaxS'],
  battery:['chemistry','chargeMethod','seriesCells','chargeVoltageMax','chargeCurrentMaxA'],
@@ -11,8 +11,8 @@ const stressFields = {
 }
 const stressOperatingFields = {
  diode:['forwardCurrentA'],
- mosfet:['drainCurrentA','rmsCurrentA'],
- fuse:['continuousCurrentA','openCircuitVoltage','prospectiveFaultCurrentA'],
+ mosfet:['drainCurrentA','rmsCurrentA','pulseDrainVoltage','pulseDrainCurrentA','pulseDurationS','soaCondition'],
+ fuse:['continuousCurrentA','openCircuitVoltage','prospectiveFaultCurrentA','clearingCondition'],
  motor:['runningCurrentA','startupCurrentA','startupDurationS','stallCurrentA','stallDurationS']
 }
 
@@ -101,6 +101,14 @@ function inspectComponentStress(load, nets, add, loads = []) {
   compare('CM-FUSE-001', operating.continuousCurrentA, rating('continuousCurrentMaxA'), 'Continuous fuse current (A)', 'continuousCurrentMaxA')
   compare('CM-FUSE-002', operating.openCircuitVoltage, rating('voltageMax'), 'Fuse open-circuit voltage (V)', 'voltageMax')
   compare('CM-FUSE-003', operating.prospectiveFaultCurrentA, rating('interruptCurrentMaxA'), 'Fuse prospective fault current (A)', 'interruptCurrentMaxA')
+  if (profile.clearingTimeMaxS || profile.downstreamWithstandTimeS) {
+   const current = rating('clearingTestCurrentA')
+   const condition = profile.clearingTimeMaxS?.condition
+   const matches = number(current) && current > 0 && current === operating.prospectiveFaultCurrentA &&
+    condition && condition === operating.clearingCondition && condition === profile.downstreamWithstandTimeS?.condition
+   compare('CM-FUSE-004', matches ? rating('clearingTimeMaxS') : undefined,
+    rating('downstreamWithstandTimeS'), 'Fuse clearing time versus downstream withstand (s)', 'downstreamWithstandTimeS')
+  }
   break
  case 'motor': {
   const driver = connectedPeer('motor-driver')
@@ -162,7 +170,15 @@ function inspectComponentStress(load, nets, add, loads = []) {
   compare('CM-MOSFET-002', operating.drainCurrentA, rating('drainCurrentMaxA'), 'MOSFET drain current (A)', 'drainCurrentMaxA')
   if (profile.onResistanceOhms?.condition && profile.onResistanceOhms.condition === operating.onResistanceCondition && number(operating.rmsCurrentA)) loss = operating.rmsCurrentA ** 2 * rating('onResistanceOhms')
   compare('CM-MOSFET-003', loss, rating('powerWatts'), 'MOSFET conduction loss (W)', 'powerWatts')
-  add('CM-MOSFET-004', 'Unknown', 'MOSFET safe operating area requires a documented voltage/current/time envelope and transient operating conditions.', {affected, verification:'unknown'})
+  {
+   const pulseDuration = rating('soaPulseDurationS'), pulseVoltage = rating('soaDrainVoltage')
+   const condition = profile.soaCurrentMaxA?.condition
+   const matches = number(pulseDuration) && pulseDuration > 0 && pulseDuration === operating.pulseDurationS &&
+    number(pulseVoltage) && pulseVoltage === operating.pulseDrainVoltage &&
+    condition && condition === operating.soaCondition
+   compare('CM-MOSFET-004', operating.pulseDrainCurrentA, matches ? rating('soaCurrentMaxA') : undefined,
+    'MOSFET pulse current at a matching SOA point (A)', 'soaCurrentMaxA')
+  }
   break
  }
  if (profile.junctionMaximumC || profile.thermalResistanceCPerW) {

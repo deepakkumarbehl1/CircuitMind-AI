@@ -75,6 +75,30 @@ test('fuse checks continuous load, opening voltage and interrupt capacity indepe
  assert.equal(inspect(profile,0,{...operating,openCircuitVoltage:undefined})[0].severity,'Unknown')
 })
 
+test('fuse clearing time requires a matching fault point and documented downstream withstand', () => {
+ const point='DC fault fixture'
+ const profile={kind:'fuse',clearingTestCurrentA:rating(80),
+  clearingTimeMaxS:{...rating(0.1),condition:point},
+  downstreamWithstandTimeS:{...rating(0.1),condition:point}}
+ const run=(current,maximum=0.1)=>inspect({...profile,clearingTimeMaxS:{...rating(maximum),condition:point}},0,
+  {prospectiveFaultCurrentA:current,clearingCondition:point}).find(f=>f.rule==='CM-FUSE-004')
+ assert.equal(run(80),undefined)
+ assert.equal(run(80,0.11).severity,'Critical')
+ assert.equal(run(81).severity,'Unknown')
+})
+
+test('MOSFET SOA comparison requires matching voltage, pulse duration and conditions', () => {
+ const condition='single pulse fixture'
+ const profile={kind:'mosfet',soaDrainVoltage:rating(20),soaPulseDurationS:rating(0.01),
+  soaCurrentMaxA:{...rating(2),condition}}
+ const run=overrides=>inspect(profile,0,{pulseDrainVoltage:20,pulseDurationS:0.01,
+  pulseDrainCurrentA:2,soaCondition:condition,...overrides}).find(f=>f.rule==='CM-MOSFET-004')
+ assert.equal(run({}),undefined)
+ assert.equal(run({pulseDrainCurrentA:2.1}).severity,'Critical')
+ assert.equal(run({pulseDrainVoltage:19}).severity,'Unknown')
+ assert.equal(run({soaCondition:'different fixture'}).severity,'Unknown')
+})
+
 test('motor compares startup and stall against the wired driver and its pulse duration', () => {
  const driver = {continuousCurrentMaxA:rating(1),peakCurrentMaxA:rating(2),peakDurationMaxS:rating(0.1)}
  const operating = {runningCurrentA:1,startupCurrentA:2,startupDurationS:0.1,stallCurrentA:1.5,stallDurationS:0.2}

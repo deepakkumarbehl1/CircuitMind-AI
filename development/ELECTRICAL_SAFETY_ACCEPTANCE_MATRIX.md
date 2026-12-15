@@ -27,15 +27,17 @@ The 122-test regression suite passes at the audited checkpoint. Missing/partial 
 | Resistor power and tolerance | Partial | `component-stress.js`, `inspectComponentStress`; equality, overload, conflict and missing voltage fixtures | Shared CircuitGuard entry point consumes explicit stress inputs. Studio still needs a source-backed profile and operating-input binding. |
 | Capacitor voltage and polarity | Partial | CM-CAPACITOR-001/002; boundary and reverse polarity fixtures | Requires common-reference terminal voltage evidence. Transient and ripple checks remain open. |
 | Diode current and reverse voltage | Partial | CM-DIODE-001/002; equality and overload fixtures | Requires documented forward-current operating input and reverse terminal voltage. |
-| MOSFET voltage, current, loss and SOA | Partial | CM-MOSFET-001–004; conduction overload fixture | SOA remains unknown without a documented envelope and transient operating point. |
+| MOSFET voltage, current, loss and SOA | Partial | CM-MOSFET-001–004; conduction overload and exact SOA point fixtures | An explicit pulse point must match voltage, duration and conditions. Curve interpolation, switching trajectory and transient thermal modeling remain open. |
 | Thermal | Partial | CM-THERMAL-001; over-temperature and mismatched mounting fixtures | Steady-state only. Total MOSFET dissipation is an explicit operating input. |
 | Correction isolation | Partial | `component-stress.test.js` verifies independent physical net and finding survive removal of a short | Automated correction, undo and persistence need an end-to-end isolation fixture. |
-| Fuse ratings | Partial | CM-FUSE-001–003 in `inspectComponentStress`; boundary, exceeded interrupt rating and unknown fixtures | Requires explicit operating bounds. Series protection coverage, downstream withstand and clearing time remain open. |
+| Fuse ratings | Partial | CM-FUSE-001–004 in `inspectComponentStress`; interrupt overload, exact clearing-point boundary and unknown fixtures | Clearing uses documented downstream withstand at matching conditions. Branch protection coverage, fault-current derivation and time-current curve evaluation remain open. |
 | Motor startup and stall | Partial | CM-MOTOR-001–003; two-terminal driver matching, peak-duration boundary, stall overload, disconnected driver fixtures | Requires explicit load scenarios and a directly connected driver. Driver supply, thermal and repetitive pulses remain open. |
 | Battery charging architecture | Partial | CM-CHARGE-001–003; directly connected charger, chemistry, charge method, cell count and output ceilings | Charging must be explicitly declared. Indirect charging paths, balancing and charge-control behavior remain open. |
 | Safety findings in missing-component BOM | Partial | CM-BATTERY-002, `safetyBomRequirements`; test verifies two independent packs and removal of only the resolved BOM item | User-confirmed absence and a documented requirement are required. A present protection module still needs path and rating verification. |
 
 BOM follow-up verification: 133 full regression tests passed and the acceptance validator ran 10 safety behavior tests.
+
+SOA and fuse clearing follow-up: 135 full regression tests passed and the acceptance validator ran 12 safety behavior tests.
 
 Local verification: `node tools/verify-acceptance-gates.cjs` passed nine behavior tests and five record gates. `node --test` passed 132 tests. `studioSafetyTopology` groups wires into nets and propagates explicit operating voltages when the evidence agrees. The inspector saves source-attributed ratings separately from operating inputs. Workspace serialization preserves the finding. `bindDocumentStress` also consumes supported scalar PDF rows with explicit page and exact part number. Tests cover the accepted row format, conflicts, unsupported conditional values and incorrect variants. Arbitrary tables, broader unit coverage and browser acceptance remain open.
 
