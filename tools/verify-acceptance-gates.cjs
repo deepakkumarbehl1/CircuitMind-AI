@@ -16,7 +16,7 @@ for (const gate of data.gates) {
 }
 for (const p of ['AGENTS.md','development/ACTIVE_GOAL.md','development/TASK_QUEUE.md','development/REQUIREMENTS_REGISTRY.md','development/EXTERNAL_BLOCKERS.md']) if (!fs.existsSync(path.join(root, p))) throw new Error(`missing canonical record: ${p}`);
 console.log(`acceptance gates valid: ${data.gates.length} gates, ${ids.size} unique IDs`);
-const stress = spawnSync(process.execPath, ['--test', 'component-stress.test.js'], {
+const stress = spawnSync(process.execPath, ['--test', 'component-stress.test.js', 'correction-engine.test.js'], {
   cwd: root, stdio: 'inherit', timeout: 30000
 });
 if (stress.error) throw stress.error;
