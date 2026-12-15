@@ -7,12 +7,12 @@ Audited from checkpoint `f292af9`; external network/browser blockers are exclude
 | Supply shorts, conflicting sources, driven outputs | Implemented | `electrical-safety.js` CM-POWER-001/002, CM-SIGNAL-001; `electrical-safety.test.js` | Integrated into `studio.js` audit |
 | Mandatory power and ground terminals | Implemented | CM-POWER-003/004 tests | Requires structured terminal connectivity |
 | Polarity and battery protection | Implemented | CM-POWER-005, CM-BATTERY-001 tests | Charging architecture remains advisory |
-| Voltage ranges/absolute maximums | Partial | CM-VOLT-001/002; bridge semantics tests | ADC/GPIO threshold-specific rules remain missing |
+| Voltage ranges/absolute maximums | Partial | CM-VOLT-001/002; CM-ADC-001; bridge semantics tests | GPIO threshold and sequencing rules remain incomplete |
 | Current/power, motor stall/startup | Partial | CM-CURRENT-001 and legacy motor dependency check | No generalized resistor, capacitor, diode, MOSFET or thermal calculations |
 | I²C address conflicts | Implemented | CM-I2C-001 test; existing engine I²C tests | Pull-up suitability is handled by dependency rules |
-| UART TX/RX compatibility | Partial | Existing `verifyCircuit` link checks | No terminal-direction rule in generic safety pass |
-| SPI/chip-select compatibility | Missing | No dedicated rule/test | Requires structured SPI terminal metadata |
-| GPIO multiplexing, input-only, boot/PWM/ADC restrictions | Partial | Reserved-terminal check; legacy GPIO checks | Capability metadata is not universally consumed |
+| UART TX/RX compatibility | Implemented/partial | CM-UART-001 plus existing link checks | Requires structured terminal direction metadata |
+| SPI/chip-select compatibility | Implemented/partial | CM-SPI-001 regression | Requires structured SPI terminal metadata |
+| GPIO multiplexing, input-only, boot/PWM/ADC restrictions | Partial | CM-GPIO-001/002, CM-ADC-001; legacy GPIO checks | Capability metadata is not universally populated |
 | Supporting circuitry and recursive dependencies | Implemented/partial | `dependency-rules.js`, supporting requirement tests | Recursive handoff exists; broad component ratings remain unknown |
 | Missing-component BOM | Implemented | `engineering-bom.js`, workflow tests | Structured requirement IDs preserve independent local parts |
 | Fault correction isolation/reassessment | Partial | Existing correction tests; current audit reruns | No dedicated audit test proving unrelated findings remain after every safety correction |
