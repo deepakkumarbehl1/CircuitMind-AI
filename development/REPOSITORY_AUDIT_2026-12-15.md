@@ -6,7 +6,7 @@ The CircuitMind application repository is:
 
 `C:\Users\darsh\Downloads\atelier-study-nov-30-2026-8-25-03-pm\CircuitMind-AI`
 
-Its current checkpoint is `03bac3f Bound canvas movement and verify browser IDE flow` (following `1aa6f11 Complete interactive IDE shell verification`). `package.json` names `circuitmind-ai` and `npm start` runs the repository-local `server.js`; the server resolves static resources from its own `__dirname`, so it does not serve the parent directory.
+Its current checkpoint is `68f8988 Refresh repository audit checkpoint` (following `03bac3f Bound canvas movement and verify browser IDE flow`). `package.json` names `circuitmind-ai` and `npm start` runs the repository-local `server.js`; the server resolves static resources from its own `__dirname`, so it does not serve the parent directory.
 
 The parent directory `C:\Users\darsh\Downloads\atelier-study-nov-30-2026-8-25-03-pm` is a separate Sigma project, has no Git repository at that level, uses package name `sigma`, and its `npm start` is `node server.ts`. It is not an alternate CircuitMind root.
 
@@ -35,4 +35,5 @@ Some `.codex/worktrees` paths returned filesystem permission errors when inspect
 
 - The production `index.html` now loads `mentor-ui.js` after `mentor.js` and before `studio.js`.
 - The generic Studio lifecycle, physical rendering and bounded movement fixes are integrated into the active root and committed. Both the offline Chromium journey and handler-routed IDE browser acceptance passed against that root; direct localhost/browser acceptance remains blocked by the recorded loopback permission blocker.
-- Dirty `studio.js` and `glass.css` changes from the parallel visual thread, dependency manifests, and pre-existing KiCad/archive files remain in place and were deliberately not reset, moved or deleted.
+- The active root has no modified tracked files. The following untracked, user-owned artifacts remain in place and were deliberately not reset, moved or deleted: `KICAD-LICENSE.md`, `assets/components/xl6009-ane.svg`, `browser-wiring-smoke.json`, `kicad.js`, `specifications/ARCHITECTURAL_CORRECTION.md`, `symbol-data.js`, and `tools/convert-symbols.js`. The runtime serves the applicable untracked KiCad/XL6009/symbol files from this root, but they are not part of the committed history until the user explicitly stages them.
+- All previously completed feature commits are ancestors of `main`; no implementation is stranded only in the historical visual, advisor, electrical or Mentor worktrees.
