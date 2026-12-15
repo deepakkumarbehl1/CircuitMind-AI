@@ -6,3 +6,7 @@ Local commit 716ef56 records the pinned skills, memory protocol and original dir
 ## Session index
 
 The additive session evidence records are indexed in [`sessions/README.md`](sessions/README.md). The 2026-12-15 evidence-only Goal records its available thread metadata, original objective, tool activity, Git-history command, parallel-session limitations and explicit unknowns without overwriting prior evidence or fabricating model, reasoning, transcript or usage data.
+
+## Electrical integration checkpoint (2026-12-15)
+
+Checkpoint `63964c7` was integrated with the current main application without replacing newer physical-library, discovery, firmware, simulation or virtual-instrument work. The bounded power-tree module is loaded before CircuitGuard, served through the existing static allowlist and exposed through Studio coverage. The combined integration suite recorded 80 passing tests and 0 failures across electrical safety, power-tree analysis, startup/static serving, firmware/access, simulation and server compatibility. Browser, hardware and outbound-network limitations remain separately recorded; no unsupported acceptance is claimed.

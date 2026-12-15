@@ -16,6 +16,7 @@ test('the localhost server serves every startup script and keeps the static allo
  const scripts=[...page.body.matchAll(/<script src=["']?([^ "'>]+)["']?/g)].map(match=>match[1])
  assert.ok(scripts.includes('startup.js'))
  assert.ok(scripts.indexOf('component-stress.js')<scripts.indexOf('electrical-safety.js'))
+ assert.ok(scripts.indexOf('power-tree.js')<scripts.indexOf('electrical-safety.js'))
  assert.ok(scripts.indexOf('electrical-safety.js')<scripts.indexOf('studio.js'))
  assert.equal(scripts.includes('symbol-data.js'),false)
  for(const name of [...scripts,'enrichment.js','electrical-validation-ui.js','supporting-requirements-ui.js','enrichment-dashboard.js']){

@@ -472,7 +472,7 @@ function draw(){
  const open=issues.filter(([k])=>['Unknown','Unverified','Review'].includes(k)).length
  $('checkStatus').textContent='Critical '+critical+' · Missing evidence '+open+' · Other '+(issues.length-critical-open)
  $('num').textContent=issues.length+' findings'
- if($('coverageStats'))$('coverageStats').textContent='Components analyzed: '+(d.loads.length+1)+' · Requirements evaluated: '+(checks.length+dependencyFindings.length)+' · Source-backed profiles: '+Object.keys(window.CircuitMindElectricalProfiles||{}).length+' · Unknowns remain unresolved.'
+ if($('coverageStats'))$('coverageStats').textContent='Components analyzed: '+(d.loads.length+1)+' · Requirements evaluated: '+(checks.length+dependencyFindings.length)+' · Power transitions: '+(safety?.powerTree?.coverage?.transitions||0)+' · Source-backed profiles: '+Object.keys(window.CircuitMindElectricalProfiles||{}).length+' · Unknowns remain unresolved.'
  if($('missingBom')&&typeof engineeringBom==='function'){$('missingBom').replaceChildren();for(const item of engineeringBom([...dependencyFindings.filter(f=>f.missing!==false),...safetyBomRequirements(safety?.findings)])){const line=document.createElement('p');line.textContent=item.quantity+'× '+item.kind+' · '+item.severity+' · '+item.reasons.join('; ');$('missingBom').append(line)}if(!$('missingBom').children.length)$('missingBom').textContent='No additional BOM items identified by the current evidence.'}
  $('findings').replaceChildren()
  for(const [type,msg] of issues){

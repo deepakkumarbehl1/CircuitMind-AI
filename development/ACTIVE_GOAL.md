@@ -34,6 +34,12 @@ Current Goal: implement a topology-aware numerical simulation and virtual-instru
 - Automatic unavailable-search discovery now starts the existing bounded `/discover` workflow once per query, while local registry search remains authoritative and cached source results remain reviewable.
 - Local discovery fixtures now exercise the complete offline path: exact-variant lookup, bounded persistent disk caching, source/license/artwork/terminal validation, one-time registry registration and immediate handoff to the existing Studio placement callback. Live external retrieval remains a separate pending acceptance requirement.
 
+## Electrical integration checkpoint (2026-12-15)
+
+- Electrical intelligence checkpoint `63964c7` is integrated with the current Studio without replacing newer library, discovery, firmware or simulation work. `power-tree.js` is loaded before `electrical-safety.js`, served by the static allowlist, and its findings are exposed through CircuitGuard and Studio coverage.
+- The combined integration suite passed 80 tests with zero failures across electrical safety, power-tree analysis, startup/static serving, firmware/access, simulation and server compatibility. Browser, hardware and outbound-network acceptance remain separately blocked where previously recorded.
+- Detailed interfaces, conflict boundaries and evidence preservation are recorded in `development/ELECTRICAL_INTEGRATION_63964C7.md`.
+
 ## Previous Goal
 
 **Goal:** Optimize the development workflow using evidence-based Codex practices.
