@@ -47,7 +47,8 @@ else{
  const i=Number(form.dataset.index)
  const next=saved.slice()
  if(next.some((p,j)=>j!==i&&p.name.toLowerCase()===name.toLowerCase())){message.textContent='Already saved. Edit your record or specify a different variant.';return}
- next[i<0?next.length:i]={...next[i],name,url,role}
+ const unknown=window.CircuitMindComponentIntelligence?.createUnknownComponent?.({variant:name,componentKind:'unknown'})||null
+ next[i<0?next.length:i]={...next[i],name,url,role,status:'unverified',componentIntelligence:unknown}
  try{localStorage.cmParts=JSON.stringify(next)}catch{message.textContent='Browser storage unavailable. Record not saved.';return}
  saved=next;form.hidden=true;el('vendor').value='saved';el('filter').value=name.slice(0,120);library()
  message.textContent='Saved locally · Unverified'

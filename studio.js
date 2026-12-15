@@ -104,6 +104,7 @@ const currentAudit=()=>{
  d.loads.forEach(applyElectricalEvidence)
  return auditStudioCircuit(d,project.current)
 }
+if(window.CircuitMindStudio)Object.assign(window.CircuitMindStudio,{getAudit:()=>currentAudit(),reassess:()=>{const audit=currentAudit();edit();return audit}})
 function reviewLine(parent,title,detail){
  const line=document.createElement('div'),head=document.createElement('b'),body=document.createElement('small')
  head.textContent=title;body.textContent=detail;line.append(head,body);$(parent).append(line)

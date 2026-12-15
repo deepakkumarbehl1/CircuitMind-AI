@@ -9,7 +9,7 @@
 | Inspector action and progress | Find manufacturer datasheet button displays discovery/download/analysis states | Implemented |
 | Persistence and audit refresh | Enriched profile is stored on the selected load and `cmElectricalProfiles`; `electrical-bridge.js` fills only unknown audit inputs and `edit()`/`draw()` rerun audit | Implemented |
 | Negative and cache tests | `manufacturer-docs.test.js` covers cache, malformed/HTML, redirects and private URLs | Implemented |
-| Browser acceptance | `tools/browser-datasheet-smoke.cjs` covers upload path; Chrome launch succeeded but this sandbox denied loopback navigation (`ERR_NETWORK_ACCESS_DENIED`) | Blocked by browser sandbox |
+| Browser acceptance | `tools/browser-datasheet-local.cjs` routes Chromium through the existing production server handler and exercises binary PDF upload, PDF.js extraction, exact-variant attachment and CircuitGuard reassessment; the older direct-socket smoke remains available for external acceptance | Verified through handler-routed browser; direct localhost socket remains blocked |
 | Five live variants across three categories | Requires reachable manufacturer PDF sources; no claim made without live evidence | Pending external access |
 
 ## Verified authoritative source map
@@ -26,3 +26,7 @@ node tools/browser-datasheet-smoke.cjs # requires Chrome and loopback access
 ```
 
 For live discovery, open Circuit Studio, select an incompletely documented component, enable automatic discovery, and verify the exact-variant source link, PDF page evidence, persisted profile and changed CircuitGuard findings. If outbound access is unavailable, use the local PDF command above and record live discovery as pending.
+
+## Dynamic local PDF evidence
+
+`node tools/browser-datasheet-local.cjs` creates a disposable selectable-text manufacturer-style PDF, selects an exact `DATASHEET-TEST-REV-A` component in the production Studio inspector, uploads the binary file, and verifies one page of evidence, normalized operating-voltage data, exact identity attachment, persisted profile handoff and a CircuitGuard reassessment. The run records `browser-datasheet-local.json` and deletes its temporary PDF after completion. OCR and graphical-only PDF content remain explicitly unsupported rather than being treated as extracted specifications.
