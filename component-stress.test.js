@@ -411,6 +411,17 @@ test('capacitor and diode check voltage across their own physical terminals', ()
  assert.equal(inspect(diode, -21, {forwardCurrentA:1.1}).filter(item => item.severity === 'Critical').length, 2)
 })
 
+test('capacitor excursion catches a peak above rating or reverse bias despite an in-range DC point',()=>{
+ const cap={kind:'capacitor',voltageMax:rating(5),polarized:true}
+ assert.deepEqual(inspect(cap,4,{positiveExcursionV:1,negativeExcursionV:4}),[])
+ const excessive=inspect(cap,4,{positiveExcursionV:1.1,negativeExcursionV:4.1})
+ assert.deepEqual(excessive.map(f=>[f.rule,f.severity]),[
+  ['CM-CAPACITOR-003','Critical'],['CM-CAPACITOR-004','Critical']
+ ])
+ assert.equal(inspect(cap,4,{positiveExcursionV:1})[0].severity,'Unknown')
+ assert.equal(inspect({...cap,polarized:false},4,{positiveExcursionV:0,negativeExcursionV:9.1})[0].severity,'Critical')
+})
+
 test('MOSFET conduction and thermal checks require matching documented conditions', () => {
  const profile = {kind:'mosfet', drainVoltageMax:rating(30), drainCurrentMaxA:rating(5),
   onResistanceOhms:{...rating(0.1), condition:'10 V gate'}, powerWatts:rating(1),

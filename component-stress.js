@@ -12,6 +12,7 @@ const stressFields = {
  charger:['chemistry','chargeMethod','seriesCells','chargeVoltageMin','chargeVoltageMax','chargeCurrentMaxA']
 }
 const stressOperatingFields = {
+ capacitor:['positiveExcursionV','negativeExcursionV'],
  diode:['forwardCurrentA'],
  mosfet:['drainCurrentA','rmsCurrentA','pulseDrainVoltage','pulseDrainCurrentA','pulseDurationS','soaCondition'],
  fuse:['continuousCurrentA','openCircuitVoltage','prospectiveFaultCurrentA','faultVoltageUpperV',
@@ -328,10 +329,24 @@ function inspectComponentStress(load, nets, add, loads = []) {
   compare('CM-RESISTOR-001', loss, rating('powerWatts'), 'Worst-case resistor dissipation (W)', 'powerWatts')
   break
  }
- case 'capacitor':
+ case 'capacitor': {
   compare('CM-CAPACITOR-001', Math.abs(voltage), rating('voltageMax'), 'Capacitor terminal voltage (V)', 'voltageMax')
   if (profile.polarized && Number.isFinite(voltage) && voltage < 0) add('CM-CAPACITOR-002', 'Critical', 'Polarized capacitor is reverse biased.', {affected})
+  if(operating.positiveExcursionV!==undefined||operating.negativeExcursionV!==undefined){
+   const upper=number(operating.positiveExcursionV)?voltage+operating.positiveExcursionV:NaN
+   const lower=number(operating.negativeExcursionV)?voltage-operating.negativeExcursionV:NaN
+   const known=[upper,lower].filter(Number.isFinite).map(Math.abs)
+   const potentialPeak=known.length?Math.max(...known):undefined
+   compare('CM-CAPACITOR-003',potentialPeak,rating('voltageMax'),'Capacitor peak terminal voltage (V)','voltageMax')
+   if(Number.isFinite(potentialPeak)&&(!Number.isFinite(upper)||!Number.isFinite(lower))){
+    add('CM-CAPACITOR-003','Unknown','One bound of the capacitor voltage excursion is missing.',{affected,verification:'unknown'})
+   }
+   if(profile.polarized&&Number.isFinite(lower)&&lower<0){
+    add('CM-CAPACITOR-004','Critical','The declared voltage excursion reverses capacitor polarity.',{affected})
+   }
+  }
   break
+ }
  case 'diode':
   compare('CM-DIODE-001', operating.forwardCurrentA, rating('forwardCurrentMaxA'), 'Diode forward current (A)', 'forwardCurrentMaxA')
   compare('CM-DIODE-002', Math.max(0, -voltage), rating('reverseVoltageMax'), 'Diode reverse voltage (V)', 'reverseVoltageMax')
