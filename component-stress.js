@@ -1,3 +1,21 @@
+const stressFields = {
+ resistor:['resistanceOhms','toleranceFraction','powerWatts'],
+ capacitor:['voltageMax'],
+ diode:['forwardCurrentMaxA','reverseVoltageMax'],
+ mosfet:['drainVoltageMax','drainCurrentMaxA','onResistanceOhms','powerWatts'],
+ fuse:['continuousCurrentMaxA','voltageMax','interruptCurrentMaxA'],
+ motor:[],
+ 'motor-driver':['continuousCurrentMaxA','peakCurrentMaxA','peakDurationMaxS'],
+ battery:['chemistry','chargeMethod','seriesCells','chargeVoltageMax','chargeCurrentMaxA'],
+ charger:['chemistry','chargeMethod','seriesCells','chargeVoltageMax','chargeCurrentMaxA']
+}
+const stressOperatingFields = {
+ diode:['forwardCurrentA'],
+ mosfet:['drainCurrentA','rmsCurrentA'],
+ fuse:['continuousCurrentA','openCircuitVoltage','prospectiveFaultCurrentA'],
+ motor:['runningCurrentA','startupCurrentA','startupDurationS','stallCurrentA','stallDurationS']
+}
+
 // Operating conditions are circuit inputs, never inferred from component ratings.
 function inspectComponentStress(load, nets, add, loads = []) {
  const profile = load.stressRatings

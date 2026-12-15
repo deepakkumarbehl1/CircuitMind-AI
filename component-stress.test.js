@@ -1,6 +1,7 @@
 const test = require('node:test')
 const assert = require('node:assert/strict')
 const {inspectElectricalSafety,studioSafetyTopology} = require('./electrical-safety')
+const {encodeWorkspace,decodeWorkspace} = require('./engine')
 
 test('Studio physical wire chains propagate operating evidence and quarantine conflicting potentials', () => {
  const circuit={loads:[
@@ -12,6 +13,9 @@ test('Studio physical wire chains propagate operating evidence and quarantine co
  const edges=[[node(0,'out'),node(1,'tap')],[node(1,'tap'),node(2,'a')],[node(0,'gnd'),node(2,'b')]]
  const audit=()=>inspectElectricalSafety(studioSafetyTopology(circuit,edges,()=>({kind:'passive'})))
  assert.equal(audit().findings[0].severity,'Critical')
+ const reloaded=decodeWorkspace(encodeWorkspace({circuit,edges}))
+ const restored=inspectElectricalSafety(studioSafetyTopology(reloaded.circuit,reloaded.edges,()=>({kind:'passive'})))
+ assert.deepEqual(restored.findings,audit().findings)
  circuit.loads[1].stressOperating={terminalVoltages:{tap:{volts:4,reference:'r'}}}
  assert.equal(audit().findings[0].severity,'Unknown')
 })

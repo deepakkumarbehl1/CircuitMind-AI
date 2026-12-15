@@ -66,10 +66,108 @@ function observation(parent,obj,key,title,yes,no){
  select.onchange=()=>{remember();obj[key]=select.value;edit()}
  label.append(select);$(parent).append(label)
 }
+function renderStressInspector(load){
+ const host=$('stressInspector')
+ const wasOpen=host.querySelector('details')?.open
+ host.replaceChildren()
+ if(!load)return
+ const details=document.createElement('details'), summary=document.createElement('summary')
+ details.open=Boolean(wasOpen)
+ summary.textContent='Component ratings and operating conditions'
+ details.append(summary)
+ host.append(details)
+ const profile=load.stressRatings||{}, operating=load.stressOperating||{}
+ const pads=Parts.model(load).pads
+ const field=(parent,label,type,value='')=>{
+  const row=document.createElement('label'), input=document.createElement('input')
+  row.textContent=label+' '
+  input.type=type
+  if(type==='number')input.step='any'
+  if(type==='text')input.maxLength=300
+  input.value=value
+  row.append(input)
+  parent.append(row)
+  return input
+ }
+ const option=(parent,label,choices,value)=>{
+  const row=document.createElement('label'), select=document.createElement('select')
+  row.textContent=label+' '
+  select.append(new Option('Unspecified',''),...choices.map(([id,title])=>new Option(title,id)))
+  select.value=value||''
+  row.append(select)
+  parent.append(row)
+  return select
+ }
+ const kind=option(details,'Component type',Object.keys(stressFields).map(key=>[key,key]),profile.kind)
+ const form=document.createElement('form')
+ details.append(form)
+ const labelFor=key=>key.replace(/([a-z])([A-Z])/g,'$1 $2').replace(/^./,c=>c.toUpperCase())
+ const drawForm=()=>{
+  form.replaceChildren()
+  const source=field(form,'Rating source and page (for new or replaced ratings)','text')
+  const choices=pads.map(pad=>[pad.id,pad.label||pad.id])
+  const first=option(form,'First terminal (+ / anode / drain)',choices,profile.pins?.[0])
+  const second=option(form,'Second terminal (− / cathode / source)',choices,profile.pins?.[1])
+  const ratings={}
+  if(kind.value)for(const key of [...stressFields[kind.value],'junctionMaximumC','thermalResistanceCPerW']){
+   const type=['chemistry','chargeMethod'].includes(key)?'text':'number'
+   ratings[key]=field(form,labelFor(key)+' (documented rating)',type,profile[key]?.value)
+   if(profile[key]?.source)ratings[key].title=profile[key].source
+  }
+  const thermalRatingCondition=field(form,'Documented thermal mounting condition','text',profile.thermalResistanceCPerW?.condition)
+  const resistanceRatingCondition=field(form,'Documented on-resistance condition','text',profile.onResistanceOhms?.condition)
+  const reference=field(form,'Common voltage reference identifier','text',operating.reference)
+  const voltages=pads.map(pad=>[pad.id,field(form,(pad.label||pad.id)+' operating voltage (V)','number',operating.terminalVoltages?.[pad.id]?.volts)])
+  const conditions={}
+  for(const key of [...(stressOperatingFields[kind.value]||[]),'ambientC','totalDissipationW','thermalCondition','onResistanceCondition']){
+   conditions[key]=field(form,labelFor(key)+' (operating input)',key.endsWith('Condition')?'text':'number',operating[key])
+  }
+  const charging=option(form,'Charging scenario',[['yes','Charging']],operating.charging?'yes':'')
+  const polarized=option(form,'Documented capacitor polarity',[['yes','Polarized']],profile.polarized?'yes':'')
+  const save=document.createElement('button'), message=document.createElement('p')
+  save.textContent='Save electrical inputs'
+  message.setAttribute('role','status')
+  form.append(save,message)
+  const value=input=>input.value.trim()===''?undefined:input.type==='number'?input.valueAsNumber:input.value.trim()
+  form.onsubmit=event=>{
+   event.preventDefault()
+   const next={kind:kind.value,pins:[first.value,second.value],polarized:polarized.value==='yes'}
+   if(first.value && first.value===second.value){message.textContent='Choose two distinct terminals.';return}
+   if(next.polarized){
+    next.polaritySource=profile.polarized?profile.polaritySource||value(source):value(source)
+    if(!next.polaritySource){message.textContent='Enter a source for the capacitor polarity.';return}
+   }
+   for(const [key,input] of Object.entries(ratings)){
+    const measured=value(input)
+    if(measured===undefined)continue
+    const condition=key==='thermalResistanceCPerW'?value(thermalRatingCondition):key==='onResistanceOhms'?value(resistanceRatingCondition):undefined
+    const previous=profile[key]
+    if(kind.value===profile.kind && previous?.value===measured && previous.condition===condition)next[key]=previous
+    else if(value(source))next[key]={value:measured,source:value(source),condition}
+    else{message.textContent='Enter a source and page for each new or changed documented rating.';return}
+   }
+   const scenario={reference:value(reference),charging:charging.value==='yes',terminalVoltages:Object.create(null)}
+   for(const [key,input] of Object.entries(conditions))scenario[key]=value(input)
+   for(const [pad,input] of voltages){
+    const volts=value(input)
+    if(volts===undefined)continue
+    if(!scenario.reference){message.textContent='Enter a common reference for terminal voltages.';return}
+    scenario.terminalVoltages[pad]={volts,reference:scenario.reference}
+   }
+   remember()
+   load.stressRatings=kind.value?next:undefined
+   load.stressOperating=scenario
+   edit()
+  }
+ }
+ kind.onchange=drawForm
+ drawForm()
+}
 function edit(){
  $('pick').replaceChildren(...d.loads.map((l,i)=>new Option(l.name+' #'+(i+1),i)))
  $('pick').selectedIndex=idx
  const l=d.loads[idx]
+ renderStressInspector(l)
  if(typeof window.setElectricalInspectorLoad==='function')window.setElectricalInspectorLoad(l);else window.__circuitmindPendingLoad=l
  $('fields').replaceChildren();$('rail').replaceChildren()
  $('source').replaceChildren()
