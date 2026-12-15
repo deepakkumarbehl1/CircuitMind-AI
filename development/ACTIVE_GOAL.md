@@ -1,5 +1,12 @@
 # Active Goal
 
+## Virtual laboratory checkpoint (2026-12-15)
+
+- The isolated `codex/virtual-lab` worktree is based on committed main `15ba104`; firmware-generation files were left untouched.
+- `simulation.js` now exposes probe-safe multimeter modes, waveform statistics, bounded generator/source overrides, linear current-limited supply recomputation and explicit laboratory diagnostics.
+- `virtual-lab.js` adds the Simulate drawer controls, armable red/black probe workflow, oscilloscope canvas, Mentor/CircuitGuard context handoff and runtime instrument persistence.
+- Focused simulation/laboratory/startup tests and handler-routed Chromium evidence are recorded in `development/VIRTUAL_LAB_ACCEPTANCE.md`, `browser-virtual-lab.json` and acceptance gates `APP-SIMULATION-LOCAL` / `APP-VIRTUAL-LAB-BROWSER`.
+
 ## Repository boundary checkpoint (2026-12-15)
 
 - The intended runtime is `CircuitMind-AI` at the repository root; its `npm start` runs the local `server.js`. The parent directory is a separate Sigma application and contains preserved, out-of-repository CircuitMind-named copies from an earlier wrong working directory. Registered parallel worktrees are historical or parallel sources; all completed feature checkpoints are ancestors of `main`.

@@ -8,4 +8,6 @@ Firmware acceptance checkpoint: the human-run application compiler harness now p
 
 Academy/Universe integration checkpoint `0155986` is now restored on current main without overwriting P0 warning, canvas, firmware or compiler work. `academy.js` provides ten evidence-aware lesson domains and mounts the searchable Circuit Universe browser; `circuit-universe.js` supplies six original editable templates; the open-copy action uses the existing workspace serializer. Studio passes live CircuitGuard, Mentor and Smart Hardware Advisor snapshots into Academy evaluation. Keep the next work bounded to P0/P1 engineering priorities; do not expand the lesson catalog during those tasks.
 
+Virtual laboratory Goal checkpoint: `simulation.js` now provides probe-safe multimeter modes, waveform statistics, generator overrides, bounded current-limited linear supplies and explicit measurement diagnostics. `virtual-lab.js` integrates those capabilities into the Simulate drawer with selectable/armable probes, scope visualization and runtime-state persistence. Evidence is recorded in `development/VIRTUAL_LAB_ACCEPTANCE.md` and `browser-virtual-lab.json`. Firmware code was not modified; coordinate the next checkpoint with the firmware thread.
+
 The dedicated power-tree milestone inherits [the CircuitGuard acceptance handoff](POWER_TREE_ACCEPTANCE.md). Follow it when that Goal starts.

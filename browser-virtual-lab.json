@@ -1,0 +1,41 @@
+{
+  "transport": "server-handler",
+  "viewport": {
+    "width": 1366,
+    "height": 768
+  },
+  "probePlacement": {
+    "positive": "N1",
+    "negative": "0"
+  },
+  "voltage": {
+    "ok": true,
+    "mode": "voltage",
+    "value": 5,
+    "unit": "V",
+    "polarity": "+",
+    "positive": "N1",
+    "negative": "0"
+  },
+  "resistanceGuarded": true,
+  "powerSupply": {
+    "id": "E0",
+    "mode": "constant-current",
+    "limited": true,
+    "currentA": 0.001,
+    "currentLimitA": 0.001,
+    "outputVoltageV": 1,
+    "verification": "linear-load-recomputed"
+  },
+  "oscilloscope": {
+    "frequencyHz": 5,
+    "periodS": 0.19999999999999998,
+    "peakToPeak": 2,
+    "rms": 0.7071067811865476,
+    "dutyCycle": 0.5,
+    "scopeCanvas": true
+  },
+  "runtimeStatePersisted": true,
+  "pageErrors": [],
+  "failedRequests": []
+}
