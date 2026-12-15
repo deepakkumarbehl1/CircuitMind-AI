@@ -34,6 +34,7 @@ The existing Learn card consumes `start`, `hint` and `evaluate` because the publ
 
 - `node --test` with the existing main-checkout dependency path: **262 passed, 0 failed**.
 - New coverage: ten lesson domains, progressive hints, topology assessment, CircuitGuard fault evidence, template validation, search/filtering, difficulty balance, independent project copies, persistence-safe APIs and explicit simulation limitations.
+- The integrated Learn evaluation now passes live `currentAudit()` findings plus real Mentor and Smart Hardware Advisor snapshots into `Academy.evaluate`; `academy-integration.test.js` exercises the actual local engines and the Studio delegation path.
 - Handler-routed Chromium verifies the actual Learn surface, six searchable cards, filtering, preview and independent project persistence in `browser-academy-universe.json`. Direct localhost socket navigation remains separately blocked.
 
 ## Known limitations
