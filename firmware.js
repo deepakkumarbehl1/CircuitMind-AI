@@ -15,6 +15,12 @@ function firmwarePreflight(c,links=[]){
  const validPin=n=>Number.isInteger(n)&&ports.includes(n)
  const used=new Set((Array.isArray(links)?links:[]))
  for(const [i,load] of (Array.isArray(c?.loads)?c.loads:[]).entries()){
+  if(load?.requiresElectrical===true&&!load.electricalProfile)errors.push('Unresolved electrical requirements on '+String(load.name||'component')+' #'+(i+1)+'.')
+  if(Array.isArray(load?.firmware?.libraries))for(const library of load.firmware.libraries){if(typeof library==='string'&&/^[A-Za-z0-9_.+ -]{1,100}$/.test(library))libraries.add(library);else errors.push('Invalid declared firmware library on '+String(load.name||'component')+'.')}
+  if(typeof load?.firmware?.protocol==='string'){
+   if(!/^[A-Za-z0-9_.-]{1,32}$/.test(load.firmware.protocol))errors.push('Invalid firmware protocol declaration on '+String(load.name||'component')+'.')
+   else protocols.add(load.firmware.protocol)
+  }
   if(load?.bus){protocols.add('I2C');const pin=load.pin,clock=load.clock
    if(!validPin(pin)||!validPin(clock)||pin===clock)errors.push('Missing distinct I2C assignment on '+String(load.name||'component')+' #'+(i+1)+'.')
    else if(!adapter?.validatePair(pin,clock))errors.push('Unsupported I2C pin pair '+pin+'/'+clock+' for '+c.board+'.')
@@ -44,6 +50,10 @@ function generateSketch(c,links=[]){
  const preflight=firmwarePreflight({...c,board},links)
  const warnings=[...preflight.warnings],errors=[...preflight.errors],libs=new Set(preflight.libraries),headers=new Set(['Arduino'])
  const declarations=[],setup=[],loop=[]
+ const requestedInterval=c?.firmware?.loopIntervalMs??c?.loopIntervalMs??1000
+ const loopInterval=Number(requestedInterval)
+ if(!Number.isInteger(loopInterval)||loopInterval<10||loopInterval>3600000)warnings.push('Loop interval must be an integer from 10 to 3,600,000 ms; using 1000 ms.')
+ const interval=Number.isInteger(loopInterval)&&loopInterval>=10&&loopInterval<=3600000?loopInterval:1000
  const sensors=c.loads.filter(l=>l.bus),used=new Set(links),pairs=new Set(),addresses=new Set()
  const valid=n=>Number.isInteger(n)&&n>=0&&n<=9999&&c.ports.includes(n)
  const label=s=>String(s).replace(/[^a-zA-Z0-9 _.+-]/g,'_').slice(0,60)
@@ -104,8 +114,9 @@ function generateSketch(c,links=[]){
  })
  if(!loop.length)loop.push('Serial.println(F("CircuitMind heartbeat"));')
  const lines=a=>a.map(line=>'  '+line).join('\n')
+ declarations.unshift('const unsigned long CIRCUITMIND_INTERVAL_MS = '+interval+';','unsigned long circuitMindLastRun = 0;')
  const code=['// CircuitMind | '+label(board)+' | 115200 baud','// Review electrical limits and assignments before using hardware.',...[...headers].map(h=>'#include <'+h+'.h>'),'',
- ...declarations,'','void setup() {','  Serial.begin(115200);',lines(setup),'}','','void loop() {',lines(loop),'  delay(1000);','}',''].join('\n')
+ ...declarations,'','void setup() {','  Serial.begin(115200);',lines(setup),'}','','void loop() {','  const unsigned long now = millis();','  if (now - circuitMindLastRun < CIRCUITMIND_INTERVAL_MS) return;','  circuitMindLastRun = now;',lines(loop),'}',''].join('\n')
  return {target,platform:adapter?.id||null,code:errors.length?'':code,errors:[...new Set(errors)],warnings:[...new Set(warnings)],libraries:[...libs],protocols:preflight.protocols,assignments:preflight.assignments}
 }
 function generateFirmwareProject(project){
