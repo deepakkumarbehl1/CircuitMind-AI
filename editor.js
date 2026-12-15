@@ -6,6 +6,11 @@ function persistFirmwareDraft(){
  project.firmware={schemaVersion:1,controllers:firmwareProject?.firmware?.map(item=>({name:item.name,target:item.target,platform:item.platform,protocols:item.protocols,libraries:item.libraries,errors:item.errors,warnings:item.warnings}))||[],contracts:firmwareProject?.contracts||[],drafts:saved}
  try{localStorage.cmWorkspace=encodeWorkspace(workspace)}catch{}
 }
+function changedLines(before,after){
+ const a=String(before||'').split(/\r?\n/),b=String(after||'').split(/\r?\n/),limit=Math.max(a.length,b.length),changes=[]
+ for(let i=0;i<limit&&changes.length<12;i++)if(a[i]!==b[i])changes.push('Line '+(i+1)+': '+(a[i]||'∅')+' → '+(b[i]||'∅'))
+ return {count:a.reduce((n,v,i)=>n+(v!==b[i]?1:0),0),preview:changes}
+}
 function cursorInfo(){
  const before=codeBox.value.slice(0,codeBox.selectionStart)
  $('cursor').textContent='Line '+before.split('\n').length+' · Column '+(before.length-before.lastIndexOf('\n'))
@@ -71,7 +76,11 @@ codeBox.onkeydown=e=>{
  if(e.key==='Tab'&&!e.shiftKey){e.preventDefault();codeBox.setRangeText('  ',codeBox.selectionStart,codeBox.selectionEnd,'end');codeBox.oninput()}
 }
 $('regenerate').onclick=()=>{
- if(codeBox.value!==original&&!confirm('Replace your edited draft with the current circuit sketch?'))return
+ if(codeBox.value!==original){
+  const next=generateSketch(d,reservations(project,project.current)),diff=changedLines(codeBox.value,next.code)
+  $('buildOutput').textContent='Regeneration preview · '+diff.count+' changed lines\n'+diff.preview.join('\n')+'\n\nYour draft remains unchanged.'
+  if(!confirm('Replace your edited draft with the current circuit sketch? Review the preview shown first.'))return
+ }
  drafts.delete(editorKey)
  try{localStorage.removeItem(editorKey)}catch{}
  openEditor()
@@ -81,6 +90,12 @@ $('downloadCode').onclick=()=>{
  a.download='CircuitMind.ino'
  a.href=URL.createObjectURL(new Blob([codeBox.value],{type:'text/plain'}))
  a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)
+}
+const exportButton=$('exportFirmware')
+if(exportButton)exportButton.onclick=()=>{
+ const plan=typeof generateFirmwareProject==='function'?generateFirmwareProject(project):null
+ const payload={schemaVersion:1,project:{name:project.name,active:project.current},controllers:plan?.firmware?.map(item=>({name:item.name,target:item.target,platform:item.platform,code:item.index===project.current?codeBox.value:item.code,errors:item.errors,warnings:item.warnings,libraries:item.libraries,protocols:item.protocols}))||[],contracts:plan?.contracts||[],generatedAt:new Date().toISOString()}
+ const a=document.createElement('a');a.download=(project.name||'circuitmind-firmware').replace(/[^a-z0-9_-]+/gi,'-')+'-firmware.json';a.href=URL.createObjectURL(new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)
 }
 buildButton.onclick=async()=>{
  const epoch=editEpoch
