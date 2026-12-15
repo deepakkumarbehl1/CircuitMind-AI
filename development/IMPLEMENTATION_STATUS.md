@@ -6,6 +6,7 @@
 - Generic asset-backed components remain visible under failed asset requests through an explicit fallback; the generic canvas adds a transparent body hit target for movement while preserving terminal hit targets.
 - Repeated click placement uses a bounded two-column grid beside the controller. Drag placement remains available and uses the actual canvas point.
 - Offline Chromium evidence: `node tools/browser-offline-smoke.cjs` passed startup, data-selected placement of seven categories, visible rendering, wiring, movement, rotation, removal, undo/redo, and Mentor connection with 0 functional errors and 0 failed requests. `node --test` passed 252/252.
+- Production IDE browser evidence: `node tools/browser-ide-acceptance.cjs` passed shell construction, two physical placements, bounded movement, terminal wiring and localStorage persistence with 0 page errors; viewport screenshots were captured at 1366×768 and 1920×1080.
 - Direct localhost browser acceptance remains external-blocked and is recorded in `development/EXTERNAL_BLOCKERS.md`; no browser pass is claimed for that path.
 
 ## Startup repair (2026-12-15)

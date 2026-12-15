@@ -241,7 +241,12 @@ map.onpointermove=e=>{
  const p=point(e)
  if(g.node){$('ghost').setAttribute('d','M'+g.p.x+' '+g.p.y+' L'+p.x+' '+p.y);return}
  if(g.origin){
-  const x=Math.round(g.origin.x+p.x-g.p.x),y=Math.round(g.origin.y+p.y-g.p.y)
+  const requestedX=Math.round(g.origin.x+p.x-g.p.x),requestedY=Math.round(g.origin.y+p.y-g.p.y)
+  // Keep dragged artwork and its documented terminals inside the current
+  // world viewport. This prevents a valid component from becoming visually
+  // unreachable after a large pointer move, while preserving its geometry.
+  const margin=16, maxX=view.x+view.w-g.origin.w-margin, maxY=view.y+view.h-g.origin.h-margin
+  const x=Math.max(view.x+margin,Math.min(maxX,requestedX)),y=Math.max(view.y+margin,Math.min(maxY,requestedY))
   if(g.i<0)Object.assign(d,{boardX:x,boardY:y})
   else Object.assign(d.loads[g.i],{x,y})
   g.moved=true
