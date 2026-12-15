@@ -1,7 +1,7 @@
 const fs=require('node:fs'),path=require('node:path'),os=require('node:os'),crypto=require('node:crypto')
 const {execFile}=require('node:child_process')
 const {platformAdapters}=require('./firmware')
-const home=os.homedir(),win=path.join(home,'AppData','Local'),toolchainData=path.join(__dirname,'.arduino-data')
+const home=os.homedir(),win=path.join(home,'AppData','Local'),toolchainData=process.env.ARDUINO_DIRECTORIES_DATA||path.join(__dirname,'.arduino-data')
 const cliPaths=[process.env.ARDUINO_CLI,...[path.join(win,'Programs'),'C:/Program Files'].map(base=>path.join(base,'Arduino IDE/resources/app/lib/backend/resources/arduino-cli.exe'))]
 const cli=cliPaths.find(p=>p&&fs.existsSync(p))||'arduino-cli'
 let busy=false
