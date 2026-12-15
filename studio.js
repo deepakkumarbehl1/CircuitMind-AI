@@ -191,7 +191,8 @@ function renderStressInspector(load){
     field(group,'Assigned shared-frequency PWM timer','text',capabilities?.pwmTimer),
     field(group,'Assigned PWM channel','text',capabilities?.pwmChannel),
     field(group,'Documented concurrent groups (comma-separated functions, groups separated by “;”)','text',
-     capabilities?.concurrent?.map(group=>group.join(', ')).join('; '))]
+     capabilities?.concurrent?.map(group=>group.join(', ')).join('; ')),
+    field(group,'Documented balancing tap index (0 = pack negative)','number',profile.balanceTaps?.byPad?.[pad.id])]
   })
   const conditions={}
   for(const key of [...(stressOperatingFields[kind.value]||[]),'ambientC','totalDissipationW','thermalCondition','onResistanceCondition']){
@@ -215,7 +216,13 @@ function renderStressInspector(load){
     inputLimits:Object.create(null),pinLimits:Object.create(null),pinCapabilities:Object.create(null)}
    const splitFunctions=text=>[...new Set(text.split(',').map(mode=>mode.trim().toLowerCase()).filter(Boolean))]
    const pinFunctions=Object.create(null), pinFrequencyHz=Object.create(null)
-   for(const [pad,,,requested,allowed,boot,frequency,timer,channel,groups] of pinChecks){
+   const balanceTaps=Object.create(null)
+   for(const [pad,,,requested,allowed,boot,frequency,timer,channel,groups,tap] of pinChecks){
+    const index=value(tap)
+    if((kind.value==='battery'||kind.value==='balancer')&&index!==undefined){
+     if(!Number.isInteger(index)||index<0||index>64){message.textContent='Enter a whole tap index from 0 to 64.';return}
+     balanceTaps[pad]=index
+    }
     const hz=value(frequency)
     if(hz!==undefined){
      if(!(hz>0)){message.textContent='Operating frequency must be positive.';return}
@@ -239,6 +246,12 @@ function renderStressInspector(load){
     }else if(value(source)){
      next.pinCapabilities[pad]={allowed:supported,bootSensitive,pwmTimer,pwmChannel,concurrent,source:value(source)}
     }else{message.textContent='Enter a documented source and page for pin capabilities.';return}
+   }
+   if(Object.keys(balanceTaps).length){
+    const previous=profile.balanceTaps
+    if(previous&&JSON.stringify(previous.byPad)===JSON.stringify(balanceTaps))next.balanceTaps=previous
+    else if(value(source))next.balanceTaps={byPad:balanceTaps,source:value(source)}
+    else{message.textContent='Enter the documented source and page for the balancing tap order.';return}
    }
    for(const [pad,controls] of pinChecks)for(const [key,control] of Object.entries(controls)){
     const volts=value(control)

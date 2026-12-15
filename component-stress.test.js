@@ -267,6 +267,20 @@ test('charging checks lower regulation bound and only lists confirmed missing ba
  assert.deepEqual(engineeringBom(safetyBomRequirements(check(low,'absent'))).map(x=>x.kind),['cell-balancing'])
  assert.equal(check({...pack,chargeVoltageMin:rating(8.1)},'present')[0].severity,'Unknown')
 })
+
+test('balancing audit detects swapped ordered taps, bridged cell taps and incomplete wiring',()=>{
+ const pack={kind:'battery',seriesCells:rating(2),balancingRequirement:rating('required'),
+  balanceTaps:{source:'Pack fixture',byPad:{p0:0,p1:1,p2:2}}}
+ const balancer={kind:'balancer',seriesCells:rating(2),balanceTaps:{source:'Balancer fixture',byPad:{t0:0,t1:1,t2:2}}}
+ const circuit={loads:[{stressRatings:pack,stressOperating:{charging:true,balancingStatus:'present'}},{stressRatings:balancer}]}
+ const edge=(a,b)=>[{i:0,pad:'p'+a},{i:1,pad:'t'+b}]
+ const check=wires=>inspectElectricalSafety(studioSafetyTopology(circuit,wires,()=>({kind:'passive'})))
+  .findings.filter(f=>f.rule==='CM-CHARGE-007')
+ assert.deepEqual(check([edge(0,0),edge(1,1),edge(2,2)]),[])
+ assert.equal(check([edge(0,0),edge(1,2),edge(2,1)])[0].severity,'Critical')
+ assert.equal(check([edge(0,0),edge(1,1),edge(2,1)])[0].severity,'Critical')
+ assert.equal(check([edge(0,0),edge(1,1)])[0].severity,'Unknown')
+})
 function inspect(profile, voltage, operating = {}) {
  const load = {id:'part', stressRatings:{pins:['a','b'], ...profile},
   stressOperating:{reference:'return', ...operating}}

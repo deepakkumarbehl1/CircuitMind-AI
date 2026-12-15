@@ -7,6 +7,7 @@ const stressFields = {
  motor:['motorOperatingVoltageMax'],
  'motor-driver':['continuousCurrentMaxA','peakCurrentMaxA','peakDurationMaxS'],
  battery:['chemistry','chargeMethod','seriesCells','chargeVoltageMin','chargeVoltageMax','chargeCurrentMaxA'],
+ balancer:['seriesCells'],
  charger:['chemistry','chargeMethod','seriesCells','chargeVoltageMin','chargeVoltageMax','chargeCurrentMaxA']
 }
 const stressOperatingFields = {
@@ -91,6 +92,39 @@ function inspectComponentStress(load, nets, add, loads = []) {
  const potential = pin => {
   const net = terminalNet(load, pin)
   if (Number.isFinite(net?.actualVoltage) && operating.reference && net.reference === operating.reference) return net.actualVoltage
+ }
+ const inspectBalanceTaps=()=>{
+  const count=rating('seriesCells')
+  const ordered=(record,part)=>{
+   const map=record?.balanceTaps
+   if(!Number.isSafeInteger(count)||count<2||count>64||!map?.source||map.conflict||!map.byPad)return
+   const entries=Object.entries(map.byPad)
+   if(entries.length!==count+1||new Set(entries.map(([,index])=>index)).size!==count+1||
+      entries.some(([,index])=>!Number.isInteger(index)||index<0||index>count))return
+   return entries.sort((a,b)=>a[1]-b[1]).map(([pad])=>terminalNet(part,pad))
+  }
+  const pack=ordered(profile,load)
+  if(!pack)return false
+  if(new Set(pack.filter(Boolean)).size!==pack.filter(Boolean).length){
+   add('CM-CHARGE-007','Critical','Different documented battery taps share a wire net.',{affected,source:profile.balanceTaps.source})
+   return true
+  }
+  const candidates=loads.filter(part=>part!==load&&part.stressRatings?.kind==='balancer').flatMap(part=>{
+   if(rating('seriesCells',part.stressRatings)!==count)return []
+   const taps=ordered(part.stressRatings,part)
+   return taps?.some(net=>net&&pack.includes(net))?[{part,taps}]:[]
+  })
+  if(candidates.length!==1)return false
+  const [{part,taps}]=candidates
+  const extra={affected:[...affected,part.id],source:part.stressRatings.balanceTaps.source}
+  if(taps.some((net,index)=>net&&pack.includes(net)&&net!==pack[index])){
+   add('CM-CHARGE-007','Critical','A balancer tap is wired to a different documented cell position.',extra)
+  }else if(pack.some((net,index)=>!net||net!==taps[index])){
+   add('CM-CHARGE-007','Unknown','One or more required balancing tap connections are unverified.',{...extra,verification:'unknown'})
+  }else{
+   add('CM-CHARGE-006','Unknown','Tap order matches the documentation. Verify balancing thresholds and current for the pack.',{...extra,verification:'unknown'})
+  }
+  return true
  }
  const first = potential(profile.pins?.[0])
  const second = potential(profile.pins?.[1])
@@ -194,7 +228,7 @@ function inspectComponentStress(load, nets, add, loads = []) {
    if(status==='absent'){
     add('CM-CHARGE-006','Critical','Documented cell balancing is absent in the declared charging scenario.',
      {affected,source:balancing.source,missingComponent:'cell-balancing'})
-   }else{
+   }else if(!inspectBalanceTaps()){
     add('CM-CHARGE-006','Unknown','Verify balancing connections and compatibility with the documented pack.',
      {affected,source:balancing.source,verification:'unknown'})
    }
