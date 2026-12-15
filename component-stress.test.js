@@ -3,6 +3,25 @@ const assert = require('node:assert/strict')
 const {inspectElectricalSafety,studioSafetyTopology} = require('./electrical-safety')
 const {encodeWorkspace,decodeWorkspace} = require('./engine')
 const {bindDocumentStress} = require('./component-stress')
+const {engineeringBom,safetyBomRequirements} = require('./engineering-bom')
+
+test('missing-component BOM includes confirmed pack-specific protection gaps only', () => {
+ const makePack=(id,protectionStatus,source='Pack manual p. 6')=>({
+  id,stressRatings:{kind:'battery',externalProtection:{value:'required',source}},
+  stressOperating:{protectionStatus}
+ })
+ const loads=[makePack('pack-a','absent'),makePack('pack-b','absent'),
+  makePack('pack-c','present'),makePack('pack-d','absent',null)]
+ const audit=()=>inspectElectricalSafety({loads}).findings
+ const bom=()=>engineeringBom(safetyBomRequirements(audit()))
+ assert.deepEqual(bom().map(item=>[item.kind,item.affected,item.source]),[
+  ['battery-protection',['pack-a'],'Pack manual p. 6'],
+  ['battery-protection',['pack-b'],'Pack manual p. 6']
+ ])
+ loads[0].stressOperating.protectionStatus='present'
+ assert.deepEqual(bom().map(item=>item.affected),[['pack-b']])
+ assert.equal(audit().find(item=>item.affected.includes('pack-a')).severity,'Unknown')
+})
 
 test('document stress binding requires exact part identity, explicit units and consistent page evidence', () => {
  const load={name:'D42',stressRatings:{kind:'diode'},electricalEvidence:{

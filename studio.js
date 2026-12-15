@@ -123,6 +123,8 @@ function renderStressInspector(load){
    conditions[key]=field(form,labelFor(key)+' (operating input)',key.endsWith('Condition')?'text':'number',operating[key])
   }
   const charging=option(form,'Charging scenario',[['yes','Charging']],operating.charging?'yes':'')
+  const protection=option(form,'Documented external battery protection',[['required','Required']],profile.externalProtection?.value)
+  const protectionStatus=option(form,'External protection in this circuit',[['absent','Confirmed absent'],['present','Present, connection or rating needs review']],operating.protectionStatus)
   const polarized=option(form,'Documented capacitor polarity',[['yes','Polarized']],profile.polarized?'yes':'')
   const save=document.createElement('button'), message=document.createElement('p')
   save.textContent='Save electrical inputs'
@@ -132,6 +134,10 @@ function renderStressInspector(load){
   form.onsubmit=event=>{
    event.preventDefault()
    const next={kind:kind.value,pins:[first.value,second.value],polarized:polarized.value==='yes'}
+   if(kind.value==='battery' && protection.value){
+    next.externalProtection=profile.externalProtection||{value:protection.value,source:value(source)}
+    if(!next.externalProtection.source){message.textContent='Enter a source and page for the external protection requirement.';return}
+   }
    if(first.value && first.value===second.value){message.textContent='Choose two distinct terminals.';return}
    if(next.polarized){
     next.polaritySource=profile.polarized?profile.polaritySource||value(source):value(source)
@@ -146,7 +152,7 @@ function renderStressInspector(load){
     else if(value(source))next[key]={value:measured,source:value(source),condition}
     else{message.textContent='Enter a source and page for each new or changed documented rating.';return}
    }
-   const scenario={reference:value(reference),charging:charging.value==='yes',terminalVoltages:Object.create(null)}
+   const scenario={reference:value(reference),charging:charging.value==='yes',protectionStatus:protectionStatus.value,terminalVoltages:Object.create(null)}
    for(const [key,input] of Object.entries(conditions))scenario[key]=value(input)
    for(const [pad,input] of voltages){
     const volts=value(input)
@@ -232,7 +238,7 @@ function draw(){
  project.circuits[project.current]=d
  refreshWorkspace()
  try{if(!storageOK)throw Error();localStorage.cmWorkspace=encodeWorkspace(workspace);$('status').textContent='● Saved locally'}catch{$('status').textContent='Session only'}
- const {issues,total,checks}=currentAudit()
+ const {issues,total,checks,safety}=currentAudit()
  const dependencyFindings=typeof reviewCircuit==='function'?reviewCircuit(d):[]
  for(const finding of dependencyFindings)issues.push([finding.severity||'Review',(finding.component||'Component')+': '+finding.reason+' Add or verify '+finding.kind+'.'])
  $('reviewNote').textContent=''
@@ -243,7 +249,7 @@ function draw(){
  $('checkStatus').textContent='Critical '+critical+' · Missing evidence '+open+' · Other '+(issues.length-critical-open)
  $('num').textContent=issues.length+' findings'
  if($('coverageStats'))$('coverageStats').textContent='Components analyzed: '+(d.loads.length+1)+' · Requirements evaluated: '+(checks.length+dependencyFindings.length)+' · Source-backed profiles: '+Object.keys(window.CircuitMindElectricalProfiles||{}).length+' · Unknowns remain unresolved.'
- if($('missingBom')&&typeof engineeringBom==='function'){$('missingBom').replaceChildren();for(const item of engineeringBom(dependencyFindings)){const line=document.createElement('p');line.textContent=item.quantity+'× '+item.kind+' · '+item.severity+' · '+item.reasons.join('; ');$('missingBom').append(line)}if(!$('missingBom').children.length)$('missingBom').textContent='No additional BOM items identified by the current evidence.'}
+ if($('missingBom')&&typeof engineeringBom==='function'){$('missingBom').replaceChildren();for(const item of engineeringBom([...dependencyFindings,...safetyBomRequirements(safety?.findings)])){const line=document.createElement('p');line.textContent=item.quantity+'× '+item.kind+' · '+item.severity+' · '+item.reasons.join('; ');$('missingBom').append(line)}if(!$('missingBom').children.length)$('missingBom').textContent='No additional BOM items identified by the current evidence.'}
  $('findings').replaceChildren()
  for(const [type,msg] of issues){
  const el=document.createElement('div'),p=document.createElement('p')

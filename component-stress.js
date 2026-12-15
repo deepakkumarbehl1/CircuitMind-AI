@@ -116,6 +116,18 @@ function inspectComponentStress(load, nets, add, loads = []) {
   break
  }
  case 'battery': {
+  const protection = profile.externalProtection
+  if (protection?.source && !protection.conflict && protection.value === 'required') {
+   if (operating.protectionStatus === 'absent') {
+    add('CM-BATTERY-002','Critical','Documented external battery protection is absent.',{
+     affected,source:protection.source,missingComponent:'battery-protection'
+    })
+   } else {
+    add('CM-BATTERY-002','Unknown','Verify the documented external protection and its connection in the battery path.',{
+     affected,source:protection.source,verification:'unknown'
+    })
+   }
+  }
   if (operating.charging !== true) break
   const charger = connectedPeer('charger')
   const documented = field => field?.source && !field.conflict && typeof field.value === 'string' && field.value.trim()
