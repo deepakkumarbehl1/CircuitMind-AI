@@ -530,6 +530,7 @@ function draw(){
  refreshWorkspace()
  try{if(!storageOK)throw Error();localStorage.cmWorkspace=encodeWorkspace(workspace);$('status').textContent='● Saved locally'}catch{$('status').textContent='Session only'}
  const {issues,total,checks,safety,supporting:dependencyFindings}=currentAudit()
+ const findingRecords=[...(safety?.findings||[]),...dependencyFindings]
  for(const finding of dependencyFindings)issues.push([finding.severity||'Review',(finding.component||'Component')+': '+finding.reason+' Add or verify '+finding.kind+'.'])
  $('reviewNote').textContent=''
  $('checks').replaceChildren()
@@ -541,9 +542,10 @@ function draw(){
  if($('coverageStats'))$('coverageStats').textContent='Components analyzed: '+(d.loads.length+1)+' · Requirements evaluated: '+(checks.length+dependencyFindings.length)+' · Power transitions: '+(safety?.powerTree?.coverage?.transitions||0)+' · Source-backed profiles: '+Object.keys(window.CircuitMindElectricalProfiles||{}).length+' · Unknowns remain unresolved.'
  if($('missingBom')&&typeof engineeringBom==='function'){$('missingBom').replaceChildren();for(const item of engineeringBom([...dependencyFindings.filter(f=>f.missing!==false),...safetyBomRequirements(safety?.findings)])){const line=document.createElement('p');line.textContent=item.quantity+'× '+item.kind+' · '+item.severity+' · '+item.reasons.join('; ');$('missingBom').append(line)}if(!$('missingBom').children.length)$('missingBom').textContent='No additional BOM items identified by the current evidence.'}
  $('findings').replaceChildren()
- for(const [type,msg] of issues){
- const el=document.createElement('div'),p=document.createElement('p')
- el.className='issue '+type;el.textContent=type;p.textContent=msg;el.append(p);$('findings').append(el)
+ const locateFinding=finding=>{const terminal=finding?.terminals?.[0];const match=String(terminal?.component||'').match(/instance:(\d+)/);if(match){idx=Number(match[1]);edit()}if(terminal?.pin){const node=$('map')?.querySelector('[data-node="'+(match?Number(match[1]):0)+'"][data-pad="'+terminal.pin+'"]');node?.focus();node?.scrollIntoView?.({block:'center',inline:'center'})}else $('map')?.scrollIntoView({block:'center'})}
+ const seenIssues=new Set()
+ for(const [type,msg] of issues){const el=document.createElement('div'),p=document.createElement('p');const key=type+'|'+msg;if(seenIssues.has(key))continue;seenIssues.add(key)
+  el.className='issue '+type;el.innerHTML='<strong>'+type+'</strong>';p.textContent=msg;el.append(p);const record=findingRecords.find(f=>f.severity===type&&((f.message||'').includes(msg.split(': ').pop())||String(f.reason||'').includes(msg.split(': ').pop())));if(record){const meta=document.createElement('small');meta.textContent=(record.rule||record.kind||'CircuitGuard')+' · '+(record.verification||'deterministic')+(record.source?' · '+record.source:'');el.append(meta);if(record.terminals?.length||record.affected?.length){const locate=document.createElement('button');locate.type='button';locate.className='finding-locate';locate.textContent='Locate on canvas';locate.onclick=()=>locateFinding(record);el.append(locate)}}$('findings').append(el)
  }
  if(!issues.length)$('findings').textContent='No conflicts found in modeled signals.'
  $('power').textContent=(Number.isFinite(total)?+total.toFixed(3):'?')+' mA listed / '+(Number.isFinite(d.budget)?d.budget:'?')+' mA available'
