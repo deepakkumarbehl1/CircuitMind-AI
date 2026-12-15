@@ -46,20 +46,20 @@
               "height": 625.15625
             },
             "anchor": {
-              "left": 359.34375,
+              "left": 278,
               "top": 144,
-              "right": 966.65625,
-              "bottom": 275.984375,
-              "width": 607.3125,
-              "height": 131.984375
+              "right": 1048,
+              "bottom": 374.671875,
+              "width": 770,
+              "height": 230.671875
             },
             "content": {
-              "left": 375.34375,
-              "top": 217.140625,
-              "right": 950.65625,
-              "bottom": 217.140625,
-              "width": 575.3125,
-              "height": 0
+              "left": 294,
+              "top": 262.140625,
+              "right": 1032,
+              "bottom": 307.828125,
+              "width": 738,
+              "height": 45.6875
             }
           },
           "horizontalOverflow": false,
@@ -347,9 +347,9 @@
               "left": 1095,
               "top": 429.078125,
               "right": 1338,
-              "bottom": 698.671875,
+              "bottom": 774.046875,
               "width": 243,
-              "height": 269.59375
+              "height": 344.96875
             }
           },
           "horizontalOverflow": false,
@@ -708,9 +708,9 @@
               "left": 1649,
               "top": 429.078125,
               "right": 1892,
-              "bottom": 698.671875,
+              "bottom": 774.046875,
               "width": 243,
-              "height": 269.59375
+              "height": 344.96875
             }
           },
           "horizontalOverflow": false,
