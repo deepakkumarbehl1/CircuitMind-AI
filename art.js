@@ -13,7 +13,7 @@ const HardwareArt=(()=>{
   // markings. Keep it on its own visual layer so the generic renderer does
   // not add an unrelated card/rectangle or duplicate component label.
   if(p.asset){
-   return '<image href="'+esc(p.asset)+'" x="0" y="0" width="'+p.w+'" height="'+p.h+'" preserveAspectRatio="xMidYMid meet" pointer-events="none"/>'
+   return '<image href="'+esc(p.asset)+'" x="0" y="0" width="'+p.w+'" height="'+p.h+'" preserveAspectRatio="xMidYMid meet" pointer-events="none" onerror="this.remove()"/>'
   }
   let body=box(0,0,p.w,p.h,p.type==='board'?'#142d32':p.art==='rtc'?'#165d87':'#4b327d',10)
   const hole=(x,y)=>circle(x,y,10,'#e4ba79')+circle(x,y,7,'#151d2b')

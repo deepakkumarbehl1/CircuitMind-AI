@@ -625,7 +625,10 @@ function library(){
     const btn=document.createElement('button');btn.className='hardwareCard physical-card';btn.type='button';btn.draggable=true
     const image=p.thumbnail||p.asset
     btn.innerHTML='<img loading="lazy" decoding="async" alt=""><span><b></b><small></small></span>'
-    const img=btn.querySelector('img');if(image)img.src=image;img.alt=p.name+' physical artwork'
+    const img=btn.querySelector('img');
+    img.alt=p.name+' physical artwork'
+    img.onerror=()=>{img.onerror=null;img.src='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 80"><rect width="120" height="80" rx="8" fill="#263746"/><path d="M28 22h64v36H28zM18 30h10M18 40h10M18 50h10M92 30h10M92 40h10M92 50h10" fill="none" stroke="#d0a86e" stroke-width="3"/><text x="60" y="72" fill="#fff" font-size="8" text-anchor="middle">asset unavailable</text></svg>')}
+    if(image)img.src=image
     btn.querySelector('b').textContent=p.name
     btn.querySelector('small').textContent=p.pads.length+' terminals · '+(p.manufacturer||'Unknown manufacturer')+' · '+p.sourceName
     btn.title=p.variant+' · '+p.license

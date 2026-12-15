@@ -16,26 +16,37 @@ const {create,mapLimit}=require('./import-cache.cjs')
 
 const MAX_ARCHIVE=256*1024*1024,MAX_ENTRY=8*1024*1024,MAX_ENTRIES=100000
 const safeName=name=>typeof name==='string'&&name.length>0&&name.length<512&&!name.includes('\0')&&!/(^|[\\/])\.\.([\\/]|$)/.test(name)&&!path.isAbsolute(name)
-function safeEntryList(entries){
+function safeEntryList(entries,options={}){
  if(entries.length>MAX_ENTRIES)throw Error('Archive contains too many entries.')
- let total=0
- return entries.map(([name,raw])=>{
+ let total=0,rejected=[]
+ const accepted=[]
+ for(const [name,raw] of entries){
   if(!safeName(name))throw Error('Archive contains an unsafe entry.')
   const bytes=Buffer.isBuffer(raw)?raw:Buffer.from(raw)
+  if(bytes.length>MAX_ENTRY){
+   if(options.skipOversize){rejected.push({entry:name,reason:'Archive entry exceeds the bounded import limit.'});continue}
+   throw Error('Archive entry exceeds the bounded import limit.')
+  }
   total+=bytes.length
-  if(bytes.length>MAX_ENTRY||total>MAX_ARCHIVE)throw Error('Archive entry exceeds the bounded import limit.')
-  return [name,bytes]
- })
+  if(total>MAX_ARCHIVE)throw Error('Archive exceeds the bounded import limit.')
+  accepted.push([name,bytes])
+ }
+ return options.withRejections?{entries:accepted,rejected}:accepted
 }
-function safeArchiveEntries(buffer){
+function readArchiveEntries(buffer){
  if(!(Buffer.isBuffer(buffer)||buffer instanceof Uint8Array)||buffer.length>MAX_ARCHIVE)throw Error('Archive exceeds the bounded import limit.')
  if(!Buffer.isBuffer(buffer))buffer=Buffer.from(buffer)
- let files
- try{files=unzipSync(buffer,{filter:entry=>{if(entry.originalSize>MAX_ENTRY)throw Error('Archive entry exceeds the bounded import limit.');return true}})}catch(error){if(String(error.message).includes('bounded import limit'))throw error;throw Error('Malformed or unsupported ZIP archive.')}
- return safeEntryList(Object.entries(files))
+ let files,oversized=[]
+ try{files=unzipSync(buffer,{filter:entry=>{if(entry.originalSize>MAX_ENTRY){oversized.push({entry:entry.name,reason:'Archive entry exceeds the bounded import limit.'});return false}return true}})}catch(error){if(String(error.message).includes('bounded import limit'))throw error;throw Error('Malformed or unsupported ZIP archive.')}
+ const result=safeEntryList(Object.entries(files),{skipOversize:true,withRejections:true})
+ return {entries:result.entries,rejected:[...oversized,...result.rejected]}
 }
-function collectDirectoryEntries(root){
+function safeArchiveEntries(buffer){
+ return readArchiveEntries(buffer).entries
+}
+function readDirectoryEntries(root){
  const base=path.resolve(root),out=[],stack=[base]
+ let rejected=[]
  while(stack.length){
   const current=stack.pop()
   for(const entry of fs.readdirSync(current,{withFileTypes:true})){
@@ -44,11 +55,14 @@ function collectDirectoryEntries(root){
    if(entry.isDirectory()){stack.push(absolute);continue}
    if(!/\.(?:fzp|fzpz|svg|kicad_mod)$/i.test(entry.name))continue
    const bytes=fs.readFileSync(absolute)
+   if(bytes.length>MAX_ENTRY){rejected.push({entry:relative,reason:'Archive entry exceeds the bounded import limit.'});continue}
    out.push([relative,bytes])
   }
  }
- return safeEntryList(out)
+ const result=safeEntryList(out,{skipOversize:true,withRejections:true})
+ return {entries:result.entries,rejected:[...rejected,...result.rejected]}
 }
+function collectDirectoryEntries(root){return readDirectoryEntries(root).entries}
 const digestEntries=entries=>digest(Buffer.concat(entries.slice().sort((a,b)=>a[0].localeCompare(b[0])).flatMap(([name,bytes])=>[Buffer.from(name),Buffer.from([0]),bytes])) )
 const digest=bytes=>crypto.createHash('sha256').update(bytes).digest('hex')
 const cleanText=value=>String(value||'').replace(/[\u0000-\u001f]+/g,' ').trim().slice(0,160)
@@ -92,14 +106,14 @@ function resolveFritzing(entries,entryName,raw){
  return {fzp,svg,svgName,entryName}
 }
 async function importArchive(input,options={}){
- let entries
- if(typeof input==='string'&&fs.statSync(input).isDirectory())entries=collectDirectoryEntries(input)
- else {const buffer=Buffer.isBuffer(input)?input:fs.readFileSync(input);entries=safeArchiveEntries(buffer)}
+ let entries,preRejected=[]
+ if(typeof input==='string'&&fs.statSync(input).isDirectory()){const result=readDirectoryEntries(input);entries=result.entries;preRejected=result.rejected}
+ else {const buffer=Buffer.isBuffer(input)?input:fs.readFileSync(input);const result=readArchiveEntries(buffer);entries=result.entries;preRejected=result.rejected}
  const sourceName=options.sourceName||'Local physical archive',sourceRef=options.sourceUrl||sourceName,license=options.license||(/kicad/i.test(sourceName)?'CC BY-SA 4.0 with KiCad exception':'CC BY-SA 3.0'),revision=options.revision||null
  const archiveHash=digestEntries(entries),cacheName=options.cacheName||'universal-physical-'+archiveHash.slice(0,12)
  const checkpointDir=options.checkpointDir||path.resolve('.review','physical'),cache=create(cacheName,{directory:checkpointDir})
  const assetDir=options.assetsDir||path.resolve('assets','parts'),oldRows=Array.isArray(options.previousRows)?options.previousRows.slice():[]
- const rows=[...oldRows],rejected=[],duplicates=[],existing=new Set(rows.map(r=>String(r[5]||r[1]||r[0]))),seen=new Set(existing)
+ const rows=[...oldRows],rejected=[...preRejected],duplicates=[],existing=new Set(rows.map(r=>String(r[5]||r[1]||r[0]))),seen=new Set(existing)
  const candidates=entries.filter(([name])=>/\.kicad_mod$/i.test(name)||/\.fzp(?:z)?$/i.test(name))
  const worker=async([name,bytes])=>{
   const key=name+'@'+digest(bytes)
@@ -112,7 +126,7 @@ async function importArchive(input,options={}){
     const identity=path.basename(name,'.kicad_mod')
     result={row:tuple({identity,name:p.name,file:name,author:'KiCad community',hash,w:p.w,h:p.h,pads:p.pads,revision,sourceName,sourceRef,license})}
    }else{
-    let fzpBytes=bytes,innerEntries=[]
+    let fzpBytes=bytes,innerEntries=entries
     if(/\.fzpz$/i.test(name)){innerEntries=safeArchiveEntries(bytes);const f=innerEntries.find(([n])=>/\.fzp$/i.test(n));if(!f)throw Error('FZPZ has no part metadata.');fzpBytes=f[1]}
     const context=resolveFritzing(innerEntries,name,strFromU8(fzpBytes)),svg=context.svg
     if(!svg)throw Error('FZP metadata has no paired breadboard SVG.')
