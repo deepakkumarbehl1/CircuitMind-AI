@@ -756,5 +756,21 @@
     }
   },
   "pageErrors": [],
-  "failedRequests": []
+  "failedRequests": [],
+  "engineeringFinding": {
+    "rule": "CM-VOLT-002",
+    "classification": "deterministic-incompatibility",
+    "affected": [
+      "ESP32-S3"
+    ],
+    "terminals": [
+      {
+        "component": "instance:0",
+        "pin": "GPIO4",
+        "role": "power"
+      }
+    ],
+    "consequence": "Continuing with this condition may damage hardware or create an unsafe operating state.",
+    "recommendation": null
+  }
 }

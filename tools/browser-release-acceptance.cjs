@@ -98,6 +98,22 @@ async function main() {
     await routeThroughServer(page)
     await page.goto('http://127.0.0.1:4178/', { waitUntil: 'domcontentloaded', timeout: 30000 })
     await page.waitForFunction(() => document.documentElement.dataset.startup === 'ready')
+    const engineeringFinding = await page.evaluate(() => {
+      const result = window.inspectElectricalSafety({loads: [
+        {name: 'ESP32-S3', actualVoltage: 5, absoluteMaximum: 3.3,
+         terminals: [{component: 'instance:0', pin: 'GPIO4', role: 'power'}]}
+      ]})
+      const finding = result.findings.find(item => item.rule === 'CM-VOLT-002')
+      return finding && {rule: finding.rule, classification: finding.classification,
+        affected: finding.affected, terminals: finding.terminals,
+        consequence: finding.consequence, recommendation: finding.recommendation || finding.correction}
+    })
+    assert.equal(engineeringFinding.rule, 'CM-VOLT-002')
+    assert.equal(engineeringFinding.classification, 'deterministic-incompatibility')
+    assert.deepEqual(engineeringFinding.affected, ['ESP32-S3'])
+    assert.equal(engineeringFinding.terminals[0].pin, 'GPIO4')
+    assert.ok(engineeringFinding.consequence)
+    evidence.engineeringFinding = engineeringFinding
     await page.getByRole('button', { name: 'Architect', exact: true }).click()
     await page.waitForFunction(() => document.getElementById('mentorDock')?.getClientRects().length)
     await page.evaluate(() => {
