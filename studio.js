@@ -171,7 +171,8 @@ function renderStressInspector(load){
    signalLimits.append(group)
    const controls={}
    for(const [key,label] of Object.entries({adcMinimum:'ADC minimum (V)',adcMaximum:'ADC maximum (V)',
-    logicHighMinimum:'Logic-high minimum (V)',logicLowMaximum:'Logic-low maximum (V)'})){
+    logicHighMinimum:'Logic-high minimum (V)',logicLowMaximum:'Logic-low maximum (V)',
+    unpoweredMaximum:'Maximum input voltage while receiver is unpowered (V)'})){
     controls[key]=field(group,label,'number',profile.pinLimits?.[pad.id]?.[key]?.value)
    }
    return [pad.id,controls,option(group,'Operating logic state',[['high','High'],['low','Low']],
@@ -182,6 +183,7 @@ function renderStressInspector(load){
    conditions[key]=field(form,labelFor(key)+' (operating input)',key.endsWith('Condition')?'text':'number',operating[key])
   }
   const charging=option(form,'Charging scenario',[['yes','Charging']],operating.charging?'yes':'')
+  const powerState=option(form,'Receiver power in this scenario',[['on','Powered'],['off','Unpowered']],operating.powerState)
   const protection=option(form,'Documented external battery protection',[['required','Required']],profile.externalProtection?.value)
   const protectionStatus=option(form,'External protection in this circuit',[['absent','Confirmed absent'],['present','Present, connection or rating needs review']],operating.protectionStatus)
   const polarized=option(form,'Documented capacitor polarity',[['yes','Polarized']],profile.polarized?'yes':'')
@@ -230,7 +232,8 @@ function renderStressInspector(load){
     else if(value(source))next[key]={value:measured,source:value(source),condition}
     else{message.textContent='Enter a source and page for each new or changed documented rating.';return}
    }
-   const scenario={reference:value(reference),charging:charging.value==='yes',protectionStatus:protectionStatus.value,terminalVoltages:Object.create(null)}
+   const scenario={reference:value(reference),charging:charging.value==='yes',powerState:powerState.value,
+    protectionStatus:protectionStatus.value,terminalVoltages:Object.create(null)}
    for(const [key,input] of Object.entries(conditions))scenario[key]=value(input)
    for(const [pad,input] of voltages){
     const volts=value(input)

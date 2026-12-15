@@ -5,6 +5,24 @@ const {encodeWorkspace,decodeWorkspace} = require('./engine')
 const {bindDocumentStress} = require('./component-stress')
 const {engineeringBom,safetyBomRequirements} = require('./engineering-bom')
 
+test('unpowered receiver uses only the documented power-off limit on its wired net',()=>{
+ const source={stressOperating:{terminalVoltages:{out:{volts:3.3,reference:'return'}}}}
+ const receiver={stressRatings:{inputLimits:{in:rating(3.3)},pinLimits:{in:{unpoweredMaximum:rating(0.3)}}},
+  stressOperating:{powerState:'off'}}
+ const circuit={loads:[source,receiver]}
+ const wires=[[{i:0,pad:'out'},{i:1,pad:'in'}]]
+ const audit=()=>inspectElectricalSafety(studioSafetyTopology(circuit,wires,()=>({kind:'passive'}))).findings
+ assert.deepEqual(audit().map(f=>[f.rule,f.severity]),[['CM-SEQUENCE-001','Critical']])
+ source.stressOperating.terminalVoltages.out.volts=0.3
+ assert.deepEqual(audit(),[])
+ receiver.stressRatings.pinLimits.in.unpoweredMaximum.conflict=true
+ assert.equal(audit()[0].severity,'Unknown')
+ receiver.stressOperating.powerState='on'
+ assert.deepEqual(audit(),[])
+ receiver.stressOperating.powerState=undefined
+ assert.equal(audit()[0].severity,'Unknown')
+})
+
 test('wired ADC and logic limits distinguish equality, incompatible levels and unknown states',()=>{
  const circuit={loads:[
   {stressOperating:{terminalVoltages:{out:{volts:2,reference:'g',logicState:'high'}}}},

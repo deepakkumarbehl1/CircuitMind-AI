@@ -35,6 +35,7 @@ function studioSafetyTopology(circuit, edges, resolvePad) {
    const part=endpoint.i<0?circuit:circuit.loads[endpoint.i]
    return {component:'instance:' + endpoint.i,pin:endpoint.pad,
     role:resolvePad(endpoint).kind==='ground'?'ground':'unknown',
+    powerState:part?.stressOperating?.powerState,
     inputLimit:part?.stressRatings?.inputLimits?.[endpoint.pad],
     pinLimits:part?.stressRatings?.pinLimits?.[endpoint.pad]}
   })
@@ -50,7 +51,8 @@ function studioSafetyTopology(circuit, edges, resolvePad) {
   const {inputLimits={},pinLimits={}}=part.stressRatings||{}
   for(const pin of new Set([...Object.keys(inputLimits),...Object.keys(pinLimits)])){
    if(endpoints.has(key({i,pad:pin})))continue
-   nets.push({terminals:[{component:'instance:'+i,pin,inputLimit:inputLimits[pin],pinLimits:pinLimits[pin]}]})
+   nets.push({terminals:[{component:'instance:'+i,pin,powerState:part.stressOperating?.powerState,
+    inputLimit:inputLimits[pin],pinLimits:pinLimits[pin]}]})
   }
  }
  return {loads:circuit.loads.map((load,index) => ({
@@ -79,6 +81,12 @@ function inspectElectricalSafety(circuit={}){
   }
   const upper=(volts,limit)=>volts<=limit, lower=(volts,limit)=>volts>=limit
   verify('CM-PIN-001',terminal.inputLimit,upper,'Terminal voltage')
+  if(terminal.powerState==='off'&&(terminal.inputLimit||Object.keys(limits).length)){
+   verify('CM-SEQUENCE-001',limits.unpoweredMaximum||{},upper,'Unpowered receiver terminal voltage')
+  }else if(limits.unpoweredMaximum&&terminal.powerState!=='on'){
+   add('CM-SEQUENCE-001','Unknown','Receiver power state is unknown for the declared operating scenario.',
+    {affected:[terminal.component],terminals:[terminal],verification:'unknown'})
+  }
   if(Number.isFinite(limits.adcMinimum?.value)&&Number.isFinite(limits.adcMaximum?.value)&&
      limits.adcMinimum.value>limits.adcMaximum.value){
    add('CM-ADC-002','Unknown','Documented ADC input bounds conflict.',{affected:[terminal.component],terminals:[terminal],verification:'unknown'})
