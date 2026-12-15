@@ -5,6 +5,21 @@ const {encodeWorkspace,decodeWorkspace} = require('./engine')
 const {bindDocumentStress} = require('./component-stress')
 const {engineeringBom,safetyBomRequirements} = require('./engineering-bom')
 
+test('declared wired UART and SPI roles catch TX contention and missing or crossed chip-select',()=>{
+ const parts=['uart-tx','uart-tx','spi-cs-in','spi-sck-out'].map(role=>({
+  stressOperating:{pinFunctions:{p:[role]}},
+  stressRatings:{pinCapabilities:{p:{source:'Fixture',allowed:[role,'uart-rx','spi-cs-out']}}}
+ }))
+ const edge=(a,b)=>[{i:a,pad:'p'},{i:b,pad:'p'}]
+ const audit=edges=>inspectElectricalSafety(studioSafetyTopology({loads:parts},edges,()=>({kind:'gpio'})))
+  .findings.filter(f=>/^CM-(UART|SPI)-/.test(f.rule)).map(f=>[f.rule,f.severity])
+ assert.deepEqual(audit([edge(0,1)]),[['CM-UART-002','Critical'],['CM-SPI-004','Critical'],['CM-SPI-004','Unknown']])
+ assert.ok(audit([edge(0,1),edge(2,3)]).some(([rule])=>rule==='CM-SPI-002'))
+ parts[1].stressOperating.pinFunctions.p=['uart-rx']
+ parts[3].stressOperating.pinFunctions.p=['spi-cs-out']
+ assert.deepEqual(audit([edge(0,1),edge(2,3)]),[])
+})
+
 test('wired pin assignments check unsupported functions, simultaneous mux use and boot sensitivity',()=>{
  const capabilities={source:'Variant fixture',allowed:['gpio-in','adc'],bootSensitive:true}
  const controller={stressRatings:{pinCapabilities:{P:capabilities}},stressOperating:{pinFunctions:{P:['gpio-in','adc','pwm']}}}

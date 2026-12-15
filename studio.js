@@ -163,6 +163,9 @@ function renderStressInspector(load){
   const signalLimits=document.createElement('details'), signalSummary=document.createElement('summary')
   signalSummary.textContent='ADC bounds and digital logic states'
   signalLimits.append(signalSummary)
+  const roleHelp=document.createElement('small')
+  roleHelp.textContent='For wire checks, use uart-tx or uart-rx, or a role such as spi-sck-out, spi-mosi-in, spi-miso-out or spi-cs-in. Use -in or -out for the pin direction.'
+  signalLimits.append(roleHelp)
   form.append(signalLimits)
   const pinChecks=pads.map(pad=>{
    const group=document.createElement('fieldset'), title=document.createElement('legend')

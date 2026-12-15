@@ -52,15 +52,57 @@ function studioSafetyTopology(circuit, edges, resolvePad) {
  })
  for (const [i,part] of [[-1,circuit],...circuit.loads.entries()]) {
   const {inputLimits={},pinLimits={}}=part.stressRatings||{}
-  for(const pin of new Set([...Object.keys(inputLimits),...Object.keys(pinLimits)])){
+  const functions=part.stressOperating?.pinFunctions||{}
+  for(const pin of new Set([...Object.keys(inputLimits),...Object.keys(pinLimits),...Object.keys(functions)])){
    if(endpoints.has(key({i,pad:pin})))continue
    nets.push({terminals:[{component:'instance:'+i,pin,powerState:part.stressOperating?.powerState,
-    inputLimit:inputLimits[pin],pinLimits:pinLimits[pin]}]})
+    inputLimit:inputLimits[pin],pinLimits:pinLimits[pin],activeFunctions:functions[pin],
+    pinCapabilities:part.stressRatings?.pinCapabilities?.[pin]}]})
   }
  }
  return {loads:circuit.loads.map((load,index) => ({
   ...load,id:'instance:' + index,stressRatings:componentStressBinding(load)
  })),nets}
+}
+
+function inspectWiredInterfaces(nets,add){
+ const spiRole=/^spi-(sck|mosi|miso|cs)-(in|out)$/
+ for(const net of nets){
+  const terminals=net.terminals||[]
+  const tagged=terminals.flatMap(terminal=>Array.isArray(terminal.activeFunctions)?
+   [...new Set(terminal.activeFunctions)].filter(mode=>typeof mode==='string').map(mode=>({terminal,mode})):[])
+  const uart=tagged.filter(({mode})=>mode==='uart-tx'||mode==='uart-rx')
+  const spi=tagged.flatMap(({terminal,mode})=>{
+   const match=spiRole.exec(mode)
+   return match?[{terminal,line:match[1],direction:match[2]}]:[]
+  })
+  const extra={terminals,affected:[...new Set(terminals.map(t=>t.component))]}
+  const tx=uart.filter(({mode})=>mode==='uart-tx').length
+  const rx=uart.length-tx
+  if(tx>1)add('CM-UART-002','Critical','Multiple declared UART transmitters share this wire net.',extra)
+  else if(uart.length&&(!tx||!rx))add('CM-UART-003','Unknown','Verify a complementary UART TX or RX on this wire net.',{...extra,verification:'unknown'})
+  if(uart.length&&spi.length)add('CM-BUS-001','Review','UART and SPI roles share this wire net in the same operating scenario.',extra)
+  if(!spi.length)continue
+  const lines=new Set(spi.map(pin=>pin.line))
+  if(lines.size>1){
+   add('CM-SPI-002','Critical','Different declared SPI lines share this wire net.',extra)
+   continue
+  }
+  const outputs=spi.filter(pin=>pin.direction==='out').length
+  const inputs=spi.length-outputs
+  if(outputs>1&&spi[0].line==='miso'){
+   add('CM-SPI-003','Review','Shared MISO outputs require verified chip-select isolation and tri-state behavior.',extra)
+  }else if(outputs>1){
+   add('CM-SPI-003','Critical','Multiple SPI outputs drive this wire net.',extra)
+  }else if(!outputs||!inputs){
+   const missingSelect=spi[0].line==='cs'&&terminals.length===1&&inputs>0
+   add('CM-SPI-004',missingSelect?'Critical':'Unknown',
+    'Verify a corresponding SPI '+spi[0].line.toUpperCase()+' endpoint on this wire net.',
+    {...extra,verification:missingSelect?'deterministic':'unknown'})
+  }else if(spi[0].line==='cs'&&inputs>1){
+   add('CM-SPI-005','Review','Multiple SPI devices share chip-select. Verify that simultaneous selection is intentional and supported.',extra)
+  }
+ }
 }
 // Generic topology-aware electrical safety rules. Unknowns remain findings; absence of a warning is not proof of safety.
 function inspectElectricalSafety(circuit={}){
@@ -71,6 +113,7 @@ function inspectElectricalSafety(circuit={}){
  for(const l of loads){const name=l.name||l.id||'component';if(l.polarity==='reversed')add('CM-POWER-005','Critical',name+' has reversed supply polarity.',{affected:[name],correction:'Correct positive and return terminals before energizing.'});if(l.requiresBatteryProtection&&!l.batteryProtection)add('CM-BATTERY-001','Critical',name+' lacks verified battery protection.',{affected:[name],correction:'Add documented over-charge, over-discharge and over-current protection.'})}
  const buses=new Map();for(const l of loads){if(l.bus&&l.address!=null){const key=String(l.sda)+'/'+String(l.scl),list=buses.get(key)||[];if(list.some(x=>x.address===l.address))add('CM-I2C-001','Critical',(l.name||l.id||'I2C device')+' conflicts at address '+l.address+' on bus '+key,{affected:[l.name||l.id],correction:'Change the documented address or isolate the device on another bus.'});list.push(l);buses.set(key,list)}if(l.adcInput&&Number.isFinite(l.actualVoltage)&&Number.isFinite(l.adcMaximum)&&l.actualVoltage>l.adcMaximum)add('CM-ADC-001','Critical',(l.name||l.id||'ADC input')+' exceeds the documented ADC input limit.',{affected:[l.name||l.id]});if(l.uart&&l.txConnectedTo&&l.txConnectedTo.direction==='tx')add('CM-UART-001','Critical',(l.name||l.id||'UART')+' TX is connected to another TX instead of RX.',{affected:[l.name||l.id]});if(l.spi&&l.requiresChipSelect&&!l.chipSelectConnected)add('CM-SPI-001','Critical',(l.name||l.id||'SPI device')+' has no connected chip-select.',{affected:[l.name||l.id]});if(l.pwmRequired&&l.pwmCapable===false)add('CM-GPIO-002','Critical',(l.name||l.id||'PWM device')+' is assigned to a pin without documented hardware PWM.',{affected:[l.name||l.id]})}
  for (const load of loads) componentStressCheck(load, nets, add, loads)
+ inspectWiredInterfaces(nets,add)
  for (const net of nets) for(const terminal of net.terminals||[]) {
   const limits=terminal.pinLimits||{}
   const capabilities=terminal.pinCapabilities
