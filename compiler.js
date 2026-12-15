@@ -6,6 +6,10 @@ const cliPaths=[process.env.ARDUINO_CLI,...[path.join(win,'Programs'),'C:/Progra
 const cli=cliPaths.find(p=>p&&fs.existsSync(p))||'arduino-cli'
 let busy=false
 const defaultCachePath=path.join(__dirname,'.review','firmware-compile-cache.json')
+function toolchainStatus(){
+ const dataPath=toolchainData
+ return {executable:cli,configured:cli!=='arduino-cli'||cliPaths.some(p=>p&&fs.existsSync(p)),dataPath,packageIndex:fs.existsSync(path.join(dataPath,'package_index.json')),libraryPath:path.join(__dirname,'.arduino','libraries'),libraries:fs.existsSync(path.join(__dirname,'.arduino','libraries'))}
+}
 function cacheKey(target,code){return crypto.createHash('sha256').update(target+'\0'+code).digest('hex')}
 function readCache(cachePath){try{const data=JSON.parse(fs.readFileSync(cachePath,'utf8'));return data?.version===1&&Array.isArray(data.entries)?data.entries:[]}catch{return []}}
 function writeCache(cachePath,entries){try{fs.mkdirSync(path.dirname(cachePath),{recursive:true});const tmp=cachePath+'.tmp';fs.writeFileSync(tmp,JSON.stringify({version:1,entries:entries.slice(-32)}));fs.renameSync(tmp,cachePath)}catch{}
@@ -24,9 +28,9 @@ function diagnostics(log=''){
 }
 async function compile({target,code,cachePath=defaultCachePath,cacheTtlMs=600000}){
  const error=validate(target,code)
- if(error)return {error}
+ if(error)return {error,toolchain:toolchainStatus()}
  const key=cacheKey(target,code),now=Date.now(),cached=readCache(cachePath).find(entry=>entry.key===key&&now-entry.createdAt<cacheTtlMs)
- if(cached)return {...cached.result,cached:true}
+ if(cached)return {...cached.result,cached:true,toolchain:toolchainStatus()}
  if(busy)return {error:'Another build is running. Retry when it finishes.'}
  busy=true
  let dir
@@ -51,7 +55,7 @@ async function compile({target,code,cachePath=defaultCachePath,cacheTtlMs=600000
  const log=(errors+'\n'+out).trim().replaceAll(dir,'<build>').replaceAll(home,'~').slice(0,18000)
  if(err?.code==='ENOENT')return resolve({error:'Arduino CLI missing. Install it or set ARDUINO_CLI to its executable path.'})
  const finalLog=expired||err?.killed?'Build timed out after four minutes.':log||(err?'Build failed. Check the installed toolchain.':'Build completed.')
- const result={ok:!err&&!expired,log:finalLog,diagnostics:diagnostics(finalLog),target}
+ const result={ok:!err&&!expired,log:finalLog,diagnostics:diagnostics(finalLog),target,toolchain:toolchainStatus()}
  const entries=readCache(cachePath).filter(entry=>entry.key!==key);entries.push({key,createdAt:Date.now(),result});writeCache(cachePath,entries)
  resolve(result)
  })
@@ -82,4 +86,4 @@ async function compileProject(project,generate,options={}){
  }
  return {results,ok:results.length>0&&results.every(item=>item.ok)}
 }
-module.exports={compile,validate,diagnostics,compileProject,cacheKey,readCache,writeCache}
+module.exports={compile,validate,diagnostics,compileProject,cacheKey,readCache,writeCache,toolchainStatus}

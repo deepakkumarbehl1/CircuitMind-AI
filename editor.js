@@ -115,7 +115,8 @@ buildButton.onclick=async()=>{
  const response=await fetch('/compile',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({circuit:d,links:reservations(project,project.current),code:codeBox.value})})
  const result=await response.json()
  if(epoch!==editEpoch)return
- output.textContent=result.error||((result.ok?'Build passed · No upload':'Build failed')+'\n'+result.log)
+ const toolchain=result.toolchain?('\nToolchain · '+(result.toolchain.configured?'configured':'command fallback')+' · package index '+(result.toolchain.packageIndex?'present':'missing')+' · libraries '+(result.toolchain.libraries?'present':'missing')):''
+ output.textContent=result.error||((result.ok?'Build passed · No upload':'Build failed')+'\n'+result.log+toolchain)
  const hit=result.log?.match(/CircuitMind\.ino:(\d+):\d+:\s*(?:fatal )?error:/)
  if(hit){
  const lines=codeBox.value.split('\n')
