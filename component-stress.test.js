@@ -5,6 +5,19 @@ const {encodeWorkspace,decodeWorkspace} = require('./engine')
 const {bindDocumentStress} = require('./component-stress')
 const {engineeringBom,safetyBomRequirements} = require('./engineering-bom')
 
+test('diode checks reverse peaks and matches documented forward surge pulse conditions',()=>{
+ const profile={kind:'diode',forwardCurrentMaxA:rating(1),reverseVoltageMax:rating(20),
+  surgeCurrentMaxA:{...rating(10),condition:'single pulse fixture'},surgeDurationS:rating(0.01)}
+ const operating={forwardCurrentA:1,reversePeakVoltageV:20,surgePeakCurrentA:10,
+  surgeDurationS:0.01,surgeCondition:'single pulse fixture'}
+ const run=overrides=>inspect(profile,-10,{...operating,...overrides})
+ assert.deepEqual(run({}),[])
+ assert.deepEqual(run({reversePeakVoltageV:21,surgePeakCurrentA:11}).map(f=>[f.rule,f.severity]),
+  [['CM-DIODE-003','Critical'],['CM-DIODE-004','Critical']])
+ assert.equal(run({surgeDurationS:0.02})[0].severity,'Unknown')
+ assert.equal(run({surgeCondition:'repetitive pulse fixture'})[0].severity,'Unknown')
+})
+
 test('resistor current-driven heating uses maximum resistance and documented rating conditions',()=>{
  const profile={kind:'resistor',resistanceOhms:rating(80),toleranceFraction:rating(0.25),
   powerWatts:{...rating(1.5625),condition:'fixture mounting'}}

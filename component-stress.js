@@ -1,7 +1,7 @@
 const stressFields = {
  resistor:['resistanceOhms','toleranceFraction','powerWatts'],
  capacitor:['voltageMax'],
- diode:['forwardCurrentMaxA','reverseVoltageMax'],
+ diode:['forwardCurrentMaxA','reverseVoltageMax','surgeCurrentMaxA','surgeDurationS'],
  mosfet:['drainVoltageMax','drainCurrentMaxA','onResistanceOhms','powerWatts','soaDrainVoltage','soaPulseDurationS','soaCurrentMaxA'],
  fuse:['continuousCurrentMaxA','voltageMax','interruptCurrentMaxA','clearingTestCurrentA','clearingTimeMaxS','downstreamWithstandTimeS'],
  motor:['motorOperatingVoltageMax'],
@@ -14,7 +14,7 @@ const stressFields = {
 const stressOperatingFields = {
  resistor:['resistorRmsCurrentA','resistorPowerCondition'],
  capacitor:['positiveExcursionV','negativeExcursionV'],
- diode:['forwardCurrentA'],
+ diode:['forwardCurrentA','reversePeakVoltageV','surgePeakCurrentA','surgeDurationS','surgeCondition'],
  mosfet:['drainCurrentA','rmsCurrentA','pulseDrainVoltage','pulseDrainCurrentA','pulseDurationS','soaCondition'],
  fuse:['continuousCurrentA','openCircuitVoltage','prospectiveFaultCurrentA','faultVoltageUpperV',
   'faultLoopResistanceLowerOhms','faultBoundsSource','clearingCondition'],
@@ -358,6 +358,17 @@ function inspectComponentStress(load, nets, add, loads = []) {
  case 'diode':
   compare('CM-DIODE-001', operating.forwardCurrentA, rating('forwardCurrentMaxA'), 'Diode forward current (A)', 'forwardCurrentMaxA')
   compare('CM-DIODE-002', Math.max(0, -voltage), rating('reverseVoltageMax'), 'Diode reverse voltage (V)', 'reverseVoltageMax')
+  if(operating.reversePeakVoltageV!==undefined){
+   compare('CM-DIODE-003',operating.reversePeakVoltageV,rating('reverseVoltageMax'),
+    'Diode reverse-voltage peak (V)','reverseVoltageMax')
+  }
+  if(profile.surgeCurrentMaxA||operating.surgePeakCurrentA!==undefined){
+   const duration=rating('surgeDurationS'),condition=profile.surgeCurrentMaxA?.condition
+   const matches=number(duration)&&duration>0&&duration===operating.surgeDurationS&&
+    condition&&condition===operating.surgeCondition
+   compare('CM-DIODE-004',operating.surgePeakCurrentA,matches?rating('surgeCurrentMaxA'):undefined,
+    'Diode forward surge current at the documented pulse point (A)','surgeCurrentMaxA')
+  }
   break
  case 'mosfet':
   compare('CM-MOSFET-001', Math.abs(voltage), rating('drainVoltageMax'), 'MOSFET drain-source voltage (V)', 'drainVoltageMax')

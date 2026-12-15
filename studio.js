@@ -179,6 +179,7 @@ function renderStressInspector(load){
   const driverRatingCondition=kind.value==='motor-driver'?field(form,'Documented driver test conditions (cooling and pulse duty)','text',
    profile.peakCurrentMaxA?.condition||profile.continuousCurrentMaxA?.condition):null
   const resistorRatingCondition=kind.value==='resistor'?field(form,'Documented resistor power rating conditions','text',profile.powerWatts?.condition):null
+  const diodeSurgeCondition=kind.value==='diode'?field(form,'Documented diode surge waveform, temperature and repetition','text',profile.surgeCurrentMaxA?.condition):null
   const reference=field(form,'Common voltage reference identifier','text',operating.reference)
   const voltages=pads.map(pad=>[pad.id,field(form,(pad.label||pad.id)+' operating voltage (V)','number',operating.terminalVoltages?.[pad.id]?.volts)])
   const inputLimits=pads.map(pad=>[pad.id,field(form,(pad.label||pad.id)+' documented input maximum (V)','number',profile.inputLimits?.[pad.id]?.value)])
@@ -311,7 +312,7 @@ function renderStressInspector(load){
     if(measured===undefined)continue
     const conditionInputs={thermalResistanceCPerW:thermalRatingCondition,onResistanceOhms:resistanceRatingCondition,
      soaCurrentMaxA:soaRatingCondition,clearingTimeMaxS:clearingRatingCondition,
-     downstreamWithstandTimeS:withstandRatingCondition,powerWatts:resistorRatingCondition}
+     downstreamWithstandTimeS:withstandRatingCondition,powerWatts:resistorRatingCondition,surgeCurrentMaxA:diodeSurgeCondition}
     if(kind.value==='motor-driver')for(const key of ['continuousCurrentMaxA','peakCurrentMaxA','peakDurationMaxS']){
      conditionInputs[key]=driverRatingCondition
     }
