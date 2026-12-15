@@ -1,0 +1,17 @@
+#!/usr/bin/env node
+const fs = require('fs');
+const path = require('path');
+const root = path.resolve(__dirname, '..');
+const data = JSON.parse(fs.readFileSync(path.join(root, 'development', 'ACCEPTANCE_GATES.json'), 'utf8'));
+const allowed = new Set(data.statuses || []);
+const required = ['id','requirement','source','command','observable','status','result','limitation'];
+if (data.schemaVersion !== 1 || !Array.isArray(data.gates) || !allowed.size) throw new Error('invalid acceptance-gates schema');
+const ids = new Set();
+for (const gate of data.gates) {
+  for (const field of required) if (typeof gate[field] !== 'string' || !gate[field].trim()) throw new Error(`${gate.id || '<unknown>'}: missing ${field}`);
+  if (ids.has(gate.id)) throw new Error(`duplicate gate id: ${gate.id}`);
+  if (!allowed.has(gate.status)) throw new Error(`${gate.id}: invalid status ${gate.status}`);
+  ids.add(gate.id);
+}
+for (const p of ['AGENTS.md','development/ACTIVE_GOAL.md','development/TASK_QUEUE.md','development/REQUIREMENTS_REGISTRY.md','development/EXTERNAL_BLOCKERS.md']) if (!fs.existsSync(path.join(root, p))) throw new Error(`missing canonical record: ${p}`);
+console.log(`acceptance gates valid: ${data.gates.length} gates, ${ids.size} unique IDs`);
