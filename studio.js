@@ -158,6 +158,7 @@ function renderStressInspector(load){
   const choices=pads.map(pad=>[pad.id,pad.label||pad.id])
   const first=option(form,'First terminal (+ / anode / drain)',choices,profile.pins?.[0])
   const second=option(form,'Second terminal (− / cathode / source)',choices,profile.pins?.[1])
+  const gate=kind.value==='mosfet'?option(form,'MOSFET gate terminal',choices,profile.pins?.[2]):null
   const ratings={}
   if(kind.value)for(const key of [...stressFields[kind.value],'junctionMaximumC','thermalResistanceCPerW',
    'transientImpedanceCPerW','thermalPulseDurationS']){
@@ -238,6 +239,10 @@ function renderStressInspector(load){
    event.preventDefault()
    const next={kind:kind.value,pins:[first.value,second.value],polarized:polarized.value==='yes',
     inputLimits:Object.create(null),pinLimits:Object.create(null),pinCapabilities:Object.create(null)}
+   if(gate?.value){
+    if(next.pins.includes(gate.value)){message.textContent='Choose a separate physical gate terminal.';return}
+    next.pins.push(gate.value)
+   }
    if(pathSource&&value(pathSource)){
     next.pathSource=value(pathSource)
     next.pathConflict=profile.pathSource===next.pathSource&&profile.pathConflict===true

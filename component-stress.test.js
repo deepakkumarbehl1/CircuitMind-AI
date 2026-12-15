@@ -5,6 +5,20 @@ const {encodeWorkspace,decodeWorkspace} = require('./engine')
 const {bindDocumentStress} = require('./component-stress')
 const {engineeringBom,safetyBomRequirements} = require('./engineering-bom')
 
+test('MOSFET VGS uses its physical source potential and independent positive and negative limits',()=>{
+ const load={id:'f',stressRatings:{kind:'mosfet',pins:['d','s','g'],
+  gatePositiveVoltageMax:rating(10),gateNegativeVoltageMagnitudeMax:rating(4)},stressOperating:{reference:'fixture'}}
+ const run=(gate,reference='fixture')=>inspectElectricalSafety({loads:[load],
+  nets:[['d',18],['s',8],['g',gate]].map(([pin,actualVoltage])=>({
+   terminals:[{component:'f',pin}],actualVoltage,reference:pin==='g'?reference:'fixture'
+  }))}).findings.find(f=>f.rule==='CM-MOSFET-005')
+ assert.equal(run(18),undefined)
+ assert.equal(run(18.1).severity,'Critical')
+ assert.equal(run(4),undefined)
+ assert.equal(run(3.9).severity,'Critical')
+ assert.equal(run(18,'isolated').severity,'Unknown')
+})
+
 test('transient thermal check uses matching impedance point and initial junction temperature',()=>{
  const profile={kind:'diode',forwardCurrentMaxA:rating(1),reverseVoltageMax:rating(20),junctionMaximumC:rating(100),
   transientImpedanceCPerW:{...rating(5),condition:'pulse fixture and mount'},thermalPulseDurationS:rating(0.01)}

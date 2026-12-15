@@ -2,7 +2,8 @@ const stressFields = {
  resistor:['resistanceOhms','toleranceFraction','powerWatts'],
  capacitor:['voltageMax'],
  diode:['forwardCurrentMaxA','reverseVoltageMax','surgeCurrentMaxA','surgeDurationS'],
- mosfet:['drainVoltageMax','drainCurrentMaxA','onResistanceOhms','powerWatts','soaDrainVoltage','soaPulseDurationS','soaCurrentMaxA'],
+ mosfet:['drainVoltageMax','drainCurrentMaxA','onResistanceOhms','powerWatts','soaDrainVoltage','soaPulseDurationS','soaCurrentMaxA',
+  'gatePositiveVoltageMax','gateNegativeVoltageMagnitudeMax'],
  fuse:['continuousCurrentMaxA','voltageMax','interruptCurrentMaxA','clearingTestCurrentA','clearingTimeMaxS','downstreamWithstandTimeS'],
  motor:['motorOperatingVoltageMax'],
  'motor-driver':['continuousCurrentMaxA','peakCurrentMaxA','peakDurationMaxS'],
@@ -373,6 +374,18 @@ function inspectComponentStress(load, nets, add, loads = []) {
  case 'mosfet':
   compare('CM-MOSFET-001', Math.abs(voltage), rating('drainVoltageMax'), 'MOSFET drain-source voltage (V)', 'drainVoltageMax')
   compare('CM-MOSFET-002', operating.drainCurrentA, rating('drainCurrentMaxA'), 'MOSFET drain current (A)', 'drainCurrentMaxA')
+  if(profile.pins?.[2]||profile.gatePositiveVoltageMax||profile.gateNegativeVoltageMagnitudeMax){
+   const gateVoltage=potential(profile.pins?.[2])-second
+   if(!Number.isFinite(gateVoltage)){
+    add('CM-MOSFET-005','Unknown','Gate-source voltage requires gate and source terminal evidence with a common reference.',
+     {affected,verification:'unknown'})
+   }else if(gateVoltage>=0){
+    compare('CM-MOSFET-005',gateVoltage,rating('gatePositiveVoltageMax'),'Positive MOSFET gate-source voltage (V)','gatePositiveVoltageMax')
+   }else{
+    compare('CM-MOSFET-005',-gateVoltage,rating('gateNegativeVoltageMagnitudeMax'),
+     'Negative MOSFET gate-source voltage magnitude (V)','gateNegativeVoltageMagnitudeMax')
+   }
+  }
   if (profile.onResistanceOhms?.condition && profile.onResistanceOhms.condition === operating.onResistanceCondition && number(operating.rmsCurrentA)) loss = operating.rmsCurrentA ** 2 * rating('onResistanceOhms')
   compare('CM-MOSFET-003', loss, rating('powerWatts'), 'MOSFET conduction loss (W)', 'powerWatts')
   {
