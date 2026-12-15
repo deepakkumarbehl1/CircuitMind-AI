@@ -4,7 +4,27 @@ const {inspectElectricalSafety,studioSafetyTopology} = require('./electrical-saf
 const {encodeWorkspace,decodeWorkspace} = require('./engine')
 const {bindDocumentStress} = require('./component-stress')
 const {engineeringBom,safetyBomRequirements} = require('./engineering-bom')
-const {reviewCircuit}=require('./engineering-review')
+const {reviewCircuit,bindSupportingPads}=require('./engineering-review')
+
+test('datasheet support pad binding requires exact part, component value and unambiguous pin identities',()=>{
+ const requirement={kind:'decoupling-capacitor',value:'100 nF',classification:'mandatory'}
+ const evidence={identity:'MCU-42',source:'Fixture PDF',evidence:[
+  {page:1,text:'Part number: MCU-42'},
+  {page:6,text:'Connect a 100 nF decoupling capacitor between pins VCC and GND.'},
+  {page:7,text:'Connect a 10 nF decoupling capacitor between pins REF and GND.'}
+ ]}
+ const component={name:'MCU-42',electricalEvidence:evidence}
+ const pads=[{id:'p1',label:'VCC'},{id:'p2',label:'GND'},{id:'p3',label:'REF'}]
+ const run=(pins=pads)=>bindSupportingPads(component,[requirement],pins)[0]
+ assert.deepEqual(run().requiredPads,['p1','p2'])
+ assert.equal(run().padPairSource,'Fixture PDF · p. 6')
+ assert.equal(run([...pads,{id:'p4',label:'GND'}]).requiredPads,undefined)
+ evidence.evidence.push({page:8,text:'Connect a 100 nF decoupling capacitor between pins REF and GND.'})
+ assert.equal(run().requiredPads,undefined)
+ evidence.evidence.pop()
+ evidence.evidence[0].text='Part number: MCU-43'
+ assert.equal(run().requiredPads,undefined)
+})
 
 test('dependency audit preserves per-instance requirements and verifies wired supporting terminals',()=>{
  const need={id:'decouple',kind:'decoupling-capacitor',classification:'mandatory',scope:'external',

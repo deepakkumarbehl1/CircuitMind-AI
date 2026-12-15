@@ -26,7 +26,7 @@ function auditStudioCircuit(circuit,index,result=verifyCircuit(project,index,cir
    result.issues.push(['Unknown','CircuitGuard topology checks are unavailable for this circuit.'])
   }
  }
- result.supporting=typeof reviewCircuit==='function'?reviewCircuit(circuit,4,topology):[]
+ result.supporting=typeof reviewCircuit==='function'?reviewCircuit(circuit,4,topology,undefined,component=>Parts.model(component).pads):[]
  return result
 }
 const currentAudit=()=>{
@@ -163,7 +163,8 @@ function renderStressInspector(load){
   const role=field(form,'Documented supporting component role','text',load.supportingRole?.kind)
   const roleValue=field(form,'Documented supporting component value','text',load.supportingRole?.rating)
   const roleSource=field(form,'Source and page for the supporting role','text',load.supportingRole?.source)
-  const requirements=load.supportingRequirements||load.electricalEvidence?.supportingRequirements||[]
+  const availableRequirements=load.supportingRequirements||load.electricalEvidence?.supportingRequirements||[]
+  const requirements=typeof bindSupportingPads==='function'?bindSupportingPads(load,availableRequirements,pads):availableRequirements
   const mappings=requirements.map(requirement=>{
    const group=document.createElement('fieldset'), legend=document.createElement('legend')
    legend.textContent=requirement.kind+' required connections'
