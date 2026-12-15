@@ -5,6 +5,20 @@ const {encodeWorkspace,decodeWorkspace} = require('./engine')
 const {bindDocumentStress} = require('./component-stress')
 const {engineeringBom,safetyBomRequirements} = require('./engineering-bom')
 
+test('wired pin assignments check unsupported functions, simultaneous mux use and boot sensitivity',()=>{
+ const capabilities={source:'Variant fixture',allowed:['gpio-in','adc'],bootSensitive:true}
+ const controller={stressRatings:{pinCapabilities:{P:capabilities}},stressOperating:{pinFunctions:{P:['gpio-in','adc','pwm']}}}
+ const circuit={loads:[{}],...controller}
+ const wires=[[{i:-1,pad:'P'},{i:0,pad:'signal'}]]
+ const audit=()=>inspectElectricalSafety(studioSafetyTopology(circuit,wires,()=>({kind:'gpio'}))).findings
+ assert.deepEqual(audit().map(f=>f.rule),['CM-MUX-001','CM-MUX-002','CM-MUX-003'])
+ controller.stressOperating.pinFunctions.P=['gpio-in','adc']
+ capabilities.concurrent=[['gpio-in','adc']]
+ assert.deepEqual(audit().map(f=>f.rule),['CM-MUX-003'])
+ capabilities.conflict=true
+ assert.deepEqual(audit().map(f=>[f.rule,f.severity]),[['CM-MUX-001','Unknown']])
+})
+
 test('unpowered receiver uses only the documented power-off limit on its wired net',()=>{
  const source={stressOperating:{terminalVoltages:{out:{volts:3.3,reference:'return'}}}}
  const receiver={stressRatings:{inputLimits:{in:rating(3.3)},pinLimits:{in:{unpoweredMaximum:rating(0.3)}}},

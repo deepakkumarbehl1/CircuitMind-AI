@@ -175,8 +175,12 @@ function renderStressInspector(load){
     unpoweredMaximum:'Maximum input voltage while receiver is unpowered (V)'})){
     controls[key]=field(group,label,'number',profile.pinLimits?.[pad.id]?.[key]?.value)
    }
+   const capabilities=profile.pinCapabilities?.[pad.id]
    return [pad.id,controls,option(group,'Operating logic state',[['high','High'],['low','Low']],
-    operating.terminalVoltages?.[pad.id]?.logicState)]
+    operating.terminalVoltages?.[pad.id]?.logicState),
+    field(group,'Active functions in this scenario (comma separated)','text',operating.pinFunctions?.[pad.id]?.join(', ')),
+    field(group,'Documented supported functions (comma separated)','text',capabilities?.allowed?.join(', ')),
+    option(group,'Documented boot sensitivity',[['yes','Boot-sensitive']],capabilities?.bootSensitive?'yes':'')]
   })
   const conditions={}
   for(const key of [...(stressOperatingFields[kind.value]||[]),'ambientC','totalDissipationW','thermalCondition','onResistanceCondition']){
@@ -195,7 +199,21 @@ function renderStressInspector(load){
   form.onsubmit=event=>{
    event.preventDefault()
    const next={kind:kind.value,pins:[first.value,second.value],polarized:polarized.value==='yes',
-    inputLimits:Object.create(null),pinLimits:Object.create(null)}
+    inputLimits:Object.create(null),pinLimits:Object.create(null),pinCapabilities:Object.create(null)}
+   const splitFunctions=control=>[...new Set(control.value.split(',').map(mode=>mode.trim().toLowerCase()).filter(Boolean))]
+   const pinFunctions=Object.create(null)
+   for(const [pad,,,requested,allowed,boot] of pinChecks){
+    const active=splitFunctions(requested), supported=splitFunctions(allowed)
+    if(active.length)pinFunctions[pad]=active
+    if(!supported.length&&!boot.value)continue
+    const previous=profile.pinCapabilities?.[pad]
+    const bootSensitive=boot.value==='yes'
+    if(previous && JSON.stringify(previous.allowed)===JSON.stringify(supported)&&previous.bootSensitive===bootSensitive){
+     next.pinCapabilities[pad]=previous
+    }else if(value(source)){
+     next.pinCapabilities[pad]={allowed:supported,bootSensitive,source:value(source)}
+    }else{message.textContent='Enter a documented source and page for pin capabilities.';return}
+   }
    for(const [pad,controls] of pinChecks)for(const [key,control] of Object.entries(controls)){
     const volts=value(control)
     if(volts===undefined)continue
@@ -232,7 +250,7 @@ function renderStressInspector(load){
     else if(value(source))next[key]={value:measured,source:value(source),condition}
     else{message.textContent='Enter a source and page for each new or changed documented rating.';return}
    }
-   const scenario={reference:value(reference),charging:charging.value==='yes',powerState:powerState.value,
+   const scenario={reference:value(reference),charging:charging.value==='yes',powerState:powerState.value,pinFunctions,
     protectionStatus:protectionStatus.value,terminalVoltages:Object.create(null)}
    for(const [key,input] of Object.entries(conditions))scenario[key]=value(input)
    for(const [pad,input] of voltages){
@@ -246,7 +264,8 @@ function renderStressInspector(load){
     scenario.terminalVoltages[pad].logicState=control.value
    }
    remember()
-   load.stressRatings=kind.value||Object.keys(next.inputLimits).length||Object.keys(next.pinLimits).length?next:undefined
+   load.stressRatings=kind.value||Object.keys(next.inputLimits).length||Object.keys(next.pinLimits).length||
+    Object.keys(next.pinCapabilities).length?next:undefined
    load.stressOperating=scenario
    edit()
   }

@@ -36,6 +36,9 @@ function studioSafetyTopology(circuit, edges, resolvePad) {
    return {component:'instance:' + endpoint.i,pin:endpoint.pad,
     role:resolvePad(endpoint).kind==='ground'?'ground':'unknown',
     powerState:part?.stressOperating?.powerState,
+    reserved:resolvePad(endpoint).locked===true,
+    activeFunctions:part?.stressOperating?.pinFunctions?.[endpoint.pad],
+    pinCapabilities:part?.stressRatings?.pinCapabilities?.[endpoint.pad],
     inputLimit:part?.stressRatings?.inputLimits?.[endpoint.pad],
     pinLimits:part?.stressRatings?.pinLimits?.[endpoint.pad]}
   })
@@ -70,6 +73,26 @@ function inspectElectricalSafety(circuit={}){
  for (const load of loads) componentStressCheck(load, nets, add, loads)
  for (const net of nets) for(const terminal of net.terminals||[]) {
   const limits=terminal.pinLimits||{}
+  const capabilities=terminal.pinCapabilities
+  const active=Array.isArray(terminal.activeFunctions)?[...new Set(terminal.activeFunctions)]:[]
+  if(terminal.reserved)add('CM-GPIO-001','Critical','A documented reserved terminal is connected.',{affected:[terminal.component],terminals:[terminal]})
+  if(active.length){
+   const extra={affected:[terminal.component],terminals:[terminal],source:capabilities?.source}
+   if(!capabilities?.source||capabilities.conflict||!Array.isArray(capabilities.allowed)){
+    add('CM-MUX-001','Unknown','Active pin functions need documented variant capabilities.',{...extra,verification:'unknown'})
+   }else{
+    if(active.some(mode=>!capabilities.allowed.includes(mode))){
+     add('CM-MUX-001','Critical','An active pin function is outside documented capabilities.',extra)
+    }
+    const concurrent=Array.isArray(capabilities.concurrent)?capabilities.concurrent:[]
+    if(active.length>1&&!concurrent.some(group=>Array.isArray(group)&&active.every(mode=>group.includes(mode)))){
+     add('CM-MUX-002','Review','Multiple functions share one terminal without documented concurrent support.',extra)
+    }
+    if(capabilities.bootSensitive===true){
+     add('CM-MUX-003','Review','A boot-sensitive pin is assigned. Verify the external state during reset.',extra)
+    }
+   }
+  }
   const verify=(rule,field,passes,label,actual=net.actualVoltage)=>{
    if(!field)return
    const extra={affected:[terminal.component],terminals:[terminal],source:field.source}
