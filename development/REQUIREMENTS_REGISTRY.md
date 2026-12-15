@@ -189,3 +189,4 @@ CM-DS10 | [10. Development roadmap](../specifications/DISCOVERY_REQUEST.md#L147)
 CM-VIS01 | Owner request for Cirkit-style workspace, extension 63 | P0 | M1 | In progress | studio.js, components.js, physical.test.js
 CM-VIS02 | [Visual and electrical correction](../specifications/VISUAL_ELECTRICAL_CORRECTION.md) repeated on Dec 14, [execution reset](../specifications/EXECUTION_RESET.md) | P0 | VIS01 | In progress | Replace duplicate preview, preserve offline editing, verify on loopback
 CM-EI01 | Universal electrical specification extraction and validation | P0 | dd970f3 | Implemented locally; external retrieval/browser acceptance pending | datasheet-engine.js, electrical-bridge.js, enrichment.js, development/ELECTRICAL_INTELLIGENCE_ACCEPTANCE.md
+CM-SAFETY-AUDIT | Electrical safety/compatibility completion audit from f292af9 | P0 | f292af9 | Matrix recorded; partial requirements remain explicitly open | development/ELECTRICAL_SAFETY_ACCEPTANCE_MATRIX.md
