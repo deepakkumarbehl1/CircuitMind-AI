@@ -157,6 +157,7 @@ function renderStressInspector(load){
   const soaRatingCondition=kind.value==='mosfet'?field(form,'Documented SOA conditions (temperature, single or repetitive pulse)','text',profile.soaCurrentMaxA?.condition):null
   const clearingRatingCondition=kind.value==='fuse'?field(form,'Documented fuse clearing test conditions','text',profile.clearingTimeMaxS?.condition):null
   const withstandRatingCondition=kind.value==='fuse'?field(form,'Documented downstream withstand test conditions','text',profile.downstreamWithstandTimeS?.condition):null
+  const pathSource=kind.value==='fuse'?field(form,'Source for the fuse’s documented series current path','text',profile.pathSource):null
   const driverRatingCondition=kind.value==='motor-driver'?field(form,'Documented driver test conditions (cooling and pulse duty)','text',
    profile.peakCurrentMaxA?.condition||profile.continuousCurrentMaxA?.condition):null
   const reference=field(form,'Common voltage reference identifier','text',operating.reference)
@@ -214,6 +215,10 @@ function renderStressInspector(load){
    event.preventDefault()
    const next={kind:kind.value,pins:[first.value,second.value],polarized:polarized.value==='yes',
     inputLimits:Object.create(null),pinLimits:Object.create(null),pinCapabilities:Object.create(null)}
+   if(pathSource&&value(pathSource)){
+    next.pathSource=value(pathSource)
+    next.pathConflict=profile.pathSource===next.pathSource&&profile.pathConflict===true
+   }
    const splitFunctions=text=>[...new Set(text.split(',').map(mode=>mode.trim().toLowerCase()).filter(Boolean))]
    const pinFunctions=Object.create(null), pinFrequencyHz=Object.create(null)
    const balanceTaps=Object.create(null)

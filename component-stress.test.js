@@ -5,6 +5,29 @@ const {encodeWorkspace,decodeWorkspace} = require('./engine')
 const {bindDocumentStress} = require('./component-stress')
 const {engineeringBom,safetyBomRequirements} = require('./engineering-bom')
 
+test('charging audit follows a documented series fuse without assuming unknown or ambiguous paths',()=>{
+ const pack={kind:'battery',pins:['p','n'],chemistry:rating('fixture'),chargeMethod:rating('fixture'),seriesCells:rating(2),
+  chargeVoltageMax:rating(8),chargeCurrentMaxA:rating(1)}
+ const charger={...pack,kind:'charger',chargeCurrentMaxA:rating(1.1)}
+ const fuse={kind:'fuse',pins:['a','b'],pathSource:'Series fuse fixture'}
+ const circuit={loads:[{stressRatings:pack,stressOperating:{charging:true}},{stressRatings:charger},{stressRatings:fuse}]}
+ const wire=(i,pad,j,other)=>[{i,pad},{i:j,pad:other}]
+ const wires=[wire(0,'p',2,'a'),wire(2,'b',1,'p'),wire(0,'n',1,'n')]
+ const audit=()=>inspectElectricalSafety(studioSafetyTopology(circuit,wires,()=>({kind:'passive'}))).findings
+ const current=()=>audit().find(f=>f.rule==='CM-CHARGE-003')
+ assert.equal(current().severity,'Critical')
+ fuse.pathConflict=true
+ assert.equal(current().severity,'Unknown')
+ fuse.pathConflict=false
+ circuit.loads.push({stressRatings:charger})
+ wires.push(wire(2,'b',3,'p'),wire(0,'n',3,'n'))
+ assert.equal(current().severity,'Unknown')
+ circuit.loads.pop()
+ wires.splice(3)
+ circuit.loads[1].stressRatings={...charger,pins:['n','p']}
+ assert.equal(audit().find(f=>f.rule==='CM-CHARGE-004').severity,'Critical')
+})
+
 test('PWM timer audit finds conflicting rates only within the same controller timer',()=>{
  const control={
   stressOperating:{pinFunctions:{a:['pwm'],b:['pwm']},pinFrequencyHz:{a:1000,b:2000}},
