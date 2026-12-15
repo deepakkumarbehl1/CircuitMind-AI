@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 const fs = require('fs');
 const path = require('path');
+const {spawnSync} = require('node:child_process');
 const root = path.resolve(__dirname, '..');
 const data = JSON.parse(fs.readFileSync(path.join(root, 'development', 'ACCEPTANCE_GATES.json'), 'utf8'));
 const allowed = new Set(data.statuses || []);
@@ -15,3 +16,8 @@ for (const gate of data.gates) {
 }
 for (const p of ['AGENTS.md','development/ACTIVE_GOAL.md','development/TASK_QUEUE.md','development/REQUIREMENTS_REGISTRY.md','development/EXTERNAL_BLOCKERS.md']) if (!fs.existsSync(path.join(root, p))) throw new Error(`missing canonical record: ${p}`);
 console.log(`acceptance gates valid: ${data.gates.length} gates, ${ids.size} unique IDs`);
+const stress = spawnSync(process.execPath, ['--test', 'component-stress.test.js'], {
+  cwd: root, stdio: 'inherit', timeout: 30000
+});
+if (stress.error) throw stress.error;
+if (stress.status !== 0) process.exitCode = 1;

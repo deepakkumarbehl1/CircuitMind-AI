@@ -19,3 +19,17 @@ Audited from checkpoint `f292af9`; external network/browser blockers are exclude
 | Coverage/profile discrepancy | Corrected measurement | `tools/enrichment-inventory.cjs` now reports reference profiles separately | 2,316 physical records; 5 reference profiles; 0 bulk enriched profiles |
 
 The 122-test regression suite passes at the audited checkpoint. Missing/partial rows are not represented as completed.
+
+## Component stress follow-up
+
+| Requirement | Status | Implementation and focused evidence | Integration / remaining work |
+|---|---|---|---|
+| Resistor power and tolerance | Partial | `component-stress.js`, `inspectComponentStress`; equality, overload, conflict and missing voltage fixtures | Shared CircuitGuard entry point consumes explicit stress inputs. Studio still needs a source-backed profile and operating-input binding. |
+| Capacitor voltage and polarity | Partial | CM-CAPACITOR-001/002; boundary and reverse polarity fixtures | Requires common-reference terminal voltage evidence. Transient and ripple checks remain open. |
+| Diode current and reverse voltage | Partial | CM-DIODE-001/002; equality and overload fixtures | Requires documented forward-current operating input and reverse terminal voltage. |
+| MOSFET voltage, current, loss and SOA | Partial | CM-MOSFET-001–004; conduction overload fixture | SOA remains unknown without a documented envelope and transient operating point. |
+| Thermal | Partial | CM-THERMAL-001; over-temperature and mismatched mounting fixtures | Steady-state only. Total MOSFET dissipation is an explicit operating input. |
+| Correction isolation | Partial | `component-stress.test.js` verifies independent physical net and finding survive removal of a short | Automated correction, undo and persistence need an end-to-end isolation fixture. |
+| Fuse, motor startup/stall, charging architecture | Open | Existing battery protection check unchanged | Needs explicit protection-path and charger/pack topology plus documented operating scenarios. |
+
+Power-tree acceptance handoff: provide common-reference voltage bounds for each operating state, branch current bounds for startup/stall/charging, fault current at protection devices, and explicit unknowns for unsolved rails. Time-current clearing, pulse SOA, charger/pack matching and thermal models still need dedicated checks even after those operating values are available.

@@ -1,0 +1,53 @@
+const test = require('node:test')
+const assert = require('node:assert/strict')
+const {inspectElectricalSafety} = require('./electrical-safety')
+
+const rating = value => ({value, source:'Synthetic regression fixture'})
+function inspect(profile, voltage, operating = {}) {
+ const load = {id:'part', stressRatings:{pins:['a','b'], ...profile},
+  stressOperating:{reference:'return', ...operating}}
+ const nets = ['a','b'].map((pin, index) => ({
+  actualVoltage:index ? 0 : voltage, reference:'return', terminals:[{component:'part', pin}]
+ }))
+ return inspectElectricalSafety({loads:[load], nets}).findings
+}
+
+test('resistor stress uses minimum resistance, accepts equality and retains unknown conflicts', () => {
+ const profile = {kind:'resistor', resistanceOhms:rating(100), toleranceFraction:rating(0.2), powerWatts:rating(0.2)}
+ assert.deepEqual(inspect(profile, 4), [])
+ assert.equal(inspect(profile, 4.01)[0].severity, 'Critical')
+ assert.equal(inspect({...profile, resistanceOhms:{...rating(100), conflict:true}}, 4)[0].severity, 'Unknown')
+ assert.equal(inspect(profile, undefined)[0].severity, 'Unknown')
+})
+
+test('capacitor and diode check voltage across their own physical terminals', () => {
+ const cap = {kind:'capacitor', voltageMax:rating(5), polarized:true}
+ assert.deepEqual(inspect(cap, 5), [])
+ assert.equal(inspect(cap, -6).length, 2)
+ const diode = {kind:'diode', forwardCurrentMaxA:rating(1), reverseVoltageMax:rating(20)}
+ assert.deepEqual(inspect(diode, -20, {forwardCurrentA:1}), [])
+ assert.equal(inspect(diode, -21, {forwardCurrentA:1.1}).filter(item => item.severity === 'Critical').length, 2)
+})
+
+test('MOSFET conduction and thermal checks require matching documented conditions', () => {
+ const profile = {kind:'mosfet', drainVoltageMax:rating(30), drainCurrentMaxA:rating(5),
+  onResistanceOhms:{...rating(0.1), condition:'10 V gate'}, powerWatts:rating(1),
+  thermalResistanceCPerW:{...rating(20), condition:'test board'}, junctionMaximumC:rating(100)}
+ const operating = {drainCurrentA:4, rmsCurrentA:4, onResistanceCondition:'10 V gate',
+  ambientC:60, totalDissipationW:3, thermalCondition:'test board'}
+ const findings = inspect(profile, 10, operating)
+ assert.equal(findings.find(item => item.rule === 'CM-MOSFET-003').severity, 'Critical')
+ assert.equal(findings.find(item => item.rule === 'CM-THERMAL-001').severity, 'Critical')
+ assert.equal(inspect(profile, 10, {...operating, thermalCondition:'different board'})
+  .find(item => item.rule === 'CM-THERMAL-001').severity, 'Unknown')
+})
+
+test('removing one short preserves an independent driven-output finding and wire', () => {
+ const short = {terminals:[{component:'supply', role:'power-source'}, {component:'ground', role:'ground'}]}
+ const conflict = {terminals:[{component:'out-a', role:'output'}, {component:'out-b', role:'output'}]}
+ const before = {nets:[short, conflict]}
+ const after = {nets:before.nets.filter(net => net !== short)}
+ assert.equal(inspectElectricalSafety(before).findings.some(f => f.rule === 'CM-POWER-002'), true)
+ assert.deepEqual(inspectElectricalSafety(after).findings.map(f => f.rule), ['CM-SIGNAL-001'])
+ assert.equal(after.nets[0], before.nets[1])
+})
