@@ -87,7 +87,7 @@ function auditStudioCircuit(circuit,index,result=verifyCircuit(project,index,cir
   try{
    topology=studioSafetyTopology(circuit,Parts.edges(circuit),endpoint=>Parts.ref(circuit,endpoint)?.pad)
    result.safety=inspectElectricalSafety(topology)
-   result.issues.push(...result.safety.findings.map(f=>[f.severity,f.message]))
+   result.issues.push(...result.safety.findings.map(f=>[f.severity,f.message,f]))
   }catch(error){
    console.error('CircuitGuard topology audit failed',error)
    result.issues.push(['Unknown','CircuitGuard topology checks are unavailable for this circuit.'])
@@ -531,7 +531,7 @@ function draw(){
  try{if(!storageOK)throw Error();localStorage.cmWorkspace=encodeWorkspace(workspace);$('status').textContent='● Saved locally'}catch{$('status').textContent='Session only'}
  const {issues,total,checks,safety,supporting:dependencyFindings}=currentAudit()
  const findingRecords=[...(safety?.findings||[]),...dependencyFindings]
- for(const finding of dependencyFindings)issues.push([finding.severity||'Review',(finding.component||'Component')+': '+finding.reason+' Add or verify '+finding.kind+'.'])
+ for(const finding of dependencyFindings)issues.push([finding.severity||'Review',(finding.component||'Component')+': '+finding.reason+' Add or verify '+finding.kind+'.',finding])
  $('reviewNote').textContent=''
  $('checks').replaceChildren()
  for(const check of checks)reviewLine('checks',check.item+' · '+check.status,check.detail)
@@ -544,8 +544,8 @@ function draw(){
  $('findings').replaceChildren()
  const locateFinding=finding=>{const terminal=finding?.terminals?.[0];const match=String(terminal?.component||'').match(/instance:(\d+)/);if(match){idx=Number(match[1]);edit()}if(terminal?.pin){const node=$('map')?.querySelector('[data-node="'+(match?Number(match[1]):0)+'"][data-pad="'+terminal.pin+'"]');node?.focus();node?.scrollIntoView?.({block:'center',inline:'center'})}else $('map')?.scrollIntoView({block:'center'})}
  const seenIssues=new Set()
- for(const [type,msg] of issues){const el=document.createElement('div'),p=document.createElement('p');const key=type+'|'+msg;if(seenIssues.has(key))continue;seenIssues.add(key)
-  el.className='issue '+type;el.innerHTML='<strong>'+type+'</strong>';p.textContent=msg;el.append(p);const record=findingRecords.find(f=>f.severity===type&&((f.message||'').includes(msg.split(': ').pop())||String(f.reason||'').includes(msg.split(': ').pop())));if(record){const meta=document.createElement('small');meta.textContent=(record.rule||record.kind||'CircuitGuard')+' · '+(record.classification||record.verification||'deterministic')+(record.source?' · '+record.source:'');el.append(meta);const detail=(label,value)=>{if(value==null||value==='')return;const line=document.createElement('small');line.textContent=label+': '+(typeof value==='object'?JSON.stringify(value):value);el.append(line)};detail('Consequence',record.consequence);detail('Recommended solution',record.recommendation||record.correction);detail('Calculation',record.calculation);if(record.terminals?.length||record.affected?.length){const locate=document.createElement('button');locate.type='button';locate.className='finding-locate';locate.textContent='Locate on canvas';locate.onclick=()=>locateFinding(record);el.append(locate)}}$('findings').append(el)
+ for(const [type,msg,entry] of issues){const el=document.createElement('div'),p=document.createElement('p');const record=entry||findingRecords.find(f=>f.severity===type&&((f.message||'').includes(msg.split(': ').pop())||String(f.reason||'').includes(msg.split(': ').pop())));const key=record?.id||JSON.stringify([type,msg,record?.rule,record?.affected,record?.terminals]);if(seenIssues.has(key))continue;seenIssues.add(key)
+  el.className='issue '+type;el.innerHTML='<strong>'+type+'</strong>';p.textContent=msg;el.append(p);if(record){const meta=document.createElement('small');meta.textContent=(record.rule||record.kind||'CircuitGuard')+' · '+(record.classification||record.verification||'deterministic')+(record.source?' · '+record.source:'');el.append(meta);const detail=(label,value)=>{if(value==null||value==='')return;const line=document.createElement('small');line.textContent=label+': '+(typeof value==='object'?JSON.stringify(value):value);el.append(line)};detail('Consequence',record.consequence);detail('Recommended solution',record.recommendation||record.correction);detail('Calculation',record.calculation);if(record.terminals?.length||record.affected?.length){const locate=document.createElement('button');locate.type='button';locate.className='finding-locate';locate.textContent='Locate on canvas';locate.onclick=()=>locateFinding(record);el.append(locate)}}$('findings').append(el)
  }
  if(!issues.length)$('findings').textContent='No conflicts found in modeled signals.'
  $('power').textContent=(Number.isFinite(total)?+total.toFixed(3):'?')+' mA listed / '+(Number.isFinite(d.budget)?d.budget:'?')+' mA available'
