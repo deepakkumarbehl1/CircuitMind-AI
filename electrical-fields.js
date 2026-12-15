@@ -1,0 +1,9 @@
+// Additional table-label extraction kept separate from the core parser for safe reuse.
+function enrichAdditionalFields(profile,text,source){
+ const fields=profile.fields||{},add=(key,re,extra={})=>{const m=String(text||'').match(re);if(m&&!fields[key])fields[key]={value:m[1].trim().slice(0,240),source,confidence:'deterministic-text-match',...extra}}
+ add('pinFunctions',/(?:pin\s+(?:description|function|configuration)|pinout)[^\n:]{0,80}[: ]+([^\n]+)/i)
+ add('protection',/(?:protection|protected\s+against|short[- ]circuit|over[- ]temperature)[^\n:]{0,80}[: ]+([^\n]+)/i)
+ add('gpioCurrentLimit',/(?:GPIO|I\/O|output)\s+(?:pin\s+)?(?:current|drive)[^\n:]{0,80}[: ]+([^\n]+)/i)
+ return profile
+}
+if(typeof module!=='undefined')module.exports={enrichAdditionalFields}
