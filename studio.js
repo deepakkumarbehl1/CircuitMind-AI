@@ -1,4 +1,4 @@
-if(!window.setElectricalInspectorLoad){const s=document.createElement('script');s.src='enrichment.js';document.head.append(s);const v=document.createElement('script');v.src='electrical-validation-ui.js';document.head.append(v)}
+if(!window.setElectricalInspectorLoad){const s=document.createElement('script');s.src='enrichment.js';document.head.append(s);const v=document.createElement('script');v.src='electrical-validation-ui.js';document.head.append(v);const d=document.createElement('script');d.src='supporting-requirements-ui.js';document.head.append(d)}
 const $=id=>document.getElementById(id)
 let workspace=initialWorkspace(),storageOK=true
 try{

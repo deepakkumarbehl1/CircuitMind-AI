@@ -4,6 +4,6 @@ function enrichAdditionalFields(profile,text,source){
  add('pinFunctions',/(?:pin\s+(?:description|function|configuration)|pinout)[^\n:]{0,80}[: ]+([^\n]+)/i)
  add('protection',/(?:protection|protected\s+against|short[- ]circuit|over[- ]temperature)[^\n:]{0,80}[: ]+([^\n]+)/i)
  add('gpioCurrentLimit',/(?:GPIO|I\/O|output)\s+(?:pin\s+)?(?:current|drive)[^\n:]{0,80}[: ]+([^\n]+)/i)
- return profile
+ profile.supportingRequirements=require('./supporting-requirements').extractSupportingRequirements(text,source,null,profile.identity);return profile
 }
 if(typeof module!=='undefined')module.exports={enrichAdditionalFields}
