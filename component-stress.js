@@ -12,6 +12,7 @@ const stressFields = {
  charger:['chemistry','chargeMethod','seriesCells','chargeVoltageMin','chargeVoltageMax','chargeCurrentMaxA']
 }
 const stressOperatingFields = {
+ resistor:['resistorRmsCurrentA','resistorPowerCondition'],
  capacitor:['positiveExcursionV','negativeExcursionV'],
  diode:['forwardCurrentA'],
  mosfet:['drainCurrentA','rmsCurrentA','pulseDrainVoltage','pulseDrainCurrentA','pulseDurationS','soaCondition'],
@@ -325,8 +326,15 @@ function inspectComponentStress(load, nets, add, loads = []) {
   const ohms = rating('resistanceOhms')
   const tolerance = rating('toleranceFraction')
   const minimum = ohms * (1 - tolerance)
-  loss = minimum > 0 ? voltage ** 2 / minimum : undefined
-  compare('CM-RESISTOR-001', loss, rating('powerWatts'), 'Worst-case resistor dissipation (W)', 'powerWatts')
+  const maximum = ohms * (1 + tolerance)
+  const dcLoss = minimum > 0 ? voltage ** 2 / minimum : NaN
+  const rmsLoss = minimum > 0 && number(operating.resistorRmsCurrentA)
+   ? operating.resistorRmsCurrentA ** 2 * maximum : NaN
+  const losses = [dcLoss,rmsLoss].filter(number)
+  loss = losses.length ? Math.max(...losses) : undefined
+  const condition = profile.powerWatts?.condition
+  const limit = !condition || condition === operating.resistorPowerCondition ? rating('powerWatts') : undefined
+  compare('CM-RESISTOR-001', loss, limit, 'Worst-case resistor dissipation (W)', 'powerWatts')
   break
  }
  case 'capacitor': {

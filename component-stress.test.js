@@ -5,6 +5,18 @@ const {encodeWorkspace,decodeWorkspace} = require('./engine')
 const {bindDocumentStress} = require('./component-stress')
 const {engineeringBom,safetyBomRequirements} = require('./engineering-bom')
 
+test('resistor current-driven heating uses maximum resistance and documented rating conditions',()=>{
+ const profile={kind:'resistor',resistanceOhms:rating(80),toleranceFraction:rating(0.25),
+  powerWatts:{...rating(1.5625),condition:'fixture mounting'}}
+ const run=(current,condition='fixture mounting',voltage=undefined)=>inspect(profile,voltage,
+  {resistorRmsCurrentA:current,resistorPowerCondition:condition})
+ assert.deepEqual(run(0.125),[])
+ assert.equal(run(0.126)[0].severity,'Critical')
+ assert.equal(run(0.126,'different mounting')[0].severity,'Unknown')
+ assert.equal(run(undefined)[0].severity,'Unknown')
+ assert.equal(run(0.1,'fixture mounting',10)[0].severity,'Critical')
+})
+
 test('charging traces only documented closed protection switches and detects an alternate bypass',()=>{
  const pack={kind:'battery',pins:['p','n'],chargeCurrentMaxA:rating(1)}
  const charger={kind:'charger',pins:['p','n'],chargeCurrentMaxA:rating(1.1)}
