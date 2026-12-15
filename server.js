@@ -77,7 +77,7 @@ if(!['/session','/login','/register','/logout','/compile','/compile-project','/q
     generated=require('./firmware').generateSketch(circuit,links)
     if(!generated.target||!generated.code||generated.code!==code)throw Error()
    }catch{return send(400,{error:'Only unchanged generated sketches can be built locally.'})}
-   return send(200,await compile(generated))
+   return send(200,await compile({...generated,dependencies:generated.libraries||[]}))
   }catch{return send(500,{error:'Build unavailable. Check the local Arduino CLI and project directory.'})}
  }
  if(req.url==='/compile-project'){

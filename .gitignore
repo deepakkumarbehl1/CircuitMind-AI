@@ -1,6 +1,7 @@
 .env*
 node_modules/
 .arduino/
+.arduino-data/
 .build/
 .review/
 .private/

@@ -41,4 +41,8 @@ The latest reconstructed frontend is served by the intended `CircuitMind-AI/serv
 
 This is handler-routed browser evidence, not a claim that direct localhost socket navigation is available in the current environment. The limitation and exact PowerShell acceptance commands remain in `development/MANUAL_BROWSER_ACCEPTANCE.md`.
 
+## Firmware manual installation and compilation evidence (2026-12-15)
+
+The owner manually installed/verified the Arduino CLI AVR toolchain and supplied successful generated-firmware output: 924 bytes (2%) flash usage and 9 bytes (0%) dynamic memory usage for the Arduino Uno limits of 32256 and 2048 bytes. This is preserved as a human contribution in [`HUMAN_CONTRIBUTIONS.md`](HUMAN_CONTRIBUTIONS.md). It proves a successful manual compilation only; it does not prove physical hardware verification. The repository application compiler was separately exercised after the report and still failed at `avr-g++.exe` with Windows `Illegal System DLL Relocation`, so no application-interface success is claimed until that discrepancy is resolved.
+
 Release integrity was checked from a detached minimal fresh worktree at commit `311e31b`: the tracked runtime files were checked out without historical or untracked files, `server.js` returned HTTP 200 for `/` with a 19,753-byte HTML response, and all nine required runtime/evidence paths were present. The untracked XL6009 drawing and prior wiring JSON remain preserved outside the checkpoint because their attribution/runtime necessity is not established.
