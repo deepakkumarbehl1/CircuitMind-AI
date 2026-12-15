@@ -102,7 +102,22 @@ function edit(){
 }
 // Explicit approval boundary for physical corrections. Callers must provide a
 // conditional plan with documented source/target/ground terminals.
-window.approveVoltageDividerCorrection=plan=>{if(!plan||plan.approved!==true)return {status:'approval-required'};remember();const result=window.CircuitMindCorrections.applyCorrection(d,plan,Parts);idx=result.inserted[0];edit();fit();return {status:'applied',result}}
+window.approveVoltageDividerCorrection=plan=>{
+ if(!plan||plan.approved!==true)return {status:'approval-required'}
+ const previous=snapshot()
+ let result
+ try {
+  result=window.CircuitMindCorrections.applyCorrection(d,plan,Parts)
+ } catch(error) {
+  $('correctionValues').textContent=error.message
+  return {status:'rejected'}
+ }
+ remember(previous)
+ idx=result.inserted[0]
+ edit()
+ fit()
+ return {status:'applied',result}
+}
 function draw(){
  $('apply').hidden=true;$('proposal').textContent='';version++;dashboard();$('reply').textContent=''
  project.circuits[project.current]=d
