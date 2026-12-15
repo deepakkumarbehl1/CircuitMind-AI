@@ -1,4 +1,5 @@
 const $=id=>document.getElementById(id)
+if(!window.CircuitMindSimulation){const script=document.createElement('script');script.src='simulation.js';document.head.append(script)}
 let workspace=initialWorkspace(),storageOK=true
 try{
  if(localStorage.cmWorkspace){
@@ -13,6 +14,9 @@ try{
  else if(localStorage.cmStudy)workspace=initialWorkspace(JSON.parse(localStorage.cmStudy,(k,v)=>v==='unknown'?NaN:v))
 }catch{storageOK=false}
 let project=workspace.projects[workspace.active],d=project.circuits[project.current],idx=0,version=0
+let simulationSession=null
+function setupSimulation(){const api=window.CircuitMindSimulation;if(!api||!$('simulationStart'))return;const status=$('simulationStatus'),readings=$('simulationReadings');const show=()=>{const state=simulationSession?.getState();status.textContent=state?state.status:'Idle';readings.textContent=state?.result?.ok?JSON.stringify(state.result.analysis==='transient'?state.result.state:state.result,null,2):(state?.result?.error||'')};$('simulationStart').onclick=()=>{simulationSession=api.createSimulationSession(d,Parts);simulationSession.configure({analysis:$('simulationAnalysis').value});simulationSession.start();show()};$('simulationPause').onclick=()=>{simulationSession?.pause();show()};$('simulationResume').onclick=()=>{simulationSession?.resume();show()};$('simulationStop').onclick=()=>{simulationSession?.stop();show()};$('simulationReset').onclick=()=>{simulationSession?.reset();show()};$('instrumentRead').onclick=()=>{const result=simulationSession?.getState().result;if(!result){status.textContent='Start a simulation before reading.';return}const kind=$('instrumentKind').value,config={node:$('instrumentNode').value,branch:$('instrumentBranch').value};if($('instrumentRange').value)config.range=Number($('instrumentRange').value);try{readings.textContent=JSON.stringify(api.measure(result,api.createInstrument(kind,config)),null,2)}catch(error){readings.textContent=error.message}}}
+window.addEventListener('load',()=>setTimeout(setupSimulation,0))
 const applyElectricalEvidence=window.CircuitMindElectricalBridge?.applyElectricalEvidence||(()=>{})
 function auditStudioCircuit(circuit,index,result=verifyCircuit(project,index,circuit)){
  let topology
