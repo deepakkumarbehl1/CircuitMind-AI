@@ -31,7 +31,7 @@ async function main(){
  assert.equal(await page.locator('#componentRail').count(),1)
  assert.equal(await page.locator('#inspectorRail').count(),1)
  assert.equal(await page.locator('#instrumentDrawer').count(),1)
- await page.getByRole('button',{name:'Build'}).click()
+ await page.getByRole('button',{name:'Architect'}).click()
  const queries=['resistor','resistor','capacitor','HC-SR04','XL6009','battery','DRV8833','ESP32-S3']
  const selected=[]
  async function placeQuery(query){
@@ -81,7 +81,7 @@ async function main(){
  assert.equal(afterRedo.loads[5].angle,90)
  await page.reload({waitUntil:'domcontentloaded'})
  await page.waitForFunction(()=>document.documentElement.dataset.startup==='ready')
- await page.getByRole('button',{name:'Build'}).click()
+ await page.getByRole('button',{name:'Architect'}).click()
  await page.waitForFunction(count=>document.querySelectorAll('#map [data-part]').length===count,afterRedo.loads.length+1)
  const reopened=await page.evaluate(()=>JSON.parse(localStorage.cmWorkspace).projects[0].circuits[0])
  assert.equal(reopened.loads.length,afterRedo.loads.length)

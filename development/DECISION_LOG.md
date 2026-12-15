@@ -5,3 +5,5 @@
 2026-12-15 — Preserve component visibility and interaction under asset failure. Source-backed physical artwork remains authoritative; a clearly labelled fallback silhouette plus a generic transparent body hit target prevents invisible or immovable records without altering documented terminal coordinates.
 
 2026-12-15 — Use a bounded grid for repeated default physical placement. Drag-and-drop coordinates remain user-controlled, while click placement avoids a tall single column that makes multi-component circuits unreadable after Fit.
+
+2026-12-15 — Enforce the native `[hidden]` contract globally in the IDE stylesheet. Workspace routes must remove inactive views from layout; otherwise a hidden Learn view can push the active Architect canvas below the viewport even though the route state is correct.
