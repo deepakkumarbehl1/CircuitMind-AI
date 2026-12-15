@@ -1,3 +1,39 @@
+const AppearanceManager=(()=>{
+ const themes={
+  'Midnight Black':['#090b0f','#11151b','#151b23','#77e6d2','#dbe7ee','#26313b'],
+  'Graphite Dark':['#17191c','#22262b','#2c3238','#9bd2c4','#eef2f4','#414950'],
+  'Arctic White':['#f2f6f8','#ffffff','#e8eef2','#087f74','#172027','#b8c5cc'],
+  'Ocean Blue':['#071827','#0c2538','#12344c','#5ed6e8','#e6f7ff','#2c6680'],
+  'Slate Grey':['#20262d','#2b333b','#36414b','#a8c7dc','#edf2f4','#596976'],
+  'Deep Purple':['#171022','#211735','#2d2145','#c6a7ff','#f3edff','#574476'],
+  'Forest Green':['#0d1b16','#14281f','#1d382a','#8dd7a6','#e8f7ec','#416e52'],
+  'Engineering Blueprint':['#06233a','#0a3150','#104365','#65d5ff','#effaff','#286183'],
+  'Solarized Light':['#fdf6e3','#eee8d5','#e3dcc8','#268bd2','#586e75','#93a1a1'],
+  'Solarized Dark':['#002b36','#073642','#0b4050','#2aa198','#eee8d5','#285866'],
+  'Warm Sepia':['#f4ead7','#fff7e9','#eadcc5','#9a5f2e','#3b2a1d','#c5ad8c'],
+  'High Contrast':['#000000','#050505','#111111','#00ffff','#ffffff','#ffffff']
+ }
+ const keys=['app','sidebar','canvas','accent','text','line'], defaults={theme:'Graphite Dark',pattern:'square',spacing:24,opacity:.55,thickness:1,visible:true,colors:{}}
+ const colorNames={app:'Application background',canvas:'Canvas background',sidebar:'Sidebar background',accent:'Accent color',grid:'Grid color',wire:'Wire color',terminal:'Terminal highlight',text:'Text color'}
+ let state
+ const read=()=>{try{return JSON.parse(localStorage.cmAppearance||'null')||{}}catch{return {}}}
+ const save=()=>{try{localStorage.cmAppearance=JSON.stringify(state)}catch{}}
+ const setVar=(k,v)=>document.documentElement.style.setProperty('--'+k,v)
+ const luminance=hex=>{const m=String(hex).match(/^#([0-9a-f]{6})$/i);if(!m)return .5;const c=[0,2,4].map(i=>parseInt(m[1].slice(i,i+2),16)/255).map(v=>v<=.03928?v/12.92:((v+.055)/1.055)**2.4);return .2126*c[0]+.7152*c[1]+.0722*c[2]}
+ const contrast=()=>{const ratio=(Math.max(luminance(state.colors.text),luminance(state.colors.app))+.05)/(Math.min(luminance(state.colors.text),luminance(state.colors.app))+.05);const n=document.getElementById('contrastNotice');if(n)n.textContent=ratio<4.5?'Readability warning: text contrast is below WCAG AA for normal text.':'Contrast check: readable text and controls.';document.body.dataset.contrast=ratio<4.5?'warning':'ok'}
+ const apply=()=>{const p=themes[state.theme]||themes['Graphite Dark'];const c=Object.assign({app:p[0],sidebar:p[1],canvas:p[2],accent:p[3],text:p[4],line:p[5],grid:p[5],wire:p[3],terminal:p[3]},state.colors);state.colors=c;setVar('bg',c.app);setVar('surface',c.sidebar);setVar('surface-2',c.canvas);setVar('surface-3',c.line);setVar('line',c.line);setVar('line-strong',c.accent);setVar('text',c.text);setVar('accent',c.accent);setVar('canvas-bg',c.canvas);setVar('grid-color',c.grid);setVar('grid-opacity',state.opacity);setVar('grid-size',state.spacing+'px');setVar('grid-thickness',state.thickness+'px');setVar('wire-color',c.wire);setVar('terminal-color',c.terminal);document.body.dataset.canvasPattern=state.pattern;document.body.dataset.gridVisible=state.visible?'true':'false';document.body.dataset.theme=state.theme;contrast();save();const preview=document.getElementById('appearancePreview');if(preview)preview.style.background=c.accent}
+ const rgbToHex=s=>{const m=s.match(/rgba?\(([^)]+)\)/i);if(!m)return null;const a=m[1].split(',').slice(0,3).map(Number);return '#'+a.map(v=>Math.max(0,Math.min(255,v)).toString(16).padStart(2,'0')).join('')}
+ const hslToHex=s=>{const m=s.match(/hsla?\(([-\d.]+)[, ]+([-\d.]+)%[, ]+([-\d.]+)%/i);if(!m)return null;let h=(Number(m[1])%360+360)%360/360,ss=Number(m[2])/100,l=Number(m[3])/100,c=(1-Math.abs(2*l-1))*ss,x=c*(1-Math.abs(h*6%2-1)),q=h<1/6?[c,x,0]:h<2/6?[x,c,0]:h<3/6?[0,c,x]:h<4/6?[0,x,c]:h<5/6?[x,0,c]:[c,0,x],m0=l-c/2;return '#'+q.map(v=>Math.round((v+m0)*255).toString(16).padStart(2,'0')).join('')}
+ const normalize=v=>/^#[0-9a-f]{6}$/i.test(v)?v:(rgbToHex(v)||hslToHex(v)||null)
+ function init(){const dialog=document.getElementById('appearanceDialog'),select=document.getElementById('appearanceTheme');if(!dialog||!select)return;state=Object.assign({},defaults,read());state.colors=Object.assign({},read().colors||{});select.replaceChildren(...Object.keys(themes).map(n=>new Option(n,n)));select.value=state.theme;const sw=document.getElementById('themeSwatches');sw.replaceChildren(...Object.entries(themes).map(([name,p])=>{const b=document.createElement('button');b.type='button';b.className='theme-swatch';b.dataset.theme=name;b.innerHTML='<span style="background:'+p[0]+';border-color:'+p[5]+'"><i style="background:'+p[3]+'"></i></span><small>'+name+'</small>';b.onclick=()=>{state.theme=name;state.colors={};select.value=name;apply();render()};return b}));
+  const colors=document.getElementById('appearanceColors');colors.replaceChildren(...Object.entries(colorNames).map(([key,label])=>{const row=document.createElement('label');row.className='color-row';row.innerHTML='<span>'+label+'</span><input type=color data-color="'+key+'"><input type=text data-format="hex" placeholder="#rrggbb" aria-label="'+label+' HEX"><input type=text data-format="rgb" placeholder="rgb(...)" aria-label="'+label+' RGB"><input type=text data-format="hsl" placeholder="hsl(...)" aria-label="'+label+' HSL">';return row}));
+  function render(){apply();document.querySelectorAll('[data-color]').forEach(i=>{const k=i.dataset.color;i.value=normalize(state.colors[k])||'#000000';i.oninput=()=>{state.colors[k]=i.value;apply();renderValues()}});renderValues();document.getElementById('canvasPattern').value=state.pattern;document.getElementById('gridSpacing').value=state.spacing;document.getElementById('gridOpacity').value=state.opacity;document.getElementById('gridThickness').value=state.thickness;document.getElementById('gridVisible').checked=state.visible}
+  function renderValues(){document.querySelectorAll('[data-color]').forEach(i=>{const k=i.dataset.color;const v=normalize(state.colors[k])||'#000000';i.value=v;const row=i.parentElement;row.querySelector('[data-format=hex]').value=v;row.querySelector('[data-format=rgb]').value='rgb('+parseInt(v.slice(1,3),16)+', '+parseInt(v.slice(3,5),16)+', '+parseInt(v.slice(5),16)+')';row.querySelector('[data-format=hsl]').value='hsl(0, 0%, '+Math.round((parseInt(v.slice(1,3),16)*.299+parseInt(v.slice(3,5),16)*.587+parseInt(v.slice(5),16)*.114)/255*100)+'%)'})}
+  colors.addEventListener('change',e=>{if(!e.target.dataset.format)return;const v=normalize(e.target.value);if(v){state.colors[e.target.closest('.color-row').querySelector('[data-color]').dataset.color]=v;apply();renderValues()}else e.target.setCustomValidity('Use HEX, RGB or HSL color syntax.')})
+  document.getElementById('themeToggle').onclick=()=>dialog.showModal();select.onchange=()=>{state.theme=select.value;state.colors={};render()};['canvasPattern','gridSpacing','gridOpacity','gridThickness','gridVisible'].forEach(id=>document.getElementById(id).oninput=e=>{const k={canvasPattern:'pattern',gridSpacing:'spacing',gridOpacity:'opacity',gridThickness:'thickness',gridVisible:'visible'}[id];state[k]=id==='gridVisible'?e.target.checked:id==='canvasPattern'?e.target.value:Number(e.target.value);apply()});document.getElementById('systemTheme').onclick=()=>{state.theme=matchMedia('(prefers-color-scheme:light)').matches?'Arctic White':'Midnight Black';state.colors={};select.value=state.theme;render()};document.getElementById('resetAppearance').onclick=()=>{state=JSON.parse(JSON.stringify(defaults));select.value=state.theme;render()};render()}
+ return {init,apply}
+})()
+AppearanceManager.init()
 function constructIdeShell(){
  const main=document.querySelector('main');if(!main||document.getElementById('ideFrame'))return
  const frame=document.createElement('div');frame.id='ideFrame';frame.className='ide-frame'
@@ -21,7 +57,7 @@ function constructIdeShell(){
 }
 constructIdeShell()
 const $=id=>document.getElementById(id)
-function setupShellControls(){const main=document.querySelector('main'),theme=$('themeToggle'),inspector=$('toggleInspector'),size=$('panelSize');if(!main||!theme)return;const saved=localStorage.cmTheme==='light';if(saved)document.body.classList.add('theme-light');theme.setAttribute('aria-pressed',String(saved));theme.textContent=saved?'Dark theme':'Light theme';theme.onclick=()=>{const light=!document.body.classList.contains('theme-light');document.body.classList.toggle('theme-light',light);theme.setAttribute('aria-pressed',String(light));theme.textContent=light?'Dark theme':'Light theme';try{localStorage.cmTheme=light?'light':'dark'}catch{}};inspector.onclick=()=>{const collapsed=main.dataset.inspector==='collapsed';main.dataset.inspector=collapsed?'open':'collapsed';inspector.setAttribute('aria-pressed',String(!collapsed))};size.oninput=()=>main.style.setProperty('--inspector-width',size.value+'px')}
+function setupShellControls(){const main=document.querySelector('main'),inspector=$('toggleInspector'),size=$('panelSize');if(!main||!inspector)return;inspector.onclick=()=>{const collapsed=main.dataset.inspector==='collapsed';main.dataset.inspector=collapsed?'open':'collapsed';inspector.setAttribute('aria-pressed',String(!collapsed))};if(size)size.oninput=()=>main.style.setProperty('--inspector-width',size.value+'px')}
 window.addEventListener('load',()=>setTimeout(setupShellControls,0))
 if(!window.CircuitMindAcademy){const script=document.createElement('script');script.src='academy.js';document.head.append(script)}
 if(!window.CircuitMindMentorUI){const script=document.createElement('script');script.src='mentor-ui.js';document.head.append(script)}
@@ -546,7 +582,7 @@ $('ask').onclick=async()=>{
 const icons={Overview:'M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z',Studio:'M5 5h14v14H5z M9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3M19 9h3m-3 6h3M9 9h6v6H9z',Power:'M14 2L4 14h7l-1 8 10-12h-7z',Tutor:'M12 2Q12 12 22 12Q12 12 12 22Q12 12 2 12Q12 12 12 2Z',Issues:'M12 3L2 21h20z M12 9v5m0 2v1',Pins:'M3 6h18M3 12h18M3 18h18M7 3v6m9 0v6m-7 0v6',Learn:'M4 5h16v14H4z M8 3v4m8-4v4m-8 7h8m-8 3h5',Architect:'M4 4h6v6H4z M14 14h6v6h-6z M10 7h4v10h-4z',Build:'M3 7h18v13H3z M7 7V4h10v3',Simulate:'M4 4h16v16H4z M7 15l3-4 2 2 4-6',Code:'M8 6L3 12l5 6m8-12 5 6-5 6m-3-16-4 20',Review:'M5 4h14v16H5z M8 8h8m-8 4h8m-8 4h5'}
 const icon=k=>'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="'+icons[k]+'"/></svg>'
 icons.Firmware='M8 6L2 12L8 18M16 6L22 12L16 18M14 3L10 21'
-const workspaceRoutes={Learn:'Overview',Architect:'Studio',Build:'Studio',Simulate:'Studio',Code:'Firmware',Review:'Overview'}
+const workspaceRoutes={Learn:'Overview',Architect:'Studio',Build:'Power',Simulate:'Studio',Code:'Firmware',Review:'Overview'}
 const pages=Object.keys(workspaceRoutes)
 $('nav').innerHTML='<strong>⌘</strong>'+pages.map(k=>'<button aria-label="'+k+'" data-go="'+k+'">'+icon(k)+'<span>'+k+'</span></button>').join('')
 function go(k){
