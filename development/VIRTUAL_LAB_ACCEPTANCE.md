@@ -17,6 +17,6 @@ node --test simulation.test.js virtual-lab.test.js startup.test.js
 node tools/browser-virtual-lab.cjs
 ```
 
-The focused suite covers independent reference circuits, polarity, range handling, safe and unsafe current/resistance configurations, an RC frequency-response reference, oscilloscope statistics, generator changes, current limiting and unsupported diagnostics. Handler-routed Chromium evidence is written to `browser-virtual-lab.json`; direct localhost socket acceptance remains in the external blocker backlog. No hardware measurement or unsupported nonlinear model is claimed.
+The focused suite covers independent reference circuits, polarity, range handling, safe and unsafe current/resistance configurations, an RC frequency-response reference, oscilloscope statistics, generator changes, current limiting and unsupported diagnostics. Handler-routed Chromium evidence is written to `browser-virtual-lab.json`, with a captured Simulate workspace screenshot at `.review/visual/virtual-lab-1366.png`; direct localhost socket acceptance remains in the external blocker backlog. No hardware measurement or unsupported nonlinear model is claimed.
 
 The implementation was developed in the isolated `codex/virtual-lab` worktree from the latest committed `main` (`15ba104`) and does not modify firmware-generation code.

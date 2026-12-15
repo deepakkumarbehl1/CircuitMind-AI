@@ -1,5 +1,11 @@
 # Active Goal
 
+## Virtual laboratory integration checkpoint (2026-12-16)
+
+- Integrated the laboratory implementation from `36231cf` onto current main as `d2b7bd3` without restoring or deleting newer firmware, Academy, Architect, canvas, Mentor or Advisor work.
+- Main-branch verification: 273 regression tests passed; 24 acceptance gates validated with 41 passing checks; handler-routed virtual-lab Chromium acceptance passed with no page errors or failed requests.
+- The integrated browser evidence includes `.review/visual/virtual-lab-1366.png` and `browser-virtual-lab.json`. Direct localhost socket navigation and physical hardware measurement remain separately unclaimed limitations.
+
 ## Virtual laboratory checkpoint (2026-12-15)
 
 - The isolated `codex/virtual-lab` worktree is based on committed main `15ba104`; firmware-generation files were left untouched.
