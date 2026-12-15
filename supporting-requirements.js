@@ -10,7 +10,15 @@ const REQUIREMENT_PATTERNS=[
  ['flyback-diode',/(?:flyback|free[- ]wheel|inductive).{0,60}(?:diode)/i,'mandatory'],
  ['level-translator',/(?:level[- ]shifter|level[- ]translator|translate).{0,80}(?:required|recommended|needed)/i,'conditional'],
  ['crystal-load-capacitor',/(?:crystal|XTAL).{0,80}(?:load capacitor|capacitor).{0,50}(\d+(?:\.\d+)?\s*(?:pF|nF))/i,'conditional'],
- ['termination-resistor',/(?:termination|terminating).{0,60}(?:resistor).{0,50}(\d+(?:\.\d+)?\s*(?:Ω|ohm))/i,'conditional']
+ ['termination-resistor',/(?:termination|terminating).{0,60}(?:resistor).{0,50}(\d+(?:\.\d+)?\s*(?:Ω|ohm))/i,'conditional'],
+ ['inductor',/(?:use|requires?|select).{0,50}(?:inductor|choke).{0,60}(\d+(?:\.\d+)?\s*(?:uH|µH|mH))|((?:\d+(?:\.\d+)?\s*(?:uH|µH|mH))).{0,40}(?:inductor|choke)/i,'mandatory'],
+ ['schottky-diode',/(?:Schottky|rectifier|flyback).{0,50}diode/i,'conditional'],
+ ['gate-resistor',/(?:gate|series).{0,50}resistor.{0,50}(\d+(?:\.\d+)?\s*(?:Ω|ohm|kΩ))|((?:\d+(?:\.\d+)?\s*(?:Ω|ohm|kΩ))).{0,40}(?:gate|series).{0,20}resistor/i,'conditional'],
+ ['reset-circuit',/(?:reset|nRESET|NRST).{0,70}(?:pull[- ]up|capacitor|circuit)/i,'conditional'],
+ ['enable-circuit',/(?:enable|shutdown|EN pin).{0,70}(?:pull[- ]up|pull[- ]down|circuit)/i,'conditional'],
+ ['esd-protection',/(?:ESD|electrostatic).{0,60}(?:protection|TVS|diode)/i,'recommended'],
+ ['battery-protection',/(?:battery|cell).{0,60}(?:protection|over[- ]charge|over[- ]discharge)/i,'mandatory'],
+ ['voltage-regulator',/(?:external|separate).{0,50}(?:voltage regulator|LDO|regulator)/i,'conditional']
 ]
 function extractSupportingRequirements(text,source='unknown',page=null,variant='unknown'){
  const input=String(text||''),requirements=[]
