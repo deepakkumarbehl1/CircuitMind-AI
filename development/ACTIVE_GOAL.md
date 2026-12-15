@@ -95,6 +95,8 @@ Current Goal: transform CircuitMind AI into a professional beginner-friendly int
 - Generated firmware output: 1592/32256 bytes flash and 192/2048 bytes SRAM, leaving 1856 bytes.
 - This proves application acceptance-harness compilation and approved correction flow, not physical hardware operation. The earlier Codex-specific native loader failure remains separately recorded and is not retried.
 
+- The installed package inventory now confirms `esp32:esp32 4.0.0` and `rp2040:rp2040 6.5.0`. Generated ESP32-S3 and RP2040 sketches reached `xtensa-esp32s3-elf-g++.exe` and `arm-none-eabi-g++.exe` respectively, but both were blocked by the same Codex native executable-loading limitation; no repeated retry is planned. ESP32-P4 and RP2350 remain representative-family acceptance items.
+
 ## Current checkpoint evidence (2026-12-15)
 
 - `node tools/registry-audit.cjs --json`: 4,412 available/imported/search-indexed definitions; 0 rejected; 4,412 valid graphics, terminal mappings and placement-eligible records; 3,019 unique variants; 2,414 unique physical artworks; 89,078 documented terminals; 0 source-backed electrical profiles (explicitly unknown, not inferred).
