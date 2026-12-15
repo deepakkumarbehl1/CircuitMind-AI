@@ -38,6 +38,7 @@ function studioSafetyTopology(circuit, edges, resolvePad) {
     powerState:part?.stressOperating?.powerState,
     reserved:resolvePad(endpoint).locked===true,
     activeFunctions:part?.stressOperating?.pinFunctions?.[endpoint.pad],
+    frequencyHz:part?.stressOperating?.pinFrequencyHz?.[endpoint.pad],
     pinCapabilities:part?.stressRatings?.pinCapabilities?.[endpoint.pad],
     inputLimit:part?.stressRatings?.inputLimits?.[endpoint.pad],
     pinLimits:part?.stressRatings?.pinLimits?.[endpoint.pad]}
@@ -77,6 +78,17 @@ function inspectWiredInterfaces(nets,add){
    return match?[{terminal,line:match[1],direction:match[2]}]:[]
   })
   const extra={terminals,affected:[...new Set(terminals.map(t=>t.component))]}
+  const clocks=spi.filter(pin=>pin.line==='sck'&&pin.direction==='out')
+  for(const pin of spi.filter(pin=>pin.line==='sck'&&pin.direction==='in')){
+   const limit=pin.terminal.pinLimits?.spiClockMaximumHz
+   const actual=clocks.length===1?clocks[0].terminal.frequencyHz:undefined
+   if(!limit?.source||limit.conflict||!Number.isFinite(limit.value)||limit.value<=0||
+      !Number.isFinite(actual)||actual<=0){
+    add('CM-SPI-006','Unknown','SPI clock frequency requires a declared clock rate and documented receiver limit.',{...extra,verification:'unknown'})
+   }else if(actual>limit.value){
+    add('CM-SPI-006','Critical','The SPI clock exceeds a wired receiver’s documented frequency limit.',{...extra,source:limit.source})
+   }
+  }
   const tx=uart.filter(({mode})=>mode==='uart-tx').length
   const rx=uart.length-tx
   if(tx>1)add('CM-UART-002','Critical','Multiple declared UART transmitters share this wire net.',extra)
@@ -134,6 +146,19 @@ function inspectElectricalSafety(circuit={}){
     if(capabilities.bootSensitive===true){
      add('CM-MUX-003','Review','A boot-sensitive pin is assigned. Verify the external state during reset.',extra)
     }
+   }
+  }
+  const knownUnsupportedPwm=capabilities?.source&&!capabilities.conflict&&
+   Array.isArray(capabilities.allowed)&&!capabilities.allowed.includes('pwm')
+  if(active.includes('pwm')&&!knownUnsupportedPwm){
+   const maximum=limits.pwmMaximumHz, frequency=terminal.frequencyHz
+   if(!maximum?.source||maximum.conflict||!Number.isFinite(maximum.value)||maximum.value<=0||
+      !Number.isFinite(frequency)||frequency<=0){
+    add('CM-PWM-001','Unknown','Hardware PWM frequency requires a documented pin limit and a declared operating frequency.',
+     {affected:[terminal.component],terminals:[terminal],verification:'unknown'})
+   }else if(frequency>maximum.value){
+    add('CM-PWM-001','Critical','Hardware PWM frequency exceeds the documented pin limit.',
+     {affected:[terminal.component],terminals:[terminal],source:maximum.source})
    }
   }
   const verify=(rule,field,passes,label,actual=net.actualVoltage)=>{

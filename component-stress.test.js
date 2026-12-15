@@ -5,6 +5,25 @@ const {encodeWorkspace,decodeWorkspace} = require('./engine')
 const {bindDocumentStress} = require('./component-stress')
 const {engineeringBom,safetyBomRequirements} = require('./engineering-bom')
 
+test('SPI clock and PWM frequency checks require documented limits and match boundary rates',()=>{
+ const make=(mode,pinLimits={})=>({
+  stressOperating:{pinFunctions:{p:[mode]},pinFrequencyHz:{p:1000}},
+  stressRatings:{pinCapabilities:{p:{source:'Fixture',allowed:[mode]}},pinLimits:{p:pinLimits}}
+ })
+ const clock=make('spi-sck-out'), receiver=make('spi-sck-in',{spiClockMaximumHz:rating(1000)})
+ const pwm=make('pwm',{pwmMaximumHz:rating(1000)})
+ const circuit={loads:[clock,receiver,pwm,{}]}
+ const wires=[[{i:0,pad:'p'},{i:1,pad:'p'}],[{i:2,pad:'p'},{i:3,pad:'p'}]]
+ const audit=()=>inspectElectricalSafety(studioSafetyTopology(circuit,wires,()=>({kind:'gpio'}))).findings
+ assert.deepEqual(audit(),[])
+ clock.stressOperating.pinFrequencyHz.p=1001
+ pwm.stressOperating.pinFrequencyHz.p=1001
+ assert.deepEqual(audit().map(f=>[f.rule,f.severity]),[['CM-SPI-006','Critical'],['CM-PWM-001','Critical']])
+ receiver.stressRatings.pinLimits.p.spiClockMaximumHz.conflict=true
+ delete pwm.stressOperating.pinFrequencyHz.p
+ assert.deepEqual(audit().map(f=>f.severity),['Unknown','Unknown'])
+})
+
 test('declared wired UART and SPI roles catch TX contention and missing or crossed chip-select',()=>{
  const parts=['uart-tx','uart-tx','spi-cs-in','spi-sck-out'].map(role=>({
   stressOperating:{pinFunctions:{p:[role]}},

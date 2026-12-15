@@ -175,7 +175,8 @@ function renderStressInspector(load){
    const controls={}
    for(const [key,label] of Object.entries({adcMinimum:'ADC minimum (V)',adcMaximum:'ADC maximum (V)',
     logicHighMinimum:'Logic-high minimum (V)',logicLowMaximum:'Logic-low maximum (V)',
-    unpoweredMaximum:'Maximum input voltage while receiver is unpowered (V)'})){
+    unpoweredMaximum:'Maximum input voltage while receiver is unpowered (V)',
+    spiClockMaximumHz:'Maximum SPI clock input (Hz)',pwmMaximumHz:'Maximum hardware PWM frequency (Hz)'})){
     controls[key]=field(group,label,'number',profile.pinLimits?.[pad.id]?.[key]?.value)
    }
    const capabilities=profile.pinCapabilities?.[pad.id]
@@ -183,7 +184,8 @@ function renderStressInspector(load){
     operating.terminalVoltages?.[pad.id]?.logicState),
     field(group,'Active functions in this scenario (comma separated)','text',operating.pinFunctions?.[pad.id]?.join(', ')),
     field(group,'Documented supported functions (comma separated)','text',capabilities?.allowed?.join(', ')),
-    option(group,'Documented boot sensitivity',[['yes','Boot-sensitive']],capabilities?.bootSensitive?'yes':'')]
+    option(group,'Documented boot sensitivity',[['yes','Boot-sensitive']],capabilities?.bootSensitive?'yes':''),
+    field(group,'Operating output frequency (Hz)','number',operating.pinFrequencyHz?.[pad.id])]
   })
   const conditions={}
   for(const key of [...(stressOperatingFields[kind.value]||[]),'ambientC','totalDissipationW','thermalCondition','onResistanceCondition']){
@@ -204,8 +206,13 @@ function renderStressInspector(load){
    const next={kind:kind.value,pins:[first.value,second.value],polarized:polarized.value==='yes',
     inputLimits:Object.create(null),pinLimits:Object.create(null),pinCapabilities:Object.create(null)}
    const splitFunctions=control=>[...new Set(control.value.split(',').map(mode=>mode.trim().toLowerCase()).filter(Boolean))]
-   const pinFunctions=Object.create(null)
-   for(const [pad,,,requested,allowed,boot] of pinChecks){
+   const pinFunctions=Object.create(null), pinFrequencyHz=Object.create(null)
+   for(const [pad,,,requested,allowed,boot,frequency] of pinChecks){
+    const hz=value(frequency)
+    if(hz!==undefined){
+     if(!(hz>0)){message.textContent='Operating frequency must be positive.';return}
+     pinFrequencyHz[pad]=hz
+    }
     const active=splitFunctions(requested), supported=splitFunctions(allowed)
     if(active.length)pinFunctions[pad]=active
     if(!supported.length&&!boot.value)continue
@@ -253,7 +260,7 @@ function renderStressInspector(load){
     else if(value(source))next[key]={value:measured,source:value(source),condition}
     else{message.textContent='Enter a source and page for each new or changed documented rating.';return}
    }
-   const scenario={reference:value(reference),charging:charging.value==='yes',powerState:powerState.value,pinFunctions,
+   const scenario={reference:value(reference),charging:charging.value==='yes',powerState:powerState.value,pinFunctions,pinFrequencyHz,
     protectionStatus:protectionStatus.value,terminalVoltages:Object.create(null)}
    for(const [key,input] of Object.entries(conditions))scenario[key]=value(input)
    for(const [pad,input] of voltages){
