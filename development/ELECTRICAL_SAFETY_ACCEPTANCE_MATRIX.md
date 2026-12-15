@@ -30,6 +30,10 @@ The 122-test regression suite passes at the audited checkpoint. Missing/partial 
 | MOSFET voltage, current, loss and SOA | Partial | CM-MOSFET-001–004; conduction overload fixture | SOA remains unknown without a documented envelope and transient operating point. |
 | Thermal | Partial | CM-THERMAL-001; over-temperature and mismatched mounting fixtures | Steady-state only. Total MOSFET dissipation is an explicit operating input. |
 | Correction isolation | Partial | `component-stress.test.js` verifies independent physical net and finding survive removal of a short | Automated correction, undo and persistence need an end-to-end isolation fixture. |
-| Fuse, motor startup/stall, charging architecture | Open | Existing battery protection check unchanged | Needs explicit protection-path and charger/pack topology plus documented operating scenarios. |
+| Fuse ratings | Partial | CM-FUSE-001–003 in `inspectComponentStress`; boundary, exceeded interrupt rating and unknown fixtures | Requires explicit operating bounds. Series protection coverage, downstream withstand and clearing time remain open. |
+| Motor startup and stall | Partial | CM-MOTOR-001–003; two-terminal driver matching, peak-duration boundary, stall overload, disconnected driver fixtures | Requires explicit load scenarios and a directly connected driver. Driver supply, thermal and repetitive pulses remain open. |
+| Battery charging architecture | Partial | CM-CHARGE-001–003; directly connected charger, chemistry, charge method, cell count and output ceilings | Charging must be explicitly declared. Indirect charging paths, balancing and charge-control behavior remain open. |
+
+Local verification: `node tools/verify-acceptance-gates.cjs` passed seven behavior tests and five record gates. `node --test` passed 130 tests. Studio evidence binding and external acceptance remain open.
 
 Power-tree acceptance handoff: provide common-reference voltage bounds for each operating state, branch current bounds for startup/stall/charging, fault current at protection devices, and explicit unknowns for unsolved rails. Time-current clearing, pulse SOA, charger/pack matching and thermal models still need dedicated checks even after those operating values are available.

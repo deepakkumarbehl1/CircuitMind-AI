@@ -1,12 +1,12 @@
 // Operating conditions are circuit inputs, never inferred from component ratings.
-function inspectComponentStress(load, nets, add) {
+function inspectComponentStress(load, nets, add, loads = []) {
  const profile = load.stressRatings
  if (!profile) return
  const operating = load.stressOperating || {}
  const affected = [load.id || load.name]
  const number = value => typeof value === 'number' && Number.isFinite(value) && value >= 0
- const rating = key => {
-  const field = profile[key]
+ const rating = (key, record = profile) => {
+  const field = record?.[key]
   return field?.source && !field.conflict && number(field.value) ? field.value : undefined
  }
  const compare = (rule, actual, limit, label, key) => {
@@ -16,16 +16,61 @@ function inspectComponentStress(load, nets, add) {
    add(rule, 'Critical', label + ' exceeds its limit (' + actual + ' > ' + limit + ').', {affected, source:profile[key]?.source})
   }
  }
+ const terminalNet = (part, pin) => {
+  if (!pin || !part.id) return
+  const matching = nets.filter(net => (net.terminals || []).some(t => t.component === part.id && t.pin === pin))
+  if (matching.length === 1) return matching[0]
+ }
+ const connectedPeer = kind => {
+  const positive = terminalNet(load, profile.pins?.[0])
+  const negative = terminalNet(load, profile.pins?.[1])
+  if (!positive || !negative || positive === negative) return
+  const matches = loads.filter(part => part !== load && part.stressRatings?.kind === kind &&
+   terminalNet(part, part.stressRatings.pins?.[0]) === positive &&
+   terminalNet(part, part.stressRatings.pins?.[1]) === negative)
+  if (matches.length === 1) return matches[0].stressRatings
+ }
  const potential = pin => {
-  if (!pin || !load.id) return
-  const matching = nets.filter(net => (net.terminals || []).some(t => t.component === load.id && t.pin === pin))
-  if (matching.length === 1 && Number.isFinite(matching[0].actualVoltage) && operating.reference && matching[0].reference === operating.reference) return matching[0].actualVoltage
+  const net = terminalNet(load, pin)
+  if (Number.isFinite(net?.actualVoltage) && operating.reference && net.reference === operating.reference) return net.actualVoltage
  }
  const first = potential(profile.pins?.[0])
  const second = potential(profile.pins?.[1])
  const voltage = first - second
  let loss
  switch (profile.kind) {
+ case 'fuse':
+  compare('CM-FUSE-001', operating.continuousCurrentA, rating('continuousCurrentMaxA'), 'Continuous fuse current (A)', 'continuousCurrentMaxA')
+  compare('CM-FUSE-002', operating.openCircuitVoltage, rating('voltageMax'), 'Fuse open-circuit voltage (V)', 'voltageMax')
+  compare('CM-FUSE-003', operating.prospectiveFaultCurrentA, rating('interruptCurrentMaxA'), 'Fuse prospective fault current (A)', 'interruptCurrentMaxA')
+  break
+ case 'motor': {
+  const driver = connectedPeer('motor-driver')
+  compare('CM-MOTOR-001', operating.runningCurrentA, rating('continuousCurrentMaxA', driver || {}), 'Motor running current at the connected driver (A)')
+  for (const mode of ['startup', 'stall']) {
+   const duration = operating[mode + 'DurationS']
+   const pulse = rating('peakDurationMaxS', driver || {})
+   const limit = number(duration) && number(pulse) && duration <= pulse
+    ? rating('peakCurrentMaxA', driver || {})
+    : rating('continuousCurrentMaxA', driver || {})
+   compare('CM-MOTOR-' + (mode === 'startup' ? '002' : '003'), operating[mode + 'CurrentA'], limit, 'Motor ' + mode + ' current at the connected driver (A)')
+  }
+  break
+ }
+ case 'battery': {
+  if (operating.charging !== true) break
+  const charger = connectedPeer('charger')
+  const documented = field => field?.source && !field.conflict && typeof field.value === 'string' && field.value.trim()
+  for (const key of ['chemistry', 'chargeMethod', 'seriesCells']) {
+   const pack = key === 'seriesCells' ? rating(key) : documented(profile[key])
+   const output = key === 'seriesCells' ? rating(key, charger || {}) : documented(charger?.[key])
+   if (!pack || !output) add('CM-CHARGE-001','Unknown','Charging compatibility requires verified pack and charger ' + key + '.',{affected,verification:'unknown'})
+   else if (pack !== output) add('CM-CHARGE-001','Critical','Connected charger and battery differ in ' + key + '.',{affected,source:profile[key].source})
+  }
+  compare('CM-CHARGE-002', rating('chargeVoltageMax', charger || {}), rating('chargeVoltageMax'), 'Documented charger output voltage (V)', 'chargeVoltageMax')
+  compare('CM-CHARGE-003', rating('chargeCurrentMaxA', charger || {}), rating('chargeCurrentMaxA'), 'Documented charger output current (A)', 'chargeCurrentMaxA')
+  break
+ }
  case 'resistor': {
   const ohms = rating('resistanceOhms')
   const tolerance = rating('toleranceFraction')

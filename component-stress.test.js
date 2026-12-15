@@ -3,6 +3,42 @@ const assert = require('node:assert/strict')
 const {inspectElectricalSafety} = require('./electrical-safety')
 
 const rating = value => ({value, source:'Synthetic regression fixture'})
+function inspectPair(kind, local, peerKind, peer, operating, connected = true) {
+ const loads = [
+  {id:'load', stressRatings:{kind, pins:['+','-'], ...local}, stressOperating:operating},
+  {id:'peer', stressRatings:{kind:peerKind, pins:['+','-'], ...peer}}
+ ]
+ const nets = ['+','-'].map(pin => ({terminals:[{component:'load',pin},
+  ...(connected ? [{component:'peer',pin}] : [])]}))
+ return inspectElectricalSafety({loads,nets}).findings
+}
+
+test('fuse checks continuous load, opening voltage and interrupt capacity independently', () => {
+ const profile = {kind:'fuse', continuousCurrentMaxA:rating(2), voltageMax:rating(32), interruptCurrentMaxA:rating(100)}
+ const operating = {continuousCurrentA:2,openCircuitVoltage:32,prospectiveFaultCurrentA:100}
+ assert.deepEqual(inspect(profile,0,operating),[])
+ assert.equal(inspect(profile,0,{...operating,prospectiveFaultCurrentA:101})[0].rule,'CM-FUSE-003')
+ assert.equal(inspect(profile,0,{...operating,openCircuitVoltage:undefined})[0].severity,'Unknown')
+})
+
+test('motor compares startup and stall against the wired driver and its pulse duration', () => {
+ const driver = {continuousCurrentMaxA:rating(1),peakCurrentMaxA:rating(2),peakDurationMaxS:rating(0.1)}
+ const operating = {runningCurrentA:1,startupCurrentA:2,startupDurationS:0.1,stallCurrentA:1.5,stallDurationS:0.2}
+ const run = (state, connected = true) => inspectPair('motor',{},'motor-driver',driver,state,connected)
+ assert.deepEqual(run(operating).map(f=>f.rule),['CM-MOTOR-003'])
+ assert.deepEqual(run({...operating,stallCurrentA:1}),[])
+ assert.ok(run(operating,false).every(f=>f.severity==='Unknown'))
+})
+
+test('charging compares verified pack and connected charger fields and retains conflicts', () => {
+ const profile = {chemistry:rating('fixture chemistry'),chargeMethod:rating('fixture method'),seriesCells:rating(2),
+  chargeVoltageMax:rating(8),chargeCurrentMaxA:rating(1)}
+ const run = charger => inspectPair('battery',profile,'charger',charger,{charging:true})
+ assert.deepEqual(run(profile),[])
+ assert.equal(run({...profile,chargeCurrentMaxA:rating(1.1)})[0].rule,'CM-CHARGE-003')
+ assert.equal(run({...profile,seriesCells:rating(3)})[0].severity,'Critical')
+ assert.equal(run({...profile,chemistry:{...profile.chemistry,conflict:true}})[0].severity,'Unknown')
+})
 function inspect(profile, voltage, operating = {}) {
  const load = {id:'part', stressRatings:{pins:['a','b'], ...profile},
   stressOperating:{reference:'return', ...operating}}
