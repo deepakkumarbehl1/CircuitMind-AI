@@ -6,15 +6,16 @@ const { chromium } = require('playwright')
 const createServer = require('../server')
 const { records } = require('./registry-audit.cjs')
 
-function pickRecord() {
+function pickRecords(limit=8) {
   const buckets = new Map()
   for (const entry of records) {
     const row = entry.row, count = Array.isArray(row[9]) ? row[9].length : 0
     if (!count) continue
-    const bucket = count >= 16 ? 'dense' : String(count)
-    if (!buckets.has(bucket)) buckets.set(bucket, { name: String(row[1] || row[5] || row[0]), pads: count })
+    const density = count >= 16 ? 'dense' : count >= 9 ? 'medium' : count >= 3 ? 'small' : 'minimal'
+    const bucket = entry.label+'|'+density
+    if (!buckets.has(bucket)) buckets.set(bucket, { name: String(row[1] || row[5] || row[0]), pads: count, source:entry.label })
   }
-  return [...buckets.values()][0]
+  return [...buckets.values()].slice(0,limit)
 }
 
 async function main() {
@@ -38,8 +39,8 @@ async function main() {
       await route.fulfill(result)
     } catch { await route.abort('connectionfailed').catch(() => {}) }
   })
-  const selected = pickRecord()
-  const diagnostics = { port, selected, startup: null, placed: false, persisted: false, errors }
+  const selected = pickRecords()
+  const diagnostics = { port, selected, startup: null, placed: 0, wired: false, persisted: false, errors }
   try {
     await page.goto('http://cm.test/', { waitUntil: 'domcontentloaded', timeout: 10000 })
     await new Promise(resolve => setTimeout(resolve, 1000))
@@ -47,11 +48,18 @@ async function main() {
     assert.equal(diagnostics.startup.state, 'ready')
     assert.ok(diagnostics.startup.physicalCount >= 2000)
     await page.locator('#library').evaluate(el => { el.open = true })
-    const filter = page.locator('#filter'); await filter.fill(selected.name)
-    const card = page.locator('#parts .hardwareCard').filter({ hasText: selected.name }).first(); assert.equal(await card.count(), 1); await card.click({ force: true })
-    await new Promise(resolve => setTimeout(resolve, 500))
-    diagnostics.placed = await page.evaluate(() => document.querySelectorAll('#map [data-part]').length >= 2)
-    assert.equal(diagnostics.placed, true)
+    const filter = page.locator('#filter')
+    for (const sample of selected.slice(0,3)) {
+      await page.locator('#library').evaluate(el => { el.open = true })
+      await filter.fill(sample.name)
+      const card = page.locator('#parts .hardwareCard').filter({ hasText: sample.name }).first(); assert.equal(await card.count(), 1); await card.click({ force: true })
+      await new Promise(resolve => setTimeout(resolve, 200))
+      diagnostics.placed = await page.evaluate(() => document.querySelectorAll('#map [data-part]').length-1)
+      assert.ok(diagnostics.placed >= 1)
+    }
+    const contacts = page.locator('#map [data-node]')
+    if (await contacts.count() >= 2) { await contacts.nth(0).click({force:true}); await contacts.nth(1).click({force:true}) }
+    diagnostics.wired = await page.evaluate(() => document.querySelectorAll('#map [data-wire]').length >= 1)
     await page.locator('#pick').selectOption({ index: 1 }); await page.locator('#rotatePart').click()
     diagnostics.persisted = await page.evaluate(() => JSON.parse(localStorage.cmWorkspace).projects[0].circuits[0].loads.length >= 1)
     assert.equal(diagnostics.persisted, true)

@@ -616,17 +616,32 @@ function library(){
  const physical=window.CircuitMindPhysicalLibrary
  if(physical){
   const counts=physical.stats||{}
-  if($('size'))$('size').textContent=(counts.searchIndexedDefinitions||0)+' indexed · '+(counts.placementEligibleDefinitions||0)+' placeable'
-  const query=$('filter').value||''
-  physical.search(query).slice(0,120).forEach(p=>{
-   const btn=document.createElement('button');btn.className='hardwareCard';btn.type='button';btn.draggable=true
-   btn.innerHTML='<span><b></b><small></small></span>'
-   btn.querySelector('b').textContent=p.name
-   btn.querySelector('small').textContent=p.pads.length+' documented terminals · '+(p.manufacturer||'Unknown manufacturer')+' · '+p.sourceLibrary
-   btn.ondragstart=e=>e.dataTransfer.setData('application/x-physical',p.id)
-   btn.onclick=()=>{ if(typeof window.chooseHardware==='function')window.chooseHardware(p) }
-   $('parts').append(btn)
-  })
+  if($('size'))$('size').textContent=(counts.searchIndexedDefinitions||0)+' indexed · '+(counts.placementEligibleDefinitions||0)+' placeable · '+(counts.uniquePhysicalArtwork||0)+' artworks'
+  const query=$('filter').value||'', source=$('vendor').value==='built'?'':$('vendor').value
+  let offset=0
+  const renderPhysical=()=>{
+   const batch=physical.search(query,{source,offset,limit:60})
+   batch.forEach(p=>{
+    const btn=document.createElement('button');btn.className='hardwareCard physical-card';btn.type='button';btn.draggable=true
+    const image=p.thumbnail||p.asset
+    btn.innerHTML='<img loading="lazy" decoding="async" alt=""><span><b></b><small></small></span>'
+    const img=btn.querySelector('img');if(image)img.src=image;img.alt=p.name+' physical artwork'
+    btn.querySelector('b').textContent=p.name
+    btn.querySelector('small').textContent=p.pads.length+' terminals · '+(p.manufacturer||'Unknown manufacturer')+' · '+p.sourceName
+    btn.title=p.variant+' · '+p.license
+    btn.ondragstart=e=>e.dataTransfer.setData('application/x-physical',p.id)
+    btn.onclick=()=>{ if(typeof window.chooseHardware==='function')window.chooseHardware(p) }
+    $('parts').append(btn)
+   })
+   offset+=batch.length
+   $('parts').querySelector('.library-more')?.remove()
+   if(batch.length===60){
+    const more=document.createElement('button');more.className='library-more';more.type='button';more.textContent='Load more physical components';more.onclick=()=>{more.remove();renderPhysical()};$('parts').append(more)
+   }
+   const matching=physical.count?physical.count(query,{source}):physical.search(query,{source,offset:0,limit:500}).length
+   if($('partNote'))$('partNote').textContent=(source?source+' · ':'')+(query?matching+' matching · ':'')+'Showing '+Math.min(offset,matching)+' of '+matching+' physical components · thumbnails load on demand'
+  }
+  renderPhysical()
  }
  catalog.forEach((name,i)=>{
  if(!['','built'].includes($('vendor').value)||!matchesPart(name,$('filter').value))return

@@ -9,12 +9,15 @@ const HardwareArt=(()=>{
  const defs='<defs><linearGradient id="steel" x2="1" y2=".3"><stop stop-color="#839399"/><stop offset=".33" stop-color="#f2f3eb"/><stop offset=".7" stop-color="#b1bdc3"/><stop offset="1" stop-color="#78848a"/></linearGradient></defs>'
  const metal='url(#steel)'
  function art(p){
+  // Imported physical artwork already contains the documented body and
+  // markings. Keep it on its own visual layer so the generic renderer does
+  // not add an unrelated card/rectangle or duplicate component label.
+  if(p.asset){
+   return '<image href="'+esc(p.asset)+'" x="0" y="0" width="'+p.w+'" height="'+p.h+'" preserveAspectRatio="xMidYMid meet" pointer-events="none"/>'
+  }
   let body=box(0,0,p.w,p.h,p.type==='board'?'#142d32':p.art==='rtc'?'#165d87':'#4b327d',10)
   const hole=(x,y)=>circle(x,y,10,'#e4ba79')+circle(x,y,7,'#151d2b')
-  if(p.asset){
-   body+=box(3,3,p.w-6,p.h-6,'#132b37',8)
-   body+='<image href="'+String(p.asset).replace(/"/g,'&quot;')+'" x="6" y="6" width="'+(p.w-12)+'" height="'+(p.h-12)+'" preserveAspectRatio="xMidYMid meet"/>'
-  }else if(p.art==='symbol'||p.art==='generic'){
+  if(p.art==='symbol'||p.art==='generic'){
    body+=box(3,3,p.w-6,p.h-6,p.art==='generic'?'#173637':'#213b50',8)
    if(p.art==='generic'){if(p.asset)body+='<image href="'+String(p.asset).replace(/"/g,'&quot;')+'" x="18" y="24" width="'+(p.w-36)+'" height="'+(p.h-48)+'" preserveAspectRatio="xMidYMid meet"/>';else body+=chip(36,55,86,98,12)+txt(78,108,'MCU',16)+box(51,p.h-36,57,38,metal)}
   }else if(p.art==='p4'){

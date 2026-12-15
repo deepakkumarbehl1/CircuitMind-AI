@@ -1,12 +1,14 @@
 # Active Goal
 
-Current Goal: reconcile the physical component ecosystem from source records through registry, search, placement, assets, terminal mappings and project persistence. Browser acceptance is pending in `EXTERNAL_BLOCKERS.md`; electrical-safety and power-tree milestones remain paused.
+Current Goal: reconcile and scale the physical component ecosystem from source records through registry, search, realistic artwork, terminal mappings and project persistence. Browser acceptance is pending in `EXTERNAL_BLOCKERS.md`; electrical-safety and power-tree milestones remain paused.
 
 ## Current checkpoint evidence (2026-12-15)
 
-- `node tools/registry-audit.cjs --json`: 2,316 available/imported/search-indexed definitions; 0 rejected; 2,316 valid graphics, terminal mappings and placement-eligible records; 2,316 unique variants; 0 source-backed electrical profiles (explicitly unknown, not inferred).
-- `node --test`: 162 passed, 0 failed.
-- `node tools/verify-acceptance-gates.cjs`: 7 gates valid; focused safety/startup checks passed.
+- `node tools/registry-audit.cjs --json`: 2,316 available/imported/search-indexed definitions; 0 rejected; 2,316 valid graphics, terminal mappings and placement-eligible records; 2,316 unique variants; 2,005 unique physical artworks; 48,609 documented terminals; 0 source-backed electrical profiles (explicitly unknown, not inferred).
+- Source breakdown: Fritzing core 1,452, Adafruit Fritzing 862, KiCad packages 2. Optional SparkFun, Seeed, Arduino and complete KiCad collections are registered with unresolved revisions and await a supplied archive or permitted network access; they are not counted.
+- `node --test`: 164 passed, 0 failed.
+- Studio now uses the same registry for source-aware search, exact variants, lazy thumbnails, bounded pagination and physical-artwork rendering without fabricated containers or duplicate labels.
+- `node tools/verify-acceptance-gates.cjs`: 8 gates valid; focused safety/startup checks passed.
 - `node tools/browser-registry-smoke.cjs`: preserved bounded harness; browser runner is blocked from the isolated ephemeral port with `EACCES` and is recorded as `BLK-REGISTRY-BROWSER-2026-12-15`.
 
 ## Previous Goal

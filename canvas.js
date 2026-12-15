@@ -148,7 +148,9 @@ function renderCanvas(){
  for(const o of all){
   const {p,i}=o,transform=transformPart(o,p,o.angle)
   bodies+='<g data-part="'+i+'" transform="'+transform+'">'+HardwareArt.art(p)
-  if(p.art==='symbol'||p.art==='generic')bodies+='<text x="'+(p.art==='generic'?85:p.w/2)+'" y="24" font-size="13" text-anchor="middle" fill="#fff">'+HardwareArt.esc(p.name.slice(0,24))+'</text>'
+  // Exact imported artwork owns its printed identity. Generated symbols and
+  // illustrative generic models still receive a readable renderer label.
+  if((p.art==='symbol'||p.art==='generic')&&!p.asset)bodies+='<text x="'+(p.art==='generic'?85:p.w/2)+'" y="24" font-size="13" text-anchor="middle" fill="#fff">'+HardwareArt.esc(p.name.slice(0,24))+'</text>'
   bodies+='</g>'
   contacts+='<g transform="'+transform+'">'
   p.pads.forEach((a,j)=>{

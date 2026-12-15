@@ -21,6 +21,10 @@ label{flex:1;min-width:90px}label input{width:100%;display:block;color:#321a26;f
 #filter{margin-top:12px}
 #parts{display:flex;gap:6px;flex-wrap:wrap;max-height:155px;overflow:auto;margin:10px 0}
 #parts button{cursor:grab}
+.physical-card{display:grid;grid-template-columns:54px minmax(150px,1fr);align-items:center;text-align:left;gap:8px;min-width:245px;max-width:360px}
+.physical-card img{width:54px;height:54px;object-fit:contain;border-radius:8px;background:#211a2a;image-rendering:auto}
+.physical-card b,.physical-card small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.library-more{flex:1 0 100%;border-style:dashed}
 #tools{justify-content:flex-start;gap:6px}
 #minus{margin-left:auto}
 #map{touch-action:none;user-select:none;cursor:grab;background-color:#231b2a}

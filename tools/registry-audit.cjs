@@ -34,6 +34,13 @@ const variants = new Set(records.map(key))
 const duplicateGroups = new Map()
 for (const r of records) duplicateGroups.set(key(r), (duplicateGroups.get(key(r)) || 0) + 1)
 const rejected = records.filter(r => !validTerminals(r)).map(r => ({ id: key(r), reason: 'missing or invalid physical terminal mapping', source: r.file }))
+const sourceDetails = sourceReport.map(item => {
+  const sourceRows = records.filter(r => r.file === item.file)
+  const valid = sourceRows.filter(validTerminals)
+  const graphicRows = sourceRows.filter(validGraphics)
+  const licenses=item.label==='KiCad packages'?['CC BY-SA 4.0 with KiCad exception']:sourceRows.length?['CC BY-SA 3.0']:[]
+  return {...item, imported: sourceRows.length, rejected: sourceRows.length-valid.length, physicalGraphics: graphicRows.length, documentedTerminals: valid.reduce((n,r)=>n+r.row[9].length,0), uniqueVariants:new Set(sourceRows.map(key)).size, licenses}
+})
 const report = {
   generatedAt: new Date().toISOString(),
   sourceDefinitions: records.length,
@@ -49,7 +56,8 @@ const report = {
   uniqueComponentVariants: variants.size,
   duplicateRecords: records.length - variants.size,
   duplicateKeys: [...duplicateGroups].filter(([, count]) => count > 1).map(([id, count]) => ({ id, count })),
-  sourceReport,
+  sourceReport: sourceDetails,
+  uniquePhysicalArtwork: new Set(records.map(r => r.row[6]).filter(h => typeof h === 'string' && /^[a-f0-9]{64}$/.test(h))).size,
   limitations: ['Electrical profiles are not inferred from artwork; zero means no source-backed profile is attached to these legacy tuples.', 'Search/placement counts exclude only definitions with unusable terminal mappings.']
 }
 if (require.main === module) {

@@ -1,5 +1,7 @@
 const test = require('node:test')
 const assert = require('node:assert/strict')
+const fs = require('node:fs')
+const vm = require('node:vm')
 const Parts = require('./components')
 
 test('documented board profiles preserve physical header identity and asset metadata', () => {
@@ -26,4 +28,14 @@ test('stable connector IDs survive wiring and model inspection', () => {
   Parts.connect(board, { i: -1, pad: 'J1.4' }, { i: 0, pad: 'JP1.3' })
   assert.equal(board.loads[0].clock, 4)
   assert.equal(Parts.ref(board, { i: 0, pad: 'JP1.3' }).pad.id, 'JP1.3')
+})
+
+test('imported physical artwork is rendered without a fabricated container', () => {
+  const context = {}
+  vm.createContext(context)
+  vm.runInContext(fs.readFileSync('art.js', 'utf8'), context)
+  const art = vm.runInContext('HardwareArt', context)
+  const svg = art.art({asset:'/assets/parts/'+ 'a'.repeat(64)+'.png', w:120, h:80, pads:[], type:'module', art:'physical'})
+  assert.match(svg, /<image /)
+  assert.doesNotMatch(svg, /<rect /)
 })
