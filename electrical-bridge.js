@@ -12,8 +12,15 @@
  function sourceField(fields,key,options={}){
   const field=fields?.[key]
   if(!field||field.status==='unknown'||field.conflict===true||field.confidence==='conflicting'||(options.requireSource!==false&&!field.source))return null
+  if(options.units&&(!field.normalized||!options.units.includes(field.normalized.unit)))return null
   const value=evidenceNumber(field)
   return Number.isFinite(value)?{value,source:field.source,condition:field.condition}:null
+ }
+ function sourceRange(fields,key){
+  const field=fields?.[key]
+  if(!field||field.status==='unknown'||field.conflict===true||field.confidence==='conflicting'||!field.source||!field.normalized)return null
+  const n=field.normalized,min=Number.isFinite(n.minimum)?n.minimum:Number.isFinite(n.typical)?n.typical:null,max=Number.isFinite(n.maximum)?n.maximum:Number.isFinite(n.typical)?n.typical:null
+  return min===null&&max===null?null:{minimum:min,maximum:max,source:field.source}
  }
  function setRating(target,key,field){
   if(!field)return
@@ -45,6 +52,19 @@
    copy('continuousCurrentMaxA');copy('voltageMax');copy('interruptCurrentMaxA')
   }
  }
+ function mapPowerBounds(load,fields){
+  const operating=sourceRange(fields,'operatingVoltage')
+  if(operating){
+   if(!Number.isFinite(load.minimumVoltage)&&operating.minimum!==null)load.minimumVoltage=operating.minimum
+   if(!Number.isFinite(load.maximumVoltage)&&operating.maximum!==null)load.maximumVoltage=operating.maximum
+   const power=load.powerRequirements||{}
+   if(power.voltageMinV===undefined&&operating.minimum!==null)power.voltageMinV={value:operating.minimum,status:'source-backed',source:operating.source}
+   if(power.voltageMaxV===undefined&&operating.maximum!==null)power.voltageMaxV={value:operating.maximum,status:'source-backed',source:operating.source}
+   load.powerRequirements=power
+  }
+  const absolute=sourceField(fields,'voltageMax',{units:['V','mV']})||sourceField(fields,'absoluteMaximum',{units:['V','mV']})
+  if(absolute&&(!load.absoluteMaximum||!Number.isFinite(load.absoluteMaximum)))load.absoluteMaximum=absolute.value
+ }
  function applyElectricalEvidence(load){
   const e=load?.electricalEvidence
   if(!e)return load
@@ -56,9 +76,10 @@
    const input=sourceField(fields,'inputLimits',{requireSource:false})
    if(input)load.limit=input.value
   }
+  mapPowerBounds(load,fields)
   mapStressRatings(load,fields)
   return load
  }
- if(typeof module!=='undefined')module.exports={evidenceNumber,sourceField,mapStressRatings,applyElectricalEvidence}
+ if(typeof module!=='undefined')module.exports={evidenceNumber,sourceField,sourceRange,mapStressRatings,mapPowerBounds,applyElectricalEvidence}
  else window.CircuitMindElectricalBridge={evidenceNumber,sourceField,mapStressRatings,applyElectricalEvidence}
 })()

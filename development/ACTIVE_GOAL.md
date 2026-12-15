@@ -7,7 +7,7 @@
 - The inspector also accepts a credential-free official PDF link. Enriched profiles persist on the selected load and `cmElectricalProfiles`; exact matching includes documented component kind, and user-created unknown records remain explicitly unverified/non-placeable.
 - The shared electrical bridge preserves validation, evidence, unknown fields and registry provenance, and maps only source-backed explicitly named ratings into existing component-stress contracts. CircuitGuard sees those limits on reassessment while actual operating values remain user/topology inputs.
 - Fixed generic mixed-field row validation so interface-only fields without numeric normalization do not crash PDF enrichment. The server now serves PDF.js `.mjs` resources with JavaScript MIME types.
-- Verification: 287 regression tests passed; acceptance validator reports 25 valid gates; handler-routed Chromium `tools/browser-datasheet-local.cjs` passed exact variant attachment, official-link control, versioned registry profile v2, one-page evidence, persisted profile/reassessment and CircuitGuard reassessment with zero page errors and failed requests. Direct localhost sockets, live manufacturer retrieval and OCR remain separately documented limitations.
+- Verification: 288 regression tests passed; acceptance validator reports 25 valid gates; handler-routed Chromium `tools/browser-datasheet-local.cjs` passed exact variant attachment, official-link control, versioned registry profile v2, one-page evidence, persisted profile/reassessment and CircuitGuard reassessment with zero page errors and failed requests. Direct localhost sockets, live manufacturer retrieval and OCR remain separately documented limitations.
 
 ## Virtual laboratory integration checkpoint (2026-12-16)
 

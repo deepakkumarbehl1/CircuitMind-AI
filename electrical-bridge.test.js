@@ -17,3 +17,12 @@ test('mapped datasheet ratings participate in the real CircuitGuard stress audit
  const result=inspectElectricalSafety({loads:[load],nets:[{terminals:[{component:'instance:0',pin:'a'}],actualVoltage:20,reference:'rail'},{terminals:[{component:'instance:0',pin:'b'}],actualVoltage:0,reference:'rail'}]})
  assert.equal(result.findings.find(f=>f.rule==='CM-RESISTOR-001').severity,'Critical')
 })
+test('documented operating voltage reaches power-tree bounds without overwriting measured inputs',()=>{
+ const load={name:'REG-1',volts:5,powerRequirements:{},electricalEvidence:{identity:'REG-1',fields:{operatingVoltage:{value:'3.0–3.6 V',source:'datasheet',normalized:{minimum:3,typical:null,maximum:3.6,unit:'V'}},absoluteMaximum:{value:'4 V',source:'datasheet',normalized:{typical:4,unit:'V'}}}}}
+ applyElectricalEvidence(load)
+ assert.equal(load.volts,5)
+ assert.equal(load.minimumVoltage,3)
+ assert.equal(load.maximumVoltage,3.6)
+ assert.deepEqual(load.powerRequirements.voltageMinV,{value:3,status:'source-backed',source:'datasheet'})
+ assert.equal(load.absoluteMaximum,4)
+})
