@@ -10,12 +10,78 @@
     }
   ],
   "shell": true,
+  "selected": [
+    {
+      "query": "resistor",
+      "name": "2.2 inch Basic Flex Resistor",
+      "id": "physical:10264_flexSensor_ea7",
+      "source": "Fritzing core",
+      "terminals": 2
+    },
+    {
+      "query": "resistor",
+      "name": "2.2 inch Basic Flex Resistor",
+      "id": "physical:10264_flexSensor_ea7",
+      "source": "Fritzing core",
+      "terminals": 2
+    },
+    {
+      "query": "capacitor",
+      "name": "Capacitor",
+      "id": "physical:SparkFun-Passives-CA",
+      "source": "www.fritzing.org",
+      "terminals": 2
+    },
+    {
+      "query": "HC-SR04",
+      "name": "HC-SR04",
+      "id": "physical:13959_HC-SR04_TopVie",
+      "source": "Fritzing core",
+      "terminals": 4
+    },
+    {
+      "query": "XL6009",
+      "name": "XL6009",
+      "id": "physical:501961896b2ef9186e4d",
+      "source": "Fritzing core",
+      "terminals": 6
+    },
+    {
+      "query": "battery",
+      "name": "\"Uh-oh\" Battery Level Indicator Kit",
+      "id": "physical:prefix0000_KIT-11087",
+      "source": "Fritzing core · SparkFun contribution",
+      "terminals": 6
+    },
+    {
+      "query": "DRV8833",
+      "name": "Adafruit DRV8833 DC/Stepper Motor Driver",
+      "id": "physical:adafruit_b1b54e5f689",
+      "source": "Adafruit Fritzing Library",
+      "terminals": 16
+    },
+    {
+      "query": "ESP32-S3",
+      "name": "Adafruit ESP32-S3 Reverse TFT Feather",
+      "id": "physical:adafruit_b2adbcfe96d",
+      "source": "Adafruit Fritzing Library",
+      "terminals": 34
+    }
+  ],
   "placement": {
     "before": 1,
-    "after": 3
+    "after": 9,
+    "afterRemoval": 8,
+    "afterUndo": 9,
+    "afterRedo": 8
   },
-  "terminals": 48,
+  "visibleParts": 9,
+  "reopenedVisible": true,
+  "terminals": 82,
   "wires": 1,
-  "persistedLoads": 2,
+  "persistedLoads": 7,
+  "rotation": 90,
+  "undoRedo": true,
+  "reloaded": true,
   "pageErrors": []
 }
