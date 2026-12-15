@@ -1,6 +1,13 @@
 # Active Goal
 
-Current Goal: develop CircuitMind AI's circuit-aware firmware generation and development environment from the existing topology, platform and compiler infrastructure. CircuitGuard/electrical modules remain isolated; physical hardware verification, upload and live external retrieval are not claimed.
+Current Goal: implement a topology-aware numerical simulation and virtual-instruments environment from the existing Circuit Studio topology. CircuitGuard/electrical modules remain isolated; physical hardware verification and live external retrieval are not claimed.
+
+## Simulation checkpoint (2026-12-15)
+
+- `simulation.js` builds a reference-aware netlist from `Parts.edges`, keeps physical artwork separate from explicit simulation models, validates model provenance/parameters, and solves DC operating points with MNA. Unsupported, floating and singular circuits return explicit errors without fabricated readings.
+- The same model registry supports bounded capacitor transient stepping, digital-state validation, frequency response, validated virtual supplies/generators and explicit model provenance/support levels. `createSimulationSession` provides independent start/pause/resume/stop/reset controls plus bounded versioned runtime-state persistence; Studio exposes analysis controls and numerical readings without mutating saved topology.
+- `node --test simulation.test.js`: 10 focused tests passed, covering analytic DC voltage/current/power, failure handling, model metadata, bounded transient state/cancellation, instruments, virtual sources, firmware-port boundaries, lifecycle controls and runtime-state persistence.
+- Live external retrieval remains a separate pending acceptance requirement. Existing 3,019 unique interactive variants, electrical-thread isolation, competition evidence and unrelated user changes are preserved.
 
 ## Firmware checkpoint (2026-12-15)
 
