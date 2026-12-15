@@ -5,10 +5,10 @@ This record separates installed evidence from dependencies that still require ma
 | Controller family | CircuitMind FQBN | Board package | Observed version | Status |
 |---|---|---|---|---|
 | Arduino Uno | `arduino:avr:uno` | `arduino:avr` Arduino AVR Boards | `1.8.8` locally present | Application subprocess currently fails at `avr-g++.exe` with Windows native DLL relocation; prior human/manual Uno compilation is preserved separately |
-| ESP32-S3 | `esp32:esp32:esp32s3` | `esp32:esp32` Espressif ESP32 | `4.0.0` installed and observed | Generated compile reached `xtensa-esp32s3-elf-g++.exe`; Codex environment DLL loading failed |
-| ESP32-P4 | `esp32:esp32:esp32p4` | `esp32:esp32` Espressif ESP32 | `4.0.0` installed and observed | Representative compile pending outside the Codex environment |
-| RP2040 | `rp2040:rp2040:rpipico` | `rp2040:rp2040` Earle Philhower Raspberry Pi Pico/RP2040 | `6.5.0` installed and observed | Generated compile reached `arm-none-eabi-g++.exe`; Codex environment DLL loading failed |
-| RP2350 | `rp2040:rp2040:rpipico2` | `rp2040:rp2040` Earle Philhower Raspberry Pi Pico/RP2350 | `6.5.0` installed and observed | Representative compile pending outside the Codex environment |
+| ESP32-S3 | `esp32:esp32:esp32s3` | `esp32:esp32` Espressif ESP32 | `4.0.0` installed and externally observed | External generated BME280 compile reached the native compiler but failed on missing `bits/c++config.h` |
+| ESP32-P4 | `esp32:esp32:esp32p4` | `esp32:esp32` Espressif ESP32 | `4.0.0` installed and externally observed | External generated BME280 compile failed on the same missing native C++ sysroot header |
+| RP2040 | `rp2040:rp2040:rpipico` | `rp2040:rp2040` Earle Philhower Raspberry Pi Pico/RP2040 | `6.5.0` installed and externally observed | External generated BME280 compile reached the native compiler but failed on missing `bits/os_defines.h` |
+| RP2350 | `rp2040:rp2040:rpipico2` | `rp2040:rp2040` Earle Philhower Raspberry Pi Pico/RP2350 | `6.5.0` installed and externally observed | External generated BME280 compile failed on the same missing native C++ sysroot header |
 
 ## One-line PowerShell installation commands
 
