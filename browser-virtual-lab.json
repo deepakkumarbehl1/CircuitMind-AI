@@ -4,6 +4,10 @@
     "width": 1366,
     "height": 768
   },
+  "physicalProject": {
+    "loads": 2,
+    "saved": true
+  },
   "probePlacement": {
     "positive": "N1",
     "negative": "0"
