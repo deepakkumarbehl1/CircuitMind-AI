@@ -12,3 +12,19 @@ These blockers are preserved from prior Goals and are not retried by workflow ta
 | BLK-SOURCE-COLLECTION-2026-12-15 | Optional SparkFun, Seeed Studio, Arduino and complete KiCad collections are not present as local archives and their revisions could not be verified in this environment | `tools/sources.js` records each authoritative repository with `revision:null`; registry audit counts only the three available source files | Supply archives under `.review/physical/` from the exact repositories [SparkFun](https://github.com/sparkfun/Fritzing-Library/archive/refs/heads/master.zip), [Seeed Studio](https://github.com/Seeed-Studio/Fritzing-Library/archive/refs/heads/master.zip), [Arduino](https://github.com/arduino/Arduino/archive/refs/heads/master.zip), [KiCad footprints](https://github.com/KiCad/kicad-footprints/archive/refs/heads/master.zip), and [KiCad symbols](https://github.com/KiCad/kicad-symbols/archive/refs/heads/master.zip), or permit one verified fetch; then run the existing resumable import adapters | Blocked |
 
 Local implementation and deterministic tests remain independently actionable. Do not convert these blockers into passing evidence.
+
+## Firmware dependency intervention (2026-12-15)
+
+The installed Arduino CLI executable is available at `C:\Users\darsh\AppData\Local\Programs\Arduino IDE\resources\app\lib\backend\resources\arduino-cli.exe`; `.arduino-data\package_index.json` is missing, so no real compilation result is claimed. The user can perform the one-time installation from an authorized Windows PowerShell:
+
+```powershell
+$cli = 'C:\Users\darsh\AppData\Local\Programs\Arduino IDE\resources\app\lib\backend\resources\arduino-cli.exe'
+$env:ARDUINO_DIRECTORIES_DATA = 'C:\Users\darsh\Downloads\atelier-study-nov-30-2026-8-25-03-pm\CircuitMind-AI\.arduino-data'
+& $cli config init --overwrite
+& $cli core update-index
+& $cli core install arduino:avr
+& $cli core list
+& $cli lib list
+```
+
+Official sources: [Arduino CLI installation](https://arduino.github.io/arduino-cli/latest/installation/), [Arduino AVR Boards](https://github.com/arduino/ArduinoCore-avr), and [Arduino Library Manager](https://docs.arduino.cc/software/ide-v2/tutorials/ide-v2-installing-a-library/). Verification requires `arduino:avr:uno` to appear in `core list`, after which the existing `node --test firmware.test.js access.test.js server.test.js` and the Code workspace compile action can be used. Do not record a successful build until Arduino CLI returns exit code 0 for the generated sketch.
