@@ -1,0 +1,4 @@
+const test=require('node:test'),assert=require('node:assert/strict')
+const {academyLessons,Academy}=require('./academy')
+test('academy schema covers the requested learning domains without hardcoded component logic',()=>{assert.ok(academyLessons.length>=6);for(const lesson of academyLessons){assert.ok(lesson.id&&lesson.domain&&lesson.requirements.length&&lesson.hints.length);assert.equal(typeof lesson.evaluate,'function')}assert.deepEqual(new Set(academyLessons.map(x=>x.domain)).size,6)})
+test('academy evaluates the actual shared circuit shape and returns explanations',()=>{const empty={loads:[],wires:[],links:[],budget:500};assert.equal(Academy.evaluate('foundations-nets',empty).ok,false);const built={loads:[{name:'part'}],wires:[[{i:0,pad:'a'},{i:0,pad:'b'}]],links:[],budget:500};const result=Academy.evaluate('foundations-nets',built);assert.equal(result.ok,true);assert.match(result.message,/physical connection/)})

@@ -23,7 +23,7 @@ function startCircuitMind(){
  try{
   edit()
   fit()
-  go('Studio')
+  go('Learn')
   document.documentElement.dataset.startup='ready'
   if(!storageOK)warn('Saved workspace could not be opened or storage is unavailable. This session will not overwrite the saved project.')
   if(typeof inspectElectricalSafety!=='function')warn('Some CircuitGuard checks are unavailable. Studio can still edit and save circuits.')

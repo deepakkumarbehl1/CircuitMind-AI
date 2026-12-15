@@ -72,6 +72,7 @@ button:disabled{opacity:.45;cursor:default;transform:none}
 #system summary{font-weight:600}
 #systemReview{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:12px}
 #systemReview p{background:#fff5;border-radius:16px;padding:12px;overflow-wrap:anywhere}
+#architectureMap{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin-top:12px}.architecture-node{padding:12px;border:1px solid #ffffff35;border-radius:14px;background:#ffffff18;text-align:left}.architecture-node strong,.architecture-node small{display:block}.architecture-node small{margin-top:5px}.architecture-link{grid-column:1/-1;color:#702544;font-size:12px;padding:4px 8px}
 #systemReview small{display:block;margin-top:6px}
 #connections section{margin-top:10px}
 #manager{width:min(94vw,460px);border:1px solid #fffb;border-radius:24px;background:#fae8e8;color:#331c2a;padding:26px}

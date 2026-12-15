@@ -3,7 +3,7 @@
 <main><nav id=nav aria-label="Workspace"></nav>
 <header><strong>CircuitMind AI</strong><small id=status></small><select id=projectPick aria-label="Active project"></select><button id=newProject>＋ Project</button><button id=exportBtn>Export project ↓</button><button id=account hidden>Sign in</button></header>
 <dialog id=ownerDialog aria-labelledby=ownerHeading><form id=ownerForm><h2 id=ownerHeading>Local owner access</h2><p>Unlock cloud AI and local compilation for one hour. The first password sets up this server. Browser projects remain visible to guests.</p><label>Password (12–128 characters)<input id=passphrase type=password required minlength=12 maxlength=128 autofocus></label><p id=accountError role=alert></p><button type=button id=cancelOwner>Cancel</button> <button class=primary id=ownerSubmit>Sign in</button></form></dialog>
-<section><div><h1 id=title>Overview</h1><small id=breadcrumb></small></div><button id=add class=primary>＋ Components</button></section>
+<section><div><h1 id=title>Learn</h1><small id=breadcrumb></small><small id=workspaceHint>Start with a guided view of your current project.</small></div><button id=add class=primary>＋ Components</button></section>
 <section id=circuits><div id=circuitTabs></div><button id=newCircuit>＋ Circuit</button><button id=settings>Settings</button></section>
 <button id=scanProject class=primary>Scan Entire Project</button>
 <dialog id=scanDialog aria-labelledby=scanHeading><h2 id=scanHeading>Engineering review</h2><p id=scanSummary></p><div id=scanDetails></div><form method=dialog><button>Close</button></form></dialog>
@@ -11,6 +11,7 @@
 <p>Model one UART direction per link. Set the sender’s output high and receiver’s input limit under Power. Common ground, logic thresholds and UART capability require separate verification.</p>
 <form id=linkForm><section><label>From<select id=sender required></select></label><label>TX GPIO<select id=tx></select></label><span>→</span><label>To<select id=receiver required></select></label><label>RX GPIO<select id=rx></select></label><button class=primary id=connect>Add link</button></section></form>
 <div id=connections></div><div id=systemReview></div></details>
+<details id=architecturePanel class=card><summary>System architecture · shared project map</summary><p>Plan subsystems before wiring. Each node opens the corresponding physical circuit; links are the same persistent project connections.</p><div id=architectureMap></div></details>
 <dialog id=manager><form id=projectForm><h2 id=formTitle></h2>
 <label id=projectLabel>Project name<input id=projectName maxlength=60 required></label>
 <label id=starterLabel>Start with<select id=starter><option value=blank>Blank circuit</option><option value=demo>V4 rover sample</option></select></label>
@@ -22,6 +23,7 @@
 <p role=alert id=formError></p><section><button type=button id=dismiss>Cancel</button><button class=primary id=submitProject>Save</button></section></form></dialog>
 <p id=startupStatus role=status hidden></p>
 <div class=view id=Overview>
+<div class=card id=academy><section><div><h2>Engineering Academy</h2><p>Build on the shared project canvas. Challenges evaluate topology and explain the next step.</p></div><select id=lessonPick aria-label="Choose lesson"></select></section><div id=lessonBody></div><section><button id=lessonHint>Progressive hint</button><button id=lessonEvaluate class=primary>Evaluate current circuit</button></section><p id=lessonFeedback role=status></p></div>
 <div class=grid><div class=card><section><h2>Rail usage</h2><button data-go=Power>Details ↗</button></section><div class=row><div id=ring><strong id=percent></strong></div><div id=legend></div></div></div>
 <div><h2>Workspace</h2><div id=tiles></div></div></div>
 <div class=card><section><h2>Connected loads</h2><input id=search type=search placeholder="Search loads or GPIO" aria-label="Search loads or GPIO"></section><div id=list></div></div></div>

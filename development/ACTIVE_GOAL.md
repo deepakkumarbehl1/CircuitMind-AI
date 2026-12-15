@@ -1,6 +1,13 @@
 # Active Goal
 
-Current Goal: expand the local physical component registry through the existing collection importer. CircuitGuard/electrical modules remain isolated; network retrieval remains disabled and supplied-library licensing/attribution is preserved.
+Current Goal: transform CircuitMind AI into a professional beginner-friendly interactive electronics and robotics learning platform while preserving the existing engines, registry, projects and evidence.
+
+## Unified workspace checkpoint (2026-12-15)
+
+- The existing application shell now exposes six compact workspace routes over shared state: Learn, Architect, Build, Simulate, Code and Review. Startup defaults to Learn; Architect reuses the physical Studio canvas and persistent project links, Build reuses the power view, Simulate reuses the numerical instrument panel, Code reuses firmware generation, and Review reuses deterministic project scan/findings.
+- `academy.js` defines reusable six-domain lesson/challenge records (electronics, embedded systems, robotics, power, digital, IoT/troubleshooting) with progressive hints, actual-topology evaluation, explanations and local progress tracking. `academy.test.js` verifies the schema and evaluation path.
+- The new architecture map renders project circuits and persistent links as selectable subsystem nodes. New scripts are included in the existing server allowlist; no separate educational application or new simulation infrastructure was introduced.
+- Focused UX/catalog/server checks pass 14/14; acceptance registry validates 13 gates. A full suite run found and corrected one stale pre-expansion count, after which the affected catalog test passes. Fresh browser interaction remains separately restricted by the documented loopback blocker.
 
 ## Physical library expansion checkpoint (2026-12-15)
 

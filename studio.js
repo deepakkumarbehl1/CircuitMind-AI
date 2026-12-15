@@ -1,4 +1,5 @@
 const $=id=>document.getElementById(id)
+if(!window.CircuitMindAcademy){const script=document.createElement('script');script.src='academy.js';document.head.append(script)}
 if(!window.CircuitMindSimulation){const script=document.createElement('script');script.src='simulation.js';document.head.append(script)}
 let workspace=initialWorkspace(),storageOK=true
 try{
@@ -515,20 +516,29 @@ $('ask').onclick=async()=>{
  finally{$('ask').disabled=false}
 }
 
-const icons={Overview:'M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z',Studio:'M5 5h14v14H5z M9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3M19 9h3m-3 6h3M9 9h6v6H9z',Power:'M14 2L4 14h7l-1 8 10-12h-7z',Tutor:'M12 2Q12 12 22 12Q12 12 12 22Q12 12 2 12Q12 12 12 2Z',Issues:'M12 3L2 21h20z M12 9v5m0 2v1',Pins:'M3 6h18M3 12h18M3 18h18M7 3v6m9 0v6m-7 0v6'}
+const icons={Overview:'M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z',Studio:'M5 5h14v14H5z M9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3M19 9h3m-3 6h3M9 9h6v6H9z',Power:'M14 2L4 14h7l-1 8 10-12h-7z',Tutor:'M12 2Q12 12 22 12Q12 12 12 22Q12 12 2 12Q12 12 12 2Z',Issues:'M12 3L2 21h20z M12 9v5m0 2v1',Pins:'M3 6h18M3 12h18M3 18h18M7 3v6m9 0v6m-7 0v6',Learn:'M4 5h16v14H4z M8 3v4m8-4v4m-8 7h8m-8 3h5',Architect:'M4 4h6v6H4z M14 14h6v6h-6z M10 7h4v10h-4z',Build:'M3 7h18v13H3z M7 7V4h10v3',Simulate:'M4 4h16v16H4z M7 15l3-4 2 2 4-6',Code:'M8 6L3 12l5 6m8-12 5 6-5 6m-3-16-4 20',Review:'M5 4h14v16H5z M8 8h8m-8 4h8m-8 4h5'}
 const icon=k=>'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="'+icons[k]+'"/></svg>'
 icons.Firmware='M8 6L2 12L8 18M16 6L22 12L16 18M14 3L10 21'
-const pages=['Overview','Studio','Firmware','Power','Tutor']
+const workspaceRoutes={Learn:'Overview',Architect:'Studio',Build:'Power',Simulate:'Studio',Code:'Firmware',Review:'Overview'}
+const pages=Object.keys(workspaceRoutes)
 $('nav').innerHTML='<strong>⌘</strong>'+pages.map(k=>'<button aria-label="'+k+'" data-go="'+k+'">'+icon(k)+'<span>'+k+'</span></button>').join('')
 function go(k){
- if(!pages.includes(k))k='Overview'
- for(const page of pages)$(page).hidden=k!==page
+ const legacy={Overview:'Learn',Studio:'Architect',Firmware:'Code',Power:'Build',Tutor:'Learn'}
+ if(!pages.includes(k))k=legacy[k]||'Learn'
+ const route=workspaceRoutes[k]
+ for(const page of ['Overview','Studio','Firmware','Power','Tutor'])$(page).hidden=page!==route
  for(const btn of $('nav').querySelectorAll('button'))btn.classList.toggle('active',btn.dataset.go===k)
- $('title').textContent=k==='Studio'?'Circuit Studio':k==='Tutor'?'AI tutor':k
- if(k==='Firmware'){openEditor();$('title').textContent='Firmware Studio'}
+ const labels={Learn:'Learn',Architect:'Architect · Circuit Studio',Build:'Build · Power and parts',Simulate:'Simulate · Numerical instruments',Code:'Code · Firmware Studio',Review:'Review · Engineering checks'}
+ $('title').textContent=labels[k]
+ $('workspaceHint').textContent={Learn:'Guided learning and current-project orientation.',Architect:'Choose physical variants and build topology on the shared canvas.',Build:'Review power, components and build-ready project details.',Simulate:'Start the numerical engine and connect virtual instruments to nodes or branches.',Code:'Generate, review and export firmware from the current topology.',Review:'Inspect deterministic findings, evidence and unresolved requirements.'}[k]
+ if(k==='Firmware'||k==='Code'){openEditor();$('title').textContent='Code · Firmware Studio'}
+ if(k==='Simulate'){$('simulationPanel')?.setAttribute('open','')}
+ if(k==='Review')$('scanProject')?.focus()
+ if(k==='Learn')setTimeout(renderAcademy,0)
  document.title='CircuitMind AI · '+k
  window.scrollTo(0,0)
 }
+function renderAcademy(){const academy=window.CircuitMindAcademy,pick=$('lessonPick');if(!academy||!pick)return;if(!pick.options.length)pick.replaceChildren(...academy.lessons.map(l=>new Option(l.title,l.id)));const lesson=academy.lessons.find(l=>l.id===pick.value)||academy.lessons[0];pick.value=lesson.id;$('lessonBody').innerHTML='<small>'+lesson.domain+' · Requirements</small><p>'+lesson.requirements.join(' · ')+'</p>';$('lessonHint').onclick=()=>{$('lessonFeedback').textContent='Hint: '+lesson.hints[Math.min(lesson.hints.length-1,Number($('lessonFeedback').dataset.hint||0))];$('lessonFeedback').dataset.hint=String(Number($('lessonFeedback').dataset.hint||0)+1)};$('lessonEvaluate').onclick=()=>{$('lessonFeedback').textContent=academy.evaluate(lesson.id,d).message};pick.onchange=()=>{delete $('lessonFeedback').dataset.hint;renderAcademy()}}
 document.addEventListener('click',e=>{const target=e.target.closest('[data-go]');if(target)go(target.dataset.go)})
 const fmt=n=>Number.isFinite(n)?String(+n.toFixed(2)):'?'
 function rows(){
@@ -854,6 +864,8 @@ function refreshWorkspace(){
  del.textContent='Remove link';del.onclick=()=>{project.links.splice(i,1);draw()}
  row.append(del);$('connections').append(row)
  })
+ renderArchitecture(circuits)
 }
+function renderArchitecture(circuits){const host=$('architectureMap');if(!host)return;host.replaceChildren();circuits.forEach((c,i)=>{const node=document.createElement('button');node.className='architecture-node';node.innerHTML='<strong>'+c.name+'</strong><small>'+c.loads.length+' loads · '+c.ports.length+' ports</small>';node.onclick=()=>{selectCircuit(i);go('Architect')};host.append(node)});if(!project.links.length){const note=document.createElement('small');note.className='architecture-link';note.textContent='No subsystem links yet. Add one below to create a shared architecture relationship.';host.append(note)}else project.links.forEach(link=>{const line=document.createElement('div');line.className='architecture-link';line.textContent=circuits[link.from].name+' TX '+link.tx+' → '+circuits[link.to].name+' RX '+link.rx;host.append(line)})}
 
 

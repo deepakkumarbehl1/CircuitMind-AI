@@ -36,6 +36,8 @@ for(const asset of ['pdf.min.mjs','pdf.worker.min.mjs','sheets.js','evelta.js'])
 for(const asset of ['components.js','art.js','kicad.js','symbol-data.js','canvas.js'])files.set('/'+asset,asset)
 files.set('/suppliers.js','suppliers.js')
 files.set('/discovery.js','discovery.js')
+files.set('/academy.js','academy.js')
+files.set('/simulation.js','simulation.js')
 function createServer(key=process.env.OPENROUTER_API_KEY,request=fetch,guard=require('./access')()){
  const lookup=makeLookup(request,{local:discoveryFixtures,cachePath:__dirname+'/.review/physical/discovery-cache.json'})
  return http.createServer(async(req,res)=>{
