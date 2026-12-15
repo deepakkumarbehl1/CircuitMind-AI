@@ -681,6 +681,11 @@ map.ondrop=e=>{
  e.preventDefault()
  const value=e.dataTransfer.getData('application/x-circuit')
  if(value!=='')insert(Number(value),point(e))
+ const physicalId=e.dataTransfer.getData('application/x-physical')
+ if(physicalId&&window.CircuitMindPhysicalLibrary?.get){
+  const profile=window.CircuitMindPhysicalLibrary.get(physicalId)
+  if(profile)chooseHardware(profile,point(e))
+ }
 }
 const coords=(l,i)=>({x:l.x??515,y:l.y??35+i*130,height:l.signals?42+28*l.signals.length:92})
 function addReviewedSymbol(evidence,names,board){

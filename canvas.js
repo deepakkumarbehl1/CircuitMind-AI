@@ -25,8 +25,9 @@ function chooseHardware(p,at){
   commitView()
  }else{
   remember();idx=d.loads.length
-  const pos=at?{x:at.x-p.w/2,y:at.y-p.h/2}:{x:440,y:40+Math.max(0,...d.loads.map((l,i)=>coords(l,i).y+coords(l,i).height))}
-  d.loads.push({...Parts.peripheral(p),...pos})
+  const physical={...p,type:p.type||'module',w:Number(p.w)||180,h:Number(p.h)||120,pads:Array.isArray(p.pads)?p.pads:[],asset:p.asset||null,art:p.art||'physical'}
+  const pos=at?{x:at.x-physical.w/2,y:at.y-physical.h/2}:{x:440,y:40+Math.max(0,...d.loads.map((l,i)=>coords(l,i).y+coords(l,i).height))}
+  d.loads.push({...Parts.peripheral(physical),...pos})
   $('library').open=false;edit();fit()
  }
  $('map').scrollIntoView({block:'nearest'})
