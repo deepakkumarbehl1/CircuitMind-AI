@@ -26,6 +26,10 @@ function diagnostics(log=''){
   return match?{severity:match[4].toLowerCase(),line:Number(match[1]),column:Number(match[2]),message:match[5].trim(),fatal:Boolean(match[3])}:{severity:/\berror\b/i.test(line)?'error':/\bwarning\b/i.test(line)?'warning':'info',message:line}
  })
 }
+function safeCorrection(code){
+ const corrected=String(code).replace(/\r\n/g,'\n').replace(/[ \t]+$/gm,'')
+ return {code:corrected,corrections:corrected===code?[]:['normalized line endings and trailing whitespace']}
+}
 async function compile({target,code,cachePath=defaultCachePath,cacheTtlMs=600000}){
  const error=validate(target,code)
  if(error)return {error,toolchain:toolchainStatus()}
@@ -80,10 +84,10 @@ async function compileProject(project,generate,options={}){
  const maxAttempts=Math.max(1,Math.min(2,Number(options.maxAttempts)||1))
  for(const item of (generate(project)?.firmware||[])){
   if(!item.code){results.push({name:item.name,ok:false,error:'Generation blocked by preflight.',diagnostics:item.errors.map(message=>({severity:'error',message}))});continue}
-  let result
-  for(let attempt=1;attempt<=maxAttempts;attempt++){result=await compile({target:item.target,code:item.code});result.attempt=attempt;if(result.ok||result.error)break}
+  let result,source=item.code,corrections=[]
+  for(let attempt=1;attempt<=maxAttempts;attempt++){result=await compile({target:item.target,code:source});result.attempt=attempt;result.corrections=corrections;if(result.ok||result.error)break;const fixed=safeCorrection(source);if(!fixed.corrections.length)break;source=fixed.code;corrections.push(...fixed.corrections)}
   results.push({name:item.name,...result})
  }
  return {results,ok:results.length>0&&results.every(item=>item.ok)}
 }
-module.exports={compile,validate,diagnostics,compileProject,cacheKey,readCache,writeCache,toolchainStatus}
+module.exports={compile,validate,diagnostics,safeCorrection,compileProject,cacheKey,readCache,writeCache,toolchainStatus}
