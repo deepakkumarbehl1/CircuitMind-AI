@@ -398,10 +398,12 @@ function edit(){
  $('source').textContent='Empty circuit · Use Components or Circuit Architect to add your first part.'
  }else if(l.signals){
  for(const signal of l.signals)field('fields',signal,'pin',signal.name+' GPIO')
- const evidence=document.createElement('button')
- evidence.textContent='Review source · '+l.evidence.rows.length+' lines'
- evidence.onclick=()=>showEvidence(l.evidence)
- $('source').append(evidence)
+ if(Array.isArray(l.evidence?.rows)){
+  const evidence=document.createElement('button')
+  evidence.textContent='Review source · '+l.evidence.rows.length+' lines'
+  evidence.onclick=()=>showEvidence(l.evidence)
+  $('source').append(evidence)
+ }
  }else if(l.bus){
  field('fields',l,'pin','SDA GPIO')
  field('fields',l,'clock','SCL GPIO')

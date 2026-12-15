@@ -11,4 +11,6 @@
 | APP-ESAFETY | Safety audit remains honest and traceable | `development/ELECTRICAL_SAFETY_ACCEPTANCE_MATRIX.md` | `node tools/verify-acceptance-gates.cjs` | Partial/open items remain explicit | Verified | Matrix preserved | Next application Goal owns open items |
 | APP-STARTUP | Studio starts and preserves workspace data through optional dependency failures | `startup.js`, `server.js`, `startup.test.js` | `node tools/verify-acceptance-gates.cjs --browser-startup` | Studio opens and Scan Entire Project runs in Chrome | Verified | Live localhost acceptance passed | Browser gate requires Playwright and Chrome |
 
+The browser command also runs the safety inspector and BOM fixture through Chrome using the local server handler when no `CIRCUITMIND_URL` override is provided.
+
 The product requirement registry remains the source for approved requirements; `TASK_QUEUE.md` remains the ordered milestone source; evidence/test reports remain factual execution evidence; `DECISION_LOG.md` remains architectural decisions; competition records remain in `competition/`.
