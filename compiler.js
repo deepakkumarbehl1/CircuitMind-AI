@@ -1,7 +1,7 @@
 const fs=require('node:fs'),path=require('node:path'),os=require('node:os')
 const {execFile}=require('node:child_process')
 const {targets}=require('./firmware')
-const home=os.homedir(),win=path.join(home,'AppData','Local')
+const home=os.homedir(),win=path.join(home,'AppData','Local'),toolchainData=path.join(__dirname,'.arduino-data')
 const cliPaths=[process.env.ARDUINO_CLI,...[path.join(win,'Programs'),'C:/Program Files'].map(base=>path.join(base,'Arduino IDE/resources/app/lib/backend/resources/arduino-cli.exe'))]
 const cli=cliPaths.find(p=>p&&fs.existsSync(p))||'arduino-cli'
 let busy=false
@@ -10,6 +10,12 @@ function validate(target,code){
  if(typeof code!=='string'||!code.trim()||Buffer.byteLength(code)>64000)return 'Provide a sketch of up to 64 KB.'
  const plain=code.replace(/^#include <(?:Arduino|Wire|Adafruit_BME280|Adafruit_SHT31)\.h>\r?$/gm,'')
  if(/#|%:|\?\?|\\\s*[\r\n]|\b(?:asm|__asm__|__asm|_Pragma|__has_include|__has_embed)\b|\0/.test(plain))return 'Local builds allow only the supplied Arduino, Wire and Adafruit includes. Export other sketches to your IDE.'
+}
+function diagnostics(log=''){
+ return String(log).split(/\r?\n/).filter(Boolean).map(line=>{
+  const match=line.match(/(?:<build>[/\\][^:]+|CircuitMind\.ino):(\d+):(\d+):\s*(?:(fatal)\s+)?(error|warning):\s*(.*)$/i)
+  return match?{severity:match[4].toLowerCase(),line:Number(match[1]),column:Number(match[2]),message:match[5].trim(),fatal:Boolean(match[3])}:{severity:/\berror\b/i.test(line)?'error':/\bwarning\b/i.test(line)?'warning':'info',message:line}
+ })
 }
 async function compile({target,code}){
  const error=validate(target,code)
@@ -26,7 +32,7 @@ async function compile({target,code}){
  fs.writeFileSync(path.join(sketch,'CircuitMind.ino'),code)
  const env=Object.fromEntries(Object.entries(process.env).filter(([k])=>/^(path|systemroot|temp|tmp|home|userprofile|localappdata|appdata|windir|pathext|comspec)$/i.test(k)))
  delete env.OPENROUTER_API_KEY
- if(process.platform==='win32')env.ARDUINO_DIRECTORIES_DATA=path.join(win,'Arduino15')
+ if(process.platform==='win32')env.ARDUINO_DIRECTORIES_DATA=toolchainData
  const libs=path.join(__dirname,'.arduino','libraries')
  const args=['compile','--fqbn',target,'--jobs','2','--no-color','--build-path',path.join(dir,'out')]
  if(fs.existsSync(libs))args.push('--libraries',libs)
@@ -37,7 +43,8 @@ async function compile({target,code}){
  clearTimeout(timer)
  const log=(errors+'\n'+out).trim().replaceAll(dir,'<build>').replaceAll(home,'~').slice(0,18000)
  if(err?.code==='ENOENT')return resolve({error:'Arduino CLI missing. Install it or set ARDUINO_CLI to its executable path.'})
- resolve({ok:!err&&!expired,log:expired||err?.killed?'Build timed out after four minutes.':log||(err?'Build failed. Check the installed toolchain.':'Build completed.'),target})
+ const finalLog=expired||err?.killed?'Build timed out after four minutes.':log||(err?'Build failed. Check the installed toolchain.':'Build completed.')
+ resolve({ok:!err&&!expired,log:finalLog,diagnostics:diagnostics(finalLog),target})
  })
  const timer=setTimeout(()=>{
   if(child.exitCode!==null||!child.pid)return
@@ -55,4 +62,15 @@ async function compile({target,code}){
  busy=false
  }
 }
-module.exports={compile,validate}
+async function compileProject(project,generate,options={}){
+ const results=[]
+ const maxAttempts=Math.max(1,Math.min(2,Number(options.maxAttempts)||1))
+ for(const item of (generate(project)?.firmware||[])){
+  if(!item.code){results.push({name:item.name,ok:false,error:'Generation blocked by preflight.',diagnostics:item.errors.map(message=>({severity:'error',message}))});continue}
+  let result
+  for(let attempt=1;attempt<=maxAttempts;attempt++){result=await compile({target:item.target,code:item.code});result.attempt=attempt;if(result.ok||result.error)break}
+  results.push({name:item.name,...result})
+ }
+ return {results,ok:results.length>0&&results.every(item=>item.ok)}
+}
+module.exports={compile,validate,diagnostics,compileProject}

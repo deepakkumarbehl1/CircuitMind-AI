@@ -1,6 +1,13 @@
 # Active Goal
 
-Current Goal: reconcile and scale the physical component ecosystem from source records through registry, search, realistic artwork, terminal mappings and project persistence. Browser acceptance is pending in `EXTERNAL_BLOCKERS.md`; electrical-safety and power-tree milestones remain paused.
+Current Goal: develop CircuitMind AI's circuit-aware firmware generation and development environment from the existing topology, platform and compiler infrastructure. CircuitGuard/electrical modules remain isolated; physical hardware verification, upload and live external retrieval are not claimed.
+
+## Firmware checkpoint (2026-12-15)
+
+- `firmware.js` now exposes data-driven platform adapters, bounded preflight assignment checks, protocol/library requirements, exact pin assignments and multi-controller project generation with explicit inter-controller contracts.
+- `compiler.js` now returns structured compiler diagnostics and bounded project compilation orchestration while retaining the existing server-side unchanged-generated-sketch boundary.
+- `node --test firmware.test.js access.test.js`: 7 passed, including actual topology-derived generation, unsupported-platform/driver rejection, multi-controller contracts and diagnostics validation.
+- One bounded Arduino CLI compile attempt reached the local toolchain after redirecting its data directory to `.arduino-data`, but initialization failed because the CLI attempted an unavailable `downloads.arduino.cc` index fetch and has no local package index. No successful compilation or hardware upload is claimed. Serial/upload remain hardware-dependent interfaces and are kept separate from generation and preflight; no further network retry is planned.
 
 ## Current checkpoint evidence (2026-12-15)
 

@@ -1,6 +1,11 @@
 const codeBox=$('sketch'),buildButton=$('compileCode')
-let generated,editorKey,original,building=false,editEpoch=0
+let generated,firmwareProject,editorKey,original,building=false,editEpoch=0
 const drafts=new Map()
+function persistFirmwareDraft(){
+ const saved={...(project.firmware?.drafts||{}),[editorKey]:{code:codeBox.value,base:original}}
+ project.firmware={schemaVersion:1,controllers:firmwareProject?.firmware?.map(item=>({name:item.name,target:item.target,platform:item.platform,protocols:item.protocols,libraries:item.libraries,errors:item.errors,warnings:item.warnings}))||[],contracts:firmwareProject?.contracts||[],drafts:saved}
+ try{localStorage.cmWorkspace=encodeWorkspace(workspace)}catch{}
+}
 function cursorInfo(){
  const before=codeBox.value.slice(0,codeBox.selectionStart)
  $('cursor').textContent='Line '+before.split('\n').length+' · Column '+(before.length-before.lastIndexOf('\n'))
@@ -18,8 +23,10 @@ function drawCode(){
 function openEditor(){
  editEpoch++
  editorKey='cmSketch.'+workspace.active+'.'+project.current
+ firmwareProject=typeof generateFirmwareProject==='function'?generateFirmwareProject(project):null
  generated=generateSketch(d,reservations(project,project.current))
  let draft=drafts.get(editorKey)
+ if(!draft)draft=project.firmware?.drafts?.[editorKey]
  try{draft??=JSON.parse(localStorage.getItem(editorKey))}catch{}
  original=draft?.base??generated.code
  codeBox.value=draft?.code??generated.code
@@ -28,12 +35,26 @@ function openEditor(){
  const box=$('codeWarnings')
  box.replaceChildren()
  const findings=currentAudit().issues
- for(const msg of [...generated.errors,...generated.warnings,...findings.map(([kind,text])=>kind+' · '+text)]){
+ const contractNotes=(firmwareProject?.contracts||[]).map(contract=>contract.id+' · '+contract.protocol+' '+contract.tx+' → '+contract.rx+' · '+contract.status)
+ for(const msg of [...generated.errors,...generated.warnings,...contractNotes,...findings.map(([kind,text])=>kind+' · '+text)]){
  const p=document.createElement('p');p.textContent=msg;box.append(p)
  }
  if(!box.children.length)box.textContent='No modeled conflicts.'
  $('buildOutput').textContent=building?'Build in progress…':'Ready for a local build. Save your sketch before changing assignments.'
+ const serial=$('connectSerial')
+ if(serial){serial.hidden=!('serial' in navigator);serial.onclick=connectSerial}
  drawCode()
+}
+let serialPort,serialReader
+async function connectSerial(){
+ const state=$('serialState'),output=$('serialOutput')
+ try{
+  if(serialReader){await serialReader.cancel();serialReader=null;state.textContent='Serial monitor stopped.';return}
+  serialPort=await navigator.serial.requestPort();await serialPort.open({baudRate:115200});state.textContent='Connected at 115200 baud. Hardware results are observational only.'
+  const decoder=new TextDecoderStream();serialPort.readable.pipeTo(decoder.writable).catch(()=>{});serialReader=decoder.readable.getReader()
+  while(serialReader){const {value,done}=await serialReader.read();if(done)break;if(value){output.textContent=(output.textContent+value).slice(-20000);output.scrollTop=output.scrollHeight}}
+ }catch(error){state.textContent=error?.name==='NotFoundError'?'Serial selection cancelled.':'Serial monitor unavailable: '+(error?.message||'permission or device error')}
+ finally{if(serialReader===null&&serialPort){await serialPort.close().catch(()=>{});serialPort=null}}
 }
 codeBox.onscroll=()=>{$('lineNumbers').scrollTop=codeBox.scrollTop}
 codeBox.onkeyup=codeBox.onclick=cursorInfo
@@ -41,6 +62,7 @@ codeBox.oninput=()=>{
  editEpoch++
  const draft={code:codeBox.value,base:original}
  drafts.set(editorKey,draft)
+ persistFirmwareDraft()
  $('buildOutput').textContent='Export edited drafts to your IDE. Local builds accept generated sketches only.'
  drawCode()
  try{localStorage.setItem(editorKey,JSON.stringify(draft))}catch{$('codeState').textContent='Browser storage unavailable · Session only'}

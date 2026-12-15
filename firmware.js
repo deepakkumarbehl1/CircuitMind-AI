@@ -1,8 +1,48 @@
-const targets=Object.freeze({'Arduino Uno':'arduino:avr:uno','ESP32-S3':'esp32:esp32:esp32s3','ESP32-P4':'esp32:esp32:esp32p4','RP2040':'rp2040:rp2040:rpipico','RP2350':'rp2040:rp2040:rpipico2'})
+const platformAdapters=Object.freeze({
+ 'Arduino Uno':Object.freeze({id:'arduino-avr',target:'arduino:avr:uno',serial:'Serial',i2c:'fixed',libraries:Object.freeze({BME280:['Adafruit_BME280','Adafruit_BusIO','Adafruit_Unified_Sensor'],SHT31:['Adafruit_SHT31','Adafruit_BusIO']}),validatePair:(pin,clock)=>pin===18&&clock===19}),
+ 'ESP32-S3':Object.freeze({id:'esp32-arduino',target:'esp32:esp32:esp32s3',serial:'Serial',i2c:'assignable',libraries:Object.freeze({BME280:['Adafruit_BME280','Adafruit_BusIO','Adafruit_Unified_Sensor'],SHT31:['Adafruit_SHT31','Adafruit_BusIO']}),validatePair:(pin,clock)=>pin!==clock}),
+ 'ESP32-P4':Object.freeze({id:'esp32-arduino',target:'esp32:esp32:esp32p4',serial:'Serial',i2c:'assignable',libraries:Object.freeze({BME280:['Adafruit_BME280','Adafruit_BusIO','Adafruit_Unified_Sensor'],SHT31:['Adafruit_SHT31','Adafruit_BusIO']}),validatePair:(pin,clock)=>pin!==clock}),
+ 'RP2040':Object.freeze({id:'rp2040-arduino',target:'rp2040:rp2040:rpipico',serial:'Serial',i2c:'assignable',libraries:Object.freeze({BME280:['Adafruit_BME280','Adafruit_BusIO','Adafruit_Unified_Sensor'],SHT31:['Adafruit_SHT31','Adafruit_BusIO']}),validatePair:(pin,clock)=>[0,4,8,12,16,20].includes(pin)&&clock===pin+1}),
+ 'RP2350':Object.freeze({id:'rp2040-arduino',target:'rp2040:rp2040:rpipico2',serial:'Serial',i2c:'assignable',libraries:Object.freeze({BME280:['Adafruit_BME280','Adafruit_BusIO','Adafruit_Unified_Sensor'],SHT31:['Adafruit_SHT31','Adafruit_BusIO']}),validatePair:(pin,clock)=>[0,4,8,12,16,20].includes(pin)&&clock===pin+1})
+})
+const targets=Object.freeze(Object.fromEntries(Object.entries(platformAdapters).map(([name,adapter])=>[name,adapter.target])))
+function platformFor(board){return platformAdapters[board]||null}
+function firmwarePreflight(c,links=[]){
+ const adapter=platformFor(c?.board==='ESP32-P4 Function EV v1.5.2'?'ESP32-P4':c?.board)
+ const errors=[],warnings=[],libraries=new Set(['Arduino']),protocols=new Set(),assignments=[]
+ if(!adapter)errors.push('Unsupported controller platform: '+String(c?.board||'unknown')+'.')
+ const ports=Array.isArray(c?.ports)?c.ports:[]
+ const validPin=n=>Number.isInteger(n)&&ports.includes(n)
+ const used=new Set((Array.isArray(links)?links:[]))
+ for(const [i,load] of (Array.isArray(c?.loads)?c.loads:[]).entries()){
+  if(load?.bus){protocols.add('I2C');const pin=load.pin,clock=load.clock
+   if(!validPin(pin)||!validPin(clock)||pin===clock)errors.push('Missing distinct I2C assignment on '+String(load.name||'component')+' #'+(i+1)+'.')
+   else if(!adapter?.validatePair(pin,clock))errors.push('Unsupported I2C pin pair '+pin+'/'+clock+' for '+c.board+'.')
+   if(load.addr==null)errors.push('Missing I2C address on '+String(load.name||'component')+' #'+(i+1)+'.')
+   const supported=adapter?.libraries?.[load.name]
+   if(!supported)errors.push('No verified firmware adapter for '+String(load.name||'I2C component')+'.')
+   else for(const library of supported)libraries.add(library)
+   if(Number.isInteger(pin))used.add(pin);if(Number.isInteger(clock))used.add(clock)
+   assignments.push({component:load.name||'I2C component',protocol:'I2C',pins:{sda:pin,scl:clock},address:load.addr})
+   continue
+  }
+  const signals=Array.isArray(load?.signals)?load.signals:[load]
+  for(const signal of signals){
+   if(!validPin(signal?.pin))errors.push('Missing or off-map GPIO on '+String(load?.name||'component')+'.')
+   else if(used.has(signal.pin))errors.push('GPIO '+signal.pin+' is already reserved or assigned.')
+   else {used.add(signal.pin);assignments.push({component:load.name||'component',protocol:'GPIO',pin:signal.pin})}
+  }
+  if(load?.signals||load?.custom||load?.volts===null)warnings.push(String(load?.name||'component')+' has no verified firmware driver; pins remain manual.')
+ }
+ for(const link of Array.isArray(c?.links)?c.links:[])if(!link?.protocol||!Number.isInteger(link.tx)||!Number.isInteger(link.rx))errors.push('Inter-controller link requires protocol, TX and RX assignments.')
+ if(links.length)protocols.add('UART')
+ return {adapter,errors:[...new Set(errors)],warnings:[...new Set(warnings)],libraries:[...libraries],protocols:[...protocols],assignments}
+}
 function generateSketch(c,links=[]){
  const board=c.board==='ESP32-P4 Function EV v1.5.2'?'ESP32-P4':c.board
- const target=Object.hasOwn(targets,board)?targets[board]:''
- const warnings=[],errors=[],libs=new Set(),headers=new Set(['Arduino'])
+ const adapter=platformFor(board),target=adapter?.target||''
+ const preflight=firmwarePreflight({...c,board},links)
+ const warnings=[...preflight.warnings],errors=[...preflight.errors],libs=new Set(preflight.libraries),headers=new Set(['Arduino'])
  const declarations=[],setup=[],loop=[]
  const sensors=c.loads.filter(l=>l.bus),used=new Set(links),pairs=new Set(),addresses=new Set()
  const valid=n=>Number.isInteger(n)&&n>=0&&n<=9999&&c.ports.includes(n)
@@ -66,6 +106,17 @@ function generateSketch(c,links=[]){
  const lines=a=>a.map(line=>'  '+line).join('\n')
  const code=['// CircuitMind | '+label(board)+' | 115200 baud','// Review electrical limits and assignments before using hardware.',...[...headers].map(h=>'#include <'+h+'.h>'),'',
  ...declarations,'','void setup() {','  Serial.begin(115200);',lines(setup),'}','','void loop() {',lines(loop),'  delay(1000);','}',''].join('\n')
- return {target,code:errors.length?'':code,errors:[...new Set(errors)],warnings,libraries:[...libs]}
+ return {target,platform:adapter?.id||null,code:errors.length?'':code,errors:[...new Set(errors)],warnings:[...new Set(warnings)],libraries:[...libs],protocols:preflight.protocols,assignments:preflight.assignments}
 }
-if(typeof module!=='undefined')module.exports={targets,generateSketch}
+function generateFirmwareProject(project){
+ const circuits=Array.isArray(project?.circuits)?project.circuits:[]
+ const links=Array.isArray(project?.links)?project.links:[]
+ const firmware=circuits.map((c,index)=>{
+  const reservations=links.flatMap(link=>link?.from===index?[link.tx]:link?.to===index?[link.rx]:[])
+  return {index,name:c.name||'Controller '+(index+1),...generateSketch(c,reservations)}
+ })
+ const contracts=links.map((link,index)=>({id:'link-'+(index+1),from:link.from,to:link.to,protocol:link.protocol||'UART',tx:link.tx,rx:link.rx,baud:Number.isInteger(link.baud)?link.baud:115200,status:Number.isInteger(link.tx)&&Number.isInteger(link.rx)?'assigned':'unresolved'}))
+ const errors=firmware.flatMap(item=>item.errors.map(error=>item.name+': '+error)).concat(contracts.filter(x=>x.status==='unresolved').map(x=>x.id+' has unresolved TX/RX assignments'))
+ return {schemaVersion:1,firmware,contracts,errors:[...new Set(errors)],ready:errors.length===0}
+}
+if(typeof module!=='undefined')module.exports={targets,platformAdapters,platformFor,firmwarePreflight,generateSketch,generateFirmwareProject}

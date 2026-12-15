@@ -78,11 +78,12 @@
 <div class=card><h2>Local tutor</h2><p>Run Ollama with a downloaded local model to explain findings on your computer.</p><button id=scan>Find models</button> <select hidden id=models aria-label="Ollama model"></select> <button hidden id=ask>Explain</button><p id=reply></p><hr><h2>Offline calculations</h2><div id=math></div></div></article></div>
 <div class=view id=Firmware hidden>
 <article><div class=card>
-<section><strong>CircuitMind.ino</strong><button id=regenerate>Regenerate</button><button id=downloadCode>Download .ino</button><button id=compileCode class=primary>Compile</button></section>
+<section><strong>CircuitMind.ino</strong><button id=regenerate>Regenerate</button><button id=downloadCode>Download .ino</button><button id=compileCode class=primary>Compile</button><button id=connectSerial hidden>Serial monitor</button></section>
 <p id=codeState role=status></p>
 <div id=editor><pre id=lineNumbers aria-hidden=true></pre><textarea spellcheck=false wrap=off id=sketch aria-label="Arduino sketch" placeholder="Resolve the listed issues to generate firmware."></textarea></div>
 <section><small id=cursor></small><small>Arduino C++ · 115200 baud</small></section>
 <h2>Build output</h2><pre id=buildOutput role=status></pre></div>
+<div class=card><h2>Serial monitor</h2><p id=serialState role=status>Hardware communication is opt-in and separate from compilation.</p><pre id=serialOutput></pre></div>
 <aside class=card><h2>Build target</h2><p id=targetName></p><h2>Libraries</h2><p id=dependencies></p><h2>Generation checks</h2><div id=codeWarnings></div><button data-go=Studio>Review wiring ↗</button><p>Compilation checks the sketch for the selected board. It does not upload firmware or validate electrical safety.</p></aside></article></div>
 <footer>Educational estimates · Verify ratings and pin capabilities against datasheets before connecting hardware.</footer></main>
 <script src=engine.js></script><script src=suppliers.js></script><script src=evelta.js></script><script src=sheets.js></script><script src=discovery.js></script><script src=firmware.js></script><script src=schema.js></script><script src=registry.js></script><script src=physical-assets.js></script><script src=universal.js></script><script src=component-stress.js></script><script src=electrical-safety.js></script><script src=studio.js></script><script src=components.js></script><script src=art.js></script><script src=canvas.js></script><script src=universal-canvas.js></script><script src=editor.js></script><script src=account.js></script><script src=startup.js></script></body></html>
