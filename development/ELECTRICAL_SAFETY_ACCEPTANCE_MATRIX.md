@@ -15,7 +15,7 @@ Audited from checkpoint `f292af9`; external network/browser blockers are exclude
 | GPIO multiplexing, input-only, boot/PWM/ADC restrictions | Partial | CM-GPIO-001/002, CM-ADC-001; legacy GPIO checks | Capability metadata is not universally populated |
 | Supporting circuitry and recursive dependencies | Implemented/partial | `dependency-rules.js`, supporting requirement tests | Recursive handoff exists; broad component ratings remain unknown |
 | Missing-component BOM | Implemented | `engineering-bom.js`, workflow tests | Structured requirement IDs preserve independent local parts |
-| Fault correction isolation/reassessment | Partial | Existing correction tests; current audit reruns | No dedicated audit test proving unrelated findings remain after every safety correction |
+| Fault correction isolation/reassessment | Verified locally | `correction-engine.test.js` runs the real Studio topology through an approved divider correction, re-audits before/after/reload and asserts the unrelated fuse finding and wire remain | Browser undo/reopen and real component qualification remain pending |
 | Coverage/profile discrepancy | Corrected measurement | `tools/enrichment-inventory.cjs` now reports reference profiles separately | 2,316 physical records; 5 reference profiles; 0 bulk enriched profiles |
 
 The 122-test regression suite passes at the audited checkpoint. Missing/partial rows are not represented as completed.
