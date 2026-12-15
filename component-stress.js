@@ -4,7 +4,7 @@ const stressFields = {
  diode:['forwardCurrentMaxA','reverseVoltageMax'],
  mosfet:['drainVoltageMax','drainCurrentMaxA','onResistanceOhms','powerWatts','soaDrainVoltage','soaPulseDurationS','soaCurrentMaxA'],
  fuse:['continuousCurrentMaxA','voltageMax','interruptCurrentMaxA','clearingTestCurrentA','clearingTimeMaxS','downstreamWithstandTimeS'],
- motor:[],
+ motor:['motorOperatingVoltageMax'],
  'motor-driver':['continuousCurrentMaxA','peakCurrentMaxA','peakDurationMaxS'],
  battery:['chemistry','chargeMethod','seriesCells','chargeVoltageMax','chargeCurrentMaxA'],
  charger:['chemistry','chargeMethod','seriesCells','chargeVoltageMax','chargeCurrentMaxA']
@@ -13,7 +13,7 @@ const stressOperatingFields = {
  diode:['forwardCurrentA'],
  mosfet:['drainCurrentA','rmsCurrentA','pulseDrainVoltage','pulseDrainCurrentA','pulseDurationS','soaCondition'],
  fuse:['continuousCurrentA','openCircuitVoltage','prospectiveFaultCurrentA','clearingCondition'],
- motor:['runningCurrentA','startupCurrentA','startupDurationS','stallCurrentA','stallDurationS']
+ motor:['runningCurrentA','startupCurrentA','startupDurationS','stallCurrentA','stallDurationS','driverCondition']
 }
 
 // Only explicit, unconditional scalar ratings are eligible for automatic binding.
@@ -130,15 +130,25 @@ function inspectComponentStress(load, nets, add, loads = []) {
   break
  case 'motor': {
   const driver = connectedPeer('motor-driver')
-  compare('CM-MOTOR-001', operating.runningCurrentA, rating('continuousCurrentMaxA', driver || {}), 'Motor running current at the connected driver (A)')
+  const driverRating = key => {
+   const field=driver?.[key]
+   return !field?.condition||field.condition===operating.driverCondition?rating(key,driver||{}):undefined
+  }
+  const continuous=driverRating('continuousCurrentMaxA')
+  compare('CM-MOTOR-001', operating.runningCurrentA, continuous, 'Motor running current at the connected driver (A)')
   for (const mode of ['startup', 'stall']) {
    const duration = operating[mode + 'DurationS']
-   const pulse = rating('peakDurationMaxS', driver || {})
-   const limit = number(duration) && number(pulse) && duration <= pulse
-    ? rating('peakCurrentMaxA', driver || {})
-    : rating('continuousCurrentMaxA', driver || {})
-   compare('CM-MOTOR-' + (mode === 'startup' ? '002' : '003'), operating[mode + 'CurrentA'], limit, 'Motor ' + mode + ' current at the connected driver (A)')
+   const pulse = driverRating('peakDurationMaxS')
+   const peak = driverRating('peakCurrentMaxA')
+   const current=operating[mode + 'CurrentA']
+   let limit
+   if(number(continuous)&&number(current)&&current<=continuous)limit=continuous
+   else if(number(duration)&&duration>0&&number(pulse)&&pulse>0)limit=duration<=pulse?peak:continuous
+   else if(number(peak)&&number(current)&&current>peak)limit=peak
+   compare('CM-MOTOR-' + (mode === 'startup' ? '002' : '003'), current, limit, 'Motor ' + mode + ' current at the connected driver (A)')
   }
+  if(profile.motorOperatingVoltageMax)compare('CM-MOTOR-004',Math.abs(voltage),rating('motorOperatingVoltageMax'),
+   'Motor terminal voltage (V)','motorOperatingVoltageMax')
   break
  }
  case 'battery': {

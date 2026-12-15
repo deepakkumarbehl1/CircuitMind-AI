@@ -229,6 +229,19 @@ test('motor compares startup and stall against the wired driver and its pulse du
  assert.deepEqual(run(operating).map(f=>f.rule),['CM-MOTOR-003'])
  assert.deepEqual(run({...operating,stallCurrentA:1}),[])
  assert.ok(run(operating,false).every(f=>f.severity==='Unknown'))
+ assert.equal(run({...operating,startupDurationS:undefined}).find(f=>f.rule==='CM-MOTOR-002').severity,'Unknown')
+ const conditional={...driver,peakCurrentMaxA:{...rating(2),condition:'specified board and pulse duty'},
+  peakDurationMaxS:{...rating(0.1),condition:'specified board and pulse duty'}}
+ const check=state=>inspectPair('motor',{},'motor-driver',conditional,state)
+ assert.equal(check(operating).find(f=>f.rule==='CM-MOTOR-002').severity,'Unknown')
+ assert.equal(check({...operating,driverCondition:'specified board and pulse duty'}).some(f=>f.rule==='CM-MOTOR-002'),false)
+ assert.equal(check({...operating,driverCondition:'specified board and pulse duty',startupCurrentA:2.1})
+  .find(f=>f.rule==='CM-MOTOR-002').severity,'Critical')
+ const voltage=(volts)=>inspect({kind:'motor',motorOperatingVoltageMax:rating(6)},volts,operating)
+  .find(f=>f.rule==='CM-MOTOR-004')
+ assert.equal(voltage(-6),undefined)
+ assert.equal(voltage(-6.1).severity,'Critical')
+ assert.equal(voltage(undefined).severity,'Unknown')
 })
 
 test('charging compares verified pack and connected charger fields and retains conflicts', () => {

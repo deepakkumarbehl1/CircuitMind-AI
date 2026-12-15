@@ -157,6 +157,8 @@ function renderStressInspector(load){
   const soaRatingCondition=kind.value==='mosfet'?field(form,'Documented SOA conditions (temperature, single or repetitive pulse)','text',profile.soaCurrentMaxA?.condition):null
   const clearingRatingCondition=kind.value==='fuse'?field(form,'Documented fuse clearing test conditions','text',profile.clearingTimeMaxS?.condition):null
   const withstandRatingCondition=kind.value==='fuse'?field(form,'Documented downstream withstand test conditions','text',profile.downstreamWithstandTimeS?.condition):null
+  const driverRatingCondition=kind.value==='motor-driver'?field(form,'Documented driver test conditions (cooling and pulse duty)','text',
+   profile.peakCurrentMaxA?.condition||profile.continuousCurrentMaxA?.condition):null
   const reference=field(form,'Common voltage reference identifier','text',operating.reference)
   const voltages=pads.map(pad=>[pad.id,field(form,(pad.label||pad.id)+' operating voltage (V)','number',operating.terminalVoltages?.[pad.id]?.volts)])
   const inputLimits=pads.map(pad=>[pad.id,field(form,(pad.label||pad.id)+' documented input maximum (V)','number',profile.inputLimits?.[pad.id]?.value)])
@@ -266,6 +268,9 @@ function renderStressInspector(load){
     if(measured===undefined)continue
     const conditionInputs={thermalResistanceCPerW:thermalRatingCondition,onResistanceOhms:resistanceRatingCondition,
      soaCurrentMaxA:soaRatingCondition,clearingTimeMaxS:clearingRatingCondition,downstreamWithstandTimeS:withstandRatingCondition}
+    if(kind.value==='motor-driver')for(const key of ['continuousCurrentMaxA','peakCurrentMaxA','peakDurationMaxS']){
+     conditionInputs[key]=driverRatingCondition
+    }
     const condition=conditionInputs[key]?value(conditionInputs[key]):undefined
     const previous=profile[key]
     if(kind.value===profile.kind && previous?.value===measured && previous.condition===condition)next[key]=previous
