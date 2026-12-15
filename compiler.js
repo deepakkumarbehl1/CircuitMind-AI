@@ -1,6 +1,6 @@
 const fs=require('node:fs'),path=require('node:path'),os=require('node:os'),crypto=require('node:crypto')
 const {execFile}=require('node:child_process')
-const {targets}=require('./firmware')
+const {platformAdapters}=require('./firmware')
 const home=os.homedir(),win=path.join(home,'AppData','Local'),toolchainData=path.join(__dirname,'.arduino-data')
 const cliPaths=[process.env.ARDUINO_CLI,...[path.join(win,'Programs'),'C:/Program Files'].map(base=>path.join(base,'Arduino IDE/resources/app/lib/backend/resources/arduino-cli.exe'))]
 const cli=cliPaths.find(p=>p&&fs.existsSync(p))||'arduino-cli'
@@ -15,7 +15,7 @@ function readCache(cachePath){try{const data=JSON.parse(fs.readFileSync(cachePat
 function writeCache(cachePath,entries){try{fs.mkdirSync(path.dirname(cachePath),{recursive:true});const tmp=cachePath+'.tmp';fs.writeFileSync(tmp,JSON.stringify({version:1,entries:entries.slice(-32)}));fs.renameSync(tmp,cachePath)}catch{}
 }
 function validate(target,code){
- if(!Object.values(targets).includes(target))return 'Select a supported board target.'
+ if(!Object.values(platformAdapters).some(adapter=>adapter.target===target))return 'Select a supported board target.'
  if(typeof code!=='string'||!code.trim()||Buffer.byteLength(code)>64000)return 'Provide a sketch of up to 64 KB.'
  const plain=code.replace(/^#include <(?:Arduino|Wire|Adafruit_BME280|Adafruit_SHT31)\.h>\r?$/gm,'')
  if(/#|%:|\?\?|\\\s*[\r\n]|\b(?:asm|__asm__|__asm|_Pragma|__has_include|__has_embed)\b|\0/.test(plain))return 'Local builds allow only the supplied Arduino, Wire and Adafruit includes. Export other sketches to your IDE.'
