@@ -10,6 +10,18 @@ function toolchainStatus(){
  const dataPath=toolchainData
  return {executable:cli,configured:cli!=='arduino-cli'||cliPaths.some(p=>p&&fs.existsSync(p)),dataPath,packageIndex:fs.existsSync(path.join(dataPath,'package_index.json')),libraryPath:path.join(__dirname,'.arduino','libraries'),libraries:fs.existsSync(path.join(__dirname,'.arduino','libraries'))}
 }
+function compilerEnvironment(dataPath=toolchainData){
+ const env=Object.fromEntries(Object.entries(process.env).filter(([k])=>/^(path|systemroot|temp|tmp|home|userprofile|localappdata|appdata|windir|pathext|comspec)$/i.test(k)))
+ delete env.OPENROUTER_API_KEY
+ if(process.platform==='win32')env.ARDUINO_DIRECTORIES_DATA=dataPath
+ return env
+}
+function describeCompilerInvocation({target,sketchDir,buildPath,librariesPath=path.join(__dirname,'.arduino','libraries')}={}){
+ const args=['compile','--fqbn',target,'--jobs','2','--no-color','--build-path',buildPath]
+ if(librariesPath&&fs.existsSync(librariesPath))args.push('--libraries',librariesPath)
+ args.push(sketchDir)
+ return {executable:cli,args,cwd:path.dirname(sketchDir),dataPath:toolchainData,librariesPath:fs.existsSync(librariesPath)?librariesPath:null,environment:compilerEnvironment()}
+}
 function cacheKey(target,code,identity={}){return crypto.createHash('sha256').update(JSON.stringify({target,code,toolchain:identity.toolchain||null,dependencies:[...(identity.dependencies||[])].sort(),compiler:identity.compiler||null})).digest('hex')}
 function readCache(cachePath){try{const data=JSON.parse(fs.readFileSync(cachePath,'utf8'));return data?.version===1&&Array.isArray(data.entries)?data.entries:[]}catch{return []}}
 function writeCache(cachePath,entries){try{fs.mkdirSync(path.dirname(cachePath),{recursive:true});const tmp=cachePath+'.tmp';fs.writeFileSync(tmp,JSON.stringify({version:1,entries:entries.slice(-32)}));fs.renameSync(tmp,cachePath)}catch{}
@@ -36,7 +48,8 @@ function classifyDiagnostics(log=''){
   if(/No such file or directory|file not found|cannot find.*(include|library)|fatal error:.*\.h/i.test(text)){const header=text.match(/([A-Za-z0-9_.-]+)\.h/i)?.[1]||'the missing library';return {...item,kind:'missing-library',dependency:header,action:'Install the named library through the official board/library manager, then regenerate or recompile.',manual:{source:'https://docs.arduino.cc/software/ide-v2/tutorials/ide-v2-installing-a-library/',powershell:'arduino-cli lib install "'+header+'"',verify:'arduino-cli lib list'}}}
   if(/was not declared|no matching function|not a member of|invalid conversion|cannot convert/i.test(text))return {...item,kind:'incompatible-api',action:'Select the API variant supported by the declared library and board, then preview the generated change.'}
   if(/unknown board|invalid FQBN|platform.*not found|board.*not found/i.test(text))return {...item,kind:'target-configuration',action:'Select an installed board target whose FQBN matches the project controller.',manual:{source:'https://arduino.github.io/arduino-cli/latest/commands/arduino-cli_core_install/',powershell:'arduino-cli core install <package:architecture>',verify:'arduino-cli core list'}}
-  if(/Illegal System DLL Relocation|fork\/exec|cannot execute|permission denied.*(exe|toolchain)/i.test(text))return {...item,kind:'toolchain-runtime',action:'Repair or reinstall the installed compiler toolchain, then rerun the same target without changing generated source.',manual:{source:'https://arduino.github.io/arduino-cli/latest/commands/arduino-cli_core_install/',powershell:'arduino-cli core uninstall <package:architecture>\narduino-cli core install <package:architecture>',verify:'arduino-cli core list'}}
+  if(/Illegal System DLL Relocation|system DLL .*relocated in memory/i.test(text))return {...item,kind:'native-executable-loading',action:'The native compiler process could not load under Windows. Compare the executable path, data directory, working directory and filtered environment with the external acceptance report; do not alter source code.',manual:{source:'https://learn.microsoft.com/powershell/module/microsoft.powershell.management/get-item',powershell:'Get-Item $env:ARDUINO_AVR_GCC; Get-Command arduino-cli; Get-ChildItem Env:PATH',verify:'Run tools/firmware-compiler-acceptance.cjs outside the restricted environment'}}
+  if(/fork\/exec|cannot execute|permission denied.*(exe|toolchain)/i.test(text))return {...item,kind:'toolchain-runtime',action:'Repair or reinstall the installed compiler toolchain, then rerun the same target without changing generated source.',manual:{source:'https://arduino.github.io/arduino-cli/latest/commands/arduino-cli_core_install/',powershell:'arduino-cli core uninstall <package:architecture>\narduino-cli core install <package:architecture>',verify:'arduino-cli core list'}}
   if(/expected [';)]|undeclared|redefinition|conflicting declaration|syntax error/i.test(text))return {...item,kind:'invalid-declaration',action:'Preview a minimal declaration or syntax correction before approval.'}
   if(/not supported|unsupported|not available on|invalid pin|GPIO/i.test(text))return {...item,kind:'unsupported-peripheral',action:'Choose a documented pin/function or remove the unsupported peripheral assignment.'}
   return {...item,kind:'unclassified',action:'Inspect the source line and project preflight evidence before editing.'}
@@ -61,16 +74,11 @@ async function compile({target,code,dependencies=[],cachePath=defaultCachePath,c
  const sketch=path.join(dir,'CircuitMind')
  fs.mkdirSync(sketch)
  fs.writeFileSync(path.join(sketch,'CircuitMind.ino'),code)
- const env=Object.fromEntries(Object.entries(process.env).filter(([k])=>/^(path|systemroot|temp|tmp|home|userprofile|localappdata|appdata|windir|pathext|comspec)$/i.test(k)))
- delete env.OPENROUTER_API_KEY
- if(process.platform==='win32')env.ARDUINO_DIRECTORIES_DATA=toolchainData
  const libs=path.join(__dirname,'.arduino','libraries')
- const args=['compile','--fqbn',target,'--jobs','2','--no-color','--build-path',path.join(dir,'out')]
- if(fs.existsSync(libs))args.push('--libraries',libs)
- args.push(sketch)
+ const invocation=describeCompilerInvocation({target,sketchDir:sketch,buildPath:path.join(dir,'out'),librariesPath:libs})
  const result=await new Promise(resolve=>{
  let expired=false
- const child=execFile(cli,args,{cwd:dir,env,windowsHide:true,timeout:255000,maxBuffer:2**21},(err,out,errors)=>{
+ const child=execFile(invocation.executable,invocation.args,{cwd:invocation.cwd,env:invocation.environment,windowsHide:true,timeout:255000,maxBuffer:2**21},(err,out,errors)=>{
  clearTimeout(timer)
  const log=(errors+'\n'+out).trim().replaceAll(dir,'<build>').replaceAll(home,'~').slice(0,18000)
  if(err?.code==='ENOENT')return resolve({error:'Arduino CLI missing. Install it or set ARDUINO_CLI to its executable path.'})
@@ -106,4 +114,4 @@ async function compileProject(project,generate,options={}){
  }
  return {results,ok:results.length>0&&results.every(item=>item.ok)}
 }
-module.exports={compile,validate,diagnostics,classifyDiagnostics,proposeCorrections,safeCorrection,compileProject,cacheKey,readCache,writeCache,toolchainStatus}
+module.exports={compile,validate,diagnostics,classifyDiagnostics,proposeCorrections,safeCorrection,compileProject,cacheKey,readCache,writeCache,toolchainStatus,compilerEnvironment,describeCompilerInvocation}
