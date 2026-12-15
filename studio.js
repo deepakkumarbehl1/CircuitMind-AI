@@ -567,6 +567,7 @@ function go(k){
  if($('architecturePanel'))$('architecturePanel').hidden=k!=='Architect'
  if($('system'))$('system').hidden=!['Architect','Review'].includes(k)
  if($('library'))$('library').hidden=['Code','Review'].includes(k)
+ if(k==='Architect'&&$('library'))$('library').open=true
  if(k==='Firmware'||k==='Code'){openEditor();$('title').textContent='Code · Firmware Studio'}
  if(k==='Simulate'){$('simulationPanel')?.setAttribute('open','')}
  if(k==='Review')$('scanProject')?.focus()

@@ -63,6 +63,7 @@ async function main() {
     assert.equal(diagnostics.registryIntegrity.validTerminals, diagnostics.registryIntegrity.total)
     assert.equal(diagnostics.registryIntegrity.placementEligible, diagnostics.registryIntegrity.total)
     await page.getByRole('button', { name: 'Architect' }).click()
+    await page.waitForFunction(() => document.getElementById('library')?.open && document.getElementById('filter')?.getClientRects().length > 0)
     const filter = page.locator('#filter')
     for (const sample of samples) {
       const profile = await page.evaluate(name => window.CircuitMindPhysicalLibrary.search(name, { limit: 1 })[0] || null, sample.name)
@@ -104,6 +105,7 @@ async function main() {
     await page.reload({ waitUntil: 'domcontentloaded', timeout: 30000 })
     await page.waitForFunction(() => document.documentElement.dataset.startup === 'ready')
     await page.getByRole('button', { name: 'Architect' }).click()
+    await page.waitForFunction(() => document.getElementById('library')?.open && document.getElementById('filter')?.getClientRects().length > 0)
     const reopened = await page.evaluate(() => JSON.parse(localStorage.cmWorkspace).projects[0].circuits[0])
     assert.equal(reopened.loads.length, persisted.loads.length); assert.equal(reopened.wires.length, persisted.wires.length); assert.equal(reopened.loads[1]?.angle, 90)
     diagnostics.reloaded = true
