@@ -16,12 +16,14 @@ This is an additive, sanitized evidence record for the Goal associated with thre
 | Goal creation time | `2026-12-15T09:01:25Z` (`2026-12-15T14:31:25+05:30`) |
 | Initial Goal status | `active` |
 | Initial token usage exposed by Goal API | `0` |
+| Usage snapshot before Goal closure | `28,850` tokens; `166` seconds elapsed |
+| Goal metadata update observed | `2026-12-15T09:04:11Z` (`2026-12-15T14:34:11+05:30`) |
 | Token budget | Not provided |
 | Model name | Unavailable through the repository and Goal API |
 | Reasoning effort | Unavailable through the repository and Goal API |
 | Session identifier distinct from thread ID | Unavailable |
 
-The final status and usage fields must be read from the Goal API when this Goal is closed; no values are inferred here.
+The Goal API snapshot above is the authoritative usage available before closure. Any final status returned by `goals.update_goal` remains authoritative; no values are inferred here.
 
 ## Prompt and response preservation
 
