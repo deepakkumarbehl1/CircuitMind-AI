@@ -1,6 +1,20 @@
 const test = require('node:test')
 const assert = require('node:assert/strict')
-const {inspectElectricalSafety} = require('./electrical-safety')
+const {inspectElectricalSafety,studioSafetyTopology} = require('./electrical-safety')
+
+test('Studio physical wire chains propagate operating evidence and quarantine conflicting potentials', () => {
+ const circuit={loads:[
+  {stressOperating:{terminalVoltages:{out:{volts:6,reference:'r'},gnd:{volts:0,reference:'r'}}}},
+  {},
+  {stressRatings:{kind:'capacitor',pins:['a','b'],voltageMax:rating(5)},stressOperating:{reference:'r'}}
+ ]}
+ const node=(i,pad)=>({i,pad})
+ const edges=[[node(0,'out'),node(1,'tap')],[node(1,'tap'),node(2,'a')],[node(0,'gnd'),node(2,'b')]]
+ const audit=()=>inspectElectricalSafety(studioSafetyTopology(circuit,edges,()=>({kind:'passive'})))
+ assert.equal(audit().findings[0].severity,'Critical')
+ circuit.loads[1].stressOperating={terminalVoltages:{tap:{volts:4,reference:'r'}}}
+ assert.equal(audit().findings[0].severity,'Unknown')
+})
 
 const rating = value => ({value, source:'Synthetic regression fixture'})
 function inspectPair(kind, local, peerKind, peer, operating, connected = true) {

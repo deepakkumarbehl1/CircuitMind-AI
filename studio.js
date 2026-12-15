@@ -1,4 +1,4 @@
-if(!window.setElectricalInspectorLoad){const s=document.createElement('script');s.src='enrichment.js';document.head.append(s);const v=document.createElement('script');v.src='electrical-validation-ui.js';document.head.append(v);const d=document.createElement('script');d.src='supporting-requirements-ui.js';document.head.append(d);const c=document.createElement('script');c.src='enrichment-dashboard.js';document.head.append(c);const e=document.createElement('script');e.src='electrical-safety.js';document.head.append(e)}
+if(!window.setElectricalInspectorLoad){const s=document.createElement('script');s.src='enrichment.js';document.head.append(s);const v=document.createElement('script');v.src='electrical-validation-ui.js';document.head.append(v);const d=document.createElement('script');d.src='supporting-requirements-ui.js';document.head.append(d);const c=document.createElement('script');c.src='enrichment-dashboard.js';document.head.append(c)}
 const $=id=>document.getElementById(id)
 let workspace=initialWorkspace(),storageOK=true
 try{
@@ -7,7 +7,18 @@ try{
 }catch{storageOK=false}
 let project=workspace.projects[workspace.active],d=project.circuits[project.current],idx=0,version=0
 const applyElectricalEvidence=window.CircuitMindElectricalBridge?.applyElectricalEvidence||(()=>{})
-const currentAudit=()=>{d.loads.forEach(applyElectricalEvidence);const result=verifyCircuit(project,project.current,d);if(typeof inspectElectricalSafety==='function'){const safety=inspectElectricalSafety(d);result.issues.push(...safety.findings.map(f=>[f.severity,f.message]));result.safety=safety}return result}
+function auditStudioCircuit(circuit,index,result=verifyCircuit(project,index,circuit)){
+ if(typeof inspectElectricalSafety==='function'){
+  const topology=studioSafetyTopology(circuit,Parts.edges(circuit),endpoint=>Parts.ref(circuit,endpoint)?.pad)
+  result.safety=inspectElectricalSafety(topology)
+  result.issues.push(...result.safety.findings.map(f=>[f.severity,f.message]))
+ }
+ return result
+}
+const currentAudit=()=>{
+ d.loads.forEach(applyElectricalEvidence)
+ return auditStudioCircuit(d,project.current)
+}
 function reviewLine(parent,title,detail){
  const line=document.createElement('div'),head=document.createElement('b'),body=document.createElement('small')
  head.textContent=title;body.textContent=detail;line.append(head,body);$(parent).append(line)

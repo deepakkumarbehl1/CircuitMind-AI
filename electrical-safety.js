@@ -1,6 +1,46 @@
 const componentStressCheck = typeof module !== 'undefined'
  ? require('./component-stress.js').inspectComponentStress
  : inspectComponentStress
+
+// Studio indexes endpoints by instance and pad. Union physical wires into electrical nets.
+function studioSafetyTopology(circuit, edges, resolvePad) {
+ const parents = new Map(), endpoints = new Map()
+ const key = endpoint => JSON.stringify([endpoint.i, endpoint.pad])
+ const root = start => {
+  let current = start
+  while (parents.get(current) !== current) current = parents.get(current)
+  return current
+ }
+ for (const [a,b] of edges) {
+  if (!resolvePad(a) || !resolvePad(b)) continue
+  for (const endpoint of [a,b]) {
+   const id = key(endpoint)
+   if (!parents.has(id)) parents.set(id,id)
+   endpoints.set(id,endpoint)
+  }
+  const left = root(key(a)), right = root(key(b))
+  parents.set(left,right)
+ }
+ const grouped = new Map()
+ for (const [key,endpoint] of endpoints) {
+  const group = root(key)
+  if (!grouped.has(group)) grouped.set(group,[])
+  grouped.get(group).push(endpoint)
+ }
+ const nets = Array.from(grouped.values(), group => {
+  const terminals = group.map(endpoint => ({
+   component: 'instance:' + endpoint.i,
+   pin: endpoint.pad,
+   role: resolvePad(endpoint).kind === 'ground' ? 'ground' : 'unknown'
+  }))
+  const values = group.map(endpoint => circuit.loads[endpoint.i]?.stressOperating?.terminalVoltages?.[endpoint.pad])
+   .filter(value => Number.isFinite(value?.volts) && typeof value.reference === 'string' && value.reference)
+  const first = values[0]
+  const consistent = first && values.every(value => value.volts === first.volts && value.reference === first.reference)
+  return consistent ? {terminals, actualVoltage:first.volts, reference:first.reference} : {terminals}
+ })
+ return {loads:circuit.loads.map((load,index) => ({...load,id:'instance:' + index})),nets}
+}
 // Generic topology-aware electrical safety rules. Unknowns remain findings; absence of a warning is not proof of safety.
 function inspectElectricalSafety(circuit={}){
  const findings=[],loads=Array.isArray(circuit.loads)?circuit.loads:[],nets=Array.isArray(circuit.nets)?circuit.nets:Array.isArray(circuit.wires)?circuit.wires:[]
@@ -13,4 +53,4 @@ function inspectElectricalSafety(circuit={}){
  if(!loads.length&&!nets.length)add('CM-COVERAGE-000','Unknown','No connected electrical topology was supplied; circuit safety is unverified.',{verification:'unknown'})
  return {findings,coverage:{rulesEvaluated:8,findings:findings.length,verified:findings.every(f=>f.severity!=='Unknown')}}
 }
-if(typeof module!=='undefined')module.exports={inspectElectricalSafety};else window.inspectElectricalSafety=inspectElectricalSafety
+if(typeof module!=='undefined')module.exports={inspectElectricalSafety,studioSafetyTopology};else window.inspectElectricalSafety=inspectElectricalSafety

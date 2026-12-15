@@ -8,7 +8,8 @@ $('scanProject').onclick=()=>{
  const report=reportFor(project)
  $('scanDetails').replaceChildren()
  let count=0
- report.audits.forEach(({circuit,issues,scan,checks},i)=>{
+ report.audits.forEach((audit,i)=>{
+  const {circuit,issues,scan,checks}=auditStudioCircuit(project.circuits[i],i,audit)
   const button=document.createElement('button')
   button.textContent=circuit+' · '+checks.length+' checks · '+issues.length+' findings ↗'
   button.onclick=()=>{$('scanDialog').close();selectCircuit(i);go('Studio')}
