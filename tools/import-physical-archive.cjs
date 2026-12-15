@@ -42,7 +42,9 @@ function writeAsset(assetDir,hash,svg,makePng=true){
  if(makePng){
   const pngPath=path.join(assetDir,hash+'.png')
   if(!fs.existsSync(pngPath)){
-   const render=new Resvg(svg,{font:{loadSystemFonts:false}})
+   // Keep untrusted source viewBoxes from allocating an unbounded thumbnail.
+   const thumbnailSvg=svg.replace(/<svg\b([^>]*)>/i,(full,attrs)=>'<svg'+attrs.replace(/\s(?:width|height)="[^"]*"/gi,'')+' width="512" height="512">')
+   const render=new Resvg(thumbnailSvg,{font:{loadSystemFonts:false}})
    fs.writeFileSync(pngPath,render.render().asPng())
   }
  }
