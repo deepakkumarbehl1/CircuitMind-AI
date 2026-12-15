@@ -89,7 +89,9 @@ $('reviewChanges').onclick=()=>{
    }
   }
   for(const control of Object.values(fields))control.oninput=refresh
-  [sourceSelect,targetSelect,groundSelect].forEach(s=>s.onchange=refresh);$('rejectPhysicalCorrection').onclick=()=>{physical.hidden=true;approve.onclick=null};refresh()
+  for(const select of [sourceSelect,targetSelect,groundSelect])select.onchange=refresh
+  $('rejectPhysicalCorrection').onclick=()=>{physical.hidden=true;approve.onclick=null}
+  refresh()
  }else if(physical)physical.hidden=true
  for(const [type,msg] of after.issues)reviewLine('remaining',type,msg)
  if(!after.issues.length)$('remaining').textContent='No remaining findings within modeled checks.'

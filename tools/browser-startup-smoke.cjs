@@ -9,11 +9,12 @@ async function main(){
  const url=process.env.CIRCUITMIND_URL||'http://127.0.0.1:4178/'
  const handler=createServer('').listeners('request')[0]
  try{
-  for(const scenario of ['normal','optional unavailable','optional timeout','invalid saved workspace','saved electrical evidence','safety inspector and BOM']){
+  for(const scenario of ['normal','optional unavailable','optional timeout','invalid saved workspace','saved electrical evidence','safety inspector and BOM','divider approval and undo']){
    if(process.env.CIRCUITMIND_STARTUP_SCENARIO&&scenario!==process.env.CIRCUITMIND_STARTUP_SCENARIO)continue
    const page=await browser.newPage()
+   page.setDefaultTimeout(7000)
    const errors=[]
-   page.on('pageerror',error=>errors.push(error.message))
+   page.on('pageerror',error=>errors.push(error.stack||error.message))
    page.on('console',message=>{if(message.type()==='error'&&message.text().includes('startup failed'))errors.push(message.text())})
    if(scenario==='invalid saved workspace'){
     await page.addInitScript(()=>localStorage.setItem('cmWorkspace','{"projects":[]}'))
@@ -38,6 +39,23 @@ async function main(){
       voltageMax:{value:5,source:'Synthetic cap fixture p. 1'}},stressOperating:{reference:'return'}}
     )
     circuit.wires=[[{i:0,pad:'p'},{i:1,pad:'a'}],[{i:0,pad:'n'},{i:1,pad:'b'}]]
+    await page.addInitScript(data=>{
+     if(!localStorage.getItem('cmWorkspace'))localStorage.setItem('cmWorkspace',data)
+    },encodeWorkspace(workspace))
+   }
+   if(scenario==='divider approval and undo'){
+    const workspace=initialWorkspace()
+    const circuit=workspace.projects[0].circuits[0]
+    const part=(name,ids)=>Parts.peripheral({name,w:70,h:40,pads:ids.map((id,index)=>({id,label:id,kind:'passive',x:index*30,y:16}))})
+    circuit.loads.push(
+     {...part('Synthetic echo source',['out','return']),electricalEvidence:{
+      fields:{},supportingRequirements:[{id:'divider',kind:'voltage-divider',classification:'mandatory',source:'Fixture'}],
+      logicVoltage:{value:'Echo is 5V logic'},source:'Fixture',status:'partial'},
+     stressOperating:{terminalVoltages:{out:{volts:5,reference:'return'}}}},
+     {...part('Synthetic receiver',['input']),stressRatings:{inputLimits:{input:{value:3.3,source:'Fixture'}}}},
+     {...part('Unrelated fuse',['a','b']),stressRatings:{kind:'fuse',pins:['a','b']}}
+    )
+    circuit.wires=[[{i:0,pad:'out'},{i:1,pad:'input'}],[{i:2,pad:'a'},{i:2,pad:'b'}]]
     await page.addInitScript(data=>{
      if(!localStorage.getItem('cmWorkspace'))localStorage.setItem('cmWorkspace',data)
     },encodeWorkspace(workspace))
@@ -71,6 +89,47 @@ async function main(){
     assert.match(await page.locator('#scanDetails').innerText(),/Capacitor terminal voltage.*exceeds/)
    }
    await page.keyboard.press('Escape')
+   if(scenario==='divider approval and undo'){
+    const pick=(id,i,pad)=>page.locator('#'+id).selectOption(JSON.stringify({i,pad}))
+    const stored=()=>page.evaluate(()=>JSON.parse(localStorage.cmWorkspace).projects[0].circuits[0])
+    const original=await stored()
+    await page.getByRole('button',{name:'Preview corrections'}).click()
+    assert.equal(await page.locator('#corrections').evaluate(dialog=>dialog.open),true,errors.join('\n'))
+    await page.getByText('Physical correction preview',{exact:true}).click()
+    await pick('correctionSource',0,'out')
+    await pick('correctionTarget',1,'input')
+    await pick('correctionGround',0,'return')
+    const approve=page.getByRole('button',{name:'Approve and place components'})
+    assert.equal(await approve.isEnabled(),false)
+    await page.getByText('Documented electrical limits',{exact:true}).click()
+    const inputs={
+     'Minimum source high (V)':'4.8','Maximum source high (V)':'5.2','Maximum source low (V)':'0.3',
+     'Receiver operating minimum (V)':'-0.1','Receiver operating maximum (V)':'3.3',
+     'Receiver minimum high threshold (V)':'2','Receiver maximum low threshold (V)':'0.8',
+     'Guaranteed source drive (A)':'0.002','Maximum source output resistance (Ω)':'30',
+     'Maximum total input loading/leakage (A)':'0.000001','Maximum total input capacitance (F)':'0.00000000002',
+     'Maximum allowed 10–90% rise time (s)':'0.000001','Resistor tolerance (fraction)':'0.01','Resistor power rating (W)':'0.125',
+     'Sources and pages for limits, conditions and resistor ratings':'Synthetic acceptance fixture p. 1'
+    }
+    for(const [label,value] of Object.entries(inputs))await page.getByLabel(label,{exact:true}).fill(value)
+    await page.getByLabel('Confirmed unidirectional push-pull signal, nonnegative levels and common return').check()
+    await page.getByLabel('Documented power sequence keeps both devices within their input limits').check()
+    await approve.click({timeout:5000})
+    const corrected=await stored()
+    assert.equal(corrected.loads.length,original.loads.length+2)
+    assert.deepEqual(corrected.wires[0],original.wires[1])
+    assert.match(await page.locator('#findings').innerText(),/wiring bypasses this fuse/)
+    assert.doesNotMatch(await page.locator('#findings').innerText(),/Terminal voltage falls outside/)
+    await page.locator('#undo').click()
+    assert.deepEqual((await stored()).wires,original.wires)
+    assert.match(await page.locator('#findings').innerText(),/Terminal voltage falls outside/)
+    await page.locator('#redo').click()
+    assert.deepEqual((await stored()).wires,corrected.wires)
+    await page.reload({waitUntil:'domcontentloaded'})
+    await page.waitForFunction(()=>document.documentElement.dataset.startup==='ready')
+    assert.deepEqual((await stored()).wires,corrected.wires)
+    assert.match(await page.locator('#findings').innerText(),/wiring bypasses this fuse/)
+   }
    if(scenario==='optional unavailable'||scenario==='optional timeout')await page.getByText('Electrical Intelligence could not load.',{exact:false}).waitFor({timeout:9000})
    if(scenario==='invalid saved workspace'){
     assert.match(await page.locator('#startupStatus').innerText(),/will not overwrite/)
