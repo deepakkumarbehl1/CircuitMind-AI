@@ -81,21 +81,24 @@ function inspectComponentStress(load, nets, add, loads = []) {
   const matching = nets.filter(net => (net.terminals || []).some(t => t.component === part.id && t.pin === pin))
   if (matching.length === 1) return matching[0]
  }
- const conductivePaths = (exclude) => {
+ const conductivePaths = (exclude,reverse=false) => {
   const links=new Map()
+  const link=(from,to)=>{
+   if(!links.has(from))links.set(from,[])
+   links.get(from).push(to)
+  }
   for(const part of loads){
    if(part===exclude)continue
    const path=part.stressRatings
    if(!path?.pathSource||path.pathConflict)continue
-   const conductive=path.kind==='fuse'||(path.kind==='protection-switch'&&
-    part.stressOperating?.switchState==='closed-bidirectional')
-   if(!conductive)continue
+   const state=path.kind==='fuse'?'closed-bidirectional':
+    path.kind==='protection-switch'?part.stressOperating?.switchState:null
+   if(!['closed-bidirectional','conducts-first-to-second','conducts-second-to-first'].includes(state))continue
    const a=terminalNet(part,path.pins?.[0]),b=terminalNet(part,path.pins?.[1])
    if(!a||!b||a===b)continue
-   if(!links.has(a))links.set(a,[])
-   if(!links.has(b))links.set(b,[])
-   links.get(a).push(b)
-   links.get(b).push(a)
+   const [from,to]=reverse?[b,a]:[a,b]
+   if(state!=='conducts-second-to-first')link(from,to)
+   if(state!=='conducts-first-to-second')link(to,from)
   }
   return start=>{
    const reachable=new Set([start]),pending=[start]
@@ -109,14 +112,15 @@ function inspectComponentStress(load, nets, add, loads = []) {
   const positive = terminalNet(load, profile.pins?.[0])
   const negative = terminalNet(load, profile.pins?.[1])
   if(!positive||!negative)return
-  const traverse=conductivePaths()
-  const outbound=traverse(positive)
-  return {outbound,returnPath:traverse(negative),bridged:outbound.has(negative)}
+  const forward=conductivePaths()
+  const outbound=conductivePaths(undefined,true)(positive),returnPath=forward(negative)
+  return {outbound,returnPath,bridged:forward(positive).has(negative),
+   ambiguous:[...outbound].some(net=>returnPath.has(net))}
  }
  const connectedPeer = (kind, reversed = false, paths) => {
   const positive = terminalNet(load, profile.pins?.[0])
   const negative = terminalNet(load, profile.pins?.[1])
-  if(!positive||!negative||positive===negative||paths?.bridged)return
+  if(!positive||!negative||positive===negative||paths?.bridged||paths?.ambiguous)return
   const outbound=paths?.outbound||new Set([positive])
   const returnPath=paths?.returnPath||new Set([negative])
   const matches = loads.filter(part => part !== load && part.stressRatings?.kind === kind &&
@@ -184,12 +188,15 @@ function inspectComponentStress(load, nets, add, loads = []) {
  case 'protection-switch': {
   const a=terminalNet(load,profile.pins?.[0]),b=terminalNet(load,profile.pins?.[1])
   const extra={affected,source:profile.pathSource}
+  const alternate=a&&b&&conductivePaths(load)
+  if(alternate&&(alternate(a).has(b)||alternate(b).has(a))){
+   add('CM-CHARGE-011','Critical','A separate conductive path bypasses the protection switch.',extra)
+   break
+  }
   if(!a||!b||!profile.pathSource||profile.pathConflict||
-     !['open','closed-bidirectional'].includes(operating.switchState)){
+     !['open','closed-bidirectional','conducts-first-to-second','conducts-second-to-first'].includes(operating.switchState)){
    add('CM-CHARGE-011','Unknown','Protection switch path requires documented terminals and a declared conduction state.',
     {...extra,verification:'unknown'})
-  }else if(a===b||conductivePaths(load)(a).has(b)){
-   add('CM-CHARGE-011','Critical','A separate conductive path bypasses the protection switch.',extra)
   }
   break
  }
@@ -264,6 +271,8 @@ function inspectComponentStress(load, nets, add, loads = []) {
   const paths=chargingPaths()
   if(paths?.bridged)add('CM-CHARGE-010','Critical',
    'Battery positive and return are connected through the documented conductive paths.',{affected})
+  else if(paths?.ambiguous)add('CM-CHARGE-010','Unknown',
+   'Directional positive and return paths overlap. Charger compatibility cannot be established.',{affected,verification:'unknown'})
   const charger = connectedPeer('charger',false,paths)
   if (connectedPeer('charger',true,paths)) add('CM-CHARGE-004','Critical',
    'The charger output polarity is reversed at the battery terminals.',{affected})

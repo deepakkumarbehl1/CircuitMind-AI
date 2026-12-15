@@ -172,7 +172,9 @@ function renderStressInspector(load){
   const pathSource=['fuse','protection-switch'].includes(kind.value)
    ?field(form,'Source for the documented series current path','text',profile.pathSource):null
   const switchState=kind.value==='protection-switch'?option(form,'Documented protection conduction in this scenario',[
-   ['open','Open in both directions'],['closed-bidirectional','Closed in both directions']
+   ['open','Open in both directions'],['closed-bidirectional','Closed in both directions'],
+   ['conducts-first-to-second','Conducts from first terminal to second'],
+   ['conducts-second-to-first','Conducts from second terminal to first']
   ],operating.switchState):null
   const driverRatingCondition=kind.value==='motor-driver'?field(form,'Documented driver test conditions (cooling and pulse duty)','text',
    profile.peakCurrentMaxA?.condition||profile.continuousCurrentMaxA?.condition):null

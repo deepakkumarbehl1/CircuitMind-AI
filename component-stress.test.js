@@ -17,6 +17,10 @@ test('charging traces only documented closed protection switches and detects an 
  const audit=()=>inspectElectricalSafety(studioSafetyTopology(circuit,wires,()=>({kind:'passive'}))).findings
  const current=()=>audit().find(f=>f.rule==='CM-CHARGE-003').severity
  assert.equal(current(),'Critical')
+ state.switchState='conducts-first-to-second'
+ assert.equal(current(),'Unknown')
+ state.switchState='conducts-second-to-first'
+ assert.equal(current(),'Critical')
  state.switchState='open'
  assert.equal(current(),'Unknown')
  state.switchState=undefined
@@ -30,6 +34,14 @@ test('charging traces only documented closed protection switches and detects an 
  wires.push(wire(0,'p',3,'a'),wire(3,'b',1,'p'))
  assert.equal(current(),'Critical')
  assert.equal(audit().find(f=>f.rule==='CM-CHARGE-011').severity,'Critical')
+ circuit.loads.pop()
+ wires.splice(3)
+ circuit.loads.push({stressRatings:{...protecting},stressOperating:{switchState:'conducts-first-to-second'}})
+ state.switchState='conducts-second-to-first'
+ wires.splice(2,1,wire(0,'n',3,'a'),wire(3,'b',1,'n'))
+ assert.equal(current(),'Critical')
+ circuit.loads[3].stressOperating.switchState='conducts-second-to-first'
+ assert.equal(current(),'Unknown')
 })
 
 test('charging audit follows a documented series fuse without assuming unknown or ambiguous paths',()=>{
