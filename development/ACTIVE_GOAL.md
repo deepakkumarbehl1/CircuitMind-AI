@@ -11,6 +11,7 @@
 - Fixed workspace routing so **Build** opens the Power workspace and repeated component placement keeps the searchable library open for a continuous design workflow.
 - Added `tools/browser-release-acceptance.cjs` and `browser-release-acceptance.json`. Handler-routed Chromium verified Learn, Architect, Build, Simulate, Code and Review at 1366×768 and 1920×1080 with no horizontal overflow or rail overlap, three placed parts/50 terminals/save state, and all six Mentor tabs populated from a deterministic HC-SR04 compatibility fixture (recommendations, architecture, compatibility, BOM/supporting calculation, troubleshooting and approval-gated correction preview). Result: 0 page errors and 0 failed requests.
 - Direct localhost browser navigation remains separately blocked by the existing external restriction; `development/MANUAL_BROWSER_ACCEPTANCE.md` retains the actual-process checklist and commands. This gate does not claim a direct-socket pass.
+- Release-integrity check: a detached minimal fresh worktree at commit `311e31b` checked out the tracked runtime files only and served `/` through `server.js` with HTTP 200 (19,753-byte HTML). The tracked tree contains all nine required runtime/evidence files; no untracked asset was needed for startup. The unrelated untracked `assets/components/xl6009-ane.svg` and `browser-wiring-smoke.json` remain untouched and uncommitted.
 
 ## Functional Studio repair and professional IDE checkpoint (2026-12-15)
 
