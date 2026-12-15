@@ -10,6 +10,37 @@
     }
   ],
   "shell": true,
+  "appearance": {
+    "theme": "Engineering Blueprint",
+    "pattern": "dots",
+    "visible": "false",
+    "spacing": "32px",
+    "stored": {
+      "theme": "Engineering Blueprint",
+      "pattern": "dots",
+      "spacing": 32,
+      "opacity": 0.35,
+      "thickness": 1,
+      "visible": false,
+      "colors": {
+        "app": "#182028",
+        "sidebar": "#0a3150",
+        "canvas": "#104365",
+        "accent": "#65d5ff",
+        "text": "#effaff",
+        "line": "#286183",
+        "grid": "#286183",
+        "wire": "#65d5ff",
+        "terminal": "#65d5ff"
+      }
+    }
+  },
+  "persistedAppearance": {
+    "theme": "Engineering Blueprint",
+    "pattern": "dots",
+    "visible": "false",
+    "spacing": "32px"
+  },
   "libraryVisible": true,
   "selected": [
     {

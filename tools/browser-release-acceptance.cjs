@@ -1,0 +1,140 @@
+// Release acceptance through Chromium and the real server request handler.
+// The route keeps this check reproducible in environments that deny direct
+// loopback sockets; application scripts, DOM and CSS are not mocked.
+const assert = require('node:assert/strict')
+const fs = require('node:fs')
+const path = require('node:path')
+const { chromium } = require('playwright')
+const createServer = require('../server')
+
+const workspaceChecks = [
+  { name: 'Learn', anchor: '#academy', content: '#lessonBody' },
+  { name: 'Architect', anchor: '#map', content: '#parts' },
+  { name: 'Build', anchor: '#Power', content: '#rail' },
+  { name: 'Simulate', anchor: '#simulationPanel', content: '#simulationStart' },
+  { name: 'Code', anchor: '#Firmware', content: '#sketch' },
+  { name: 'Review', anchor: '#scanProject', content: '#findings' }
+]
+
+function routeThroughServer(page) {
+  const handler = createServer('').listeners('request')[0]
+  return page.route('http://127.0.0.1:4178/**', async route => {
+    const target = new URL(route.request().url()), response = { headers: {} }
+    const result = await new Promise(resolve => {
+      response.setHeader = (key, value) => { response.headers[key] = value }
+      response.writeHead = (status, headers) => { response.status = status; Object.assign(response.headers, headers) }
+      response.end = body => resolve({ status: response.status, headers: response.headers, body })
+      handler({ url: target.pathname + target.search, method: route.request().method(), headers: { host: target.host, origin: 'http://' + target.host } }, response)
+    })
+    await route.fulfill(result)
+  })
+}
+
+async function main() {
+  const browser = await chromium.launch({ headless: true, executablePath: process.env.CHROME_PATH || 'C:/Program Files/Google/Chrome/Application/chrome.exe', args: ['--no-sandbox'] })
+  const errors = [], failed = [], viewports = [{ width: 1366, height: 768 }, { width: 1920, height: 1080 }]
+  const evidence = { transport: 'server-handler', viewports: [], workspaces: [], placement: null, mentor: null, pageErrors: errors, failedRequests: failed }
+  try {
+    for (const viewport of viewports) {
+      const page = await browser.newPage({ viewport })
+      page.setDefaultTimeout(30000)
+      page.on('pageerror', error => errors.push(error.message))
+      page.on('requestfailed', request => failed.push(request.url()))
+      await routeThroughServer(page)
+      await page.goto('http://127.0.0.1:4178/', { waitUntil: 'domcontentloaded', timeout: 30000 })
+      await page.waitForFunction(() => document.documentElement.dataset.startup === 'ready')
+      const seen = []
+      for (const check of workspaceChecks) {
+        await page.getByRole('button', { name: check.name, exact: true }).click()
+        await page.waitForFunction(({ name, anchor, content }) => {
+          const title = document.getElementById('title')?.textContent || ''
+          const first = document.querySelector(anchor), second = document.querySelector(content)
+          const visible = element => Boolean(element && !element.hidden && element.getClientRects().length)
+          return title.includes(name) && visible(first) && visible(second)
+        }, check)
+        const state = await page.evaluate(({ name, anchor, content }) => {
+          const frame = document.getElementById('ideFrame'), rail = document.getElementById('componentRail'), workspace = document.getElementById('workspaceSurface'), inspector = document.getElementById('inspectorRail')
+          const box = element => { const r = element?.getBoundingClientRect(); return r ? { left: r.left, top: r.top, right: r.right, bottom: r.bottom, width: r.width, height: r.height } : null }
+          const visible = element => Boolean(element && !element.hidden && element.getClientRects().length)
+          const overlaps = (a, b) => a && b && a.right > b.left + 1 && b.right > a.left + 1 && a.bottom > b.top + 1 && b.bottom > a.top + 1
+          const boxes = { frame: box(frame), rail: box(rail), workspace: box(workspace), inspector: box(inspector), anchor: box(document.querySelector(anchor)), content: box(document.querySelector(content)) }
+          return { name, title: document.getElementById('title')?.textContent || '', visibleAnchor: visible(document.querySelector(anchor)), visibleContent: visible(document.querySelector(content)), boxes, horizontalOverflow: document.documentElement.scrollWidth > window.innerWidth + 1, panelOverlap: overlaps(boxes.rail, boxes.workspace) || overlaps(boxes.workspace, boxes.inspector) }
+        }, check)
+        assert.equal(state.visibleAnchor, true)
+        assert.equal(state.visibleContent, true)
+        assert.equal(state.horizontalOverflow, false, `${check.name} overflows horizontally at ${viewport.width}px`)
+        assert.equal(state.panelOverlap, false, `${check.name} panels overlap at ${viewport.width}px`)
+        assert.ok(state.boxes.anchor.top < state.boxes.frame.bottom && state.boxes.anchor.bottom > state.boxes.frame.top, `${check.name} anchor is outside the viewport at ${viewport.width}px`)
+        assert.ok(state.boxes.content.top < state.boxes.frame.bottom && state.boxes.content.bottom > state.boxes.frame.top, `${check.name} content is outside the viewport at ${viewport.width}px`)
+        seen.push(state)
+      }
+      const library = page.locator('#library')
+      await page.getByRole('button', { name: 'Architect', exact: true }).click()
+      await page.waitForFunction(() => document.getElementById('library')?.open)
+      const filter = page.locator('#filter')
+      await filter.fill('HC-SR04')
+      const card = page.locator('#parts .physical-card:visible').filter({ hasText: 'HC-SR04' }).first()
+      assert.equal(await card.count(), 1)
+      await card.click()
+      await filter.fill('resistor')
+      const resistor = page.locator('#parts .physical-card:visible').first()
+      assert.ok(await resistor.count())
+      await resistor.click()
+      const placement = await page.evaluate(() => ({ parts: document.querySelectorAll('#map [data-part]').length, terminals: document.querySelectorAll('#map [data-node]').length, saved: Boolean(localStorage.cmWorkspace) }))
+      assert.equal(placement.parts, 3)
+      assert.ok(placement.terminals >= 2)
+      assert.equal(placement.saved, true)
+      evidence.viewports.push({ viewport, workspaces: seen, placement })
+      const visualDir = path.join(process.cwd(), '.review', 'visual')
+      fs.mkdirSync(visualDir, { recursive: true })
+      await page.screenshot({ path: path.join(visualDir, `release-${viewport.width}.png`), fullPage: false })
+      await page.close()
+    }
+
+    const page = await browser.newPage({ viewport: { width: 1366, height: 768 } })
+    page.setDefaultTimeout(30000)
+    page.on('pageerror', error => errors.push(error.message))
+    page.on('requestfailed', request => failed.push(request.url()))
+    await routeThroughServer(page)
+    await page.goto('http://127.0.0.1:4178/', { waitUntil: 'domcontentloaded', timeout: 30000 })
+    await page.waitForFunction(() => document.documentElement.dataset.startup === 'ready')
+    await page.getByRole('button', { name: 'Architect', exact: true }).click()
+    await page.waitForFunction(() => document.getElementById('mentorDock')?.getClientRects().length)
+    await page.evaluate(() => {
+      const finding = { rule: 'CM-POWER-TREE-006', severity: 'Critical', message: 'HC-SR04 Echo is 5 V logic and the receiving ESP32 input is limited to 3.3 V.', recommendation: 'Add a documented unidirectional voltage divider or level translator.' }
+      const support = { kind: 'voltage-divider', missingComponent: 'voltage divider', missing: true, severity: 'Critical', specification: '10 kΩ / 20 kΩ, source-backed calculation', reason: 'Reduce the documented 5 V Echo signal before the 3.3 V GPIO.', source: 'https://learn.adafruit.com/ultrasonic-sonar-distance-sensors', requirement: { id: 'hc-sr04-echo', classification: 'mandatory' } }
+      window.CircuitMindMentorUI.updateMentorContext({
+        project: { name: 'Release acceptance', active: 0 },
+        brief: 'Build an ESP32-S3 with HC-SR04 and protect the 3.3 V input.',
+        circuit: { name: 'HC-SR04 compatibility fixture', board: 'ESP32-S3', ports: [4, 5, 8, 9], loads: [{ id: 'hc-sr04@1', profile: 'hc-sr04@1', name: 'HC-SR04', pin: 4, volts: 5, count: 1, ma: 15 }], wires: [] },
+        audit: { safety: { findings: [finding] }, supporting: [support], issues: [['Critical', finding.message]] },
+        registry: window.CircuitMindPhysicalLibrary,
+        profiles: window.CircuitMindElectricalProfiles
+      })
+    })
+    await page.locator('#mentorDock').evaluate(element => { element.open = true })
+    const mentorTabs = ['recommendations', 'architecture', 'compatibility', 'bom', 'troubleshooting', 'corrections']
+    const mentor = {}
+    for (const tab of mentorTabs) {
+      await page.locator(`[data-mentor-tab="${tab}"]`).click()
+      const content = await page.locator('#mentorContent').innerText()
+      assert.ok(content.trim(), `Mentor ${tab} tab is empty`)
+      mentor[tab] = { length: content.length, preview: content.slice(0, 240) }
+    }
+    assert.match(mentor.compatibility.preview, /HC-SR04|5 V|3\.3 V|voltage/i)
+    assert.match(mentor.bom.preview, /voltage-divider|voltage divider|10 kΩ|support/i)
+    evidence.mentor = { state: await page.locator('#mentorState').innerText(), tabs: mentor }
+    await page.screenshot({ path: path.join(process.cwd(), '.review', 'visual', 'release-mentor.png'), fullPage: false })
+    await page.close()
+    evidence.failedRequests = failed.filter(url => !url.includes('favicon'))
+    evidence.pageErrors = errors
+    assert.deepEqual(evidence.failedRequests, [])
+    assert.deepEqual(evidence.pageErrors, [])
+    fs.writeFileSync(path.join(process.cwd(), 'browser-release-acceptance.json'), JSON.stringify(evidence, null, 2) + '\n')
+    console.log(JSON.stringify(evidence, null, 2))
+  } finally {
+    await browser.close()
+  }
+}
+
+main().catch(error => { console.error(JSON.stringify({ error: error.message }, null, 2)); process.exitCode = 1 })

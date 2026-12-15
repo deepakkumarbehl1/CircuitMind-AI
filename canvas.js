@@ -32,7 +32,7 @@ function chooseHardware(p,at){
   const physical={...p,type:p.type||'module',w:Number(p.w)||180,h:Number(p.h)||120,pads:Array.isArray(p.pads)?p.pads:[],asset:p.asset||null,art:p.art||'physical'}
   const pos=at?{x:at.x-physical.w/2,y:at.y-physical.h/2}:physicalSlot(d.loads.length)
   d.loads.push({...Parts.peripheral(physical),...pos})
-  $('library').open=false;edit();fit()
+  $('library').open=true;edit();fit()
  }
  $('map').scrollIntoView({block:'nearest'})
 }

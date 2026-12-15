@@ -5,6 +5,13 @@
 - The intended runtime is `CircuitMind-AI` at the repository root; its `npm start` runs the local `server.js`. The parent directory is a separate Sigma application and contains preserved, out-of-repository CircuitMind-named copies from an earlier wrong working directory. Registered parallel worktrees are historical or parallel sources; all completed feature checkpoints are ancestors of `main`.
 - The detailed findings, untracked user artifacts and permission-restricted worktree paths are recorded in `development/REPOSITORY_AUDIT_2026-12-15.md`. No files were deleted or moved.
 
+## User-facing release acceptance checkpoint (2026-12-15)
+
+- Fixed the reconstructed shell's inactive-view layout: hidden Studio views no longer consume grid space, and the Simulate instrument drawer/status bar now use explicit rows so opening numerical instruments does not push content below the viewport.
+- Fixed workspace routing so **Build** opens the Power workspace and repeated component placement keeps the searchable library open for a continuous design workflow.
+- Added `tools/browser-release-acceptance.cjs` and `browser-release-acceptance.json`. Handler-routed Chromium verified Learn, Architect, Build, Simulate, Code and Review at 1366×768 and 1920×1080 with no horizontal overflow or rail overlap, three placed parts/50 terminals/save state, and all six Mentor tabs populated from a deterministic HC-SR04 compatibility fixture (recommendations, architecture, compatibility, BOM/supporting calculation, troubleshooting and approval-gated correction preview). Result: 0 page errors and 0 failed requests.
+- Direct localhost browser navigation remains separately blocked by the existing external restriction; `development/MANUAL_BROWSER_ACCEPTANCE.md` retains the actual-process checklist and commands. This gate does not claim a direct-socket pass.
+
 ## Functional Studio repair and professional IDE checkpoint (2026-12-15)
 
 - Completed a real user-journey repair pass for the generic physical Studio path. The production HTML now loads `mentor-ui.js` after the UI-independent Mentor engine, so the contextual dock is connected in the served application rather than only in isolated tests.
