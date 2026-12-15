@@ -45,10 +45,10 @@ function proposeCorrections({log='',code='',target='',dependencies=[]}={}){
  const classified=classifyDiagnostics(log)
  return classified.map((item,index)=>({id:'compiler-correction-'+(index+1),kind:item.kind,severity:item.severity,line:item.line||null,column:item.column||null,action:item.action,requiresApproval:true,reversible:true,sourceCode:code,target,dependencies:[...dependencies]}))
 }
-async function compile({target,code,cachePath=defaultCachePath,cacheTtlMs=600000}){
+async function compile({target,code,dependencies=[],cachePath=defaultCachePath,cacheTtlMs=600000}){
  const error=validate(target,code)
  if(error)return {error,toolchain:toolchainStatus()}
- const status=toolchainStatus(),key=cacheKey(target,code,{toolchain:status,dependencies:[]}),now=Date.now(),cached=readCache(cachePath).find(entry=>entry.key===key&&now-entry.createdAt<cacheTtlMs)
+ const status=toolchainStatus(),key=cacheKey(target,code,{toolchain:status,dependencies}),now=Date.now(),cached=readCache(cachePath).find(entry=>entry.key===key&&now-entry.createdAt<cacheTtlMs)
  if(cached)return {...cached.result,cached:true,toolchain:toolchainStatus()}
  if(busy)return {error:'Another build is running. Retry when it finishes.'}
  busy=true
@@ -100,7 +100,7 @@ async function compileProject(project,generate,options={}){
  for(const item of (generate(project)?.firmware||[])){
   if(!item.code){results.push({name:item.name,ok:false,error:'Generation blocked by preflight.',diagnostics:item.errors.map(message=>({severity:'error',message}))});continue}
   let result,source=item.code,corrections=[]
-  for(let attempt=1;attempt<=maxAttempts;attempt++){result=await compile({target:item.target,code:source});result.attempt=attempt;result.corrections=corrections;if(result.ok||result.error)break;const fixed=safeCorrection(source);if(!fixed.corrections.length)break;source=fixed.code;corrections.push(...fixed.corrections)}
+  for(let attempt=1;attempt<=maxAttempts;attempt++){result=await compile({target:item.target,code:source,dependencies:item.libraries||[]});result.attempt=attempt;result.corrections=corrections;if(result.ok||result.error)break;const fixed=safeCorrection(source);if(!fixed.corrections.length)break;source=fixed.code;corrections.push(...fixed.corrections)}
   results.push({name:item.name,...result})
  }
  return {results,ok:results.length>0&&results.every(item=>item.ok)}
