@@ -39,6 +39,15 @@
   return {content,hash:node?require('node:crypto').createHash('sha256').update(content).digest('hex'):null,mimeType:'image/svg+xml'}
  }
  function center(el,root){
+  // Fritzing parts frequently identify a connector group rather than the
+  // primitive carrying its terminal geometry. Resolve the first supported
+  // descendant while retaining the group in the transform chain below.
+  const primitive=new Set(['rect','circle','ellipse','line','polyline','polygon','path'])
+  if(!primitive.has(el.localName)){
+   const nested=Array.from(el.getElementsByTagName('*')).find(child=>primitive.has(child.localName))
+   if(!nested)throw Error('Unsupported terminal geometry')
+   el=nested
+  }
   const n=k=>Number(el.getAttribute(k)||0)
   let x,y
   if(el.localName==='rect'){x=n('x')+n('width')/2;y=n('y')+n('height')/2}
@@ -75,7 +84,11 @@
  }
  function fritzing(fzp,svg){
   const part=parse(fzp,'module'),asset=sanitizeSvg(svg),root=parse(asset.content,'svg')
-  const [left,top,w,h]=(root.getAttribute('viewBox')||'').trim().split(/[ ,]+/).map(Number)
+  let [left,top,w,h]=(root.getAttribute('viewBox')||'').trim().split(/[ ,]+/).map(Number)
+  if(!(w>0&&h>0)){
+   const dimension=value=>Number(String(root.getAttribute(value)||'').match(/[\d.]+/)?.[0]||0)
+   left=0;top=0;w=dimension('width');h=dimension('height')
+  }
   if(!(w>0&&h>0&&w/h<30&&h/w<30&&w<100000&&h<100000))throw Error('Missing or invalid SVG viewBox')
   const ids=new Map()
   for(const el of Array.from(root.getElementsByTagName('*'))){

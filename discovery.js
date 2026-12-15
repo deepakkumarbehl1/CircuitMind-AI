@@ -62,7 +62,7 @@ else{
  return true
  }
  el('vendor').onchange=()=>library()
- let pending
+ let pending,autoDiscoveryKey=''
  const live=el('liveResults'),status=el('lookupStatus'),lookup=el('lookup')
  lookup.onclick=async()=>{
  const query=el('filter').value.trim()
@@ -95,14 +95,14 @@ else{
  el('size').textContent=index.length.toLocaleString('en-US')+' supplier links'
  window.discover=()=>{
  const q=el('filter').value.trim(),v=el('vendor').value,out=el('matches'),links=el('links')
- pending?.abort();pending=null;live.replaceChildren();status.textContent=''
+  pending?.abort();pending=null;live.replaceChildren();status.textContent=''
  el('online').hidden=!q;lookup.disabled=q.length<2
  el('notice').textContent='';out.replaceChildren();links.replaceChildren()
  const row=(title,info,...controls)=>{
  const line=document.createElement('section'),label=document.createElement('div'),small=document.createElement('small')
  label.textContent=title;small.textContent=info;label.append(small);line.append(label,...controls);out.append(line)
  }
- if(!v||v==='saved')saved.forEach((p,i)=>{
+  if(!v||v==='saved')saved.forEach((p,i)=>{
  if(!matchesPart(p.name,q))return
  const buttons=[action('Edit',()=>openPart(p.name,p.url,p.role,i))]
  if(p.profile)buttons.push(action('Evidence ('+p.profile.rows.length+')',()=>showEvidence(p.profile)))
@@ -115,7 +115,12 @@ else{
  if(!el('parts').children.length&&!out.children.length)out.textContent='No matching records in this filter.'
  return
  }
- const hits=findParts(index,q,v)
+  const hits=findParts(index,q,v)
+  const localCount=window.CircuitMindPhysicalLibrary?.count?.(q)||0
+  if(q.length>=2&&!v&&localCount===0){
+   const key=q.toLowerCase()
+   if(autoDiscoveryKey!==key){autoDiscoveryKey=key;status.textContent='No local physical match. Starting source discovery…';setTimeout(()=>lookup.click(),0)}
+  }else if(localCount>0)autoDiscoveryKey=''
  const label=document.createElement('p')
  label.textContent=hits.length?hits.length+' offline supplier links · Names inferred from URLs. Pinouts and stock unverified.':'No matches in the offline supplier index.'
  out.append(label)

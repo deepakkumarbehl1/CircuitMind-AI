@@ -4,8 +4,8 @@ Current Goal: reconcile and scale the physical component ecosystem from source r
 
 ## Current checkpoint evidence (2026-12-15)
 
-- `node tools/registry-audit.cjs --json`: 4,076 available/imported/search-indexed definitions; 0 rejected; 4,076 valid graphics, terminal mappings and placement-eligible records; 2,904 unique variants; 2,391 unique physical artworks; 85,702 documented terminals; 0 source-backed electrical profiles (explicitly unknown, not inferred).
-- Source breakdown: Fritzing core 1,452, Adafruit Fritzing 862, KiCad packages 2, and 1,760 supplied-archive definitions. The supplied Fritzing community batches added 516 rows after checkpoint reuse; 1,518 definitions were rejected with recorded reasons and 4 duplicates were detected by the importer.
+- `node tools/registry-audit.cjs --json`: 4,412 available/imported/search-indexed definitions; 0 rejected; 4,412 valid graphics, terminal mappings and placement-eligible records; 3,019 unique variants; 2,414 unique physical artworks; 89,078 documented terminals; 0 source-backed electrical profiles (explicitly unknown, not inferred).
+- Source breakdown: Fritzing core 1,452, Adafruit Fritzing 862, KiCad packages 2, and 2,096 supplied-archive definitions. Shared parser recovery added 336 definitions from the recorded rejected batches; 1,105 remain rejected in the recovery reports and 519 were identified as duplicates during recovery.
 - `node --test`: 170 passed, 0 failed after updating registry/artwork expectations.
 - Studio now uses the same registry for source-aware search, exact variants, lazy thumbnails, bounded pagination and physical-artwork rendering without fabricated containers or duplicate labels.
 - `tools/import-physical-archive.cjs` now provides one bounded local ZIP adapter for FZP/FZPZ, KiCad footprints and mixed archives, with content-hash checkpoints, atomic reports, safe-entry validation, artwork deduplication and persistent rejection reasons.
@@ -15,6 +15,7 @@ Current Goal: reconcile and scale the physical component ecosystem from source r
 - Physical-library UI has no oversized universal preview; compact thumbnails remain, failed thumbnails use a bounded labeled fallback, and canvas artwork remains source-backed. Focused archive tests pass and the full suite remains 170/170.
 - Optional SparkFun, Seeed Studio, Arduino and complete KiCad archives remain blocked: the single outbound fetch probe failed with `No such host is known (github.com:443)`.
 - Processed every supplied ZIP through `tools/import-collections.cjs`; complete Fritzing content was processed in bounded temporary batches using the existing adapter, with licensing and attribution retained in `imported-library.js` and generated artwork assets.
+- Automatic unavailable-search discovery now starts the existing bounded `/discover` workflow once per query, while local registry search remains authoritative and cached source results remain reviewable.
 
 ## Previous Goal
 
