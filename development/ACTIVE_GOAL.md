@@ -1,6 +1,12 @@
 # Active Goal
 
-Current Goal: implement a topology-aware numerical simulation and virtual-instruments environment from the existing Circuit Studio topology. CircuitGuard/electrical modules remain isolated; physical hardware verification and live external retrieval are not claimed.
+Current Goal: expand the local physical component registry through the existing collection importer. CircuitGuard/electrical modules remain isolated; network retrieval remains disabled and supplied-library licensing/attribution is preserved.
+
+## Physical library expansion checkpoint (2026-12-15)
+
+- Processed the supplied local ZIP set through `tools/import-collections.cjs` in bounded per-archive batches. Completed archive reports are in `.review/physical/source-reports/`; generated physical rows and artwork are in `imported-library.js` and `assets/parts/`.
+- Final local audit: 4,575 searchable/placement-eligible physical definitions, 2,574 unique artworks, 43,317 documented terminals and 3,182 unique interactive variants. This preserves the prior 3,019 variants and adds 163 unique variants; the 10,000 target is not yet reached.
+- The supplied files contained no standalone Seeed Studio or SparkFun ZIP, and no newly attributed contribution is claimed for either. Alternate KiCad and the large core/combined archives hit the existing bounded archive limit; DigiKey main hit a checkpoint rename permission error. No network retrieval or new importer infrastructure was used.
 
 ## Simulation checkpoint (2026-12-15)
 
