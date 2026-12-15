@@ -45,3 +45,6 @@ body[data-canvas-pattern=plain] #map,body[data-grid-visible=false] #map{backgrou
 #map .wire-visible{pointer-events:none}
 #map .wire-preview{stroke:var(--accent,#78d7c8);stroke-width:2;stroke-dasharray:7 5;opacity:.95}
 #map .wire-crosshair{stroke:var(--accent,#78d7c8);stroke-width:1.5;stroke-dasharray:3 2;pointer-events:none}
+#documentationDialog[open]{display:block;width:min(780px,calc(100vw - 32px));max-height:calc(100vh - 32px);padding:0;background:var(--surface);color:var(--text);border:1px solid var(--line);border-radius:10px}
+#documentationDialog::backdrop{background:#0008}
+.export-form{padding:18px;display:grid;gap:12px}.export-preview{max-height:260px;overflow:auto;white-space:pre-wrap;background:var(--surface-3);border:1px solid var(--line);padding:10px;font:11px/1.4 Consolas,monospace}.export-actions{justify-content:flex-start}

@@ -561,6 +561,17 @@ $('pick').onchange=e=>{idx=e.target.selectedIndex;edit()}
 $('add').onclick=()=>{go('Studio');$('library').open=true;$('filter').focus()}
 $('remove').onclick=()=>{remember();d.loads.splice(idx,1);idx=0;edit()}
 
+function setupDocumentationExports(){
+ const dialog=$('documentationDialog'),button=$('documentationBtn'),preview=$('documentationPreview');
+ if(!dialog||!button||!preview||!window.CircuitMindDocumentation)return;
+ const make=()=>window.CircuitMindDocumentation.build(project,{simulation:simulationSession?.getState?.().result?{status:'Simulation result included in the active session.'}:undefined});
+ const render=()=>{const doc=make();preview.textContent=JSON.stringify({overview:doc.overview,risks:doc.risks,inventory:doc.inventory.slice(0,8)},null,2)};
+ button.onclick=()=>{render();dialog.showModal()};
+ const save=(name,data,type)=>{const a=document.createElement('a');a.download=name;a.href=URL.createObjectURL(new Blob([data],{type}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500)};
+ document.querySelectorAll('[data-export]').forEach(control=>control.onclick=()=>{const doc=make(),kind=control.dataset.export;if(kind==='report')return save('circuitmind-engineering-report.pdf',window.CircuitMindDocumentation.pdf(doc),'application/pdf');if(kind==='bom')return save('circuitmind-bom.csv',window.CircuitMindDocumentation.bomCsv(doc),'text/csv');if(kind==='wiring')return save('circuitmind-wiring.csv',window.CircuitMindDocumentation.wiringCsv(doc),'text/csv');if(kind==='svg')return save('circuitmind-diagram.svg',window.CircuitMindDocumentation.svg(doc),'image/svg+xml');save('circuitmind-project-portable.json',JSON.stringify({schemaVersion:1,project,documentation:doc},null,2),'application/json')});
+}
+window.addEventListener('load',()=>setTimeout(setupDocumentationExports,50))
+
 $('exportBtn').onclick=()=>{
  const a=document.createElement('a')
  a.href=URL.createObjectURL(new Blob([JSON.stringify(reportFor(project),null,2)],{type:'application/json'}))

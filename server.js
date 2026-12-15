@@ -5,6 +5,8 @@ const {makeLookup,documents}=require('./lookup')
 const discoveryFixtures=JSON.parse(fs.readFileSync(__dirname+'/discovery-fixtures.json','utf8'))
 const {compile,compileProject}=require('./compiler')
 files.set('/firmware.js','firmware.js')
+files.set('/documentation.js','documentation.js')
+files.set('/fflate.js','node_modules/fflate/umd/index.js')
 files.set('/account.js','account.js')
 files.set('/schema.js','schema.js')
 files.set('/registry.js','registry.js')
@@ -56,6 +58,7 @@ function createServer(key=process.env.OPENROUTER_API_KEY,request=fetch,guard=req
  if(file){
  let content
  try{content=fs.readFileSync(__dirname+'/'+file)}catch{return send(404,{error:'Application resource unavailable.'})}
+ if(file==='index.html')content=Buffer.from(content.toString().replace('<script src=engine.js>','<script src=fflate.js></script><script src=documentation.js></script><script src=engine.js>').replace('<button id=exportBtn>Export project ↓</button>','<button id=exportBtn>Export project ↓</button><button id=documentationBtn type="button">Documentation & exports</button>').replace('</header>','</header><dialog id=documentationDialog aria-labelledby=documentationTitle><form method="dialog" class="export-form"><div class="appearance-heading"><div><h2 id="documentationTitle">Project documentation & exports</h2><p>Generated from saved topology and deterministic findings. Unknown values remain marked for review.</p></div><button value="cancel">Close</button></div><div id="documentationPreview" class="export-preview"></div><section class="export-actions"><button type="button" data-export="report">Report PDF</button><button type="button" data-export="bom">BOM CSV</button><button type="button" data-export="wiring">Wiring CSV</button><button type="button" data-export="svg">Diagram SVG</button><button type="button" data-export="json">Portable project JSON</button></section></form></dialog>'))
  res.writeHead(200,{'Content-Type':file.endsWith('css')?'text/css':/\.(?:js|mjs)$/i.test(file)?'text/javascript':'text/html; charset=utf-8','X-Content-Type-Options':'nosniff'})
  return res.end(content)
  }

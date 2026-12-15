@@ -110,7 +110,9 @@ const exportButton=$('exportFirmware')
 if(exportButton)exportButton.onclick=()=>{
  const plan=typeof generateFirmwareProject==='function'?generateFirmwareProject(project):null
  const payload={schemaVersion:1,project:{name:project.name,active:project.current},controllers:plan?.firmware?.map(item=>({name:item.name,target:item.target,platform:item.platform,code:item.index===project.current?codeBox.value:item.code,errors:item.errors,warnings:item.warnings,libraries:item.libraries,protocols:item.protocols}))||[],contracts:plan?.contracts||[],generatedAt:new Date().toISOString()}
- const a=document.createElement('a');a.download=(project.name||'circuitmind-firmware').replace(/[^a-z0-9_-]+/gi,'-')+'-firmware.json';a.href=URL.createObjectURL(new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)
+ const base=(project.name||'circuitmind-firmware').replace(/[^a-z0-9_-]+/gi,'-'),manifest=JSON.stringify(payload,null,2);let data=new Blob([manifest],{type:'application/json'}),name=base+'-firmware.json';
+ if(window.fflate?.zipSync){const files={'manifest.json':new TextEncoder().encode(manifest)};for(const item of payload.controllers||[])files['controllers/'+(item.name||'controller').replace(/[^a-z0-9_-]+/gi,'-')+'.ino']=new TextEncoder().encode(item.code||'');data=new Blob([window.fflate.zipSync(files)],{type:'application/zip'});name=base+'-firmware.zip'}
+ const a=document.createElement('a');a.download=name;a.href=URL.createObjectURL(data);a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)
 }
 buildButton.onclick=async()=>{
  const epoch=editEpoch
