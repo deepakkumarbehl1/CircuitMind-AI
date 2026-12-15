@@ -1,4 +1,5 @@
 const {test}=require('node:test'),assert=require('node:assert/strict')
+const fs=require('node:fs'),os=require('node:os'),path=require('node:path')
 const {makeLookup,documents}=require('./lookup')
 const fake=async url=>{
  if(url.includes('github.com'))return Response.json({items:[{full_name:'example/esp32-p4-demo'},{full_name:'evil.example/unrelated'}]})
@@ -33,6 +34,21 @@ test('reject URLs and project objects before network',async()=>{
  const lookup=makeLookup(()=>{calls++})
  for(const value of ['https://example.test',{},null,'', 'a'.repeat(81)])await assert.rejects(lookup(value))
  assert.equal(calls,0)
+})
+test('local exact-variant fixtures register without network and persist discovery cache',async()=>{
+ const dir=fs.mkdtempSync(path.join(os.tmpdir(),'circuitmind-discovery-')),cachePath=path.join(dir,'cache.json')
+ const component={id:'fixture:test-v1',name:'Test Sensor',variant:'Test Sensor v1',source:'https://fixture.invalid/test-sensor',license:'CC BY-SA 3.0',asset:'/assets/components/ds3231-breakout.svg',pads:[{id:'1',label:'VCC',x:1,y:1}]}
+ let calls=0
+ const first=await makeLookup(()=>{calls++;throw Error('network must not be used')},{local:[component],cachePath})('test sensor')
+ assert.equal(first.results[0].component.variant,'Test Sensor v1')
+ assert.equal(first.checked[0],'Local component registry')
+ assert.equal(calls,0)
+ assert.equal(fs.existsSync(cachePath),true)
+ const second=await makeLookup(()=>{calls++;throw Error('cache miss')},{cachePath})('TEST SENSOR')
+ assert.equal(second.cached,true)
+ assert.equal(second.results[0].component.id,'fixture:test-v1')
+ assert.equal(calls,0)
+ fs.rmSync(dir,{recursive:true,force:true})
 })
 test('discovery endpoint requires local origin but no API key',async()=>{
  const handler=require('./server')('',fake).listeners('request')[0]

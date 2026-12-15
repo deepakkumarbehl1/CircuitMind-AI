@@ -2,6 +2,7 @@ const http=require('node:http'),fs=require('node:fs')
 const files=new Map([['/','index.html'],['/glass.css','glass.css'],['/engine.js','engine.js'],['/studio.js','studio.js']])
 const host=process.env.CIRCUITMIND_HOST||'127.0.0.1:4178'
 const {makeLookup,documents}=require('./lookup')
+const discoveryFixtures=JSON.parse(fs.readFileSync(__dirname+'/discovery-fixtures.json','utf8'))
 const {compile}=require('./compiler')
 files.set('/firmware.js','firmware.js')
 files.set('/account.js','account.js')
@@ -35,7 +36,7 @@ for(const asset of ['components.js','art.js','kicad.js','symbol-data.js','canvas
 files.set('/suppliers.js','suppliers.js')
 files.set('/discovery.js','discovery.js')
 function createServer(key=process.env.OPENROUTER_API_KEY,request=fetch,guard=require('./access')()){
- const lookup=makeLookup(request)
+ const lookup=makeLookup(request,{local:discoveryFixtures,cachePath:__dirname+'/.review/physical/discovery-cache.json'})
  return http.createServer(async(req,res)=>{
  res.setHeader?.('Content-Security-Policy',"default-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self' http://localhost:11434; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'; img-src 'self' data: blob:")
  res.setHeader?.('Referrer-Policy','no-referrer')

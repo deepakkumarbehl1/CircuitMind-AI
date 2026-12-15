@@ -1,4 +1,6 @@
 const compact=s=>s.toLowerCase().replace(/[^a-z0-9]/g,'')
+const fs=typeof require==='function'?require('fs'):null
+const path=typeof require==='function'?require('path'):null
 function documents(q){
  const id=compact(q)
  const esp=id.match(/^(esp32(?:[schp]\d{1,2})?|esp8266)(?:$|devkit|functionevboard|wroom|wrover)/)
@@ -18,8 +20,29 @@ function documents(q){
  return [['STMicroelectronics',id,'https://www.st.com/resource/en/datasheet/'+id+'.pdf']]
  return []
 }
-function makeLookup(request){
- const cache=new Map()
+function makeLookup(request,options={}){
+ const cache=new Map(),cachePath=typeof options.cachePath==='string'?options.cachePath:null
+ const local=Array.isArray(options.local)?options.local.filter(Boolean):[]
+ const now=()=>Date.now()
+ const readCache=()=>{
+  if(!cachePath||!fs)return
+  try{
+   const stored=JSON.parse(fs.readFileSync(cachePath,'utf8'))
+   if(stored&&Array.isArray(stored.entries))for(const entry of stored.entries.slice(-80)){
+    if(entry?.key&&entry?.until>now()&&entry.data)cache.set(entry.key,entry)
+   }
+  }catch{}
+ }
+ const writeCache=()=>{
+  if(!cachePath||!fs||!path)return
+  try{
+   fs.mkdirSync(path.dirname(cachePath),{recursive:true})
+   const tmp=cachePath+'.tmp'
+   fs.writeFileSync(tmp,JSON.stringify({version:1,entries:[...cache.values()].slice(-80)}))
+   fs.renameSync(tmp,cachePath)
+  }catch{}
+ }
+ readCache()
  let catalog,expires=0
  const get=url=>request(url,{redirect:'error',signal:AbortSignal.timeout(13000),headers:{'User-Agent':'CircuitMind-Discovery/1.0'}})
  async function json(url){
@@ -69,17 +92,17 @@ function makeLookup(request){
  const q=query.trim(),key=q.toLowerCase()
  const prior=cache.get(key)
  if(prior&&prior.until>Date.now())return {...prior.data,cached:true}
- const jobs=[...documents(q).map(doc=>[doc[0],()=>checkPDF(doc)]),['Adafruit',()=>parts(q)],['GitHub',()=>projects(q)]]
+ const localHits=local.filter(item=>typeof item.name==='string'&&compact(item.name+' '+(item.variant||'')+' '+(item.aliases||[]).join(' ')).includes(compact(q))).slice(0,8).map(item=>({...item,url:item.source,kind:'Local registry · validated fixture',component:item}))
+ const jobs=localHits.length?[['Local component registry',async()=>localHits]]:[...documents(q).map(doc=>[doc[0],()=>checkPDF(doc)]),['Adafruit',()=>parts(q)],['GitHub',()=>projects(q)]]
  const results=await Promise.allSettled(jobs.map(j=>j[1]()))
  const data={results:[],failed:[],checked:[],time:new Date().toISOString()}
  results.forEach((r,i)=>{
  if(r.status==='fulfilled'){data.results.push(...r.value);data.checked.push(jobs[i][0])}
  else data.failed.push(jobs[i][0])
  })
- if(!data.failed.length){
  if(cache.size>=80)cache.delete(cache.keys().next().value)
- cache.set(key,{until:Date.now()+600000,data})
- }
+ const entry={key,until:Date.now()+600000,data}
+ cache.set(key,entry);writeCache()
  return data
  }
 }

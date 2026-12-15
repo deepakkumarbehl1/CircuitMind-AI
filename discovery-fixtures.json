@@ -1,0 +1,53 @@
+[
+  {
+    "id": "fixture:ds3231-breakout-v1",
+    "name": "DS3231 RTC breakout",
+    "variant": "DS3231 breakout v1",
+    "manufacturer": "Controlled local fixture",
+    "category": "board",
+    "aliases": ["DS3231", "RTC module"],
+    "asset": "/assets/components/ds3231-breakout.svg",
+    "thumbnail": "/assets/components/ds3231-breakout.svg",
+    "art": "physical",
+    "w": 160,
+    "h": 96,
+    "pads": [
+      {"id":"1","label":"32K","number":"1","x":12,"y":12,"kind":"gpio"},
+      {"id":"2","label":"SCL","number":"2","x":12,"y":32,"kind":"gpio"},
+      {"id":"3","label":"SDA","number":"3","x":12,"y":52,"kind":"gpio"},
+      {"id":"4","label":"VCC","number":"4","x":12,"y":72,"kind":"power"},
+      {"id":"5","label":"GND","number":"5","x":148,"y":72,"kind":"ground"}
+    ],
+    "source": "https://local.invalid/circuitmind-controlled-discovery-fixture/ds3231-breakout-v1",
+    "sourceName": "CircuitMind controlled discovery fixture",
+    "license": "CC BY-SA 3.0",
+    "assetStatus": "source-backed-fixture"
+  },
+  {
+    "id": "fixture:drv8833-breakout-v1",
+    "name": "DRV8833 motor driver breakout",
+    "variant": "DRV8833 breakout v1",
+    "manufacturer": "Controlled local fixture",
+    "category": "board",
+    "aliases": ["DRV8833", "motor driver module"],
+    "asset": "/assets/components/drv8833-breakout.svg",
+    "thumbnail": "/assets/components/drv8833-breakout.svg",
+    "art": "physical",
+    "w": 180,
+    "h": 112,
+    "pads": [
+      {"id":"A1","label":"AOUT1","number":"A1","x":12,"y":16,"kind":"gpio"},
+      {"id":"A2","label":"AOUT2","number":"A2","x":12,"y":38,"kind":"gpio"},
+      {"id":"B1","label":"BOUT1","number":"B1","x":12,"y":60,"kind":"gpio"},
+      {"id":"B2","label":"BOUT2","number":"B2","x":12,"y":82,"kind":"gpio"},
+      {"id":"VM","label":"VM","number":"VM","x":168,"y":16,"kind":"power"},
+      {"id":"GND","label":"GND","number":"GND","x":168,"y":38,"kind":"ground"},
+      {"id":"AIN1","label":"AIN1","number":"AIN1","x":168,"y":60,"kind":"gpio"},
+      {"id":"BIN1","label":"BIN1","number":"BIN1","x":168,"y":82,"kind":"gpio"}
+    ],
+    "source": "https://local.invalid/circuitmind-controlled-discovery-fixture/drv8833-breakout-v1",
+    "sourceName": "CircuitMind controlled discovery fixture",
+    "license": "CC BY-SA 3.0",
+    "assetStatus": "source-backed-fixture"
+  }
+]

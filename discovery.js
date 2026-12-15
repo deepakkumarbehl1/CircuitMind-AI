@@ -84,7 +84,20 @@ else{
  if(!validLink(item.url))continue
  const line=document.createElement('section'),title=document.createElement('div'),small=document.createElement('small')
  title.textContent=item.name;small.textContent=item.kind;title.append(small)
- line.append(title,link('Review ↗',item.url),action('Save reference',()=>openPart(item.name,item.url)))
+ const controls=[title,link('Review ↗',item.url),action('Save reference',()=>openPart(item.name,item.url))]
+ if(item.component){
+  try{
+   const result=window.CircuitMindPhysicalLibrary?.register?.(item.component)
+   if(!result)throw Error('Physical registry unavailable')
+   const profile=result.profile
+   controls.push(action(result.added?'Register and place':'Place exact variant',()=>{
+    if(typeof window.chooseHardware!=='function'){status.textContent='Studio placement is unavailable until the canvas is ready.';return}
+    window.chooseHardware(profile);status.textContent=profile.name+' · exact variant placed in Studio'
+   }))
+   small.textContent+=' · '+(result.added?'registered locally':'already registered')
+  }catch(error){small.textContent+=' · '+error.message}
+ }
+ line.append(...controls)
  if(item.kind.includes('Manufacturer PDF'))line.append(action('Analyze PDF',()=>readSheet(item)))
  live.append(line)
  }

@@ -16,6 +16,7 @@ Current Goal: reconcile and scale the physical component ecosystem from source r
 - Optional SparkFun, Seeed Studio, Arduino and complete KiCad archives remain blocked: the single outbound fetch probe failed with `No such host is known (github.com:443)`.
 - Processed every supplied ZIP through `tools/import-collections.cjs`; complete Fritzing content was processed in bounded temporary batches using the existing adapter, with licensing and attribution retained in `imported-library.js` and generated artwork assets.
 - Automatic unavailable-search discovery now starts the existing bounded `/discover` workflow once per query, while local registry search remains authoritative and cached source results remain reviewable.
+- Local discovery fixtures now exercise the complete offline path: exact-variant lookup, bounded persistent disk caching, source/license/artwork/terminal validation, one-time registry registration and immediate handoff to the existing Studio placement callback. Live external retrieval remains a separate pending acceptance requirement.
 
 ## Previous Goal
 

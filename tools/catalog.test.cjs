@@ -34,3 +34,16 @@ test('generated local archive definitions join the same universal registry',()=>
  assert.equal(context.window.CircuitMindPhysicalLibrary.search('Archive resistor').length,1)
  assert.equal(context.window.CircuitMindPhysicalLibrary.search('sparkfun').length,1)
 })
+
+test('validated discovery profiles register once and become placeable immediately',()=>{
+ const context={window:{addEventListener(){}},document:{getElementById(){return null}},coreLibrary:[],adafruitLibrary:[],kicadPackageLibrary:[],importedLibrary:[]}
+ vm.createContext(context);vm.runInContext(fs.readFileSync('catalog.js','utf8'),context)
+ const library=context.window.CircuitMindPhysicalLibrary
+ const profile={id:'fixture:discovered-v1',name:'Discovered board',variant:'Discovered board v1',source:'https://fixture.invalid/discovered-board',sourceName:'Controlled fixture',license:'CC BY-SA 3.0',asset:'/assets/components/ds3231-breakout.svg',thumbnail:'/assets/components/ds3231-breakout.svg',pads:[{id:'1',label:'VCC',x:1,y:1}]}
+ const first=library.register(profile),second=library.register(profile)
+ assert.equal(first.added,true)
+ assert.equal(second.added,false)
+ assert.equal(library.search('Discovered board').length,1)
+ assert.equal(first.profile.pads[0].label,'VCC')
+ assert.equal(library.stats.placementEligibleDefinitions,1)
+})
