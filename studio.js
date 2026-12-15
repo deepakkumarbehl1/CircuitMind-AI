@@ -221,7 +221,9 @@ function renderStressInspector(load){
   const conditions={}
   for(const key of [...(stressOperatingFields[kind.value]||[]),'ambientC','totalDissipationW','thermalCondition',
    'onResistanceCondition','thermalPulsePowerW','thermalPulseDurationS','initialJunctionC','thermalPulseCondition']){
-   conditions[key]=field(form,labelFor(key)+' (operating input)',key.endsWith('Condition')||key.endsWith('Source')?'text':'number',operating[key])
+   if(key==='gateDrivePolarity')conditions[key]=option(form,'Documented on-state gate drive polarity',
+    [['positive','Positive VGS'],['negative','Negative VGS']],operating[key])
+   else conditions[key]=field(form,labelFor(key)+' (operating input)',key.endsWith('Condition')||key.endsWith('Source')?'text':'number',operating[key])
   }
   const charging=option(form,'Charging scenario',[['yes','Charging']],operating.charging?'yes':'')
   const powerState=option(form,'Receiver power in this scenario',[['on','Powered'],['off','Unpowered']],operating.powerState)

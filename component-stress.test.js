@@ -5,6 +5,25 @@ const {encodeWorkspace,decodeWorkspace} = require('./engine')
 const {bindDocumentStress} = require('./component-stress')
 const {engineeringBom,safetyBomRequirements} = require('./engineering-bom')
 
+test('MOSFET conduction loss requires the documented on-state drive when declared',()=>{
+ const profile={kind:'mosfet',pins:['d','s','g'],onStateGateMagnitudeMin:rating(4),powerWatts:rating(0.5),
+  onResistanceOhms:{...rating(0.1),condition:'fixture drive'},gatePositiveVoltageMax:rating(12),
+  gateNegativeVoltageMagnitudeMax:rating(12)}
+ const load={id:'f',stressRatings:profile,stressOperating:{reference:'r',gateDrivePolarity:'positive',
+  rmsCurrentA:3,onResistanceCondition:'fixture drive'}}
+ const run=(gate)=>{
+  const nets=[['d',10],['s',5],['g',gate]].map(([pin,actualVoltage])=>({
+   terminals:[{component:'f',pin}],actualVoltage,reference:'r'
+  }))
+  return inspectElectricalSafety({loads:[load],nets}).findings.filter(f=>['CM-MOSFET-003','CM-MOSFET-006'].includes(f.rule))
+ }
+ assert.deepEqual(run(8).map(f=>[f.rule,f.severity]),[['CM-MOSFET-006','Review'],['CM-MOSFET-003','Unknown']])
+ assert.deepEqual(run(9).map(f=>[f.rule,f.severity]),[['CM-MOSFET-003','Critical']])
+ load.stressOperating.gateDrivePolarity='negative'
+ assert.equal(run(1)[0].rule,'CM-MOSFET-003')
+ assert.equal(run(undefined)[0].severity,'Unknown')
+})
+
 test('MOSFET VGS uses its physical source potential and independent positive and negative limits',()=>{
  const load={id:'f',stressRatings:{kind:'mosfet',pins:['d','s','g'],
   gatePositiveVoltageMax:rating(10),gateNegativeVoltageMagnitudeMax:rating(4)},stressOperating:{reference:'fixture'}}

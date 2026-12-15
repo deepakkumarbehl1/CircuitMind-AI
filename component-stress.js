@@ -3,7 +3,7 @@ const stressFields = {
  capacitor:['voltageMax'],
  diode:['forwardCurrentMaxA','reverseVoltageMax','surgeCurrentMaxA','surgeDurationS'],
  mosfet:['drainVoltageMax','drainCurrentMaxA','onResistanceOhms','powerWatts','soaDrainVoltage','soaPulseDurationS','soaCurrentMaxA',
-  'gatePositiveVoltageMax','gateNegativeVoltageMagnitudeMax'],
+  'gatePositiveVoltageMax','gateNegativeVoltageMagnitudeMax','onStateGateMagnitudeMin'],
  fuse:['continuousCurrentMaxA','voltageMax','interruptCurrentMaxA','clearingTestCurrentA','clearingTimeMaxS','downstreamWithstandTimeS'],
  motor:['motorOperatingVoltageMax'],
  'motor-driver':['continuousCurrentMaxA','peakCurrentMaxA','peakDurationMaxS'],
@@ -16,7 +16,7 @@ const stressOperatingFields = {
  resistor:['resistorRmsCurrentA','resistorPowerCondition'],
  capacitor:['positiveExcursionV','negativeExcursionV'],
  diode:['forwardCurrentA','reversePeakVoltageV','surgePeakCurrentA','surgeDurationS','surgeCondition'],
- mosfet:['drainCurrentA','rmsCurrentA','pulseDrainVoltage','pulseDrainCurrentA','pulseDurationS','soaCondition'],
+ mosfet:['drainCurrentA','rmsCurrentA','pulseDrainVoltage','pulseDrainCurrentA','pulseDurationS','soaCondition','gateDrivePolarity'],
  fuse:['continuousCurrentA','openCircuitVoltage','prospectiveFaultCurrentA','faultVoltageUpperV',
   'faultLoopResistanceLowerOhms','faultBoundsSource','clearingCondition'],
  motor:['runningCurrentA','startupCurrentA','startupDurationS','stallCurrentA','stallDurationS','driverCondition']
@@ -371,11 +371,11 @@ function inspectComponentStress(load, nets, add, loads = []) {
     'Diode forward surge current at the documented pulse point (A)','surgeCurrentMaxA')
   }
   break
- case 'mosfet':
+ case 'mosfet': {
   compare('CM-MOSFET-001', Math.abs(voltage), rating('drainVoltageMax'), 'MOSFET drain-source voltage (V)', 'drainVoltageMax')
   compare('CM-MOSFET-002', operating.drainCurrentA, rating('drainCurrentMaxA'), 'MOSFET drain current (A)', 'drainCurrentMaxA')
+  const gateVoltage=potential(profile.pins?.[2])-second
   if(profile.pins?.[2]||profile.gatePositiveVoltageMax||profile.gateNegativeVoltageMagnitudeMax){
-   const gateVoltage=potential(profile.pins?.[2])-second
    if(!Number.isFinite(gateVoltage)){
     add('CM-MOSFET-005','Unknown','Gate-source voltage requires gate and source terminal evidence with a common reference.',
      {affected,verification:'unknown'})
@@ -386,7 +386,20 @@ function inspectComponentStress(load, nets, add, loads = []) {
      'Negative MOSFET gate-source voltage magnitude (V)','gateNegativeVoltageMagnitudeMax')
    }
   }
-  if (profile.onResistanceOhms?.condition && profile.onResistanceOhms.condition === operating.onResistanceCondition && number(operating.rmsCurrentA)) loss = operating.rmsCurrentA ** 2 * rating('onResistanceOhms')
+  let driveQualified=!profile.onStateGateMagnitudeMin
+  if(profile.onStateGateMagnitudeMin){
+   const minimum=rating('onStateGateMagnitudeMin')
+   const polarity=operating.gateDrivePolarity
+   const applied=polarity==='positive'?gateVoltage:polarity==='negative'?-gateVoltage:NaN
+   const extra={affected,source:profile.onStateGateMagnitudeMin.source}
+   if(!number(minimum)||minimum===0||!Number.isFinite(applied)){
+    add('CM-MOSFET-006','Unknown','On-state gate drive requires a documented on-resistance test drive and sourced gate-to-source evidence.',
+     {...extra,verification:'unknown'})
+   }else if(applied<minimum){
+    add('CM-MOSFET-006','Review','The declared on-state gate drive does not reach the documented on-resistance test drive.',extra)
+   }else driveQualified=true
+  }
+  if (driveQualified&&profile.onResistanceOhms?.condition && profile.onResistanceOhms.condition === operating.onResistanceCondition && number(operating.rmsCurrentA)) loss = operating.rmsCurrentA ** 2 * rating('onResistanceOhms')
   compare('CM-MOSFET-003', loss, rating('powerWatts'), 'MOSFET conduction loss (W)', 'powerWatts')
   {
    const pulseDuration = rating('soaPulseDurationS'), pulseVoltage = rating('soaDrainVoltage')
@@ -398,6 +411,7 @@ function inspectComponentStress(load, nets, add, loads = []) {
     'MOSFET pulse current at a matching SOA point (A)', 'soaCurrentMaxA')
   }
   break
+ }
  }
  if (profile.thermalResistanceCPerW || operating.ambientC!==undefined || operating.totalDissipationW!==undefined) {
   const theta = profile.thermalResistanceCPerW
