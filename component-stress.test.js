@@ -26,6 +26,16 @@ test('charging audit follows a documented series fuse without assuming unknown o
  wires.splice(3)
  circuit.loads[1].stressRatings={...charger,pins:['n','p']}
  assert.equal(audit().find(f=>f.rule==='CM-CHARGE-004').severity,'Critical')
+ circuit.loads[1].stressRatings=charger
+ circuit.loads.push({stressRatings:{...fuse}})
+ wires.splice(2,1,wire(0,'n',3,'a'),wire(3,'b',1,'n'))
+ assert.equal(current().severity,'Critical')
+ circuit.loads[3].stressRatings.pathConflict=true
+ assert.equal(current().severity,'Unknown')
+ circuit.loads[3].stressRatings.pathConflict=false
+ wires.push(wire(2,'b',3,'b'))
+ assert.equal(audit().find(f=>f.rule==='CM-CHARGE-010').severity,'Critical')
+ assert.equal(current().severity,'Unknown')
 })
 
 test('PWM timer audit finds conflicting rates only within the same controller timer',()=>{

@@ -80,31 +80,40 @@ function inspectComponentStress(load, nets, add, loads = []) {
   const matching = nets.filter(net => (net.terminals || []).some(t => t.component === part.id && t.pin === pin))
   if (matching.length === 1) return matching[0]
  }
- const connectedPeer = (kind, reversed = false, throughFuses = false) => {
+ const chargingPaths = () => {
   const positive = terminalNet(load, profile.pins?.[0])
   const negative = terminalNet(load, profile.pins?.[1])
-  if (!positive || !negative || positive === negative) return
-  const reachable=new Set([positive])
-  if(throughFuses){
-   const links=new Map()
-   for(const part of loads){
-    const fuse=part.stressRatings
-    if(fuse?.kind!=='fuse'||!fuse.pathSource||fuse.pathConflict)continue
-    const a=terminalNet(part,fuse.pins?.[0]),b=terminalNet(part,fuse.pins?.[1])
-    if(!a||!b||a===b||a===negative||b===negative)continue
-    if(!links.has(a))links.set(a,[])
-    if(!links.has(b))links.set(b,[])
-    links.get(a).push(b)
-    links.get(b).push(a)
-   }
-   const pending=[positive]
+  if(!positive||!negative)return
+  const links=new Map()
+  for(const part of loads){
+   const fuse=part.stressRatings
+   if(fuse?.kind!=='fuse'||!fuse.pathSource||fuse.pathConflict)continue
+   const a=terminalNet(part,fuse.pins?.[0]),b=terminalNet(part,fuse.pins?.[1])
+   if(!a||!b||a===b)continue
+   if(!links.has(a))links.set(a,[])
+   if(!links.has(b))links.set(b,[])
+   links.get(a).push(b)
+   links.get(b).push(a)
+  }
+  const traverse=start=>{
+   const reachable=new Set([start]),pending=[start]
    while(pending.length)for(const next of links.get(pending.pop())||[]){
     if(!reachable.has(next)){reachable.add(next);pending.push(next)}
    }
+   return reachable
   }
+  const outbound=traverse(positive)
+  return {outbound,returnPath:traverse(negative),bridged:outbound.has(negative)}
+ }
+ const connectedPeer = (kind, reversed = false, paths) => {
+  const positive = terminalNet(load, profile.pins?.[0])
+  const negative = terminalNet(load, profile.pins?.[1])
+  if(!positive||!negative||positive===negative||paths?.bridged)return
+  const outbound=paths?.outbound||new Set([positive])
+  const returnPath=paths?.returnPath||new Set([negative])
   const matches = loads.filter(part => part !== load && part.stressRatings?.kind === kind &&
-   reachable.has(terminalNet(part, part.stressRatings.pins?.[reversed?1:0])) &&
-   terminalNet(part, part.stressRatings.pins?.[reversed?0:1]) === negative)
+   outbound.has(terminalNet(part, part.stressRatings.pins?.[reversed?1:0])) &&
+   returnPath.has(terminalNet(part, part.stressRatings.pins?.[reversed?0:1])))
   if (matches.length === 1) return matches[0].stressRatings
  }
  const potential = pin => {
@@ -232,8 +241,11 @@ function inspectComponentStress(load, nets, add, loads = []) {
    }
   }
   if (operating.charging !== true) break
-  const charger = connectedPeer('charger',false,true)
-  if (connectedPeer('charger', true,true)) add('CM-CHARGE-004','Critical',
+  const paths=chargingPaths()
+  if(paths?.bridged)add('CM-CHARGE-010','Critical',
+   'Battery positive and return are connected through the documented conductive paths.',{affected})
+  const charger = connectedPeer('charger',false,paths)
+  if (connectedPeer('charger',true,paths)) add('CM-CHARGE-004','Critical',
    'The charger output polarity is reversed at the battery terminals.',{affected})
   const documented = field => field?.source && !field.conflict && typeof field.value === 'string' && field.value.trim()
   for (const key of ['chemistry', 'chargeMethod', 'seriesCells']) {
