@@ -39,6 +39,8 @@ BOM follow-up verification: 133 full regression tests passed and the acceptance 
 
 SOA and fuse clearing follow-up: 135 full regression tests passed and the acceptance validator ran 12 safety behavior tests.
 
+Physical protection follow-up: CM-FUSE-005/006 distinguish a hardwired bypass, parallel fuses and an unverified connection. CM-CHARGE-004 detects reversed charger polarity on a directly connected battery. Arbitrary branch and indirect charging paths remain open.
+
 Local verification: `node tools/verify-acceptance-gates.cjs` passed nine behavior tests and five record gates. `node --test` passed 132 tests. `studioSafetyTopology` groups wires into nets and propagates explicit operating voltages when the evidence agrees. The inspector saves source-attributed ratings separately from operating inputs. Workspace serialization preserves the finding. `bindDocumentStress` also consumes supported scalar PDF rows with explicit page and exact part number. Tests cover the accepted row format, conflicts, unsupported conditional values and incorrect variants. Arbitrary tables, broader unit coverage and browser acceptance remain open.
 
 Power-tree acceptance handoff: provide common-reference voltage bounds for each operating state, branch current bounds for startup/stall/charging, fault current at protection devices, and explicit unknowns for unsolved rails. Time-current clearing, pulse SOA, charger/pack matching and thermal models still need dedicated checks even after those operating values are available.

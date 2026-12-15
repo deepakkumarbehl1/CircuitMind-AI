@@ -87,6 +87,19 @@ test('fuse clearing time requires a matching fault point and documented downstre
  assert.equal(run(81).severity,'Unknown')
 })
 
+test('Studio fuse checks distinguish a physical bypass, parallel paths and an unmapped terminal', () => {
+ const ratingProfile={kind:'fuse',pins:['a','b']}
+ const circuit={loads:[{stressRatings:ratingProfile},{stressRatings:ratingProfile}]}
+ const a={i:0,pad:'a'}, b={i:0,pad:'b'}, c={i:1,pad:'a'}, d={i:1,pad:'b'}
+ const check=edges=>inspectElectricalSafety(studioSafetyTopology(circuit,edges,()=>({kind:'passive'}))).findings
+ const parallel=check([[a,c],[b,d]])
+ assert.equal(parallel.filter(f=>f.rule==='CM-FUSE-006').length,2)
+ assert.equal(parallel.some(f=>f.rule==='CM-FUSE-005'),false)
+ const bypass=check([[a,c],[b,d],[a,b]])
+ assert.equal(bypass.filter(f=>f.rule==='CM-FUSE-005' && f.severity==='Critical').length,2)
+ assert.equal(check([[a,c]]).filter(f=>f.rule==='CM-FUSE-005' && f.severity==='Unknown').length,2)
+})
+
 test('MOSFET SOA comparison requires matching voltage, pulse duration and conditions', () => {
  const condition='single pulse fixture'
  const profile={kind:'mosfet',soaDrainVoltage:rating(20),soaPulseDurationS:rating(0.01),
@@ -116,6 +129,8 @@ test('charging compares verified pack and connected charger fields and retains c
  assert.equal(run({...profile,chargeCurrentMaxA:rating(1.1)})[0].rule,'CM-CHARGE-003')
  assert.equal(run({...profile,seriesCells:rating(3)})[0].severity,'Critical')
  assert.equal(run({...profile,chemistry:{...profile.chemistry,conflict:true}})[0].severity,'Unknown')
+ const reversed=inspectPair('battery',profile,'charger',{...profile,pins:['-','+']},{charging:true})
+ assert.equal(reversed.find(f=>f.rule==='CM-CHARGE-004').severity,'Critical')
 })
 function inspect(profile, voltage, operating = {}) {
  const load = {id:'part', stressRatings:{pins:['a','b'], ...profile},

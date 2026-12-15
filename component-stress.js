@@ -79,13 +79,13 @@ function inspectComponentStress(load, nets, add, loads = []) {
   const matching = nets.filter(net => (net.terminals || []).some(t => t.component === part.id && t.pin === pin))
   if (matching.length === 1) return matching[0]
  }
- const connectedPeer = kind => {
+ const connectedPeer = (kind, reversed = false) => {
   const positive = terminalNet(load, profile.pins?.[0])
   const negative = terminalNet(load, profile.pins?.[1])
   if (!positive || !negative || positive === negative) return
   const matches = loads.filter(part => part !== load && part.stressRatings?.kind === kind &&
-   terminalNet(part, part.stressRatings.pins?.[0]) === positive &&
-   terminalNet(part, part.stressRatings.pins?.[1]) === negative)
+   terminalNet(part, part.stressRatings.pins?.[0]) === (reversed ? negative : positive) &&
+   terminalNet(part, part.stressRatings.pins?.[1]) === (reversed ? positive : negative))
   if (matches.length === 1) return matches[0].stressRatings
  }
  const potential = pin => {
@@ -98,6 +98,24 @@ function inspectComponentStress(load, nets, add, loads = []) {
  let loss
  switch (profile.kind) {
  case 'fuse':
+  {
+   const input = terminalNet(load, profile.pins?.[0])
+   const output = terminalNet(load, profile.pins?.[1])
+   if (!input || !output) {
+    add('CM-FUSE-005','Unknown','Fuse series connection requires two uniquely mapped, connected terminals.',{affected,verification:'unknown'})
+   } else if (input === output) {
+    add('CM-FUSE-005','Critical','Both fuse terminals share the same electrical net. The physical wiring bypasses this fuse.',{affected})
+   } else {
+    const parallel = loads.some(part => {
+     const other = part.stressRatings
+     if (part === load || !other || other.kind !== 'fuse') return false
+     const a = terminalNet(part,other.pins?.[0])
+     const b = terminalNet(part,other.pins?.[1])
+     return (a === input && b === output) || (a === output && b === input)
+    })
+    if (parallel) add('CM-FUSE-006','Review','Parallel fuses require documented current sharing and coordinated clearing before branch protection can be verified.',{affected})
+   }
+  }
   compare('CM-FUSE-001', operating.continuousCurrentA, rating('continuousCurrentMaxA'), 'Continuous fuse current (A)', 'continuousCurrentMaxA')
   compare('CM-FUSE-002', operating.openCircuitVoltage, rating('voltageMax'), 'Fuse open-circuit voltage (V)', 'voltageMax')
   compare('CM-FUSE-003', operating.prospectiveFaultCurrentA, rating('interruptCurrentMaxA'), 'Fuse prospective fault current (A)', 'interruptCurrentMaxA')
@@ -138,6 +156,8 @@ function inspectComponentStress(load, nets, add, loads = []) {
   }
   if (operating.charging !== true) break
   const charger = connectedPeer('charger')
+  if (connectedPeer('charger', true)) add('CM-CHARGE-004','Critical',
+   'The charger output polarity is reversed at the battery terminals.',{affected})
   const documented = field => field?.source && !field.conflict && typeof field.value === 'string' && field.value.trim()
   for (const key of ['chemistry', 'chargeMethod', 'seriesCells']) {
    const pack = key === 'seriesCells' ? rating(key) : documented(profile[key])
