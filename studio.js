@@ -3,6 +3,7 @@ function setupShellControls(){const main=document.querySelector('main'),theme=$(
 window.addEventListener('load',()=>setTimeout(setupShellControls,0))
 if(!window.CircuitMindAcademy){const script=document.createElement('script');script.src='academy.js';document.head.append(script)}
 if(!window.CircuitMindMentorUI){const script=document.createElement('script');script.src='mentor-ui.js';document.head.append(script)}
+if(!window.CircuitMindHardwareAdvisor){const script=document.createElement('script');script.src='hardware-advisor.js';document.head.append(script)}
 if(!window.CircuitMindSimulation){const script=document.createElement('script');script.src='simulation.js';document.head.append(script)}
 let workspace=initialWorkspace(),storageOK=true
 try{
