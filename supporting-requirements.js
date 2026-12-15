@@ -14,7 +14,7 @@ const REQUIREMENT_PATTERNS=[
 ]
 function extractSupportingRequirements(text,source='unknown',page=null,variant='unknown'){
  const input=String(text||''),requirements=[]
- for(const [kind,re,classification] of REQUIREMENT_PATTERNS){const m=input.match(re);if(!m)continue;const value=m[1]||null;requirements.push({id:kind+'-'+requirements.length,kind,classification,quantity:1,specification:value?'Value '+value:'Documented '+kind,value,affectedVariant:variant,source,page,evidence:m[0].slice(0,500),confidence:'deterministic-text-match',verification:'documented',conditions:classification==='conditional'?'See source conditions':'documented'})}
+ for(const [kind,re,classification] of REQUIREMENT_PATTERNS){const m=input.match(re);if(!m)continue;const value=m[1]||m[2]||null;requirements.push({id:kind+'-'+requirements.length,kind,classification,quantity:1,specification:value?'Value '+value:'Documented '+kind,value,affectedVariant:variant,source,page,evidence:m[0].slice(0,500),confidence:'deterministic-text-match',verification:'documented',conditions:classification==='conditional'?'See source conditions':'documented'})}
  return requirements
 }
 function evaluateSupportingRequirements(requirements,netlist=[]){return requirements.map(r=>{const candidates=netlist.filter(n=>n&&((n.kind||n.category)===r.kind||(n.label||'').toLowerCase().includes(r.kind.replaceAll('-',' '))));if(!candidates.length)return {...r,status:'missing'};const connected=candidates.some(n=>n.connected!==false&&(!n.rating||!r.value||String(n.rating).includes(String(r.value))));return {...r,status:connected?'satisfied':'incorrectly-rated'}})}
