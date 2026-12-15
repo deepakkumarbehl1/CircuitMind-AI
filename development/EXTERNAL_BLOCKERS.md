@@ -28,3 +28,7 @@ $env:ARDUINO_DIRECTORIES_DATA = 'C:\Users\darsh\Downloads\atelier-study-nov-30-2
 ```
 
 Official sources: [Arduino CLI installation](https://arduino.github.io/arduino-cli/latest/installation/), [Arduino AVR Boards](https://github.com/arduino/ArduinoCore-avr), and [Arduino Library Manager](https://docs.arduino.cc/software/ide-v2/tutorials/ide-v2-installing-a-library/). Verification requires `arduino:avr:uno` to appear in `core list`, after which the existing `node --test firmware.test.js access.test.js server.test.js` and the Code workspace compile action can be used. Do not record a successful build until Arduino CLI returns exit code 0 for the generated sketch.
+
+### Current local compiler result (2026-12-15)
+
+The package index and Arduino AVR platform are now present locally, and the existing compiler performed one real `arduino:avr:uno` build attempt against a generated sketch. It reached toolchain initialization but exited nonzero because `avr-g++.exe` reported Windows `Illegal System DLL Relocation`; this is a genuine failed compilation, not fixture evidence. No network or installer retry was performed. Required resolution is a repaired/reinstalled compatible AVR toolchain on Windows, followed by one fresh exit-code-0 build and preservation of its compiler log.
