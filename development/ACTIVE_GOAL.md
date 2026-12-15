@@ -6,7 +6,7 @@
 - The selected component's Electrical Intelligence inspector now accepts a bounded binary PDF, parses selectable text through PDF.js, preserves page evidence and document identity, classifies recommended versus absolute ratings, retains conflicts/unknowns and reports scanned/graphical limitations.
 - Enriched profiles persist on the selected load and `cmElectricalProfiles`; attaching a verified profile invokes the existing Studio audit and reports CircuitGuard before/after reassessment.
 - Fixed generic mixed-field row validation so interface-only fields without numeric normalization do not crash PDF enrichment. The server now serves PDF.js `.mjs` resources with JavaScript MIME types.
-- Verification: 281 regression tests passed; acceptance validator reports 25 valid gates; handler-routed Chromium `tools/browser-datasheet-local.cjs` passed exact variant attachment, one-page evidence, persisted profile/reassessment and CircuitGuard reassessment with zero page errors and failed requests. Direct localhost sockets, live manufacturer retrieval and OCR remain separately documented limitations.
+- Verification: 282 regression tests passed; acceptance validator reports 25 valid gates; handler-routed Chromium `tools/browser-datasheet-local.cjs` passed exact variant attachment, versioned registry profile v2, one-page evidence, persisted profile/reassessment and CircuitGuard reassessment with zero page errors and failed requests. Direct localhost sockets, live manufacturer retrieval and OCR remain separately documented limitations.
 
 ## Virtual laboratory integration checkpoint (2026-12-16)
 

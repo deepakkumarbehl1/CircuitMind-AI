@@ -40,7 +40,7 @@ test('document retrieval endpoint rejects a different variant',async()=>{
 test('row enrichment keeps the exact selected variant identity',async()=>{
  const handler=server('fake',()=>{},()=>true).listeners('request')[0]
  const req=Object.assign([JSON.stringify({variant:'BME280-MOD-REV2',source:'manufacturer.pdf',rows:[{page:4,text:'Operating voltage: 3.3 V',tags:['Voltage']} ]})],{url:'/enrich-rows',method:'POST',headers:{host:'127.0.0.1:4178',origin:'http://127.0.0.1:4178','content-type':'application/json'}})
- let data;await handler(req,{writeHead(){},end(body){data=JSON.parse(body)}});assert.equal(data.identity,'BME280-MOD-REV2');assert.equal(data.evidence[0].page,4)
+ let data;await handler(req,{writeHead(){},end(body){data=JSON.parse(body)}});assert.equal(data.identity,'BME280-MOD-REV2');assert.equal(data.evidence[0].page,4);assert.equal(data.registryProfile.version,2);assert.equal(data.registryProfile.variant,'BME280-MOD-REV2')
 })
 test('enrichment rejects evidence without a selected variant',async()=>{
  const handler=server('fake',()=>{},()=>true).listeners('request')[0]

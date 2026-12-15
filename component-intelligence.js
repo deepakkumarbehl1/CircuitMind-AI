@@ -31,6 +31,7 @@
   if(match.status!=='exact')throw Error('Electrical evidence does not match the selected hardware variant.')
   component.electricalEvidence=profile
   component.electricalProfile={identity:profile.identity||selected.variant,variant:selected.variant,fields:profile.fields||{},conditions:profile.conditions||[],sources:profile.sources||[profile.source].filter(Boolean),conflicts:profile.conflicts||[],status:profile.status||'unknown'}
+  component.registryElectricalProfile=profile.registryProfile||null
   return component
  }
  function findingKey(finding){return [finding?.rule,finding?.kind,finding?.message,finding?.component,finding?.requirement?.id].filter(Boolean).join('|')}

@@ -15,7 +15,7 @@ test('unknown component registration remains unverified and non-placeable',()=>{
 test('profile attachment preserves identity and rejects the wrong selected instance',()=>{
  const component={name:'ABC123 breakout',manufacturer:'Example',partNumber:'ABC123',variant:'ABC123 breakout'}
  const profile={identity:'ABC123 breakout',manufacturer:'Example',partNumber:'ABC123',fields:{operatingVoltage:{value:'3.3 V'}},status:'partial'}
- intelligence.attachElectricalProfile(component,profile);assert.equal(component.electricalProfile.identity,'ABC123 breakout')
+ intelligence.attachElectricalProfile(component,{...profile,registryProfile:{version:2,identity:'ABC123 breakout'}});assert.equal(component.electricalProfile.identity,'ABC123 breakout');assert.equal(component.registryElectricalProfile.version,2)
  assert.throws(()=>intelligence.attachElectricalProfile({name:'ABC123 bare IC',variant:'ABC123 bare IC'},profile),/does not match/)
 })
 

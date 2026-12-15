@@ -4,6 +4,7 @@
   "evidencePages": 1,
   "reassessment": true,
   "persisted": true,
+  "registryProfileVersion": 2,
   "screenshot": ".review/visual/datasheet-local-1366.png",
   "pageErrors": [],
   "failedRequests": []

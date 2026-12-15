@@ -25,8 +25,8 @@ The selected component remains the source of truth for hardware identity. A prof
 
 ## Verification evidence
 
-- Focused datasheet/intelligence/server/startup checks: 27 passing tests.
-- Full isolated-worktree regression: 281 passing tests, 0 failures.
+- Focused datasheet/intelligence/server/startup checks: 28 passing tests.
+- Full isolated-worktree regression: 282 passing tests, 0 failures.
 - Acceptance validator: 25 gates valid, including `APP-DATASHEET-INTELLIGENCE`.
 - Handler-routed Chromium: `node tools/browser-datasheet-local.cjs` passed with `DATASHEET-TEST-REV-A.pdf`, one evidence page, exact variant attachment, persisted profile/reassessment across reload, CircuitGuard reassessment, zero page errors and zero failed requests. Evidence is recorded in `browser-datasheet-local.json`; the screenshot is stored under `.review/visual/`.
 
