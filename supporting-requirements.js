@@ -1,6 +1,6 @@
 // Generic documentation-derived supporting-component intelligence.
 const REQUIREMENT_PATTERNS=[
- ['decoupling-capacitor',/(?:decoupling|bypass).{0,80}(\d+(?:\.\d+)?\s*(?:nF|uF|µF))|(?:\d+(?:\.\d+)?\s*(?:nF|uF|µF)).{0,40}(?:decoupling|bypass)/i,'mandatory'],
+ ['decoupling-capacitor',/(?:(?:on[- ]board|onboard|integrated|built[- ]in).{0,20})?(?:decoupling|bypass).{0,80}(\d+(?:\.\d+)?\s*(?:nF|uF|µF))|(?:\d+(?:\.\d+)?\s*(?:nF|uF|µF)).{0,40}(?:decoupling|bypass)/i,'mandatory'],
  ['bulk-capacitor',/(?:input|output|bulk).{0,50}(?:capacitor|capacitance).{0,50}(\d+(?:\.\d+)?\s*(?:uF|µF|mF))/i,'conditional'],
  ['pull-up-resistor',/(?:pull[- ]?up).{0,70}(\d+(?:\.\d+)?\s*(?:kΩ|kohm|k ohm|Ω))|((?:\d+(?:\.\d+)?\s*(?:kΩ|kohm|k ohm|Ω))).{0,40}(?:pull[- ]?up)/i,'mandatory'],
  ['pull-down-resistor',/(?:requires?|use|add).{0,50}(?:pull[- ]?down).{0,50}(\d+(?:\.\d+)?\s*(?:kΩ|kohm|k ohm|Ω))/i,'conditional'],
