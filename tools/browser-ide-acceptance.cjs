@@ -66,6 +66,23 @@ async function main(){
  const firstPad=page.locator('#map [data-node="-1"][data-pad="0"]'),secondPad=page.locator('#map [data-node="0"][data-pad="0"]')
  await firstPad.click();await secondPad.click()
  await page.waitForFunction(()=>document.querySelectorAll('#map [data-wire]').length>=1)
+ const viewBeforeZoom=await page.locator('#map svg').getAttribute('viewBox')
+ await page.locator('#plus').click()
+ const viewAfterZoom=await page.locator('#map svg').getAttribute('viewBox')
+ assert.notEqual(viewAfterZoom,viewBeforeZoom,'zoom control must change the canvas view')
+ const emptyPoint=await page.evaluate(()=>{
+  const rect=document.getElementById('map').getBoundingClientRect()
+  for(let y=rect.top+18;y<rect.bottom-18;y+=18)for(let x=rect.left+18;x<rect.right-18;x+=18){
+   const target=document.elementFromPoint(x,y)
+   if(target?.closest('#map')&&!target.closest('[data-part],[data-node],[data-wire]'))return {x,y}
+  }
+  return null
+ })
+ assert.ok(emptyPoint,'canvas must expose an empty pan surface')
+ const viewBeforePan=viewAfterZoom
+ await page.mouse.move(emptyPoint.x,emptyPoint.y);await page.mouse.down();await page.mouse.move(emptyPoint.x-30,emptyPoint.y-20);await page.mouse.up()
+ const viewAfterPan=await page.locator('#map svg').getAttribute('viewBox')
+ assert.notEqual(viewAfterPan,viewBeforePan,'dragging empty canvas must pan the view')
  const wired=await page.evaluate(()=>JSON.parse(localStorage.cmWorkspace).projects[0].circuits[0])
  assert.ok(wired.loads.length===queries.length)
  assert.ok(wired.wires.length>=1)
@@ -96,7 +113,7 @@ async function main(){
  await page.screenshot({path:path.join(visualDir,'ide-1366.png'),fullPage:false})
  await page.setViewportSize({width:1920,height:1080})
  await page.screenshot({path:path.join(visualDir,'ide-1920.png'),fullPage:false})
- const evidence={viewports:[{width:1366,height:768},{width:1920,height:1080}],shell:true,selected,placement:{before,after,afterRemoval:removedCount,afterUndo:restoredCount,afterRedo:await page.locator('#map [data-part]').count()},visibleParts:visible.length,reopenedVisible,terminals:await page.locator('#map [data-node]').count(),wires:reopened.wires.length,persistedLoads:reopened.loads.length,rotation:reopened.loads[5].angle,undoRedo:true,reloaded:true,pageErrors:errors}
+ const evidence={viewports:[{width:1366,height:768},{width:1920,height:1080}],shell:true,libraryVisible:true,selected,placement:{before,after,afterRemoval:removedCount,afterUndo:restoredCount,afterRedo:await page.locator('#map [data-part]').count()},visibleParts:visible.length,reopenedVisible,terminals:await page.locator('#map [data-node]').count(),wires:reopened.wires.length,persistedLoads:reopened.loads.length,rotation:reopened.loads[5].angle,zoomPan:true,undoRedo:true,reloaded:true,pageErrors:errors}
  fs.writeFileSync(path.join(process.cwd(),'browser-ide-acceptance.json'),JSON.stringify(evidence,null,2)+'\n')
  await browser.close()
  console.log(JSON.stringify(evidence))

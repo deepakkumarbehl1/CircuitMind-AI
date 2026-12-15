@@ -10,6 +10,7 @@
     }
   ],
   "shell": true,
+  "libraryVisible": true,
   "selected": [
     {
       "query": "resistor",
@@ -81,6 +82,7 @@
   "wires": 1,
   "persistedLoads": 7,
   "rotation": 90,
+  "zoomPan": true,
   "undoRedo": true,
   "reloaded": true,
   "pageErrors": []
