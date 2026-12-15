@@ -4,6 +4,32 @@ const {inspectElectricalSafety,studioSafetyTopology} = require('./electrical-saf
 const {encodeWorkspace,decodeWorkspace} = require('./engine')
 const {bindDocumentStress} = require('./component-stress')
 const {engineeringBom,safetyBomRequirements} = require('./engineering-bom')
+const {reviewCircuit}=require('./engineering-review')
+
+test('dependency audit preserves per-instance requirements and verifies wired supporting terminals',()=>{
+ const need={id:'decouple',kind:'decoupling-capacitor',classification:'mandatory',scope:'external',
+  source:'Fixture',requiredPads:['power','return'],nonpolar:true,value:'100 nF'}
+ const loads=[{name:'A',supportingRequirements:[need]},{name:'B',supportingRequirements:[need]}]
+ const run=wires=>reviewCircuit({loads,wires},4,studioSafetyTopology({loads},wires,()=>({kind:'passive'})))
+ let findings=run([])
+ assert.equal(findings.length,2)
+ assert.equal(new Set(findings.map(f=>f.requirement.id)).size,2)
+ assert.equal(engineeringBom(findings).length,2)
+ loads.push({name:'Cap',supportingRole:{kind:need.kind,rating:'100 nF',source:'Cap fixture',pins:['a','b']}})
+ const edge=(pad,port)=>[{i:0,pad},{i:2,pad:port}]
+ findings=run([edge('power','a'),edge('return','b')])
+ assert.deepEqual(findings.map(f=>[f.component,f.severity,f.missing]),[['B','Review',false]])
+ loads[2].supportingRole.rating='1000 nF'
+ assert.equal(run([edge('power','a'),edge('return','b')]).length,2)
+ const {extractSupportingRequirements}=require('./supporting-requirements')
+ const scope=extractSupportingRequirements('Onboard 100 nF decoupling capacitor.\nUse an external 10 µH inductor.','Fixture')
+ assert.equal(scope.find(r=>r.kind==='inductor').scope,'external')
+ const child=(kind,componentProfile)=>({kind,classification:'mandatory',source:'Cycle fixture',componentProfile})
+ const cyclic={root:{supportingRequirements:[child('driver','driver')]},
+  driver:{supportingRequirements:[child('power','root')]}}
+ const chain=reviewCircuit({loads:[{profile:'root'}]},4,undefined,cyclic)
+ assert.deepEqual(chain.map(f=>f.kind),['driver','power'])
+})
 
 test('MOSFET conduction loss requires the documented on-state drive when declared',()=>{
  const profile={kind:'mosfet',pins:['d','s','g'],onStateGateMagnitudeMin:rating(4),powerWatts:rating(0.5),

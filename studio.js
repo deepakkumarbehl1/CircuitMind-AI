@@ -15,9 +15,10 @@ try{
 let project=workspace.projects[workspace.active],d=project.circuits[project.current],idx=0,version=0
 const applyElectricalEvidence=window.CircuitMindElectricalBridge?.applyElectricalEvidence||(()=>{})
 function auditStudioCircuit(circuit,index,result=verifyCircuit(project,index,circuit)){
+ let topology
  if(typeof inspectElectricalSafety==='function'){
   try{
-   const topology=studioSafetyTopology(circuit,Parts.edges(circuit),endpoint=>Parts.ref(circuit,endpoint)?.pad)
+   topology=studioSafetyTopology(circuit,Parts.edges(circuit),endpoint=>Parts.ref(circuit,endpoint)?.pad)
    result.safety=inspectElectricalSafety(topology)
    result.issues.push(...result.safety.findings.map(f=>[f.severity,f.message]))
   }catch(error){
@@ -25,6 +26,7 @@ function auditStudioCircuit(circuit,index,result=verifyCircuit(project,index,cir
    result.issues.push(['Unknown','CircuitGuard topology checks are unavailable for this circuit.'])
   }
  }
+ result.supporting=typeof reviewCircuit==='function'?reviewCircuit(circuit,4,topology):[]
  return result
 }
 const currentAudit=()=>{
@@ -37,7 +39,7 @@ function reviewLine(parent,title,detail){
 }
 $('reviewChanges').onclick=()=>{
  const revision=version
- const dependencyFindings=typeof reviewCircuit==='function'?reviewCircuit(d):[]
+ const dependencyFindings=currentAudit().supporting
  const {before,after,candidate,changes}=planCorrections(project,project.current)
  $('delta').textContent=d.name+' · Findings '+before.issues.length+' → '+after.issues.length
  $('proposed').replaceChildren();$('remaining').replaceChildren()
@@ -158,6 +160,19 @@ function renderStressInspector(load){
   const choices=pads.map(pad=>[pad.id,pad.label||pad.id])
   const first=option(form,'First terminal (+ / anode / drain)',choices,profile.pins?.[0])
   const second=option(form,'Second terminal (− / cathode / source)',choices,profile.pins?.[1])
+  const role=field(form,'Documented supporting component role','text',load.supportingRole?.kind)
+  const roleValue=field(form,'Documented supporting component value','text',load.supportingRole?.rating)
+  const roleSource=field(form,'Source and page for the supporting role','text',load.supportingRole?.source)
+  const requirements=load.supportingRequirements||load.electricalEvidence?.supportingRequirements||[]
+  const mappings=requirements.map(requirement=>{
+   const group=document.createElement('fieldset'), legend=document.createElement('legend')
+   legend.textContent=requirement.kind+' required connections'
+   group.append(legend)
+   form.append(group)
+   return [requirement,option(group,'First documented pad',choices,requirement.requiredPads?.[0]),
+    option(group,'Second documented pad',choices,requirement.requiredPads?.[1]),
+    field(group,'Source and page for this pad pair','text',requirement.padPairSource)]
+  })
   const gate=kind.value==='mosfet'?option(form,'MOSFET gate terminal',choices,profile.pins?.[2]):null
   const ratings={}
   if(kind.value)for(const key of [...stressFields[kind.value],'junctionMaximumC','thermalResistanceCPerW',
@@ -313,6 +328,16 @@ function renderStressInspector(load){
     if(!next.balancingRequirement.source){message.textContent='Enter a source and page for the balancing requirement.';return}
    }
    if(first.value && first.value===second.value){message.textContent='Choose two distinct terminals.';return}
+   if(value(role)&&(!first.value||!second.value||!value(roleSource))){
+    message.textContent='A supporting role needs both mapped terminals and a documented source.';return
+   }
+   const mapped=[]
+   for(const [requirement,a,b,provenance] of mappings){
+    if((a.value||b.value)&&(!a.value||!b.value||a.value===b.value||!value(provenance))){
+     message.textContent='A supporting requirement needs two distinct pads and a documented source.';return
+    }
+    mapped.push({...requirement,requiredPads:a.value?[a.value,b.value]:undefined,padPairSource:value(provenance)})
+   }
    if(next.polarized){
     next.polaritySource=profile.polarized?profile.polaritySource||value(source):value(source)
     if(!next.polaritySource){message.textContent='Enter a source for the capacitor polarity.';return}
@@ -351,6 +376,9 @@ function renderStressInspector(load){
    load.stressRatings=kind.value||Object.keys(next.inputLimits).length||Object.keys(next.pinLimits).length||
     Object.keys(next.pinCapabilities).length?next:undefined
    load.stressOperating=scenario
+   load.supportingRole=value(role)?{kind:value(role).toLowerCase(),rating:value(roleValue),
+    source:value(roleSource),pins:[first.value,second.value]}:undefined
+   if(mapped.length)load.supportingRequirements=mapped
    edit()
   }
  }
@@ -426,8 +454,7 @@ function draw(){
  project.circuits[project.current]=d
  refreshWorkspace()
  try{if(!storageOK)throw Error();localStorage.cmWorkspace=encodeWorkspace(workspace);$('status').textContent='● Saved locally'}catch{$('status').textContent='Session only'}
- const {issues,total,checks,safety}=currentAudit()
- const dependencyFindings=typeof reviewCircuit==='function'?reviewCircuit(d):[]
+ const {issues,total,checks,safety,supporting:dependencyFindings}=currentAudit()
  for(const finding of dependencyFindings)issues.push([finding.severity||'Review',(finding.component||'Component')+': '+finding.reason+' Add or verify '+finding.kind+'.'])
  $('reviewNote').textContent=''
  $('checks').replaceChildren()
@@ -437,7 +464,7 @@ function draw(){
  $('checkStatus').textContent='Critical '+critical+' · Missing evidence '+open+' · Other '+(issues.length-critical-open)
  $('num').textContent=issues.length+' findings'
  if($('coverageStats'))$('coverageStats').textContent='Components analyzed: '+(d.loads.length+1)+' · Requirements evaluated: '+(checks.length+dependencyFindings.length)+' · Source-backed profiles: '+Object.keys(window.CircuitMindElectricalProfiles||{}).length+' · Unknowns remain unresolved.'
- if($('missingBom')&&typeof engineeringBom==='function'){$('missingBom').replaceChildren();for(const item of engineeringBom([...dependencyFindings,...safetyBomRequirements(safety?.findings)])){const line=document.createElement('p');line.textContent=item.quantity+'× '+item.kind+' · '+item.severity+' · '+item.reasons.join('; ');$('missingBom').append(line)}if(!$('missingBom').children.length)$('missingBom').textContent='No additional BOM items identified by the current evidence.'}
+ if($('missingBom')&&typeof engineeringBom==='function'){$('missingBom').replaceChildren();for(const item of engineeringBom([...dependencyFindings.filter(f=>f.missing!==false),...safetyBomRequirements(safety?.findings)])){const line=document.createElement('p');line.textContent=item.quantity+'× '+item.kind+' · '+item.severity+' · '+item.reasons.join('; ');$('missingBom').append(line)}if(!$('missingBom').children.length)$('missingBom').textContent='No additional BOM items identified by the current evidence.'}
  $('findings').replaceChildren()
  for(const [type,msg] of issues){
  const el=document.createElement('div'),p=document.createElement('p')
