@@ -215,7 +215,7 @@ function renderStressInspector(load){
   })
   const conditions={}
   for(const key of [...(stressOperatingFields[kind.value]||[]),'ambientC','totalDissipationW','thermalCondition','onResistanceCondition']){
-   conditions[key]=field(form,labelFor(key)+' (operating input)',key.endsWith('Condition')?'text':'number',operating[key])
+   conditions[key]=field(form,labelFor(key)+' (operating input)',key.endsWith('Condition')||key.endsWith('Source')?'text':'number',operating[key])
   }
   const charging=option(form,'Charging scenario',[['yes','Charging']],operating.charging?'yes':'')
   const powerState=option(form,'Receiver power in this scenario',[['on','Powered'],['off','Unpowered']],operating.powerState)

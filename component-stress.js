@@ -14,7 +14,8 @@ const stressFields = {
 const stressOperatingFields = {
  diode:['forwardCurrentA'],
  mosfet:['drainCurrentA','rmsCurrentA','pulseDrainVoltage','pulseDrainCurrentA','pulseDurationS','soaCondition'],
- fuse:['continuousCurrentA','openCircuitVoltage','prospectiveFaultCurrentA','clearingCondition'],
+ fuse:['continuousCurrentA','openCircuitVoltage','prospectiveFaultCurrentA','faultVoltageUpperV',
+  'faultLoopResistanceLowerOhms','faultBoundsSource','clearingCondition'],
  motor:['runningCurrentA','startupCurrentA','startupDurationS','stallCurrentA','stallDurationS','driverCondition']
 }
 
@@ -221,7 +222,17 @@ function inspectComponentStress(load, nets, add, loads = []) {
   }
   compare('CM-FUSE-001', operating.continuousCurrentA, rating('continuousCurrentMaxA'), 'Continuous fuse current (A)', 'continuousCurrentMaxA')
   compare('CM-FUSE-002', operating.openCircuitVoltage, rating('voltageMax'), 'Fuse open-circuit voltage (V)', 'voltageMax')
-  compare('CM-FUSE-003', operating.prospectiveFaultCurrentA, rating('interruptCurrentMaxA'), 'Fuse prospective fault current (A)', 'interruptCurrentMaxA')
+  {
+   const upperVoltage=operating.faultVoltageUpperV, lowerResistance=operating.faultLoopResistanceLowerOhms
+   const derived=typeof operating.faultBoundsSource==='string'&&operating.faultBoundsSource.trim()&&
+    number(upperVoltage)&&upperVoltage>0&&number(lowerResistance)&&lowerResistance>0
+    ? upperVoltage/lowerResistance : undefined
+   const measured=operating.prospectiveFaultCurrentA
+   const available=[measured,derived].filter(number)
+   const faultCurrent=available.length?Math.max(...available):undefined
+   compare('CM-FUSE-003',faultCurrent,rating('interruptCurrentMaxA'),
+    'Fuse prospective fault current or conservative upper bound (A)','interruptCurrentMaxA')
+  }
   if (profile.clearingTimeMaxS || profile.downstreamWithstandTimeS) {
    const current = rating('clearingTestCurrentA')
    const condition = profile.clearingTimeMaxS?.condition

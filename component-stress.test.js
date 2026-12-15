@@ -257,6 +257,17 @@ test('fuse checks continuous load, opening voltage and interrupt capacity indepe
  assert.equal(inspect(profile,0,{...operating,openCircuitVoltage:undefined})[0].severity,'Unknown')
 })
 
+test('fuse interrupt check uses the conservative documented fault-loop bound',()=>{
+ const profile={kind:'fuse',interruptCurrentMaxA:rating(100)}
+ const bounds={faultVoltageUpperV:10,faultLoopResistanceLowerOhms:0.1,faultBoundsSource:'Fault loop fixture'}
+ const run=operating=>inspect(profile,0,operating).find(f=>f.rule==='CM-FUSE-003')
+ assert.equal(run(bounds),undefined)
+ assert.equal(run({...bounds,faultLoopResistanceLowerOhms:0.05,prospectiveFaultCurrentA:80}).severity,'Critical')
+ assert.equal(run({...bounds,prospectiveFaultCurrentA:101}).severity,'Critical')
+ assert.equal(run({...bounds,faultLoopResistanceLowerOhms:0}).severity,'Unknown')
+ assert.equal(run({...bounds,faultBoundsSource:''}).severity,'Unknown')
+})
+
 test('fuse clearing time requires a matching fault point and documented downstream withstand', () => {
  const point='DC fault fixture'
  const profile={kind:'fuse',clearingTestCurrentA:rating(80),
