@@ -14,6 +14,7 @@ The selected component remains the source of truth for hardware identity. A prof
 4. `/enrich-rows` passes bounded rows into `datasheet-engine.fromRows`. Rating classes distinguish recommended operating conditions from absolute maximum limits. Normalized values, source documents, page evidence, conflicts and unknown fields remain in the versioned profile.
 5. `component-intelligence.js` verifies exact identity before attachment, including component kind where both sides document it. `electrical-enrichment.js` preserves provenance and unknown fields; user-created unknown parts are explicitly unverified and non-placeable.
 6. The profile is stored on the selected load and in `cmElectricalProfiles`. `electrical-bridge.js` preserves validation/evidence metadata, maps only explicitly source-backed component ratings into the existing stress contracts, and projects documented operating-voltage bounds into existing power-tree limits without overwriting measured values. Studio reruns CircuitGuard, power/dependency consumers see the same profile, and the inspector reports before/after finding counts and a short reassessment summary.
+7. `sheets.js` hashes validated PDF bytes and reuses a bounded recent extraction cache (count and byte limits). A repeated cached document does not reparse its pages; an already-attached identical profile does not trigger a second electrical reassessment.
 
 ## Safety and failure handling
 
@@ -25,8 +26,8 @@ The selected component remains the source of truth for hardware identity. A prof
 
 ## Verification evidence
 
-- Focused datasheet/intelligence/bridge/server/startup checks: 34 passing tests.
-- Full isolated-worktree regression: 288 passing tests, 0 failures.
+- Focused datasheet/intelligence/bridge/server/startup checks plus cache regression: 35 passing tests.
+- Full main-repository regression: 294 passing tests, 0 failures.
 - Acceptance validator: 25 gates valid, including `APP-DATASHEET-INTELLIGENCE`.
 - Handler-routed Chromium: `node tools/browser-datasheet-local.cjs` passed with `DATASHEET-TEST-REV-A.pdf`, one evidence page, exact variant attachment, the official-link control, persisted profile/reassessment across reload, CircuitGuard reassessment, zero page errors and zero failed requests. Evidence is recorded in `browser-datasheet-local.json`; the screenshot is stored under `.review/visual/`.
 

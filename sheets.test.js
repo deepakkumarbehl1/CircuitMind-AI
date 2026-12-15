@@ -1,5 +1,10 @@
 const test=require('node:test'),assert=require('node:assert/strict')
-const {extractRows,differences,pageLines}=require('./sheets')
+const {createDocumentCache,extractRows,differences,pageLines}=require('./sheets')
+test('document cache reuses recent entries and evicts by count or bytes',()=>{
+ const cache=createDocumentCache(2,10)
+ cache.set('a',{rows:[],bytes:6});cache.set('b',{rows:[],bytes:4});assert.equal(cache.stats().entries,2);assert.equal(cache.stats().bytes,10)
+ assert.equal(cache.get('a').bytes,6);cache.set('c',{rows:[],bytes:4});assert.equal(cache.has('a'),true);assert.equal(cache.has('b'),false);assert.equal(cache.stats().bytes,10)
+})
 const {indexParts}=require('./discovery')
 test('candidate values and page evidence',()=>{
  const r=extractRows(['VDD 3.3 V','GPIO12 SDA','I2C clock 400 kHz','Current 42 µA'],7)

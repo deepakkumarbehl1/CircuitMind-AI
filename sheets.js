@@ -1,3 +1,8 @@
+function createDocumentCache(limit=6,maxBytes=40*1024*1024){
+ const map=new Map();let bytes=0
+ const size=value=>Number.isFinite(value?.bytes)?value.bytes:0
+ return {get(key){const value=map.get(key);if(value){map.delete(key);map.set(key,value)}return value},set(key,value){if(map.has(key))bytes-=size(map.get(key));map.set(key,value);bytes+=size(value);while(map.size>limit||bytes>maxBytes){const oldest=map.keys().next().value;if(oldest===undefined)break;bytes-=size(map.get(oldest));map.delete(oldest)}},has(key){return map.has(key)},clear(){map.clear();bytes=0},stats(){return {entries:map.size,bytes}}}
+}
 function extractRows(lines,page){
  const rows=[]
  const types={Voltage:/\b(?:voltage|VDD\w*|VCC\w*|VIN|VOH|VOL|VIH|VIL)\b/i,Current:/\b(?:current|IDD|ICC|IOH|IOL)\b/i,Pin:/\b(?:GPIO[_ ]?\d+|SDA\d*|SCL\d*|MOSI|MISO|TXD?\d*|RXD?\d*|GND|VSS|RESET|EN|CS|SCK)\b/i,Interface:/\b(?:I[²2]C|SPI|UART|USB|CAN|I2S|SDIO)\d*\b/i,Temperature:/temperature|°\s*C\b/i,Frequency:/\bfrequency\b/i}
@@ -36,10 +41,13 @@ function differences(rows){
  }
  return [...issues]
 }
-if(typeof module!=='undefined')module.exports={extractRows,pageLines,differences}
+if(typeof module!=='undefined')module.exports={createDocumentCache,extractRows,pageLines,differences}
 else{
- const ui=id=>document.getElementById(id),status=ui('sheetStatus'),msg=ui('sheetMsg')
+ const ui=id=>document.getElementById(id),status=ui('sheetStatus'),msg=ui('sheetMsg'),documentCache=createDocumentCache()
  let pdf,token=0,source,rows=[],selected=new Set(),render,previewId=0
+ async function documentHash(data){
+  try{const hash=await crypto.subtle.digest('SHA-256',data);return [...new Uint8Array(hash)].map(x=>x.toString(16).padStart(2,'0')).join('')}catch{let n=2166136261;for(const byte of new Uint8Array(data))n=Math.imul(n^byte,16777619);return data.byteLength+':'+(n>>>0).toString(16)}
+ }
  function reset(){
  token++;previewId++;render?.cancel();pdf?.destroy();pdf=null;rows=[];selected.clear()
  ui('pageImage').width=0;ui('viewer').open=false;ui('review').hidden=true;ui('evidence').replaceChildren()
@@ -109,13 +117,15 @@ else{
  if(local&&(!/\.pdf$/i.test(item.name)||(item.type&&item.type!=='application/pdf')))throw Error('Please use a PDF file.')
  const file=local?item:await fetch(item.url?'/document':'/datasheet',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(item.url?{url:item.url,variant:item.name}:{part:item.name})})
  if(!local&&!file.ok)throw Error('Could not retrieve this PDF. Try choosing a local copy under 25 MB.')
- const data=await file.arrayBuffer()
+ const data=await file.arrayBuffer(),hash=file.headers?.get('x-document-sha256')||await documentHash(data)
  if(data.byteLength>25*1024*1024||new TextDecoder().decode(data.slice(0,5))!=='%PDF-')throw Error('Please use a valid PDF under 25 MB.')
  if(id!==token)return
+ const cached=documentCache.get(hash)
+ if(cached){source={...cached.source,name:item.name.replace(/\.pdf$/i,'').slice(0,150),file:item.name,url:local?'':item.url,hash};rows=cached.rows.map(row=>({...row,values:row.values?.map(value=>({...value}))||[],tags:[...(row.tags||[])],pins:[...(row.pins||[])]}));status.textContent=source.file+' · reused cached extraction for '+cached.source.pages+' pages. Select evidence to save.';show();if(window.__circuitmindSelectedLoad?.electricalEvidence?.documentHash===hash)return;window.dispatchEvent(new CustomEvent('datasheet-extracted',{detail:{source,rows:[...rows],cached:true}}));return}
  const doc=await lib.getDocument({data,isEvalSupported:false,stopAtErrors:false}).promise
  if(id!==token){doc.destroy();return}
  pdf=doc
- source={name:item.name.replace(/\.pdf$/i,'').slice(0,150),file:item.name,url:local?'':item.url,revision:local?'':file.headers?.get('x-document-revision')||'',hash:local?'':file.headers?.get('x-document-sha256')||'',pages:doc.numPages}
+ source={name:item.name.replace(/\.pdf$/i,'').slice(0,150),file:item.name,url:local?'':item.url,revision:local?'':file.headers?.get('x-document-revision')||'',hash,pages:doc.numPages}
  const end=Math.min(doc.numPages,400)
  for(let n=1;n<=end;n++){
  if(id!==token)return
@@ -125,8 +135,9 @@ else{
  rows.push(...extractRows(pageLines(content.items),n));p.cleanup()
  }
  status.textContent=source.file+' · '+end+' of '+doc.numPages+' pages scanned. '+(rows.length?'Select evidence to save.':'No matching text. Scanned images need OCR.')
+ documentCache.set(hash,{source:{...source},rows:rows.map(row=>({...row,values:row.values?.map(value=>({...value}))||[],tags:[...(row.tags||[])],pins:[...(row.pins||[])]})),bytes:data.byteLength})
  show()
- window.dispatchEvent(new CustomEvent('datasheet-extracted',{detail:{source,rows:[...rows]}}))
+ window.dispatchEvent(new CustomEvent('datasheet-extracted',{detail:{source,rows:[...rows],cached:false}}))
  }catch(e){if(id===token)status.textContent=e.message.startsWith('Run node')||e.message.startsWith('Please use')||e.message.startsWith('Could not retrieve')?e.message:'PDF could not be read. Check that the file is valid and unlocked.'}
  }
  ui('closeSheet').onclick=()=>{reset();ui('pdfFile').value=''}
