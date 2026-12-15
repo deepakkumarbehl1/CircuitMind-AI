@@ -34,3 +34,15 @@ test('rejects unsafe or oversized archive entries before parsing',()=>{
  const unsafe=zipSync({'../escape.kicad_mod':strToU8('bad')})
  assert.throws(()=>safeArchiveEntries(Buffer.from(unsafe)),/unsafe/i)
 })
+
+test('imports an extracted library directory without changing the renderer path',async()=>{
+ const root=fs.mkdtempSync(path.join(os.tmpdir(),'circuitmind-directory-'))
+ try{
+  fs.mkdirSync(path.join(root,'packages','resistors'),{recursive:true})
+  fs.writeFileSync(path.join(root,'packages','resistors','R_0805.kicad_mod'),footprint('R_0805',[0,3]))
+  const report=await importArchive(root,{sourceName:'Extracted KiCad fixture',assetsDir:path.join(root,'assets'),checkpointDir:path.join(root,'checkpoints')})
+  assert.equal(report.imported,1)
+  assert.equal(report.rejected.length,0)
+  assert.equal(report.rows[0][1],'R_0805')
+ }finally{fs.rmSync(root,{recursive:true,force:true})}
+})

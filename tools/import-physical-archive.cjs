@@ -2,8 +2,8 @@
 /*
  * Universal offline archive adapter.
  *
- * It accepts a supplied Fritzing (.fzp/.fzpz), KiCad footprint (.kicad_mod)
- * or mixed ZIP archive and emits the same legacy tuples consumed by
+ * It accepts a supplied Fritzing (.fzp/.fzpz), KiCad footprint (.kicad_mod),
+ * mixed ZIP archive or extracted library directory and emits the same tuples consumed by
  * catalog.js.  It never fetches a repository and never treats an unpaired
  * graphic or schematic-only record as a physical component.
  */
@@ -16,16 +16,40 @@ const {create,mapLimit}=require('./import-cache.cjs')
 
 const MAX_ARCHIVE=256*1024*1024,MAX_ENTRY=8*1024*1024,MAX_ENTRIES=100000
 const safeName=name=>typeof name==='string'&&name.length>0&&name.length<512&&!name.includes('\0')&&!/(^|[\\/])\.\.([\\/]|$)/.test(name)&&!path.isAbsolute(name)
+function safeEntryList(entries){
+ if(entries.length>MAX_ENTRIES)throw Error('Archive contains too many entries.')
+ let total=0
+ return entries.map(([name,raw])=>{
+  if(!safeName(name))throw Error('Archive contains an unsafe entry.')
+  const bytes=Buffer.isBuffer(raw)?raw:Buffer.from(raw)
+  total+=bytes.length
+  if(bytes.length>MAX_ENTRY||total>MAX_ARCHIVE)throw Error('Archive entry exceeds the bounded import limit.')
+  return [name,bytes]
+ })
+}
 function safeArchiveEntries(buffer){
  if(!(Buffer.isBuffer(buffer)||buffer instanceof Uint8Array)||buffer.length>MAX_ARCHIVE)throw Error('Archive exceeds the bounded import limit.')
  if(!Buffer.isBuffer(buffer))buffer=Buffer.from(buffer)
  let files
  try{files=unzipSync(buffer,{filter:entry=>{if(entry.originalSize>MAX_ENTRY)throw Error('Archive entry exceeds the bounded import limit.');return true}})}catch(error){if(String(error.message).includes('bounded import limit'))throw error;throw Error('Malformed or unsupported ZIP archive.')}
- const entries=Object.entries(files)
- if(entries.length>MAX_ENTRIES)throw Error('Archive contains too many entries.')
- for(const [name,bytes] of entries){if(!safeName(name)||bytes.length>MAX_ENTRY)throw Error('Archive contains an unsafe or oversized entry.')}
- return entries
+ return safeEntryList(Object.entries(files))
 }
+function collectDirectoryEntries(root){
+ const base=path.resolve(root),out=[],stack=[base]
+ while(stack.length){
+  const current=stack.pop()
+  for(const entry of fs.readdirSync(current,{withFileTypes:true})){
+   const absolute=path.join(current,entry.name),relative=path.relative(base,absolute).split(path.sep).join('/')
+   if(entry.isSymbolicLink())continue
+   if(entry.isDirectory()){stack.push(absolute);continue}
+   if(!/\.(?:fzp|fzpz|svg|kicad_mod)$/i.test(entry.name))continue
+   const bytes=fs.readFileSync(absolute)
+   out.push([relative,bytes])
+  }
+ }
+ return safeEntryList(out)
+}
+const digestEntries=entries=>digest(Buffer.concat(entries.slice().sort((a,b)=>a[0].localeCompare(b[0])).flatMap(([name,bytes])=>[Buffer.from(name),Buffer.from([0]),bytes])) )
 const digest=bytes=>crypto.createHash('sha256').update(bytes).digest('hex')
 const cleanText=value=>String(value||'').replace(/[\u0000-\u001f]+/g,' ').trim().slice(0,160)
 function packageSvg(p){
@@ -68,9 +92,11 @@ function resolveFritzing(entries,entryName,raw){
  return {fzp,svg,svgName,entryName}
 }
 async function importArchive(input,options={}){
- const buffer=Buffer.isBuffer(input)?input:fs.readFileSync(input)
- const entries=safeArchiveEntries(buffer),sourceName=options.sourceName||'Local physical archive',sourceRef=options.sourceUrl||sourceName,license=options.license||(/kicad/i.test(sourceName)?'CC BY-SA 4.0 with KiCad exception':'CC BY-SA 3.0'),revision=options.revision||null
- const archiveHash=digest(buffer),cacheName=options.cacheName||'universal-physical-'+archiveHash.slice(0,12)
+ let entries
+ if(typeof input==='string'&&fs.statSync(input).isDirectory())entries=collectDirectoryEntries(input)
+ else {const buffer=Buffer.isBuffer(input)?input:fs.readFileSync(input);entries=safeArchiveEntries(buffer)}
+ const sourceName=options.sourceName||'Local physical archive',sourceRef=options.sourceUrl||sourceName,license=options.license||(/kicad/i.test(sourceName)?'CC BY-SA 4.0 with KiCad exception':'CC BY-SA 3.0'),revision=options.revision||null
+ const archiveHash=digestEntries(entries),cacheName=options.cacheName||'universal-physical-'+archiveHash.slice(0,12)
  const checkpointDir=options.checkpointDir||path.resolve('.review','physical'),cache=create(cacheName,{directory:checkpointDir})
  const assetDir=options.assetsDir||path.resolve('assets','parts'),oldRows=Array.isArray(options.previousRows)?options.previousRows.slice():[]
  const rows=[...oldRows],rejected=[],duplicates=[],existing=new Set(rows.map(r=>String(r[5]||r[1]||r[0]))),seen=new Set(existing)
@@ -111,4 +137,4 @@ if(require.main===module){
  const file=process.argv[2];if(!file)throw Error('Usage: node tools/import-physical-archive.cjs <archive.zip> [source] [revision]')
  importArchive(file,{sourceName:process.argv[3]||path.basename(file),revision:process.argv[4]||null,libraryFile:process.argv[5]||null,sourceUrl:process.argv[6]||null}).then(report=>console.log(JSON.stringify({...report,rows:report.rows.length},null,2))).catch(error=>{console.error(error.message);process.exitCode=1})
 }
-module.exports={importArchive,safeArchiveEntries,packageSvg,writeLibrary}
+module.exports={importArchive,safeArchiveEntries,collectDirectoryEntries,packageSvg,writeLibrary}

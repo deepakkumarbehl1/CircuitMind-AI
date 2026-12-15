@@ -41,4 +41,4 @@ The Studio registry is fed by `coreLibrary.js`, `adafruitLibrary.js`, KiCad pack
 
 `node tools/import-physical-archive.cjs path/to/library.zip "Source name" "revision" imported-library.js`
 
-The archive adapter accepts FZP/FZPZ parts and KiCad `.kicad_mod` footprints, validates safe ZIP entries, maps documented terminals, writes hashed artwork, resumes from content-hash checkpoints and preserves rejected entries. The generated library is loaded by the same generic registry and renderer; schematic-only symbols and unpaired graphics are not counted as interactive components.
+The adapter accepts ZIP files or extracted library directories containing FZP/FZPZ parts and KiCad `.kicad_mod` footprints. It validates safe entries, maps documented terminals, writes hashed artwork, resumes from content-hash checkpoints and preserves rejected entries. The generated library is loaded by the same generic registry and renderer; schematic-only symbols and unpaired graphics are not counted as interactive components.
