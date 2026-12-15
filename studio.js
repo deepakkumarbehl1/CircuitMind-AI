@@ -1,17 +1,29 @@
-if(!window.setElectricalInspectorLoad){const s=document.createElement('script');s.src='enrichment.js';document.head.append(s);const v=document.createElement('script');v.src='electrical-validation-ui.js';document.head.append(v);const d=document.createElement('script');d.src='supporting-requirements-ui.js';document.head.append(d);const c=document.createElement('script');c.src='enrichment-dashboard.js';document.head.append(c)}
 const $=id=>document.getElementById(id)
 let workspace=initialWorkspace(),storageOK=true
 try{
- if(localStorage.cmWorkspace)workspace=decodeWorkspace(localStorage.cmWorkspace)
+ if(localStorage.cmWorkspace){
+  const restored=decodeWorkspace(localStorage.cmWorkspace)
+  if(!Array.isArray(restored?.projects)||!restored.projects.length||!restored.projects[restored.active]||
+     !restored.projects.every(p=>Array.isArray(p.circuits)&&p.circuits[p.current]&&Array.isArray(p.links)&&
+      p.circuits.every(c=>c&&Array.isArray(c.loads)&&Array.isArray(c.ports)))){
+   throw Error('Invalid workspace structure')
+  }
+  workspace=restored
+ }
  else if(localStorage.cmStudy)workspace=initialWorkspace(JSON.parse(localStorage.cmStudy,(k,v)=>v==='unknown'?NaN:v))
 }catch{storageOK=false}
 let project=workspace.projects[workspace.active],d=project.circuits[project.current],idx=0,version=0
 const applyElectricalEvidence=window.CircuitMindElectricalBridge?.applyElectricalEvidence||(()=>{})
 function auditStudioCircuit(circuit,index,result=verifyCircuit(project,index,circuit)){
  if(typeof inspectElectricalSafety==='function'){
-  const topology=studioSafetyTopology(circuit,Parts.edges(circuit),endpoint=>Parts.ref(circuit,endpoint)?.pad)
-  result.safety=inspectElectricalSafety(topology)
-  result.issues.push(...result.safety.findings.map(f=>[f.severity,f.message]))
+  try{
+   const topology=studioSafetyTopology(circuit,Parts.edges(circuit),endpoint=>Parts.ref(circuit,endpoint)?.pad)
+   result.safety=inspectElectricalSafety(topology)
+   result.issues.push(...result.safety.findings.map(f=>[f.severity,f.message]))
+  }catch(error){
+   console.error('CircuitGuard topology audit failed',error)
+   result.issues.push(['Unknown','CircuitGuard topology checks are unavailable for this circuit.'])
+  }
  }
  return result
 }

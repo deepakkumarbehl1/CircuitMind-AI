@@ -1,8 +1,40 @@
+const startupResources=new Map()
+window.loadCircuitMindScript=(name,timeoutMs=6000)=>{
+ if(!startupResources.has(name))startupResources.set(name,new Promise((resolve,reject)=>{
+  const script=document.createElement('script')
+  const finish=error=>{
+   clearTimeout(timer)
+   script.onload=script.onerror=null
+   if(error){script.remove();reject(error)}else resolve()
+  }
+  const timer=setTimeout(()=>finish(Error('Optional resource timed out')),timeoutMs)
+  script.onload=()=>finish()
+  script.onerror=()=>finish(Error('Optional resource unavailable'))
+  script.src=name
+  document.head.append(script)
+ }))
+ return startupResources.get(name)
+}
 
-library()
-edit()
-fit()
-go('Studio')
+function startCircuitMind(){
+ const status=document.getElementById('startupStatus')
+ const splash=document.getElementById('splash')
+ const warn=message=>{status.textContent=message;status.hidden=false}
+ try{
+  edit()
+  fit()
+  go('Studio')
+  document.documentElement.dataset.startup='ready'
+  if(!storageOK)warn('Saved workspace could not be opened or storage is unavailable. This session will not overwrite the saved project.')
+  if(typeof inspectElectricalSafety!=='function')warn('Some CircuitGuard checks are unavailable. Studio can still edit and save circuits.')
+ }catch(error){
+  console.error('CircuitMind startup failed',error)
+  document.documentElement.dataset.startup='failed'
+  warn('Studio could not initialize. Reload the page to retry.')
+ }finally{
+  splash.hidden=true
+ }
+}
 
 $('scanProject').onclick=()=>{
  const report=reportFor(project)
@@ -24,3 +56,23 @@ $('scanProject').onclick=()=>{
  $('scanSummary').textContent=report.audits.length+' circuits reviewed · '+count+' dependency checks. Ratings and return paths are user inputs. Battery protection, transients and actual wiring remain unverified.'
  $('scanDialog').showModal()
 }
+
+startCircuitMind()
+
+requestAnimationFrame(()=>setTimeout(()=>{
+ if(document.documentElement.dataset.startup!=='ready')return
+ window.loadCircuitMindScript('enrichment.js').then(()=>{
+  if(typeof window.setElectricalInspectorLoad!=='function')throw Error('Electrical inspector unavailable')
+  window.setElectricalInspectorLoad(d.loads[idx])
+  return Promise.allSettled(['electrical-validation-ui.js','supporting-requirements-ui.js','enrichment-dashboard.js']
+   .map(name=>window.loadCircuitMindScript(name)))
+ }).then(results=>{
+  if(results.some(result=>result.status==='rejected')){
+   const notice=document.createElement('small')
+   notice.textContent='Some electrical evidence views are unavailable. CircuitGuard remains accessible.'
+   $('electricalInspector').after(notice)
+  }
+ }).catch(()=>{
+  $('electricalInspector').textContent='Electrical Intelligence could not load. CircuitGuard and Studio remain accessible.'
+ })
+},0))

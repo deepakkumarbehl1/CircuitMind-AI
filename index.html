@@ -20,6 +20,7 @@
 <label>Canvas GPIO numbers<input id=pinList required maxlength=3072></label>
 <small>Enter 1–512 distinct numbers separated by commas. These are illustrative ports. Confirm your board revision, electrical limits and reserved pins. Changing ports keeps existing assignments visible in the audit.</small>
 <p role=alert id=formError></p><section><button type=button id=dismiss>Cancel</button><button class=primary id=submitProject>Save</button></section></form></dialog>
+<p id=startupStatus role=status hidden></p>
 <div class=view id=Overview>
 <div class=grid><div class=card><section><h2>Rail usage</h2><button data-go=Power>Details ↗</button></section><div class=row><div id=ring><strong id=percent></strong></div><div id=legend></div></div></div>
 <div><h2>Workspace</h2><div id=tiles></div></div></div>
@@ -84,7 +85,7 @@
 <h2>Build output</h2><pre id=buildOutput role=status></pre></div>
 <aside class=card><h2>Build target</h2><p id=targetName></p><h2>Libraries</h2><p id=dependencies></p><h2>Generation checks</h2><div id=codeWarnings></div><button data-go=Studio>Review wiring ↗</button><p>Compilation checks the sketch for the selected board. It does not upload firmware or validate electrical safety.</p></aside></article></div>
 <footer>Educational estimates · Verify ratings and pin capabilities against datasheets before connecting hardware.</footer></main>
-<script src=engine.js></script><script src=suppliers.js></script><script src=evelta.js></script><script src=sheets.js></script><script src=discovery.js></script><script src=firmware.js></script><script src=schema.js></script><script src=registry.js></script><script src=physical-assets.js></script><script src=universal.js></script><script src=component-stress.js></script><script src=electrical-safety.js></script><script src=studio.js></script><script src=components.js></script><script src=art.js></script><script src=kicad.js></script><script src=symbol-data.js></script><script src=canvas.js></script><script src=universal-canvas.js></script><script src=editor.js></script><script src=account.js></script><script src=startup.js></script></body></html>
+<script src=engine.js></script><script src=suppliers.js></script><script src=evelta.js></script><script src=sheets.js></script><script src=discovery.js></script><script src=firmware.js></script><script src=schema.js></script><script src=registry.js></script><script src=physical-assets.js></script><script src=universal.js></script><script src=component-stress.js></script><script src=electrical-safety.js></script><script src=studio.js></script><script src=components.js></script><script src=art.js></script><script src=canvas.js></script><script src=universal-canvas.js></script><script src=editor.js></script><script src=account.js></script><script src=startup.js></script></body></html>
 
 
 

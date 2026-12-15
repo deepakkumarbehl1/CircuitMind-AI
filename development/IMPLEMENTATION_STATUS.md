@@ -1,5 +1,11 @@
 # Milestone 0 — local stabilization checked, M1 next
 
+## Startup repair (2026-12-15)
+
+The HTTP static allowlist omitted the startup entry point and several electrical scripts referenced by the frontend. A separate Chrome reproduction reached `enrichment.js:7` and raised a TypeError because adjacent immediately invoked functions were not separated. The electrical evidence observers also rewrote their own observed subtree, which could starve the frontend event loop once those scripts were served.
+
+The server now serves the required entries under its existing static allowlist and CSP, returning a bounded 404 for missing optional files. Studio initializes before optional enrichment loads, reports optional failures, and lazily loads legacy KiCad data when the library opens. The startup test checks the HTTP script contract. The browser acceptance command is `node tools/verify-acceptance-gates.cjs --browser-startup` with Chrome and Playwright available. The live run on `http://127.0.0.1:53187/` passed normal startup, optional 404, optional timeout, invalid workspace preservation and saved electrical evidence. The full Node suite passed 149 tests. Electrical safety Goal work remains paused.
+
 ## Datasheet intelligence — binary PDF workflow (2026-12-15)
 
 The Electrical Intelligence inspector now accepts binary PDF uploads through the existing PDF.js document pipeline. Selectable text is reduced to bounded, page-labelled evidence rows and sent to `/enrich-rows`; the enrichment engine preserves field confidence, source pages, conflicts and explicit unknown/scanned-content status. Enriched profiles are attached to the selected variant, persisted with the project edit path and trigger the normal CircuitGuard reassessment. Uploads retain the existing 25 MB PDF/signature checks; the backend applies bounded JSON and row limits and returns safe errors. `node --test` passes 77 tests. Browser acceptance is reproducible with `tools/browser-datasheet-smoke.cjs` but remains pending where loopback/browser sandbox access is unavailable.

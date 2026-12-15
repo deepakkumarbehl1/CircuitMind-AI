@@ -5,7 +5,17 @@ const symbols=[]
 function indexLibrary(rows,origin){
  for(const r of rows)for(const name of r[1])symbols.push({r,name,origin,search:norm(name+' '+r[0])})
 }
-indexLibrary(symbolData,'KiCad')
+let loadBuiltinSymbols
+$('library').addEventListener('toggle',()=>{
+ if(!$('library').open)return
+ library()
+ if(loadBuiltinSymbols||!window.loadCircuitMindScript)return
+ loadBuiltinSymbols=window.loadCircuitMindScript('symbol-data.js').then(()=>{
+  if(typeof symbolData==='undefined')throw Error('Symbol definitions unavailable')
+  indexLibrary(symbolData,'KiCad')
+  if($('library').open)hardwareLibrary()
+ }).catch(()=>{$('importStatus').textContent='Built-in KiCad symbols are unavailable. Other components remain searchable.'})
+})
 const boardProfiles=Parts.definitions.filter(p=>p.type==='board')
 function chooseHardware(p,at){
  if(p.type==='board'){
@@ -51,6 +61,7 @@ if($('importLib'))$('importLib').onchange=async e=>{
  if(!f)return
  try{
   if(f.size>4*1024*1024||!f.name.toLowerCase().endsWith('.lib'))throw Error()
+  if(typeof readSymbols!=='function')await window.loadCircuitMindScript('kicad.js')
   const rows=readSymbols(await f.text(),'Imported')
   if(!rows.length||rows.length>2000||rows.reduce((n,r)=>n+r[1].length,0)>4000)throw Error()
   indexLibrary(rows,f.name)
