@@ -2,6 +2,8 @@
 
 Session records are additive and sanitized. They preserve available prompts, Goal metadata, repository evidence and explicit unknowns without reconstructing hidden traces.
 
+The central cross-thread map is [`../EVIDENCE_INDEX.md`](../EVIDENCE_INDEX.md). The current thread’s Goal and parallel-thread integration evidence are linked there; unavailable raw transcripts, model configuration and platform session identifiers remain explicitly unavailable.
+
 - [2026-12-15 evidence-only Goal](2026-12-15-goal-evidence.md)
 
 For complete Git history, use the repository itself with the command recorded in each session record. Parallel sessions must append their own records when their session metadata becomes available.

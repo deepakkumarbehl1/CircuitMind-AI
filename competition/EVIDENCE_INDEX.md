@@ -1,0 +1,36 @@
+# Competition Evidence Index
+
+This is the central additive index for the final Evidence Pack. Detailed records remain in their original locations; this index prevents accidental overwrites and records unavailable metadata explicitly.
+
+## Current repository and records
+
+| Evidence | Location | State |
+|---|---|---|
+| Competition pack and implementation checkpoints | [`CODEX_EVIDENCE_PACK.md`](CODEX_EVIDENCE_PACK.md) | Preserved; update at milestone boundaries |
+| Original prompts and directives | [`prompts/`](prompts/) | Available records are preserved; later chat prompts remain available only through the conversation where no exported record exists |
+| Session records | [`sessions/`](sessions/) | Additive; current evidence-only record and prior session records retained |
+| Daily activity logs | [`daily-logs/`](daily-logs/) | Partial; missing dates are not reconstructed |
+| Human contributions and manual setup | [`HUMAN_CONTRIBUTIONS.md`](HUMAN_CONTRIBUTIONS.md), [`MODEL_USAGE.md`](MODEL_USAGE.md) | Preserved; unavailable model/reasoning/session metadata is identified there |
+| Blockers and resolutions | [`../development/EXTERNAL_BLOCKERS.md`](../development/EXTERNAL_BLOCKERS.md) | Preserved with reproduction and required input |
+| Technical acceptance evidence | [`../development/ACCEPTANCE_GATES.md`](../development/ACCEPTANCE_GATES.md), [`../development/ACCEPTANCE_GATES.json`](../development/ACCEPTANCE_GATES.json) | Canonical gate register |
+| Electrical evidence | [`../development/ELECTRICAL_SAFETY_ACCEPTANCE_MATRIX.md`](../development/ELECTRICAL_SAFETY_ACCEPTANCE_MATRIX.md) | Canonical safety/calculation limitations and results |
+| Browser screenshots/reports | [`../.review/visual/`](../.review/visual/), root `browser-*-acceptance.json` files | Preserve generated reports and screenshots; direct-socket limitations remain explicit |
+| Architecture and decisions | [`../development/ACTIVE_GOAL.md`](../development/ACTIVE_GOAL.md), [`../development/DECISION_LOG.md`](../development/DECISION_LOG.md) | Canonical implementation history |
+| Git checkpoints | Repository Git history | Use `git log --oneline --decorate --all` and checkpoint records; do not rewrite history |
+
+## Thread consolidation
+
+| Thread | Available evidence | Unavailable or unresolved |
+|---|---|---|
+| Current thread / Goal `01a278da-39e1-78e3-a108-2d76b11c9492` | Prompts in the conversation, commits through the current repository HEAD, acceptance reports, screenshots, tests, blockers and this index | Raw platform transcript export, model/reasoning configuration and independent per-message telemetry are not available as repository files |
+| Parallel Codex development thread | Its implementation checkpoints are referenced in `CODEX_EVIDENCE_PACK.md`, `ACTIVE_GOAL.md`, Git history and acceptance records; integration commits remain preserved | Parallel thread identifier, raw transcript, exact session metadata and any records not written to the repository are unavailable; do not infer or duplicate them |
+
+The previous assistant response and the current thread’s prior prompts are part of the conversation evidence. Where a raw transcript cannot be exported, this index preserves the reference and states that limitation rather than recreating text or claiming complete metadata.
+
+## Incremental preservation rules
+
+- Append one record per genuinely new session or milestone; link existing records instead of copying them.
+- Before integrating a worktree, record its branch/checkpoint, affected files, tests, screenshots, authoring thread and unresolved conflicts.
+- Preserve failed verification attempts and environmental blockers alongside successful retries/resolutions.
+- Keep human-supplied archives, manual dependency/browser installation and manual acceptance steps attributed to the human contribution record.
+- Before final submission, generate one consolidated pack from this index, measure its size, remain under 10 MB, and list every omitted/unavailable item.
