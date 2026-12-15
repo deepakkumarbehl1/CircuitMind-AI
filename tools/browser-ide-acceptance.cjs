@@ -1,0 +1,61 @@
+const assert=require('node:assert/strict')
+const fs=require('node:fs')
+const path=require('node:path')
+const {chromium}=require('playwright')
+const createServer=require('../server')
+
+async function main(){
+ const browser=await chromium.launch(process.env.CHROME_PATH?{executablePath:process.env.CHROME_PATH}:{channel:'chrome'})
+ const page=await browser.newPage({viewport:{width:1366,height:768}})
+ page.setDefaultTimeout(8000)
+ const handler=createServer('').listeners('request')[0]
+ const errors=[]
+ page.on('pageerror',e=>errors.push(e.message))
+ await page.route('http://127.0.0.1:4178/**',async route=>{
+  const request=new URL(route.request().url()),response={headers:{}}
+  const result=await new Promise(resolve=>{
+   response.setHeader=(key,value)=>{response.headers[key]=value}
+   response.writeHead=(status,headers)=>{response.status=status;Object.assign(response.headers,headers)}
+   response.end=body=>resolve({status:response.status,headers:response.headers,body})
+   handler({url:request.pathname+request.search,method:'GET',headers:{host:request.host}},response)
+  })
+  await route.fulfill(result)
+ })
+ await page.goto('http://127.0.0.1:4178/',{waitUntil:'domcontentloaded'})
+ await page.waitForFunction(()=>document.documentElement.dataset.startup==='ready')
+ assert.equal(await page.locator('#ideFrame').count(),1)
+ assert.equal(await page.locator('#workspaceSurface').count(),1)
+ assert.equal(await page.locator('#componentRail').count(),1)
+ assert.equal(await page.locator('#inspectorRail').count(),1)
+ assert.equal(await page.locator('#instrumentDrawer').count(),1)
+ await page.getByRole('button',{name:'Build'}).click()
+ await page.locator('#library').evaluate(el=>el.open=true)
+ await page.locator('#filter').fill('resistor')
+ const cards=page.locator('#parts .physical-card:visible')
+ assert.ok(await cards.count()>0,'search did not expose a physical component')
+ const before=await page.locator('#map [data-part]').count()
+ await cards.first().click();await page.locator('#library').evaluate(el=>el.open=true);await page.locator('#parts .physical-card:visible').first().click()
+ await page.waitForFunction(before=>document.querySelectorAll('#map [data-part]').length>=before+2,before)
+ const after=await page.locator('#map [data-part]').count()
+ assert.equal(after,before+2)
+ const second=page.locator('#map [data-part="1"]')
+ const box=await second.boundingBox();assert.ok(box)
+ await page.mouse.move(box.x+box.width/2,box.y+box.height/2);await page.mouse.down();await page.mouse.move(box.x+box.width/2+180,box.y+box.height/2+40);await page.mouse.up()
+ const nodes=page.locator('#map [data-node]')
+ assert.ok(await nodes.count()>=2,'placed component has no selectable terminals')
+ await page.locator('#map [data-node="0"][data-pad="0"]').click();await page.locator('#map [data-node="1"][data-pad="0"]').click()
+ await page.waitForFunction(()=>document.querySelectorAll('#map [data-wire]').length>=1)
+ const state=await page.evaluate(()=>JSON.parse(localStorage.cmWorkspace).projects[0].circuits[0])
+ assert.ok(state.loads.length>=1)
+ assert.ok(state.wires.length>=1)
+ const visualDir=path.join(process.cwd(),'.review','visual')
+ fs.mkdirSync(visualDir,{recursive:true})
+ await page.screenshot({path:path.join(visualDir,'ide-1366.png'),fullPage:false})
+ await page.setViewportSize({width:1920,height:1080})
+ await page.screenshot({path:path.join(visualDir,'ide-1920.png'),fullPage:false})
+ const evidence={viewports:[{width:1366,height:768},{width:1920,height:1080}],shell:true,placement:{before,after},terminals:await nodes.count(),wires:state.wires.length,persistedLoads:state.loads.length,pageErrors:errors}
+ fs.writeFileSync(path.join(process.cwd(),'browser-ide-acceptance.json'),JSON.stringify(evidence,null,2)+'\n')
+ await browser.close()
+ console.log(JSON.stringify(evidence))
+}
+main().catch(error=>{console.error(error.stack||error);process.exitCode=1})

@@ -1,0 +1,21 @@
+{
+  "viewports": [
+    {
+      "width": 1366,
+      "height": 768
+    },
+    {
+      "width": 1920,
+      "height": 1080
+    }
+  ],
+  "shell": true,
+  "placement": {
+    "before": 1,
+    "after": 3
+  },
+  "terminals": 48,
+  "wires": 1,
+  "persistedLoads": 2,
+  "pageErrors": []
+}
