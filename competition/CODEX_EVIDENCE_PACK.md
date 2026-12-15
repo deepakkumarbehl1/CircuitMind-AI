@@ -9,6 +9,10 @@ Local commit 716ef56 records the pinned skills, memory protocol and original dir
 
 The additive session evidence records are indexed in [`sessions/README.md`](sessions/README.md). The 2026-12-15 evidence-only Goal records its available thread metadata, original objective, tool activity, Git-history command, parallel-session limitations and explicit unknowns without overwriting prior evidence or fabricating model, reasoning, transcript or usage data.
 
+## Academy and Circuit Universe integration checkpoint (2026-12-15)
+
+Checkpoint `0155986` was restored onto current main as a targeted integration. The newer P0 warning, canvas, firmware, compiler and editor changes remain intact. `academy.js` now exposes ten evidence-aware lesson domains and mounts the searchable Universe browser; `circuit-universe.js` supplies six original editable templates; opening a template appends an independent copy through the existing workspace serializer. `academy-universe.test.js` and `tools/browser-academy-universe.cjs` are retained. Browser evidence `browser-academy-universe.json` records six cards, I²C filtering, two-project persistence, zero page errors and zero failed requests. The shared Architect layout was not overwritten; future P0/P1 work remains the next queue priority.
+
 ## Electrical integration checkpoint (2026-12-15)
 
 Checkpoint `63964c7` was integrated with the current main application without replacing newer physical-library, discovery, firmware, simulation or virtual-instrument work. The bounded power-tree module is loaded before CircuitGuard, served through the existing static allowlist and exposed through Studio coverage. The combined integration suite recorded 80 passing tests and 0 failures across electrical safety, power-tree analysis, startup/static serving, firmware/access, simulation and server compatibility. Browser, hardware and outbound-network limitations remain separately recorded; no unsupported acceptance is claimed.

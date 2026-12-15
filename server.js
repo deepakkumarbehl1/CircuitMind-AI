@@ -37,6 +37,7 @@ for(const asset of ['components.js','art.js','kicad.js','symbol-data.js','canvas
 files.set('/suppliers.js','suppliers.js')
 files.set('/discovery.js','discovery.js')
 files.set('/academy.js','academy.js')
+files.set('/circuit-universe.js','circuit-universe.js')
 files.set('/simulation.js','simulation.js')
 files.set('/mentor-ui.js','mentor-ui.js')
 files.set('/hardware-advisor.js','hardware-advisor.js')
