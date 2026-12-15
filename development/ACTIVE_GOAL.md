@@ -73,7 +73,14 @@ Current Goal: transform CircuitMind AI into a professional beginner-friendly int
 - `node --test firmware.test.js access.test.js server.test.js`: 23 passed, including actual topology-derived generation, extensible platform adapters, non-blocking timing, declared dependencies, unresolved electrical requirements, multi-controller contracts, project compile preflight, workspace persistence, structured diagnostics, exact-source compile-cache reuse, local toolchain capability reporting and bounded safe correction.
 - Firmware Studio now exports a structured multi-controller firmware project manifest and shows a bounded line-change preview before replacing edited drafts.
 - Firmware Studio now includes a local syntax-highlight layer synchronized with the editable sketch and line-number viewport.
-- One bounded Arduino CLI compile attempt reached the local toolchain after redirecting its data directory to `.arduino-data`, but initialization failed because the CLI attempted an unavailable `downloads.arduino.cc` index fetch and has no local package index. No successful compilation or hardware upload is claimed. Serial/upload remain hardware-dependent interfaces and are kept separate from generation and preflight; no further network retry is planned.
+- Historical pre-install blocker: one bounded Codex Arduino CLI attempt reached toolchain initialization before the owner completed manual installation. This is superseded by the external application acceptance checkpoint below; no physical hardware upload is claimed.
+
+## Firmware application acceptance checkpoint (2026-12-15)
+
+- Human-run acceptance used `C:\Users\darsh\Downloads\atelier-study-nov-30-2026-8-25-03-pm\CircuitMind-AI.arduino-data` and Arduino AVR Boards `1.8.8`.
+- Actual application workflow result: `successfulGeneratedCompile.ok=true`, `intentionalCompilerError.ok=false`, `approvedCorrection.changed=true`, `approvedCorrection.ok=true`.
+- Generated firmware output: 1592/32256 bytes flash and 192/2048 bytes SRAM, leaving 1856 bytes.
+- This proves application acceptance-harness compilation and approved correction flow, not physical hardware operation. The earlier Codex-specific native loader failure remains separately recorded and is not retried.
 
 ## Current checkpoint evidence (2026-12-15)
 
