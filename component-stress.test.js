@@ -5,6 +5,27 @@ const {encodeWorkspace,decodeWorkspace} = require('./engine')
 const {bindDocumentStress} = require('./component-stress')
 const {engineeringBom,safetyBomRequirements} = require('./engineering-bom')
 
+test('PWM timer audit finds conflicting rates only within the same controller timer',()=>{
+ const control={
+  stressOperating:{pinFunctions:{a:['pwm'],b:['pwm']},pinFrequencyHz:{a:1000,b:2000}},
+  stressRatings:{pinCapabilities:{
+   a:{source:'Timer fixture',allowed:['pwm'],pwmTimer:'T0',pwmChannel:'C0'},
+   b:{source:'Timer fixture',allowed:['pwm'],pwmTimer:'T0',pwmChannel:'C1'}},
+  pinLimits:{a:{pwmMaximumHz:rating(3000)},b:{pwmMaximumHz:rating(3000)}}}
+ }
+ const circuit={loads:[control,{},{},{stressOperating:{pinFunctions:{a:['pwm']},pinFrequencyHz:{a:500}},
+  stressRatings:{pinCapabilities:{a:{...control.stressRatings.pinCapabilities.a}},pinLimits:{a:{pwmMaximumHz:rating(3000)}}}},{}]}
+ const wires=[[{i:0,pad:'a'},{i:1,pad:'p'}],[{i:0,pad:'b'},{i:2,pad:'p'}],[{i:3,pad:'a'},{i:4,pad:'p'}]]
+ const audit=()=>inspectElectricalSafety(studioSafetyTopology(circuit,wires,()=>({kind:'gpio'}))).findings
+ assert.deepEqual(audit().map(f=>[f.rule,f.affected]),[['CM-PWM-003',['instance:0']]])
+ control.stressOperating.pinFrequencyHz.b=1000
+ assert.deepEqual(audit(),[])
+ control.stressRatings.pinCapabilities.b.pwmChannel='C0'
+ assert.equal(audit()[0].rule,'CM-PWM-002')
+ delete control.stressOperating.pinFrequencyHz.b
+ assert.ok(audit().some(f=>f.rule==='CM-PWM-003'&&f.severity==='Unknown'))
+})
+
 test('SPI clock and PWM frequency checks require documented limits and match boundary rates',()=>{
  const make=(mode,pinLimits={})=>({
   stressOperating:{pinFunctions:{p:[mode]},pinFrequencyHz:{p:1000}},

@@ -185,7 +185,11 @@ function renderStressInspector(load){
     field(group,'Active functions in this scenario (comma separated)','text',operating.pinFunctions?.[pad.id]?.join(', ')),
     field(group,'Documented supported functions (comma separated)','text',capabilities?.allowed?.join(', ')),
     option(group,'Documented boot sensitivity',[['yes','Boot-sensitive']],capabilities?.bootSensitive?'yes':''),
-    field(group,'Operating output frequency (Hz)','number',operating.pinFrequencyHz?.[pad.id])]
+    field(group,'Operating output frequency (Hz)','number',operating.pinFrequencyHz?.[pad.id]),
+    field(group,'Assigned shared-frequency PWM timer','text',capabilities?.pwmTimer),
+    field(group,'Assigned PWM channel','text',capabilities?.pwmChannel),
+    field(group,'Documented concurrent groups (comma-separated functions, groups separated by “;”)','text',
+     capabilities?.concurrent?.map(group=>group.join(', ')).join('; '))]
   })
   const conditions={}
   for(const key of [...(stressOperatingFields[kind.value]||[]),'ambientC','totalDissipationW','thermalCondition','onResistanceCondition']){
@@ -205,23 +209,31 @@ function renderStressInspector(load){
    event.preventDefault()
    const next={kind:kind.value,pins:[first.value,second.value],polarized:polarized.value==='yes',
     inputLimits:Object.create(null),pinLimits:Object.create(null),pinCapabilities:Object.create(null)}
-   const splitFunctions=control=>[...new Set(control.value.split(',').map(mode=>mode.trim().toLowerCase()).filter(Boolean))]
+   const splitFunctions=text=>[...new Set(text.split(',').map(mode=>mode.trim().toLowerCase()).filter(Boolean))]
    const pinFunctions=Object.create(null), pinFrequencyHz=Object.create(null)
-   for(const [pad,,,requested,allowed,boot,frequency] of pinChecks){
+   for(const [pad,,,requested,allowed,boot,frequency,timer,channel,groups] of pinChecks){
     const hz=value(frequency)
     if(hz!==undefined){
      if(!(hz>0)){message.textContent='Operating frequency must be positive.';return}
      pinFrequencyHz[pad]=hz
     }
-    const active=splitFunctions(requested), supported=splitFunctions(allowed)
+    const active=splitFunctions(requested.value), supported=splitFunctions(allowed.value)
+    const concurrent=groups.value.split(';').map(splitFunctions).filter(group=>group.length)
+    if(concurrent.some(group=>group.length<2||group.some(mode=>!supported.includes(mode)))){
+     message.textContent='Each concurrent group needs at least two documented supported functions.';return
+    }
     if(active.length)pinFunctions[pad]=active
-    if(!supported.length&&!boot.value)continue
+    const pwmTimer=value(timer), pwmChannel=value(channel)
+    if(Boolean(pwmTimer)!==Boolean(pwmChannel)){message.textContent='Enter both PWM timer and channel for a PWM allocation.';return}
+    if(!supported.length&&!boot.value&&!pwmTimer)continue
     const previous=profile.pinCapabilities?.[pad]
     const bootSensitive=boot.value==='yes'
-    if(previous && JSON.stringify(previous.allowed)===JSON.stringify(supported)&&previous.bootSensitive===bootSensitive){
+    if(previous && JSON.stringify(previous.allowed)===JSON.stringify(supported)&&previous.bootSensitive===bootSensitive&&
+       previous.pwmTimer===pwmTimer&&previous.pwmChannel===pwmChannel&&
+       JSON.stringify(previous.concurrent||[])===JSON.stringify(concurrent)){
      next.pinCapabilities[pad]=previous
     }else if(value(source)){
-     next.pinCapabilities[pad]={allowed:supported,bootSensitive,source:value(source)}
+     next.pinCapabilities[pad]={allowed:supported,bootSensitive,pwmTimer,pwmChannel,concurrent,source:value(source)}
     }else{message.textContent='Enter a documented source and page for pin capabilities.';return}
    }
    for(const [pad,controls] of pinChecks)for(const [key,control] of Object.entries(controls)){

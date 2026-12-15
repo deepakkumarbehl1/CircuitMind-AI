@@ -116,6 +116,34 @@ function inspectWiredInterfaces(nets,add){
   }
  }
 }
+
+function inspectSharedPwmTimers(nets,add){
+ const timers=new Map()
+ for(const net of nets)for(const pin of net.terminals||[]){
+  if(!Array.isArray(pin.activeFunctions)||!pin.activeFunctions.includes('pwm'))continue
+  const config=pin.pinCapabilities
+  if(!config?.source||config.conflict||!config.pwmTimer||!config.pwmChannel)continue
+  const key=JSON.stringify([pin.component,config.pwmTimer])
+  if(!timers.has(key))timers.set(key,[])
+  timers.get(key).push(pin)
+ }
+ for(const pins of timers.values()){
+  if(pins.length<2)continue
+  const seen=new Set(), frequencies=new Set()
+  const extra={affected:[pins[0].component],terminals:pins,source:pins[0].pinCapabilities.source}
+  let duplicate=false, unknown=false
+  for(const pin of pins){
+   const channel=pin.pinCapabilities.pwmChannel
+   if(seen.has(channel))duplicate=true
+   seen.add(channel)
+   if(Number.isFinite(pin.frequencyHz)&&pin.frequencyHz>0)frequencies.add(pin.frequencyHz)
+   else unknown=true
+  }
+  if(duplicate)add('CM-PWM-002','Review','Multiple wired pads share one documented PWM channel. Verify they are intended to mirror one waveform.',extra)
+  if(frequencies.size>1)add('CM-PWM-003','Critical','Pads sharing a documented PWM timer request incompatible frequencies.',extra)
+  else if(unknown)add('CM-PWM-003','Unknown','A shared PWM timer has a pad without a declared operating frequency.',{...extra,verification:'unknown'})
+ }
+}
 // Generic topology-aware electrical safety rules. Unknowns remain findings; absence of a warning is not proof of safety.
 function inspectElectricalSafety(circuit={}){
  const findings=[],loads=Array.isArray(circuit.loads)?circuit.loads:[],nets=Array.isArray(circuit.nets)?circuit.nets:Array.isArray(circuit.wires)?circuit.wires:[]
@@ -126,6 +154,7 @@ function inspectElectricalSafety(circuit={}){
  const buses=new Map();for(const l of loads){if(l.bus&&l.address!=null){const key=String(l.sda)+'/'+String(l.scl),list=buses.get(key)||[];if(list.some(x=>x.address===l.address))add('CM-I2C-001','Critical',(l.name||l.id||'I2C device')+' conflicts at address '+l.address+' on bus '+key,{affected:[l.name||l.id],correction:'Change the documented address or isolate the device on another bus.'});list.push(l);buses.set(key,list)}if(l.adcInput&&Number.isFinite(l.actualVoltage)&&Number.isFinite(l.adcMaximum)&&l.actualVoltage>l.adcMaximum)add('CM-ADC-001','Critical',(l.name||l.id||'ADC input')+' exceeds the documented ADC input limit.',{affected:[l.name||l.id]});if(l.uart&&l.txConnectedTo&&l.txConnectedTo.direction==='tx')add('CM-UART-001','Critical',(l.name||l.id||'UART')+' TX is connected to another TX instead of RX.',{affected:[l.name||l.id]});if(l.spi&&l.requiresChipSelect&&!l.chipSelectConnected)add('CM-SPI-001','Critical',(l.name||l.id||'SPI device')+' has no connected chip-select.',{affected:[l.name||l.id]});if(l.pwmRequired&&l.pwmCapable===false)add('CM-GPIO-002','Critical',(l.name||l.id||'PWM device')+' is assigned to a pin without documented hardware PWM.',{affected:[l.name||l.id]})}
  for (const load of loads) componentStressCheck(load, nets, add, loads)
  inspectWiredInterfaces(nets,add)
+ inspectSharedPwmTimers(nets,add)
  for (const net of nets) for(const terminal of net.terminals||[]) {
   const limits=terminal.pinLimits||{}
   const capabilities=terminal.pinCapabilities
