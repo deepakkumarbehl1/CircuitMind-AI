@@ -125,7 +125,7 @@
         },
         {
           "name": "Build",
-          "title": "Build · Power and parts",
+          "title": "Build · Circuit construction",
           "visibleAnchor": true,
           "visibleContent": true,
           "boxes": {
@@ -162,20 +162,20 @@
               "height": 625.15625
             },
             "anchor": {
-              "left": 260,
-              "top": 126,
-              "right": 1066,
-              "bottom": 694.15625,
-              "width": 806,
-              "height": 568.15625
+              "left": 406.328125,
+              "top": 197.84375,
+              "right": 919.671875,
+              "bottom": 710.84375,
+              "width": 513.34375,
+              "height": 513
             },
             "content": {
-              "left": 318,
-              "top": 212.296875,
-              "right": 1008,
-              "bottom": 329.171875,
-              "width": 690,
-              "height": 116.875
+              "left": 12,
+              "top": 349.25,
+              "right": 247,
+              "bottom": 867.25,
+              "width": 235,
+              "height": 518
             }
           },
           "horizontalOverflow": false,
@@ -486,7 +486,7 @@
         },
         {
           "name": "Build",
-          "title": "Build · Power and parts",
+          "title": "Build · Circuit construction",
           "visibleAnchor": true,
           "visibleContent": true,
           "boxes": {
@@ -523,20 +523,20 @@
               "height": 937.15625
             },
             "anchor": {
-              "left": 261.40625,
-              "top": 126,
-              "right": 1618.578125,
-              "bottom": 1006.15625,
-              "width": 1357.171875,
-              "height": 880.15625
+              "left": 683.328125,
+              "top": 197.84375,
+              "right": 1196.671875,
+              "bottom": 1022.84375,
+              "width": 513.34375,
+              "height": 825
             },
             "content": {
-              "left": 319.40625,
-              "top": 212.296875,
-              "right": 1560.578125,
-              "bottom": 245.296875,
-              "width": 1241.171875,
-              "height": 33
+              "left": 12,
+              "top": 349.25,
+              "right": 247,
+              "bottom": 1179.25,
+              "width": 235,
+              "height": 830
             }
           },
           "horizontalOverflow": false,

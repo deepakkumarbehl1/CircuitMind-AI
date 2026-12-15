@@ -13,6 +13,15 @@
 - Direct localhost browser navigation remains separately blocked by the existing external restriction; `development/MANUAL_BROWSER_ACCEPTANCE.md` retains the actual-process checklist and commands. This gate does not claim a direct-socket pass.
 - Release-integrity check: a detached minimal fresh worktree at commit `311e31b` checked out the tracked runtime files only and served `/` through `server.js` with HTTP 200 (19,753-byte HTML). The tracked tree contains all nine required runtime/evidence files; no untracked asset was needed for startup. The unrelated untracked `assets/components/xl6009-ane.svg` and `browser-wiring-smoke.json` remain untouched and uncommitted.
 
+## Professional canvas interaction checkpoint (2026-12-15)
+
+- `art.js` now separates compact visible terminal indicators from larger transparent keyboard-accessible contact targets. The generic renderer preserves source-backed connector coordinates for every component category while making small passives and dense ICs reliably clickable.
+- `canvas.js` now plans terminal labels per component using zoom- and density-aware visibility plus occupied-box collision checks. Linked, power and ground labels remain readable while noncritical labels collapse at dense/low zoom instead of overlapping. Wires use a visible path plus a separate hit path, and drag-to-connect shows a compact snapped preview and wiring crosshair.
+- The shared canvas supports cursor-centred wheel zoom, fit, zoom-to-selection, reset view, bounded pan, movement, rotation, wire editing and synchronized component/connection counts. Native canvas overflow is clipped so the workspace does not expose unnecessary scrollbars.
+- Build is a dedicated construction route over the shared Studio canvas; power analysis remains contextual in the inspector rather than replacing the construction workspace. Handler-routed Chromium verified the full journey at 1366×768 and 1920×1080 across resistor, capacitor, HC-SR04, XL6009, battery, DRV8833 and ESP32-S3 variants.
+- `node tools/browser-ide-acceptance.cjs` passed with 9 visible parts, 82 terminals, 1 wire, zero terminal-label collisions, compact indicators with larger hit targets, drag preview/crosshair, zoom/selection/reset/wheel/pan, movement, rotation, removal, undo/redo, reload persistence and 0 page errors. The result is recorded in `browser-ide-acceptance.json` and gate `APP-CANVAS-INTERACTION`.
+- Full regression remains 252 passed, 0 failed; `node tools/verify-acceptance-gates.cjs` validates 21 gates. Direct localhost browser sockets remain an external blocker and are not claimed as passed. Profiles without validated metric dimensions continue to render their source artwork units, recorded as a limitation rather than inventing scale.
+
 ## Functional Studio repair and professional IDE checkpoint (2026-12-15)
 
 - Completed a real user-journey repair pass for the generic physical Studio path. The production HTML now loads `mentor-ui.js` after the UI-independent Mentor engine, so the contextual dock is connected in the served application rather than only in isolated tests.

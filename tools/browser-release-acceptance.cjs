@@ -10,7 +10,7 @@ const createServer = require('../server')
 const workspaceChecks = [
   { name: 'Learn', anchor: '#academy', content: '#lessonBody' },
   { name: 'Architect', anchor: '#map', content: '#parts' },
-  { name: 'Build', anchor: '#Power', content: '#rail' },
+  { name: 'Build', anchor: '#map', content: '#parts' },
   { name: 'Simulate', anchor: '#simulationPanel', content: '#simulationStart' },
   { name: 'Code', anchor: '#Firmware', content: '#sketch' },
   { name: 'Review', anchor: '#scanProject', content: '#findings' }

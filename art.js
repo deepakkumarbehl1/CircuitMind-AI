@@ -49,14 +49,16 @@ const HardwareArt=(()=>{
   }
   return body
  }
- function socket(p,a,attr,connected=false,hitRadius=16){
+ function socket(p,a,attr,connected=false,hitRadius=16,labelInfo={visible:true,fontSize:10}){
   const board=p.type==='board',rtc=p.art==='rtc',top=a.id.startsWith('J1.')&&!board
   const x=a.x,y=a.y,color=a.locked?'#746b70':a.kind==='power'?'#ff747c':a.kind==='ground'?'#c2c8d4':a.label==='SCL'?'#ffd06c':'#58ead2'
   const label=board&&a.kind==='gpio'?'IO'+a.label:a.label
   const desc=esc(a.id+' · '+label+' · '+(a.detail||a.kind))
-  const icon=top?circle(x,y,10,metal)+box(x-6,y-1,12,2,'#383940'):circle(x,y,8,'#e5b774')+circle(x,y,5,connected?color:'#121723')
-  return '<g pointer-events="none">'+icon+txt(p.art==='p4'?(x===15?-13:67):rtc||top?x:x+(x<p.w/2?1:-1)*(p.art==='symbol'?54:24),y+(rtc?-15:top?24:4),esc(p.art==='symbol'?(a.number+' '+label).slice(0,13):label),10,a.locked?'#bd9e9f':'#fff')+'</g>'+
-  '<circle class="contact" tabindex="0" role="button" aria-label="'+desc+'" cx="'+x+'" cy="'+y+'" r="'+hitRadius+'" fill="transparent" pointer-events="all" stroke="'+(connected?color:'transparent')+'" '+attr+'><title>'+desc+'</title></circle>'
+  const icon=top?circle(x,y,6,metal)+box(x-5,y-1,10,2,'#383940'):circle(x,y,p.art==='symbol'?4.5:5.5,'#e5b774')+circle(x,y,p.art==='symbol'?2.5:3.5,connected?color:'#121723')
+  const lx=labelInfo.x??(p.art==='p4'?(x===15?-13:67):rtc||top?x:x+(x<p.w/2?1:-1)*(p.art==='symbol'?54:24)),ly=labelInfo.y??(y+(rtc?-15:top?24:4)),anchor=labelInfo.anchor||'middle'
+  const labelMarkup=labelInfo.visible===false?'':'<text class="terminal-label" x="'+lx+'" y="'+ly+'" font-size="'+(labelInfo.fontSize||10)+'" text-anchor="'+anchor+'" fill="'+(a.locked?'#bd9e9f':'#fff')+'">'+esc(p.art==='symbol'?(a.number+' '+label).slice(0,13):label)+'</text>'
+  return '<g class="terminal-indicator" pointer-events="none">'+icon+labelMarkup+'</g>'+
+  '<circle class="contact-hit" tabindex="0" role="button" aria-label="'+desc+'" cx="'+x+'" cy="'+y+'" r="'+hitRadius+'" '+attr+'><title>'+desc+'</title></circle>'
  }
  return {art,defs,socket,esc}
 })()

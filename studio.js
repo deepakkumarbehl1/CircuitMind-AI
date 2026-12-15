@@ -525,6 +525,8 @@ window.approveVoltageDividerCorrection=plan=>{
 function draw(){
  $('apply').hidden=true;$('proposal').textContent='';version++;dashboard();$('reply').textContent=''
  project.circuits[project.current]=d
+ if($('ideComponentCount'))$('ideComponentCount').textContent=String(d.loads.length)
+ if($('ideConnectionCount'))$('ideConnectionCount').textContent=String(typeof Parts!=='undefined'?Parts.edges(d).length:(d.wires||[]).length)
  refreshWorkspace()
  try{if(!storageOK)throw Error();localStorage.cmWorkspace=encodeWorkspace(workspace);$('status').textContent='● Saved locally'}catch{$('status').textContent='Session only'}
  const {issues,total,checks,safety,supporting:dependencyFindings}=currentAudit()
@@ -582,7 +584,7 @@ $('ask').onclick=async()=>{
 const icons={Overview:'M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z',Studio:'M5 5h14v14H5z M9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3M19 9h3m-3 6h3M9 9h6v6H9z',Power:'M14 2L4 14h7l-1 8 10-12h-7z',Tutor:'M12 2Q12 12 22 12Q12 12 12 22Q12 12 2 12Q12 12 12 2Z',Issues:'M12 3L2 21h20z M12 9v5m0 2v1',Pins:'M3 6h18M3 12h18M3 18h18M7 3v6m9 0v6m-7 0v6',Learn:'M4 5h16v14H4z M8 3v4m8-4v4m-8 7h8m-8 3h5',Architect:'M4 4h6v6H4z M14 14h6v6h-6z M10 7h4v10h-4z',Build:'M3 7h18v13H3z M7 7V4h10v3',Simulate:'M4 4h16v16H4z M7 15l3-4 2 2 4-6',Code:'M8 6L3 12l5 6m8-12 5 6-5 6m-3-16-4 20',Review:'M5 4h14v16H5z M8 8h8m-8 4h8m-8 4h5'}
 const icon=k=>'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="'+icons[k]+'"/></svg>'
 icons.Firmware='M8 6L2 12L8 18M16 6L22 12L16 18M14 3L10 21'
-const workspaceRoutes={Learn:'Overview',Architect:'Studio',Build:'Power',Simulate:'Studio',Code:'Firmware',Review:'Overview'}
+const workspaceRoutes={Learn:'Overview',Architect:'Studio',Build:'Studio',Simulate:'Studio',Code:'Firmware',Review:'Overview'}
 const pages=Object.keys(workspaceRoutes)
 $('nav').innerHTML='<strong>⌘</strong>'+pages.map(k=>'<button aria-label="'+k+'" data-go="'+k+'">'+icon(k)+'<span>'+k+'</span></button>').join('')
 function go(k){
@@ -591,19 +593,19 @@ function go(k){
  const route=workspaceRoutes[k]
  for(const page of ['Overview','Studio','Firmware','Power','Tutor'])$(page).hidden=page!==route
  for(const btn of $('nav').querySelectorAll('button'))btn.classList.toggle('active',btn.dataset.go===k)
- const labels={Learn:'Learn',Architect:'Architect · Circuit Studio',Build:'Build · Power and parts',Simulate:'Simulate · Numerical instruments',Code:'Code · Firmware Studio',Review:'Review · Engineering checks'}
+ const labels={Learn:'Learn',Architect:'Architect · Circuit Studio',Build:'Build · Circuit construction',Simulate:'Simulate · Numerical instruments',Code:'Code · Firmware Studio',Review:'Review · Engineering checks'}
  $('title').textContent=labels[k]
- $('workspaceHint').textContent={Learn:'Guided learning and current-project orientation.',Architect:'Choose physical variants and build topology on the shared canvas.',Build:'Review power, components and build-ready project details.',Simulate:'Start the numerical engine and connect virtual instruments to nodes or branches.',Code:'Generate, review and export firmware from the current topology.',Review:'Inspect deterministic findings, evidence and unresolved requirements.'}[k]
+ $('workspaceHint').textContent={Learn:'Guided learning and current-project orientation.',Architect:'Choose physical variants and build topology on the shared canvas.',Build:'Construct the circuit on the shared canvas; power analysis stays in the inspector.',Simulate:'Start the numerical engine and connect virtual instruments to nodes or branches.',Code:'Generate, review and export firmware from the current topology.',Review:'Inspect deterministic findings, evidence and unresolved requirements.'}[k]
  if($('workspaceMode'))$('workspaceMode').textContent=labels[k]
  if($('workspaceModeHint'))$('workspaceModeHint').textContent=$('workspaceHint').textContent
  if($('ideComponentCount'))$('ideComponentCount').textContent=d.loads.length
- if($('ideConnectionCount'))$('ideConnectionCount').textContent=(d.wires||[]).length
+ if($('ideConnectionCount'))$('ideConnectionCount').textContent=String(typeof Parts!=='undefined'?Parts.edges(d).length:(d.wires||[]).length)
  if($('ideStatus'))$('ideStatus').textContent='Ready · '+k
- if($('architect'))$('architect').hidden=k!=='Architect'
+ if($('architect'))$('architect').hidden=!['Architect','Build'].includes(k)
  if($('architecturePanel'))$('architecturePanel').hidden=k!=='Architect'
  if($('system'))$('system').hidden=!['Architect','Review'].includes(k)
  if($('library'))$('library').hidden=['Code','Review'].includes(k)
- if(k==='Architect'&&$('library'))$('library').open=true
+ if(['Architect','Build'].includes(k)&&$('library'))$('library').open=true
  if(k==='Firmware'||k==='Code'){openEditor();$('title').textContent='Code · Firmware Studio'}
  if(k==='Simulate'){$('simulationPanel')?.setAttribute('open','')}
  if(k==='Review')$('scanProject')?.focus()

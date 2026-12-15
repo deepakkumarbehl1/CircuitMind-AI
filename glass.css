@@ -33,3 +33,13 @@ body[data-canvas-pattern=plain] #map,body[data-grid-visible=false] #map{backgrou
 #ideFrame{grid-template-rows:minmax(0,1fr) auto 38px}
 .instrument-drawer{grid-row:2}
 .ide-statusbar{grid-row:3}
+#map{overflow:hidden;position:relative;cursor:grab}
+#map:active{cursor:grabbing}
+#map .terminal-label{pointer-events:none;paint-order:stroke;stroke:var(--canvas-bg,#11161a);stroke-width:2px;stroke-linejoin:round}
+#map .terminal-indicator{pointer-events:none}
+#map .contact-hit{fill:transparent;stroke:transparent;pointer-events:all}
+#map .contact-hit:focus{outline:none;stroke:var(--accent);stroke-width:2;stroke-dasharray:3 2}
+#map .wire-hit{pointer-events:stroke;cursor:pointer}
+#map .wire-visible{pointer-events:none}
+#map .wire-preview{stroke:var(--accent,#78d7c8);stroke-width:2;stroke-dasharray:7 5;opacity:.95}
+#map .wire-crosshair{stroke:var(--accent,#78d7c8);stroke-width:1.5;stroke-dasharray:3 2;pointer-events:none}

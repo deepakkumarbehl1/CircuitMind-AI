@@ -1,5 +1,5 @@
 // One canvas for documented boards, imported symbols and legacy projects.
-let gesture=null,selectedPad=null
+let gesture=null,selectedPad=null,previewPoint=null
 const norm=s=>s.toLowerCase().replace(/[^a-z0-9]/g,'')
 const symbols=[]
 function indexLibrary(rows,origin){
@@ -122,20 +122,46 @@ function transformPart(origin,p,angle=0){
  return 'translate('+origin.x+' '+origin.y+') rotate('+angle+' '+p.w/2+' '+p.h/2+')'
 }
 
-function fit(){
- const all=layout(),x=Math.min(...all.map(o=>o.left))-45,y=Math.min(...all.map(o=>o.top))-36
+function fit(items=layout()){
+ const all=items.length?items:layout(),x=Math.min(...all.map(o=>o.left))-45,y=Math.min(...all.map(o=>o.top))-36
  const w=Math.max(...all.map(o=>o.left+o.w))-x+48,h=Math.max(...all.map(o=>o.top+o.h))-y+42
  const scale=Math.max(w/760,h/490,.68)
  Object.assign(view,{x:x-(760*scale-w)/2,y:y-(490*scale-h)/2,w:760*scale,h:490*scale})
  renderCanvas()
 }
 $('fit').onclick=fit
-function zoom(f){
+function resetView(){Object.assign(view,{x:0,y:0,w:760,h:430});renderCanvas()}
+function zoomSelection(){fit(idx>=0&&d.loads[idx]?[layout()[idx+1]]:layout())}
+function zoom(f,clientX,clientY){
  if(view.w*f<160||view.w*f>40000)return
- view.x+=view.w*(1-f)/2;view.y+=view.h*(1-f)/2;view.w*=f;view.h*=f;renderCanvas()
+ const rect=map.getBoundingClientRect(),rx=Math.max(0,Math.min(rect.width,(clientX??rect.left+rect.width/2)-rect.left)),ry=Math.max(0,Math.min(rect.height,(clientY??rect.top+rect.height/2)-rect.top)),anchor={x:view.x+rx/rect.width*view.w,y:view.y+ry/rect.height*view.h}
+ view.w*=f;view.h*=f;view.x=anchor.x-rx/rect.width*view.w;view.y=anchor.y-ry/rect.height*view.h;renderCanvas()
 }
 $('minus').onclick=()=>zoom(1.25)
 $('plus').onclick=()=>zoom(.8)
+if($('zoomSelection'))$('zoomSelection').onclick=zoomSelection
+if($('resetView'))$('resetView').onclick=resetView
+map.addEventListener('wheel',e=>{e.preventDefault();zoom(e.deltaY>0?1.12:.89255,e.clientX,e.clientY)},{passive:false})
+function labelPlan(p,zoomScale,connections,componentIndex){
+ const linked=new Set(connections.flat().map(n=>n.i+':'+n.pad)),occupied=[],result=new Map()
+ const threshold=p.pads.length>64?1.25:p.pads.length>32?.92:p.pads.length>16?.68:.42
+ const size=zoomScale>=1.15?10:zoomScale>=.72?9:8
+ for(const a of p.pads){
+  const key=a.id,force=linked.has(componentIndex+':'+key)||a.kind==='power'||a.kind==='ground',visible=force||zoomScale>=threshold
+  if(!visible){result.set(key,{visible:false});continue}
+  const side=a.x<p.w/2?'left':'right',offset=5/Math.max(zoomScale,.1),width=Math.max(18,String(a.label||a.id).length*size*.58)/Math.max(zoomScale,.1),height=(size+4)/Math.max(zoomScale,.1),candidates=side==='left' ? [
+   {x:a.x-offset,y:a.y,anchor:'end'},
+   {x:a.x+offset,y:a.y-9/Math.max(zoomScale,.1),anchor:'start'}
+  ] : [
+   {x:a.x+offset,y:a.y,anchor:'start'},
+   {x:a.x-offset,y:a.y-9/Math.max(zoomScale,.1),anchor:'end'}
+  ]
+  let chosen=null
+  for(const candidate of candidates){const left=candidate.anchor==='end'?candidate.x-width:candidate.x,right=candidate.anchor==='end'?candidate.x:candidate.x+width,box={left,right,top:candidate.y-height,bottom:candidate.y+2/Math.max(zoomScale,.1)};if(!occupied.some(other=>other.left<box.right&&box.left<other.right&&other.top<box.bottom&&box.top<other.bottom)){occupied.push(box);chosen={...candidate,fontSize:size};break}}
+  result.set(key,chosen||{visible:false})
+ }
+ return result
+}
 function renderCanvas(){
  const all=layout(),b=all[0].p,connections=Parts.edges(d)
  if($('undo'))$('undo').disabled=!past.length;if($('redo'))$('redo').disabled=!future.length
@@ -147,7 +173,7 @@ function renderCanvas(){
  const key=n=>n.i+':'+n.pad
  // Keep a generous screen-space target without changing the documented terminal.
  // The radius is expressed in world units and adapts to the current view scale.
- const hitRadius=Math.max(14,Math.min(44,view.w/760*20))
+ const zoomScale=Math.max(.1,map.clientWidth/Math.max(view.w,1)),hitRadius=Math.max(12,Math.min(34,view.w/760*17))
  const targetRadius=(p,a)=>{
   const gaps=p.pads.filter(other=>other!==a).map(other=>Math.hypot(Number(other.x)-Number(a.x),Number(other.y)-Number(a.y))).filter(Number.isFinite)
   const nearest=gaps.length?Math.min(...gaps):Infinity
@@ -162,11 +188,12 @@ function renderCanvas(){
   // illustrative generic models still receive a readable renderer label.
   if((p.art==='symbol'||p.art==='generic')&&!p.asset)bodies+='<text x="'+(p.art==='generic'?85:p.w/2)+'" y="24" font-size="13" text-anchor="middle" fill="#fff">'+HardwareArt.esc(p.name.slice(0,24))+'</text>'
   bodies+='</g>'
-  contacts+='<g transform="'+transform+'">'
+  contacts+='<g data-terminal-group="'+i+'" transform="'+transform+'">'
+  const labels=labelPlan(p,zoomScale,connections,i)
   p.pads.forEach((a,j)=>{
    const id=key({i,pad:a.id})
    spots.set(id,world(o,p,a,o.angle))
-   contacts+=HardwareArt.socket(p,a,'data-node="'+i+'" data-pad="'+j+'"',linked.has(id)||selectedPad&&key(selectedPad)===id,targetRadius(p,a))
+   contacts+=HardwareArt.socket(p,a,'data-node="'+i+'" data-pad="'+j+'"',linked.has(id)||selectedPad&&key(selectedPad)===id,targetRadius(p,a),labels.get(a.id))
   })
   contacts+='</g>'
  }
@@ -176,9 +203,11 @@ function renderCanvas(){
   const h=Parts.ref(d,a).pad,t=Parts.ref(d,z).pad
   const color=({ground:'#a3b6ce',power:'#ff6c78'})[h.kind]||(t.label==='SCL'?'#fac85d':'#53e5c1')
   const path='M'+from.x+' '+from.y+' C'+(from.x+75)+' '+from.y+' '+(to.x-75)+' '+to.y+' '+to.x+' '+to.y
-  wires+='<g data-wire="'+i+'"><title>'+HardwareArt.esc(h.id+' '+h.label+' → '+t.label)+' · Disconnect</title><path d="'+path+'" stroke="#0d1421" stroke-width="8" fill="none"/><path d="'+path+'" stroke="'+color+'" stroke-width="4" fill="none"/></g>'
+  wires+='<g data-wire="'+i+'"><title>'+HardwareArt.esc(h.id+' '+h.label+' → '+t.label)+' · Disconnect</title><path class="wire-hit" d="'+path+'" stroke="transparent" stroke-width="14" fill="none"/><path class="wire-visible" d="'+path+'" stroke="'+color+'" stroke-width="2.5" fill="none"/></g>'
  })
- map.innerHTML='<svg viewBox="'+[view.x,view.y,view.w,view.h].join(' ')+'" font-family="monospace">'+HardwareArt.defs+bodies+wires+contacts+'<path id="ghost" fill="none" stroke="#ffdf89" stroke-width="3" pointer-events="none"/></svg>'
+ const startNode=selectedPad||gesture?.node,start=startNode&&spots.get(key(startNode)),end=previewPoint
+ const preview=start&&end?'<path id="ghost" class="wire-preview" d="M'+start.x+' '+start.y+' C'+(start.x+45)+' '+start.y+' '+(end.x-45)+' '+end.y+' '+end.x+' '+end.y+'" fill="none"/>'+('<g class="wire-crosshair"><path d="M'+(end.x-9)+' '+end.y+'H'+(end.x+9)+'M'+end.x+' '+(end.y-9)+'V'+(end.y+9)+'"/></g>'):'<path id="ghost" class="wire-preview" fill="none"/>'
+ map.innerHTML='<svg viewBox="'+[view.x,view.y,view.w,view.h].join(' ')+'" font-family="monospace">'+HardwareArt.defs+bodies+wires+contacts+preview+'</svg>'
 }
 function padNode(t){
  if(!t?.matches('[data-node]'))return null
@@ -189,6 +218,11 @@ function padAtPoint(x,y){
  const nodes=document.elementsFromPoint(x,y)
  for(const node of nodes){const hit=node.closest?.('[data-node]');if(hit){const n=padNode(hit);if(n)return n}}
  return null
+}
+function terminalWorld(n){
+ if(!n)return null
+ const item=n.i<0?d:d.loads[n.i],p=Parts.model(item,n.i<0),o=layout()[n.i+1],a=p.pads.find(pad=>pad.id===n.pad)
+ return o&&a?world(o,p,a,o.angle):null
 }
 function describe(n){
  const r=Parts.ref(d,n)
@@ -230,6 +264,7 @@ map.onpointerdown=e=>{
  const part=t.closest('[data-part]')
  map.setPointerCapture(e.pointerId)
  const g=gesture={id:e.pointerId,p,state:snapshot(),node}
+ previewPoint=node?point(e):null
  if(part){
   g.i=Number(part.dataset.part);g.origin=layout()[g.i+1]
   if(g.i>=0)idx=g.i
@@ -239,7 +274,7 @@ map.onpointermove=e=>{
  const g=gesture
  if(!g||g.id!==e.pointerId)return
  const p=point(e)
- if(g.node){$('ghost').setAttribute('d','M'+g.p.x+' '+g.p.y+' L'+p.x+' '+p.y);return}
+ if(g.node){const end=padAtPoint(e.clientX,e.clientY);previewPoint=terminalWorld(end)||p;renderCanvas();return}
  if(g.origin){
   const requestedX=Math.round(g.origin.x+p.x-g.p.x),requestedY=Math.round(g.origin.y+p.y-g.p.y)
   // Keep dragged artwork and its documented terminals inside the current
@@ -258,6 +293,7 @@ map.onpointerup=e=>{
  if(!g||g.id!==e.pointerId)return
  gesture=null
  const end=padAtPoint(e.clientX,e.clientY)||padNode(document.elementFromPoint(e.clientX,e.clientY))
+ previewPoint=null
  if(g.node){
   if(end&&(end.i!==g.node.i||end.pad!==g.node.pad))wire(g.node,end)
   else wire(selectedPad,g.node)
@@ -267,6 +303,7 @@ map.onpointerup=e=>{
  edit()
 }
 map.onpointercancel=()=>{
+ previewPoint=null
  if(gesture){d=gesture.state.d;idx=gesture.state.idx;gesture=null;edit()}
 }
 if($('rotateBoard'))$('rotateBoard').onclick=()=>{remember();d.angle=((d.angle||0)+90)%360;edit();fit()}
