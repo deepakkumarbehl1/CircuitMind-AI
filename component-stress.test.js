@@ -539,6 +539,14 @@ test('capacitor excursion catches a peak above rating or reverse bias despite an
  assert.equal(inspect({...cap,polarized:false},4,{positiveExcursionV:0,negativeExcursionV:9.1})[0].severity,'Critical')
 })
 
+test('decoupling capacitor sizing uses explicit transient evidence',()=>{
+ const cap={kind:'capacitor',voltageMax:rating(10),capacitanceF:rating(1.1e-6)}
+ assert.deepEqual(inspect(cap,5,{decouplingTransientCurrentA:.1,decouplingTransientDurationS:10e-6,decouplingAllowedRippleV:1}),[])
+ const insufficient=inspect({...cap,capacitanceF:rating(0.5e-6)},5,{decouplingTransientCurrentA:.1,decouplingTransientDurationS:10e-6,decouplingAllowedRippleV:1})
+ assert.equal(insufficient[0].rule,'CM-CAPACITOR-005');assert.equal(insufficient[0].severity,'Critical');assert.ok(Math.abs(insufficient[0].calculation.requiredCapacitanceF-1e-6)<1e-15)
+ assert.equal(inspect(cap,5,{decouplingTransientCurrentA:.1,decouplingAllowedRippleV:1})[0].severity,'Unknown')
+})
+
 test('MOSFET conduction and thermal checks require matching documented conditions', () => {
  const profile = {kind:'mosfet', drainVoltageMax:rating(30), drainCurrentMaxA:rating(5),
   onResistanceOhms:{...rating(0.1), condition:'10 V gate'}, powerWatts:rating(1),

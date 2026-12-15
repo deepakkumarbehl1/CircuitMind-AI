@@ -1,6 +1,6 @@
 const stressFields = {
  resistor:['resistanceOhms','toleranceFraction','powerWatts'],
- capacitor:['voltageMax'],
+ capacitor:['voltageMax','capacitanceF'],
  diode:['forwardCurrentMaxA','reverseVoltageMax','surgeCurrentMaxA','surgeDurationS'],
  mosfet:['drainVoltageMax','drainCurrentMaxA','onResistanceOhms','powerWatts','soaDrainVoltage','soaPulseDurationS','soaCurrentMaxA',
   'gatePositiveVoltageMax','gateNegativeVoltageMagnitudeMax','onStateGateMagnitudeMin'],
@@ -14,7 +14,7 @@ const stressFields = {
 }
 const stressOperatingFields = {
  resistor:['resistorRmsCurrentA','resistorPowerCondition'],
- capacitor:['positiveExcursionV','negativeExcursionV'],
+ capacitor:['positiveExcursionV','negativeExcursionV','decouplingTransientCurrentA','decouplingTransientDurationS','decouplingAllowedRippleV'],
  diode:['forwardCurrentA','reversePeakVoltageV','surgePeakCurrentA','surgeDurationS','surgeCondition'],
  mosfet:['drainCurrentA','rmsCurrentA','pulseDrainVoltage','pulseDrainCurrentA','pulseDurationS','soaCondition','gateDrivePolarity'],
  fuse:['continuousCurrentA','openCircuitVoltage','prospectiveFaultCurrentA','faultVoltageUpperV',
@@ -353,6 +353,14 @@ function inspectComponentStress(load, nets, add, loads = []) {
    if(profile.polarized&&Number.isFinite(lower)&&lower<0){
     add('CM-CAPACITOR-004','Critical','The declared voltage excursion reverses capacitor polarity.',{affected})
    }
+  }
+  if(operating.decouplingTransientCurrentA!==undefined||operating.decouplingTransientDurationS!==undefined||operating.decouplingAllowedRippleV!==undefined){
+   const current=operating.decouplingTransientCurrentA,duration=operating.decouplingTransientDurationS,ripple=operating.decouplingAllowedRippleV
+   const required=number(current)&&number(duration)&&duration>0&&number(ripple)&&ripple>0?current*duration/ripple:undefined
+   const available=rating('capacitanceF')
+   const calculation={transientCurrentA:current,transientDurationS:duration,allowedRippleV:ripple,requiredCapacitanceF:required,documentedCapacitanceF:available}
+   if(required===undefined||available===undefined)add('CM-CAPACITOR-005','Unknown','Decoupling capacitance requires a documented transient current, duration, ripple limit and capacitor value.',{affected,verification:'unknown',calculation})
+   else if(available<required)add('CM-CAPACITOR-005','Critical','Documented decoupling capacitance is below the calculated transient requirement.',{affected,source:profile.capacitanceF?.source,calculation})
   }
   break
  }
