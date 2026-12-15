@@ -6,7 +6,7 @@ The CircuitMind application repository is:
 
 `C:\Users\darsh\Downloads\atelier-study-nov-30-2026-8-25-03-pm\CircuitMind-AI`
 
-Its current checkpoint is `68f8988 Refresh repository audit checkpoint` (following `03bac3f Bound canvas movement and verify browser IDE flow`). `package.json` names `circuitmind-ai` and `npm start` runs the repository-local `server.js`; the server resolves static resources from its own `__dirname`, so it does not serve the parent directory.
+Its current checkpoint is `e41cb3a Expand cross-category Studio browser acceptance` (following `01d6944 Record repository boundary and integration audit`). `package.json` names `circuitmind-ai` and `npm start` runs the repository-local `server.js`; the server resolves static resources from its own `__dirname`, so it does not serve the parent directory.
 
 The parent directory `C:\Users\darsh\Downloads\atelier-study-nov-30-2026-8-25-03-pm` is a separate Sigma project, has no Git repository at that level, uses package name `sigma`, and its `npm start` is `node server.ts`. It is not an alternate CircuitMind root.
 
