@@ -10,7 +10,7 @@ function toolchainStatus(){
  const dataPath=toolchainData
  return {executable:cli,configured:cli!=='arduino-cli'||cliPaths.some(p=>p&&fs.existsSync(p)),dataPath,packageIndex:fs.existsSync(path.join(dataPath,'package_index.json')),libraryPath:path.join(__dirname,'.arduino','libraries'),libraries:fs.existsSync(path.join(__dirname,'.arduino','libraries'))}
 }
-function cacheKey(target,code){return crypto.createHash('sha256').update(target+'\0'+code).digest('hex')}
+function cacheKey(target,code,identity={}){return crypto.createHash('sha256').update(JSON.stringify({target,code,toolchain:identity.toolchain||null,dependencies:[...(identity.dependencies||[])].sort(),compiler:identity.compiler||null})).digest('hex')}
 function readCache(cachePath){try{const data=JSON.parse(fs.readFileSync(cachePath,'utf8'));return data?.version===1&&Array.isArray(data.entries)?data.entries:[]}catch{return []}}
 function writeCache(cachePath,entries){try{fs.mkdirSync(path.dirname(cachePath),{recursive:true});const tmp=cachePath+'.tmp';fs.writeFileSync(tmp,JSON.stringify({version:1,entries:entries.slice(-32)}));fs.renameSync(tmp,cachePath)}catch{}
 }
@@ -30,10 +30,25 @@ function safeCorrection(code){
  const corrected=String(code).replace(/\r\n/g,'\n').replace(/[ \t]+$/gm,'')
  return {code:corrected,corrections:corrected===code?[]:['normalized line endings and trailing whitespace']}
 }
+function classifyDiagnostics(log=''){
+ return diagnostics(log).filter(item=>item.severity==='error'||item.severity==='warning').map(item=>{
+  const text=item.message||''
+  if(/No such file or directory|file not found|cannot find.*(include|library)|fatal error:.*\.h/i.test(text))return {...item,kind:'missing-library',action:'Install the named library through the official board/library manager, then regenerate or recompile.'}
+  if(/was not declared|no matching function|not a member of|invalid conversion|cannot convert/i.test(text))return {...item,kind:'incompatible-api',action:'Select the API variant supported by the declared library and board, then preview the generated change.'}
+  if(/unknown board|invalid FQBN|platform.*not found|board.*not found/i.test(text))return {...item,kind:'target-configuration',action:'Select an installed board target whose FQBN matches the project controller.'}
+  if(/expected [';)]|undeclared|redefinition|conflicting declaration|syntax error/i.test(text))return {...item,kind:'invalid-declaration',action:'Preview a minimal declaration or syntax correction before approval.'}
+  if(/not supported|unsupported|not available on|invalid pin|GPIO/i.test(text))return {...item,kind:'unsupported-peripheral',action:'Choose a documented pin/function or remove the unsupported peripheral assignment.'}
+  return {...item,kind:'unclassified',action:'Inspect the source line and project preflight evidence before editing.'}
+ })
+}
+function proposeCorrections({log='',code='',target='',dependencies=[]}={}){
+ const classified=classifyDiagnostics(log)
+ return classified.map((item,index)=>({id:'compiler-correction-'+(index+1),kind:item.kind,severity:item.severity,line:item.line||null,column:item.column||null,action:item.action,requiresApproval:true,reversible:true,sourceCode:code,target,dependencies:[...dependencies]}))
+}
 async function compile({target,code,cachePath=defaultCachePath,cacheTtlMs=600000}){
  const error=validate(target,code)
  if(error)return {error,toolchain:toolchainStatus()}
- const key=cacheKey(target,code),now=Date.now(),cached=readCache(cachePath).find(entry=>entry.key===key&&now-entry.createdAt<cacheTtlMs)
+ const status=toolchainStatus(),key=cacheKey(target,code,{toolchain:status,dependencies:[]}),now=Date.now(),cached=readCache(cachePath).find(entry=>entry.key===key&&now-entry.createdAt<cacheTtlMs)
  if(cached)return {...cached.result,cached:true,toolchain:toolchainStatus()}
  if(busy)return {error:'Another build is running. Retry when it finishes.'}
  busy=true
@@ -59,7 +74,7 @@ async function compile({target,code,cachePath=defaultCachePath,cacheTtlMs=600000
  const log=(errors+'\n'+out).trim().replaceAll(dir,'<build>').replaceAll(home,'~').slice(0,18000)
  if(err?.code==='ENOENT')return resolve({error:'Arduino CLI missing. Install it or set ARDUINO_CLI to its executable path.'})
  const finalLog=expired||err?.killed?'Build timed out after four minutes.':log||(err?'Build failed. Check the installed toolchain.':'Build completed.')
- const result={ok:!err&&!expired,log:finalLog,diagnostics:diagnostics(finalLog),target,toolchain:toolchainStatus()}
+ const result={ok:!err&&!expired,log:finalLog,diagnostics:diagnostics(finalLog),compilerCorrections:proposeCorrections({log:finalLog,code,target}),target,toolchain:toolchainStatus()}
  const entries=readCache(cachePath).filter(entry=>entry.key!==key);entries.push({key,createdAt:Date.now(),result});writeCache(cachePath,entries)
  resolve(result)
  })
@@ -90,4 +105,4 @@ async function compileProject(project,generate,options={}){
  }
  return {results,ok:results.length>0&&results.every(item=>item.ok)}
 }
-module.exports={compile,validate,diagnostics,safeCorrection,compileProject,cacheKey,readCache,writeCache,toolchainStatus}
+module.exports={compile,validate,diagnostics,classifyDiagnostics,proposeCorrections,safeCorrection,compileProject,cacheKey,readCache,writeCache,toolchainStatus}

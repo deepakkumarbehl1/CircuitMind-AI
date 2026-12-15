@@ -33,6 +33,11 @@ function drawCode(){
  $('downloadCode').disabled=!code.trim()
  $('codeState').textContent=stale?'Circuit changed. Download your edits before regenerating.':generated.errors.length?'Generation blocked. Review the assignments.':code===original?'Generated from the active circuit.':'Edited draft · Changes stay in this browser.'
 }
+function renderCompilerCorrections(proposals=[]){
+ const host=$('codeWarnings');if(!host)return
+ for(const proposal of proposals){const line=document.createElement('p');line.textContent='Correction proposal · '+proposal.kind+' · '+proposal.action;line.dataset.correctionId=proposal.id;host.append(line)}
+ if(proposals.length){const note=document.createElement('p');note.textContent='These proposals are review-only. Approve a specific change after checking the source and target; dependencies and unsupported APIs require manual intervention.';host.append(note)}
+}
 function openEditor(){
  editEpoch++
  editorKey='cmSketch.'+workspace.active+'.'+project.current
@@ -117,6 +122,7 @@ buildButton.onclick=async()=>{
  if(epoch!==editEpoch)return
  const toolchain=result.toolchain?('\nToolchain · '+(result.toolchain.configured?'configured':'command fallback')+' · package index '+(result.toolchain.packageIndex?'present':'missing')+' · libraries '+(result.toolchain.libraries?'present':'missing')):''
  output.textContent=result.error||((result.ok?'Build passed · No upload':'Build failed')+'\n'+result.log+toolchain)
+ renderCompilerCorrections(result.compilerCorrections||[])
  const hit=result.log?.match(/CircuitMind\.ino:(\d+):\d+:\s*(?:fatal )?error:/)
  if(hit){
  const lines=codeBox.value.split('\n')
