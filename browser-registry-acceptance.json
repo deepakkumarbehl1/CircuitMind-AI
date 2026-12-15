@@ -1,0 +1,76 @@
+{
+  "transport": "server-handler",
+  "selected": [
+    {
+      "bucket": "Fritzing core · small",
+      "name": "E-Paper Eval Board",
+      "id": "physical:10x2-Epaper-Breakout",
+      "source": "SparkFun",
+      "terminals": 7
+    },
+    {
+      "bucket": "Fritzing core · dense",
+      "name": "16-segment display",
+      "id": "physical:149a5cccb017b9b068e9",
+      "source": "Fritzing core",
+      "terminals": 18
+    },
+    {
+      "bucket": "Fritzing core · minimal",
+      "name": "4 x AAA Battery Mount",
+      "id": "physical:c7c8e292b3beec531de0",
+      "source": "Brendan Howell/Dirk van Osterbosch/Lionel Michel",
+      "terminals": 2
+    },
+    {
+      "bucket": "Fritzing core · medium",
+      "name": "4001 4 x 2 Input NOR Gate, single part",
+      "id": "physical:90f1fa868df54a1e6f66",
+      "source": "Fritzing core",
+      "terminals": 14
+    },
+    {
+      "bucket": "Adafruit Fritzing · small",
+      "name": "LPD8806 RGB LED Strip",
+      "id": "physical:32fdbe406bce255cc83a",
+      "source": "Adafruit Fritzing Library",
+      "terminals": 8
+    },
+    {
+      "bucket": "Adafruit Fritzing · dense",
+      "name": "3.5in TFT 480x320 Touch + MicroSD",
+      "id": "physical:3.5in 480x320 rev B",
+      "source": "Adafruit Fritzing Library",
+      "terminals": 40
+    },
+    {
+      "bucket": "Adafruit Fritzing · minimal",
+      "name": "12978-alligator_clip_cable_half-yellow",
+      "id": "physical:12978-alligator_clip",
+      "source": "Fritzing core",
+      "terminals": 2
+    },
+    {
+      "bucket": "Adafruit Fritzing · medium",
+      "name": "Adafruit 0.54\" Quad Alphanumeric Backpack",
+      "id": "physical:adafruit_5b6d6da93f4",
+      "source": "Adafruit Fritzing Library",
+      "terminals": 13
+    }
+  ],
+  "startup": {
+    "state": "ready",
+    "splashHidden": true,
+    "physicalCount": 3182
+  },
+  "placed": 8,
+  "visible": 9,
+  "terminals": 135,
+  "wired": true,
+  "rotation": 90,
+  "undoRedo": true,
+  "reloaded": true,
+  "persisted": true,
+  "failedRequests": 0,
+  "errors": []
+}
