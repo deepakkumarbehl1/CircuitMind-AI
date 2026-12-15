@@ -6,9 +6,10 @@ Current Goal: reconcile and scale the physical component ecosystem from source r
 
 - `node tools/registry-audit.cjs --json`: 2,316 available/imported/search-indexed definitions; 0 rejected; 2,316 valid graphics, terminal mappings and placement-eligible records; 2,316 unique variants; 2,005 unique physical artworks; 48,609 documented terminals; 0 source-backed electrical profiles (explicitly unknown, not inferred).
 - Source breakdown: Fritzing core 1,452, Adafruit Fritzing 862, KiCad packages 2. Optional SparkFun, Seeed, Arduino and complete KiCad collections are registered with unresolved revisions and await a supplied archive or permitted network access; they are not counted.
-- `node --test`: 168 passed, 0 failed.
+- `node --test`: 170 passed, 0 failed.
 - Studio now uses the same registry for source-aware search, exact variants, lazy thumbnails, bounded pagination and physical-artwork rendering without fabricated containers or duplicate labels.
 - `tools/import-physical-archive.cjs` now provides one bounded local ZIP adapter for FZP/FZPZ, KiCad footprints and mixed archives, with content-hash checkpoints, atomic reports, safe-entry validation, artwork deduplication and persistent rejection reasons.
+- `tools/import-collections.cjs` now runs the same adapter from the source manifest across supplied ZIPs or extracted directories, preserves per-source checkpoints and rejection reasons, and records unavailable optional sources without counting them as imported components.
 - `node tools/verify-acceptance-gates.cjs`: 9 gates valid; focused safety/startup checks passed.
 - `node tools/browser-registry-smoke.cjs`: preserved bounded harness; browser runner is blocked from the isolated ephemeral port with `EACCES` and is recorded as `BLK-REGISTRY-BROWSER-2026-12-15`.
 
