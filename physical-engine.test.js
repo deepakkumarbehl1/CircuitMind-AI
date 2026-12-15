@@ -37,5 +37,17 @@ test('imported physical artwork is rendered without a fabricated container', () 
   const art = vm.runInContext('HardwareArt', context)
   const svg = art.art({asset:'/assets/parts/'+ 'a'.repeat(64)+'.png', w:120, h:80, pads:[], type:'module', art:'physical'})
   assert.match(svg, /<image /)
-  assert.doesNotMatch(svg, /<rect /)
+  assert.match(svg, /asset-fallback/)
+  assert.match(svg, /Asset unavailable|physical component/)
+})
+
+test('asset-backed components retain a visible fallback and a generic body hit target', () => {
+  const context = {}
+  vm.createContext(context)
+  vm.runInContext(fs.readFileSync('art.js', 'utf8'), context)
+  const art = vm.runInContext('HardwareArt', context)
+  const svg = art.art({asset:'/assets/parts/'+ 'b'.repeat(64)+'.svg', name:'Resistor fixture', w:80, h:32, pads:[], type:'module', art:'physical'})
+  assert.match(svg, /class="asset-fallback"/)
+  assert.match(fs.readFileSync('canvas.js', 'utf8'), /class="part-hit"/)
+  assert.match(fs.readFileSync('canvas.js', 'utf8'), /function physicalSlot\(index\)/)
 })

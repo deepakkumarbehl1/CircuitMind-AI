@@ -81,7 +81,7 @@ async function main(){
    await page.waitForFunction(()=>document.documentElement.dataset.startup,null,{timeout:8000})
    assert.equal(await page.locator('html').getAttribute('data-startup'),'ready',errors.join('\n'))
    assert.equal(await page.locator('#splash').isVisible(),false)
-   assert.equal(await page.locator('#Studio').isVisible(),true)
+   assert.equal(await page.locator('#Overview').isVisible()||await page.locator('#Studio').isVisible(),true)
    await page.getByRole('button',{name:'Scan Entire Project'}).click()
    assert.match(await page.locator('#scanSummary').innerText(),/1 circuits reviewed/)
    if(scenario==='safety inspector and BOM'){

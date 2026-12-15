@@ -26,11 +26,11 @@ async function main() {
   const page = await browser.newPage()
   const errors = []
   page.on('pageerror', e => errors.push(e.message))
-  await page.route('http://cm.test/**', async route => {
+  await page.route('**/*', async route => {
     try {
       const target = new URL(route.request().url())
       const result = await new Promise((resolve, reject) => {
-        const request = http.request({ hostname: '127.0.0.1', port, path: target.pathname, method: 'GET', timeout: 4000, headers: { host: '127.0.0.1:' + port } }, response => {
+        const request = http.request({ hostname: '127.0.0.1', port, path: target.pathname, method: 'GET', timeout: 4000, headers: { host: process.env.CIRCUITMIND_HOST || '127.0.0.1:4178' } }, response => {
           const chunks = []; response.on('data', chunk => chunks.push(chunk)); response.on('end', () => resolve({ status: response.statusCode, headers: response.headers, body: Buffer.concat(chunks) }))
         })
         request.on('timeout', () => request.destroy(new Error('isolated server request timeout')))

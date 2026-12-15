@@ -13,7 +13,11 @@ const HardwareArt=(()=>{
   // markings. Keep it on its own visual layer so the generic renderer does
   // not add an unrelated card/rectangle or duplicate component label.
   if(p.asset){
-   return '<image href="'+esc(p.asset)+'" x="0" y="0" width="'+p.w+'" height="'+p.h+'" preserveAspectRatio="xMidYMid meet" pointer-events="none" onerror="this.remove()"/>'
+   // Keep a clearly labelled fallback when an asset is unavailable. A failed
+   // request must never turn a valid placed component into an empty, invisible
+   // record; the fallback is intentionally distinct from source-backed art.
+   const fallback='<g class="asset-fallback" pointer-events="none" opacity=".9">'+box(0,0,p.w,p.h,'#263746',8)+box(12,12,Math.max(20,p.w-24),Math.max(20,p.h-40),'#17232f',5)+txt(p.w/2,Math.max(24,p.h-12),String(p.name||'physical component').slice(0,28),Math.min(13,Math.max(8,p.w/16)),'#d9e3ea')+'</g>'
+   return fallback+'<image href="'+esc(p.asset)+'" x="0" y="0" width="'+p.w+'" height="'+p.h+'" preserveAspectRatio="xMidYMid meet" pointer-events="none" onerror="this.remove()"/>'
   }
   let body=box(0,0,p.w,p.h,p.type==='board'?'#142d32':p.art==='rtc'?'#165d87':'#4b327d',10)
   const hole=(x,y)=>circle(x,y,10,'#e4ba79')+circle(x,y,7,'#151d2b')
@@ -51,7 +55,7 @@ const HardwareArt=(()=>{
   const label=board&&a.kind==='gpio'?'IO'+a.label:a.label
   const desc=esc(a.id+' · '+label+' · '+(a.detail||a.kind))
   const icon=top?circle(x,y,10,metal)+box(x-6,y-1,12,2,'#383940'):circle(x,y,8,'#e5b774')+circle(x,y,5,connected?color:'#121723')
-  return icon+txt(p.art==='p4'?(x===15?-13:67):rtc||top?x:x+(x<p.w/2?1:-1)*(p.art==='symbol'?54:24),y+(rtc?-15:top?24:4),esc(p.art==='symbol'?(a.number+' '+label).slice(0,13):label),10,a.locked?'#bd9e9f':'#fff')+
+  return '<g pointer-events="none">'+icon+txt(p.art==='p4'?(x===15?-13:67):rtc||top?x:x+(x<p.w/2?1:-1)*(p.art==='symbol'?54:24),y+(rtc?-15:top?24:4),esc(p.art==='symbol'?(a.number+' '+label).slice(0,13):label),10,a.locked?'#bd9e9f':'#fff')+'</g>'+
   '<circle class="contact" tabindex="0" role="button" aria-label="'+desc+'" cx="'+x+'" cy="'+y+'" r="'+hitRadius+'" fill="transparent" pointer-events="all" stroke="'+(connected?color:'transparent')+'" '+attr+'><title>'+desc+'</title></circle>'
  }
  return {art,defs,socket,esc}

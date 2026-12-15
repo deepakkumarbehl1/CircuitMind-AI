@@ -1,5 +1,13 @@
 # Milestone 0 — local stabilization checked, M1 next
 
+## Functional Studio repair and IDE integration (2026-12-15)
+
+- Production script integration includes the contextual Mentor adapter (`index.html` → `mentor.js` → `mentor-ui.js` → `studio.js`).
+- Generic asset-backed components remain visible under failed asset requests through an explicit fallback; the generic canvas adds a transparent body hit target for movement while preserving terminal hit targets.
+- Repeated click placement uses a bounded two-column grid beside the controller. Drag placement remains available and uses the actual canvas point.
+- Offline Chromium evidence: `node tools/browser-offline-smoke.cjs` passed startup, data-selected placement of seven categories, visible rendering, wiring, movement, rotation, removal, undo/redo, and Mentor connection with 0 functional errors and 0 failed requests. `node --test` passed 252/252.
+- Direct localhost browser acceptance remains external-blocked and is recorded in `development/EXTERNAL_BLOCKERS.md`; no browser pass is claimed for that path.
+
 ## Startup repair (2026-12-15)
 
 The HTTP static allowlist omitted the startup entry point and several electrical scripts referenced by the frontend. A separate Chrome reproduction reached `enrichment.js:7` and raised a TypeError because adjacent immediately invoked functions were not separated. The electrical evidence observers also rewrote their own observed subtree, which could starve the frontend event loop once those scripts were served.

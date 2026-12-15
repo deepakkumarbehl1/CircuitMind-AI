@@ -1,3 +1,4 @@
+(function(){
 'use strict'
 
 /*
@@ -162,3 +163,4 @@ function createHardwareAdvisor(dependencies = {}) {
 
 if (typeof module !== 'undefined') module.exports = {createHardwareAdvisor, TABS, margin, sourceRecord}
 else window.CircuitMindHardwareAdvisor = {createHardwareAdvisor, TABS, margin, sourceRecord}
+}())

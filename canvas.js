@@ -14,9 +14,13 @@ $('library').addEventListener('toggle',()=>{
   if(typeof symbolData==='undefined')throw Error('Symbol definitions unavailable')
   indexLibrary(symbolData,'KiCad')
   if($('library').open)hardwareLibrary()
- }).catch(()=>{$('importStatus').textContent='Built-in KiCad symbols are unavailable. Other components remain searchable.'})
+ }).catch(()=>{const status=$('importStatus');if(status)status.textContent='Built-in KiCad symbols are unavailable. Other components remain searchable.'})
 })
 const boardProfiles=Parts.definitions.filter(p=>p.type==='board')
+function physicalSlot(index){
+ const column=index%2,row=Math.floor(index/2)
+ return {x:440+column*420,y:40+row*210}
+}
 function chooseHardware(p,at){
  if(p.type==='board'){
   let name=p.name
@@ -26,7 +30,7 @@ function chooseHardware(p,at){
  }else{
   remember();idx=d.loads.length
   const physical={...p,type:p.type||'module',w:Number(p.w)||180,h:Number(p.h)||120,pads:Array.isArray(p.pads)?p.pads:[],asset:p.asset||null,art:p.art||'physical'}
-  const pos=at?{x:at.x-physical.w/2,y:at.y-physical.h/2}:{x:440,y:40+Math.max(0,...d.loads.map((l,i)=>coords(l,i).y+coords(l,i).height))}
+  const pos=at?{x:at.x-physical.w/2,y:at.y-physical.h/2}:physicalSlot(d.loads.length)
   d.loads.push({...Parts.peripheral(physical),...pos})
   $('library').open=false;edit();fit()
  }
@@ -144,11 +148,16 @@ function renderCanvas(){
  // Keep a generous screen-space target without changing the documented terminal.
  // The radius is expressed in world units and adapts to the current view scale.
  const hitRadius=Math.max(14,Math.min(44,view.w/760*20))
+ const targetRadius=(p,a)=>{
+  const gaps=p.pads.filter(other=>other!==a).map(other=>Math.hypot(Number(other.x)-Number(a.x),Number(other.y)-Number(a.y))).filter(Number.isFinite)
+  const nearest=gaps.length?Math.min(...gaps):Infinity
+  return nearest===Infinity?hitRadius:Math.max(4,Math.min(hitRadius,nearest/2-1))
+ }
  const linked=new Set(connections.flat().map(key)),spots=new Map()
  let bodies='',contacts='',wires=''
  for(const o of all){
   const {p,i}=o,transform=transformPart(o,p,o.angle)
-  bodies+='<g data-part="'+i+'" transform="'+transform+'">'+HardwareArt.art(p)
+  bodies+='<g data-part="'+i+'" transform="'+transform+'">'+HardwareArt.art(p)+'<rect class="part-hit" x="0" y="0" width="'+p.w+'" height="'+p.h+'" fill="transparent" pointer-events="all" aria-hidden="true"/>'
   // Exact imported artwork owns its printed identity. Generated symbols and
   // illustrative generic models still receive a readable renderer label.
   if((p.art==='symbol'||p.art==='generic')&&!p.asset)bodies+='<text x="'+(p.art==='generic'?85:p.w/2)+'" y="24" font-size="13" text-anchor="middle" fill="#fff">'+HardwareArt.esc(p.name.slice(0,24))+'</text>'
@@ -157,7 +166,7 @@ function renderCanvas(){
   p.pads.forEach((a,j)=>{
    const id=key({i,pad:a.id})
    spots.set(id,world(o,p,a,o.angle))
-   contacts+=HardwareArt.socket(p,a,'data-node="'+i+'" data-pad="'+j+'"',linked.has(id)||selectedPad&&key(selectedPad)===id,hitRadius)
+   contacts+=HardwareArt.socket(p,a,'data-node="'+i+'" data-pad="'+j+'"',linked.has(id)||selectedPad&&key(selectedPad)===id,targetRadius(p,a))
   })
   contacts+='</g>'
  }
