@@ -1,10 +1,15 @@
-const fs=require('node:fs'),path=require('node:path'),os=require('node:os')
+const fs=require('node:fs'),path=require('node:path'),os=require('node:os'),crypto=require('node:crypto')
 const {execFile}=require('node:child_process')
 const {targets}=require('./firmware')
 const home=os.homedir(),win=path.join(home,'AppData','Local'),toolchainData=path.join(__dirname,'.arduino-data')
 const cliPaths=[process.env.ARDUINO_CLI,...[path.join(win,'Programs'),'C:/Program Files'].map(base=>path.join(base,'Arduino IDE/resources/app/lib/backend/resources/arduino-cli.exe'))]
 const cli=cliPaths.find(p=>p&&fs.existsSync(p))||'arduino-cli'
 let busy=false
+const defaultCachePath=path.join(__dirname,'.review','firmware-compile-cache.json')
+function cacheKey(target,code){return crypto.createHash('sha256').update(target+'\0'+code).digest('hex')}
+function readCache(cachePath){try{const data=JSON.parse(fs.readFileSync(cachePath,'utf8'));return data?.version===1&&Array.isArray(data.entries)?data.entries:[]}catch{return []}}
+function writeCache(cachePath,entries){try{fs.mkdirSync(path.dirname(cachePath),{recursive:true});const tmp=cachePath+'.tmp';fs.writeFileSync(tmp,JSON.stringify({version:1,entries:entries.slice(-32)}));fs.renameSync(tmp,cachePath)}catch{}
+}
 function validate(target,code){
  if(!Object.values(targets).includes(target))return 'Select a supported board target.'
  if(typeof code!=='string'||!code.trim()||Buffer.byteLength(code)>64000)return 'Provide a sketch of up to 64 KB.'
@@ -17,9 +22,11 @@ function diagnostics(log=''){
   return match?{severity:match[4].toLowerCase(),line:Number(match[1]),column:Number(match[2]),message:match[5].trim(),fatal:Boolean(match[3])}:{severity:/\berror\b/i.test(line)?'error':/\bwarning\b/i.test(line)?'warning':'info',message:line}
  })
 }
-async function compile({target,code}){
+async function compile({target,code,cachePath=defaultCachePath,cacheTtlMs=600000}){
  const error=validate(target,code)
  if(error)return {error}
+ const key=cacheKey(target,code),now=Date.now(),cached=readCache(cachePath).find(entry=>entry.key===key&&now-entry.createdAt<cacheTtlMs)
+ if(cached)return {...cached.result,cached:true}
  if(busy)return {error:'Another build is running. Retry when it finishes.'}
  busy=true
  let dir
@@ -44,7 +51,9 @@ async function compile({target,code}){
  const log=(errors+'\n'+out).trim().replaceAll(dir,'<build>').replaceAll(home,'~').slice(0,18000)
  if(err?.code==='ENOENT')return resolve({error:'Arduino CLI missing. Install it or set ARDUINO_CLI to its executable path.'})
  const finalLog=expired||err?.killed?'Build timed out after four minutes.':log||(err?'Build failed. Check the installed toolchain.':'Build completed.')
- resolve({ok:!err&&!expired,log:finalLog,diagnostics:diagnostics(finalLog),target})
+ const result={ok:!err&&!expired,log:finalLog,diagnostics:diagnostics(finalLog),target}
+ const entries=readCache(cachePath).filter(entry=>entry.key!==key);entries.push({key,createdAt:Date.now(),result});writeCache(cachePath,entries)
+ resolve(result)
  })
  const timer=setTimeout(()=>{
   if(child.exitCode!==null||!child.pid)return
@@ -73,4 +82,4 @@ async function compileProject(project,generate,options={}){
  }
  return {results,ok:results.length>0&&results.every(item=>item.ok)}
 }
-module.exports={compile,validate,diagnostics,compileProject}
+module.exports={compile,validate,diagnostics,compileProject,cacheKey,readCache,writeCache}
