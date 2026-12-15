@@ -6,8 +6,8 @@ const stressFields = {
  fuse:['continuousCurrentMaxA','voltageMax','interruptCurrentMaxA','clearingTestCurrentA','clearingTimeMaxS','downstreamWithstandTimeS'],
  motor:['motorOperatingVoltageMax'],
  'motor-driver':['continuousCurrentMaxA','peakCurrentMaxA','peakDurationMaxS'],
- battery:['chemistry','chargeMethod','seriesCells','chargeVoltageMin','chargeVoltageMax','chargeCurrentMaxA'],
- balancer:['seriesCells'],
+ battery:['chemistry','chargeMethod','seriesCells','chargeVoltageMin','chargeVoltageMax','chargeCurrentMaxA','cellVoltageMax','balanceCurrentMaxA'],
+ balancer:['seriesCells','balanceActivationVoltageMax','balanceOutputCurrentMaxA'],
  charger:['chemistry','chargeMethod','seriesCells','chargeVoltageMin','chargeVoltageMax','chargeCurrentMaxA']
 }
 const stressOperatingFields = {
@@ -122,7 +122,22 @@ function inspectComponentStress(load, nets, add, loads = []) {
   }else if(pack.some((net,index)=>!net||net!==taps[index])){
    add('CM-CHARGE-007','Unknown','One or more required balancing tap connections are unverified.',{...extra,verification:'unknown'})
   }else{
-   add('CM-CHARGE-006','Unknown','Tap order matches the documentation. Verify balancing thresholds and current for the pack.',{...extra,verification:'unknown'})
+   const balancer=part.stressRatings
+   const cellMaximum=rating('cellVoltageMax')
+   compare('CM-CHARGE-006',rating('balanceActivationVoltageMax',balancer),cellMaximum,
+    'Latest documented balancing activation voltage per cell (V)','cellVoltageMax')
+   compare('CM-CHARGE-008',rating('balanceOutputCurrentMaxA',balancer),rating('balanceCurrentMaxA'),
+    'Balancer maximum cell current (A)','balanceCurrentMaxA')
+   for(let index=1;index<pack.length;index++){
+    const low=pack[index-1],high=pack[index]
+    const shareReference=low.reference&&low.reference===high.reference
+    const actual=shareReference?high.actualVoltage-low.actualVoltage:NaN
+    if(Number.isFinite(actual)&&actual<0){
+     add('CM-CHARGE-009','Critical','Cell '+index+' has reversed voltage across its documented tap pair.',extra)
+    }else{
+     compare('CM-CHARGE-009',actual,cellMaximum,'Cell '+index+' voltage (V)','cellVoltageMax')
+    }
+   }
   }
   return true
  }

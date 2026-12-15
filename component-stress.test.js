@@ -281,6 +281,27 @@ test('balancing audit detects swapped ordered taps, bridged cell taps and incomp
  assert.equal(check([edge(0,0),edge(1,1),edge(2,1)])[0].severity,'Critical')
  assert.equal(check([edge(0,0),edge(1,1)])[0].severity,'Unknown')
 })
+
+test('correctly wired balancing compares individual cell voltages, threshold and current evidence',()=>{
+ const pack={kind:'battery',seriesCells:rating(2),balancingRequirement:rating('required'),
+  cellVoltageMax:rating(4),balanceCurrentMaxA:rating(0.2),balanceTaps:{source:'Pack fixture',byPad:{p0:0,p1:1,p2:2}}}
+ const balancer={kind:'balancer',seriesCells:rating(2),balanceActivationVoltageMax:rating(4),
+  balanceOutputCurrentMaxA:rating(0.2),balanceTaps:{source:'Balancer fixture',byPad:{t0:0,t1:1,t2:2}}}
+ const readings={p0:{volts:0,reference:'r'},p1:{volts:4,reference:'r'},p2:{volts:8,reference:'r'}}
+ const circuit={loads:[{stressRatings:pack,stressOperating:{charging:true,terminalVoltages:readings}},{stressRatings:balancer}]}
+ const wires=[0,1,2].map(index=>[{i:0,pad:'p'+index},{i:1,pad:'t'+index}])
+ const check=()=>inspectElectricalSafety(studioSafetyTopology(circuit,wires,()=>({kind:'passive'}))).findings
+  .filter(f=>['CM-CHARGE-006','CM-CHARGE-008','CM-CHARGE-009'].includes(f.rule))
+ assert.deepEqual(check(),[])
+ readings.p1.volts=4.1 // Pack voltage remains 8 V.
+ assert.deepEqual(check().map(f=>[f.rule,f.severity]),[['CM-CHARGE-009','Critical']])
+ readings.p1.reference='floating'
+ balancer.balanceActivationVoltageMax=rating(4.1)
+ balancer.balanceOutputCurrentMaxA={...rating(0.2),conflict:true}
+ assert.deepEqual(check().map(f=>[f.rule,f.severity]),[
+  ['CM-CHARGE-006','Critical'],['CM-CHARGE-008','Unknown'],['CM-CHARGE-009','Unknown'],['CM-CHARGE-009','Unknown']
+ ])
+})
 function inspect(profile, voltage, operating = {}) {
  const load = {id:'part', stressRatings:{pins:['a','b'], ...profile},
   stressOperating:{reference:'return', ...operating}}
