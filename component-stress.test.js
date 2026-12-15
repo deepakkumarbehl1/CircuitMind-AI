@@ -5,6 +5,19 @@ const {encodeWorkspace,decodeWorkspace} = require('./engine')
 const {bindDocumentStress} = require('./component-stress')
 const {engineeringBom,safetyBomRequirements} = require('./engineering-bom')
 
+test('transient thermal check uses matching impedance point and initial junction temperature',()=>{
+ const profile={kind:'diode',forwardCurrentMaxA:rating(1),reverseVoltageMax:rating(20),junctionMaximumC:rating(100),
+  transientImpedanceCPerW:{...rating(5),condition:'pulse fixture and mount'},thermalPulseDurationS:rating(0.01)}
+ const operating={forwardCurrentA:1,thermalPulsePowerW:10,initialJunctionC:50,thermalPulseDurationS:0.01,
+  thermalPulseCondition:'pulse fixture and mount'}
+ const run=overrides=>inspect(profile,-10,{...operating,...overrides})
+ assert.deepEqual(run({}),[])
+ assert.equal(run({initialJunctionC:51})[0].severity,'Critical')
+ assert.equal(run({thermalPulseDurationS:0.02})[0].severity,'Unknown')
+ assert.equal(run({thermalPulseCondition:'different mount'})[0].severity,'Unknown')
+ assert.equal(run({initialJunctionC:undefined})[0].severity,'Unknown')
+})
+
 test('diode checks reverse peaks and matches documented forward surge pulse conditions',()=>{
  const profile={kind:'diode',forwardCurrentMaxA:rating(1),reverseVoltageMax:rating(20),
   surgeCurrentMaxA:{...rating(10),condition:'single pulse fixture'},surgeDurationS:rating(0.01)}

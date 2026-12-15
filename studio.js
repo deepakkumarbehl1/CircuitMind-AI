@@ -159,12 +159,14 @@ function renderStressInspector(load){
   const first=option(form,'First terminal (+ / anode / drain)',choices,profile.pins?.[0])
   const second=option(form,'Second terminal (− / cathode / source)',choices,profile.pins?.[1])
   const ratings={}
-  if(kind.value)for(const key of [...stressFields[kind.value],'junctionMaximumC','thermalResistanceCPerW']){
+  if(kind.value)for(const key of [...stressFields[kind.value],'junctionMaximumC','thermalResistanceCPerW',
+   'transientImpedanceCPerW','thermalPulseDurationS']){
    const type=['chemistry','chargeMethod'].includes(key)?'text':'number'
    ratings[key]=field(form,labelFor(key)+' (documented rating)',type,profile[key]?.value)
    if(profile[key]?.source)ratings[key].title=profile[key].source
   }
   const thermalRatingCondition=field(form,'Documented thermal mounting condition','text',profile.thermalResistanceCPerW?.condition)
+  const transientRatingCondition=field(form,'Documented transient thermal pulse and mounting conditions','text',profile.transientImpedanceCPerW?.condition)
   const resistanceRatingCondition=field(form,'Documented on-resistance condition','text',profile.onResistanceOhms?.condition)
   const soaRatingCondition=kind.value==='mosfet'?field(form,'Documented SOA conditions (temperature, single or repetitive pulse)','text',profile.soaCurrentMaxA?.condition):null
   const clearingRatingCondition=kind.value==='fuse'?field(form,'Documented fuse clearing test conditions','text',profile.clearingTimeMaxS?.condition):null
@@ -216,7 +218,8 @@ function renderStressInspector(load){
     field(group,'Documented balancing tap index (0 = pack negative)','number',profile.balanceTaps?.byPad?.[pad.id])]
   })
   const conditions={}
-  for(const key of [...(stressOperatingFields[kind.value]||[]),'ambientC','totalDissipationW','thermalCondition','onResistanceCondition']){
+  for(const key of [...(stressOperatingFields[kind.value]||[]),'ambientC','totalDissipationW','thermalCondition',
+   'onResistanceCondition','thermalPulsePowerW','thermalPulseDurationS','initialJunctionC','thermalPulseCondition']){
    conditions[key]=field(form,labelFor(key)+' (operating input)',key.endsWith('Condition')||key.endsWith('Source')?'text':'number',operating[key])
   }
   const charging=option(form,'Charging scenario',[['yes','Charging']],operating.charging?'yes':'')
@@ -310,7 +313,8 @@ function renderStressInspector(load){
    for(const [key,input] of Object.entries(ratings)){
     const measured=value(input)
     if(measured===undefined)continue
-    const conditionInputs={thermalResistanceCPerW:thermalRatingCondition,onResistanceOhms:resistanceRatingCondition,
+    const conditionInputs={thermalResistanceCPerW:thermalRatingCondition,transientImpedanceCPerW:transientRatingCondition,
+     onResistanceOhms:resistanceRatingCondition,
      soaCurrentMaxA:soaRatingCondition,clearingTimeMaxS:clearingRatingCondition,
      downstreamWithstandTimeS:withstandRatingCondition,powerWatts:resistorRatingCondition,surgeCurrentMaxA:diodeSurgeCondition}
     if(kind.value==='motor-driver')for(const key of ['continuousCurrentMaxA','peakCurrentMaxA','peakDurationMaxS']){

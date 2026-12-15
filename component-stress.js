@@ -386,7 +386,7 @@ function inspectComponentStress(load, nets, add, loads = []) {
   }
   break
  }
- if (profile.junctionMaximumC || profile.thermalResistanceCPerW) {
+ if (profile.thermalResistanceCPerW || operating.ambientC!==undefined || operating.totalDissipationW!==undefined) {
   const theta = profile.thermalResistanceCPerW
   const power = profile.kind === 'mosfet' ? operating.totalDissipationW : loss ?? operating.totalDissipationW
   const rise = theta?.condition && theta.condition === operating.thermalCondition && number(power)
@@ -396,6 +396,22 @@ function inspectComponentStress(load, nets, add, loads = []) {
   if (Number.isFinite(ambient) && Number.isFinite(rise) && maximum?.source && !maximum.conflict && Number.isFinite(maximum.value)) {
    if (ambient + rise > maximum.value) add('CM-THERMAL-001', 'Critical', 'Estimated steady-state junction temperature exceeds its documented maximum.', {affected, source:maximum.source})
   } else add('CM-THERMAL-001', 'Unknown', 'Thermal assessment requires matching mounting conditions, ambient temperature and total dissipation.', {affected, verification:'unknown'})
+ }
+ if(profile.transientImpedanceCPerW||operating.thermalPulsePowerW!==undefined){
+  const point=profile.transientImpedanceCPerW
+  const duration=rating('thermalPulseDurationS')
+  const documentedPoint=number(duration)&&duration>0&&duration===operating.thermalPulseDurationS&&
+   point?.condition&&point.condition===operating.thermalPulseCondition
+  const start=operating.initialJunctionC, maximum=profile.junctionMaximumC
+  const impedance=documentedPoint?rating('transientImpedanceCPerW'):undefined
+  if(!number(impedance)||!number(operating.thermalPulsePowerW)||!Number.isFinite(start)||
+     !maximum?.source||maximum.conflict||!Number.isFinite(maximum.value)){
+   add('CM-THERMAL-002','Unknown','Transient junction temperature requires a matching thermal impedance point and starting junction temperature.',
+    {affected,verification:'unknown'})
+  }else if(start+operating.thermalPulsePowerW*impedance>maximum.value){
+   add('CM-THERMAL-002','Critical','Estimated transient junction temperature exceeds its documented maximum.',
+    {affected,source:maximum.source})
+  }
  }
 }
 
