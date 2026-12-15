@@ -169,7 +169,11 @@ function renderStressInspector(load){
   const soaRatingCondition=kind.value==='mosfet'?field(form,'Documented SOA conditions (temperature, single or repetitive pulse)','text',profile.soaCurrentMaxA?.condition):null
   const clearingRatingCondition=kind.value==='fuse'?field(form,'Documented fuse clearing test conditions','text',profile.clearingTimeMaxS?.condition):null
   const withstandRatingCondition=kind.value==='fuse'?field(form,'Documented downstream withstand test conditions','text',profile.downstreamWithstandTimeS?.condition):null
-  const pathSource=kind.value==='fuse'?field(form,'Source for the fuse’s documented series current path','text',profile.pathSource):null
+  const pathSource=['fuse','protection-switch'].includes(kind.value)
+   ?field(form,'Source for the documented series current path','text',profile.pathSource):null
+  const switchState=kind.value==='protection-switch'?option(form,'Documented protection conduction in this scenario',[
+   ['open','Open in both directions'],['closed-bidirectional','Closed in both directions']
+  ],operating.switchState):null
   const driverRatingCondition=kind.value==='motor-driver'?field(form,'Documented driver test conditions (cooling and pulse duty)','text',
    profile.peakCurrentMaxA?.condition||profile.continuousCurrentMaxA?.condition):null
   const reference=field(form,'Common voltage reference identifier','text',operating.reference)
@@ -314,7 +318,8 @@ function renderStressInspector(load){
     else{message.textContent='Enter a source and page for each new or changed documented rating.';return}
    }
    const scenario={reference:value(reference),charging:charging.value==='yes',powerState:powerState.value,pinFunctions,pinFrequencyHz,
-    protectionStatus:protectionStatus.value,balancingStatus:balancingStatus.value,terminalVoltages:Object.create(null)}
+    protectionStatus:protectionStatus.value,balancingStatus:balancingStatus.value,switchState:switchState?.value,
+    terminalVoltages:Object.create(null)}
    for(const [key,input] of Object.entries(conditions))scenario[key]=value(input)
    for(const [pad,input] of voltages){
     const volts=value(input)

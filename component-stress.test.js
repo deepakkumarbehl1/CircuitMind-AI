@@ -5,6 +5,33 @@ const {encodeWorkspace,decodeWorkspace} = require('./engine')
 const {bindDocumentStress} = require('./component-stress')
 const {engineeringBom,safetyBomRequirements} = require('./engineering-bom')
 
+test('charging traces only documented closed protection switches and detects an alternate bypass',()=>{
+ const pack={kind:'battery',pins:['p','n'],chargeCurrentMaxA:rating(1)}
+ const charger={kind:'charger',pins:['p','n'],chargeCurrentMaxA:rating(1.1)}
+ const protecting={kind:'protection-switch',pins:['a','b'],pathSource:'Switch fixture'}
+ const state={switchState:'closed-bidirectional'}
+ const circuit={loads:[{stressRatings:pack,stressOperating:{charging:true}},
+  {stressRatings:charger},{stressRatings:protecting,stressOperating:state}]}
+ const wire=(i,pad,j,other)=>[{i,pad},{i:j,pad:other}]
+ const wires=[wire(0,'p',2,'a'),wire(2,'b',1,'p'),wire(0,'n',1,'n')]
+ const audit=()=>inspectElectricalSafety(studioSafetyTopology(circuit,wires,()=>({kind:'passive'}))).findings
+ const current=()=>audit().find(f=>f.rule==='CM-CHARGE-003').severity
+ assert.equal(current(),'Critical')
+ state.switchState='open'
+ assert.equal(current(),'Unknown')
+ state.switchState=undefined
+ assert.equal(audit().find(f=>f.rule==='CM-CHARGE-011').severity,'Unknown')
+ state.switchState='closed-bidirectional'
+ protecting.pathConflict=true
+ assert.equal(current(),'Unknown')
+ protecting.pathConflict=false
+ state.switchState='open'
+ circuit.loads.push({stressRatings:{kind:'fuse',pins:['a','b'],pathSource:'Fuse fixture'}})
+ wires.push(wire(0,'p',3,'a'),wire(3,'b',1,'p'))
+ assert.equal(current(),'Critical')
+ assert.equal(audit().find(f=>f.rule==='CM-CHARGE-011').severity,'Critical')
+})
+
 test('charging audit follows a documented series fuse without assuming unknown or ambiguous paths',()=>{
  const pack={kind:'battery',pins:['p','n'],chemistry:rating('fixture'),chargeMethod:rating('fixture'),seriesCells:rating(2),
   chargeVoltageMax:rating(8),chargeCurrentMaxA:rating(1)}

@@ -8,6 +8,7 @@ const stressFields = {
  'motor-driver':['continuousCurrentMaxA','peakCurrentMaxA','peakDurationMaxS'],
  battery:['chemistry','chargeMethod','seriesCells','chargeVoltageMin','chargeVoltageMax','chargeCurrentMaxA','cellVoltageMax','balanceCurrentMaxA'],
  balancer:['seriesCells','balanceActivationVoltageMax','balanceOutputCurrentMaxA'],
+ 'protection-switch':[],
  charger:['chemistry','chargeMethod','seriesCells','chargeVoltageMin','chargeVoltageMax','chargeCurrentMaxA']
 }
 const stressOperatingFields = {
@@ -80,28 +81,35 @@ function inspectComponentStress(load, nets, add, loads = []) {
   const matching = nets.filter(net => (net.terminals || []).some(t => t.component === part.id && t.pin === pin))
   if (matching.length === 1) return matching[0]
  }
- const chargingPaths = () => {
-  const positive = terminalNet(load, profile.pins?.[0])
-  const negative = terminalNet(load, profile.pins?.[1])
-  if(!positive||!negative)return
+ const conductivePaths = (exclude) => {
   const links=new Map()
   for(const part of loads){
-   const fuse=part.stressRatings
-   if(fuse?.kind!=='fuse'||!fuse.pathSource||fuse.pathConflict)continue
-   const a=terminalNet(part,fuse.pins?.[0]),b=terminalNet(part,fuse.pins?.[1])
+   if(part===exclude)continue
+   const path=part.stressRatings
+   if(!path?.pathSource||path.pathConflict)continue
+   const conductive=path.kind==='fuse'||(path.kind==='protection-switch'&&
+    part.stressOperating?.switchState==='closed-bidirectional')
+   if(!conductive)continue
+   const a=terminalNet(part,path.pins?.[0]),b=terminalNet(part,path.pins?.[1])
    if(!a||!b||a===b)continue
    if(!links.has(a))links.set(a,[])
    if(!links.has(b))links.set(b,[])
    links.get(a).push(b)
    links.get(b).push(a)
   }
-  const traverse=start=>{
+  return start=>{
    const reachable=new Set([start]),pending=[start]
    while(pending.length)for(const next of links.get(pending.pop())||[]){
     if(!reachable.has(next)){reachable.add(next);pending.push(next)}
    }
    return reachable
   }
+ }
+ const chargingPaths = () => {
+  const positive = terminalNet(load, profile.pins?.[0])
+  const negative = terminalNet(load, profile.pins?.[1])
+  if(!positive||!negative)return
+  const traverse=conductivePaths()
   const outbound=traverse(positive)
   return {outbound,returnPath:traverse(negative),bridged:outbound.has(negative)}
  }
@@ -173,6 +181,18 @@ function inspectComponentStress(load, nets, add, loads = []) {
  const voltage = first - second
  let loss
  switch (profile.kind) {
+ case 'protection-switch': {
+  const a=terminalNet(load,profile.pins?.[0]),b=terminalNet(load,profile.pins?.[1])
+  const extra={affected,source:profile.pathSource}
+  if(!a||!b||!profile.pathSource||profile.pathConflict||
+     !['open','closed-bidirectional'].includes(operating.switchState)){
+   add('CM-CHARGE-011','Unknown','Protection switch path requires documented terminals and a declared conduction state.',
+    {...extra,verification:'unknown'})
+  }else if(a===b||conductivePaths(load)(a).has(b)){
+   add('CM-CHARGE-011','Critical','A separate conductive path bypasses the protection switch.',extra)
+  }
+  break
+ }
  case 'fuse':
   {
    const input = terminalNet(load, profile.pins?.[0])
