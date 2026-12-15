@@ -6,6 +6,7 @@ function validateElectricalProfile(profile){
  const evidenceText=[...(profile?.evidence||[])].map(x=>x.text||'').join(' ')
  if(identity&&identity!=='unknown'&&evidenceText&& !evidenceText.toLowerCase().includes(identity.toLowerCase()))findings.push({kind:'variant-not-explicit',field:'identity',detail:'Selected variant was not found verbatim in extracted document evidence; family applicability requires review.'})
  for(const [name,field] of Object.entries(fields)){
+  if(field?.value!=null&&!field.source)findings.push({kind:'missing-source',field:name,detail:'Electrical value has no source reference.'})
   const n=field?.normalized
   if(!n)continue
   for(const key of ['minimum','typical','maximum'])if(Number.isFinite(n[key])&&!Number.isFinite(n[key]))findings.push({kind:'invalid-number',field:name,detail:'Non-finite numeric value.'})
