@@ -57,8 +57,9 @@ async function main() {
       diagnostics.placed = await page.evaluate(() => document.querySelectorAll('#map [data-part]').length-1)
       assert.ok(diagnostics.placed >= 1)
     }
-    const contacts = page.locator('#map [data-node]')
-    if (await contacts.count() >= 2) { await contacts.nth(0).click({force:true}); await contacts.nth(1).click({force:true}) }
+    const boardContacts = page.locator('#map [data-node="-1"]')
+    const loadContacts = page.locator('#map [data-node="0"]')
+    if (await boardContacts.count() && await loadContacts.count()) { await boardContacts.first().click({force:true}); await loadContacts.first().click({force:true}) }
     diagnostics.wired = await page.evaluate(() => document.querySelectorAll('#map [data-wire]').length >= 1)
     await page.locator('#pick').selectOption({ index: 1 }); await page.locator('#rotatePart').click()
     diagnostics.persisted = await page.evaluate(() => JSON.parse(localStorage.cmWorkspace).projects[0].circuits[0].loads.length >= 1)
