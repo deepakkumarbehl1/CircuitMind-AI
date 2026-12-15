@@ -8,7 +8,7 @@ Audited from checkpoint `f292af9`; external network/browser blockers are exclude
 | Mandatory power and ground terminals | Implemented | CM-POWER-003/004 tests | Requires structured terminal connectivity |
 | Polarity and battery protection | Implemented | CM-POWER-005, CM-BATTERY-001 tests | Charging architecture remains advisory |
 | Voltage ranges/absolute maximums | Partial | CM-VOLT-001/002; CM-ADC-001; bridge semantics tests | GPIO threshold and sequencing rules remain incomplete |
-| Current/power, motor stall/startup | Partial | CM-CURRENT-001 and legacy motor dependency check | No generalized resistor, capacitor, diode, MOSFET or thermal calculations |
+| Current/power, motor stall/startup | Partial | `power-tree.js` derives source/load current envelopes; `component-stress.js` covers resistor, capacitor, diode, MOSFET, fuse, motor-driver and thermal comparisons; focused stress fixtures pass | Waveform derivation, repetitive pulse heating, driver supply/regeneration and unmatched datasheet conditions remain explicitly Unknown or open |
 | I²C address conflicts | Implemented | CM-I2C-001 test; existing engine I²C tests | Pull-up suitability is handled by dependency rules |
 | UART TX/RX compatibility | Implemented/partial | CM-UART-001 plus existing link checks | Requires structured terminal direction metadata |
 | SPI/chip-select compatibility | Implemented/partial | CM-SPI-001 regression | Requires structured SPI terminal metadata |
