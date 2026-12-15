@@ -47,3 +47,9 @@ test('enrichment rejects evidence without a selected variant',async()=>{
  const req=Object.assign([JSON.stringify({source:'unknown.pdf',rows:[{page:1,text:'3.3 V'}]})],{url:'/enrich-rows',method:'POST',headers:{host:'127.0.0.1:4178',origin:'http://127.0.0.1:4178','content-type':'application/json'}})
  let code;await handler(req,{writeHead(n){code=n},end(){}});assert.equal(code,400)
 })
+test('physical asset route falls back from an unavailable thumbnail to the hashed SVG',async()=>{
+ const handler=server('',()=>{},()=>true).listeners('request')[0]
+ const req={url:'/assets/parts/9b9eebe29c728f9b28ef5897d8ce8b4d10575427501dbf6648adaece1e9bc7d3.png',method:'GET',headers:{host:'127.0.0.1:4178'}}
+ let code,headers={},body;await handler(req,{writeHead(n,h){code=n;headers=h||{}},end(value){body=value}})
+ assert.equal(code,200);assert.equal(headers['Content-Type'],'image/svg+xml');assert.ok(Buffer.isBuffer(body)&&body.length>0)
+})

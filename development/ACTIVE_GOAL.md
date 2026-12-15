@@ -1,6 +1,13 @@
 # Active Goal
 
-Current Goal: close independently achievable electrical safety gaps from `394ab08`. Track the component stress follow-up and open integration work in [the electrical safety acceptance matrix](ELECTRICAL_SAFETY_ACCEPTANCE_MATRIX.md). The application Goal remains open.
+Current Goal: reconcile the physical component ecosystem from source records through registry, search, placement, assets, terminal mappings and project persistence. Browser acceptance is pending in `EXTERNAL_BLOCKERS.md`; electrical-safety and power-tree milestones remain paused.
+
+## Current checkpoint evidence (2026-12-15)
+
+- `node tools/registry-audit.cjs --json`: 2,316 available/imported/search-indexed definitions; 0 rejected; 2,316 valid graphics, terminal mappings and placement-eligible records; 2,316 unique variants; 0 source-backed electrical profiles (explicitly unknown, not inferred).
+- `node --test`: 162 passed, 0 failed.
+- `node tools/verify-acceptance-gates.cjs`: 7 gates valid; focused safety/startup checks passed.
+- `node tools/browser-registry-smoke.cjs`: preserved bounded harness; browser runner is blocked from the isolated ephemeral port with `EACCES` and is recorded as `BLK-REGISTRY-BROWSER-2026-12-15`.
 
 ## Previous Goal
 

@@ -613,6 +613,21 @@ function addCustom(p){
 }
 function library(){
  $('parts').replaceChildren()
+ const physical=window.CircuitMindPhysicalLibrary
+ if(physical){
+  const counts=physical.stats||{}
+  if($('size'))$('size').textContent=(counts.searchIndexedDefinitions||0)+' indexed · '+(counts.placementEligibleDefinitions||0)+' placeable'
+  const query=$('filter').value||''
+  physical.search(query).slice(0,120).forEach(p=>{
+   const btn=document.createElement('button');btn.className='hardwareCard';btn.type='button';btn.draggable=true
+   btn.innerHTML='<span><b></b><small></small></span>'
+   btn.querySelector('b').textContent=p.name
+   btn.querySelector('small').textContent=p.pads.length+' documented terminals · '+(p.manufacturer||'Unknown manufacturer')+' · '+p.sourceLibrary
+   btn.ondragstart=e=>e.dataTransfer.setData('application/x-physical',p.id)
+   btn.onclick=()=>{ if(typeof window.chooseHardware==='function')window.chooseHardware(p) }
+   $('parts').append(btn)
+  })
+ }
  catalog.forEach((name,i)=>{
  if(!['','built'].includes($('vendor').value)||!matchesPart(name,$('filter').value))return
  const btn=document.createElement('button')

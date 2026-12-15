@@ -34,6 +34,7 @@ function chooseHardware(p,at){
 let results=[]
 function hardwareLibrary(){
  const box=$('hardwareParts')
+ if(!box)return
  box.replaceChildren();results=[]
  if(!['','built'].includes($('vendor').value))return
  const q=norm($('filter').value)

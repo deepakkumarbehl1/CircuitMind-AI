@@ -50,8 +50,8 @@ function createServer(key=process.env.OPENROUTER_API_KEY,request=fetch,guard=req
  }
  if(req.url.startsWith('/assets/parts/')){
   const name=req.url.slice('/assets/parts/'.length)
-  if(!/^[a-f0-9]{64}\.svg$/.test(name))return send(404,{})
-  try{res.writeHead(200,{'Content-Type':'image/svg+xml','Cache-Control':'public,max-age=31536000,immutable','X-Content-Type-Options':'nosniff'});return res.end(fs.readFileSync(__dirname+'/assets/parts/'+name))}catch{return send(404,{})}
+  if(!/^[a-f0-9]{64}\.(?:svg|png)$/.test(name))return send(404,{})
+  try{let assetPath=__dirname+'/assets/parts/'+name;if(!fs.existsSync(assetPath)&&name.endsWith('.png'))assetPath=assetPath.slice(0,-4)+'.svg';const type=assetPath.endsWith('.png')?'image/png':'image/svg+xml';res.writeHead(200,{'Content-Type':type,'Cache-Control':'public,max-age=31536000,immutable','X-Content-Type-Options':'nosniff'});return res.end(fs.readFileSync(assetPath))}catch{return send(404,{})}
  }
  if(!['/session','/login','/register','/logout','/compile','/quota','/explain','/discover','/datasheet','/document','/enrich','/enrich-rows'].includes(req.url))return send(404,{})
  if(req.method!=='POST'||req.headers.origin!=='http://'+host||req.headers['content-type']!=='application/json')return send(403,{})
