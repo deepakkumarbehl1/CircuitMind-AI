@@ -57,6 +57,12 @@ source is unavailable offline. `mentor-ui.test.js` covers both safe-link and
 offline cases; the release browser fixture verified the source link in the
 actual BOM tab with no external fetch during rendering.
 
+Dialog focus management is now part of the shared Studio shell: opening a
+dialog focuses its first enabled control and closing it restores the prior
+element. The release browser run used reduced-motion media, confirmed the
+splash animation was disabled and recorded focus restoration with zero page
+errors. Full drawer traversal and touch-specific navigation remain partial.
+
 ## User-facing release acceptance checkpoint (2026-12-15)
 
 The latest reconstructed frontend is served by the intended `CircuitMind-AI/server.js`. The release harness corrected two user-facing integration defects: inactive workspace views no longer stretch the grid, and the Simulate instrument drawer/status bar occupy explicit rows instead of pushing active content below the viewport. Build now routes to the Power workspace, and repeated placement keeps the searchable library open.

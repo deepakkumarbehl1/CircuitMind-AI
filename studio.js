@@ -59,6 +59,21 @@ constructIdeShell()
 const $=id=>document.getElementById(id)
 function setupShellControls(){const main=document.querySelector('main'),inspector=$('toggleInspector'),size=$('panelSize');if(!main||!inspector)return;inspector.onclick=()=>{const collapsed=main.dataset.inspector==='collapsed';main.dataset.inspector=collapsed?'open':'collapsed';inspector.setAttribute('aria-pressed',String(!collapsed))};if(size)size.oninput=()=>main.style.setProperty('--inspector-width',size.value+'px')}
 window.addEventListener('load',()=>setTimeout(setupShellControls,0))
+function setupDialogFocusManagement(){
+ if(typeof MutationObserver!=='function')return
+ const dialogs=[...document.querySelectorAll('dialog')]
+ dialogs.forEach(dialog=>{
+  let previous=null
+  const focusFirst=()=>{const target=dialog.querySelector('button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])');target?.focus?.()}
+  const observer=new MutationObserver(()=>{
+   if(dialog.open){if(!previous)previous=document.activeElement;queueMicrotask(focusFirst)}
+   else if(previous){const target=previous;previous=null;target.isConnected&&target.focus?.()}
+  })
+  observer.observe(dialog,{attributes:true,attributeFilter:['open']})
+  dialog.addEventListener('close',()=>{if(previous){const target=previous;previous=null;target.isConnected&&target.focus?.()}})
+ })
+}
+window.addEventListener('load',()=>setTimeout(setupDialogFocusManagement,0))
 if(!window.CircuitMindAcademy){const script=document.createElement('script');script.src='academy.js';document.head.append(script)}
 if(!window.CircuitMindMentorUI){const script=document.createElement('script');script.src='mentor-ui.js';document.head.append(script)}
 if(!window.CircuitMindHardwareAdvisor){const script=document.createElement('script');script.src='hardware-advisor.js';document.head.append(script)}

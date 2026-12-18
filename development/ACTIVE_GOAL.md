@@ -63,6 +63,14 @@ The focused Mentor UI test covers both cases, and the release browser fixture
 verified a source link in the BOM tab without changing the deterministic
 advisor engine or fetching anything during rendering.
 
+## Accessibility and reduced-motion checkpoint (2026-12-19)
+
+Studio dialogs now move focus to their first enabled control when opened and
+restore the previously focused element when closed. The release journey runs
+with `prefers-reduced-motion: reduce`, verifies the splash animation is
+disabled and confirms dialog focus behavior. Full keyboard traversal of every
+drawer and touch-specific navigation remain separate partial items.
+
 ## Final firmware compiler acceptance boundary (2026-12-16)
 
 Repository-side compiler performance work is complete: deadlines are bounded/configurable to 15 minutes, progress and cancellation are exposed, outcomes are classified, selective acceptance is supported and only successful exact cache identities are reused. Focused verification is recorded in the competition pack. The only remaining manual step is external repair of the already-observed ESP32/RP native sysroot headers followed by the selective command in `development/FIRMWARE_TOOLCHAIN_MATRIX.md`; no package reinstall, network retry or physical hardware verification is requested.

@@ -41,11 +41,19 @@ async function main() {
     for (const viewport of viewports) {
       const page = await browser.newPage({ viewport })
       page.setDefaultTimeout(30000)
+      await page.emulateMedia({ reducedMotion: 'reduce' })
       page.on('pageerror', error => errors.push(error.message))
       page.on('requestfailed', request => failed.push(request.url()))
       await routeThroughServer(page)
       await page.goto('http://127.0.0.1:4178/', { waitUntil: 'domcontentloaded', timeout: 30000 })
       await page.waitForFunction(() => document.documentElement.dataset.startup === 'ready')
+      if (viewport.width === 1920) {
+        assert.equal(await page.locator('#splash').evaluate(element => getComputedStyle(element).display), 'none', 'reduced-motion mode must remove the splash animation')
+        await page.getByRole('button', { name: 'Appearance', exact: true }).click()
+        await page.waitForFunction(() => document.getElementById('appearanceDialog')?.open && document.activeElement?.closest?.('#appearanceDialog'))
+        await page.locator('#appearanceDialog button[value=cancel]').click()
+        evidence.accessibility = { reducedMotion: true, dialogFocusRestored: true }
+      }
       const seen = []
       for (const check of workspaceChecks) {
         await page.getByRole('button', { name: check.name, exact: true }).click()

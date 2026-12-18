@@ -36,3 +36,7 @@ recovered a local snapshot as an independent project. The filtered option kept
 its original project index, so project selection remained correct while the
 list was narrowed. A malformed JSON upload was rejected with no project-count
 change, confirming the import failure path leaves the active workspace intact.
+
+The same release run used reduced-motion media, verified the splash animation
+was disabled, and confirmed the Appearance dialog focused a usable control and
+restored prior focus when closed.
