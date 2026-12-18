@@ -1,5 +1,13 @@
 # Active Goal
 
+## Final firmware compiler acceptance boundary (2026-12-16)
+
+Repository-side compiler performance work is complete: deadlines are bounded/configurable to 15 minutes, progress and cancellation are exposed, outcomes are classified, selective acceptance is supported and only successful exact cache identities are reused. Focused verification is recorded in the competition pack. The only remaining manual step is external repair of the already-observed ESP32/RP native sysroot headers followed by the selective command in `development/FIRMWARE_TOOLCHAIN_MATRIX.md`; no package reinstall, network retry or physical hardware verification is requested.
+
+## External firmware acceptance supersession (2026-12-18)
+
+The human-supplied UTF-16 report at `C:\Users\darsh\Desktop\firmware-final-acceptance.json` records fresh external `ok=true` compilation for standalone ESP32-S3 (`esp32:esp32:esp32s3`) and ESP32-P4 (`esp32:esp32:esp32p4`), plus successful Arduino Uno and ESP32-S3 multi-controller results using Arduino CLI, `ARDUINO_DIRECTORIES_DATA=R:\` and the extended deadline. Installed platforms are Arduino AVR 1.8.8, ESP32 4.0.0 and RP2040 6.5.0. It reports flash/RAM utilization but no elapsed-time fields; standalone Uno, RP2040 and RP2350 were selective `not-selected` and are not claimed fresh here. The earlier native-header and timeout classifications are superseded only for the covered targets. No physical upload or telemetry is claimed.
+
 ## Dynamic datasheet intelligence checkpoint (2026-12-16)
 
 - Built on the existing `sheets.js`, `datasheet-engine.js`, `electrical-enrichment.js`, `electrical-bridge.js`, CircuitGuard and Studio paths. Added exact-variant identity checks and explicit unknown component registration in `component-intelligence.js`; no parallel electrical engine was introduced.

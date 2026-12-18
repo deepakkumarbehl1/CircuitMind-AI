@@ -15,6 +15,10 @@ These blockers are preserved from prior Goals and are not retried by workflow ta
 
 Local implementation and deterministic tests remain independently actionable. Do not convert these blockers into passing evidence.
 
+## Firmware acceptance supersession (2026-12-18)
+
+The human-supplied `Desktop\firmware-final-acceptance.json` report, using the Windows SUBST short-path workaround and extended deadline, records successful standalone ESP32-S3 and ESP32-P4 compilation and successful Arduino Uno/ESP32-S3 multi-controller compilation. Therefore the missing-native-header and four-minute-timeout classifications are superseded for those covered results. They remain historical for audit traceability and are not evidence of a current failure. The report contains no elapsed-time measurements and does not select standalone Uno, RP2040 or RP2350; those targets retain their prior evidence status.
+
 ## Firmware dependency intervention (2026-12-15) — resolved by human setup
 
 The owner manually installed and verified Arduino AVR Boards `1.8.8` and supplied successful execution of the application acceptance harness using the corrected data directory `C:\Users\darsh\Downloads\atelier-study-nov-30-2026-8-25-03-pm\CircuitMind-AI.arduino-data`:
