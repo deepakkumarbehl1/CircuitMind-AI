@@ -98,6 +98,14 @@ unsaved and returns to clean state after restoration. Release acceptance passed
 this assertion alongside duplicate/import/recovery and the complete workspace
 journey. Historical snapshot browsing and legacy-data switching remain partial.
 
+## Touch acceptance checkpoint (2026-12-19)
+
+Real mobile Chromium with CDP touch events verified canvas panning and three
+physical placements at 390×844 with zero page errors. The same run exposed only
+one documented terminal above the stacked narrow-layout card surface, so
+two-terminal touch wiring remains an explicit responsive limitation rather
+than an unverified success claim.
+
 ## Coordinated integration boundary (2026-12-19)
 
 `P2_P3_COORDINATED_INTEGRATION.md` now records the active main contracts,

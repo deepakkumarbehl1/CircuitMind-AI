@@ -89,6 +89,11 @@ browser mutates a project without saving, confirms `isDirty()` and a canceled
 circuit, duplicate and import switches use the bounded save routine, while
 multi-version snapshot browsing and legacy-data switching remain partial.
 
+The mobile touch acceptance uses a real `hasTouch` Chromium context and CDP
+touch events. Canvas panning and physical placement pass at 390×844 with zero
+page errors; only one documented terminal is exposed above the stacked card
+surface, so touch terminal wiring remains a recorded responsive limitation.
+
 ## User-facing release acceptance checkpoint (2026-12-15)
 
 The latest reconstructed frontend is served by the intended `CircuitMind-AI/server.js`. The release harness corrected two user-facing integration defects: inactive workspace views no longer stretch the grid, and the Simulate instrument drawer/status bar occupy explicit rows instead of pushing active content below the viewport. Build now routes to the Power workspace, and repeated placement keeps the searchable library open.

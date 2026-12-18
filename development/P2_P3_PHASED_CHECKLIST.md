@@ -21,7 +21,7 @@ Started`.
 - [x] `Verified` Shift-click multi-select and independent group duplication are exercised in the IDE journey; duplicate undo restores the original count.
 - [x] `Verified` Generic group movement now supports keyboard nudge with collision checks, and alignment controls are exposed and browser-verified; distribution controls are available but remain unverified for a three-component spacing case.
 - [x] `Verified` Independent duplication, duplicate undo, component locking and lock-protected pointer movement are exercised in the IDE journey.
-- [ ] `Partial` Snap-to-grid state persists and keyboard nudge uses the 16-unit snap grid; touch navigation and a pointer-drag snap delta still need acceptance.
+- [ ] `Partial` Snap-to-grid state persists and keyboard nudge uses the 16-unit snap grid; real mobile Chromium verifies touch canvas panning, but only one documented terminal is exposed above the 390px card stack, so touch terminal wiring and a pointer-drag snap delta remain partial.
 - [x] `Verified` Generic net highlighting is available from the toolbar and shift-click, with Escape clearing the selection; handler-routed Chromium verifies the selected net without changing the netlist.
 - [ ] `Partial` Junction-marker density, touch-specific movement and explicit crossing-vs-connected editing still need dedicated acceptance; wires remain terminal-connected only and crossings are not auto-connected.
 
