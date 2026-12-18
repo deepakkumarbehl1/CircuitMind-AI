@@ -130,6 +130,14 @@ async function main(){
  const aligned=await page.evaluate(()=>window.CircuitMindStudio.getCircuit().loads.slice(0,2).map(load=>load.y))
  assert.equal(new Set(aligned).size,1,'alignment control must align selected physical components')
  editing.alignment=true
+  await page.locator('#map [data-part="0"] .part-hit').click({force:true})
+  await page.locator('#map [data-part="1"] .part-hit').click({force:true,modifiers:['Shift']})
+  await page.locator('#map [data-part="2"] .part-hit').click({force:true,modifiers:['Shift']})
+  await page.locator('#distributeX').click()
+  const distributed=await page.evaluate(()=>window.CircuitMindStudio.getCircuit().loads.slice(0,3).map(load=>load.x).sort((a,b)=>a-b))
+  assert.equal(new Set(distributed).size,3,'distribution must keep three selected components distinct')
+  assert.ok(Math.abs((distributed[1]-distributed[0])-(distributed[2]-distributed[1]))<=16,'distribution must space the selected components evenly')
+  editing.distribution=true
  await page.locator('#map [data-part="0"] .part-hit').click({force:true})
  await page.locator('#lockPart').click()
  await page.waitForFunction(()=>document.querySelector('#map [data-part="0"]')?.dataset.locked==='true')

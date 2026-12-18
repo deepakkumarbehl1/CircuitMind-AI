@@ -197,6 +197,7 @@ The previous Mentor, workspace, simulation, firmware, registry and electrical ch
 - Full Chromium startup smoke passed all eight scenarios; `node --test` passed 298/298 and `node tools/verify-acceptance-gates.cjs` validated 31 gates.
 - The same checkpoint also makes `fit()` include documented terminal coordinates and interaction margins, so the mobile touch journey exposes two terminals and successfully wires them instead of clipping the first component’s pads.
 - The bounded-grid follow-up keeps viewport clamping on the 16-unit grid; handler-routed IDE acceptance now records `pointerSnap=true` without changing the generic renderer or wiring model.
+- The same IDE journey now exercises three-component horizontal distribution and records `distribution=true`; generic alignment and distribution remain data-driven controls.
 
 ## P2/P3 project recovery and release integration (2026-12-18)
 
