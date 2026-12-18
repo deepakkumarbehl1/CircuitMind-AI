@@ -9,15 +9,23 @@ async function main(){
  const url=process.env.CIRCUITMIND_URL||'http://127.0.0.1:4178/'
  const handler=createServer('').listeners('request')[0]
  try{
-  for(const scenario of ['normal','optional unavailable','optional timeout','invalid saved workspace','saved electrical evidence','safety inspector and BOM','divider approval and undo']){
+  for(const scenario of ['normal','optional unavailable','optional timeout','invalid saved workspace','legacy cmStudy migration','saved electrical evidence','safety inspector and BOM','divider approval and undo']){
    if(process.env.CIRCUITMIND_STARTUP_SCENARIO&&scenario!==process.env.CIRCUITMIND_STARTUP_SCENARIO)continue
    const page=await browser.newPage()
    page.setDefaultTimeout(7000)
    const errors=[]
    page.on('pageerror',error=>errors.push(error.stack||error.message))
    page.on('console',message=>{if(message.type()==='error'&&message.text().includes('startup failed'))errors.push(message.text())})
+   await page.addInitScript(()=>{
+    if(sessionStorage.getItem('__cmStartupScenarioClean'))return
+    for(const key of ['cmWorkspace','cmStudy','cmWorkspaceSnapshots','cmParts','cmCanvasSnap'])localStorage.removeItem(key)
+    sessionStorage.setItem('__cmStartupScenarioClean','1')
+   })
    if(scenario==='invalid saved workspace'){
     await page.addInitScript(()=>localStorage.setItem('cmWorkspace','{"projects":[]}'))
+   }
+   if(scenario==='legacy cmStudy migration'){
+    await page.addInitScript(data=>localStorage.setItem('cmStudy',data),JSON.stringify({limit:500,budget:1000,loads:[{name:'Legacy ultrasonic',count:1,ma:15,volts:5,pin:4}]}))
    }
    if(scenario==='saved electrical evidence'){
     const workspace=initialWorkspace()
@@ -92,6 +100,7 @@ async function main(){
    if(scenario==='divider approval and undo'){
     const pick=(id,i,pad)=>page.locator('#'+id).selectOption(JSON.stringify({i,pad}))
     const stored=()=>page.evaluate(()=>JSON.parse(localStorage.cmWorkspace).projects[0].circuits[0])
+     await page.getByRole('button',{name:'Architect',exact:true}).click()
     const original=await stored()
     await page.getByRole('button',{name:'Preview corrections'}).click()
     assert.equal(await page.locator('#corrections').evaluate(dialog=>dialog.open),true,errors.join('\n'))
@@ -135,6 +144,11 @@ async function main(){
     assert.match(await page.locator('#startupStatus').innerText(),/will not overwrite/)
     assert.equal(await page.evaluate(()=>localStorage.cmWorkspace),'{"projects":[]}')
    }
+   if(scenario==='legacy cmStudy migration'){
+    assert.match(await page.locator('#projectPick option').first().innerText(),/V4 rover/)
+    assert.match(await page.locator('#list').innerText(),/Legacy ultrasonic/)
+    assert.ok(await page.evaluate(()=>Boolean(localStorage.cmWorkspace)),'legacy data must be promoted to the current workspace serializer')
+   }
    if(scenario==='saved electrical evidence'){
     await page.getByText('Validation findings (1)',{exact:true}).waitFor()
     await page.getByText('Supporting components (1)',{exact:true}).waitFor()
@@ -143,6 +157,10 @@ async function main(){
    }
    if(scenario==='safety inspector and BOM'){
     assert.match(await page.locator('#missingBom').innerText(),/battery-protection/)
+     // Select the battery fixture before editing its electrical operating
+     // condition; the inspector is intentionally component-scoped.
+     await page.getByRole('button',{name:'Architect',exact:true}).click()
+     await page.locator('#pick').selectOption({label:'Battery fixture #1'})
     await page.getByText('Component ratings and operating conditions',{exact:true}).click()
     await page.getByLabel('External protection in this circuit').selectOption('present')
     await page.getByRole('button',{name:'Save electrical inputs'}).click()

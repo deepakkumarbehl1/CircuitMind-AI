@@ -517,7 +517,10 @@ function renderStressInspector(load){
    load.supportingRole=value(role)?{kind:value(role).toLowerCase(),rating:value(roleValue),
     source:value(roleSource),pins:[first.value,second.value]}:undefined
    if(mapped.length)load.supportingRequirements=mapped
-   edit()
+    // Reassess the complete circuit and persist the electrical profile after
+    // an inspector submission.  Calling only edit() refreshed the form but
+    // left CircuitGuard findings and cmWorkspace stale until the next reload.
+    draw();edit()
   }
  }
  kind.onchange=drawForm
