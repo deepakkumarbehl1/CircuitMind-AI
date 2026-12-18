@@ -20,6 +20,8 @@ function load(file, variable) {
   return Array.isArray(context.value) ? context.value : []
 }
 const records = []
+let electricalProfiles = {}
+try { electricalProfiles = require(path.join(root, 'electrical-profiles.js')) } catch {}
 const sourceReport = []
 for (const [file, variable, label] of sources) {
   if (!fs.existsSync(path.join(root, file))) { sourceReport.push({ file, label, available: false, definitions: 0 }); continue }
@@ -54,7 +56,7 @@ const report = {
   validPhysicalGraphics: records.filter(validGraphics).length,
   validTerminalMappings: records.filter(validTerminals).length,
   placementEligibleDefinitions: records.filter(r => validTerminals(r) && validGraphics(r)).length,
-  electricallyDocumentedDefinitions: 0,
+  electricallyDocumentedDefinitions: new Set(records.map(r => key(r)).filter(id => electricalProfiles[id])).size,
   uniqueComponentVariants: variants.size,
   duplicateRecords: records.length - variants.size,
   duplicateKeys: [...duplicateGroups].filter(([, count]) => count > 1).map(([id, count]) => ({ id, count })),
