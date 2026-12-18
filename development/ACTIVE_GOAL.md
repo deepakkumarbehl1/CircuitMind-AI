@@ -18,6 +18,15 @@ placement bottlenecks are recorded in `PERFORMANCE_ACCEPTANCE.md` and the
 claimed in this checkpoint; scale fixtures and long-session memory work remain
 separate P2/P3 checklist items.
 
+## Canvas editing acceptance checkpoint (2026-12-19)
+
+The shared IDE journey now verifies shift-click multi-selection, independent
+group duplication, duplicate undo, lock-protected movement and snap state
+toggle/persistence through the generic renderer. A harness attempt to prove
+group movement did not produce a genuine movement delta and was removed rather
+than claimed; alignment/distribution and touch-specific movement remain marked
+partial in the phased checklist.
+
 ## Final firmware compiler acceptance boundary (2026-12-16)
 
 Repository-side compiler performance work is complete: deadlines are bounded/configurable to 15 minutes, progress and cancellation are exposed, outcomes are classified, selective acceptance is supported and only successful exact cache identities are reused. Focused verification is recorded in the competition pack. The only remaining manual step is external repair of the already-observed ESP32/RP native sysroot headers followed by the selective command in `development/FIRMWARE_TOOLCHAIN_MATRIX.md`; no package reinstall, network retry or physical hardware verification is requested.

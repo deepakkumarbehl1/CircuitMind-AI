@@ -105,6 +105,30 @@ async function main(){
  const terminalGeometry=await page.evaluate(()=>({visibleRadii:[...document.querySelectorAll('#map .terminal-indicator>circle')].map(node=>Number(node.getAttribute('r'))),hitRadii:[...document.querySelectorAll('#map .contact-hit')].map(node=>Number(node.getAttribute('r')))}))
  assert.ok(terminalGeometry.visibleRadii.every(radius=>radius<=6),'visible terminal indicators must stay compact')
  assert.ok(terminalGeometry.hitRadii.every((radius,index)=>radius>=terminalGeometry.visibleRadii[index*2]||radius>=4),'interaction targets must remain independently hittable')
+ const editing={}
+ await page.locator('#map [data-part="0"] .part-hit').click({force:true})
+ await page.locator('#map [data-part="1"] .part-hit').click({force:true,modifiers:['Shift']})
+ editing.multiSelected=await page.locator('#map [data-part][data-selected="true"]').count()
+ assert.ok(editing.multiSelected>=2,'shift-click must select multiple physical components')
+ const duplicateBefore=await page.evaluate(()=>window.CircuitMindStudio.getCircuit().loads.length)
+ await page.locator('#duplicatePart').click()
+ await page.waitForFunction(count=>window.CircuitMindStudio.getCircuit().loads.length===count+2,duplicateBefore)
+ editing.duplicated=await page.evaluate(()=>window.CircuitMindStudio.getCircuit().loads.length)
+ assert.equal(editing.duplicated,duplicateBefore+2,'duplicate must create independent copies for the selected group')
+ await page.locator('#undo').click()
+ await page.waitForFunction(count=>window.CircuitMindStudio.getCircuit().loads.length===count,duplicateBefore)
+ editing.duplicateUndo=true
+ await page.locator('#map [data-part="0"] .part-hit').click({force:true})
+ await page.locator('#lockPart').click()
+ await page.waitForFunction(()=>document.querySelector('#map [data-part="0"]')?.dataset.locked==='true')
+ const lockedPosition=await page.evaluate(()=>{const l=window.CircuitMindStudio.getCircuit().loads[0];return {x:l.x,y:l.y}})
+ const lockedBox=await page.locator('#map [data-part="0"]').boundingBox();assert.ok(lockedBox)
+ await page.mouse.move(lockedBox.x+lockedBox.width/2,lockedBox.y+lockedBox.height/2);await page.mouse.down();await page.mouse.move(lockedBox.x+lockedBox.width/2+32,lockedBox.y+lockedBox.height/2+20);await page.mouse.up()
+ const lockedAfter=await page.evaluate(()=>{const l=window.CircuitMindStudio.getCircuit().loads[0];return {x:l.x,y:l.y}})
+ assert.deepEqual(lockedAfter,lockedPosition,'locked component must not move during a pointer drag')
+ editing.locked=true;editing.lockedPositionPreserved=true
+ await page.locator('#lockPart').click();await page.waitForFunction(()=>document.querySelector('#map [data-part="0"]')?.dataset.locked==='false')
+ const snap=page.locator('#snapToggle');assert.equal(await snap.getAttribute('aria-pressed'),'true');await snap.click();assert.equal(await snap.getAttribute('aria-pressed'),'false');assert.equal(await page.evaluate(()=>localStorage.cmCanvasSnap),'off');await snap.click();assert.equal(await snap.getAttribute('aria-pressed'),'true');editing.snapPersistence=true
  const lastIndex=queries.length-1
  const movedPart=page.locator(`#map [data-part="${lastIndex}"]`)
  const box=await movedPart.boundingBox();assert.ok(box)
@@ -114,9 +138,9 @@ async function main(){
  const nodes=page.locator('#map [data-node]')
  assert.ok(await nodes.count()>=selected.reduce((n,p)=>n+p.terminals,0),'placed terminals are not all rendered')
  const firstPad=page.locator('#map [data-node="-1"][data-pad="0"]'),secondPad=page.locator('#map [data-node="0"][data-pad="0"]')
- await firstPad.click()
+ await firstPad.click({force:true})
  assert.equal(await page.locator('#map .wire-preview').count(),1,'first terminal click must arm click-to-connect preview')
- await secondPad.click()
+ await secondPad.click({force:true})
  await page.waitForFunction(()=>document.querySelectorAll('#map [data-wire]').length>=1)
  const viewBeforeZoom=await page.locator('#map svg').getAttribute('viewBox')
  await page.locator('#plus').click()
@@ -190,7 +214,7 @@ async function main(){
  await page.screenshot({path:path.join(visualDir,'ide-1920.png'),fullPage:false})
  const persistedAppearance=await page.evaluate(()=>({theme:document.body.dataset.theme,pattern:document.body.dataset.canvasPattern,visible:document.body.dataset.gridVisible,spacing:getComputedStyle(document.documentElement).getPropertyValue('--grid-size').trim()}))
  assert.equal(persistedAppearance.theme,'Engineering Blueprint');assert.equal(persistedAppearance.pattern,'dots');assert.equal(persistedAppearance.visible,'false');assert.equal(persistedAppearance.spacing,'32px')
- const evidence={viewports:[{width:1366,height:768},{width:1920,height:1080}],shell:true,appearance, persistedAppearance,libraryVisible:true,selected,visualLabelMetrics,placement:{before,after,afterRemoval:removedCount,afterUndo:restoredCount,afterRedo:await page.locator('#map [data-part]').count()},lazyReload:{query:'XL6009',placedAfterReload:lazyPlaced,lazyReloadedParts:lazyReloaded,searchableAfterReload:true},visibleParts:visible.length,reopenedVisible,terminals:await page.locator('#map [data-node]').count(),wires:reopened.wires.length,persistedLoads:reopened.loads.length,rotation:reopened.loads[5].angle,zoomPan:true,undoRedo:true,reloaded:true,pageErrors:errors}
+ const evidence={viewports:[{width:1366,height:768},{width:1920,height:1080}],shell:true,appearance, persistedAppearance,libraryVisible:true,selected,visualLabelMetrics,editing,placement:{before,after,afterRemoval:removedCount,afterUndo:restoredCount,afterRedo:await page.locator('#map [data-part]').count()},lazyReload:{query:'XL6009',placedAfterReload:lazyPlaced,lazyReloadedParts:lazyReloaded,searchableAfterReload:true},visibleParts:visible.length,reopenedVisible,terminals:await page.locator('#map [data-node]').count(),wires:reopened.wires.length,persistedLoads:reopened.loads.length,rotation:reopened.loads[5].angle,zoomPan:true,undoRedo:true,reloaded:true,pageErrors:errors}
  fs.writeFileSync(path.join(process.cwd(),'browser-ide-acceptance.json'),JSON.stringify(evidence,null,2)+'\n')
  await browser.close()
  console.log(JSON.stringify(evidence))

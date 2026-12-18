@@ -41,6 +41,14 @@ The registry-wide follow-up `tools/browser-registry-smoke.cjs` uses the same rea
 
 The generic canvas interaction pass is recorded in `browser-ide-acceptance.json` and acceptance gate `APP-CANVAS-INTERACTION`. `art.js` separates compact visible terminal indicators from transparent larger contact targets; `canvas.js` uses zoom/density-aware collision-free label planning, separate wire hit paths, snapped drag previews and a wiring crosshair, plus cursor-centred zoom, selection/reset controls, bounded pan and synchronized counts. Handler-routed Chromium exercised data-selected resistor, capacitor, HC-SR04, XL6009, battery, DRV8833 and ESP32-S3 variants at 1366×768 and 1920×1080: nine visible parts, 82 terminals, one wire, zero label collisions, movement, rotation, removal, undo/redo and reload persistence passed with zero page errors. Build opens the construction canvas while power analysis stays contextual. Direct localhost socket navigation remains separately blocked and is not claimed as passed.
 
+The follow-up canvas-editing acceptance extends that evidence without changing
+the renderer contract: shift-click selected two physical parts, Duplicate made
+independent copies and Undo restored the original count, Lock preserved a
+component's position during a real pointer drag, and Snap toggled/persisted.
+The harness deliberately does not claim group movement because its attempted
+screen drag did not yield a genuine position delta; alignment/distribution and
+touch-specific movement remain partial in the P2/P3 checklist.
+
 ## User-facing release acceptance checkpoint (2026-12-15)
 
 The latest reconstructed frontend is served by the intended `CircuitMind-AI/server.js`. The release harness corrected two user-facing integration defects: inactive workspace views no longer stretch the grid, and the Simulate instrument drawer/status bar occupy explicit rows instead of pushing active content below the viewport. Build now routes to the Power workspace, and repeated placement keeps the searchable library open.

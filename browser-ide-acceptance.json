@@ -109,6 +109,14 @@
     "artworkDetails": [],
     "terminalDetails": []
   },
+  "editing": {
+    "multiSelected": 2,
+    "duplicated": 10,
+    "duplicateUndo": true,
+    "locked": true,
+    "lockedPositionPreserved": true,
+    "snapPersistence": true
+  },
   "placement": {
     "before": 1,
     "after": 9,
