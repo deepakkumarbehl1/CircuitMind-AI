@@ -5,6 +5,12 @@ if($('map')){$('map').tabIndex=0;$('map').setAttribute('role','application');$('
 let snapEnabled=true
 try{snapEnabled=localStorage.cmCanvasSnap!=='off'}catch{}
 const snapWorld=value=>snapEnabled?Math.round(value/16)*16:value
+const boundedWorld=(requested,min,max)=>{
+ if(!snapEnabled)return Math.max(min,Math.min(max,requested))
+ const lower=Math.ceil(min/16)*16,upper=Math.floor(max/16)*16
+ if(lower>upper)return snapWorld((min+max)/2)
+ return Math.max(lower,Math.min(upper,snapWorld(requested)))
+}
 const norm=s=>s.toLowerCase().replace(/[^a-z0-9]/g,'')
 const symbols=[]
 function indexLibrary(rows,origin){
@@ -436,8 +442,8 @@ map.onpointermove=e=>{
   // Keep dragged artwork and its documented terminals inside the current
   // world viewport. This prevents a valid component from becoming visually
   // unreachable after a large pointer move, while preserving its geometry.
-  const margin=16, maxX=view.x+view.w-g.origin.w-margin, maxY=view.y+view.h-g.origin.h-margin
-  const x=Math.max(view.x+margin,Math.min(maxX,requestedX)),y=Math.max(view.y+margin,Math.min(maxY,requestedY))
+  const margin=16,minX=view.x+margin,minY=view.y+margin,maxX=view.x+view.w-g.origin.w-margin,maxY=view.y+view.h-g.origin.h-margin
+  const x=boundedWorld(requestedX,minX,maxX),y=boundedWorld(requestedY,minY,maxY)
   const movedProfile=Parts.model(g.i<0?d:d.loads[g.i],g.i<0),movedAngle=g.i<0?(d.angle||0):(d.loads[g.i].angle||0)
   if(placementAvailable(movedProfile,x,y,movedAngle,g.i)){
    if(g.i<0)Object.assign(d,{boardX:x,boardY:y})

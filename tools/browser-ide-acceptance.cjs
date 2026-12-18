@@ -144,7 +144,22 @@ async function main(){
  const lastIndex=queries.length-1
  const movedPart=page.locator(`#map [data-part="${lastIndex}"]`)
  const box=await movedPart.boundingBox();assert.ok(box)
- await page.mouse.move(box.x+box.width/2,box.y+box.height/2);await page.mouse.down();await page.mouse.move(box.x+box.width/2+180,box.y+box.height/2+40);await page.mouse.up()
+  const snapBefore=await page.evaluate(index=>{const load=window.CircuitMindStudio.getCircuit().loads[index];return {x:load.x,y:load.y}},lastIndex)
+  const snapTarget=await page.evaluate(()=>{
+   const rect=document.getElementById('map').getBoundingClientRect()
+   for(let y=rect.top+18;y<rect.bottom-18;y+=18)for(let x=rect.left+18;x<rect.right-18;x+=18){
+    const target=document.elementFromPoint(x,y)
+    if(target?.closest('#map')&&!target.closest('[data-part],[data-node],[data-wire]'))return {x,y}
+   }
+   return null
+  })
+  assert.ok(snapTarget,'a free canvas location is required for pointer snap acceptance')
+  await page.mouse.move(box.x+box.width/2,box.y+box.height/2);await page.mouse.down();await page.mouse.move(snapTarget.x,snapTarget.y);await page.mouse.up()
+  const snapAfter=await page.evaluate(index=>{const load=window.CircuitMindStudio.getCircuit().loads[index];return {x:load.x,y:load.y}},lastIndex)
+  assert.notDeepEqual(snapAfter,snapBefore,'pointer movement must update the component position')
+  assert.equal(Math.round(snapAfter.x/16)*16,snapAfter.x,'pointer movement must land on the 16-unit snap grid')
+  assert.equal(Math.round(snapAfter.y/16)*16,snapAfter.y,'pointer movement must land on the 16-unit snap grid')
+  editing.pointerSnap=true
  await page.locator('#pick').selectOption('5')
  await page.locator('#rotatePart').click()
  const nodes=page.locator('#map [data-node]')

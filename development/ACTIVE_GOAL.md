@@ -196,6 +196,7 @@ The previous Mentor, workspace, simulation, firmware, registry and electrical ch
 - The startup harness now isolates each scenario once per page session (without clearing state on reload), selects the intended component before editing, and covers normal startup, optional dependency 404/timeout degradation, malformed workspace recovery, legacy `cmStudy` migration, saved electrical evidence, safety/BOM persistence and divider correction/undo.
 - Full Chromium startup smoke passed all eight scenarios; `node --test` passed 298/298 and `node tools/verify-acceptance-gates.cjs` validated 31 gates.
 - The same checkpoint also makes `fit()` include documented terminal coordinates and interaction margins, so the mobile touch journey exposes two terminals and successfully wires them instead of clipping the first component’s pads.
+- The bounded-grid follow-up keeps viewport clamping on the 16-unit grid; handler-routed IDE acceptance now records `pointerSnap=true` without changing the generic renderer or wiring model.
 
 ## P2/P3 project recovery and release integration (2026-12-18)
 
