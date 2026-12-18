@@ -157,6 +157,12 @@ async function main(){
  assert.equal(await page.locator('#map .wire-preview').count(),1,'first terminal click must arm click-to-connect preview')
  await secondPad.click({force:true})
  await page.waitForFunction(()=>document.querySelectorAll('#map [data-wire]').length>=1)
+ await page.locator('#map [data-wire]').first().click({force:true,modifiers:['Shift']})
+ assert.equal(await page.locator('#map [data-wire][data-selected="true"]').count(),1,'shift-click must highlight the selected net')
+ assert.match(await page.locator('#hint').innerText(),/Net highlighted/)
+ await page.locator('#map').focus();await page.keyboard.press('Escape')
+ assert.equal(await page.locator('#map [data-wire][data-selected="true"]').count(),0,'Escape must clear net highlighting')
+ editing.netHighlight=true
  const viewBeforeZoom=await page.locator('#map svg').getAttribute('viewBox')
  await page.locator('#plus').click()
  const viewAfterZoom=await page.locator('#map svg').getAttribute('viewBox')

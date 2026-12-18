@@ -80,6 +80,15 @@ The complete handler-routed run passed with zero page errors and zero failed
 requests. This closes the guidance acceptance item without changing the
 workspace layout or the independent Mentor/Advisor contracts.
 
+## Net highlighting acceptance checkpoint (2026-12-19)
+
+The generic canvas now supports explicit net focus through the Highlight net
+toolbar action and shift-clicking a wire. The handler-routed IDE journey
+verified the selected wire state and Escape clearing while preserving the
+physical netlist, save/reload, wiring, lazy-library and editing checks. Wires
+still connect only at documented terminals; dense junction, touch movement and
+crossing-specific acceptance remain partial rather than being claimed complete.
+
 ## Coordinated integration boundary (2026-12-19)
 
 `P2_P3_COORDINATED_INTEGRATION.md` now records the active main contracts,

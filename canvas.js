@@ -1,5 +1,5 @@
 // One canvas for documented boards, imported symbols and legacy projects.
-let gesture=null,selectedPad=null,previewPoint=null,selectionBox=null
+let gesture=null,selectedPad=null,previewPoint=null,selectionBox=null,selectedWire=null
 const selectedParts=new Set()
 if($('map')){$('map').tabIndex=0;$('map').setAttribute('role','application');$('map').setAttribute('aria-label','Circuit canvas. Use arrow keys to nudge selected components.')}
 let snapEnabled=true
@@ -210,6 +210,9 @@ function labelPlan(p,zoomScale,connections,componentIndex){
 }
 function renderCanvas(){
  const all=layout(),b=all[0].p,connections=Parts.edges(d)
+ if(selectedWire!==null&&!connections[selectedWire])selectedWire=null
+ const highlighted=selectedWire===null?new Set():wireNet(selectedWire,connections),junctions=new Map()
+ connections.forEach(pair=>pair.forEach(node=>{const id=keyForNode(node);junctions.set(id,(junctions.get(id)||0)+1)}))
  if($('undo'))$('undo').disabled=!past.length;if($('redo'))$('redo').disabled=!future.length
  if($('detach'))$('detach').disabled=!connections.some(pair=>pair.some(n=>n.i===idx))
  if($('rotatePart'))$('rotatePart').disabled=!d.loads[idx]
@@ -250,12 +253,14 @@ function renderCanvas(){
   const h=Parts.ref(d,a).pad,t=Parts.ref(d,z).pad
   const color=({ground:'#a3b6ce',power:'#ff6c78'})[h.kind]||(t.label==='SCL'?'#fac85d':'#53e5c1')
   const path='M'+from.x+' '+from.y+' C'+(from.x+75)+' '+from.y+' '+(to.x-75)+' '+to.y+' '+to.x+' '+to.y
-  wires+='<g data-wire="'+i+'"><title>'+HardwareArt.esc(h.id+' '+h.label+' → '+t.label)+' · Disconnect</title><path class="wire-hit" d="'+path+'" stroke="transparent" stroke-width="14" fill="none"/><path class="wire-visible" d="'+path+'" stroke="'+color+'" stroke-width="2.5" fill="none"/></g>'
+  wires+='<g data-wire="'+i+'" data-selected="'+(highlighted.has(i)?'true':'false')+'" tabindex="0" role="button" aria-label="Wire '+HardwareArt.esc(h.id+' '+h.label+' to '+t.label)+'. Shift-click to highlight this net."><title>'+HardwareArt.esc(h.id+' '+h.label+' → '+t.label)+' · Click to disconnect · Shift-click to highlight net</title><path class="wire-hit" d="'+path+'" stroke="transparent" stroke-width="14" fill="none"/><path class="wire-visible'+(highlighted.has(i)?' wire-selected':'')+'" d="'+path+'" stroke="'+color+'" stroke-width="2.5" fill="none"/></g>'
  })
+ let junctionMarkup=''
+ for(const [id,count] of junctions){if(count<2)continue;const point=spots.get(id);if(!point)continue;junctionMarkup+='<circle class="junction-indicator" data-junction="'+id+'" cx="'+point.x+'" cy="'+point.y+'" r="5"><title>Connected junction · '+count+' wires</title></circle>'}
  const startNode=selectedPad||gesture?.node,start=startNode&&spots.get(key(startNode)),end=previewPoint
  const preview=start&&end?'<path id="ghost" class="wire-preview" d="M'+start.x+' '+start.y+' C'+(start.x+45)+' '+start.y+' '+(end.x-45)+' '+end.y+' '+end.x+' '+end.y+'" fill="none"/>'+('<g class="wire-crosshair"><path d="M'+(end.x-9)+' '+end.y+'H'+(end.x+9)+'M'+end.x+' '+(end.y-9)+'V'+(end.y+9)+'"/></g>'):'<path id="ghost" class="wire-preview" fill="none"/>'
  const selection=selectionBox?'<rect class="selection-box" x="'+Math.min(selectionBox.x,selectionBox.x2)+'" y="'+Math.min(selectionBox.y,selectionBox.y2)+'" width="'+Math.abs(selectionBox.x2-selectionBox.x)+'" height="'+Math.abs(selectionBox.y2-selectionBox.y)+'" fill="rgba(119,230,210,.12)" stroke="#77e6d2" stroke-dasharray="6 4" pointer-events="none"/>':''
- map.innerHTML='<svg viewBox="'+[view.x,view.y,view.w,view.h].join(' ')+'" font-family="monospace">'+HardwareArt.defs+bodies+wires+contacts+preview+selection+'</svg>'
+ map.innerHTML='<svg viewBox="'+[view.x,view.y,view.w,view.h].join(' ')+'" font-family="monospace">'+HardwareArt.defs+bodies+wires+junctionMarkup+contacts+preview+selection+'</svg>'
 }
 function padNode(t){
  if(!t?.matches('[data-node]'))return null
@@ -275,6 +280,17 @@ function terminalWorld(n){
 function describe(n){
  const r=Parts.ref(d,n)
  return r.item.name+' · '+r.pad.id+' · '+r.pad.label+' · '+(r.pad.detail||r.pad.kind)
+}
+function keyForNode(n){return n.i+':'+n.pad}
+function wireNet(seed,connections){
+ const result=new Set(),queue=[seed],byEndpoint=new Map()
+ connections.forEach((pair,index)=>pair.forEach(node=>{const id=keyForNode(node),list=byEndpoint.get(id)||[];list.push(index);byEndpoint.set(id,list)}))
+ while(queue.length){const index=queue.pop();if(result.has(index)||!connections[index])continue;result.add(index);for(const node of connections[index])for(const other of byEndpoint.get(keyForNode(node))||[])if(!result.has(other))queue.push(other)}
+ return result
+}
+function disconnectWire(index){
+ const pair=Parts.edges(d)[index];if(!pair)return
+ const state=snapshot();Parts.connect(d,...pair,true);selectedWire=null;remember(state);edit();$('hint').textContent='Wire disconnected. Shift-click another wire to highlight its net.'
 }
 function selectedLayout(){return layout().filter(o=>selectedParts.has(o.i))}
 function groupPlacementAvailable(group,positions){
@@ -347,12 +363,14 @@ function wire(first,last){
  }catch(e){renderCanvas();$('hint').textContent=e.message}
 }
 map.onkeydown=e=>{
+ const wireNode=e.target.closest?.('[data-wire]')
+ if(wireNode&&['Delete','Backspace'].includes(e.key)){e.preventDefault();disconnectWire(Number(wireNode.dataset.wire));return}
  if(['Enter',' '].includes(e.key)&&padNode(e.target)){
   e.preventDefault();const t=e.target,sel='[data-node="'+t.dataset.node+'"][data-pad="'+t.dataset.pad+'"]'
   wire(selectedPad,padNode(t));map.querySelector(sel)?.focus()
  }
 }
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&selectedPad){selectedPad=null;renderCanvas()}})
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(selectedPad){selectedPad=null;renderCanvas()}if(selectedWire!==null){selectedWire=null;renderCanvas()}}})
 map.onmouseover=map.onfocusin=e=>{
  const n=padNode(e.target)
  if(n&&!selectedPad)$('hint').textContent=describe(n)
@@ -363,9 +381,11 @@ map.onpointerdown=e=>{
  const screenElements=document.elementsFromPoint(e.clientX,e.clientY)
  const wire=t?.closest?.('[data-wire]')||screenElements.map(el=>el.closest?.('[data-wire]')).find(Boolean)
  if(wire){
-  const pair=Parts.edges(d)[Number(wire.dataset.wire)]
-  remember();Parts.connect(d,...pair,true);edit();return
+  const wireIndex=Number(wire.dataset.wire)
+  if(e.shiftKey||e.altKey){selectedWire=wireIndex;selectedPad=null;renderCanvas();$('hint').textContent='Net highlighted. Click a wire to disconnect it, or press Escape to clear.';return}
+  disconnectWire(wireIndex);return
  }
+ if(selectedWire!==null){selectedWire=null;renderCanvas()}
  const part=t?.closest?.('[data-part]')||screenElements.map(el=>el.closest?.('[data-part]')).find(Boolean)
  if(!node&&selectedPad){selectedPad=null;renderCanvas()}
  if(e.shiftKey&&!node&&!part){map.setPointerCapture(e.pointerId);selectionBox={x:p.x,y:p.y,x2:p.x,y2:p.y};gesture={id:e.pointerId,p,selecting:true};renderCanvas();return}
@@ -453,6 +473,12 @@ if($('alignLeft'))$('alignLeft').onclick=()=>alignSelection('left')
 if($('alignTop'))$('alignTop').onclick=()=>alignSelection('top')
 if($('distributeX'))$('distributeX').onclick=()=>distributeSelection('x')
 if($('distributeY'))$('distributeY').onclick=()=>distributeSelection('y')
+if($('highlightNet'))$('highlightNet').onclick=()=>{
+ const connections=Parts.edges(d),candidate=selectedWire!==null?selectedWire:connections.findIndex(pair=>pair.some(node=>node.i===idx))
+ if(candidate<0){$('hint').textContent='Select or create a wire before highlighting its net.';return}
+ selectedWire=candidate;renderCanvas();$('hint').textContent='Net highlighted. Shift-click a wire to change the highlighted net.'
+}
+if($('clearNetHighlight'))$('clearNetHighlight').onclick=()=>{selectedWire=null;renderCanvas();$('hint').textContent='Net highlight cleared.'}
 document.addEventListener('keydown',e=>{if($('Studio').hidden||e.target.matches('input,select,textarea')||!(e.ctrlKey||e.metaKey))return;const key=e.key.toLowerCase();if(key==='d'){e.preventDefault();duplicateSelection()}else if(key==='l'){e.preventDefault();toggleLock()}})
 map.addEventListener('keydown',e=>{if($('Studio').hidden||e.target.matches('input,select,textarea'))return;const delta={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];if(!delta)return;e.preventDefault();nudgeSelection(...delta)})
 if($('boardMenu'))$('boardMenu').onchange=e=>{

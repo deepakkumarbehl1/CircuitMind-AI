@@ -6,5 +6,6 @@ The central cross-thread map is [`../EVIDENCE_INDEX.md`](../EVIDENCE_INDEX.md). 
 
 - [2026-12-15 evidence-only Goal](2026-12-15-goal-evidence.md)
 - [2026-12-19 workspace guidance acceptance](2026-12-19-workspace-guidance-acceptance.md)
+- [2026-12-19 net highlighting acceptance](2026-12-19-net-highlighting-acceptance.md)
 
 For complete Git history, use the repository itself with the command recorded in each session record. Parallel sessions must append their own records when their session metadata becomes available.

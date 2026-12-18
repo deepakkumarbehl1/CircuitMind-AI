@@ -75,6 +75,14 @@ contracts and checkpoints, names the regression/browser evidence commands and
 requires an owning-session checkpoint plus diff review before any separate
 component/electrical/firmware worktree is merged.
 
+The canvas editing acceptance now includes generic net highlighting: the
+toolbar and shift-click focus a connected wire net, Escape clears the focus,
+and ordinary click-to-disconnect remains explicit. `tools/browser-ide-acceptance.cjs`
+verified this together with 9 placed parts, 84 terminals, 2 wires, save/reload,
+undo/redo and lazy XL6009 search/place/reload with zero page errors. Junction
+density, touch-specific movement and crossing-specific editing remain explicit
+partial limitations.
+
 ## User-facing release acceptance checkpoint (2026-12-15)
 
 The latest reconstructed frontend is served by the intended `CircuitMind-AI/server.js`. The release harness corrected two user-facing integration defects: inactive workspace views no longer stretch the grid, and the Simulate instrument drawer/status bar occupy explicit rows instead of pushing active content below the viewport. Build now routes to the Power workspace, and repeated placement keeps the searchable library open.
