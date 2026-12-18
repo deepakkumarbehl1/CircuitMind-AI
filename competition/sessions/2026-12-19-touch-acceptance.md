@@ -5,12 +5,12 @@
 - Command: `node tools/browser-touch-acceptance.cjs`
 - Transport: handler-routed Chromium mobile context (`390×844`, touch
   enabled), with CDP touch events against the production canvas.
-- Result: `touchPan=true`, 3 physical parts placed, 0 page errors.
+- Result: `touchPan=true`, 3 physical parts placed, `touchTerminalsExposed=2`,
+  `touchWiring=true`, 1 wire and 0 page errors after terminal-aware canvas
+  framing in checkpoint `35725f0`.
 
 ## Limitation
 
-The mobile layout exposes only one documented terminal above the stacked card
-surface after the canvas is brought into view (`touchTerminalsExposed=1`). A
-two-terminal touch wire therefore remains blocked by the current narrow-layout
-surface, not silently marked as passed. Desktop click/drag wiring remains
-verified by the IDE acceptance.
+Touch-specific multi-component movement and crossing-specific editing remain
+separate canvas acceptance items. Desktop click/drag wiring remains verified by
+the IDE acceptance.

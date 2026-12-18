@@ -195,6 +195,7 @@ The previous Mentor, workspace, simulation, firmware, registry and electrical ch
 - Checkpoint `35725f0` closes a real startup acceptance defect: electrical inspector submissions previously refreshed the form only, leaving CircuitGuard findings and `cmWorkspace` stale until reload. Submissions now reassess the complete circuit, persist the updated profile and then refresh the inspector.
 - The startup harness now isolates each scenario once per page session (without clearing state on reload), selects the intended component before editing, and covers normal startup, optional dependency 404/timeout degradation, malformed workspace recovery, legacy `cmStudy` migration, saved electrical evidence, safety/BOM persistence and divider correction/undo.
 - Full Chromium startup smoke passed all eight scenarios; `node --test` passed 298/298 and `node tools/verify-acceptance-gates.cjs` validated 31 gates.
+- The same checkpoint also makes `fit()` include documented terminal coordinates and interaction margins, so the mobile touch journey exposes two terminals and successfully wires them instead of clipping the first component’s pads.
 
 ## P2/P3 project recovery and release integration (2026-12-18)
 

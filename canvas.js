@@ -167,8 +167,20 @@ function transformPart(origin,p,angle=0){
 }
 
 function fit(items=layout()){
- const all=items.length?items:layout(),x=Math.min(...all.map(o=>o.left))-45,y=Math.min(...all.map(o=>o.top))-36
- const w=Math.max(...all.map(o=>o.left+o.w))-x+48,h=Math.max(...all.map(o=>o.top+o.h))-y+42
+ const all=items.length?items:layout(),bounds=[]
+ for(const o of all){
+  bounds.push({left:o.left,top:o.top,right:o.left+o.w,bottom:o.top+o.h})
+  // Physical pads may legitimately extend beyond the artwork body (for
+  // example, through-hole headers and compact passives). Include their
+  // documented locations in the fit calculation so a responsive viewport
+  // never clips the actual interaction targets.
+  for(const pad of o.p.pads||[]){
+   const point=world(o,o.p,pad,o.angle),radius=16
+   bounds.push({left:point.x-radius,top:point.y-radius,right:point.x+radius,bottom:point.y+radius})
+  }
+ }
+ const x=Math.min(...bounds.map(o=>o.left))-45,y=Math.min(...bounds.map(o=>o.top))-36
+ const w=Math.max(...bounds.map(o=>o.right))-x+48,h=Math.max(...bounds.map(o=>o.bottom))-y+42
  const scale=Math.max(w/760,h/490,.68)
  Object.assign(view,{x:x-(760*scale-w)/2,y:y-(490*scale-h)/2,w:760*scale,h:490*scale})
  renderCanvas()
