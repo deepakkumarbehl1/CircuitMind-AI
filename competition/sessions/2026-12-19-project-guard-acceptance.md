@@ -18,10 +18,12 @@ save routine; and a genuine unsaved mutation triggers the browser's
   malformed-import rejection, local snapshot recovery, six workspaces,
   Mentor tabs and shared Architect → Build → Review → Simulate → Code →
   export → reload journey.
+- The recovery dialog exposed at least two entries and selected snapshot
+  option `1` before restoring the independent copy.
 - Page errors: 0; failed requests: 0.
 
 ## Boundaries
 
-Snapshot browsing across multiple historical entries and legacy-data switching
-remain partial checklist items. Browser acceptance uses the established
-handler-routed transport because direct localhost sockets remain blocked.
+Legacy-data switching remains a partial checklist item. Browser acceptance uses
+the established handler-routed transport because direct localhost sockets
+remain blocked.

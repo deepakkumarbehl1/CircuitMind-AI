@@ -96,7 +96,8 @@ bounded save boundary used before project, circuit, duplicate and import
 switches. A genuine browser `beforeunload` event is blocked while a mutation is
 unsaved and returns to clean state after restoration. Release acceptance passed
 this assertion alongside duplicate/import/recovery and the complete workspace
-journey. Historical snapshot browsing and legacy-data switching remain partial.
+journey. The recovery dialog now selects a historical snapshot entry before
+restoring; legacy-data switching remains partial.
 
 ## Touch acceptance checkpoint (2026-12-19)
 

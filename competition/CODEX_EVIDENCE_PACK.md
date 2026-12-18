@@ -87,7 +87,8 @@ Studio project safety now has the same evidence-backed boundary: the release
 browser mutates a project without saving, confirms `isDirty()` and a canceled
 `beforeunload`, then restores the value and verifies clean state. Project,
 circuit, duplicate and import switches use the bounded save routine, while
-multi-version snapshot browsing and legacy-data switching remain partial.
+The recovery dialog also selects a historical snapshot entry before restore;
+legacy-data switching remains partial.
 
 The mobile touch acceptance uses a real `hasTouch` Chromium context and CDP
 touch events. Canvas panning and physical placement pass at 390×844 with zero
