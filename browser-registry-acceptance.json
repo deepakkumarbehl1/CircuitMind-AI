@@ -61,13 +61,13 @@
   "startup": {
     "state": "ready",
     "splashHidden": true,
-    "physicalCount": 3182
+    "physicalCount": 8732
   },
   "registryIntegrity": {
-    "total": 3182,
-    "rendered": 3182,
-    "validTerminals": 3182,
-    "placementEligible": 3182
+    "total": 8732,
+    "rendered": 8732,
+    "validTerminals": 8732,
+    "placementEligible": 8732
   },
   "placed": 8,
   "visible": 9,
