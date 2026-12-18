@@ -66,6 +66,14 @@ The human-supplied UTF-16 report at `C:\Users\darsh\Desktop\firmware-final-accep
 
 The previous Mentor, workspace, simulation, firmware, registry and electrical checkpoints below remain historical evidence and are preserved.
 
+## P2/P3 project recovery and release integration (2026-12-18)
+
+- Added a local-first project-management path to the existing six-workspace shell. Users can duplicate the active project, import a bounded portable JSON file through the actual header control, and recover a prior local snapshot as an independent project copy.
+- Imports accept the existing portable `{project}` wrapper or a validated project object, enforce a 5 MiB limit, reject malformed circuit/link/port structures and preserve existing project state on failure. Autosave keeps a bounded eight-entry snapshot ring in `cmWorkspaceSnapshots`; snapshots are validated before restore.
+- Fixed the top-level dialog display rule so the project manager and recovery dialog remain operable after the IDE shell relocates other panels.
+- Handler-routed Chromium release acceptance exercised duplicate, file import and snapshot recovery in addition to the six workspaces, all five required viewport sizes, terminal interaction and Mentor tabs. No page errors or failed requests were recorded. Gate `APP-PROJECT-RECOVERY-LOCAL` is recorded in the canonical acceptance register.
+- Remaining P2/P3 gaps are explicitly not hidden: group/box selection and full multi-component alignment tools are still pending; cross-device project synchronization is intentionally out of scope; direct localhost browser sockets remain blocked; external source-backed library/electrical-profile work belongs to the parallel thread.
+
 ## Mentor integration checkpoint (2026-12-15)
 
 - Integrated the UI-independent Mentor engine from checkpoint `4d828ba` into the current application without replacing the six-workspace shell or shared UI files owned by the parallel redesign thread.

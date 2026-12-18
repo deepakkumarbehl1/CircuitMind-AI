@@ -35,4 +35,14 @@
 
 The browser command also runs the safety inspector and BOM fixture through Chrome using the local server handler when no `CIRCUITMIND_URL` override is provided.
 
+## P2/P3 project recovery gate (2026-12-18)
+
+`APP-PROJECT-RECOVERY-LOCAL` is verified through the release browser journey. The
+production header now supports independent project duplication, bounded JSON
+import and local snapshot recovery. Imports validate the project shape and a
+5 MiB limit before creating a new project; recovery never overwrites the active
+project. The browser run exercised all three controls and recorded zero page
+errors and failed requests. Local snapshots are deliberately browser-scoped;
+cross-device synchronization and merge conflict resolution are not claimed.
+
 The product requirement registry remains the source for approved requirements; `TASK_QUEUE.md` remains the ordered milestone source; evidence/test reports remain factual execution evidence; `DECISION_LOG.md` remains architectural decisions; competition records remain in `competition/`.

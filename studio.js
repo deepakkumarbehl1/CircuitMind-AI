@@ -63,24 +63,45 @@ if(!window.CircuitMindAcademy){const script=document.createElement('script');scr
 if(!window.CircuitMindMentorUI){const script=document.createElement('script');script.src='mentor-ui.js';document.head.append(script)}
 if(!window.CircuitMindHardwareAdvisor){const script=document.createElement('script');script.src='hardware-advisor.js';document.head.append(script)}
 if(!window.CircuitMindSimulation){const script=document.createElement('script');script.src='simulation.js';document.head.append(script)}
-let workspace=initialWorkspace(),storageOK=true
+const maxWorkspaceBytes=5*1024*1024,maxSnapshots=8
+const isValidWorkspace=value=>Boolean(value&&Array.isArray(value.projects)&&value.projects.length&&Number.isInteger(value.active)&&value.projects[value.active]&&value.projects.every(p=>p&&typeof p.name==='string'&&Array.isArray(p.circuits)&&p.circuits.length&&Number.isInteger(p.current)&&p.circuits[p.current]&&Array.isArray(p.links)&&p.circuits.every(c=>c&&typeof c.name==='string'&&Array.isArray(c.loads)&&Array.isArray(c.ports))))
+const isValidProject=value=>Boolean(value&&typeof value.name==='string'&&Array.isArray(value.circuits)&&value.circuits.length&&Array.isArray(value.links)&&value.circuits.every(c=>c&&typeof c.name==='string'&&Array.isArray(c.loads)&&Array.isArray(c.ports)))
+let workspace=initialWorkspace(),storageOK=true,lastPersistedWorkspace=null
 try{
  if(localStorage.cmWorkspace){
   const restored=decodeWorkspace(localStorage.cmWorkspace)
-  if(!Array.isArray(restored?.projects)||!restored.projects.length||!restored.projects[restored.active]||
-     !restored.projects.every(p=>Array.isArray(p.circuits)&&p.circuits[p.current]&&Array.isArray(p.links)&&
-      p.circuits.every(c=>c&&Array.isArray(c.loads)&&Array.isArray(c.ports)))){
+  if(!isValidWorkspace(restored)){
    throw Error('Invalid workspace structure')
   }
-  workspace=restored
+  workspace=restored;lastPersistedWorkspace=encodeWorkspace(workspace)
  }
- else if(localStorage.cmStudy)workspace=initialWorkspace(JSON.parse(localStorage.cmStudy,(k,v)=>v==='unknown'?NaN:v))
+ else if(localStorage.cmStudy){workspace=initialWorkspace(JSON.parse(localStorage.cmStudy,(k,v)=>v==='unknown'?NaN:v));lastPersistedWorkspace=encodeWorkspace(workspace)}
 }catch{storageOK=false}
+if(storageOK&&!lastPersistedWorkspace)lastPersistedWorkspace=encodeWorkspace(workspace)
+if(storageOK&&lastPersistedWorkspace){try{if(!readSnapshots().length)localStorage.cmWorkspaceSnapshots=JSON.stringify([{at:new Date().toISOString(),reason:'initial',data:lastPersistedWorkspace}])}catch{} }
 let project=workspace.projects[workspace.active],d=project.circuits[project.current],idx=0,version=0
 let auditCacheVersion=-1,auditCache=null
+function readSnapshots(){
+ try{const value=JSON.parse(localStorage.cmWorkspaceSnapshots||'[]');return Array.isArray(value)?value.filter(item=>item&&typeof item.data==='string'&&item.data.length<=maxWorkspaceBytes).slice(0,maxSnapshots):[]}catch{return []}
+}
+function writeWorkspaceSnapshot(previous,reason='autosave'){
+ if(!storageOK||!previous)return
+ try{
+  const snapshots=readSnapshots();snapshots.unshift({at:new Date().toISOString(),reason,data:previous});localStorage.cmWorkspaceSnapshots=JSON.stringify(snapshots.slice(0,maxSnapshots))
+ }catch{}
+}
+function persistWorkspace(reason='edit'){
+ if(!storageOK)throw Error('Local storage unavailable')
+ const encoded=encodeWorkspace(workspace)
+ if(encoded.length>maxWorkspaceBytes)throw Error('Project is larger than the local 5 MB safety limit.')
+ writeWorkspaceSnapshot(lastPersistedWorkspace,reason);localStorage.cmWorkspace=encoded;lastPersistedWorkspace=encoded
+}
+function uniqueProjectName(base){let name=String(base||'Untitled project').trim()||'Untitled project';for(let n=2;workspace.projects.some(item=>item.name.toLowerCase()===name.toLowerCase());n++)name=String(base||'Untitled project')+' '+n;return name}
 window.CircuitMindStudio={getCircuit:()=>d,getProject:()=>project,getParts:()=>window.CircuitMindParts||null,importProject:incoming=>{
- if(!incoming||typeof incoming!=='object'||typeof incoming.name!=='string'||!Array.isArray(incoming.circuits)||!incoming.circuits.length||!Array.isArray(incoming.links)||incoming.circuits.some(c=>!c||typeof c.name!=='string'||!Array.isArray(c.loads)||!Array.isArray(c.ports)))throw Error('Portable project must contain bounded circuits, loads, ports and links.')
- const copy=decodeWorkspace(JSON.stringify({...incoming,current:0}));copy.current=0;workspace.projects.push(copy);workspace.active=workspace.projects.length-1;project=copy;commitView();return copy
+ const source=incoming?.project&&typeof incoming.project==='object'?incoming.project:incoming
+ if(!isValidProject(source))throw Error('Portable project must contain bounded circuits, loads, ports and links.')
+ const encoded=JSON.stringify({...source,current:0});if(encoded.length>maxWorkspaceBytes)throw Error('Portable project exceeds the 5 MB safety limit.')
+ const copy=decodeWorkspace(encoded);copy.name=uniqueProjectName(copy.name);copy.current=0;workspace.projects.push(copy);workspace.active=workspace.projects.length-1;project=copy;commitView();return copy
 }}
 let simulationSession=null
  function setupSimulation(){const api=window.CircuitMindSimulation;if(!api||!$('simulationStart'))return;const status=$('simulationStatus'),readings=$('simulationReadings');const show=()=>{const state=simulationSession?.getState();status.textContent=state?state.status:'Idle';readings.textContent=state?.result?.ok?JSON.stringify(state.result.analysis==='transient'?state.result.state:state.result,null,2):(state?.result?.error||'')};$('simulationStart').onclick=()=>{simulationSession=api.createSimulationSession(d,Parts);simulationSession.configure({analysis:$('simulationAnalysis').value});simulationSession.start();show()};$('simulationPause').onclick=()=>{simulationSession?.pause();show()};$('simulationResume').onclick=()=>{simulationSession?.resume();show()};$('simulationStop').onclick=()=>{simulationSession?.stop();show()};$('simulationReset').onclick=()=>{simulationSession?.reset();show()};$('instrumentRead').onclick=()=>{const result=simulationSession?.getState().result;if(!result){status.textContent='Start a simulation before reading.';return}const kind=$('instrumentKind').value,node=$('instrumentNode')?.value||$('probePositive')?.value||'',branch=$('instrumentBranch')?.value||'',config={node,branch};if($('instrumentRange')?.value)config.range=Number($('instrumentRange').value);try{readings.textContent=JSON.stringify(api.measure(result,api.createInstrument(kind,config)),null,2)}catch(error){readings.textContent=error.message}}}
@@ -537,7 +558,7 @@ function draw(){
  if($('ideComponentCount'))$('ideComponentCount').textContent=String(d.loads.length)
  if($('ideConnectionCount'))$('ideConnectionCount').textContent=String(typeof Parts!=='undefined'?Parts.edges(d).length:(d.wires||[]).length)
  refreshWorkspace()
- try{if(!storageOK)throw Error();localStorage.cmWorkspace=encodeWorkspace(workspace);$('status').textContent='● Saved locally'}catch{$('status').textContent='Session only'}
+ try{persistWorkspace('edit');$('status').textContent='● Saved locally'}catch(error){$('status').textContent=error.message==='Local storage unavailable'?'Session only':error.message}
  const {issues,total,checks,safety,supporting:dependencyFindings}=currentAudit()
  const findingRecords=[...(safety?.findings||[]),...dependencyFindings]
  for(const finding of dependencyFindings)issues.push([finding.severity||'Review',(finding.component||'Component')+': '+finding.reason+' Add or verify '+finding.kind+'.',finding])
@@ -581,6 +602,38 @@ $('exportBtn').onclick=()=>{
  a.href=URL.createObjectURL(new Blob([JSON.stringify(reportFor(project),null,2)],{type:'application/json'}))
  a.download='circuitmind-project.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)
 }
+function exportPortableProject(value=project){
+ const payload={schemaVersion:1,project:structuredClone(value)}
+ const data=JSON.stringify(payload,null,2);if(data.length>maxWorkspaceBytes)throw Error('Project exceeds the 5 MB export safety limit.')
+ const safe=String(value.name||'circuitmind-project').replace(/[^a-z0-9_-]+/gi,'-').replace(/^-+|-+$/g,'')||'circuitmind-project'
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:'application/json'}));a.download=safe+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)
+}
+function duplicateActiveProject(){
+ const copy=structuredClone(project);copy.name=uniqueProjectName(project.name+' copy');copy.current=Math.min(project.current,copy.circuits.length-1);workspace.projects.push(copy);workspace.active=workspace.projects.length-1;project=copy;commitView();$('status').textContent='● Duplicated as '+copy.name
+}
+function populateRecovery(){
+ const pick=$('snapshotPick'),snapshots=readSnapshots();if(!pick)return snapshots
+ pick.replaceChildren(...snapshots.map((item,i)=>new Option(new Date(item.at).toLocaleString()+' · '+item.reason,i)))
+ $('restoreSnapshot').disabled=!snapshots.length
+ $('recoveryStatus').textContent=snapshots.length?snapshots.length+' local snapshot'+(snapshots.length===1?'':'s')+' available.':'No local snapshots are available yet.'
+ return snapshots
+}
+$('duplicateProject')?.addEventListener('click',duplicateActiveProject)
+$('exportBtn').onclick=()=>{try{exportPortableProject()}catch(error){$('status').textContent=error.message}}
+$('importProject')?.addEventListener('click',()=>$('projectFile')?.click())
+$('projectFile')?.addEventListener('change',async event=>{
+ const file=event.target.files?.[0];event.target.value='';if(!file)return
+ try{
+  if(file.size>maxWorkspaceBytes)throw Error('Choose a project JSON smaller than 5 MB.')
+  const text=await file.text();if(text.length>maxWorkspaceBytes)throw Error('Project JSON exceeds the 5 MB safety limit.')
+  const incoming=JSON.parse(text);window.CircuitMindStudio.importProject(incoming);$('status').textContent='● Imported '+project.name+' as an independent copy'
+ }catch(error){$('status').textContent='Import rejected: '+(error.message||'invalid project file')}
+})
+$('recoverProject')?.addEventListener('click',()=>{populateRecovery();$('recoveryDialog')?.showModal()})
+$('cancelRecovery')?.addEventListener('click',()=>$('recoveryDialog')?.close())
+$('recoveryForm')?.addEventListener('submit',event=>{
+ event.preventDefault();try{const snapshots=readSnapshots(),item=snapshots[Number($('snapshotPick').value)];if(!item)throw Error('Choose a saved snapshot.');const restored=decodeWorkspace(item.data);if(!isValidWorkspace(restored))throw Error('Snapshot failed workspace validation.');const source=restored.projects[restored.active];window.CircuitMindStudio.importProject(source);$('recoveryDialog').close();$('status').textContent='● Restored snapshot as '+project.name}catch(error){$('recoveryStatus').textContent='Recovery rejected: '+error.message}
+})
 async function local(path,body){
  const res=await fetch('http://localhost:11434/api/'+path,{method:body?'POST':'GET',headers:body?{'Content-Type':'application/json'}:{},body:JSON.stringify(body),signal:AbortSignal.timeout(60000)})
  if(!res.ok)throw Error()
