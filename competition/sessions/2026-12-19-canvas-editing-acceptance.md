@@ -15,14 +15,19 @@ wiring path was introduced.
 - `Lock` prevented a real pointer drag from changing the selected component's
   stored position (`lockedPositionPreserved=true`).
 - Snap state toggled and persisted in local storage (`snapPersistence=true`).
+- Keyboard arrow-key nudging moved the selected group on the 16-unit snap grid,
+  and `Align top` placed the two selected components on one documented row
+  (`groupNudge=true`, `alignment=true`). Collision checks rejected unsafe
+  arrangements instead of overlapping physical bounds.
+- A stale click-to-connect selection is cleared when a non-terminal canvas
+  action begins; pointer-up now prefers the actual terminal target before
+  screen hit-testing. The wiring journey completed with one persisted wire.
 - Existing physical wiring, movement, rotation, zoom/pan, reload and lazy XL6009
   search/place checks remained green; the journey reported 0 page errors and 0
   failed requests.
 
 ## Deliberate limitation
 
-A group-drag attempt did not produce a genuine position delta because the
-browser target was outside the SVG hit region. It was removed from the evidence
-rather than treated as a pass. Generic group-placement code remains in place,
-but group movement, alignment/distribution and touch-specific movement remain
-partial until a reliable screen-space acceptance is available.
+Pointer-drag group movement and touch-specific movement remain unverified.
+`Distribute X/Y` controls are present but a three-component spacing acceptance
+has not yet been run.

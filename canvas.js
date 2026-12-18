@@ -1,6 +1,7 @@
 // One canvas for documented boards, imported symbols and legacy projects.
 let gesture=null,selectedPad=null,previewPoint=null,selectionBox=null
 const selectedParts=new Set()
+if($('map')){$('map').tabIndex=0;$('map').setAttribute('role','application');$('map').setAttribute('aria-label','Circuit canvas. Use arrow keys to nudge selected components.')}
 let snapEnabled=true
 try{snapEnabled=localStorage.cmCanvasSnap!=='off'}catch{}
 const snapWorld=value=>snapEnabled?Math.round(value/16)*16:value
@@ -285,6 +286,39 @@ function groupPlacementAvailable(group,positions){
  }
  return true
 }
+function selectedMovableParts(){
+ const targets=[...selectedParts].filter(i=>i>=0&&d.loads[i]&&!d.loads[i].locked)
+ if(!targets.length&&idx>=0&&d.loads[idx]&&!d.loads[idx].locked)targets.push(idx)
+ return targets
+}
+function commitGroupPositions(targets,positions,message){
+ if(targets.length<2){$('hint').textContent='Select at least two unlocked components.';return false}
+ if(!groupPlacementAvailable(targets,positions)){$('hint').textContent='Arrangement blocked: keep the selected physical bounds clear.';return false}
+ const state=snapshot()
+ positions.forEach(item=>Object.assign(d.loads[item.i],{x:item.x,y:item.y}))
+ remember(state);edit();$('hint').textContent=message;return true
+}
+function alignSelection(axis){
+ const targets=selectedMovableParts(),items=targets.map(i=>({i,...layout()[i+1]}))
+ if(targets.length<2){$('hint').textContent='Select at least two unlocked components.';return}
+ const target=axis==='left'?Math.min(...items.map(item=>item.left)):Math.min(...items.map(item=>item.top))
+ const positions=items.map(item=>({i:item.i,x:axis==='left'?snapWorld(target):item.left,y:axis==='top'?snapWorld(target):item.top,angle:item.angle,p:item.p}))
+ commitGroupPositions(targets,positions,axis==='left'?'Selected components aligned left.':'Selected components aligned top.')
+}
+function distributeSelection(axis){
+ const targets=selectedMovableParts(),items=targets.map(i=>({i,...layout()[i+1]})).sort((a,b)=>(axis==='x'?a.left:a.top)-(axis==='x'?b.left:b.top))
+ if(items.length<3){$('hint').textContent='Select at least three unlocked components.';return}
+ const start=axis==='x'?items[0].left:items[0].top,end=axis==='x'?items.at(-1).left:items.at(-1).top,step=(end-start)/(items.length-1)
+ const positions=items.map((item,index)=>({i:item.i,x:axis==='x'?snapWorld(start+step*index):item.left,y:axis==='y'?snapWorld(start+step*index):item.top,angle:item.angle,p:item.p}))
+ commitGroupPositions(targets,positions,axis==='x'?'Selected components distributed horizontally.':'Selected components distributed vertically.')
+}
+function nudgeSelection(dx,dy){
+ const targets=selectedMovableParts(),items=targets.map(i=>({i,...layout()[i+1]}))
+ if(!items.length)return
+ const step=snapEnabled?16:1,state=snapshot(),positions=items.map(item=>({i:item.i,x:snapWorld(item.left+dx*step),y:snapWorld(item.top+dy*step),angle:item.angle,p:item.p}))
+ if(!groupPlacementAvailable(targets,positions)){$('hint').textContent='Nudge blocked: keep the selected physical bounds clear.';return}
+ positions.forEach(item=>Object.assign(d.loads[item.i],{x:item.x,y:item.y}));remember(state);edit();$('hint').textContent='Selected components moved '+(dx<0?'left':dx>0?'right':dy<0?'up':'down')+'.'
+}
 function toggleLock(){
  const targets=[...selectedParts].filter(i=>i>=0)
  if(!targets.length&&idx>=0)targets.push(idx)
@@ -333,6 +367,7 @@ map.onpointerdown=e=>{
   remember();Parts.connect(d,...pair,true);edit();return
  }
  const part=t?.closest?.('[data-part]')||screenElements.map(el=>el.closest?.('[data-part]')).find(Boolean)
+ if(!node&&selectedPad){selectedPad=null;renderCanvas()}
  if(e.shiftKey&&!node&&!part){map.setPointerCapture(e.pointerId);selectionBox={x:p.x,y:p.y,x2:p.x,y2:p.y};gesture={id:e.pointerId,p,selecting:true};renderCanvas();return}
  if(!part&&!node){selectedParts.clear();renderCanvas()}
  map.setPointerCapture(e.pointerId)
@@ -385,7 +420,7 @@ map.onpointerup=e=>{
  if(!g||g.id!==e.pointerId)return
  gesture=null
  if(g.selecting){const box={left:Math.min(selectionBox.x,selectionBox.x2),right:Math.max(selectionBox.x,selectionBox.x2),top:Math.min(selectionBox.y,selectionBox.y2),bottom:Math.max(selectionBox.y,selectionBox.y2)};selectedParts.clear();layout().forEach(item=>{const candidate=placementBox(item.p,item.left,item.top,item.angle,0);if(boxesOverlap(box,candidate))selectedParts.add(item.i)});selectionBox=null;idx=[...selectedParts].find(i=>i>=0)??idx;renderCanvas();return}
- const end=padAtPoint(e.clientX,e.clientY)||padNode(document.elementFromPoint(e.clientX,e.clientY))
+ const end=padNode(e.target)||padAtPoint(e.clientX,e.clientY)||padNode(document.elementFromPoint(e.clientX,e.clientY))
  previewPoint=null
  if(g.node){
   if(end&&(end.i!==g.node.i||end.pad!==g.node.pad))wire(g.node,end)
@@ -414,7 +449,12 @@ if($('rotatePart'))$('rotatePart').onclick=()=>{
 if($('snapToggle')){$('snapToggle').setAttribute('aria-pressed',String(snapEnabled));$('snapToggle').textContent='Snap: '+(snapEnabled?'on':'off');$('snapToggle').onclick=()=>{snapEnabled=!snapEnabled;$('snapToggle').setAttribute('aria-pressed',String(snapEnabled));$('snapToggle').textContent='Snap: '+(snapEnabled?'on':'off');try{localStorage.cmCanvasSnap=snapEnabled?'on':'off'}catch{};$('hint').textContent=snapEnabled?'Snap-to-grid enabled (16 world units).':'Snap-to-grid disabled.'}}
 if($('duplicatePart'))$('duplicatePart').onclick=duplicateSelection
 if($('lockPart'))$('lockPart').onclick=toggleLock
+if($('alignLeft'))$('alignLeft').onclick=()=>alignSelection('left')
+if($('alignTop'))$('alignTop').onclick=()=>alignSelection('top')
+if($('distributeX'))$('distributeX').onclick=()=>distributeSelection('x')
+if($('distributeY'))$('distributeY').onclick=()=>distributeSelection('y')
 document.addEventListener('keydown',e=>{if($('Studio').hidden||e.target.matches('input,select,textarea')||!(e.ctrlKey||e.metaKey))return;const key=e.key.toLowerCase();if(key==='d'){e.preventDefault();duplicateSelection()}else if(key==='l'){e.preventDefault();toggleLock()}})
+map.addEventListener('keydown',e=>{if($('Studio').hidden||e.target.matches('input,select,textarea'))return;const delta={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];if(!delta)return;e.preventDefault();nudgeSelection(...delta)})
 if($('boardMenu'))$('boardMenu').onchange=e=>{
  const p=Parts.get(e.target.value)
  if(p)chooseHardware(p)

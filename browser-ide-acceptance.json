@@ -113,6 +113,8 @@
     "multiSelected": 2,
     "duplicated": 10,
     "duplicateUndo": true,
+    "groupNudge": true,
+    "alignment": true,
     "locked": true,
     "lockedPositionPreserved": true,
     "snapPersistence": true

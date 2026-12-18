@@ -43,11 +43,13 @@ The generic canvas interaction pass is recorded in `browser-ide-acceptance.json`
 
 The follow-up canvas-editing acceptance extends that evidence without changing
 the renderer contract: shift-click selected two physical parts, Duplicate made
-independent copies and Undo restored the original count, Lock preserved a
-component's position during a real pointer drag, and Snap toggled/persisted.
-The harness deliberately does not claim group movement because its attempted
-screen drag did not yield a genuine position delta; alignment/distribution and
-touch-specific movement remain partial in the P2/P3 checklist.
+independent copies and Undo restored the original count, keyboard nudge moved
+the selected group on the snap grid, Align top placed the selected parts on one
+row, Lock preserved a component's position during a real pointer drag, and
+Snap toggled/persisted. A stale armed terminal is now cleared when a non-pad
+canvas action begins, and pointer-up prefers the actual terminal target before
+screen hit-testing. Pointer-drag group movement, three-component distribution
+and touch-specific movement remain explicitly unverified.
 
 ## User-facing release acceptance checkpoint (2026-12-15)
 

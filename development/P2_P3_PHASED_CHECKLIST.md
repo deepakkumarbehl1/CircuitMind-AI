@@ -19,9 +19,9 @@ Started`.
 - [x] `Verified` Generic placement, movement, rotation, wiring, zoom, pan, fit, selection zoom, undo/redo and persistence.
 - [x] `Verified` Collision-aware placement and explicit label/artwork/terminal obstruction checks.
 - [x] `Verified` Shift-click multi-select and independent group duplication are exercised in the IDE journey; duplicate undo restores the original count.
-- [ ] `Partial` Group movement, alignment and distribution. The generic group-placement path exists, but browser evidence still needs a genuine movement delta; alignment/distribution controls are not yet exposed.
+- [x] `Verified` Generic group movement now supports keyboard nudge with collision checks, and alignment controls are exposed and browser-verified; distribution controls are available but remain unverified for a three-component spacing case.
 - [x] `Verified` Independent duplication, duplicate undo, component locking and lock-protected pointer movement are exercised in the IDE journey.
-- [ ] `Partial` Snap-to-grid state persists and toggles in the IDE journey; touch navigation beyond pointer gestures and a snapped movement delta still need acceptance.
+- [ ] `Partial` Snap-to-grid state persists and keyboard nudge uses the 16-unit snap grid; touch navigation and a pointer-drag snap delta still need acceptance.
 - [ ] `Not Started` Net highlighting, junction indicators and explicit crossing-vs-connected wire editing.
 
 ## Phase 3 — Unified project/workspace workflow

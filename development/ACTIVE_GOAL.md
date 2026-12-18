@@ -44,6 +44,14 @@ group movement did not produce a genuine movement delta and was removed rather
 than claimed; alignment/distribution and touch-specific movement remain marked
 partial in the phased checklist.
 
+The generic canvas now exposes collision-aware Align left, Align top,
+Distribute X and Distribute Y controls plus keyboard arrow-key nudging for
+selected components. Browser acceptance verified a two-part nudge and safe
+alignment. It also fixed stale click-to-connect state: a previously armed pad
+is cleared when a non-terminal canvas action begins, and pointer-up prefers the
+actual terminal target before screen hit-testing. Three-component distribution
+and touch-specific movement remain unverified.
+
 ## Final firmware compiler acceptance boundary (2026-12-16)
 
 Repository-side compiler performance work is complete: deadlines are bounded/configurable to 15 minutes, progress and cancellation are exposed, outcomes are classified, selective acceptance is supported and only successful exact cache identities are reused. Focused verification is recorded in the competition pack. The only remaining manual step is external repair of the already-observed ESP32/RP native sysroot headers followed by the selective command in `development/FIRMWARE_TOOLCHAIN_MATRIX.md`; no package reinstall, network retry or physical hardware verification is requested.
