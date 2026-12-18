@@ -44,6 +44,17 @@ function readArchiveEntries(buffer){
 function safeArchiveEntries(buffer){
  return readArchiveEntries(buffer).entries
 }
+function expandNestedCollections(entries,depth=0,prefix=''){
+ const expanded=[],rejected=[]
+ for(const [name,bytes] of entries){
+  const qualified=prefix?prefix+'/'+name:name
+  if(/\.zip$/i.test(name)&&depth<3){
+   try{const nested=readArchiveEntries(bytes);const result=expandNestedCollections(nested.entries,depth+1,qualified);expanded.push(...result.entries);rejected.push(...nested.rejected,...result.rejected)}
+   catch(error){rejected.push({entry:qualified,reason:'Nested archive rejected: '+String(error.message||error).slice(0,160)})}
+  }else expanded.push([qualified,bytes])
+ }
+ return {entries:expanded,rejected}
+}
 function readDirectoryEntries(root){
  const base=path.resolve(root),out=[],stack=[base]
  let rejected=[]
@@ -108,7 +119,7 @@ function resolveFritzing(entries,entryName,raw){
 async function importArchive(input,options={}){
  let entries,preRejected=[]
  if(typeof input==='string'&&fs.statSync(input).isDirectory()){const result=readDirectoryEntries(input);entries=result.entries;preRejected=result.rejected}
- else {const buffer=Buffer.isBuffer(input)?input:fs.readFileSync(input);const result=readArchiveEntries(buffer);entries=result.entries;preRejected=result.rejected}
+ else {const buffer=Buffer.isBuffer(input)?input:fs.readFileSync(input);const result=readArchiveEntries(buffer);const expanded=expandNestedCollections(result.entries);entries=expanded.entries;preRejected=[...result.rejected,...expanded.rejected]}
  const sourceName=options.sourceName||'Local physical archive',sourceRef=options.sourceUrl||sourceName,license=options.license||(/kicad/i.test(sourceName)?'CC BY-SA 4.0 with KiCad exception':'CC BY-SA 3.0'),revision=options.revision||null
  const archiveHash=digestEntries(entries),cacheName=options.cacheName||'universal-physical-'+archiveHash.slice(0,12)
  const checkpointDir=options.checkpointDir||path.resolve('.review','physical'),cache=create(cacheName,{directory:checkpointDir})
@@ -151,4 +162,4 @@ if(require.main===module){
  const file=process.argv[2];if(!file)throw Error('Usage: node tools/import-physical-archive.cjs <archive.zip> [source] [revision]')
  importArchive(file,{sourceName:process.argv[3]||path.basename(file),revision:process.argv[4]||null,libraryFile:process.argv[5]||null,sourceUrl:process.argv[6]||null}).then(report=>console.log(JSON.stringify({...report,rows:report.rows.length},null,2))).catch(error=>{console.error(error.message);process.exitCode=1})
 }
-module.exports={importArchive,safeArchiveEntries,collectDirectoryEntries,packageSvg,writeLibrary}
+module.exports={importArchive,safeArchiveEntries,collectDirectoryEntries,packageSvg,writeLibrary,readArchiveEntries,expandNestedCollections}

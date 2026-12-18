@@ -43,6 +43,9 @@ async function main() {
   try {
     await page.goto('http://127.0.0.1:4178/', { waitUntil: 'domcontentloaded', timeout: 30000 })
     await page.waitForFunction(() => document.documentElement.dataset.startup === 'ready')
+    // The production Studio lazy-loads catalog.js when the physical library is opened.
+    await page.getByRole('button', { name: 'Architect' }).click()
+    await page.waitForFunction(() => window.CircuitMindPhysicalLibrary?.stats?.searchIndexedDefinitions > 0)
     diagnostics.startup = await page.evaluate(() => ({ state: document.documentElement.dataset.startup, splashHidden: document.getElementById('splash')?.hidden, physicalCount: window.CircuitMindPhysicalLibrary?.stats?.searchIndexedDefinitions || 0 }))
     assert.equal(diagnostics.startup.state, 'ready')
     assert.ok(diagnostics.startup.physicalCount >= 2000)
@@ -111,7 +114,7 @@ async function main() {
     diagnostics.reloaded = true
     diagnostics.terminals = await page.locator('#map [data-node]').count()
     diagnostics.failedRequests = failed.filter(url => !url.includes('favicon')).length
-    assert.equal(diagnostics.failedRequests, 0)
+    assert.equal(diagnostics.failedRequests, 0, failed.filter(url => !url.includes('favicon')).join('\n'))
     assert.deepEqual(errors, [])
     const visualDir = path.join(process.cwd(), '.review', 'visual')
     fs.mkdirSync(visualDir, { recursive: true })

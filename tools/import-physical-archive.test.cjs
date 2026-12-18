@@ -46,3 +46,14 @@ test('imports an extracted library directory without changing the renderer path'
   assert.equal(report.rows[0][1],'R_0805')
  }finally{fs.rmSync(root,{recursive:true,force:true})}
 })
+
+test('recursively imports component definitions inside a renamed nested archive',async()=>{
+ const root=fs.mkdtempSync(path.join(os.tmpdir(),'circuitmind-nested-'))
+ try{
+  const nested=zipSync({'vendor/renamed.kicad_mod':strToU8(footprint('Nested_R',[0,3]))})
+  const outer=zipSync({'documentation/README.txt':strToU8('Combined community component collection'),'payload.zip':nested})
+  const report=await importArchive(Buffer.from(outer),{sourceName:'Content-discovered collection',assetsDir:path.join(root,'assets'),checkpointDir:path.join(root,'checkpoints')})
+  assert.equal(report.imported,1)
+  assert.equal(report.rows[0][1],'renamed')
+ }finally{fs.rmSync(root,{recursive:true,force:true})}
+})
