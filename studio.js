@@ -71,6 +71,14 @@ function setupDialogFocusManagement(){
   })
   observer.observe(dialog,{attributes:true,attributeFilter:['open']})
   dialog.addEventListener('close',()=>{if(previous){const target=previous;previous=null;target.isConnected&&target.focus?.()}})
+   dialog.addEventListener('keydown',event=>{
+    if(event.key!=='Tab')return
+    const focusables=[...dialog.querySelectorAll('button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),a[href],[tabindex]:not([tabindex="-1"])')].filter(node=>node.getClientRects().length)
+    if(!focusables.length)return
+    const first=focusables[0],last=focusables[focusables.length-1]
+    if(event.shiftKey&&document.activeElement===first){event.preventDefault();last.focus()}
+    else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first.focus()}
+   })
  })
 }
 window.addEventListener('load',()=>setTimeout(setupDialogFocusManagement,0))

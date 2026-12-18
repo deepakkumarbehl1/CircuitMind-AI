@@ -65,11 +65,12 @@ advisor engine or fetching anything during rendering.
 
 ## Accessibility and reduced-motion checkpoint (2026-12-19)
 
-Studio dialogs now move focus to their first enabled control when opened and
-restore the previously focused element when closed. The release journey runs
-with `prefers-reduced-motion: reduce`, verifies the splash animation is
-disabled and confirms dialog focus behavior. Full keyboard traversal of every
-drawer and touch-specific navigation remain separate partial items.
+Studio dialogs now move focus to their first enabled control, wrap Tab within
+their focusable controls and restore the previously focused element when
+closed. The release journey runs with `prefers-reduced-motion: reduce`,
+verifies the splash animation is disabled and confirms focus restoration plus
+Tab wrapping. Full keyboard traversal of every non-dialog drawer and
+touch-specific navigation remain separate partial items.
 
 ## Workspace guidance acceptance checkpoint (2026-12-19)
 

@@ -60,8 +60,9 @@ actual BOM tab with no external fetch during rendering.
 Dialog focus management is now part of the shared Studio shell: opening a
 dialog focuses its first enabled control and closing it restores the prior
 element. The release browser run used reduced-motion media, confirmed the
-splash animation was disabled and recorded focus restoration with zero page
-errors. Full drawer traversal and touch-specific navigation remain partial.
+splash animation was disabled, verified Tab wrapping inside the dialog and
+recorded focus restoration with zero page errors. Full non-dialog drawer
+traversal and touch-specific navigation remain partial.
 
 The same release acceptance now asserts non-empty contextual next-step
 guidance for every Learn, Architect, Build, Simulate, Code and Review route at

@@ -43,7 +43,7 @@ Started`.
 ## Phase 5 — Accessibility, reliability and release quality
 
 - [x] `Verified` Five viewport release checks, keyboard terminal interaction, accessible labels and separate hit targets.
-- [ ] `Partial` Dialog focus management and reduced-motion behavior are browser-verified; full keyboard traversal across every drawer and touch navigation remain partial.
+- [ ] `Partial` Generic dialog focus restoration, Tab wrapping and reduced-motion behavior are browser-verified; full keyboard traversal across every non-dialog drawer and mobile terminal wiring remain partial.
 - [ ] `Partial` Malformed/legacy project recovery and optional-service degradation are covered in core paths but need broader browser acceptance.
 - [x] `Verified` Static allowlist, MIME, import bounds, local-first storage and security regression checks.
 - [ ] `Partial` Clean-snapshot installation and runtime asset classification; external source/toolchain blockers remain separate.

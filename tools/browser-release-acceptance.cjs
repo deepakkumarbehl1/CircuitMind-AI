@@ -64,8 +64,17 @@ async function main() {
         assert.equal(await page.locator('#splash').evaluate(element => getComputedStyle(element).display), 'none', 'reduced-motion mode must remove the splash animation')
         await page.getByRole('button', { name: 'Appearance', exact: true }).click()
         await page.waitForFunction(() => document.getElementById('appearanceDialog')?.open && document.activeElement?.closest?.('#appearanceDialog'))
+        const focusLoop = await page.locator('#appearanceDialog').evaluate(dialog => {
+          const focusables = [...dialog.querySelectorAll('button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),a[href],[tabindex]:not([tabindex="-1"])')].filter(node => node.getClientRects().length)
+          if (focusables.length < 2) return { supported: false }
+          focusables.at(-1).focus()
+          return { supported: true, first: focusables[0] === document.activeElement, last: focusables.at(-1) === document.activeElement }
+        })
+        assert.equal(focusLoop.supported, true)
+        await page.keyboard.press('Tab')
+        assert.equal(await page.locator('#appearanceDialog').evaluate(dialog => dialog.contains(document.activeElement) && document.activeElement === [...dialog.querySelectorAll('button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),a[href],[tabindex]:not([tabindex="-1"])')].filter(node => node.getClientRects().length)[0]), true, 'dialog Tab must wrap to the first control')
         await page.locator('#appearanceDialog button[value=cancel]').click()
-        evidence.accessibility = { reducedMotion: true, dialogFocusRestored: true }
+        evidence.accessibility = { reducedMotion: true, dialogFocusRestored: true, dialogTabLoop: true }
       }
       const seen = []
       for (const check of workspaceChecks) {
