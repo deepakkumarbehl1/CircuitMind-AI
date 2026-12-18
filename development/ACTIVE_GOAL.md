@@ -52,6 +52,15 @@ is cleared when a non-terminal canvas action begins, and pointer-up prefers the
 actual terminal target before screen hit-testing. Three-component distribution
 and touch-specific movement remain unverified.
 
+## Advisor purchasing acceptance checkpoint (2026-12-19)
+
+The independent Mentor/Smart Hardware Advisor presentation now renders
+source-backed procurement rows as HTTPS-only `Open verified source` links and
+shows `No verified supplier link is available offline.` for missing sources.
+The focused Mentor UI test covers both cases, and the release browser fixture
+verified a source link in the BOM tab without changing the deterministic
+advisor engine or fetching anything during rendering.
+
 ## Final firmware compiler acceptance boundary (2026-12-16)
 
 Repository-side compiler performance work is complete: deadlines are bounded/configurable to 15 minutes, progress and cancellation are exposed, outcomes are classified, selective acceptance is supported and only successful exact cache identities are reused. Focused verification is recorded in the competition pack. The only remaining manual step is external repair of the already-observed ESP32/RP native sysroot headers followed by the selective command in `development/FIRMWARE_TOOLCHAIN_MATRIX.md`; no package reinstall, network retry or physical hardware verification is requested.

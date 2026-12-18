@@ -37,7 +37,7 @@ Started`.
 - [x] `Verified` Mentor adapter exposes recommendations, architecture, compatibility, BOM, troubleshooting and corrections.
 - [x] `Verified` Academy lessons evaluate shared topology and preserve unknowns.
 - [ ] `Partial` Context-aware next-step guidance across every workspace journey.
-- [ ] `Not Started` Actionable Smart Hardware Advisor purchase/recommendation acceptance for offline and unavailable-source cases.
+- [x] `Verified` Smart Hardware Advisor purchasing rows expose safe HTTPS source links when evidence provides one and an explicit offline/unavailable-source message otherwise; unit and release-browser checks cover both paths.
 
 ## Phase 5 — Accessibility, reliability and release quality
 

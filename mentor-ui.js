@@ -4,6 +4,11 @@ const mentorTabs=['recommendations','architecture','compatibility','bom','troubl
 let mentorAdapter=null,mentorSnapshot={},mentorActive='recommendations',mentorRenderPending=false
 const mentorList=value=>Array.isArray(value)?value:(value==null?[]:[value])
 function mentorText(value){return typeof value==='string'?value:value?.message||value?.title||JSON.stringify(value)}
+function mentorSourceUrl(value){
+ const candidate=typeof value?.source==='string'?value.source:(value?.source?.url||value?.url||value?.productUrl)
+ if(!candidate||typeof URL!=='function')return null
+ try{const url=new URL(candidate);return url.protocol==='https:'?url.href:null}catch{return null}
+}
 function advisorFor(context){
  const api=window.CircuitMindHardwareAdvisor
  if(!api?.createHardwareAdvisor)return null
@@ -24,7 +29,7 @@ function localMentorAdapter(){
   return [{message:result.beginner}]
  }}
 }
-function renderMentor(){const host=document.getElementById('mentorContent'),state=document.getElementById('mentorState');if(!host)return;document.querySelectorAll('[data-mentor-tab]').forEach(button=>button.setAttribute('aria-selected',String(button.dataset.mentorTab===mentorActive)));let items=[];try{items=mentorAdapter?.get?.(mentorActive,mentorSnapshot)||[]}catch(error){items=[{message:'Mentor adapter unavailable: '+error.message}]};if(!Array.isArray(items))items=[items];host.replaceChildren();if(!items.length){host.textContent=mentorAdapter?'No '+mentorActive+' guidance is available for this context.':'Ready for the autonomous Mentor adapter.'}else items.forEach(item=>{const row=document.createElement('div');row.className='mentor-item';row.textContent=mentorText(item);if(item?.requiresApproval===true||item?.approved===true){const button=document.createElement('button');button.className='mentor-action';button.textContent='Preview correction';button.onclick=()=>window.dispatchEvent(new CustomEvent('mentor:correction-preview',{detail:item}));row.append(' ',button)}host.append(row)});if(state)state.textContent=mentorAdapter?'connected · contextual':'integration point'}
+function renderMentor(){const host=document.getElementById('mentorContent'),state=document.getElementById('mentorState');if(!host)return;document.querySelectorAll('[data-mentor-tab]').forEach(button=>button.setAttribute('aria-selected',String(button.dataset.mentorTab===mentorActive)));let items=[];try{items=mentorAdapter?.get?.(mentorActive,mentorSnapshot)||[]}catch(error){items=[{message:'Mentor adapter unavailable: '+error.message}]};if(!Array.isArray(items))items=[items];host.replaceChildren();if(!items.length){host.textContent=mentorAdapter?'No '+mentorActive+' guidance is available for this context.':'Ready for the autonomous Mentor adapter.'}else items.forEach(item=>{const row=document.createElement('div');row.className='mentor-item';row.textContent=mentorText(item);const source=mentorSourceUrl(item);if(source){const link=document.createElement('a');link.href=source;link.target='_blank';link.rel='noopener noreferrer';link.textContent='Open verified source';row.append(' ',link)}else if(mentorActive==='bom'&&item?.missing===true){const note=document.createElement('small');note.textContent='No verified supplier link is available offline.';row.append(' ',note)}if(item?.requiresApproval===true||item?.approved===true){const button=document.createElement('button');button.className='mentor-action';button.textContent='Preview correction';button.onclick=()=>window.dispatchEvent(new CustomEvent('mentor:correction-preview',{detail:item}));row.append(' ',button)}host.append(row)});if(state)state.textContent=mentorAdapter?'connected · contextual':'integration point'}
 function registerMentorAdapter(adapter){if(!adapter||typeof adapter.get!=='function')throw Error('Mentor adapter must expose get(tab, context).');mentorAdapter=adapter;renderMentor();return {registered:true,tabs:mentorTabs.slice()}}
 function scheduleMentorRender(){
  if(mentorRenderPending)return

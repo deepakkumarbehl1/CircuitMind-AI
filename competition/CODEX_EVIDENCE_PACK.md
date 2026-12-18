@@ -51,6 +51,12 @@ canvas action begins, and pointer-up prefers the actual terminal target before
 screen hit-testing. Pointer-drag group movement, three-component distribution
 and touch-specific movement remain explicitly unverified.
 
+The Mentor/Smart Hardware Advisor presentation now renders source-backed BOM
+rows as HTTPS-only `Open verified source` links and explains when a missing
+source is unavailable offline. `mentor-ui.test.js` covers both safe-link and
+offline cases; the release browser fixture verified the source link in the
+actual BOM tab with no external fetch during rendering.
+
 ## User-facing release acceptance checkpoint (2026-12-15)
 
 The latest reconstructed frontend is served by the intended `CircuitMind-AI/server.js`. The release harness corrected two user-facing integration defects: inactive workspace views no longer stretch the grid, and the Simulate instrument drawer/status bar occupy explicit rows instead of pushing active content below the viewport. Build now routes to the Power workspace, and repeated placement keeps the searchable library open.

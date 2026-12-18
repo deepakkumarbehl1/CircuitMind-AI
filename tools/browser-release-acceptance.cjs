@@ -205,6 +205,11 @@ async function main() {
       await page.locator(`[data-mentor-tab="${tab}"]`).click()
       const content = await page.locator('#mentorContent').innerText()
       assert.ok(content.trim(), `Mentor ${tab} tab is empty`)
+      if (tab === 'bom') {
+        const sourceLinks = await page.locator('#mentorContent a').evaluateAll(links => links.map(link => link.href))
+        assert.ok(sourceLinks.length >= 1, 'Advisor BOM should expose a verified source link when evidence provides one')
+        assert.ok(sourceLinks.every(url => url.startsWith('https://')), 'Advisor source links must remain HTTPS-only')
+      }
       mentor[tab] = { length: content.length, preview: content.slice(0, 240) }
     }
     assert.match(mentor.compatibility.preview, /HC-SR04|5 V|3\.3 V|voltage/i)

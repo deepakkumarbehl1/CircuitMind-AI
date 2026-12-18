@@ -10,3 +10,15 @@ test('Mentor UI adapter consumes the engine for every contextual tab',()=>{
  const adapter=vm.runInContext('localMentorAdapter()',context)
  for(const tab of context.window.CircuitMindMentorUI.tabs){const output=adapter.get(tab,{project:{name:'demo'},circuit:{board:'ESP32-S3'}});assert.ok(Array.isArray(output));assert.ok(output.length>0,tab)}
 })
+test('Mentor purchasing rows expose only safe verified HTTPS sources and explain offline gaps',()=>{
+ const host={children:[],replaceChildren(...children){this.children=children},textContent:'',append(...children){this.children.push(...children)}}
+ const context={URL,window:{addEventListener(){}},document:{getElementById:id=>id==='mentorContent'?host:id==='mentorState'?{textContent:''}:null,querySelectorAll:()=>[],createElement:tag=>({tagName:tag,className:'',textContent:'',children:[],append(...children){this.children.push(...children)},set href(value){this._href=value},get href(){return this._href}})},structuredClone:value=>JSON.parse(JSON.stringify(value))}
+ vm.createContext(context);vm.runInContext(fs.readFileSync('mentor-ui.js','utf8'),context)
+ context.window.CircuitMindMentorUI.registerMentorAdapter({get:tab=>tab==='bom'?[{kind:'resistor',missing:true,source:{url:'https://example.com/resistor'}}]:[]})
+ vm.runInContext("mentorActive='bom';renderMentor()",context)
+ assert.equal(host.children.length,1)
+ const row=host.children[0];assert.ok(row.children?.some?.(child=>child.textContent==='Open verified source'))
+ context.window.CircuitMindMentorUI.registerMentorAdapter({get:tab=>tab==='bom'?[{kind:'capacitor',missing:true,source:{url:'javascript:alert(1)'}}]:[]})
+ vm.runInContext("mentorActive='bom';renderMentor()",context)
+ assert.ok(host.children[0].children?.some?.(child=>child.textContent==='No verified supplier link is available offline.'))
+})
