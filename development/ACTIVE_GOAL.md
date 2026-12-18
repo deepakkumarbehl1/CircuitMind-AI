@@ -18,6 +18,23 @@ placement bottlenecks are recorded in `PERFORMANCE_ACCEPTANCE.md` and the
 claimed in this checkpoint; scale fixtures and long-session memory work remain
 separate P2/P3 checklist items.
 
+## Shared-workspace journey checkpoint (2026-12-19)
+
+The release browser journey now carries one physical circuit through
+Architect → Build → Review scan → Simulate → Code → JSON export → reload.
+Build reused the placed parts, Review returned an explicit dependency summary,
+Simulate reported its unsupported-reference condition without fabricating a
+reading, Code rendered the shared sketch, export produced JSON and reload
+restored the same canvas. This closes the previously unverified end-to-end
+journey requirement; it does not certify unsupported simulation or hardware.
+
+## Project-management acceptance checkpoint (2026-12-19)
+
+The project header now includes a bounded client-side search field. Filtering
+does not renumber projects: selecting a filtered result still activates its
+original workspace record. Release acceptance exercised duplicate → search →
+clear → import → recovery through the production DOM.
+
 ## Canvas editing acceptance checkpoint (2026-12-19)
 
 The shared IDE journey now verifies shift-click multi-selection, independent

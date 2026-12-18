@@ -36,7 +36,7 @@ async function main() {
     { width: 1920, height: 1080 }, { width: 1366, height: 768 },
     { width: 1024, height: 768 }, { width: 768, height: 1024 }, { width: 390, height: 844 }
   ]
-  const evidence = { transport: 'server-handler', viewports: [], workspaces: [], placement: null, mentor: null, pageErrors: errors, failedRequests: failed }
+  const evidence = { transport: 'server-handler', viewports: [], workspaces: [], placement: null, journey: null, mentor: null, pageErrors: errors, failedRequests: failed }
   try {
     for (const viewport of viewports) {
       const page = await browser.newPage({ viewport })
@@ -102,6 +102,35 @@ async function main() {
       await page.waitForFunction(() => document.querySelectorAll('#map [data-wire]').length >= 1)
       await page.locator('#pick').selectOption('1')
       await page.locator('#rotatePart').click()
+      if (viewport.width === 1920) {
+        const journeyParts = await page.locator('#map [data-part]').count()
+        await page.getByRole('button', { name: 'Build', exact: true }).click()
+        assert.equal(await page.locator('#map [data-part]').count(), journeyParts, 'Build must reuse the Architect circuit')
+        await page.getByRole('button', { name: 'Review', exact: true }).click()
+        await page.locator('#scanProject').click()
+        await page.waitForSelector('#scanDialog[open]')
+        const reviewSummary = await page.locator('#scanSummary').innerText()
+        assert.match(reviewSummary, /circuits reviewed|dependency checks/i)
+        await page.locator('#scanDialog form button').click()
+        await page.getByRole('button', { name: 'Simulate', exact: true }).click()
+        await page.locator('#simulationStart').click()
+        await page.waitForFunction(() => document.getElementById('simulationStatus')?.textContent !== 'Idle')
+        const simulationStatus = await page.locator('#simulationStatus').innerText()
+        await page.getByRole('button', { name: 'Code', exact: true }).click()
+        await page.waitForFunction(() => document.getElementById('title')?.textContent.includes('Code') && document.querySelector('#sketch')?.getClientRects().length > 0)
+        const codeVisible = await page.locator('#sketch').isVisible()
+        await page.getByRole('button', { name: 'Architect', exact: true }).click()
+        await page.waitForFunction(count => document.querySelectorAll('#map [data-part]').length === count, journeyParts)
+        const downloadWait = page.waitForEvent('download')
+        await page.locator('#exportBtn').click()
+        const download = await downloadWait
+        assert.match(download.suggestedFilename(), /\.json$/i)
+        await page.reload({ waitUntil: 'domcontentloaded' })
+        await page.waitForFunction(() => document.documentElement.dataset.startup === 'ready')
+        await page.getByRole('button', { name: 'Architect', exact: true }).click()
+        await page.waitForFunction(count => document.querySelectorAll('#map [data-part]').length === count, journeyParts)
+        evidence.journey = { order: ['Architect', 'Build', 'Review', 'Simulate', 'Code', 'Export', 'Reload'], parts: journeyParts, reviewSummary, simulationStatus, codeVisible, exported: true, reloaded: true }
+      }
       const visualLabels = await page.evaluate(() => {
         const overlap=(a,b)=>a.left<b.right&&b.left<a.right&&a.top<b.bottom&&b.top<a.bottom
         const rect=node=>{const box=node.getBoundingClientRect();return {left:box.left,top:box.top,right:box.right,bottom:box.bottom,width:box.width,height:box.height}}
@@ -186,6 +215,11 @@ async function main() {
     await page.locator('#duplicateProject').click()
     await page.waitForFunction(count => document.querySelectorAll('#projectPick option').length === count + 1, beforeProjectCopies)
     assert.match(await page.locator('#status').innerText(), /Duplicated/)
+    await page.locator('#projectSearch').fill('copy')
+    await page.waitForFunction(() => document.querySelectorAll('#projectPick option').length === 1)
+    assert.match(await page.locator('#projectPick option').first().innerText(), /copy/i)
+    await page.locator('#projectSearch').fill('')
+    await page.waitForFunction(count => document.querySelectorAll('#projectPick option').length === count + 1, beforeProjectCopies)
     const imported = { schemaVersion: 1, project: { name: 'Release import fixture', current: 0, links: [], circuits: [{ name: 'Imported circuit', board: 'ESP32-S3', ports: [4, 5], loads: [] }] } }
     await page.locator('#projectFile').setInputFiles({ name: 'release-import.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(imported)) })
     await page.waitForFunction(count => document.querySelectorAll('#projectPick option').length === count + 1, beforeProjectCopies + 1)

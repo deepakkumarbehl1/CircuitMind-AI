@@ -29,8 +29,8 @@ Started`.
 - [x] `Verified` Shared project state across Learn, Architect, Build, Simulate, Code and Review.
 - [x] `Verified` Bounded portable import, independent duplication and local snapshot recovery.
 - [ ] `Partial` Unsaved-change protection, snapshot browsing and safe project switching under malformed/legacy data.
-- [ ] `Partial` Architecture-to-Build transfer and stale-result invalidation are present but need end-to-end acceptance.
-- [ ] `Not Started` Project search/organization and explicit restore-previous-version UI.
+- [x] `Verified` Architecture-to-Build transfer and shared-state invalidation are exercised in the release journey; the same placed circuit remains present after Build, Review, Simulate, Code, export and reload.
+- [x] `Verified` Bounded project search preserves original project indices and is exercised after duplication; explicit restore-previous-version browsing remains not started.
 
 ## Phase 4 — Beginner and professional guidance
 
@@ -50,7 +50,7 @@ Started`.
 ## Phase 6 — End-to-end integration and handoff
 
 - [x] `Verified` Representative Academy, physical wiring, CircuitGuard, correction, simulation, firmware and documentation paths exist independently.
-- [ ] `Not Started` One genuine multi-workspace journey covering architecture → Build → Review → Simulate → Code → export → reload.
+- [x] `Verified` One genuine multi-workspace journey covers Architect → Build → Review → Simulate → Code → JSON export → reload; Review and simulation outcomes remain explicit rather than being treated as safety certification.
 - [ ] `Not Started` Coordinated integration checklist for the parallel component/electrical/firmware worktree.
 - [ ] `Partial` Final P2/P3 acceptance matrix, competition evidence and limitations require updates as phases land.
 

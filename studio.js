@@ -944,11 +944,21 @@ function commitView(){
 function selectCircuit(i){
  project.current=i;commitView()
 }
+function refreshProjectPicker(){
+ const pick=$('projectPick');if(!pick)return
+ const query=String($('projectSearch')?.value||'').trim().toLowerCase()
+ const matches=workspace.projects.map((p,i)=>({p,i})).filter(({p})=>!query||p.name.toLowerCase().includes(query))
+ pick.replaceChildren(...matches.map(({p,i})=>{const option=new Option(p.name,String(i));option.dataset.projectIndex=String(i);return option}))
+ const active=matches.findIndex(({i})=>i===workspace.active)
+ pick.selectedIndex=active>=0?active:0
+}
 $('projectPick').onchange=()=>{
- workspace.active=$('projectPick').selectedIndex
+ const option=$('projectPick').selectedOptions[0]
+ workspace.active=Number(option?.dataset.projectIndex??$('projectPick').selectedIndex)
  project=workspace.projects[workspace.active]
  commitView()
 }
+$('projectSearch')?.addEventListener('input',refreshProjectPicker)
 $('projectForm').onsubmit=e=>{
  e.preventDefault()
  try{
@@ -1013,8 +1023,7 @@ function refreshWorkspace(){
  positions.textContent=j1Map(d).map(({gpio,position})=>'GPIO'+gpio+' → J1 '+(position??'unconfirmed')).join(' · ')
  $('breadcrumb').append(positions)
  }
- $('projectPick').replaceChildren(...workspace.projects.map((p,i)=>new Option(p.name,i)))
- $('projectPick').selectedIndex=workspace.active
+ refreshProjectPicker()
  const circuits=project.circuits
  $('circuitTabs').replaceChildren()
  $('systemReview').replaceChildren()

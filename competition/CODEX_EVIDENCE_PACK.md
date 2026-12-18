@@ -103,3 +103,19 @@ errors and failed requests. Full regression passed 297/297. The remaining
 Architect normalization and exact-placement costs exceed the aspirational
 100 ms budget on this machine and are documented as limitations rather than
 hidden by further repetitive optimization loops.
+
+## Shared workspace journey checkpoint (2026-12-19)
+
+The release harness now verifies a single shared project through
+`Architect → Build → Review → Simulate → Code → JSON export → reload` at
+1920×1080. Build retained the three placed physical parts, Review returned its
+dependency summary, Simulate reported the missing modeled ground reference,
+Code rendered the sketch, export produced JSON and reload restored the same
+part count. This is an end-to-end integration check, not a claim that an
+unsupported simulation is safe or measured.
+
+The same release journey also duplicated the active project, filtered the
+picker by `copy` without changing the underlying project index, cleared the
+filter, imported a bounded JSON fixture and recovered a local snapshot as an
+independent copy. This closes project-search acceptance while leaving
+cross-device synchronization out of scope.
