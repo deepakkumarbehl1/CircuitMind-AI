@@ -17,3 +17,9 @@ test('SVG importer strips executable and remote content', () => {
 test('asset records reject unknown media types', () => {
   assert.throws(() => assetRecord('/tmp/component.exe', { mimeType: 'application/x-msdownload' }), /Unsupported/)
 })
+
+test('asset records infer safe image MIME types from known artwork extensions', () => {
+  assert.equal(assetRecord('/assets/components/board.png').mimeType, 'image/png')
+  assert.equal(assetRecord('/assets/components/board.webp').mimeType, 'image/webp')
+  assert.equal(assetRecord('/assets/components/board.jpeg').mimeType, 'image/jpeg')
+})

@@ -119,7 +119,9 @@
  const order=['physical-svg','manufacturer-cad','open-hardware','pcb','photo','pin-layout','provisional']
  const ALLOWED=new Set(['image/svg+xml','image/png','image/jpeg','image/webp'])
  function assetRecord(path,options={}){
-  const mimeType=options.mimeType||(String(path).toLowerCase().endsWith('.svg')?'image/svg+xml':'application/octet-stream')
+  const ext=String(path).toLowerCase().match(/\.[a-z0-9]+$/)?.[0]||''
+  const inferred={'.svg':'image/svg+xml','.png':'image/png','.jpg':'image/jpeg','.jpeg':'image/jpeg','.webp':'image/webp'}[ext]
+  const mimeType=options.mimeType||inferred||'application/octet-stream'
   if(!ALLOWED.has(mimeType))throw new TypeError('Unsupported physical asset type.')
   return Object.freeze({path,mimeType,hash:options.hash||null,license:options.license||null,attribution:options.attribution||null,status:options.status||'unknown'})
  }

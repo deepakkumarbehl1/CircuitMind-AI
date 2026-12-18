@@ -53,3 +53,11 @@ test('physical asset route serves the imported thumbnail and retains SVG fallbac
  let code,headers={},body;await handler(req,{writeHead(n,h){code=n;headers=h||{}},end(value){body=value}})
  assert.equal(code,200);assert.equal(headers['Content-Type'],'image/png');assert.ok(Buffer.isBuffer(body)&&body.length>0)
 })
+test('component artwork routes preserve their actual media MIME types',async()=>{
+ const handler=server('',()=>{},()=>true).listeners('request')[0]
+ for(const [url,type] of [['/assets/components/ds3231-breakout.svg','image/svg+xml'],['/assets/components/esp32-s3-generated.png','image/png']]){
+  const req={url,method:'GET',headers:{host:'127.0.0.1:4178'}};let code,headers={},body
+  await handler(req,{writeHead(n,h){code=n;headers=h||{}},end(value){body=value}})
+  assert.equal(code,200,url);assert.equal(headers['Content-Type'],type,url);assert.ok(Buffer.isBuffer(body)&&body.length>0,url)
+ }
+})

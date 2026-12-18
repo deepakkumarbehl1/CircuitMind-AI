@@ -8,17 +8,17 @@ application DOM or CircuitGuard result is mocked.
 
 | Interaction | Baseline (before this goal) | Current run | Notes |
 |---|---:|---:|---|
-| Startup ready | 2019.26 ms | 1057.47 ms | Large physical registry and supplier indexes are now lazy-loaded. |
-| Keyboard: dashboard search | 44.53 ms | 47.06 ms | Ordinary text input remains responsive. |
-| Keyboard: component search | 832.74 ms | 242.50 ms | Live result rendering is substantially reduced; the first physical search still includes the bounded debounce/render cost. |
-| HC-SR04 component search | 144.47 ms | 147.98 ms | Indexed matching keeps the cost stable as the registry grows. |
-| Exact-variant placement | 529.47 ms | 555.60 ms | Includes SVG redraw and deterministic reassessment; remains a measured bottleneck. |
-| Physical wiring | 333.71 ms | 246.66 ms | Actual Chromium drag/canvas interaction using documented resistor terminals. |
-| Workspace switch: Architect | 230.23 ms | 404.59 ms | First switch includes one-time lazy registry normalization. |
-| Workspace switch: Simulate | 100.31 ms | 45.50 ms | Nonessential laboratory code remains responsive. |
-| Canvas zoom | 46.64 ms | 44.75 ms | Stable under the 100 ms target in this run. |
-| Review scan | 129.61 ms | 131.43 ms | Deterministic audit remains synchronous for correctness. |
-| Documentation open | 93.52 ms | 91.13 ms | Report generation remains evidence-backed. |
+| Startup ready | 2019.26 ms | 805.75 ms | Large physical registry and supplier indexes are now lazy-loaded. |
+| Keyboard: dashboard search | 44.53 ms | 39.27 ms | Ordinary text input remains responsive. |
+| Keyboard: component search | 832.74 ms | 227.46 ms | Live result rendering is substantially reduced; the first physical search still includes the bounded debounce/render cost. |
+| HC-SR04 component search | 144.47 ms | 147.14 ms | Indexed matching keeps the cost stable as the registry grows. |
+| Exact-variant placement | 529.47 ms | 463.17 ms | Includes collision-aware placement, SVG redraw and deterministic reassessment; remains a measured bottleneck. |
+| Physical wiring | 333.71 ms | 286.87 ms | Actual Chromium drag/canvas interaction using documented resistor terminals. |
+| Workspace switch: Architect | 230.23 ms | 400.42 ms | First switch includes one-time lazy registry normalization. |
+| Workspace switch: Simulate | 100.31 ms | 48.27 ms | Nonessential laboratory code remains responsive. |
+| Canvas zoom | 46.64 ms | 51.64 ms | Stable under the 100 ms target in this run. |
+| Review scan | 129.61 ms | 361.94 ms | Deterministic audit remains synchronous for correctness; environment-sensitive and currently the largest measured bottleneck. |
+| Documentation open | 93.52 ms | 152.33 ms | Report generation remains evidence-backed; environment-sensitive. |
 
 The baseline was run against checkpoint `76376ab` in an isolated read-only
 worktree; the current run was executed from the working repository. Both use

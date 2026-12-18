@@ -17,9 +17,48 @@ $('library').addEventListener('toggle',()=>{
  }).catch(()=>{const status=$('importStatus');if(status)status.textContent='Built-in KiCad symbols are unavailable. Other components remain searchable.'})
 })
 const boardProfiles=Parts.definitions.filter(p=>p.type==='board')
+const placementMargin=24
+function placementBox(p,x,y,angle=0,margin=placementMargin){
+ const w=angle%180?p.h:p.w,h=angle%180?p.w:p.h
+ return {left:x-margin,top:y-margin,right:x+w+margin,bottom:y+h+margin}
+}
+function boxesOverlap(a,b){return a.left<b.right&&b.left<a.right&&a.top<b.bottom&&b.top<a.bottom}
+function occupiedPlacementBoxes(ignore=-1){
+ return layout().filter(o=>o.i!==ignore).map(o=>placementBox(o.p,o.left,o.top,o.angle))
+}
+function placementAvailable(p,x,y,angle=0,ignore=-1){
+ const candidate=placementBox(p,x,y,angle)
+ return !occupiedPlacementBoxes(ignore).some(box=>boxesOverlap(candidate,box))
+}
+function gridPlacement(p,ignore=-1){
+ const widthStep=Math.max(160,p.w+placementMargin*2),heightStep=Math.max(140,p.h+placementMargin*2)
+ // Reserve the board's left-hand region and scan a bounded, deterministic
+ // grid. Each candidate is checked against actual rotated bounds, so a tall
+ // board or dense package cannot collide with an earlier placement.
+ for(let row=0;row<80;row++)for(let column=0;column<8;column++){
+  const x=440+column*widthStep,y=40+row*heightStep
+  if(placementAvailable(p,x,y,0,ignore))return {x,y}
+ }
+ return {x:440,y:40+80*heightStep}
+}
+// Compatibility name retained for existing canvas consumers; the old fixed
+// two-column implementation is gone, and this delegates to collision-aware
+// placement using the supplied profile.
 function physicalSlot(index){
- const column=index%2,row=Math.floor(index/2)
- return {x:440+column*420,y:40+row*210}
+ const p=arguments[1]||{w:180,h:120},ignore=arguments[2]??-1
+ return gridPlacement(p,ignore)
+}
+function resolvePlacement(p,requested,ignore=-1){
+ if(!requested)return gridPlacement(p,ignore)
+ const origin={x:requested.x-p.w/2,y:requested.y-p.h/2}
+ if(placementAvailable(p,origin.x,origin.y,0,ignore))return origin
+ const step=Math.max(32,Math.min(96,Math.max(p.w,p.h)/3)),rings=18
+ for(let ring=1;ring<=rings;ring++){
+  const points=[]
+  for(let i=-ring;i<=ring;i++)points.push([i,-ring],[i,ring],[-ring,i],[ring,i])
+  for(const [dx,dy] of points){const candidate={x:origin.x+dx*step,y:origin.y+dy*step};if(placementAvailable(p,candidate.x,candidate.y,0,ignore))return candidate}
+ }
+ return physicalSlot(0,p,ignore)
 }
 function chooseHardware(p,at){
  if(p.type==='board'){
@@ -30,7 +69,7 @@ function chooseHardware(p,at){
  }else{
   remember();idx=d.loads.length
   const physical={...p,type:p.type||'module',w:Number(p.w)||180,h:Number(p.h)||120,pads:Array.isArray(p.pads)?p.pads:[],asset:p.asset||null,art:p.art||'physical'}
-  const pos=at?{x:at.x-physical.w/2,y:at.y-physical.h/2}:physicalSlot(d.loads.length)
+  const pos=resolvePlacement(physical,at)
   d.loads.push({...Parts.peripheral(physical),...pos})
   $('library').open=true;edit();fit()
  }
@@ -282,9 +321,12 @@ map.onpointermove=e=>{
   // unreachable after a large pointer move, while preserving its geometry.
   const margin=16, maxX=view.x+view.w-g.origin.w-margin, maxY=view.y+view.h-g.origin.h-margin
   const x=Math.max(view.x+margin,Math.min(maxX,requestedX)),y=Math.max(view.y+margin,Math.min(maxY,requestedY))
-  if(g.i<0)Object.assign(d,{boardX:x,boardY:y})
-  else Object.assign(d.loads[g.i],{x,y})
-  g.moved=true
+  const movedProfile=Parts.model(g.i<0?d:d.loads[g.i],g.i<0),movedAngle=g.i<0?(d.angle||0):(d.loads[g.i].angle||0)
+  if(placementAvailable(movedProfile,x,y,movedAngle,g.i)){
+   if(g.i<0)Object.assign(d,{boardX:x,boardY:y})
+   else Object.assign(d.loads[g.i],{x,y})
+   g.moved=true
+  }else $('hint').textContent='Placement blocked: keep the physical bounds clear of another component.'
  }else{view.x+=g.p.x-p.x;view.y+=g.p.y-p.y}
  renderCanvas()
 }
@@ -306,8 +348,17 @@ map.onpointercancel=()=>{
  previewPoint=null
  if(gesture){d=gesture.state.d;idx=gesture.state.idx;gesture=null;edit()}
 }
-if($('rotateBoard'))$('rotateBoard').onclick=()=>{remember();d.angle=((d.angle||0)+90)%360;edit();fit()}
-if($('rotatePart'))$('rotatePart').onclick=()=>{const l=d.loads[idx];remember();l.angle=((l.angle||0)+90)%360;edit();fit()}
+if($('rotateBoard'))$('rotateBoard').onclick=()=>{
+ const p=Parts.model(d,true),next=((d.angle||0)+90)%360,o=layout()[0]
+ if(!placementAvailable(p,o.left,o.top,next,-1)){ $('hint').textContent='Rotation blocked: physical bounds would overlap another component.';return }
+ remember();d.angle=next;edit();fit()
+}
+if($('rotatePart'))$('rotatePart').onclick=()=>{
+ const l=d.loads[idx];if(!l)return
+ const p=Parts.model(l),next=((l.angle||0)+90)%360,o=layout()[idx+1]
+ if(!placementAvailable(p,o.left,o.top,next,idx)){ $('hint').textContent='Rotation blocked: physical bounds would overlap another component.';return }
+ remember();l.angle=next;edit();fit()
+}
 if($('boardMenu'))$('boardMenu').onchange=e=>{
  const p=Parts.get(e.target.value)
  if(p)chooseHardware(p)

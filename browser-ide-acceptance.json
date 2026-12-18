@@ -45,16 +45,16 @@
   "selected": [
     {
       "query": "resistor",
-      "name": "2.2 inch Basic Flex Resistor",
-      "id": "physical:10264_flexSensor_ea7",
-      "source": "Fritzing core",
+      "name": "Resistor",
+      "id": "physical:5BandResistorModuleI",
+      "source": "Brendan Howell",
       "terminals": 2
     },
     {
       "query": "resistor",
-      "name": "2.2 inch Basic Flex Resistor",
-      "id": "physical:10264_flexSensor_ea7",
-      "source": "Fritzing core",
+      "name": "Resistor",
+      "id": "physical:5BandResistorModuleI",
+      "source": "Brendan Howell",
       "terminals": 2
     },
     {
@@ -80,10 +80,10 @@
     },
     {
       "query": "battery",
-      "name": "\"Uh-oh\" Battery Level Indicator Kit",
-      "id": "physical:prefix0000_KIT-11087",
-      "source": "Fritzing core · SparkFun contribution",
-      "terminals": 6
+      "name": "Battery",
+      "id": "physical:1000AFDF10011leg",
+      "source": "Brendan Howell/Dirk van Osterbosch/Lionel Michel",
+      "terminals": 2
     },
     {
       "query": "DRV8833",
@@ -109,7 +109,7 @@
   },
   "visibleParts": 9,
   "reopenedVisible": true,
-  "terminals": 82,
+  "terminals": 78,
   "wires": 1,
   "persistedLoads": 7,
   "rotation": 90,

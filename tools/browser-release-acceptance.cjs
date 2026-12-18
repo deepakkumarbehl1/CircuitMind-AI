@@ -32,7 +32,10 @@ function routeThroughServer(page) {
 
 async function main() {
   const browser = await chromium.launch({ headless: true, executablePath: process.env.CHROME_PATH || 'C:/Program Files/Google/Chrome/Application/chrome.exe', args: ['--no-sandbox'] })
-  const errors = [], failed = [], viewports = [{ width: 1366, height: 768 }, { width: 1920, height: 1080 }]
+  const errors = [], failed = [], viewports = [
+    { width: 1920, height: 1080 }, { width: 1366, height: 768 },
+    { width: 1024, height: 768 }, { width: 768, height: 1024 }, { width: 390, height: 844 }
+  ]
   const evidence = { transport: 'server-handler', viewports: [], workspaces: [], placement: null, mentor: null, pageErrors: errors, failedRequests: failed }
   try {
     for (const viewport of viewports) {
@@ -62,6 +65,10 @@ async function main() {
         }, check)
         assert.equal(state.visibleAnchor, true)
         assert.equal(state.visibleContent, true)
+        if (check.name === 'Architect') {
+          assert.ok(await page.locator('#architecturePanel').evaluate(element => !element.hidden && element.getClientRects().length), `Architect architecture map is not integrated at ${viewport.width}px`)
+          assert.ok(await page.locator('#architectureMap').count())
+        }
         assert.equal(state.horizontalOverflow, false, `${check.name} overflows horizontally at ${viewport.width}px`)
         assert.equal(state.panelOverlap, false, `${check.name} panels overlap at ${viewport.width}px`)
         assert.ok(state.boxes.anchor.top < state.boxes.frame.bottom && state.boxes.anchor.bottom > state.boxes.frame.top, `${check.name} anchor is outside the viewport at ${viewport.width}px`)

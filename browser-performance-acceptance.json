@@ -5,138 +5,103 @@
     "height": 768
   },
   "timesMs": {
-    "startup": 1057.47,
-    "workspace:Learn": 158.53,
-    "workspace:Architect": 404.59,
-    "workspace:Build": 97.77,
-    "workspace:Simulate": 45.5,
-    "workspace:Code": 117.18,
-    "workspace:Review": 117.55,
-    "keyboard:load-search": 47.06,
-    "search:HC-SR04": 147.98,
-    "keyboard:component-search": 242.5,
-    "placement": 555.6,
-    "wiring": 246.66,
-    "canvas:move": 175.06,
-    "canvas:zoom": 44.75,
-    "search:last": 108.52,
-    "review:scan": 131.43,
-    "documentation:open": 91.13
+    "startup": 805.75,
+    "workspace:Learn": 94.08,
+    "workspace:Architect": 400.42,
+    "workspace:Build": 84.16,
+    "workspace:Simulate": 48.27,
+    "workspace:Code": 83.46,
+    "workspace:Review": 83.85,
+    "keyboard:load-search": 39.27,
+    "search:HC-SR04": 147.14,
+    "keyboard:component-search": 227.46,
+    "placement": 463.17,
+    "wiring": 286.87,
+    "canvas:move": 50.25,
+    "canvas:zoom": 51.64,
+    "search:last": 137.62,
+    "review:scan": 361.94,
+    "documentation:open": 152.33
   },
   "repeatedSearchMs": [
-    140.15,
-    134.16,
-    121.08,
-    116.5,
-    119.18,
-    113.95,
-    116.63,
-    136.91,
-    120.52,
-    108.52
+    125.4,
+    133.58,
+    115.95,
+    116.52,
+    121.8,
+    128.26,
+    133.56,
+    116.13,
+    178.59,
+    137.62
   ],
   "interactionBudgetMs": 100,
   "repeatStable": true,
   "longTasks": [
     {
       "name": "self",
-      "start": 646.9000000059605,
-      "duration": 64
+      "start": 948.8000000119209,
+      "duration": 199
     },
     {
       "name": "self",
-      "start": 712.5,
+      "start": 1961.800000011921,
+      "duration": 58
+    },
+    {
+      "name": "self",
+      "start": 2547.800000011921,
+      "duration": 339
+    },
+    {
+      "name": "self",
+      "start": 3372.5,
+      "duration": 50
+    },
+    {
+      "name": "self",
+      "start": 3719.0999999940395,
+      "duration": 60
+    },
+    {
+      "name": "self",
+      "start": 3789.300000011921,
+      "duration": 91
+    },
+    {
+      "name": "self",
+      "start": 4090.2000000178814,
+      "duration": 96
+    },
+    {
+      "name": "self",
+      "start": 4236.5999999940395,
       "duration": 89
     },
     {
       "name": "self",
-      "start": 825.1999999880791,
-      "duration": 79
+      "start": 4532.4000000059605,
+      "duration": 99
     },
     {
       "name": "self",
-      "start": 1321.9000000059605,
-      "duration": 159
+      "start": 4676,
+      "duration": 76
     },
     {
       "name": "self",
-      "start": 1799.5999999940395,
-      "duration": 54
-    },
-    {
-      "name": "self",
-      "start": 2442.5999999940395,
-      "duration": 97
-    },
-    {
-      "name": "self",
-      "start": 2751.4000000059605,
-      "duration": 50
-    },
-    {
-      "name": "self",
-      "start": 3047.5,
-      "duration": 433
-    },
-    {
-      "name": "self",
-      "start": 3661.0999999940395,
+      "start": 4868.4000000059605,
       "duration": 53
     },
     {
       "name": "self",
-      "start": 3726.5999999940395,
-      "duration": 74
+      "start": 4932.9000000059605,
+      "duration": 87
     },
     {
       "name": "self",
-      "start": 4035.5999999940395,
-      "duration": 79
-    },
-    {
-      "name": "self",
-      "start": 4382.300000011921,
-      "duration": 56
-    },
-    {
-      "name": "self",
-      "start": 4448.0999999940395,
-      "duration": 68
-    },
-    {
-      "name": "self",
-      "start": 4735.5,
-      "duration": 62
-    },
-    {
-      "name": "self",
-      "start": 4812.9000000059605,
-      "duration": 80
-    },
-    {
-      "name": "self",
-      "start": 5075.9000000059605,
-      "duration": 62
-    },
-    {
-      "name": "self",
-      "start": 5149.5,
-      "duration": 67
-    },
-    {
-      "name": "self",
-      "start": 5345.5999999940395,
-      "duration": 50
-    },
-    {
-      "name": "self",
-      "start": 5407,
-      "duration": 69
-    },
-    {
-      "name": "self",
-      "start": 5605.699999988079,
-      "duration": 71
+      "start": 6268.4000000059605,
+      "duration": 52
     }
   ],
   "pageErrors": [],

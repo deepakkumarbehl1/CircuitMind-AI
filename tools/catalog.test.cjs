@@ -25,6 +25,12 @@ test('legacy source records normalize into one searchable, placeable registry', 
   assert.ok(part.sourceName)
   assert.ok(part.pads.every(pin => Number.isFinite(pin.x) && Number.isFinite(pin.y)))
   assert.equal(part.id.startsWith('physical:'), true)
+  assert.equal(part.profileKind,'bare-ic')
+  assert.equal(part.dimensionSource,'documented-mm')
+  assert.ok(part.widthMM>0&&part.heightMM>0)
+  assert.ok(part.pads.every(pin=>pin.x>=0&&pin.x<=part.w&&pin.y>=0&&pin.y<=part.h))
+  const resistor=library.search('resistor')[0]
+  assert.equal(resistor.profileKind,'discrete-component')
 })
 
 test('generated local archive definitions join the same universal registry',()=>{

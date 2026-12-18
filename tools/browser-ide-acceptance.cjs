@@ -68,6 +68,13 @@ async function main(){
  const visible=await page.evaluate(()=>[...document.querySelectorAll('#map [data-part]')].map(el=>{const b=el.getBBox();return {part:el.dataset.part,width:b.width,height:b.height}}))
  assert.equal(visible.length,after)
  assert.ok(visible.every(part=>part.width>0&&part.height>0),'every placed component must have visible physical bounds')
+ const placementCollisions=await page.evaluate(()=>{
+  const boxes=[...document.querySelectorAll('#map [data-part]')].map(el=>{const b=el.getBoundingClientRect();return {left:b.left,top:b.top,right:b.right,bottom:b.bottom,part:el.dataset.part}})
+  const overlaps=[]
+  for(let i=0;i<boxes.length;i++)for(let j=i+1;j<boxes.length;j++)if(boxes[i].left<boxes[j].right&&boxes[j].left<boxes[i].right&&boxes[i].top<boxes[j].bottom&&boxes[j].top<boxes[i].bottom)overlaps.push([boxes[i].part,boxes[j].part])
+  return overlaps
+ })
+ assert.deepEqual(placementCollisions,[],'generic placement must not overlap physical component bounds')
  const labelCollisions=await page.evaluate(()=>[...document.querySelectorAll('#map [data-terminal-group]')].reduce((total,group)=>{const boxes=[...group.querySelectorAll('.terminal-label')].map(label=>label.getBBox());for(let i=0;i<boxes.length;i++)for(let j=i+1;j<boxes.length;j++)if(boxes[i].x<boxes[j].x+boxes[j].width&&boxes[j].x<boxes[i].x+boxes[i].width&&boxes[i].y<boxes[j].y+boxes[j].height&&boxes[j].y<boxes[i].y+boxes[i].height)total++;return total},0))
  assert.equal(labelCollisions,0,'terminal labels must not overlap within a component')
  const terminalGeometry=await page.evaluate(()=>({visibleRadii:[...document.querySelectorAll('#map .terminal-indicator>circle')].map(node=>Number(node.getAttribute('r'))),hitRadii:[...document.querySelectorAll('#map .contact-hit')].map(node=>Number(node.getAttribute('r')))}))
