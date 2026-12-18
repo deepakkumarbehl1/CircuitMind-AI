@@ -34,6 +34,8 @@ The project header now includes a bounded client-side search field. Filtering
 does not renumber projects: selecting a filtered result still activates its
 original workspace record. Release acceptance exercised duplicate → search →
 clear → import → recovery through the production DOM.
+The same run now submits malformed JSON and confirms the project count and
+active workspace remain unchanged after the rejection.
 
 ## Canvas editing acceptance checkpoint (2026-12-19)
 

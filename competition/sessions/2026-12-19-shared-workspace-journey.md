@@ -34,4 +34,5 @@ The same release run duplicated the active project, filtered the project
 picker with `copy`, cleared the filter, imported a bounded JSON fixture and
 recovered a local snapshot as an independent project. The filtered option kept
 its original project index, so project selection remained correct while the
-list was narrowed.
+list was narrowed. A malformed JSON upload was rejected with no project-count
+change, confirming the import failure path leaves the active workspace intact.
