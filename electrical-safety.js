@@ -228,6 +228,7 @@ function inspectElectricalSafety(circuit={}){
   for(const finding of powerTree.findings||[])add(finding.rule,finding.severity,finding.message,{verification:finding.verification,classification:finding.classification,affected:finding.affected,terminals:finding.terminals,source:finding.source,correction:finding.recommendation,recommendation:finding.recommendation,calculation:finding.calculation,consequence:finding.consequence,missingComponent:finding.missingComponent})
  if(!loads.length&&!nets.length&&!powerTree.enabled)add('CM-COVERAGE-000','Unknown','No connected electrical topology was supplied; circuit safety is unverified.',{verification:'unknown'})
  const unique=[],seen=new Set();for(const finding of findings){const key=JSON.stringify([finding.rule,finding.severity,finding.message,finding.affected,finding.terminals]);if(seen.has(key))continue;seen.add(key);unique.push({...finding,id:key})}
- return {findings:unique,powerTree,coverage:{rulesEvaluated:8+(powerTree.enabled?12:0),findings:unique.length,verified:unique.every(f=>f.severity!=='Unknown')}}
+ const coverageStatus=unique.some(f=>f.severity==='Unknown')?'unknown':unique.length?'reviewed':'unverified'
+ return {findings:unique,powerTree,coverage:{rulesEvaluated:8+(powerTree.enabled?12:0),findings:unique.length,verified:coverageStatus==='reviewed',status:coverageStatus}}
 }
 if(typeof module!=='undefined')module.exports={inspectElectricalSafety,studioSafetyTopology};else window.inspectElectricalSafety=inspectElectricalSafety

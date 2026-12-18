@@ -95,7 +95,8 @@ function componentRequirements(circuit, resolveDependencies, profiles, maxDepth 
 
 function procurementItem(item) {
   const evidence = sourceRecord(item)
-  return {kind:first(item.kind, item.category, 'supporting component'), quantity:Math.max(1, Number(item.quantity) || 1),
+  const mandatory=item.mandatory===true||item.required===true||item.missing===true
+  return {kind:first(item.kind, item.category, 'supporting component'), quantity:Math.max(1, Number(item.quantity) || 1), mandatory, requirementType:mandatory?'manufacturer-required':'engineering-recommendation',
     specification:first(item.specification, item.value, 'Documented specification required'), reason:first(item.reason, 'Required by the verified circuit evidence.'),
     severity:first(item.severity, 'Review'), missing:item.missing === true, source:evidence, alternatives:[]}
 }

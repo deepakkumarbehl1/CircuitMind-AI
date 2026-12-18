@@ -6,14 +6,29 @@ const platformAdapters={
  'RP2350':Object.freeze({id:'rp2040-arduino',target:'rp2040:rp2040:rpipico2',serial:'Serial',i2c:'assignable',libraries:Object.freeze({BME280:['Adafruit_BME280','Adafruit_BusIO','Adafruit_Unified_Sensor'],SHT31:['Adafruit_SHT31','Adafruit_BusIO']}),validatePair:(pin,clock)=>[0,4,8,12,16,20].includes(pin)&&clock===pin+1})
 }
 const targets=Object.freeze(Object.fromEntries(Object.entries(platformAdapters).map(([name,adapter])=>[name,adapter.target])))
-function platformFor(board){return platformAdapters[board]||null}
+const platformIdentities=Object.freeze(Object.fromEntries(Object.entries(platformAdapters).flatMap(([name,adapter])=>[
+ [adapter.id,{name,id:adapter.id,target:adapter.target}],
+ [adapter.target,{name,id:adapter.id,target:adapter.target}]
+])))
+function platformFor(board){
+ if(typeof board==='string')return platformAdapters[board]||platformIdentities[board]||null
+ if(!board||typeof board!=='object')return null
+ const identity=board.platformId||board.platform||board.target||board.controllerId||board.boardId||board.board||board.id
+ return platformIdentities[identity]||platformAdapters[identity]||null
+}
+function resolvePlatformController(controller){
+ const adapter=platformFor(controller)
+ if(!adapter)return {supported:false,reason:'Unsupported controller identity; select a documented board variant and target.'}
+ return {supported:true,identity:{id:adapter.id,target:adapter.target,name:adapter.name},adapter}
+}
 function registerPlatformAdapter(name,adapter){
  if(typeof name!=='string'||!/^[A-Za-z0-9][A-Za-z0-9 ._-]{1,60}$/.test(name)||!adapter||typeof adapter!=='object'||typeof adapter.id!=='string'||typeof adapter.target!=='string'||typeof adapter.validatePair!=='function')throw Error('Platform adapter requires a name, id, target and pin validator.')
  platformAdapters[name]=Object.freeze({...adapter,libraries:Object.freeze({...adapter.libraries})})
  return platformAdapters[name]
 }
 function firmwarePreflight(c,links=[]){
- const adapter=platformFor(c?.board==='ESP32-P4 Function EV v1.5.2'?'ESP32-P4':c?.board)
+ const controller=c?.controller||c
+ const adapter=platformFor(controller?.board==='ESP32-P4 Function EV v1.5.2'?{target:'esp32:esp32:esp32p4'}:controller)
  const errors=[],warnings=[],libraries=new Set(['Arduino']),headers=new Set(['Arduino']),protocols=new Set(),assignments=[]
  if(!adapter)errors.push('Unsupported controller platform: '+String(c?.board||'unknown')+'.')
  const ports=Array.isArray(c?.ports)?c.ports:[]
@@ -51,9 +66,8 @@ function firmwarePreflight(c,links=[]){
  return {adapter,errors:[...new Set(errors)],warnings:[...new Set(warnings)],libraries:[...libraries],headers:[...headers],protocols:[...protocols],assignments}
 }
 function generateSketch(c,links=[]){
- const board=c.board==='ESP32-P4 Function EV v1.5.2'?'ESP32-P4':c.board
- const adapter=platformFor(board),target=adapter?.target||''
- const preflight=firmwarePreflight({...c,board},links)
+ const identity=c.controller||c,adapter=platformFor(identity),board=adapter?.name||(c.board==='ESP32-P4 Function EV v1.5.2'?'ESP32-P4':c.board),target=adapter?.target||''
+ const preflight=firmwarePreflight({...c,board,controller:identity},links)
  const warnings=[...preflight.warnings],errors=[...preflight.errors],libs=new Set(preflight.libraries),headers=new Set(preflight.headers||['Arduino'])
  const declarations=[],setup=[],loop=[]
  const requestedInterval=c?.firmware?.loopIntervalMs??c?.loopIntervalMs??1000
@@ -136,5 +150,5 @@ function generateFirmwareProject(project){
  const errors=firmware.flatMap(item=>item.errors.map(error=>item.name+': '+error)).concat(contracts.filter(x=>x.status==='unresolved').map(x=>x.id+' has unresolved TX/RX assignments'))
  return {schemaVersion:1,firmware,contracts,errors:[...new Set(errors)],ready:errors.length===0}
 }
-if(typeof module!=='undefined')module.exports={targets,platformAdapters,platformFor,registerPlatformAdapter,firmwarePreflight,generateSketch,generateFirmwareProject}
-if(typeof window!=='undefined')window.CircuitMindFirmware={targets,platformAdapters,platformFor,registerPlatformAdapter,firmwarePreflight,generateSketch,generateFirmwareProject}
+if(typeof module!=='undefined')module.exports={targets,platformAdapters,platformFor,resolvePlatformController,registerPlatformAdapter,firmwarePreflight,generateSketch,generateFirmwareProject}
+if(typeof window!=='undefined')window.CircuitMindFirmware={targets,platformAdapters,platformFor,resolvePlatformController,registerPlatformAdapter,firmwarePreflight,generateSketch,generateFirmwareProject}
