@@ -77,6 +77,7 @@ try{
  else if(localStorage.cmStudy)workspace=initialWorkspace(JSON.parse(localStorage.cmStudy,(k,v)=>v==='unknown'?NaN:v))
 }catch{storageOK=false}
 let project=workspace.projects[workspace.active],d=project.circuits[project.current],idx=0,version=0
+let auditCacheVersion=-1,auditCache=null
 window.CircuitMindStudio={getCircuit:()=>d,getProject:()=>project,getParts:()=>window.CircuitMindParts||null,importProject:incoming=>{
  if(!incoming||typeof incoming!=='object'||typeof incoming.name!=='string'||!Array.isArray(incoming.circuits)||!incoming.circuits.length||!Array.isArray(incoming.links)||incoming.circuits.some(c=>!c||typeof c.name!=='string'||!Array.isArray(c.loads)||!Array.isArray(c.ports)))throw Error('Portable project must contain bounded circuits, loads, ports and links.')
  const copy=decodeWorkspace(JSON.stringify({...incoming,current:0}));copy.current=0;workspace.projects.push(copy);workspace.active=workspace.projects.length-1;project=copy;commitView();return copy
@@ -101,8 +102,11 @@ function auditStudioCircuit(circuit,index,result=verifyCircuit(project,index,cir
  return result
 }
 const currentAudit=()=>{
+ if(auditCacheVersion===version&&auditCache)return auditCache
  d.loads.forEach(applyElectricalEvidence)
- return auditStudioCircuit(d,project.current)
+ auditCache=auditStudioCircuit(d,project.current)
+ auditCacheVersion=version
+ return auditCache
 }
 if(window.CircuitMindStudio)Object.assign(window.CircuitMindStudio,{getAudit:()=>currentAudit(),reassess:()=>{const audit=currentAudit();edit();return audit}})
 function reviewLine(parent,title,detail){
@@ -623,7 +627,10 @@ function go(k){
  if($('architecturePanel'))$('architecturePanel').hidden=k!=='Architect'
  if($('system'))$('system').hidden=!['Architect','Review'].includes(k)
  if($('library'))$('library').hidden=['Code','Review'].includes(k)
- if(['Architect','Build'].includes(k)&&$('library'))$('library').open=true
+ if(['Architect','Build'].includes(k)&&$('library')){
+  $('library').open=true
+  if(typeof library==='function')library()
+ }
  if(k==='Firmware'||k==='Code'){openEditor();$('title').textContent='Code · Firmware Studio'}
  if(k==='Simulate'){$('simulationPanel')?.setAttribute('open','')}
  if(k==='Review')$('scanProject')?.focus()
@@ -721,13 +728,20 @@ function addCustom(p){
 function library(){
  $('parts').replaceChildren()
  const physical=window.CircuitMindPhysicalLibrary
+ if(!physical&&typeof window.loadCircuitMindScript==='function'){
+  if($('partNote'))$('partNote').textContent='Loading the physical component registry…'
+  window.loadCircuitMindScript('catalog.js').then(()=>{if($('library').open)library()}).catch(()=>{if($('partNote'))$('partNote').textContent='Physical registry unavailable. Built-in profiles remain available.'})
+  return
+ }
  if(physical){
   const counts=physical.stats||{}
   if($('size'))$('size').textContent=(counts.searchIndexedDefinitions||0)+' indexed · '+(counts.placementEligibleDefinitions||0)+' placeable · '+(counts.uniquePhysicalArtwork||0)+' artworks'
   const query=$('filter').value||'', source=$('vendor').value==='built'?'':$('vendor').value
   let offset=0
+  const pageSize=30
   const renderPhysical=()=>{
-   const batch=physical.search(query,{source,offset,limit:60})
+   const result=physical.page?physical.page(query,{source,offset,limit:pageSize}):{items:physical.search(query,{source,offset,limit:pageSize}),total:physical.count?physical.count(query,{source}):0}
+   const batch=result.items
    batch.forEach(p=>{
     const btn=document.createElement('button');btn.className='hardwareCard physical-card';btn.type='button';btn.draggable=true
     const image=p.thumbnail||p.asset
@@ -745,10 +759,10 @@ function library(){
    })
    offset+=batch.length
    $('parts').querySelector('.library-more')?.remove()
-   if(batch.length===60){
+   if(batch.length===pageSize){
     const more=document.createElement('button');more.className='library-more';more.type='button';more.textContent='Load more physical components';more.onclick=()=>{more.remove();renderPhysical()};$('parts').append(more)
    }
-   const matching=physical.count?physical.count(query,{source}):physical.search(query,{source,offset:0,limit:500}).length
+   const matching=result.total
    if($('partNote'))$('partNote').textContent=(source?source+' · ':'')+(query?matching+' matching · ':'')+'Showing '+Math.min(offset,matching)+' of '+matching+' physical components · thumbnails load on demand'
   }
   renderPhysical()
@@ -762,9 +776,15 @@ function library(){
  btn.onclick=()=>insert(i)
  $('parts').append(btn)
  })
- discover()
+ // Online discovery is demand-driven. Re-running it on every library repaint
+ // added avoidable supplier-index work while switching workspaces.
+ if(typeof window.discover==='function' && ($('filter').value||'').trim())discover()
 }
-$('filter').oninput=library
+let libraryRefreshTimer
+// Coalesce bursts of keystrokes without rebuilding sixty cards for each
+// character. A bounded delay keeps deliberate searches responsive while
+// making keyboard entry one registry repaint rather than one per key.
+$('filter').oninput=()=>{clearTimeout(libraryRefreshTimer);libraryRefreshTimer=setTimeout(library,80)}
 map.ondragover=e=>e.preventDefault()
 map.ondrop=e=>{
  e.preventDefault()
@@ -911,6 +931,17 @@ $('linkForm').onsubmit=e=>{
  project.links.push(link);draw()
  }
 }
+function workspaceReport(){
+ // A normal Studio edit has one circuit. Reusing its already computed
+ // CircuitGuard result avoids running the legacy project scan a second time
+ // during every placement, drag or field edit. Multi-circuit projects still
+ // use the complete report path so cross-circuit links remain covered.
+ if(project.circuits.length===1&&typeof dependencies==='function'){
+  const audit=currentAudit()
+  return {scope:'GPIO allocation, high-level overvoltage comparisons and partial 5 V estimates. No physical verification or safety certification.',project,audits:[{circuit:d.name,j1:j1Map(d),...audit,scan:dependencies(d,audit,reservations(project,project.current).length)}]}
+ }
+ return reportFor(project)
+}
 function refreshWorkspace(){
  $('breadcrumb').textContent=d.name+' / '+d.board+' · '+(d.boardEvidence?'Provisional map':d.board===evBoard?'J1 subset':'Illustrative GPIO map')
  if(d.boardEvidence){
@@ -932,7 +963,7 @@ function refreshWorkspace(){
  const circuits=project.circuits
  $('circuitTabs').replaceChildren()
  $('systemReview').replaceChildren()
- const report=reportFor(project)
+ const report=workspaceReport()
  let total=0
  circuits.forEach((c,i)=>{
  const tab=document.createElement('button')

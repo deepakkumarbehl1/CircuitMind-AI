@@ -22,6 +22,7 @@ async function main(){
   const name=await page.evaluate(query=>window.CircuitMindPhysicalLibrary.search(query,{limit:1})[0]?.name,query);assert.ok(name,`No physical definition found for ${query}`)
   await page.locator('#library').evaluate(el=>{el.open=true;el.dispatchEvent(new Event('toggle'))})
   await page.locator('#filter').fill(name)
+  await page.waitForFunction(expected=>Array.from(document.querySelectorAll('#parts .hardwareCard')).some(card=>card.textContent.includes(expected)),name)
   const card=page.locator('#parts .hardwareCard').filter({hasText:name}).first();assert.equal(await card.count(),1,`Search did not render ${name}`);await card.click()
   return name
  }

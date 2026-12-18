@@ -21,7 +21,22 @@ function findParts(index,q,host){
 }
 if(typeof module!=='undefined')module.exports={findParts,indexParts,matchesPart,validLink}
 else{
- const index=indexParts({...typeof suppliers==='undefined'?{}:suppliers,'evelta.com':typeof evelta==='undefined'?[]:evelta})
+ let index=[]
+ let supplierIndexReady=false
+ let supplierIndexLoad=null
+ const ensureSupplierIndex=()=>{
+  if(supplierIndexReady)return Promise.resolve(index)
+  if(supplierIndexLoad)return supplierIndexLoad
+  const load=typeof window.loadCircuitMindScript==='function'
+   ?Promise.allSettled(['suppliers.js','evelta.js'].map(name=>window.loadCircuitMindScript(name)))
+   :Promise.resolve([])
+  supplierIndexLoad=load.then(()=>{
+   index=indexParts({...typeof suppliers==='undefined'?{}:suppliers,'evelta.com':typeof evelta==='undefined'?[]:evelta})
+   supplierIndexReady=true
+   return index
+  })
+  return supplierIndexLoad
+ }
  const el=id=>document.getElementById(id)
  let saved=[]
  try{saved=JSON.parse(localStorage.cmParts||'[]')}catch{}
@@ -106,12 +121,17 @@ else{
  }catch{if(job===pending)status.textContent='Online discovery unavailable. Retry or use the supplier links below.'}
  finally{if(job===pending)lookup.disabled=false}
  }
- el('size').textContent=index.length.toLocaleString('en-US')+' supplier links'
+ el('size').textContent='supplier links load on demand'
  window.discover=()=>{
  const q=el('filter').value.trim(),v=el('vendor').value,out=el('matches'),links=el('links')
   pending?.abort();pending=null;live.replaceChildren();status.textContent=''
  el('online').hidden=!q;lookup.disabled=q.length<2
  el('notice').textContent='';out.replaceChildren();links.replaceChildren()
+ if(q&&!v&&!supplierIndexReady){
+  out.textContent='Loading the offline supplier index…'
+  ensureSupplierIndex().then(()=>{if(el('filter').value.trim()===q&&el('vendor').value===v)window.discover()})
+  return
+ }
  const row=(title,info,...controls)=>{
  const line=document.createElement('section'),label=document.createElement('div'),small=document.createElement('small')
  label.textContent=title;small.textContent=info;label.append(small);line.append(label,...controls);out.append(line)

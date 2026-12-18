@@ -1,7 +1,7 @@
 // Contextual Mentor presentation adapter. Mentor remains the primary intelligence layer;
 // the Smart Hardware Advisor contributes deterministic purchasing and compatibility evidence.
 const mentorTabs=['recommendations','architecture','compatibility','bom','troubleshooting','corrections']
-let mentorAdapter=null,mentorSnapshot={},mentorActive='recommendations'
+let mentorAdapter=null,mentorSnapshot={},mentorActive='recommendations',mentorRenderPending=false
 const mentorList=value=>Array.isArray(value)?value:(value==null?[]:[value])
 function mentorText(value){return typeof value==='string'?value:value?.message||value?.title||JSON.stringify(value)}
 function advisorFor(context){
@@ -26,6 +26,14 @@ function localMentorAdapter(){
 }
 function renderMentor(){const host=document.getElementById('mentorContent'),state=document.getElementById('mentorState');if(!host)return;document.querySelectorAll('[data-mentor-tab]').forEach(button=>button.setAttribute('aria-selected',String(button.dataset.mentorTab===mentorActive)));let items=[];try{items=mentorAdapter?.get?.(mentorActive,mentorSnapshot)||[]}catch(error){items=[{message:'Mentor adapter unavailable: '+error.message}]};if(!Array.isArray(items))items=[items];host.replaceChildren();if(!items.length){host.textContent=mentorAdapter?'No '+mentorActive+' guidance is available for this context.':'Ready for the autonomous Mentor adapter.'}else items.forEach(item=>{const row=document.createElement('div');row.className='mentor-item';row.textContent=mentorText(item);if(item?.requiresApproval===true||item?.approved===true){const button=document.createElement('button');button.className='mentor-action';button.textContent='Preview correction';button.onclick=()=>window.dispatchEvent(new CustomEvent('mentor:correction-preview',{detail:item}));row.append(' ',button)}host.append(row)});if(state)state.textContent=mentorAdapter?'connected · contextual':'integration point'}
 function registerMentorAdapter(adapter){if(!adapter||typeof adapter.get!=='function')throw Error('Mentor adapter must expose get(tab, context).');mentorAdapter=adapter;renderMentor();return {registered:true,tabs:mentorTabs.slice()}}
-function updateMentorContext(snapshot){mentorSnapshot=snapshot&&typeof snapshot==='object'?snapshot:{};renderMentor()}
+function scheduleMentorRender(){
+ if(mentorRenderPending)return
+ mentorRenderPending=true
+ const run=()=>{mentorRenderPending=false;renderMentor()}
+ if(typeof requestIdleCallback==='function')requestIdleCallback(run,{timeout:250})
+ else if(typeof setTimeout==='function')setTimeout(run,0)
+ else run()
+}
+function updateMentorContext(snapshot){mentorSnapshot=snapshot&&typeof snapshot==='object'?snapshot:{};scheduleMentorRender()}
 window.CircuitMindMentorUI={registerMentorAdapter,updateMentorContext,renderMentor,tabs:mentorTabs}
 window.addEventListener('load',()=>{registerMentorAdapter(localMentorAdapter()||{get:()=>[]});document.querySelectorAll('[data-mentor-tab]').forEach(button=>{button.onclick=()=>{mentorActive=button.dataset.mentorTab;renderMentor()}});renderMentor();window.dispatchEvent(new CustomEvent('mentor:ready'))})

@@ -47,3 +47,17 @@ test('validated discovery profiles register once and become placeable immediatel
  assert.equal(first.profile.pads[0].label,'VCC')
  assert.equal(library.stats.placementEligibleDefinitions,1)
 })
+
+test('paginated search reports one cached result set and invalidates after registration',()=>{
+ const context={window:{addEventListener(){}},document:{getElementById(){return null}},coreLibrary:[],adafruitLibrary:[],kicadPackageLibrary:[],importedLibrary:[]}
+ vm.createContext(context);vm.runInContext(fs.readFileSync('catalog.js','utf8'),context)
+ const library=context.window.CircuitMindPhysicalLibrary
+ const first=library.page('fixture',{limit:1})
+ assert.equal(first.total,0)
+ assert.equal(first.items.length,0)
+ library.register({id:'fixture:page-v1',name:'Fixture page board',variant:'Fixture page board v1',source:'https://fixture.invalid/page',sourceName:'Fixture',license:'CC BY-SA 3.0',asset:'/assets/components/page.svg',thumbnail:'/assets/components/page.svg',pads:[{id:'1',label:'VCC',x:1,y:1}]})
+ const second=library.page('fixture',{limit:1})
+ assert.equal(second.total,1)
+ assert.equal(second.items[0].variant,'Fixture page board v1')
+ assert.equal(library.count('fixture'),1)
+})
