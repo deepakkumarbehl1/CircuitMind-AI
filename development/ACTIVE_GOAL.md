@@ -100,6 +100,15 @@ this assertion alongside duplicate/import/recovery and the complete workspace
 journey. The recovery dialog now selects a historical snapshot entry before
 restoring; legacy-data switching remains partial.
 
+## Startup and legacy migration checkpoint (2026-12-19)
+
+The real Chromium startup smoke now includes malformed saved-workspace
+preservation, optional dependency 404/timeout degradation, saved electrical
+evidence and legacy `cmStudy` migration. The targeted legacy scenario passed
+with the V4 rover project, the Legacy ultrasonic load visible and a promoted
+`cmWorkspace` serializer. Arbitrary legacy route aliases remain a separate
+partial concern.
+
 ## Touch acceptance checkpoint (2026-12-19)
 
 Real mobile Chromium with CDP touch events verified canvas panning and three
@@ -180,6 +189,12 @@ The human-supplied UTF-16 report at `C:\Users\darsh\Desktop\firmware-final-accep
 - Full regression result for this checkpoint: 252 passed, 0 failed. Registry audit: 4,575 source definitions, 3,182 unique variants, 2,574 physical artworks, 43,317 documented terminals, 0 source-backed electrical profiles. Direct localhost browser acceptance remains separately blocked and is not claimed; `development/MANUAL_BROWSER_ACCEPTANCE.md` contains the actual-process checklist.
 
 The previous Mentor, workspace, simulation, firmware, registry and electrical checkpoints below remain historical evidence and are preserved.
+
+## Startup persistence checkpoint (2026-12-19)
+
+- Checkpoint `35725f0` closes a real startup acceptance defect: electrical inspector submissions previously refreshed the form only, leaving CircuitGuard findings and `cmWorkspace` stale until reload. Submissions now reassess the complete circuit, persist the updated profile and then refresh the inspector.
+- The startup harness now isolates each scenario once per page session (without clearing state on reload), selects the intended component before editing, and covers normal startup, optional dependency 404/timeout degradation, malformed workspace recovery, legacy `cmStudy` migration, saved electrical evidence, safety/BOM persistence and divider correction/undo.
+- Full Chromium startup smoke passed all eight scenarios; `node --test` passed 298/298 and `node tools/verify-acceptance-gates.cjs` validated 31 gates.
 
 ## P2/P3 project recovery and release integration (2026-12-18)
 
