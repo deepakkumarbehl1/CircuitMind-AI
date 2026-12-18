@@ -52,3 +52,23 @@ size.
 
 Direct localhost sockets remain an external browser restriction; these checks
 use the real server request handler and production DOM/scripts/styles.
+
+## Explicit label visibility acceptance (2026-12-19)
+
+The browser harness now checks more than label-to-label overlap. For every
+visible terminal label it measures screen-space intersection with the owning
+component artwork and with the owning component's visible terminal indicators.
+Labels that cannot be placed outside a dense component are hidden by the
+existing zoom/density policy rather than drawn over artwork. The generic
+renderer keeps the larger transparent `.contact-hit` target separate from the
+compact visible marker.
+
+`node tools/browser-ide-acceptance.cjs` passed with 14 visible labels,
+`artworkObstructions: 0` and `terminalObstructions: 0` after exercising the
+resistor, capacitor, HC-SR04, XL6009, battery, DRV8833 and ESP32-S3 records,
+movement, rotation, wiring, reload and screenshots at 1366×768 and 1920×1080.
+`node tools/browser-release-acceptance.cjs` repeated the screen-space checks
+after rotation at 1920×1080, 1366×768, 1024×768, 768×1024 and 390×844; every
+viewport reported visible labels with zero artwork or terminal obstructions,
+zero page errors and zero failed requests. Captured images remain under
+`.review/visual/` and were visually inspected for desktop and mobile layouts.

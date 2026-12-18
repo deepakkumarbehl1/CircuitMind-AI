@@ -100,7 +100,25 @@ async function main() {
       await boardTerminal.first().click()
       await loadTerminal.first().click()
       await page.waitForFunction(() => document.querySelectorAll('#map [data-wire]').length >= 1)
-      evidence.viewports.push({ viewport, workspaces: seen, placement: { ...placement, terminalInteraction: true, wires: await page.locator('#map [data-wire]').count() } })
+      await page.locator('#pick').selectOption('1')
+      await page.locator('#rotatePart').click()
+      const visualLabels = await page.evaluate(() => {
+        const overlap=(a,b)=>a.left<b.right&&b.left<a.right&&a.top<b.bottom&&b.top<a.bottom
+        const rect=node=>{const box=node.getBoundingClientRect();return {left:box.left,top:box.top,right:box.right,bottom:box.bottom,width:box.width,height:box.height}}
+        let visible=0,artwork=0,terminals=0
+        for(const label of document.querySelectorAll('#map .terminal-label')){
+          const labelBox=rect(label);if(labelBox.width<=0||labelBox.height<=0)continue;visible++
+          const group=label.closest('[data-terminal-group]'),part=document.querySelector('#map [data-part="'+group?.dataset.terminalGroup+'"]')
+          const art=[...(part?.children||[])].filter(node=>!node.classList.contains('part-hit')&&!node.classList.contains('terminal-indicator')&&node.tagName.toLowerCase()!=='defs')
+          if(art.some(node=>{const box=node.getBoundingClientRect();return box.width>0&&box.height>0&&overlap(labelBox,rect(node))}))artwork++
+          if([...group?.querySelectorAll('.terminal-indicator>circle')||[]].some(node=>overlap(labelBox,rect(node))))terminals++
+        }
+        return {visible,artwork,terminals}
+      })
+      assert.ok(visualLabels.visible>0, `labels missing at ${viewport.width}px`)
+      assert.equal(visualLabels.artwork, 0, `labels obscure artwork at ${viewport.width}px`)
+      assert.equal(visualLabels.terminals, 0, `labels obscure terminals at ${viewport.width}px`)
+      evidence.viewports.push({ viewport, workspaces: seen, visualLabels, placement: { ...placement, terminalInteraction: true, rotated: true, wires: await page.locator('#map [data-wire]').count() } })
       const visualDir = path.join(process.cwd(), '.review', 'visual')
       fs.mkdirSync(visualDir, { recursive: true })
       await page.screenshot({ path: path.join(visualDir, `release-${viewport.width}.png`), fullPage: false })
@@ -158,7 +176,7 @@ async function main() {
     evidence.mentor = { state: await page.locator('#mentorState').innerText(), tabs: mentor }
     const projectCount = () => page.locator('#projectPick option').count()
     const beforeProjectCopies = await projectCount()
-    await page.getByRole('button', { name: 'Duplicate', exact: true }).click()
+    await page.locator('#duplicateProject').click()
     await page.waitForFunction(count => document.querySelectorAll('#projectPick option').length === count + 1, beforeProjectCopies)
     assert.match(await page.locator('#status').innerText(), /Duplicated/)
     const imported = { schemaVersion: 1, project: { name: 'Release import fixture', current: 0, links: [], circuits: [{ name: 'Imported circuit', board: 'ESP32-S3', ports: [4, 5], loads: [] }] } }

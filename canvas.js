@@ -188,12 +188,14 @@ function labelPlan(p,zoomScale,connections,componentIndex){
  for(const a of p.pads){
   const key=a.id,force=linked.has(componentIndex+':'+key)||a.kind==='power'||a.kind==='ground',visible=force||zoomScale>=threshold
   if(!visible){result.set(key,{visible:false});continue}
-  const side=a.x<p.w/2?'left':'right',offset=5/Math.max(zoomScale,.1),width=Math.max(18,String(a.label||a.id).length*size*.58)/Math.max(zoomScale,.1),height=(size+4)/Math.max(zoomScale,.1),candidates=side==='left' ? [
-   {x:a.x-offset,y:a.y,anchor:'end'},
-   {x:a.x+offset,y:a.y-9/Math.max(zoomScale,.1),anchor:'start'}
+  const side=a.x<p.w/2?'left':'right',offset=5/Math.max(zoomScale,.1),width=Math.max(18,String(a.label||a.id).length*size*.58)/Math.max(zoomScale,.1),height=(size+4)/Math.max(zoomScale,.1),outside=side==='left'?-width-4:p.w+width+4,candidates=side==='left' ? [
+   {x:outside,y:a.y,anchor:'end'},
+   {x:outside,y:a.y-9/Math.max(zoomScale,.1),anchor:'end'},
+   {x:outside,y:a.y+12/Math.max(zoomScale,.1),anchor:'end'}
   ] : [
-   {x:a.x+offset,y:a.y,anchor:'start'},
-   {x:a.x-offset,y:a.y-9/Math.max(zoomScale,.1),anchor:'end'}
+   {x:outside,y:a.y,anchor:'start'},
+   {x:outside,y:a.y-9/Math.max(zoomScale,.1),anchor:'start'},
+   {x:outside,y:a.y+12/Math.max(zoomScale,.1),anchor:'start'}
   ]
   let chosen=null
   for(const candidate of candidates){const left=candidate.anchor==='end'?candidate.x-width:candidate.x,right=candidate.anchor==='end'?candidate.x:candidate.x+width,box={left,right,top:candidate.y-height,bottom:candidate.y+2/Math.max(zoomScale,.1)};if(!occupied.some(other=>other.left<box.right&&box.left<other.right&&other.top<box.bottom&&box.top<other.bottom)){occupied.push(box);chosen={...candidate,fontSize:size};break}}

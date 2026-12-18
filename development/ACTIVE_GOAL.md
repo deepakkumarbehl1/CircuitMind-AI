@@ -74,6 +74,13 @@ The previous Mentor, workspace, simulation, firmware, registry and electrical ch
 - Handler-routed Chromium release acceptance exercised duplicate, file import and snapshot recovery in addition to the six workspaces, all five required viewport sizes, terminal interaction and Mentor tabs. No page errors or failed requests were recorded. Gate `APP-PROJECT-RECOVERY-LOCAL` is recorded in the canonical acceptance register.
 - Remaining P2/P3 gaps are explicitly not hidden: group/box selection and full multi-component alignment tools are still pending; cross-device project synchronization is intentionally out of scope; direct localhost browser sockets remain blocked; external source-backed library/electrical-profile work belongs to the parallel thread.
 
+## Physical label visibility acceptance (2026-12-19)
+
+- Extended the generic canvas acceptance harness to measure screen-space label-to-artwork and label-to-terminal intersections in addition to label-to-label collisions. The existing compact visible terminal marker and larger accessible contact target remain separate.
+- Updated the reusable label planner to prefer exterior positions and hide a label when no collision-free exterior slot exists. This prevents labels from being drawn over imported artwork or terminal indicators while retaining zoom/density-aware visibility and hover/title inspection.
+- Chromium acceptance passed with 14 visible labels, zero artwork obstructions and zero terminal obstructions for the cross-category Studio journey. The release journey repeated the checks after rotation at 1920×1080, 1366×768, 1024×768, 768×1024 and 390×844, capturing screenshots in `.review/visual/` with zero page errors and failed requests.
+- The explicit gate is `APP-LABEL-VISUAL-LOCAL`. Text baked into source artwork is intentionally preserved; profiles without validated metric dimensions remain source-unit geometry.
+
 ## Mentor integration checkpoint (2026-12-15)
 
 - Integrated the UI-independent Mentor engine from checkpoint `4d828ba` into the current application without replacing the six-workspace shell or shared UI files owned by the parallel redesign thread.

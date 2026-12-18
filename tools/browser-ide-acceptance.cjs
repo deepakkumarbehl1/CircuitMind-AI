@@ -77,6 +77,23 @@ async function main(){
  assert.deepEqual(placementCollisions,[],'generic placement must not overlap physical component bounds')
  const labelCollisions=await page.evaluate(()=>[...document.querySelectorAll('#map [data-terminal-group]')].reduce((total,group)=>{const boxes=[...group.querySelectorAll('.terminal-label')].map(label=>label.getBBox());for(let i=0;i<boxes.length;i++)for(let j=i+1;j<boxes.length;j++)if(boxes[i].x<boxes[j].x+boxes[j].width&&boxes[j].x<boxes[i].x+boxes[i].width&&boxes[i].y<boxes[j].y+boxes[j].height&&boxes[j].y<boxes[i].y+boxes[i].height)total++;return total},0))
  assert.equal(labelCollisions,0,'terminal labels must not overlap within a component')
+ const visualLabelMetrics=await page.evaluate(()=>{
+  const overlap=(a,b)=>a.left<b.right&&b.left<a.right&&a.top<b.bottom&&b.top<a.bottom
+  const rect=node=>{const box=node.getBoundingClientRect();return {left:box.left,top:box.top,right:box.right,bottom:box.bottom,width:box.width,height:box.height}}
+  let artworkObstructions=0,terminalObstructions=0,visibleLabels=0;const artworkDetails=[],terminalDetails=[]
+  for(const label of document.querySelectorAll('#map .terminal-label')){
+   const labelBox=rect(label);if(labelBox.width<=0||labelBox.height<=0)continue
+   visibleLabels++
+   const group=label.closest('[data-terminal-group]'),partIndex=group?.dataset.terminalGroup,part=document.querySelector('#map [data-part="'+partIndex+'"]')
+   const artwork=[...(part?.children||[])].filter(node=>!node.classList.contains('part-hit')&&!node.classList.contains('terminal-indicator')&&!node.classList.contains('contact-hit')&&node.tagName.toLowerCase()!=='title'&&node.tagName.toLowerCase()!=='defs')
+   if(artwork.some(node=>{const box=node.getBoundingClientRect();return box.width>0&&box.height>0&&overlap(labelBox,rect(node))})){artworkObstructions++;const hit=artwork.find(node=>{const box=node.getBoundingClientRect();return box.width>0&&box.height>0&&overlap(labelBox,rect(node))});artworkDetails.push({partIndex,label:label.textContent,labelBox,artwork:{tag:hit?.tagName,class:hit?.getAttribute('class'),box:hit?rect(hit):null}})}
+   if([...group?.querySelectorAll('.terminal-indicator>circle')||[]].some(node=>overlap(labelBox,rect(node)))){terminalObstructions++;terminalDetails.push({partIndex,label:label.textContent,labelBox})}
+  }
+  return {visibleLabels,artworkObstructions,terminalObstructions,artworkDetails,terminalDetails}
+ })
+ assert.ok(visualLabelMetrics.visibleLabels>0,'placed components must expose inspectable terminal labels')
+ assert.equal(visualLabelMetrics.artworkObstructions,0,'terminal labels must not obscure component artwork')
+ assert.equal(visualLabelMetrics.terminalObstructions,0,'terminal labels must not obscure terminal indicators')
  const terminalGeometry=await page.evaluate(()=>({visibleRadii:[...document.querySelectorAll('#map .terminal-indicator>circle')].map(node=>Number(node.getAttribute('r'))),hitRadii:[...document.querySelectorAll('#map .contact-hit')].map(node=>Number(node.getAttribute('r')))}))
  assert.ok(terminalGeometry.visibleRadii.every(radius=>radius<=6),'visible terminal indicators must stay compact')
  assert.ok(terminalGeometry.hitRadii.every((radius,index)=>radius>=terminalGeometry.visibleRadii[index*2]||radius>=4),'interaction targets must remain independently hittable')
@@ -147,7 +164,7 @@ async function main(){
  await page.screenshot({path:path.join(visualDir,'ide-1920.png'),fullPage:false})
  const persistedAppearance=await page.evaluate(()=>({theme:document.body.dataset.theme,pattern:document.body.dataset.canvasPattern,visible:document.body.dataset.gridVisible,spacing:getComputedStyle(document.documentElement).getPropertyValue('--grid-size').trim()}))
  assert.equal(persistedAppearance.theme,'Engineering Blueprint');assert.equal(persistedAppearance.pattern,'dots');assert.equal(persistedAppearance.visible,'false');assert.equal(persistedAppearance.spacing,'32px')
- const evidence={viewports:[{width:1366,height:768},{width:1920,height:1080}],shell:true,appearance, persistedAppearance,libraryVisible:true,selected,placement:{before,after,afterRemoval:removedCount,afterUndo:restoredCount,afterRedo:await page.locator('#map [data-part]').count()},visibleParts:visible.length,reopenedVisible,terminals:await page.locator('#map [data-node]').count(),wires:reopened.wires.length,persistedLoads:reopened.loads.length,rotation:reopened.loads[5].angle,zoomPan:true,undoRedo:true,reloaded:true,pageErrors:errors}
+ const evidence={viewports:[{width:1366,height:768},{width:1920,height:1080}],shell:true,appearance, persistedAppearance,libraryVisible:true,selected,visualLabelMetrics,placement:{before,after,afterRemoval:removedCount,afterUndo:restoredCount,afterRedo:await page.locator('#map [data-part]').count()},visibleParts:visible.length,reopenedVisible,terminals:await page.locator('#map [data-node]').count(),wires:reopened.wires.length,persistedLoads:reopened.loads.length,rotation:reopened.loads[5].angle,zoomPan:true,undoRedo:true,reloaded:true,pageErrors:errors}
  fs.writeFileSync(path.join(process.cwd(),'browser-ide-acceptance.json'),JSON.stringify(evidence,null,2)+'\n')
  await browser.close()
  console.log(JSON.stringify(evidence))
