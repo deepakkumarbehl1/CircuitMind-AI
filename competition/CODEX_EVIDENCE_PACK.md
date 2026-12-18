@@ -75,4 +75,23 @@ The isolated `codex/datasheet-intelligence` worktree extends the existing PDF.js
 
 Evidence: `node --test` passed 294/294; `node tools/verify-acceptance-gates.cjs` validated 25 gates; `node tools/browser-datasheet-local.cjs` passed through the production server handler with one extracted page, exact `DATASHEET-TEST-REV-A` identity, official-link control, versioned registry profile v2, reassessment=true persisted across reload, zero page errors and zero failed requests. The unchanged-PDF cache regression also passed, and identical attached profiles skip redundant reassessment. The browser evidence is recorded in `browser-datasheet-local.json`. This is local selectable-text evidence; OCR, live manufacturer retrieval and direct localhost socket navigation remain explicitly unclaimed limitations.
 
-Performance investigation for the firmware milestone: compiler execution remains behind the asynchronous application/server compilation path; the canvas and editor interaction paths do not synchronously invoke the compiler. No browser keystroke-latency benchmark was run in this milestone, so interactive latency acceptance remains pending for the comprehensive application audit.
+Performance investigation for the firmware milestone: compiler execution remains behind the asynchronous application/server compilation path; the canvas and editor interaction paths do not synchronously invoke the compiler. The later 2026-12-19 performance checkpoint below supersedes the earlier note that browser keystroke-latency evidence was pending.
+
+## Performance and lazy-library acceptance checkpoint (2026-12-19)
+
+The current handler-routed Chromium run completed the interactive performance
+audit through the production request handler. Startup was 1321.19 ms;
+dashboard keyboard input 43.18 ms; component search 231.39 ms; HC-SR04 search
+186.05 ms; placement 612.72 ms; wiring 344.25 ms; movement 49.94 ms; zoom
+50.15 ms; and workspace switches Learn 175.60, Architect 566.35, Build 84.69,
+Simulate 88.55, Code 109.91 and Review 117.95 ms. These values are recorded
+with the checkpoint comparison and long-task list in
+`development/PERFORMANCE_ACCEPTANCE.md`; no threshold-only claim is made.
+
+The IDE journey additionally searched and placed XL6009 after a full reload,
+reloaded again and searched it through the lazy registry, while Academy/Universe,
+Mentor, release-workspace and offline lifecycle checks passed with zero page
+errors and failed requests. Full regression passed 297/297. The remaining
+Architect normalization and exact-placement costs exceed the aspirational
+100 ms budget on this machine and are documented as limitations rather than
+hidden by further repetitive optimization loops.

@@ -1,0 +1,64 @@
+# P2/P3 Professional Environment Checklist
+
+This is the active execution checklist for the comprehensive P2/P3 goal,
+continuing from `3ede63c`. It preserves the completed physical-label,
+registry-geometry, project-recovery and firmware checkpoints. Statuses are
+evidence-based: `Implemented`, `Verified`, `Partial`, `Blocked` or `Not
+Started`.
+
+## Phase 1 — Runtime performance and scale
+
+- [x] `Implemented` Lazy registry/supplier loading, paginated search and audit reuse.
+- [x] `Verified` Startup, keyboard, search, placement, wiring, zoom and all six workspace timings are recorded in `PERFORMANCE_ACCEPTANCE.md`; the lazy XL6009 search/place path is verified after reload.
+- [x] `Accepted with measured limitations` First Architect normalization and exact placement remain above the aspirational 100 ms budget in the current machine run; long tasks and variance are recorded, and this performance sub-goal is not being extended into repetitive optimization loops.
+- [ ] `Not Started` Controlled 10k/25k registry and 25/50/100 placed-component scale fixtures.
+- [ ] `Not Started` Memory-retention and long-session measurements.
+
+## Phase 2 — Professional canvas editing
+
+- [x] `Verified` Generic placement, movement, rotation, wiring, zoom, pan, fit, selection zoom, undo/redo and persistence.
+- [x] `Verified` Collision-aware placement and explicit label/artwork/terminal obstruction checks.
+- [ ] `Not Started` Multi-select and box selection.
+- [ ] `Not Started` Group movement, alignment and distribution.
+- [ ] `Not Started` Copy/cut/paste, independent duplication and component locking.
+- [ ] `Partial` Snap-to-grid and touch navigation beyond pointer gestures.
+- [ ] `Not Started` Net highlighting, junction indicators and explicit crossing-vs-connected wire editing.
+
+## Phase 3 — Unified project/workspace workflow
+
+- [x] `Verified` Shared project state across Learn, Architect, Build, Simulate, Code and Review.
+- [x] `Verified` Bounded portable import, independent duplication and local snapshot recovery.
+- [ ] `Partial` Unsaved-change protection, snapshot browsing and safe project switching under malformed/legacy data.
+- [ ] `Partial` Architecture-to-Build transfer and stale-result invalidation are present but need end-to-end acceptance.
+- [ ] `Not Started` Project search/organization and explicit restore-previous-version UI.
+
+## Phase 4 — Beginner and professional guidance
+
+- [x] `Verified` Mentor adapter exposes recommendations, architecture, compatibility, BOM, troubleshooting and corrections.
+- [x] `Verified` Academy lessons evaluate shared topology and preserve unknowns.
+- [ ] `Partial` Context-aware next-step guidance across every workspace journey.
+- [ ] `Not Started` Actionable Smart Hardware Advisor purchase/recommendation acceptance for offline and unavailable-source cases.
+
+## Phase 5 — Accessibility, reliability and release quality
+
+- [x] `Verified` Five viewport release checks, keyboard terminal interaction, accessible labels and separate hit targets.
+- [ ] `Partial` Full keyboard navigation/focus management and reduced-motion behavior across dialogs and drawers.
+- [ ] `Partial` Malformed/legacy project recovery and optional-service degradation are covered in core paths but need broader browser acceptance.
+- [x] `Verified` Static allowlist, MIME, import bounds, local-first storage and security regression checks.
+- [ ] `Partial` Clean-snapshot installation and runtime asset classification; external source/toolchain blockers remain separate.
+
+## Phase 6 — End-to-end integration and handoff
+
+- [x] `Verified` Representative Academy, physical wiring, CircuitGuard, correction, simulation, firmware and documentation paths exist independently.
+- [ ] `Not Started` One genuine multi-workspace journey covering architecture → Build → Review → Simulate → Code → export → reload.
+- [ ] `Not Started` Coordinated integration checklist for the parallel component/electrical/firmware worktree.
+- [ ] `Partial` Final P2/P3 acceptance matrix, competition evidence and limitations require updates as phases land.
+
+## Permanent boundaries
+
+- Do not modify the parallel isolated importer, electrical-engine, simulation
+  solver or compiler worktree.
+- Do not retry unchanged direct-loopback, outbound-network, native-toolchain or
+  hardware blockers. Keep them in `EXTERNAL_BLOCKERS.md`.
+- Do not claim production readiness while marked `Partial`, `Not Started` or
+  externally `Blocked` requirements remain.

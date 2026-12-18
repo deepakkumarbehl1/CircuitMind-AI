@@ -43,6 +43,7 @@ body[data-canvas-pattern=plain] #map,body[data-grid-visible=false] #map{backgrou
 #map .contact-hit:focus{outline:none;stroke:var(--accent);stroke-width:2;stroke-dasharray:3 2}
 #map .wire-hit{pointer-events:stroke;cursor:pointer}
 #map .wire-visible{pointer-events:none}
+#map [data-part][data-selected="true"]{filter:drop-shadow(0 0 4px var(--accent,#78d7c8))}#map [data-part][data-locked="true"]{opacity:.78}#map .selection-box{vector-effect:non-scaling-stroke}
 #map .wire-preview{stroke:var(--accent,#78d7c8);stroke-width:2;stroke-dasharray:7 5;opacity:.95}
 #map .wire-crosshair{stroke:var(--accent,#78d7c8);stroke-width:1.5;stroke-dasharray:3 2;pointer-events:none}
 #documentationDialog[open]{display:block;width:min(780px,calc(100vw - 32px));max-height:calc(100vh - 32px);padding:0;background:var(--surface);color:var(--text);border:1px solid var(--line);border-radius:10px}

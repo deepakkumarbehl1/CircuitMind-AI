@@ -11,6 +11,7 @@ This is the central additive index for the final Evidence Pack. Detailed records
 | Session records | [`sessions/`](sessions/) | Additive; current evidence-only record and prior session records retained |
 | P2/P3 project recovery session | [`sessions/2026-12-18-p2-project-recovery.md`](sessions/2026-12-18-p2-project-recovery.md) | Browser and focused-test evidence for duplicate, bounded import and local snapshot recovery; direct localhost limitation preserved |
 | Visual label acceptance session | [`sessions/2026-12-19-label-visibility.md`](sessions/2026-12-19-label-visibility.md) | Screen-space artwork, terminal and component-name obstruction evidence across five viewport sizes |
+| Performance and lazy-library acceptance session | [`sessions/2026-12-19-performance-acceptance.md`](sessions/2026-12-19-performance-acceptance.md) | Measured startup/input/search/placement/wiring/zoom/workspace timings; lazy XL6009 search/place/reload; Academy, Mentor, release and offline checks |
 | Daily activity logs | [`daily-logs/`](daily-logs/) | Partial; missing dates are not reconstructed |
 | Human contributions and manual setup | [`HUMAN_CONTRIBUTIONS.md`](HUMAN_CONTRIBUTIONS.md), [`MODEL_USAGE.md`](MODEL_USAGE.md) | Preserved; unavailable model/reasoning/session metadata is identified there |
 | Blockers and resolutions | [`../development/EXTERNAL_BLOCKERS.md`](../development/EXTERNAL_BLOCKERS.md) | Preserved with reproduction and required input |

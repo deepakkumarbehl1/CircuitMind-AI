@@ -1,5 +1,9 @@
 // One canvas for documented boards, imported symbols and legacy projects.
-let gesture=null,selectedPad=null,previewPoint=null
+let gesture=null,selectedPad=null,previewPoint=null,selectionBox=null
+const selectedParts=new Set()
+let snapEnabled=true
+try{snapEnabled=localStorage.cmCanvasSnap!=='off'}catch{}
+const snapWorld=value=>snapEnabled?Math.round(value/16)*16:value
 const norm=s=>s.toLowerCase().replace(/[^a-z0-9]/g,'')
 const symbols=[]
 function indexLibrary(rows,origin){
@@ -224,7 +228,8 @@ function renderCanvas(){
  let bodies='',contacts='',wires=''
  for(const o of all){
   const {p,i}=o,transform=transformPart(o,p,o.angle)
-  bodies+='<g data-part="'+i+'" transform="'+transform+'">'+HardwareArt.art(p)+'<rect class="part-hit" x="0" y="0" width="'+p.w+'" height="'+p.h+'" fill="transparent" pointer-events="all" aria-hidden="true"/>'
+  const selected=selectedParts.has(i)||(!selectedParts.size&&i===idx),locked=Boolean(o.item.locked)
+  bodies+='<g data-part="'+i+'" data-selected="'+(selected?'true':'false')+'" data-locked="'+(locked?'true':'false')+'" transform="'+transform+'">'+HardwareArt.art(p)+'<rect class="part-hit" x="0" y="0" width="'+p.w+'" height="'+p.h+'" fill="transparent" pointer-events="all" aria-hidden="true"/>'
   // Exact imported artwork owns its printed identity. Generated symbols and
   // illustrative generic models still receive a readable renderer label.
   if((p.art==='symbol'||p.art==='generic')&&!p.asset)bodies+='<text class="component-label" x="'+(p.w/2)+'" y="-8" font-size="13" text-anchor="middle" fill="#fff">'+HardwareArt.esc(p.name.slice(0,24))+'</text>'
@@ -248,7 +253,8 @@ function renderCanvas(){
  })
  const startNode=selectedPad||gesture?.node,start=startNode&&spots.get(key(startNode)),end=previewPoint
  const preview=start&&end?'<path id="ghost" class="wire-preview" d="M'+start.x+' '+start.y+' C'+(start.x+45)+' '+start.y+' '+(end.x-45)+' '+end.y+' '+end.x+' '+end.y+'" fill="none"/>'+('<g class="wire-crosshair"><path d="M'+(end.x-9)+' '+end.y+'H'+(end.x+9)+'M'+end.x+' '+(end.y-9)+'V'+(end.y+9)+'"/></g>'):'<path id="ghost" class="wire-preview" fill="none"/>'
- map.innerHTML='<svg viewBox="'+[view.x,view.y,view.w,view.h].join(' ')+'" font-family="monospace">'+HardwareArt.defs+bodies+wires+contacts+preview+'</svg>'
+ const selection=selectionBox?'<rect class="selection-box" x="'+Math.min(selectionBox.x,selectionBox.x2)+'" y="'+Math.min(selectionBox.y,selectionBox.y2)+'" width="'+Math.abs(selectionBox.x2-selectionBox.x)+'" height="'+Math.abs(selectionBox.y2-selectionBox.y)+'" fill="rgba(119,230,210,.12)" stroke="#77e6d2" stroke-dasharray="6 4" pointer-events="none"/>':''
+ map.innerHTML='<svg viewBox="'+[view.x,view.y,view.w,view.h].join(' ')+'" font-family="monospace">'+HardwareArt.defs+bodies+wires+contacts+preview+selection+'</svg>'
 }
 function padNode(t){
  if(!t?.matches('[data-node]'))return null
@@ -268,6 +274,29 @@ function terminalWorld(n){
 function describe(n){
  const r=Parts.ref(d,n)
  return r.item.name+' · '+r.pad.id+' · '+r.pad.label+' · '+(r.pad.detail||r.pad.kind)
+}
+function selectedLayout(){return layout().filter(o=>selectedParts.has(o.i))}
+function groupPlacementAvailable(group,positions){
+ const ignored=new Set(group),occupied=layout().filter(o=>!ignored.has(o.i)).map(o=>placementBox(o.p,o.left,o.top,o.angle))
+ const candidates=positions.map(item=>placementBox(item.p,item.x,item.y,item.angle))
+ for(let i=0;i<candidates.length;i++){
+  if(occupied.some(box=>boxesOverlap(candidates[i],box)))return false
+  for(let j=0;j<i;j++)if(boxesOverlap(candidates[i],candidates[j]))return false
+ }
+ return true
+}
+function toggleLock(){
+ const targets=[...selectedParts].filter(i=>i>=0)
+ if(!targets.length&&idx>=0)targets.push(idx)
+ if(!targets.length)return
+ remember();const next=targets.some(i=>!d.loads[i]?.locked);targets.forEach(i=>{if(d.loads[i])d.loads[i].locked=next});edit();$('hint').textContent=next?'Selected components locked.':'Selected components unlocked.'
+}
+function duplicateSelection(){
+ const targets=[...selectedParts].filter(i=>i>=0&&!d.loads[i]?.locked);if(!targets.length&&idx>=0&&!d.loads[idx]?.locked)targets.push(idx)
+ if(!targets.length){$('hint').textContent='Select an unlocked component to duplicate.';return}
+ remember();const added=[],offset=32
+ for(const i of targets){const source=d.loads[i],copy=structuredClone(source);copy.instanceId='instance-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,7);copy.x=(source.x??515)+offset;copy.y=(source.y??35)+offset;if(copy.signals)copy.signals.forEach(signal=>{signal.pin=NaN});if(copy.bus){copy.pin=NaN;copy.clock=NaN}delete copy.wires;d.loads.push(copy);added.push(d.loads.length-1)}
+ idx=added[added.length-1];selectedParts.clear();added.forEach(i=>selectedParts.add(i));edit();fit();$('hint').textContent=added.length+' independent component'+(added.length===1?'':'s')+' duplicated.'
 }
 function wire(first,last){
  if(!first||!last||first.i===last.i&&first.pad===last.pad){
@@ -296,28 +325,47 @@ map.onmouseover=map.onfocusin=e=>{
 }
 map.onpointerdown=e=>{
  if(gesture||e.button!==0)return
- const p=point(e),t=e.target,node=padNode(t)
- const wire=t.closest('[data-wire]')
+ const p=point(e),t=e.target,node=padNode(t)||padAtPoint(e.clientX,e.clientY)
+ const screenElements=document.elementsFromPoint(e.clientX,e.clientY)
+ const wire=t?.closest?.('[data-wire]')||screenElements.map(el=>el.closest?.('[data-wire]')).find(Boolean)
  if(wire){
   const pair=Parts.edges(d)[Number(wire.dataset.wire)]
   remember();Parts.connect(d,...pair,true);edit();return
  }
- const part=t.closest('[data-part]')
+ const part=t?.closest?.('[data-part]')||screenElements.map(el=>el.closest?.('[data-part]')).find(Boolean)
+ if(e.shiftKey&&!node&&!part){map.setPointerCapture(e.pointerId);selectionBox={x:p.x,y:p.y,x2:p.x,y2:p.y};gesture={id:e.pointerId,p,selecting:true};renderCanvas();return}
+ if(!part&&!node){selectedParts.clear();renderCanvas()}
  map.setPointerCapture(e.pointerId)
  const g=gesture={id:e.pointerId,p,state:snapshot(),node}
  previewPoint=node?point(e):null
  if(part){
   g.i=Number(part.dataset.part);g.origin=layout()[g.i+1]
+  if(e.shiftKey){if(selectedParts.has(g.i))selectedParts.delete(g.i);else selectedParts.add(g.i);idx=g.i;gesture=null;renderCanvas();return}
+  if(!selectedParts.has(g.i)){selectedParts.clear();selectedParts.add(g.i)}
   if(g.i>=0)idx=g.i
+  g.group=[...selectedParts];g.origins=new Map(selectedLayout().map(item=>[item.i,item]));g.locked=g.group.some(i=>i>=0&&d.loads[i]?.locked)
  }
 }
 map.onpointermove=e=>{
  const g=gesture
  if(!g||g.id!==e.pointerId)return
+ // A browser can deliver a final hover move after a captured pointer has
+ // already been released. Never treat that stale, buttonless event as a pan
+ // or component drag; clear the gesture so the next real pointer-down can
+ // start a fresh interaction.
+ if(e.buttons===0){gesture=null;previewPoint=null;selectionBox=null;return}
  const p=point(e)
+ if(g.selecting){selectionBox.x2=p.x;selectionBox.y2=p.y;renderCanvas();return}
  if(g.node){const end=padAtPoint(e.clientX,e.clientY);previewPoint=terminalWorld(end)||p;renderCanvas();return}
  if(g.origin){
-  const requestedX=Math.round(g.origin.x+p.x-g.p.x),requestedY=Math.round(g.origin.y+p.y-g.p.y)
+  if(g.locked){$('hint').textContent='Placement blocked: unlock the selected component first.';return}
+  const dx=p.x-g.p.x,dy=p.y-g.p.y,group=g.group||[g.i],positions=[]
+  for(const i of group){const origin=g.origins?.get(i)||g.origin;if(!origin)continue;const profile=Parts.model(i<0?d:d.loads[i],i<0),angle=i<0?(d.angle||0):(d.loads[i].angle||0);positions.push({i,p:profile,angle,x:snapWorld(origin.left+dx),y:snapWorld(origin.top+dy),origin})}
+  if(group.length>1){
+   if(!groupPlacementAvailable(group,positions)){$('hint').textContent='Placement blocked: keep the selected physical bounds clear.';return}
+   positions.forEach(item=>{if(item.i<0)Object.assign(d,{boardX:item.x,boardY:item.y});else Object.assign(d.loads[item.i],{x:item.x,y:item.y})});g.moved=true;renderCanvas();return
+  }
+  const requestedX=snapWorld(g.origin.x+dx),requestedY=snapWorld(g.origin.y+dy)
   // Keep dragged artwork and its documented terminals inside the current
   // world viewport. This prevents a valid component from becoming visually
   // unreachable after a large pointer move, while preserving its geometry.
@@ -336,6 +384,7 @@ map.onpointerup=e=>{
  const g=gesture
  if(!g||g.id!==e.pointerId)return
  gesture=null
+ if(g.selecting){const box={left:Math.min(selectionBox.x,selectionBox.x2),right:Math.max(selectionBox.x,selectionBox.x2),top:Math.min(selectionBox.y,selectionBox.y2),bottom:Math.max(selectionBox.y,selectionBox.y2)};selectedParts.clear();layout().forEach(item=>{const candidate=placementBox(item.p,item.left,item.top,item.angle,0);if(boxesOverlap(box,candidate))selectedParts.add(item.i)});selectionBox=null;idx=[...selectedParts].find(i=>i>=0)??idx;renderCanvas();return}
  const end=padAtPoint(e.clientX,e.clientY)||padNode(document.elementFromPoint(e.clientX,e.clientY))
  previewPoint=null
  if(g.node){
@@ -348,6 +397,7 @@ map.onpointerup=e=>{
 }
 map.onpointercancel=()=>{
  previewPoint=null
+ selectionBox=null
  if(gesture){d=gesture.state.d;idx=gesture.state.idx;gesture=null;edit()}
 }
 if($('rotateBoard'))$('rotateBoard').onclick=()=>{
@@ -361,6 +411,10 @@ if($('rotatePart'))$('rotatePart').onclick=()=>{
  if(!placementAvailable(p,o.left,o.top,next,idx)){ $('hint').textContent='Rotation blocked: physical bounds would overlap another component.';return }
  remember();l.angle=next;edit();fit()
 }
+if($('snapToggle')){$('snapToggle').setAttribute('aria-pressed',String(snapEnabled));$('snapToggle').textContent='Snap: '+(snapEnabled?'on':'off');$('snapToggle').onclick=()=>{snapEnabled=!snapEnabled;$('snapToggle').setAttribute('aria-pressed',String(snapEnabled));$('snapToggle').textContent='Snap: '+(snapEnabled?'on':'off');try{localStorage.cmCanvasSnap=snapEnabled?'on':'off'}catch{};$('hint').textContent=snapEnabled?'Snap-to-grid enabled (16 world units).':'Snap-to-grid disabled.'}}
+if($('duplicatePart'))$('duplicatePart').onclick=duplicateSelection
+if($('lockPart'))$('lockPart').onclick=toggleLock
+document.addEventListener('keydown',e=>{if($('Studio').hidden||e.target.matches('input,select,textarea')||!(e.ctrlKey||e.metaKey))return;const key=e.key.toLowerCase();if(key==='d'){e.preventDefault();duplicateSelection()}else if(key==='l'){e.preventDefault();toggleLock()}})
 if($('boardMenu'))$('boardMenu').onchange=e=>{
  const p=Parts.get(e.target.value)
  if(p)chooseHardware(p)

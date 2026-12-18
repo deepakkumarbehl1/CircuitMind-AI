@@ -1,5 +1,23 @@
 # Active Goal
 
+The comprehensive P2/P3 execution checklist is maintained in
+[`P2_P3_PHASED_CHECKLIST.md`](P2_P3_PHASED_CHECKLIST.md). Its unchecked items
+remain active work; this record is updated at each meaningful checkpoint.
+
+## Performance acceptance checkpoint (2026-12-19)
+
+The performance sub-goal is complete with measured evidence rather than a
+threshold-only claim. Handler-routed Chromium measured startup, dashboard and
+component keyboard input, indexed search, exact placement, physical wiring,
+movement, zoom and all six workspace switches; the IDE journey also searched,
+placed, reloaded and searched XL6009 again through the lazy registry. Academy /
+Universe, Mentor, release-workspace and offline lifecycle checks passed with no
+page errors or failed requests. Current timings and the remaining Architect /
+placement bottlenecks are recorded in `PERFORMANCE_ACCEPTANCE.md` and the
+`APP-PERFORMANCE-LOCAL` acceptance gate. No further optimization loop is
+claimed in this checkpoint; scale fixtures and long-session memory work remain
+separate P2/P3 checklist items.
+
 ## Final firmware compiler acceptance boundary (2026-12-16)
 
 Repository-side compiler performance work is complete: deadlines are bounded/configurable to 15 minutes, progress and cancellation are exposed, outcomes are classified, selective acceptance is supported and only successful exact cache identities are reused. Focused verification is recorded in the competition pack. The only remaining manual step is external repair of the already-observed ESP32/RP native sysroot headers followed by the selective command in `development/FIRMWARE_TOOLCHAIN_MATRIX.md`; no package reinstall, network retry or physical hardware verification is requested.

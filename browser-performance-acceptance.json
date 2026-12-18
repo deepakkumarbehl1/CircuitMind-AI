@@ -5,103 +5,113 @@
     "height": 768
   },
   "timesMs": {
-    "startup": 805.75,
-    "workspace:Learn": 94.08,
-    "workspace:Architect": 400.42,
-    "workspace:Build": 84.16,
-    "workspace:Simulate": 48.27,
-    "workspace:Code": 83.46,
-    "workspace:Review": 83.85,
-    "keyboard:load-search": 39.27,
-    "search:HC-SR04": 147.14,
-    "keyboard:component-search": 227.46,
-    "placement": 463.17,
-    "wiring": 286.87,
-    "canvas:move": 50.25,
-    "canvas:zoom": 51.64,
-    "search:last": 137.62,
-    "review:scan": 361.94,
-    "documentation:open": 152.33
+    "startup": 1321.19,
+    "workspace:Learn": 175.6,
+    "workspace:Architect": 566.35,
+    "workspace:Build": 84.69,
+    "workspace:Simulate": 88.55,
+    "workspace:Code": 109.91,
+    "workspace:Review": 117.95,
+    "keyboard:load-search": 43.18,
+    "search:HC-SR04": 186.05,
+    "keyboard:component-search": 231.39,
+    "placement": 612.72,
+    "wiring": 344.25,
+    "canvas:move": 49.94,
+    "canvas:zoom": 50.15,
+    "search:last": 129.16,
+    "review:scan": 130.87,
+    "documentation:open": 89.69
   },
   "repeatedSearchMs": [
-    125.4,
-    133.58,
-    115.95,
-    116.52,
-    121.8,
-    128.26,
-    133.56,
-    116.13,
-    178.59,
-    137.62
+    130.43,
+    133.59,
+    116.36,
+    116.65,
+    120.1,
+    113.27,
+    116.44,
+    118.12,
+    119.39,
+    129.16
   ],
   "interactionBudgetMs": 100,
   "repeatStable": true,
   "longTasks": [
     {
       "name": "self",
-      "start": 948.8000000119209,
-      "duration": 199
-    },
-    {
-      "name": "self",
-      "start": 1961.800000011921,
-      "duration": 58
-    },
-    {
-      "name": "self",
-      "start": 2547.800000011921,
-      "duration": 339
-    },
-    {
-      "name": "self",
-      "start": 3372.5,
-      "duration": 50
-    },
-    {
-      "name": "self",
-      "start": 3719.0999999940395,
-      "duration": 60
-    },
-    {
-      "name": "self",
-      "start": 3789.300000011921,
-      "duration": 91
-    },
-    {
-      "name": "self",
-      "start": 4090.2000000178814,
-      "duration": 96
-    },
-    {
-      "name": "self",
-      "start": 4236.5999999940395,
-      "duration": 89
-    },
-    {
-      "name": "self",
-      "start": 4532.4000000059605,
-      "duration": 99
-    },
-    {
-      "name": "self",
-      "start": 4676,
+      "start": 1009.9000000059605,
       "duration": 76
     },
     {
       "name": "self",
-      "start": 4868.4000000059605,
-      "duration": 53
+      "start": 1109.800000011921,
+      "duration": 83
     },
     {
       "name": "self",
-      "start": 4932.9000000059605,
-      "duration": 87
+      "start": 1564.6000000238419,
+      "duration": 303
     },
     {
       "name": "self",
-      "start": 6268.4000000059605,
-      "duration": 52
+      "start": 2872.2000000178814,
+      "duration": 94
+    },
+    {
+      "name": "self",
+      "start": 3477.4000000059605,
+      "duration": 482
+    },
+    {
+      "name": "self",
+      "start": 4249.4000000059605,
+      "duration": 79
+    },
+    {
+      "name": "self",
+      "start": 4550.300000011921,
+      "duration": 51
+    },
+    {
+      "name": "self",
+      "start": 4608.800000011921,
+      "duration": 80
+    },
+    {
+      "name": "self",
+      "start": 5004.300000011921,
+      "duration": 74
+    },
+    {
+      "name": "self",
+      "start": 5267.600000023842,
+      "duration": 66
+    },
+    {
+      "name": "self",
+      "start": 5342.300000011921,
+      "duration": 76
+    },
+    {
+      "name": "self",
+      "start": 5634.200000017881,
+      "duration": 89
+    },
+    {
+      "name": "self",
+      "start": 5781.200000017881,
+      "duration": 74
+    },
+    {
+      "name": "self",
+      "start": 6000.9000000059605,
+      "duration": 55
+    },
+    {
+      "name": "self",
+      "start": 6067.200000017881,
+      "duration": 108
     }
   ],
   "pageErrors": [],

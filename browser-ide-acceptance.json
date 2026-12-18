@@ -100,16 +100,31 @@
       "terminals": 34
     }
   ],
+  "visualLabelMetrics": {
+    "visibleLabels": 14,
+    "artworkObstructions": 0,
+    "terminalObstructions": 0,
+    "visibleComponentNames": 0,
+    "componentNameObstructions": 0,
+    "artworkDetails": [],
+    "terminalDetails": []
+  },
   "placement": {
     "before": 1,
     "after": 9,
     "afterRemoval": 8,
     "afterUndo": 9,
-    "afterRedo": 8
+    "afterRedo": 9
+  },
+  "lazyReload": {
+    "query": "XL6009",
+    "placedAfterReload": 9,
+    "lazyReloadedParts": 9,
+    "searchableAfterReload": true
   },
   "visibleParts": 9,
   "reopenedVisible": true,
-  "terminals": 78,
+  "terminals": 84,
   "wires": 1,
   "persistedLoads": 7,
   "rotation": 90,
