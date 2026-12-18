@@ -105,7 +105,7 @@ async function main() {
       const visualLabels = await page.evaluate(() => {
         const overlap=(a,b)=>a.left<b.right&&b.left<a.right&&a.top<b.bottom&&b.top<a.bottom
         const rect=node=>{const box=node.getBoundingClientRect();return {left:box.left,top:box.top,right:box.right,bottom:box.bottom,width:box.width,height:box.height}}
-        let visible=0,artwork=0,terminals=0
+        let visible=0,artwork=0,terminals=0,componentNames=0,componentNameObstructions=0
         for(const label of document.querySelectorAll('#map .terminal-label')){
           const labelBox=rect(label);if(labelBox.width<=0||labelBox.height<=0)continue;visible++
           const group=label.closest('[data-terminal-group]'),part=document.querySelector('#map [data-part="'+group?.dataset.terminalGroup+'"]')
@@ -113,11 +113,18 @@ async function main() {
           if(art.some(node=>{const box=node.getBoundingClientRect();return box.width>0&&box.height>0&&overlap(labelBox,rect(node))}))artwork++
           if([...group?.querySelectorAll('.terminal-indicator>circle')||[]].some(node=>overlap(labelBox,rect(node))))terminals++
         }
-        return {visible,artwork,terminals}
+        for(const label of document.querySelectorAll('#map .component-label')){
+          const labelBox=rect(label);if(labelBox.width<=0||labelBox.height<=0)continue;componentNames++
+          const part=label.closest('[data-part]'),art=[...(part?.children||[])].filter(node=>node!==label&&!node.classList.contains('part-hit')&&!node.classList.contains('terminal-indicator')&&node.tagName.toLowerCase()!=='defs'),group=part?.parentElement?.querySelector('[data-terminal-group="'+part?.dataset.part+'"]')
+          if(art.some(node=>{const box=node.getBoundingClientRect();return box.width>0&&box.height>0&&overlap(labelBox,rect(node))}))componentNameObstructions++
+          if([...group?.querySelectorAll('.terminal-indicator>circle')||[]].some(node=>overlap(labelBox,rect(node))))componentNameObstructions++
+        }
+        return {visible,artwork,terminals,componentNames,componentNameObstructions}
       })
       assert.ok(visualLabels.visible>0, `labels missing at ${viewport.width}px`)
       assert.equal(visualLabels.artwork, 0, `labels obscure artwork at ${viewport.width}px`)
       assert.equal(visualLabels.terminals, 0, `labels obscure terminals at ${viewport.width}px`)
+      assert.equal(visualLabels.componentNameObstructions, 0, `component names obscure artwork or terminals at ${viewport.width}px`)
       evidence.viewports.push({ viewport, workspaces: seen, visualLabels, placement: { ...placement, terminalInteraction: true, rotated: true, wires: await page.locator('#map [data-wire]').count() } })
       const visualDir = path.join(process.cwd(), '.review', 'visual')
       fs.mkdirSync(visualDir, { recursive: true })

@@ -227,7 +227,7 @@ function renderCanvas(){
   bodies+='<g data-part="'+i+'" transform="'+transform+'">'+HardwareArt.art(p)+'<rect class="part-hit" x="0" y="0" width="'+p.w+'" height="'+p.h+'" fill="transparent" pointer-events="all" aria-hidden="true"/>'
   // Exact imported artwork owns its printed identity. Generated symbols and
   // illustrative generic models still receive a readable renderer label.
-  if((p.art==='symbol'||p.art==='generic')&&!p.asset)bodies+='<text x="'+(p.art==='generic'?85:p.w/2)+'" y="24" font-size="13" text-anchor="middle" fill="#fff">'+HardwareArt.esc(p.name.slice(0,24))+'</text>'
+  if((p.art==='symbol'||p.art==='generic')&&!p.asset)bodies+='<text class="component-label" x="'+(p.w/2)+'" y="-8" font-size="13" text-anchor="middle" fill="#fff">'+HardwareArt.esc(p.name.slice(0,24))+'</text>'
   bodies+='</g>'
   contacts+='<g data-terminal-group="'+i+'" transform="'+transform+'">'
   const labels=labelPlan(p,zoomScale,connections,i)

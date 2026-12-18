@@ -80,7 +80,7 @@ async function main(){
  const visualLabelMetrics=await page.evaluate(()=>{
   const overlap=(a,b)=>a.left<b.right&&b.left<a.right&&a.top<b.bottom&&b.top<a.bottom
   const rect=node=>{const box=node.getBoundingClientRect();return {left:box.left,top:box.top,right:box.right,bottom:box.bottom,width:box.width,height:box.height}}
-  let artworkObstructions=0,terminalObstructions=0,visibleLabels=0;const artworkDetails=[],terminalDetails=[]
+  let artworkObstructions=0,terminalObstructions=0,visibleLabels=0,componentNameObstructions=0,visibleComponentNames=0;const artworkDetails=[],terminalDetails=[]
   for(const label of document.querySelectorAll('#map .terminal-label')){
    const labelBox=rect(label);if(labelBox.width<=0||labelBox.height<=0)continue
    visibleLabels++
@@ -89,11 +89,19 @@ async function main(){
    if(artwork.some(node=>{const box=node.getBoundingClientRect();return box.width>0&&box.height>0&&overlap(labelBox,rect(node))})){artworkObstructions++;const hit=artwork.find(node=>{const box=node.getBoundingClientRect();return box.width>0&&box.height>0&&overlap(labelBox,rect(node))});artworkDetails.push({partIndex,label:label.textContent,labelBox,artwork:{tag:hit?.tagName,class:hit?.getAttribute('class'),box:hit?rect(hit):null}})}
    if([...group?.querySelectorAll('.terminal-indicator>circle')||[]].some(node=>overlap(labelBox,rect(node)))){terminalObstructions++;terminalDetails.push({partIndex,label:label.textContent,labelBox})}
   }
-  return {visibleLabels,artworkObstructions,terminalObstructions,artworkDetails,terminalDetails}
+  for(const label of document.querySelectorAll('#map .component-label')){
+   const labelBox=rect(label);if(labelBox.width<=0||labelBox.height<=0)continue;visibleComponentNames++
+   const part=label.closest('[data-part]'),art=[...(part?.children||[])].filter(node=>node!==label&&!node.classList.contains('part-hit')&&!node.classList.contains('terminal-indicator')&&node.tagName.toLowerCase()!=='defs')
+   const group=part?.parentElement?.querySelector('[data-terminal-group="'+part?.dataset.part+'"]')
+   if(art.some(node=>{const box=node.getBoundingClientRect();return box.width>0&&box.height>0&&overlap(labelBox,rect(node))}))componentNameObstructions++
+   if([...group?.querySelectorAll('.terminal-indicator>circle')||[]].some(node=>overlap(labelBox,rect(node))))componentNameObstructions++
+  }
+  return {visibleLabels,artworkObstructions,terminalObstructions,visibleComponentNames,componentNameObstructions,artworkDetails,terminalDetails}
  })
  assert.ok(visualLabelMetrics.visibleLabels>0,'placed components must expose inspectable terminal labels')
  assert.equal(visualLabelMetrics.artworkObstructions,0,'terminal labels must not obscure component artwork')
  assert.equal(visualLabelMetrics.terminalObstructions,0,'terminal labels must not obscure terminal indicators')
+ assert.equal(visualLabelMetrics.componentNameObstructions,0,'component names must not obscure artwork or terminals')
  const terminalGeometry=await page.evaluate(()=>({visibleRadii:[...document.querySelectorAll('#map .terminal-indicator>circle')].map(node=>Number(node.getAttribute('r'))),hitRadii:[...document.querySelectorAll('#map .contact-hit')].map(node=>Number(node.getAttribute('r')))}))
  assert.ok(terminalGeometry.visibleRadii.every(radius=>radius<=6),'visible terminal indicators must stay compact')
  assert.ok(terminalGeometry.hitRadii.every((radius,index)=>radius>=terminalGeometry.visibleRadii[index*2]||radius>=4),'interaction targets must remain independently hittable')

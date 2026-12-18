@@ -63,6 +63,10 @@ existing zoom/density policy rather than drawn over artwork. The generic
 renderer keeps the larger transparent `.contact-hit` target separate from the
 compact visible marker.
 
+Generated names for generic and symbol records use the same exterior-label
+policy; source-backed physical artwork is never given a duplicate generated
+name. The acceptance metric reports component-name obstructions separately.
+
 `node tools/browser-ide-acceptance.cjs` passed with 14 visible labels,
 `artworkObstructions: 0` and `terminalObstructions: 0` after exercising the
 resistor, capacitor, HC-SR04, XL6009, battery, DRV8833 and ESP32-S3 records,
