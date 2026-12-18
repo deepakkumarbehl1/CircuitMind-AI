@@ -69,10 +69,11 @@ async function main() {
           const visible = element => Boolean(element && !element.hidden && element.getClientRects().length)
           const overlaps = (a, b) => a && b && a.right > b.left + 1 && b.right > a.left + 1 && a.bottom > b.top + 1 && b.bottom > a.top + 1
           const boxes = { frame: box(frame), rail: box(rail), workspace: box(workspace), inspector: box(inspector), anchor: box(document.querySelector(anchor)), content: box(document.querySelector(content)) }
-          return { name, title: document.getElementById('title')?.textContent || '', visibleAnchor: visible(document.querySelector(anchor)), visibleContent: visible(document.querySelector(content)), boxes, horizontalOverflow: document.documentElement.scrollWidth > window.innerWidth + 1, panelOverlap: overlaps(boxes.rail, boxes.workspace) || overlaps(boxes.workspace, boxes.inspector) }
+          return { name, title: document.getElementById('title')?.textContent || '', nextStep: document.getElementById('workspaceHint')?.textContent || '', visibleAnchor: visible(document.querySelector(anchor)), visibleContent: visible(document.querySelector(content)), boxes, horizontalOverflow: document.documentElement.scrollWidth > window.innerWidth + 1, panelOverlap: overlaps(boxes.rail, boxes.workspace) || overlaps(boxes.workspace, boxes.inspector) }
         }, check)
         assert.equal(state.visibleAnchor, true)
         assert.equal(state.visibleContent, true)
+        assert.ok(state.nextStep.trim(), `${check.name} must expose contextual next-step guidance`)
         if (check.name === 'Architect') {
           assert.ok(await page.locator('#architecturePanel').evaluate(element => !element.hidden && element.getClientRects().length), `Architect architecture map is not integrated at ${viewport.width}px`)
           assert.ok(await page.locator('#architectureMap').count())

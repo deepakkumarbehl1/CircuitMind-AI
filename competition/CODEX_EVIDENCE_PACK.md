@@ -63,6 +63,12 @@ element. The release browser run used reduced-motion media, confirmed the
 splash animation was disabled and recorded focus restoration with zero page
 errors. Full drawer traversal and touch-specific navigation remain partial.
 
+The same release acceptance now asserts non-empty contextual next-step
+guidance for every Learn, Architect, Build, Simulate, Code and Review route at
+the desktop and mobile viewport matrix. The run passed with zero page errors
+and zero failed requests; the detailed record is
+`competition/sessions/2026-12-19-workspace-guidance-acceptance.md`.
+
 The coordinated integration boundary is recorded in
 `development/P2_P3_COORDINATED_INTEGRATION.md`. It preserves the active main
 contracts and checkpoints, names the regression/browser evidence commands and

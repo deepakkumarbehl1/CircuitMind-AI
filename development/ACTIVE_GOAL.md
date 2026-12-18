@@ -71,6 +71,15 @@ with `prefers-reduced-motion: reduce`, verifies the splash animation is
 disabled and confirms dialog focus behavior. Full keyboard traversal of every
 drawer and touch-specific navigation remain separate partial items.
 
+## Workspace guidance acceptance checkpoint (2026-12-19)
+
+The release browser acceptance now asserts that every Learn, Architect, Build,
+Simulate, Code and Review route renders non-empty contextual next-step guidance
+through the shared `workspaceHint` element at desktop and mobile viewports.
+The complete handler-routed run passed with zero page errors and zero failed
+requests. This closes the guidance acceptance item without changing the
+workspace layout or the independent Mentor/Advisor contracts.
+
 ## Coordinated integration boundary (2026-12-19)
 
 `P2_P3_COORDINATED_INTEGRATION.md` now records the active main contracts,
