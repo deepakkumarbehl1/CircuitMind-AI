@@ -29,7 +29,7 @@ Started`.
 
 - [x] `Verified` Shared project state across Learn, Architect, Build, Simulate, Code and Review.
 - [x] `Verified` Bounded portable import, independent duplication and local snapshot recovery.
-- [ ] `Partial` Malformed JSON rejection, snapshot restore and project search are browser-verified; unsaved-change protection, snapshot browsing and legacy-data switching remain partial.
+- [ ] `Partial` Malformed JSON rejection, snapshot restore, project search and the beforeunload dirty-state guard are browser-verified; multi-version snapshot browsing and legacy-data switching remain partial.
 - [x] `Verified` Architecture-to-Build transfer and shared-state invalidation are exercised in the release journey; the same placed circuit remains present after Build, Review, Simulate, Code, export and reload.
 - [x] `Verified` Bounded project search preserves original project indices and is exercised after duplication; explicit restore-previous-version browsing remains not started.
 

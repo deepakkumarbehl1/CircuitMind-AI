@@ -83,6 +83,12 @@ undo/redo and lazy XL6009 search/place/reload with zero page errors. Junction
 density, touch-specific movement and crossing-specific editing remain explicit
 partial limitations.
 
+Studio project safety now has the same evidence-backed boundary: the release
+browser mutates a project without saving, confirms `isDirty()` and a canceled
+`beforeunload`, then restores the value and verifies clean state. Project,
+circuit, duplicate and import switches use the bounded save routine, while
+multi-version snapshot browsing and legacy-data switching remain partial.
+
 ## User-facing release acceptance checkpoint (2026-12-15)
 
 The latest reconstructed frontend is served by the intended `CircuitMind-AI/server.js`. The release harness corrected two user-facing integration defects: inactive workspace views no longer stretch the grid, and the Simulate instrument drawer/status bar occupy explicit rows instead of pushing active content below the viewport. Build now routes to the Power workspace, and repeated placement keeps the searchable library open.

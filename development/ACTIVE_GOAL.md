@@ -89,6 +89,15 @@ physical netlist, save/reload, wiring, lazy-library and editing checks. Wires
 still connect only at documented terminals; dense junction, touch movement and
 crossing-specific acceptance remain partial rather than being claimed complete.
 
+## Project guard acceptance checkpoint (2026-12-19)
+
+The shared Studio serializer now exposes `CircuitMindStudio.isDirty()` and a
+bounded save boundary used before project, circuit, duplicate and import
+switches. A genuine browser `beforeunload` event is blocked while a mutation is
+unsaved and returns to clean state after restoration. Release acceptance passed
+this assertion alongside duplicate/import/recovery and the complete workspace
+journey. Historical snapshot browsing and legacy-data switching remain partial.
+
 ## Coordinated integration boundary (2026-12-19)
 
 `P2_P3_COORDINATED_INTEGRATION.md` now records the active main contracts,

@@ -48,6 +48,19 @@ async function main() {
       await page.goto('http://127.0.0.1:4178/', { waitUntil: 'domcontentloaded', timeout: 30000 })
       await page.waitForFunction(() => document.documentElement.dataset.startup === 'ready')
       if (viewport.width === 1920) {
+        const dirtyGuard = await page.evaluate(() => {
+          const project = window.CircuitMindStudio?.getProject?.(), original = project?.name
+          if (!project || !original) return { supported: false }
+          project.name = original + ' · unsaved test'
+          let prevented = false
+          const listener = event => { prevented = event.defaultPrevented }
+          window.addEventListener('beforeunload', listener, { once: true })
+          window.dispatchEvent(new Event('beforeunload', { cancelable: true }))
+          const dirty = Boolean(window.CircuitMindStudio?.isDirty?.())
+          project.name = original
+          return { supported: true, dirty, prevented, restored: !window.CircuitMindStudio?.isDirty?.() }
+        })
+        assert.deepEqual(dirtyGuard, { supported: true, dirty: true, prevented: true, restored: true }, 'unsaved changes must warn before leaving without affecting the saved workspace')
         assert.equal(await page.locator('#splash').evaluate(element => getComputedStyle(element).display), 'none', 'reduced-motion mode must remove the splash animation')
         await page.getByRole('button', { name: 'Appearance', exact: true }).click()
         await page.waitForFunction(() => document.getElementById('appearanceDialog')?.open && document.activeElement?.closest?.('#appearanceDialog'))

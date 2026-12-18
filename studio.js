@@ -111,13 +111,27 @@ function persistWorkspace(reason='edit'){
  if(encoded.length>maxWorkspaceBytes)throw Error('Project is larger than the local 5 MB safety limit.')
  writeWorkspaceSnapshot(lastPersistedWorkspace,reason);localStorage.cmWorkspace=encoded;lastPersistedWorkspace=encoded
 }
+function workspaceDirty(){
+ if(!storageOK)return true
+ try{return encodeWorkspace(workspace)!==lastPersistedWorkspace}catch{return true}
+}
+function ensureWorkspaceSaved(reason='switch'){
+ if(!workspaceDirty())return true
+ try{persistWorkspace(reason);return true}catch(error){$('status').textContent=error.message==='Local storage unavailable'?'Session only':error.message;return false}
+}
+window.addEventListener('beforeunload',event=>{
+ if(!workspaceDirty())return
+ event.preventDefault();event.returnValue=''
+})
 function uniqueProjectName(base){let name=String(base||'Untitled project').trim()||'Untitled project';for(let n=2;workspace.projects.some(item=>item.name.toLowerCase()===name.toLowerCase());n++)name=String(base||'Untitled project')+' '+n;return name}
 window.CircuitMindStudio={getCircuit:()=>d,getProject:()=>project,getParts:()=>window.CircuitMindParts||null,importProject:incoming=>{
+ if(!ensureWorkspaceSaved('import'))throw Error('Save the current project before importing another copy.')
  const source=incoming?.project&&typeof incoming.project==='object'?incoming.project:incoming
  if(!isValidProject(source))throw Error('Portable project must contain bounded circuits, loads, ports and links.')
  const encoded=JSON.stringify({...source,current:0});if(encoded.length>maxWorkspaceBytes)throw Error('Portable project exceeds the 5 MB safety limit.')
- const copy=decodeWorkspace(encoded);copy.name=uniqueProjectName(copy.name);copy.current=0;workspace.projects.push(copy);workspace.active=workspace.projects.length-1;project=copy;commitView();return copy
+ const copy=decodeWorkspace(encoded);copy.name=uniqueProjectName(copy.name);copy.current=0;workspace.projects.push(copy);workspace.active=workspace.projects.length-1;project=copy;commitView();ensureWorkspaceSaved('import');return copy
 }}
+Object.assign(window.CircuitMindStudio,{isDirty:workspaceDirty,save:()=>ensureWorkspaceSaved('manual')})
 let simulationSession=null
  function setupSimulation(){const api=window.CircuitMindSimulation;if(!api||!$('simulationStart'))return;const status=$('simulationStatus'),readings=$('simulationReadings');const show=()=>{const state=simulationSession?.getState();status.textContent=state?state.status:'Idle';readings.textContent=state?.result?.ok?JSON.stringify(state.result.analysis==='transient'?state.result.state:state.result,null,2):(state?.result?.error||'')};$('simulationStart').onclick=()=>{simulationSession=api.createSimulationSession(d,Parts);simulationSession.configure({analysis:$('simulationAnalysis').value});simulationSession.start();show()};$('simulationPause').onclick=()=>{simulationSession?.pause();show()};$('simulationResume').onclick=()=>{simulationSession?.resume();show()};$('simulationStop').onclick=()=>{simulationSession?.stop();show()};$('simulationReset').onclick=()=>{simulationSession?.reset();show()};$('instrumentRead').onclick=()=>{const result=simulationSession?.getState().result;if(!result){status.textContent='Start a simulation before reading.';return}const kind=$('instrumentKind').value,node=$('instrumentNode')?.value||$('probePositive')?.value||'',branch=$('instrumentBranch')?.value||'',config={node,branch};if($('instrumentRange')?.value)config.range=Number($('instrumentRange').value);try{readings.textContent=JSON.stringify(api.measure(result,api.createInstrument(kind,config)),null,2)}catch(error){readings.textContent=error.message}}}
 window.addEventListener('load',()=>setTimeout(setupSimulation,0))
@@ -624,7 +638,9 @@ function exportPortableProject(value=project){
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:'application/json'}));a.download=safe+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)
 }
 function duplicateActiveProject(){
+ if(!ensureWorkspaceSaved('duplicate'))return
  const copy=structuredClone(project);copy.name=uniqueProjectName(project.name+' copy');copy.current=Math.min(project.current,copy.circuits.length-1);workspace.projects.push(copy);workspace.active=workspace.projects.length-1;project=copy;commitView();$('status').textContent='● Duplicated as '+copy.name
+ ensureWorkspaceSaved('duplicate')
 }
 function populateRecovery(){
  const pick=$('snapshotPick'),snapshots=readSnapshots();if(!pick)return snapshots
@@ -957,7 +973,9 @@ function commitView(){
  library();edit();fit();go('Studio')
 }
 function selectCircuit(i){
- project.current=i;commitView()
+ if(i===project.current)return
+ if(!ensureWorkspaceSaved('circuit-switch'))return
+ project.current=i;commitView();ensureWorkspaceSaved('circuit-switch')
 }
 function refreshProjectPicker(){
  const pick=$('projectPick');if(!pick)return
@@ -969,14 +987,18 @@ function refreshProjectPicker(){
 }
 $('projectPick').onchange=()=>{
  const option=$('projectPick').selectedOptions[0]
- workspace.active=Number(option?.dataset.projectIndex??$('projectPick').selectedIndex)
+ const next=Number(option?.dataset.projectIndex??$('projectPick').selectedIndex)
+ if(next===workspace.active)return
+ if(!ensureWorkspaceSaved('project-switch')){refreshProjectPicker();return}
+ workspace.active=next
  project=workspace.projects[workspace.active]
- commitView()
+ commitView();ensureWorkspaceSaved('project-switch')
 }
 $('projectSearch')?.addEventListener('input',refreshProjectPicker)
 $('projectForm').onsubmit=e=>{
  e.preventDefault()
  try{
+ if(!ensureWorkspaceSaved(mode==='project'?'project-switch':'circuit-edit'))throw Error('Save the current project before switching context.')
  const title=$('projectName').value.trim(),name=$('circuitName').value.trim()
  const board=$('boardChoice').value==='Custom'?$('customName').value.trim():$('boardChoice').value
  const ports=parsePorts($('pinList').value)
@@ -994,7 +1016,7 @@ $('projectForm').onsubmit=e=>{
  workspace.active=workspace.projects.push(project)-1
  }else project.current=project.circuits.push(c)-1
  }
- $('manager').close();commitView()
+ $('manager').close();commitView();ensureWorkspaceSaved(mode==='project'?'project-switch':'circuit-edit')
  }catch(err){$('formError').textContent=err.message}
 }
 function connectionPins(select,field){
