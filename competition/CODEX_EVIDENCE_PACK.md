@@ -63,6 +63,12 @@ element. The release browser run used reduced-motion media, confirmed the
 splash animation was disabled and recorded focus restoration with zero page
 errors. Full drawer traversal and touch-specific navigation remain partial.
 
+The coordinated integration boundary is recorded in
+`development/P2_P3_COORDINATED_INTEGRATION.md`. It preserves the active main
+contracts and checkpoints, names the regression/browser evidence commands and
+requires an owning-session checkpoint plus diff review before any separate
+component/electrical/firmware worktree is merged.
+
 ## User-facing release acceptance checkpoint (2026-12-15)
 
 The latest reconstructed frontend is served by the intended `CircuitMind-AI/server.js`. The release harness corrected two user-facing integration defects: inactive workspace views no longer stretch the grid, and the Simulate instrument drawer/status bar occupy explicit rows instead of pushing active content below the viewport. Build now routes to the Power workspace, and repeated placement keeps the searchable library open.
