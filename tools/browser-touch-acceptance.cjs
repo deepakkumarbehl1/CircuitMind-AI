@@ -39,6 +39,17 @@ async function main(){
   await client.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x:x-38,y:y-24,id:1}],changedTouchPoints:[{x:x-38,y:y-24,id:1}]})
   await client.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[],changedTouchPoints:[{x:x-38,y:y-24,id:1}]})
   const after=await page.locator('#map svg').getAttribute('viewBox');assert.notEqual(after,before,'touch drag must pan the canvas')
+  // Move a physical load with a real touch drag, separate from canvas panning.
+  // The transform is the observable persisted placement contract; no
+  // component-specific movement path is used here.
+  const movable=page.locator('#map [data-part="1"]'),movableHit=movable.locator('.part-hit'),movableBox=await movableHit.boundingBox();assert.ok(movableBox,'a placed physical load must be touch-visible')
+  const transformBefore=await movable.getAttribute('transform'),mx=movableBox.x+movableBox.width*.25,my=movableBox.y+movableBox.height*.25
+  await page.evaluate(()=>{window.__touchEvents=[];for(const type of ['pointerdown','pointermove','pointerup','touchstart','touchmove','touchend'])document.getElementById('map').addEventListener(type,e=>window.__touchEvents.push({type,pointerType:e.pointerType||'',buttons:e.buttons||0,target:e.target?.tagName||''}),{capture:true})})
+  await client.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x:mx,y:my,id:3}],changedTouchPoints:[{x:mx,y:my,id:3}]})
+  await client.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x:mx+28,y:my+20,id:3}],changedTouchPoints:[{x:mx+28,y:my+20,id:3}]})
+  await client.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[],changedTouchPoints:[{x:mx+28,y:my+20,id:3}]})
+  await page.waitForTimeout(200)
+  const transformAfter=await movable.getAttribute('transform'),touchMovement=transformAfter!==transformBefore,eventLog=await page.evaluate(()=>window.__touchEvents)
   await page.locator('#map').scrollIntoViewIfNeeded()
   const points=await page.evaluate(()=>{
    const result=[]
@@ -51,8 +62,9 @@ async function main(){
    await touchTap(points[0]);await touchTap(points[1]);await page.waitForFunction(()=>document.querySelectorAll('#map [data-wire]').length>=1);touchWiring=true
   }
   assert.equal(errors.length,0,errors.join('; '))
-  const result={transport:'server-handler',viewport:{width:390,height:844},touchPan:true,touchTerminalsExposed:points.length,touchWiring,parts:await page.locator('#map [data-part]').count(),wires:await page.locator('#map [data-wire]').count(),pageErrors:errors}
+  const result={transport:'server-handler',viewport:{width:390,height:844},touchPan:true,touchMovement,eventLog,touchTerminalsExposed:points.length,touchWiring,parts:await page.locator('#map [data-part]').count(),wires:await page.locator('#map [data-wire]').count(),pageErrors:errors}
   console.log(JSON.stringify(result,null,2))
+  assert.equal(touchMovement,true,'touch drag must move a placed physical component')
  }finally{await browser.close()}
 }
 main().catch(error=>{console.error(error.stack||error);process.exitCode=1})

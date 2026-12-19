@@ -49,6 +49,26 @@ session recorded residual DOM counts, precise-memory-info support and a 9.36 MB
 reported heap delta with zero page errors or failed requests. Results and limits
 are in `SCALE_ACCEPTANCE.md` and gate `APP-SCALE-PERFORMANCE-LOCAL`.
 
+## Mobile component-movement checkpoint (2026-12-19)
+
+The mobile acceptance harness now performs a real CDP touch drag on a generic
+physical component hit target, rather than only panning the canvas and tapping
+terminals. At 390×844 it observed a changed component transform, preserved
+terminal-to-terminal wiring and reported zero page errors. Multi-component touch
+movement and explicit crossing-vs-connected editing remain separate partial
+items; the result is recorded in `competition/sessions/2026-12-19-touch-acceptance.md`
+and gate `APP-TOUCH-MOBILE`.
+
+## Non-dialog keyboard traversal checkpoint (2026-12-19)
+
+The dedicated browser acceptance now walks the real global Tab order across all
+visible non-dialog drawers. Handler-routed Chromium reached 66/66 component
+library controls, 4/4 Architect controls, 7/7 Mentor controls, 1/1 system
+control, 3/3 datasheet controls and 16/16 virtual-laboratory controls in 184
+steps, with no page errors or failed requests. Evidence is recorded in
+`KEYBOARD_ACCEPTANCE.md` and gate `APP-KEYBOARD-LOCAL`; dialog focus trapping
+remains covered by the release check.
+
 ## Canvas editing acceptance checkpoint (2026-12-19)
 
 The shared IDE journey now verifies shift-click multi-selection, independent

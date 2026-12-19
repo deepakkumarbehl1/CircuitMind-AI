@@ -1,0 +1,32 @@
+{
+  "transport": "server-handler",
+  "drawers": {
+    "library": {
+      "controls": 66,
+      "reached": 66
+    },
+    "architect": {
+      "controls": 4,
+      "reached": 4
+    },
+    "mentorDock": {
+      "controls": 7,
+      "reached": 7
+    },
+    "system": {
+      "controls": 1,
+      "reached": 1
+    },
+    "sheets": {
+      "controls": 3,
+      "reached": 3
+    },
+    "simulationPanel": {
+      "controls": 16,
+      "reached": 16
+    }
+  },
+  "tabSteps": 184,
+  "pageErrors": [],
+  "failedRequests": []
+}
