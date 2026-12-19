@@ -105,9 +105,9 @@ main[data-empty-circuit=true][data-route=Architect] #map::after{content:'Start w
 .home-recent h2{font:700 30px/1.2 system-ui;overflow-wrap:anywhere;margin:22px 0 6px}
 .home-recent p{display:flex;gap:14px}.home-open{background:#104c43;color:white;padding:12px 24px}
 .home-preview{width:44%;min-height:180px;position:relative;background:radial-gradient(#a3bebc 1px,transparent 1px) 0 0/17px 17px}
-.home-preview-board,.home-preview-sensor,.home-preview-servo{position:absolute;display:grid;place-content:center;border-radius:7px;color:white;font:bold 12px system-ui}
-.home-preview-board{inset:12% 65% 8% 8%;background:#20282b;border:5px dotted #c99c56}.home-preview-board span{background:#c9b78a;color:#242c2c;padding:12px 3px}
-.home-preview-sensor{inset:12% 5% 49% 50%;background:#20618a;border:4px solid #163f59}.home-preview-servo{inset:65% 8% 9% 65%;background:#304697}
+.home-preview{display:grid;place-items:center;overflow:hidden;border-radius:12px}
+.home-preview svg{width:100%;height:180px;pointer-events:none}
+.home-preview-empty{display:grid;place-items:center;width:100%;min-height:180px;color:#366a61;font:650 14px system-ui}
 .home-shortcuts button{flex:1;background:var(--surface);padding:20px;text-align:left;border-radius:14px}.home-shortcuts span{margin-right:12px;color:#238d77}
 .studio-quick-actions{display:none}main[data-route=Architect] .studio-quick-actions{display:flex;flex-wrap:wrap;gap:5px}
 main:not([data-route=Learn]) #homeDashboard{display:none}
@@ -213,3 +213,25 @@ main>header #studioQuickActions button{white-space:nowrap}
 .project-menu-content>.menu-range{font-size:11px;color:var(--muted)}
 .project-menu-content>.menu-range input{width:100%}
 @media(max-width:1365px){main>header{gap:5px;padding:8px 12px}main>header>strong{font-size:14px}main>header #studioQuickActions{gap:3px}main>header #studioQuickActions button{font-size:11px;padding-inline:8px}}
+main[data-route=Build] #workspaceSurface{padding:0;overflow:auto}
+main[data-route=Build] #workspaceContext,main[data-route=Build] #instrumentDrawer{display:none}
+main[data-route=Build] #workspaceViews{border:0;box-shadow:none;background:transparent;overflow:auto}
+main[data-route=Build] #Power{max-width:1200px;margin:0 auto;padding:clamp(18px,3vw,42px);height:auto}
+main[data-route=Build] #Power::before{content:'BUILD PLANNER';display:block;margin:0 0 8px;color:var(--accent);font:800 11px system-ui;letter-spacing:.09em}
+main[data-route=Build] #Power>.card,main[data-route=Build] #Power>#architecturePanel,main[data-route=Build] #Power>#architect{max-width:none;margin:14px 0;padding:20px;border-radius:17px;background:var(--surface);box-shadow:0 5px 0 #8291a21a}
+main[data-route=Build] #Power>.card{margin-top:22px}
+main[data-route=Build] #inspectorRail{background:var(--bg)}
+main[data-route=Build] #inspectorRail>*:not(#system){display:none!important}
+main[data-route=Build] #system{max-height:none;overflow:auto}
+main[data-route=Simulate] #ideFrame{grid-template-columns:minmax(0,1fr)!important}
+main[data-route=Simulate] #inspectorRail,main[data-route=Simulate] #componentRail{display:none!important}
+main[data-route=Simulate] #workspaceSurface{width:calc(100% - 410px);padding:0}
+main[data-route=Simulate] #workspaceViews{border:0;border-radius:0;box-shadow:none}
+main[data-route=Simulate] #map{height:calc(100vh - 150px);border-radius:0}
+main[data-route=Simulate] #instrumentDrawer:not([hidden]){position:fixed!important;top:72px!important;right:0!important;bottom:34px!important;left:auto!important;width:410px;max-height:none;border-radius:0;border-top:0;box-shadow:-8px 0 28px #102a2215}
+main[data-route=Simulate] #instrumentPanelControls{display:none}
+main[data-route=Simulate] #simulationPanel[open]{max-height:none;overflow:visible}
+main[data-route=Simulate] #instrumentDrawer #simulationPanel{position:absolute;top:10px;left:8px;right:8px;width:auto}
+main[data-route=Simulate] #workspaceComponentsToggle{display:none}
+main[data-route=Code] #workspaceContext .context-actions{display:none}
+@media(max-width:900px){main[data-route=Simulate] #workspaceSurface{width:100%;min-height:500px}main[data-route=Simulate] #instrumentDrawer:not([hidden]){position:relative!important;top:auto!important;right:auto!important;bottom:auto!important;left:auto!important;width:100%;max-height:none;border-radius:0}}

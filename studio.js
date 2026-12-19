@@ -162,11 +162,17 @@ function constructIdeShell(){
  const status=document.createElement('div');status.id='ideStatusbar';status.className='ide-statusbar';status.innerHTML='<span id="ideStatus">Ready</span><span>Components <b id="ideComponentCount">0</b></span><span>Connections <b id="ideConnectionCount">0</b></span><span class="status-spacer"></span><span>Offline-first · source-backed evidence</span>'
  frame.dataset.library='closed';main.dataset.inspector='collapsed';main.dataset.nav='collapsed'
  frame.append(rail,workspace,inspector,drawer,status);main.append(frame)
+ const buildView=document.getElementById('Power')
+ if(buildView){
+  for(const id of ['architecturePanel','architect']){const node=document.getElementById(id);if(node)buildView.prepend(node)}
+ }
  if(findingsCard)new MutationObserver(()=>{if(main.dataset.route==='Review')requestAnimationFrame(renderReviewHero)}).observe(findingsCard,{subtree:true,childList:true,characterData:true})
+ const physicalMap=document.getElementById('map')
+ if(physicalMap)new MutationObserver(()=>{if(main.dataset.route==='Learn')requestAnimationFrame(renderHomePreview)}).observe(physicalMap,{childList:true,subtree:true})
  const overview=document.getElementById('Overview')
  if(overview&&!document.getElementById('homeDashboard')){
   const home=document.createElement('section');home.id='homeDashboard';home.className='home-dashboard'
-  home.innerHTML='<div class="home-kicker">WORKSPACE <span>/</span> SIGMA</div><div class="home-heading"><div><h1>What will you build?</h1><p>Start with an empty canvas or pick up a recent project.</p></div><button id="homeNewProject" class="primary" type="button">＋ New project</button></div><section class="home-recent"><div class="home-recent-copy"><small>RECENT PROJECT</small><h2 id="homeProjectName">Untitled project</h2><p><span>Circuit Studio</span><b>/</b><span id="homeProjectCount">0 components</span></p><button id="homeOpenProject" class="home-open" type="button">Open project</button></div><div class="home-preview" aria-hidden="true"><i class="home-wire home-wire-red"></i><i class="home-wire home-wire-green"></i><i class="home-wire home-wire-blue"></i><div class="home-preview-board"><span>ESP32-S3</span><small>WROOM</small></div><div class="home-preview-sensor"><span>HC-SR04</span><i></i><i></i></div><div class="home-preview-servo">SG90</div></div></section><div class="home-shortcuts"><button type="button" data-home-route="Architect"><span>✦</span><strong>AI Architect</strong></button><button type="button" data-home-route="Build"><span>✓</span><strong>Hardware Advisor</strong></button><button type="button" data-home-route="Academy"><span>▦</span><strong>Academy</strong></button></div></section>'
+  home.innerHTML='<div class="home-kicker">WORKSPACE <span>/</span> SIGMA</div><div class="home-heading"><div><h1>What will you build?</h1><p>Start with an empty canvas or pick up a recent project.</p></div><button id="homeNewProject" class="primary" type="button">＋ New project</button></div><section class="home-recent"><div class="home-recent-copy"><small>RECENT PROJECT</small><h2 id="homeProjectName">Untitled project</h2><p><span>Circuit Studio</span><b>/</b><span id="homeProjectCount">0 components</span></p><button id="homeOpenProject" class="home-open" type="button">Open project</button></div><div class="home-preview" id="homePreview" aria-label="Current project circuit preview"></div></section><div class="home-shortcuts"><button type="button" data-home-route="Architect"><span>✦</span><strong>AI Architect</strong></button><button type="button" data-home-route="Build"><span>✓</span><strong>Hardware Advisor</strong></button><button type="button" data-home-route="Academy"><span>▦</span><strong>Academy</strong></button></div></section>'
   overview.prepend(home)
   home.querySelector('#homeNewProject')?.addEventListener('click',()=>document.getElementById('newProject')?.click())
   home.querySelector('#homeOpenProject')?.addEventListener('click',()=>go('Architect'))
@@ -175,12 +181,10 @@ function constructIdeShell(){
    if(destination==='Academy'){
     go('Academy')
    }else if(destination==='Build'){
-    go('Review')
-    document.getElementById('mentorDock').open=true
-    document.getElementById('prePurchasePanel').open=true
-    document.getElementById('prePurchaseComponents').focus()
+    go('Build')
+    document.getElementById('architecturePanel').open=true
    }else{
-    go('Architect')
+    go('Build')
     const panel=document.getElementById('architecturePanel')
     panel.hidden=false
     panel.open=true
@@ -1038,7 +1042,7 @@ const icons={Overview:'M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z',St
 const icon=k=>'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="'+icons[k]+'"/></svg>'
 icons.Academy='M4 5h7v15H4z M13 5h7v15h-7z M8 9h1m8 0h1M8 13h1m8 0h1'
 icons.Firmware='M8 6L2 12L8 18M16 6L22 12L16 18M14 3L10 21'
-const workspaceRoutes={Learn:'Overview',Architect:'Studio',Build:'Studio',Simulate:'Studio',Code:'Firmware',Review:'Overview',Academy:'Academy'}
+const workspaceRoutes={Learn:'Overview',Architect:'Studio',Build:'Power',Simulate:'Studio',Code:'Firmware',Review:'Overview',Academy:'Academy'}
 const pages=Object.keys(workspaceRoutes)
 const legacyRoutes={Overview:'Learn',Studio:'Architect',Firmware:'Code',Power:'Build',Tutor:'Learn',
  dashboard:'Learn',home:'Learn',main:'Learn',academy:'Academy',circuit:'Architect','circuit-studio':'Architect',
@@ -1069,12 +1073,17 @@ function go(k){
  if(frame)frame.dataset.library=k==='Architect'?'open':'closed'
  const main=document.querySelector('main')
  if(main)main.dataset.route=k
+ if(k!=='Simulate')$('instrumentDrawer').hidden=true
  const findingsPanel=$('findings')?.closest('aside')
  if(findingsPanel){
   const inReview=k==='Review'
   $('reviewFindings').hidden=!inReview
   if(inReview)$('reviewFindings').insertBefore(findingsPanel,$('reviewExtras'))
-  else if(findingsPanel.parentElement!==$('inspectorRail'))$('inspectorRail').insertBefore(findingsPanel,$('sheets'))
+  else if(findingsPanel.parentElement!==$('inspectorRail')){
+   const inspector=$('inspectorRail'),sheet=$('sheets')
+   if(sheet?.parentElement===inspector)inspector.insertBefore(findingsPanel,sheet)
+   else inspector.append(findingsPanel)
+  }
   if(inReview)$('Overview').hidden=true
  }
  for(const id of ['scanProject','system','sheets','mentorDock']){
@@ -1086,29 +1095,27 @@ function go(k){
    else $('inspectorRail').append(node)
   }
  }
- if(main)main.dataset.inspector=k==='Review'||(!['Learn','Academy'].includes(k)&&Boolean(d.loads?.[idx]))?'open':'collapsed'
+ if(main)main.dataset.inspector=['Review','Build'].includes(k)||(!['Learn','Academy'].includes(k)&&Boolean(d.loads?.[idx]))?'open':'collapsed'
  if($('architect'))$('architect').hidden=k!=='Build'
- if($('architecturePanel')){$('architecturePanel').hidden=true;$('architecturePanel').open=false}
+ if($('architecturePanel')){$('architecturePanel').hidden=k!=='Build';if(k!=='Build')$('architecturePanel').open=false}
  if($('system'))$('system').hidden=!['Build','Review'].includes(k)
  if($('library'))$('library').hidden=['Code','Review'].includes(k)
  if($('library'))$('library').open=k==='Architect'
- if(['Architect','Build'].includes(k)&&typeof library==='function')library()
+ if(k==='Architect'&&typeof library==='function')library()
  if(k==='Firmware'||k==='Code'){openEditor();$('title').textContent='Code · Firmware Studio'}
  if(k==='Simulate'){$('simulationPanel')?.setAttribute('open','');$('instrumentDrawer')?.__restoreInstrument?.()}
  if(k==='Review')$('reviewIntro').querySelector('h1')?.setAttribute('tabindex','-1')
  if(k==='Review')setTimeout(renderReviewHero,0)
  if(k==='Academy')setTimeout(renderAcademy,0)
+ if(k==='Learn')requestAnimationFrame(renderHomePreview)
  document.title='CircuitMind AI · '+k
  window.scrollTo(0,0)
  if(location.hash.toLowerCase()!=='#'+k.toLowerCase())history.replaceState(null,'','#'+k.toLowerCase())
 }
 window.addEventListener('hashchange',()=>go(location.hash))
-function renderReviewHero(){
- const hero=$('reviewHero'),graphic=$('reviewCircuitGraphic'),source=$('map')?.querySelector('svg')
- if(!hero||!graphic)return
- const partCount=$('map')?.querySelectorAll('[data-part]')?.length||0
- hero.hidden=partCount===0||!source
- if(hero.hidden){graphic.replaceChildren();return}
+function clonePhysicalCircuit(host){
+ const source=$('map')?.querySelector('svg'),partCount=$('map')?.querySelectorAll('[data-part]')?.length||0
+ if(!host||!source||partCount===0){host?.replaceChildren();return 0}
  const copy=source.cloneNode(true)
  copy.removeAttribute('id')
  copy.setAttribute('aria-hidden','true')
@@ -1116,7 +1123,24 @@ function renderReviewHero(){
  copy.style.width='100%'
  copy.style.height='100%'
  copy.style.display='block'
- graphic.replaceChildren(copy)
+ host.replaceChildren(copy)
+ return partCount
+}
+function renderHomePreview(){
+ const host=$('homePreview')
+ if(!host)return
+ if(!clonePhysicalCircuit(host)){
+  const placeholder=document.createElement('span')
+  placeholder.className='home-preview-empty'
+  placeholder.textContent='Your circuit will appear here'
+  host.append(placeholder)
+ }
+}
+function renderReviewHero(){
+ const hero=$('reviewHero'),graphic=$('reviewCircuitGraphic')
+ if(!hero||!graphic)return
+ hero.hidden=clonePhysicalCircuit(graphic)===0
+ if(hero.hidden)return
  const findingCount=parseInt($('num')?.textContent||'',10)
  $('reviewHeroTitle').textContent=Number.isFinite(findingCount)&&findingCount>0?(findingCount===1?'One finding to review':findingCount+' findings to review'):'Inspect the physical circuit'
  $('reviewHeroDescription').textContent=Number.isFinite(findingCount)&&findingCount>0?'CircuitGuard found items that need inspection. Select a finding below to see its evidence and recommended action.':'Review the actual placed components and documented terminals before connecting hardware.'
