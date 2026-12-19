@@ -11,9 +11,11 @@ const AppearanceManager=(()=>{
   'Solarized Light':['#fdf6e3','#eee8d5','#e3dcc8','#268bd2','#586e75','#93a1a1'],
   'Solarized Dark':['#002b36','#073642','#0b4050','#2aa198','#eee8d5','#285866'],
   'Warm Sepia':['#f4ead7','#fff7e9','#eadcc5','#9a5f2e','#3b2a1d','#c5ad8c'],
+  'Soft Ivory':['#f4efe6','#fffdf8','#e8eef0','#e87563','#20383a','#a8b7ba'],
+  'Nature Green':['#edf2e8','#fffaf0','#dfe9dc','#d87950','#173c31','#9ab3a2'],
   'High Contrast':['#000000','#050505','#111111','#00ffff','#ffffff','#ffffff']
  }
- const keys=['app','sidebar','canvas','accent','text','line'], defaults={theme:'Graphite Dark',pattern:'square',spacing:24,opacity:.55,thickness:1,visible:true,colors:{}}
+ const keys=['app','sidebar','canvas','accent','text','line'], defaults={theme:'Soft Ivory',pattern:'dots',spacing:24,opacity:.35,thickness:1,visible:true,colors:{}}
  const colorNames={app:'Application background',canvas:'Canvas background',sidebar:'Sidebar background',accent:'Accent color',grid:'Grid color',wire:'Wire color',terminal:'Terminal highlight',text:'Text color'}
  let state
  const read=()=>{try{return JSON.parse(localStorage.cmAppearance||'null')||{}}catch{return {}}}
@@ -41,7 +43,7 @@ function constructIdeShell(){
  const workspace=document.createElement('section');workspace.id='workspaceSurface';workspace.className='workspace-surface'
  const inspector=document.createElement('aside');inspector.id='inspectorRail';inspector.className='inspector-rail'
  const drawer=document.createElement('section');drawer.id='instrumentDrawer';drawer.className='instrument-drawer'
- const context=document.createElement('div');context.id='workspaceContext';context.className='workspace-context';context.innerHTML='<div><strong id="workspaceMode">Interactive workspace</strong><small id="workspaceModeHint">Shared project state</small></div><div class="context-actions"><button id="workspaceCanvasFocus" type="button">Focus canvas</button><button id="workspaceDrawerToggle" type="button">Tools</button></div>'
+ const context=document.createElement('div');context.id='workspaceContext';context.className='workspace-context';context.innerHTML='<div><strong id="workspaceMode">Interactive workspace</strong><small id="workspaceModeHint">Shared project state</small></div><div class="context-actions"><button id="workspaceComponentsToggle" type="button">Components</button><button id="workspaceCanvasFocus" type="button">Focus canvas</button><button id="workspaceDrawerToggle" type="button">Tools</button></div>'
  const viewHost=document.createElement('div');viewHost.id='workspaceViews';viewHost.className='workspace-views'
  workspace.append(context,viewHost)
  const move=(id,target)=>{const node=document.getElementById(id);if(node)target.append(node)}
@@ -49,13 +51,60 @@ function constructIdeShell(){
  const studio=document.getElementById('Studio')
  if(studio){const article=studio.querySelector('article');if(article){const panel=article.querySelector(':scope > div');const side=article.querySelector(':scope > aside');if(side)inspector.append(side);if(panel)studio.insertBefore(panel,studio.firstChild)}}
  move('architect',workspace);move('sheets',inspector);move('simulationPanel',drawer)
+ const simulationPanel=document.getElementById('simulationPanel')
+ if(simulationPanel&&!document.getElementById('instrumentPanelControls')){
+  const summary=simulationPanel.querySelector('summary'),controls=document.createElement('span');controls.id='instrumentPanelControls';controls.className='instrument-panel-controls';controls.innerHTML='<button type="button" data-instrument-action="minimize" aria-label="Minimize instruments">−</button><button type="button" data-instrument-action="close" aria-label="Close instruments">×</button>'
+  summary?.append(' ',controls)
+  const drawerState=()=>{try{return JSON.parse(localStorage.cmInstrumentPanel||'{}')}catch{return {}}}
+  const saveDrawer=()=>{try{localStorage.cmInstrumentPanel=JSON.stringify({minimized:drawer.dataset.minimized==='true',hidden:drawer.hidden,left:drawer.style.left,top:drawer.style.top})}catch{}}
+  const restoreDrawer=()=>{const state=drawerState();drawer.hidden=Boolean(state.hidden);if(state.left)drawer.style.left=state.left;if(state.top)drawer.style.top=state.top;if(state.left){drawer.style.right='auto';drawer.style.bottom='auto'}drawer.dataset.minimized=state.minimized?'true':'false'}
+  restoreDrawer()
+  controls.addEventListener('click',event=>{event.stopPropagation();const action=event.target.closest('[data-instrument-action]')?.dataset.instrumentAction;if(action==='minimize'){drawer.dataset.minimized=drawer.dataset.minimized==='true'?'false':'true';saveDrawer()}if(action==='close'){drawer.hidden=true;saveDrawer()}})
+  let drag=null
+  summary?.addEventListener('pointerdown',event=>{if(event.target.closest('button'))return;drag={x:event.clientX,y:event.clientY,left:drawer.getBoundingClientRect().left,top:drawer.getBoundingClientRect().top};summary.setPointerCapture?.(event.pointerId);event.preventDefault()})
+  summary?.addEventListener('pointermove',event=>{if(!drag)return;const x=Math.max(8,Math.min(window.innerWidth-drawer.offsetWidth-8,drag.left+event.clientX-drag.x)),y=Math.max(8,Math.min(window.innerHeight-44,drag.top+event.clientY-drag.y));drawer.style.left=x+'px';drawer.style.top=y+'px';drawer.style.right='auto';drawer.style.bottom='auto'})
+  summary?.addEventListener('pointerup',()=>{if(drag){drag=null;saveDrawer()}})
+  drawer.__restoreInstrument=()=>{drawer.hidden=false;saveDrawer()}
+ }
  for(const id of ['Overview','Studio','Power','Tutor','Firmware'])move(id,viewHost)
  const status=document.createElement('div');status.id='ideStatusbar';status.className='ide-statusbar';status.innerHTML='<span id="ideStatus">Ready</span><span>Components <b id="ideComponentCount">0</b></span><span>Connections <b id="ideConnectionCount">0</b></span><span class="status-spacer"></span><span>Offline-first · source-backed evidence</span>'
+ frame.dataset.library='closed';main.dataset.inspector='collapsed';main.dataset.nav='collapsed'
  frame.append(rail,workspace,inspector,drawer,status);main.append(frame)
+ const header=document.querySelector('main>header')
+ if(header&&!document.getElementById('navigationToggle')){
+  const navToggle=document.createElement('button');navToggle.id='navigationToggle';navToggle.type='button';navToggle.className='header-icon';navToggle.setAttribute('aria-label','Expand navigation');navToggle.textContent='☰'
+  navToggle.onclick=()=>{const expanded=main.dataset.nav==='expanded';main.dataset.nav=expanded?'collapsed':'expanded';navToggle.setAttribute('aria-label',expanded?'Expand navigation':'Collapse navigation')}
+  header.prepend(navToggle)
+ }
+ if(header&&!document.getElementById('projectMenu')){
+  const menu=document.createElement('details');menu.id='projectMenu';menu.className='project-menu';const summary=document.createElement('summary');summary.textContent='Project';menu.append(summary)
+  for(const id of ['duplicateProject','importProject','recoverProject','exportBtn','documentationBtn','toggleInspector','panelSize']){
+   const node=document.getElementById(id);if(!node)continue
+   const wrapper=id==='panelSize'?document.createElement('label'):null
+   if(wrapper){wrapper.className='menu-range';wrapper.textContent='Inspector width ';wrapper.append(node);menu.append(wrapper)}else menu.append(node)
+  }
+  header.append(menu)
+ }
  document.getElementById('workspaceCanvasFocus')?.addEventListener('click',()=>document.getElementById('map')?.scrollIntoView({block:'center'}))
- document.getElementById('workspaceDrawerToggle')?.addEventListener('click',()=>{const panel=document.getElementById('simulationPanel');if(panel)panel.open=!panel.open})
+ document.getElementById('workspaceDrawerToggle')?.addEventListener('click',()=>{const panel=document.getElementById('simulationPanel');if(panel){if(drawer.hidden){drawer.__restoreInstrument?.();return}panel.open=!panel.open}})
+ document.getElementById('workspaceComponentsToggle')?.addEventListener('click',()=>{const open=frame.dataset.library!=='open';frame.dataset.library=open?'open':'closed';const library=document.getElementById('library');if(library)library.open=open})
+ document.getElementById('library')?.addEventListener('toggle',event=>{frame.dataset.library=event.target.open?'open':'closed'})
 }
 constructIdeShell()
+function initializeFloatingInstrument(){
+ const drawer=document.getElementById('instrumentDrawer'),panel=document.getElementById('simulationPanel'),summary=panel?.querySelector('summary')
+ if(!drawer||!panel||!summary||document.getElementById('instrumentPanelControls'))return
+ const controls=document.createElement('span');controls.id='instrumentPanelControls';controls.className='instrument-panel-controls';controls.innerHTML='<button type="button" data-instrument-action="minimize" aria-label="Minimize instruments">−</button><button type="button" data-instrument-action="close" aria-label="Close instruments">×</button>';summary.append(' ',controls)
+ const save=()=>{try{localStorage.cmInstrumentPanel=JSON.stringify({minimized:drawer.dataset.minimized==='true',hidden:drawer.hidden,left:drawer.style.left,top:drawer.style.top})}catch{}}
+ try{const state=JSON.parse(localStorage.cmInstrumentPanel||'{}');drawer.hidden=Boolean(state.hidden);drawer.dataset.minimized=state.minimized?'true':'false';if(state.left){drawer.style.left=state.left;drawer.style.right='auto'}if(state.top){drawer.style.top=state.top;drawer.style.bottom='auto'}}catch{}
+ controls.addEventListener('click',event=>{event.stopPropagation();const action=event.target.closest('[data-instrument-action]')?.dataset.instrumentAction;if(action==='minimize')drawer.dataset.minimized=drawer.dataset.minimized==='true'?'false':'true';if(action==='close')drawer.hidden=true;save()})
+ let drag=null
+ summary.addEventListener('pointerdown',event=>{if(event.target.closest('button'))return;const box=drawer.getBoundingClientRect();drag={x:event.clientX,y:event.clientY,left:box.left,top:box.top};summary.setPointerCapture?.(event.pointerId);event.preventDefault()})
+ summary.addEventListener('pointermove',event=>{if(!drag)return;drawer.style.left=Math.max(8,Math.min(window.innerWidth-drawer.offsetWidth-8,drag.left+event.clientX-drag.x))+'px';drawer.style.top=Math.max(8,Math.min(window.innerHeight-44,drag.top+event.clientY-drag.y))+'px';drawer.style.right='auto';drawer.style.bottom='auto'})
+ summary.addEventListener('pointerup',()=>{if(drag){drag=null;save()}})
+ drawer.__restoreInstrument=()=>{drawer.hidden=false;save()}
+}
+window.addEventListener('load',()=>setTimeout(initializeFloatingInstrument,0))
 const $=id=>document.getElementById(id)
 function setupShellControls(){const main=document.querySelector('main'),inspector=$('toggleInspector'),size=$('panelSize');if(!main||!inspector)return;inspector.onclick=()=>{const collapsed=main.dataset.inspector==='collapsed';main.dataset.inspector=collapsed?'open':'collapsed';inspector.setAttribute('aria-pressed',String(!collapsed))};if(size)size.oninput=()=>main.style.setProperty('--inspector-width',size.value+'px')}
 window.addEventListener('load',()=>setTimeout(setupShellControls,0))
@@ -117,8 +166,8 @@ if(!window.CircuitMindMentorUI)loadStudioOptional('mentor-ui.js')
 if(!window.CircuitMindHardwareAdvisor)loadStudioOptional('hardware-advisor.js')
 if(!window.CircuitMindSimulation)loadStudioOptional('simulation.js')
 const maxWorkspaceBytes=5*1024*1024,maxSnapshots=8
-const isValidWorkspace=value=>Boolean(value&&Array.isArray(value.projects)&&value.projects.length&&Number.isInteger(value.active)&&value.projects[value.active]&&value.projects.every(p=>p&&typeof p.name==='string'&&Array.isArray(p.circuits)&&p.circuits.length&&Number.isInteger(p.current)&&p.circuits[p.current]&&Array.isArray(p.links)&&p.circuits.every(c=>c&&typeof c.name==='string'&&Array.isArray(c.loads)&&Array.isArray(c.ports))))
-const isValidProject=value=>Boolean(value&&typeof value.name==='string'&&Array.isArray(value.circuits)&&value.circuits.length&&Array.isArray(value.links)&&value.circuits.every(c=>c&&typeof c.name==='string'&&Array.isArray(c.loads)&&Array.isArray(c.ports)))
+const isValidWorkspace=value=>Boolean(value&&Array.isArray(value.projects)&&value.projects.length&&Number.isInteger(value.active)&&value.projects[value.active]&&value.projects.every(p=>p&&typeof p.name==='string'&&Array.isArray(p.circuits)&&p.circuits.length&&Number.isInteger(p.current)&&p.circuits[p.current]&&Array.isArray(p.links)&&p.circuits.every(c=>c&&typeof c.name==='string'&&Array.isArray(c.loads)&&(c.ports==null||Array.isArray(c.ports)))))
+const isValidProject=value=>Boolean(value&&typeof value.name==='string'&&Array.isArray(value.circuits)&&value.circuits.length&&Array.isArray(value.links)&&value.circuits.every(c=>c&&typeof c.name==='string'&&Array.isArray(c.loads)&&(c.ports==null||Array.isArray(c.ports))))
 let workspace=initialWorkspace(),storageOK=true,lastPersistedWorkspace=null
 try{
  if(localStorage.cmWorkspace){
@@ -132,6 +181,7 @@ try{
 }catch{storageOK=false}
 if(storageOK&&!lastPersistedWorkspace)lastPersistedWorkspace=encodeWorkspace(workspace)
 if(storageOK&&lastPersistedWorkspace){try{if(!readSnapshots().length)localStorage.cmWorkspaceSnapshots=JSON.stringify([{at:new Date().toISOString(),reason:'initial',data:lastPersistedWorkspace}])}catch{} }
+for(const savedProject of workspace.projects)for(const savedCircuit of savedProject.circuits)window.CircuitMindParts?.migrateCircuit?.(savedCircuit)
 let project=workspace.projects[workspace.active],d=project.circuits[project.current],idx=0,version=0
 let auditCacheVersion=-1,auditCache=null
 let architectureDesigner=null,architectureDesignerProject=null
@@ -283,6 +333,7 @@ function reviewLine(parent,title,detail){
 }
 $('reviewChanges').onclick=()=>{
  const revision=version
+ $('library').open=false;const frame=$('ideFrame');if(frame)frame.dataset.library='closed'
  const dependencyFindings=currentAudit().supporting
  const {before,after,candidate,changes}=planCorrections(project,project.current)
  $('delta').textContent=d.name+' · Findings '+before.issues.length+' → '+after.issues.length
@@ -640,6 +691,8 @@ function edit(){
  $('pick').replaceChildren(...d.loads.map((l,i)=>new Option(l.name+' #'+(i+1),i)))
  $('pick').selectedIndex=idx
  const l=d.loads[idx]
+ const main=document.querySelector('main')
+ if(main&&l)main.dataset.inspector='open'
  renderStressInspector(l)
  if(typeof window.setElectricalInspectorLoad==='function')window.setElectricalInspectorLoad(l);else window.__circuitmindPendingLoad=l
  $('fields').replaceChildren();$('rail').replaceChildren()
@@ -684,6 +737,23 @@ function edit(){
  $('remove').disabled=$('pick').disabled=!l
  draw()
 }
+function removeSelectedComponents(){
+ const selection=window.CircuitMindCanvasSelection
+ const requested=selection&&selection.size?[...selection]:[idx]
+ const targets=[...new Set(requested)].filter(i=>Number.isInteger(i)&&i>=0&&i<d.loads.length)
+ if(!targets.length)return
+ const locked=targets.filter(i=>d.loads[i]?.locked)
+ if(locked.length){$('hint').textContent='Unlock the selected component'+(locked.length===1?'':'s')+' before deleting.';return}
+ const before=snapshot()
+ targets.sort((a,b)=>b-a).forEach(i=>Parts.detach(d,i,true))
+ Parts.syncControllerMetadata?.(d)
+ if(selection)selection.clear()
+ idx=Math.min(idx,d.loads.length-1)
+ if(idx<0)idx=0
+ remember(before);edit();window.CircuitMindWarningUI?.evaluate('removal')
+ $('hint').textContent=targets.length+' component'+(targets.length===1?'':'s')+' deleted.'
+}
+window.CircuitMindStudioRemoveSelected=removeSelectedComponents
 // Explicit approval boundary for physical corrections. Callers must provide a
 // conditional plan with documented source/target/ground terminals.
 window.approveVoltageDividerCorrection=plan=>{
@@ -719,7 +789,7 @@ function draw(){
  const open=issues.filter(([k])=>['Unknown','Unverified','Review'].includes(k)).length
  $('checkStatus').textContent='Critical '+critical+' · Missing evidence '+open+' · Other '+(issues.length-critical-open)
  $('num').textContent=issues.length+' findings'
- if($('coverageStats'))$('coverageStats').textContent='Components analyzed: '+(d.loads.length+1)+' · Requirements evaluated: '+(checks.length+dependencyFindings.length)+' · Power transitions: '+(safety?.powerTree?.coverage?.transitions||0)+' · Source-backed profiles: '+Object.keys(window.CircuitMindElectricalProfiles||{}).length+' · Unknowns remain unresolved.'
+ if($('coverageStats'))$('coverageStats').textContent='Components analyzed: '+d.loads.length+' · Requirements evaluated: '+(checks.length+dependencyFindings.length)+' · Power transitions: '+(safety?.powerTree?.coverage?.transitions||0)+' · Source-backed profiles: '+Object.keys(window.CircuitMindElectricalProfiles||{}).length+' · Unknowns remain unresolved.'
  if($('missingBom')&&typeof engineeringBom==='function'){$('missingBom').replaceChildren();for(const item of engineeringBom([...dependencyFindings.filter(f=>f.missing!==false),...safetyBomRequirements(safety?.findings)])){const line=document.createElement('p');line.textContent=item.quantity+'× '+item.kind+' · '+item.severity+' · '+item.reasons.join('; ');$('missingBom').append(line)}if(!$('missingBom').children.length)$('missingBom').textContent='No additional BOM items identified by the current evidence.'}
  $('findings').replaceChildren()
  const locateFinding=finding=>{const terminal=finding?.terminals?.[0];const match=String(terminal?.component||'').match(/instance:(\d+)/);if(match){idx=Number(match[1]);edit()}if(terminal?.pin){const node=$('map')?.querySelector('[data-node="'+(match?Number(match[1]):0)+'"][data-pad="'+terminal.pin+'"]');node?.focus();node?.scrollIntoView?.({block:'center',inline:'center'})}else $('map')?.scrollIntoView({block:'center'})}
@@ -735,7 +805,7 @@ function draw(){
 }
 $('pick').onchange=e=>{idx=e.target.selectedIndex;edit()}
 $('add').onclick=()=>{go('Studio');$('library').open=true;$('filter').focus()}
-$('remove').onclick=()=>{remember();d.loads.splice(idx,1);idx=0;edit();window.CircuitMindWarningUI?.evaluate('removal')}
+$('remove').onclick=removeSelectedComponents
 
 function setupDocumentationExports(){
  const dialog=$('documentationDialog'),button=$('documentationBtn'),preview=$('documentationPreview');
@@ -824,7 +894,8 @@ const routeKey=value=>{
  const old=Object.keys(legacyRoutes).find(key=>key.toLowerCase()===raw.toLowerCase())
  return old?legacyRoutes[old]:'Learn'
 }
-$('nav').innerHTML='<strong>⌘</strong>'+pages.map(k=>'<button aria-label="'+k+'" data-go="'+k+'">'+icon(k)+'<span>'+k+'</span></button>').join('')
+const navLabels={Learn:'Home',Architect:'Circuit Studio',Build:'Build Planner',Simulate:'Simulation Lab',Code:'Firmware Studio',Review:'Engineering Review'}
+$('nav').innerHTML='<strong aria-label="CircuitMind AI">⌘</strong>'+pages.map(k=>'<button aria-label="'+k+'" data-go="'+k+'" title="'+navLabels[k]+'">'+icon(k)+'<span>'+navLabels[k]+'</span></button>').join('')
 function go(k){
  k=routeKey(k)
  const route=workspaceRoutes[k]
@@ -838,14 +909,19 @@ function go(k){
  if($('ideComponentCount'))$('ideComponentCount').textContent=d.loads.length
  if($('ideConnectionCount'))$('ideConnectionCount').textContent=String(typeof Parts!=='undefined'?Parts.edges(d).length:(d.wires||[]).length)
  if($('ideStatus'))$('ideStatus').textContent='Ready · '+k
+ const frame=$('ideFrame')
+ // Drawers are opt-in. A route change must never cover the canvas with a
+ // library or inspector that the user did not request.
+ if(frame)frame.dataset.library='closed'
+ const main=document.querySelector('main')
+ if(main)main.dataset.route=k
+ if(main)main.dataset.inspector=['Learn','Review'].includes(k)||Boolean(d.loads?.[idx])?'open':'collapsed'
  if($('architect'))$('architect').hidden=!['Architect','Build'].includes(k)
  if($('architecturePanel')){$('architecturePanel').hidden=k!=='Architect';$('architecturePanel').open=k==='Architect'}
  if($('system'))$('system').hidden=!['Architect','Review'].includes(k)
  if($('library'))$('library').hidden=['Code','Review'].includes(k)
- if(['Architect','Build'].includes(k)&&$('library')){
-  $('library').open=true
-  if(typeof library==='function')library()
- }
+ if($('library'))$('library').open=false
+ if(['Architect','Build'].includes(k)&&typeof library==='function')library()
  if(k==='Firmware'||k==='Code'){openEditor();$('title').textContent='Code · Firmware Studio'}
  if(k==='Simulate'){$('simulationPanel')?.setAttribute('open','')}
  if(k==='Review')$('scanProject')?.focus()
@@ -914,7 +990,12 @@ function travel(from,to){
 }
 $('undo').onclick=()=>travel(past,future)
 $('redo').onclick=()=>travel(future,past)
-$('detach').onclick=()=>{remember();if(d.loads[idx].signals)d.loads[idx].signals.forEach(s=>s.pin=NaN);else d.loads[idx].pin=NaN;if(d.loads[idx].bus)d.loads[idx].clock=NaN;edit()}
+$('detach').onclick=()=>{const load=d.loads[idx];if(!load)return;remember();if(load.signals)load.signals.forEach(s=>s.pin=NaN);else load.pin=NaN;if(load.bus)load.clock=NaN;edit()}
+document.addEventListener('keydown',e=>{
+ if(!['Delete','Backspace'].includes(e.key)||$('Studio')?.hidden)return
+ if(e.target?.matches?.('input,textarea,select,[contenteditable="true"]'))return
+ e.preventDefault();removeSelectedComponents()
+})
 document.addEventListener('keydown',e=>{
  if($('Studio').hidden||e.target.matches('input,select')||!(e.ctrlKey||e.metaKey))return
  const key=e.key.toLowerCase()
@@ -958,20 +1039,29 @@ function library(){
   const pageSize=30
   const renderPhysical=()=>{
    const result=physical.page?physical.page(query,{source,offset,limit:pageSize}):{items:physical.search(query,{source,offset,limit:pageSize}),total:physical.count?physical.count(query,{source}):0}
-   const batch=result.items
+   const boardQuery=norm(query)
+   const builtinBoards=(!source||source==='')?(Parts?.definitions||[]).filter(p=>p.type==='board'&&(!boardQuery||norm(p.name+' '+(p.target||'')+' '+(p.sku||'')).includes(boardQuery))):[]
+   const batch=[...builtinBoards,...result.items].filter((part,index,all)=>all.findIndex(other=>(other.id&&part.id&&other.id===part.id)||other.name===part.name)===index)
    batch.forEach(p=>{
     const btn=document.createElement('button');btn.className='hardwareCard physical-card';btn.type='button';btn.draggable=true
-    const image=p.thumbnail||p.asset
+    // Only request assets that the application server can actually serve. A
+    // source archive path is provenance, not a browser URL; using it directly
+    // produced broken-image glyphs before the fallback could run.
+    const rawImage=p.thumbnail||p.asset
+    const image=typeof rawImage==='string'&&(/^(?:data:image\/|\/assets\/|assets\/)/i.test(rawImage))
+      ?(rawImage.startsWith('assets/')?'/'+rawImage:rawImage):null
     btn.innerHTML='<img loading="lazy" decoding="async" alt=""><span><b></b><small></small></span>'
     const img=btn.querySelector('img');
     img.alt=p.name+' physical artwork'
-    img.onerror=()=>{img.onerror=null;img.src='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 80"><rect width="120" height="80" rx="8" fill="#263746"/><path d="M28 22h64v36H28zM18 30h10M18 40h10M18 50h10M92 30h10M92 40h10M92 50h10" fill="none" stroke="#d0a86e" stroke-width="3"/><text x="60" y="72" fill="#fff" font-size="8" text-anchor="middle">asset unavailable</text></svg>')}
-    if(image)img.src=image
+    const fallback='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 80"><rect width="120" height="80" rx="8" fill="#263746"/><path d="M28 22h64v36H28zM18 30h10M18 40h10M18 50h10M92 30h10M92 40h10M92 50h10" fill="none" stroke="#d0a86e" stroke-width="3"/><text x="60" y="72" fill="#fff" font-size="8" text-anchor="middle">source artwork pending</text></svg>')
+    img.onerror=()=>{img.onerror=null;img.removeAttribute('src');img.src=fallback}
+    img.src=image||fallback
     btn.querySelector('b').textContent=p.name
     const kindLabels={'complete-module':'Complete module','bare-ic':'Bare IC/package','controller':'Controller','schematic-symbol':'Schematic symbol','supplier-reference':'Supplier reference','discrete-component':'Discrete component'}
+    const profileKind=p.profileKind||(p.type==='board'?'controller':'physical')
     const dimension=Number.isFinite(p.widthMM)&&Number.isFinite(p.heightMM)?' · '+p.widthMM.toFixed(1)+'×'+p.heightMM.toFixed(1)+' mm':''
-    btn.querySelector('small').textContent=p.pads.length+' terminals · '+(kindLabels[p.profileKind]||'Physical component')+' · '+(p.manufacturer||'Unknown manufacturer')+' · '+p.sourceName
-    btn.title=p.variant+' · '+(p.license||'license unknown')+dimension+(p.profileKind==='bare-ic'?' · bare package, not a complete converter/module':'')
+    btn.querySelector('small').textContent=p.pads.length+' terminals · '+(kindLabels[profileKind]||'Physical component')+' · '+(p.manufacturer||'CircuitMind registry')+' · '+(p.sourceName||'CircuitMind verified board registry')
+    btn.title=(p.variant||p.name)+' · '+(p.license||'source tracked')+dimension+(profileKind==='bare-ic'?' · bare package, not a complete converter/module':'')
     btn.ondragstart=e=>e.dataTransfer.setData('application/x-physical',p.id)
     btn.onclick=()=>{ if(typeof window.chooseHardware==='function')window.chooseHardware(p) }
     $('parts').append(btn)
@@ -1061,7 +1151,7 @@ $('apply').onclick=()=>{
  for(const part of draftParts)d.loads.push({...part,...nextSlot(d.loads.map(coords))})
  $('architect').open=false;edit();fit()
 }
-const boards=[evBoard,'ESP32-S3','ESP32-P4','RP2040','RP2350','Arduino Uno','STM32','Custom']
+const boards=['',evBoard,'ESP32-S3','ESP32-P4','RP2040','RP2350','Arduino Uno','STM32','Custom']
 for(const model of boards)$('boardChoice').add(new Option(model,model))
 let mode
 function showManager(kind){
@@ -1074,10 +1164,13 @@ function showManager(kind){
  $('projectName').value=create?'':project.name
  $('projectName').required=mode!=='circuit'
  $('circuitName').value=settings?d.name:create?'Main':'Circuit '+(project.circuits.length+1)
- $('boardChoice').value=settings?(boards.includes(d.board)?d.board:'Custom'):'ESP32-S3'
- $('customName').value=settings?d.board:''
+ $('boardChoice').parentElement.hidden=mode==='project'
+ $('pinList').parentElement.hidden=mode==='project'
+ $('customLabel').hidden=true
+ $('boardChoice').value=settings?(boards.includes(d.board)?d.board:(d.board?'Custom':'')):''
+ $('customName').value=settings?(d.board||''):''
  $('boardChoice').onchange()
- if(settings)$('pinList').value=d.ports.join(', ')
+ if(settings)$('pinList').value=(d.ports||[]).join(', ')
  $('starter').onchange()
  $('formError').textContent=''
  $('manager').showModal()
@@ -1089,17 +1182,22 @@ $('dismiss').onclick=()=>$('manager').close()
 $('boardChoice').onchange=()=>{
  const model=$('boardChoice').value
  $('customLabel').hidden=model!=='Custom'
- $('pinList').value=(model===evBoard||model==='ESP32-P4'?[2,3,4,5,6,8,20,21,22,23]:model==='Arduino Uno'?[18,19,2,3,4,5,6,7,8,9]:model.startsWith('RP')?[4,5,8,9,12,13,16,17,20,21]:standardPorts).join(', ')
+ $('pinList').disabled=!model||mode==='project'&&$('starter').value!=='demo'
+ $('pinList').value=!model?'':(model===evBoard||model==='ESP32-P4'?[2,3,4,5,6,8,20,21,22,23]:model==='Arduino Uno'?[18,19,2,3,4,5,6,7,8,9]:model.startsWith('RP')?[4,5,8,9,12,13,16,17,20,21]:standardPorts).join(', ')
 }
 $('starter').onchange=()=>{
  const sample=$('starter').value==='demo'
- $('boardChoice').disabled=$('pinList').disabled=sample
+ $('boardChoice').parentElement.hidden=mode==='project'&&!sample
+ $('pinList').parentElement.hidden=mode==='project'&&!sample
+ $('boardChoice').disabled=$('pinList').disabled=false
  if(sample){$('boardChoice').value='ESP32-S3';$('boardChoice').onchange()}
+ else if(mode==='project'){$('boardChoice').value='';$('boardChoice').onchange()}
 }
 function commitView(){
  past.length=future.length=0
  idx=0;gesture=null
  d=project.circuits[project.current]
+ Parts.migrateCircuit?.(d)
  $('brief').oninput();$('search').value=''
  $('system').open=false;$('architect').open=false;$('library').open=false
  $('sheets').open=false;$('filter').value='';$('vendor').value='';$('partForm').hidden=true
@@ -1133,15 +1231,18 @@ $('projectForm').onsubmit=e=>{
  try{
  if(!ensureWorkspaceSaved(mode==='project'?'project-switch':'circuit-edit'))throw Error('Save the current project before switching context.')
  const title=$('projectName').value.trim(),name=$('circuitName').value.trim()
- const board=$('boardChoice').value==='Custom'?$('customName').value.trim():$('boardChoice').value
- const ports=parsePorts($('pinList').value)
- if(!name||!board||!title)throw Error('Enter names for the project, circuit and controller.')
+ const board=$('boardChoice').value==='Custom'?$('customName').value.trim():$('boardChoice').value||null
+ const ports=board?parsePorts($('pinList').value):[]
+ if(!name||!title)throw Error('Enter a project and circuit name.')
  const same=(a,b)=>a.toLowerCase()===b.toLowerCase()
  if(workspace.projects.some(p=>(mode==='project'||p!==project)&&same(p.name,title)))throw Error('Use a distinct project name.')
  if(mode!=='project'&&project.circuits.some(c=>(mode!=='settings'||c!==d)&&same(c.name,name)))throw Error('Use a distinct circuit name.')
  if(mode==='settings'){
  if(d.board!==board)delete d.boardEvidence
- project.name=title;Object.assign(d,{name,board,ports})
+ project.name=title
+ if(board)Object.assign(d,{name,board,ports})
+ else {delete d.board;delete d.ports;delete d.limit;delete d.outputHigh;d.name=name}
+ Parts.syncControllerMetadata?.(d)
  }else{
  const c=makeCircuit(name,board,ports,$('starter').value==='demo'?demo():null)
  if(mode==='project'){
@@ -1154,7 +1255,7 @@ $('projectForm').onsubmit=e=>{
 }
 function connectionPins(select,field){
  const circuit=project.circuits[Number($(select).value)]
- $(field).replaceChildren(...circuit.ports.map(n=>new Option(n,n)))
+ $(field).replaceChildren(...(circuit.ports||[]).map(n=>new Option(n,n)))
  $('connect').disabled=$('sender').value===$('receiver').value
 }
 $('sender').onchange=()=>connectionPins('sender','tx')
@@ -1178,7 +1279,10 @@ function workspaceReport(){
  return reportFor(project)
 }
 function refreshWorkspace(){
- $('breadcrumb').textContent=d.name+' / '+d.board+' · '+(d.boardEvidence?'Provisional map':d.board===evBoard?'J1 subset':'Illustrative GPIO map')
+ const controllerLabel=d.board||'No controller placed'
+ const main=document.querySelector('main'),empty=!d.loads.length&&!((d.wires||[]).length)
+ if(main)main.dataset.emptyCircuit=empty?'true':'false'
+ $('breadcrumb').textContent=d.name+' / '+controllerLabel+(d.board?' · '+(d.boardEvidence?'Provisional map':d.board===evBoard?'J1 subset':'Verified registry map'):' · passive circuit ready')
  if(d.boardEvidence){
  const b=document.createElement('button');b.textContent='Controller evidence'
  b.onclick=()=>{go('Studio');showEvidence(d.boardEvidence)}
@@ -1201,7 +1305,7 @@ function refreshWorkspace(){
  let total=0
  circuits.forEach((c,i)=>{
  const tab=document.createElement('button')
- tab.textContent=c.name+' · '+c.board
+ tab.textContent=c.name+' · '+(c.board||'No controller')
  tab.setAttribute('aria-pressed',String(i===project.current))
  tab.onclick=()=>selectCircuit(i)
  $('circuitTabs').append(tab)
@@ -1232,6 +1336,6 @@ function refreshWorkspace(){
 }
  function updateMentorContext(){window.CircuitMindMentorUI?.updateMentorContext({project:{name:project.name,active:project.current},circuit:d,workspace:'CircuitMind',brief:[project.name,d.name,d.board].filter(Boolean).join(' '),audit:currentAudit(),architecture:architectureDesigner?.designer?.mentorContext?.()||project.architecture||null,registry:window.CircuitMindPhysicalLibrary,profiles:window.CircuitMindElectricalProfiles,simulation:simulationSession?.getState?.().result||null})}
  window.addEventListener('mentor:ready',updateMentorContext)
-function renderArchitecture(circuits){const host=$('architectureMap');if(!host)return;host.replaceChildren();circuits.forEach((c,i)=>{const node=document.createElement('button');node.className='architecture-node';node.innerHTML='<strong>'+c.name+'</strong><small>'+c.loads.length+' loads · '+c.ports.length+' ports</small>';node.onclick=()=>{selectCircuit(i);go('Architect')};host.append(node)});if(!project.links.length){const note=document.createElement('small');note.className='architecture-link';note.textContent='No subsystem links yet. Add one below to create a shared architecture relationship.';host.append(note)}else project.links.forEach(link=>{const line=document.createElement('div');line.className='architecture-link';line.textContent=circuits[link.from].name+' TX '+link.tx+' → '+circuits[link.to].name+' RX '+link.rx;host.append(line)});mountArchitectWorkspace()}
+function renderArchitecture(circuits){const host=$('architectureMap');if(!host)return;host.replaceChildren();circuits.forEach((c,i)=>{const node=document.createElement('button');node.className='architecture-node';node.innerHTML='<strong>'+c.name+'</strong><small>'+c.loads.length+' loads · '+(c.ports||[]).length+' ports</small>';node.onclick=()=>{selectCircuit(i);go('Architect')};host.append(node)});if(!project.links.length){const note=document.createElement('small');note.className='architecture-link';note.textContent='No subsystem links yet. Add one below to create a shared architecture relationship.';host.append(note)}else project.links.forEach(link=>{const line=document.createElement('div');line.className='architecture-link';line.textContent=circuits[link.from].name+' TX '+link.tx+' → '+circuits[link.to].name+' RX '+link.rx;host.append(line)});mountArchitectWorkspace()}
 
 

@@ -38,6 +38,16 @@
 
 The browser command also runs the safety inspector and BOM fixture through Chrome using the local server handler when no `CIRCUITMIND_URL` override is provided.
 
+## UI transformation branch gates (`codex/ui-transformation`, based on `8229b79`)
+
+| Gate | Requirement | Source/function | Verification | Result | Limitation |
+|---|---|---|---|---|---|
+| APP-UI-CONTROLLER-LIFECYCLE | Controllers are ordinary physical loads with stable identity, exact pins, safe deletion and migration | `components.js` `migrateCircuit`/`detach`; `canvas.js` `chooseHardware`; `studio.js` `removeSelectedComponents` | `node --test controller-lifecycle.test.js`; `node tools/browser-controller-lifecycle.cjs` | Verified | Full direct localhost browser path remains blocked |
+| APP-UI-BLANK-PROJECT | New Project creates an empty circuit without a board or GPIO questionnaire | `engine.js` `initialWorkspace`/`makeCircuit`; `studio.js` project form | `node --test workspace.test.js`; controller browser workflow | Verified | Templates remain available through existing demo path |
+| APP-UI-SHELL | Original canvas-first shell, contextual library drawer, inspector and responsive theme tokens render without removing existing feature DOM | `ui-redesign.css`, `studio.js` `constructIdeShell`/`go`, `index.html` | `node tools/browser-ide-acceptance.cjs`; `node tools/browser-control-inventory.cjs` | Verified | Dedicated product functions remain grouped under compatibility routes |
+| APP-UI-PHYSICAL-HITS | Terminal interaction targets remain generous while wires take precedence only when no terminal is hit | `canvas.js` `map.onpointerdown`, `renderCanvas` | `node tools/browser-ide-acceptance.cjs` | Verified | Direct socket route remains blocked |
+| APP-UI-INSTRUMENT | Instruments are compact floating controls that can be moved, minimized, restored and closed without losing state | `studio.js` `initializeFloatingInstrument`; `ui-redesign.css`; `virtual-lab.js` | `node tools/browser-instrument-acceptance.cjs` | Verified | Physical measurement remains model-limited and explicitly unresolved when unsupported |
+
 ## P2/P3 project recovery gate (2026-12-18)
 
 `APP-PROJECT-RECOVERY-LOCAL` is verified through the release browser journey. The
@@ -49,3 +59,12 @@ errors and failed requests. Local snapshots are deliberately browser-scoped;
 cross-device synchronization and merge conflict resolution are not claimed.
 
 The product requirement registry remains the source for approved requirements; `TASK_QUEUE.md` remains the ordered milestone source; evidence/test reports remain factual execution evidence; `DECISION_LOG.md` remains architectural decisions; competition records remain in `competition/`.
+## UI visual rectification gates (codex/ui-transformation)
+
+| Gate | Requirement | Verification | Result |
+|---|---|---|---|
+| APP-UI-VISUAL-ARTWORK | Visible component cards must load a valid image or a deliberate source-status fallback; no broken glyphs or personal filesystem URLs | `node tools/browser-visual-acceptance.cjs` image audit and response audit | PASS: 17 visible images, 0 failures; no non-optional asset 4xx |
+| APP-UI-VISUAL-VIEWPORT | A placed board's SVG must remain inside the physical canvas and retain terminal alignment | `node tools/browser-visual-acceptance.cjs` SVG/map bounds plus inspected `visual-populated-studio.png` | PASS: 1,224×590 SVG inside 1,226×592 map; full board visible |
+| APP-UI-VISUAL-DRAWERS | Studio opens with optional library/inspector closed and allows explicit restoration | `node tools/browser-visual-acceptance.cjs` empty-state result | PASS: `data-library=closed`, inspector hidden, no horizontal overflow |
+| APP-UI-VISUAL-RESPONSIVE | Header, canvas and drawers remain usable at desktop, tablet and mobile widths | `node tools/browser-visual-acceptance.cjs` and screenshot set | PASS: 1366, 1024 and 390 px runs; overflow false |
+| APP-UI-CONTROL-INVENTORY | Every visible route control is enumerated with purpose and behavior record | `node tools/browser-control-inventory.cjs`; `development/UI_CONTROL_INVENTORY.md` | PASS: 55/129/60/56/42/55 controls observed across six routes |

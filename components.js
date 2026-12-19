@@ -100,8 +100,28 @@ const Parts=(()=>{
  }
  function peripheral(p){
   const common={...(p.id?{profile:p.id,definition:p}:{definition:p}),name:p.chip||p.name,variant:p.variant||p.name,manufacturer:p.manufacturer||null,componentKind:p.componentKind||'unknown',ma:NaN,volts:NaN,count:1}
+  if(p.type==='board')return {...common,controller:true,componentKind:'controller',board:p.name,ports:ports(p),signals:[],inputLimit:3.3,outputHigh:3.3}
   if(p.bus)return {...common,bus:true,addr:p.address,pin:NaN,clock:NaN}
   return {...common,signals:p.pads.filter(a=>a.kind==='gpio').map(a=>({name:a.label,id:a.id,pin:NaN}))}
+ }
+ const isController=item=>Boolean(item?.controller||item?.componentKind==='controller'||item?.type==='board')
+ const componentId=(item,index=0)=>{if(!item)return 'component-'+index;if(typeof item.instanceId==='string'&&item.instanceId)return item.instanceId;if(typeof item.id==='string'&&item.id)return item.id;return 'component-'+index}
+ function syncControllerMetadata(c){
+  const controller=c.loads?.find(isController)
+  if(controller){c.board=controller.board||controller.name||c.board;c.ports=Array.isArray(controller.ports)?[...controller.ports]:ports(model(controller));c.limit=Number.isFinite(controller.limit)?controller.limit:(Number.isFinite(c.limit)?c.limit:3.3);c.outputHigh=Number.isFinite(controller.outputHigh)?controller.outputHigh:(Number.isFinite(c.outputHigh)?c.outputHigh:3.3)}
+  else{delete c.board;delete c.ports;delete c.limit;delete c.outputHigh;delete c.boardEvidence}
+  return c
+ }
+ function migrateCircuit(c){
+  if(!c||!Array.isArray(c.loads))return c
+  c.loads.forEach((item,index)=>{if(!item.instanceId)item.instanceId=componentId(item,index)})
+  let controller=c.loads.find(isController)
+  if(!controller&&c.board){
+   const text=String(c.board).toLowerCase(),profile=definitions.find(p=>p.type==='board'&&(p.name?.toLowerCase()===text||p.name?.toLowerCase().includes(text)||p.target?.toLowerCase()===text))
+   if(profile){controller={...peripheral(profile),profile:profile.id,definition:profile,instanceId:'controller-'+profile.id,x:Number.isFinite(c.boardX)?c.boardX:57,y:Number.isFinite(c.boardY)?c.boardY:25,angle:c.angle||0};c.loads.push(controller);const controllerIndex=c.loads.length-1;for(const wire of c.wires||[])for(const node of wire)if(node.i===-1)node.i=controllerIndex}
+  }
+  if(controller)syncControllerMetadata(c)
+  return c
  }
  function model(item,controller=false){
   let p=(item.definition&&item.definition.asset)?item.definition:(get(item.profile)||item.definition)
@@ -112,7 +132,8 @@ const Parts=(()=>{
   }
   if(p)return p
   if(controller){
-   const pads=item.ports.map((gpio,i)=>({id:'IO'+gpio,gpio,label:String(gpio),kind:'gpio',x:194,y:20+i*25}))
+   const portsList=Array.isArray(item.ports)?item.ports:[]
+   const pads=portsList.map((gpio,i)=>({id:'IO'+gpio,gpio,label:String(gpio),kind:'gpio',x:194,y:20+i*25}))
    return {name:item.board,w:206,h:Math.max(250,40+pads.length*25),type:'board',art:'generic',pads,note:'Illustrative map · confirm exact board variant'}
   }
   const labels=item.signals?item.signals.map(s=>s.name):item.bus?['SDA','SCL']:['Signal']
@@ -141,7 +162,7 @@ const Parts=(()=>{
  }
  function edges(c){
   const b=model(c,true),physical=[...(c.wires||[])],out=[...physical]
-  c.loads.forEach((l,i)=>{
+  if(!c.loads.some(isController))c.loads.forEach((l,i)=>{
    for(const a of model(l).pads){
     if(a.kind!=='gpio')continue
     const node={i,pad:a.id},r=ref(c,node),n=r.target[r.key]
@@ -174,6 +195,7 @@ const Parts=(()=>{
  }
  function detach(c,i,remove=false){
   const l=c.loads[i]
+  if(!l)return false
   for(const s of l.signals||[l])s.pin=NaN
   if(l.bus)l.clock=NaN
   c.wires=(c.wires||[]).filter(e=>!e.some(n=>n.i===i))
@@ -181,6 +203,7 @@ const Parts=(()=>{
    c.loads.splice(i,1)
    for(const e of c.wires)for(const n of e)if(n.i>i)n.i--
   }
+  return true
  }
  function inspect(c){
   const b=model(c,true),issues=[],nets=new Map()
@@ -189,7 +212,16 @@ const Parts=(()=>{
    const group=new Set([...(nets.get(key(a))||[key(a)]),...(nets.get(key(z))||[key(z)])])
    for(const id of group)nets.set(id,group)
   }
-  const heads=group=>b.pads.filter(p=>group?.has('-1:'+p.id))
+ const controllers=c.loads.map((item,index)=>({item,index})).filter(({item})=>isController(item))
+ const heads=group=>{
+  const pads=[]
+  if(!controllers.length&&c.board)pads.push(...b.pads.filter(p=>group?.has('-1:'+p.id)))
+  for(const {item,index} of controllers){
+   const profile=model(item)
+   pads.push(...profile.pads.filter(p=>group?.has(index+':'+p.id)))
+  }
+  return pads
+ }
   for(const net of new Set(nets.values())){
    const h=heads(net),rails=new Set(h.filter(p=>p.kind==='power').map(p=>p.label))
    if(rails.size>1||rails.size&&h.some(p=>p.kind==='ground'))issues.push(['Critical','Conflicting supply or ground connections on '+h.map(p=>p.id).join(', ')])
@@ -212,7 +244,7 @@ const Parts=(()=>{
   if(c.wires?.length)issues.push(['Review','Additional wire nets are checked for board rail conflicts. Indirect GPIO routing and output direction require manual review.'])
   return issues
  }
- return {definitions,get,ports,board,peripheral,model,symbol,edges,edgeKey,toggleCrossing,connect,detach,inspect,ref}
+ return {definitions,get,ports,board,peripheral,model,symbol,edges,edgeKey,toggleCrossing,connect,detach,inspect,ref,isController,componentId,syncControllerMetadata,migrateCircuit}
 })()
 if(typeof module!=='undefined')module.exports=Parts
 if(typeof window!=='undefined')window.CircuitMindParts=Parts

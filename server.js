@@ -1,5 +1,5 @@
 const http=require('node:http'),fs=require('node:fs'),path=require('node:path')
-const files=new Map([['/','index.html'],['/glass.css','glass.css'],['/engine.js','engine.js'],['/studio.js','studio.js']])
+const files=new Map([['/','index.html'],['/glass.css','glass.css'],['/ui-redesign.css','ui-redesign.css'],['/engine.js','engine.js'],['/studio.js','studio.js']])
 const host=process.env.CIRCUITMIND_HOST||'127.0.0.1:4178'
 const {makeLookup,documents}=require('./lookup')
 const discoveryFixtures=JSON.parse(fs.readFileSync(__dirname+'/discovery-fixtures.json','utf8'))

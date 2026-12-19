@@ -31,6 +31,7 @@ This is the central additive index for the final Evidence Pack. Detailed records
 | Firmware toolchain matrix | [`../development/FIRMWARE_TOOLCHAIN_MATRIX.md`](../development/FIRMWARE_TOOLCHAIN_MATRIX.md) | Exact CircuitMind FQBNs, observed package state, dependencies and manual commands |
 | Electrical evidence | [`../development/ELECTRICAL_SAFETY_ACCEPTANCE_MATRIX.md`](../development/ELECTRICAL_SAFETY_ACCEPTANCE_MATRIX.md) | Canonical safety/calculation limitations and results |
 | Browser screenshots/reports | [`../.review/visual/`](../.review/visual/), root `browser-*-acceptance.json` files | Preserve generated reports and screenshots; direct-socket limitations remain explicit |
+| UI transformation checkpoint | [`../development/UI_TRANSFORMATION_ACCEPTANCE.md`](../development/UI_TRANSFORMATION_ACCEPTANCE.md), `controller-lifecycle.test.js`, `tools/browser-controller-lifecycle.cjs`, `tools/browser-ide-acceptance.cjs` | Controller-centric lifecycle, blank projects, original canvas-first shell, themes, physical hit handling and handler-routed browser evidence on `codex/ui-transformation`; compact instrument and full performance/control inventory remain partial |
 | Architecture and decisions | [`../development/ACTIVE_GOAL.md`](../development/ACTIVE_GOAL.md), [`../development/DECISION_LOG.md`](../development/DECISION_LOG.md) | Canonical implementation history |
 | Git checkpoints | Repository Git history | Use `git log --oneline --decorate --all` and checkpoint records; do not rewrite history |
 

@@ -141,10 +141,14 @@ function parsePorts(text){
  return ports
 }
 function makeCircuit(name,board,ports,study){
- return {name,board,ports:[...ports],...(study||{limit:NaN,budget:NaN,loads:[]})}
+ const circuit={name,...(board?{board,ports:[...(ports||[])]}:{}),...(study||{limit:NaN,budget:NaN,loads:[]})}
+ if(!Array.isArray(circuit.loads))circuit.loads=[]
+ return circuit
 }
 function initialWorkspace(study){
- const circuit=makeCircuit(study?'Main controller':'Main','ESP32-S3',standardPorts,study)
+ const circuit=study
+  ?makeCircuit('Main controller','ESP32-S3',standardPorts,study)
+  :makeCircuit('Main',null,[],null)
  return {active:0,projects:[{name:study?'V4 rover':'Untitled project',current:0,circuits:[circuit],links:[]}]}
 }
 function reservations(project,i){
@@ -210,13 +214,14 @@ function planCorrections(project,i){
  const before=verifyCircuit(project,i),changes=[]
  const reserved=reservations(project,i)
  const occupied=new Set([...reserved,...original.loads.flatMap(signalPins)])
- const available=original.ports.filter(n=>!occupied.has(n))
+ const originalPorts=original.ports||[],candidatePorts=candidate.ports||[]
+ const available=originalPorts.filter(n=>!occupied.has(n))
  const taken=new Set([...reserved,...original.loads.filter(l=>l.bus).flatMap(signalPins)])
  const addresses=new Map()
  for(const [j,l] of candidate.loads.entries()){
  const label=l.name+' #'+(j+1)
  if(l.bus){
- if(!candidate.ports.includes(l.pin)||!candidate.ports.includes(l.clock)||l.pin===l.clock)continue
+ if(!candidatePorts.includes(l.pin)||!candidatePorts.includes(l.clock)||l.pin===l.clock)continue
  const key=l.pin+'/'+l.clock
  if(!addresses.has(key))addresses.set(key,new Set())
  const used=addresses.get(key)
@@ -231,7 +236,7 @@ function planCorrections(project,i){
  continue
  }
  for(const s of l.signals||[l]){
- if((!candidate.ports.includes(s.pin)||taken.has(s.pin))&&available.length){
+ if((!candidatePorts.includes(s.pin)||taken.has(s.pin))&&available.length){
  const replacement=available.shift()
  changes.push(label+(l.signals?' '+s.name:'')+' · '+(Number.isInteger(s.pin)?'GPIO '+s.pin:'Unassigned')+' → GPIO '+replacement)
  s.pin=replacement
