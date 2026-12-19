@@ -6,17 +6,20 @@ remain active work; this record is updated at each meaningful checkpoint.
 
 ## Performance acceptance checkpoint (2026-12-19)
 
-The performance sub-goal is complete with measured evidence rather than a
-threshold-only claim. Handler-routed Chromium measured startup, dashboard and
-component keyboard input, indexed search, exact placement, physical wiring,
-movement, zoom and all six workspace switches; the IDE journey also searched,
-placed, reloaded and searched XL6009 again through the lazy registry. Academy /
-Universe, Mentor, release-workspace and offline lifecycle checks passed with no
-page errors or failed requests. Current timings and the remaining Architect /
-placement bottlenecks are recorded in `PERFORMANCE_ACCEPTANCE.md` and the
-`APP-PERFORMANCE-LOCAL` acceptance gate. No further optimization loop is
-claimed in this checkpoint; scale fixtures and long-session memory work remain
-separate P2/P3 checklist items.
+The performance sub-goal is complete with measured before/after evidence rather
+than a threshold-only claim. Against the `76376ab` baseline, the latest
+handler-routed Chromium run measured startup 1193.59 ms (baseline 2019.26 ms),
+dashboard keyboard input 69.90 ms, component search 363.59 ms (baseline
+832.74 ms), HC-SR04 search 184.74 ms, exact placement 885.78 ms, physical
+wiring 341.66 ms, movement 44.77 ms, zoom 50.65 ms and all six workspace
+switches. The IDE journey searched, placed, reloaded and searched XL6009 again
+through the lazy registry (`searchableAfterReload=true`). Academy/Universe,
+Mentor, release-workspace and offline lifecycle checks passed with no page
+errors or failed requests. Current timings and the remaining Architect,
+placement, Review and documentation bottlenecks are recorded in
+`PERFORMANCE_ACCEPTANCE.md` and `APP-PERFORMANCE-LOCAL`. No further repetitive
+optimization loop is claimed; scale fixtures and long-session memory work
+remain separate P2/P3 checklist items.
 
 ## Shared-workspace journey checkpoint (2026-12-19)
 
@@ -51,21 +54,21 @@ are in `SCALE_ACCEPTANCE.md` and gate `APP-SCALE-PERFORMANCE-LOCAL`.
 
 ## Mobile component-movement checkpoint (2026-12-19)
 
-The mobile acceptance harness now performs a real CDP touch drag on a generic
-physical component hit target, rather than only panning the canvas and tapping
-terminals. At 390×844 it observed a changed component transform, preserved
-terminal-to-terminal wiring and reported zero page errors. Multi-component touch
-movement and explicit crossing-vs-connected editing remain separate partial
-items; the result is recorded in `competition/sessions/2026-12-19-touch-acceptance.md`
+The mobile acceptance harness now performs real CDP touch drags on generic
+physical component hit targets. At 390×844 it observed a changed component
+transform, selected two components through the generic Multi-select control,
+moved the group, preserved terminal-to-terminal wiring and reported zero page
+errors. Explicit crossing-vs-connected editing remains a separate partial item;
+the result is recorded in `competition/sessions/2026-12-19-touch-acceptance.md`
 and gate `APP-TOUCH-MOBILE`.
 
 ## Non-dialog keyboard traversal checkpoint (2026-12-19)
 
 The dedicated browser acceptance now walks the real global Tab order across all
 visible non-dialog drawers. Handler-routed Chromium reached 66/66 component
-library controls, 4/4 Architect controls, 7/7 Mentor controls, 1/1 system
-control, 3/3 datasheet controls and 16/16 virtual-laboratory controls in 184
-steps, with no page errors or failed requests. Evidence is recorded in
+library controls, 4/4 Architect controls (including Multi-select), 7/7 Mentor
+controls, 1/1 system control, 3/3 datasheet controls and 16/16 virtual-
+laboratory controls in 185 steps, with no page errors or failed requests. Evidence is recorded in
 `KEYBOARD_ACCEPTANCE.md` and gate `APP-KEYBOARD-LOCAL`; dialog focus trapping
 remains covered by the release check.
 

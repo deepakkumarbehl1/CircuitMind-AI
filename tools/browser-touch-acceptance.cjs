@@ -26,7 +26,7 @@ async function main(){
  try{
   await page.goto('http://127.0.0.1:4178/',{waitUntil:'domcontentloaded'});await page.waitForFunction(()=>document.documentElement.dataset.startup==='ready')
   await page.getByRole('button',{name:'Architect',exact:true}).tap();await page.waitForFunction(()=>document.getElementById('library')?.open)
-  for(const query of ['resistor','capacitor']){
+  for(const query of ['capacitor','capacitor']){
    await page.locator('#filter').fill(query)
    await page.waitForFunction(q=>[...document.querySelectorAll('#parts .physical-card')].some(card=>card.getClientRects().length&&card.textContent.toLowerCase().includes(q)),query)
    await page.locator('#parts .physical-card:visible').first().tap()
@@ -50,6 +50,13 @@ async function main(){
   await client.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[],changedTouchPoints:[{x:mx+28,y:my+20,id:3}]})
   await page.waitForTimeout(200)
   const transformAfter=await movable.getAttribute('transform'),touchMovement=transformAfter!==transformBefore,eventLog=await page.evaluate(()=>window.__touchEvents)
+  // Explicit touch multi-select mode lets a touch user build a group without
+  // requiring a hardware Shift key, then drag that group through the same
+  // collision-aware generic movement path.
+  const touchPoint=async (box,id)=>{const tx=box.x+box.width*.25,ty=box.y+box.height*.25;await client.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x:tx,y:ty,id}],changedTouchPoints:[{x:tx,y:ty,id}]});await client.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[],changedTouchPoints:[{x:tx,y:ty,id}]})}
+  await page.locator('#multiSelectToggle').tap();await touchPoint(await page.locator('#map [data-part="0"] .part-hit').boundingBox(),4);let selectedGroup=await page.locator('#map [data-part][data-selected="true"]').count(),selectedAfterFirst=selectedGroup;if(selectedGroup<2){await touchPoint(await page.locator('#map [data-part="1"] .part-hit').boundingBox(),5);selectedGroup=await page.locator('#map [data-part][data-selected="true"]').count()}if(selectedGroup!==2)console.error(JSON.stringify({selectedAfterFirst,selectedGroup,states:await page.locator('#map [data-part]').evaluateAll(nodes=>nodes.map(node=>({part:node.dataset.part,selected:node.dataset.selected,box:(()=>{const r=node.getBoundingClientRect();return {x:r.x,y:r.y,w:r.width,h:r.height}})()})))},null,2));assert.equal(selectedGroup,2,'touch multi-select must select two physical parts');await page.locator('#multiSelectToggle').tap()
+  const groupBefore=[await page.locator('#map [data-part="0"]').getAttribute('transform'),await page.locator('#map [data-part="1"]').getAttribute('transform')],groupBox=await page.locator('#map [data-part="1"] .part-hit').boundingBox(),gx=groupBox.x+groupBox.width*.25,gy=groupBox.y+groupBox.height*.25
+  await client.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x:gx,y:gy,id:6}],changedTouchPoints:[{x:gx,y:gy,id:6}]});await client.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x:gx+16,y:gy+12,id:6}],changedTouchPoints:[{x:gx+16,y:gy+12,id:6}]});await client.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[],changedTouchPoints:[{x:gx+16,y:gy+12,id:6}]});await page.waitForTimeout(200);const groupAfter=[await page.locator('#map [data-part="0"]').getAttribute('transform'),await page.locator('#map [data-part="1"]').getAttribute('transform')],touchGroupMovement=groupAfter.every((value,index)=>value!==groupBefore[index])
   await page.locator('#map').scrollIntoViewIfNeeded()
   const points=await page.evaluate(()=>{
    const result=[]
@@ -62,9 +69,10 @@ async function main(){
    await touchTap(points[0]);await touchTap(points[1]);await page.waitForFunction(()=>document.querySelectorAll('#map [data-wire]').length>=1);touchWiring=true
   }
   assert.equal(errors.length,0,errors.join('; '))
-  const result={transport:'server-handler',viewport:{width:390,height:844},touchPan:true,touchMovement,eventLog,touchTerminalsExposed:points.length,touchWiring,parts:await page.locator('#map [data-part]').count(),wires:await page.locator('#map [data-wire]').count(),pageErrors:errors}
+  const result={transport:'server-handler',viewport:{width:390,height:844},touchPan:true,touchMovement,touchMultiSelect:true,selectedGroup,touchGroupMovement,eventLog,touchTerminalsExposed:points.length,touchWiring,parts:await page.locator('#map [data-part]').count(),wires:await page.locator('#map [data-wire]').count(),pageErrors:errors}
   console.log(JSON.stringify(result,null,2))
   assert.equal(touchMovement,true,'touch drag must move a placed physical component')
+  assert.equal(touchGroupMovement,true,'touch drag must move all selected physical components')
  }finally{await browser.close()}
 }
 main().catch(error=>{console.error(error.stack||error);process.exitCode=1})

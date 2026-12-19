@@ -1,5 +1,5 @@
 // One canvas for documented boards, imported symbols and legacy projects.
-let gesture=null,selectedPad=null,previewPoint=null,selectionBox=null,selectedWire=null
+let gesture=null,selectedPad=null,previewPoint=null,selectionBox=null,selectedWire=null,multiSelectMode=false
 const selectedParts=new Set()
 if($('map')){$('map').tabIndex=0;$('map').setAttribute('role','application');$('map').setAttribute('aria-label','Circuit canvas. Use arrow keys to nudge selected components.')}
 let snapEnabled=true
@@ -408,6 +408,13 @@ map.onpointerdown=e=>{
  if(!node&&selectedPad){selectedPad=null;renderCanvas()}
  if(e.shiftKey&&!node&&!part){map.setPointerCapture(e.pointerId);selectionBox={x:p.x,y:p.y,x2:p.x,y2:p.y};gesture={id:e.pointerId,p,selecting:true};renderCanvas();return}
  if(!part&&!node){selectedParts.clear();renderCanvas()}
+ if(multiSelectMode&&part&&!node){
+  const selectedIndex=Number(part.dataset.part)
+  if(selectedParts.has(selectedIndex))selectedParts.delete(selectedIndex);else selectedParts.add(selectedIndex)
+  if(selectedIndex>=0)idx=selectedIndex
+  renderCanvas();$('hint').textContent=selectedParts.size+' component'+(selectedParts.size===1?'':'s')+' selected. Turn off Multi-select, then drag to move the group.'
+  return
+ }
  map.setPointerCapture(e.pointerId)
  const g=gesture={id:e.pointerId,p,state:snapshot(),node}
  previewPoint=node?point(e):null
@@ -486,6 +493,8 @@ if($('rotatePart'))$('rotatePart').onclick=()=>{
 }
 if($('snapToggle')){$('snapToggle').setAttribute('aria-pressed',String(snapEnabled));$('snapToggle').textContent='Snap: '+(snapEnabled?'on':'off');$('snapToggle').onclick=()=>{snapEnabled=!snapEnabled;$('snapToggle').setAttribute('aria-pressed',String(snapEnabled));$('snapToggle').textContent='Snap: '+(snapEnabled?'on':'off');try{localStorage.cmCanvasSnap=snapEnabled?'on':'off'}catch{};$('hint').textContent=snapEnabled?'Snap-to-grid enabled (16 world units).':'Snap-to-grid disabled.'}}
 if($('duplicatePart'))$('duplicatePart').onclick=duplicateSelection
+if(!$('multiSelectToggle')&&$('duplicatePart')){const button=document.createElement('button');button.id='multiSelectToggle';button.type='button';button.setAttribute('aria-pressed','false');button.textContent='Multi-select';$('duplicatePart').after(button)}
+if($('multiSelectToggle'))$('multiSelectToggle').onclick=()=>{multiSelectMode=!multiSelectMode;$('multiSelectToggle').setAttribute('aria-pressed',String(multiSelectMode));$('multiSelectToggle').textContent='Multi-select: '+(multiSelectMode?'on':'off');$('hint').textContent=multiSelectMode?'Tap components to add or remove them from the group.':'Multi-select disabled. Drag the selected group to move it.'}
 if($('lockPart'))$('lockPart').onclick=toggleLock
 if($('alignLeft'))$('alignLeft').onclick=()=>alignSelection('left')
 if($('alignTop'))$('alignTop').onclick=()=>alignSelection('top')

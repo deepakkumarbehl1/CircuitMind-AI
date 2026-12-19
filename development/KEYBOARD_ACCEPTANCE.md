@@ -1,6 +1,6 @@
 # Non-dialog keyboard acceptance
 
-Checkpoint: `pending commit` (P2/P3 continuation).
+Checkpoint: `touch multi-select checkpoint`.
 
 Command:
 
@@ -22,7 +22,9 @@ errors or failed requests.
 | Datasheet Intelligence | 3 / 3 |
 | Virtual laboratory | 16 / 16 |
 
-Total Tab steps: 184. Evidence is stored in `browser-keyboard-acceptance.json`.
+Total Tab steps: 185. The generic Multi-select canvas control is included in
+the Architect drawer traversal. Evidence is stored in
+`browser-keyboard-acceptance.json`.
 The dialog-specific focus trap remains covered by the release acceptance; this
 gate covers non-dialog drawers only.
 
