@@ -45,16 +45,47 @@ function constructIdeShell(){
  const drawer=document.createElement('section');drawer.id='instrumentDrawer';drawer.className='instrument-drawer'
  const context=document.createElement('div');context.id='workspaceContext';context.className='workspace-context';context.innerHTML='<div><strong id="workspaceMode">Interactive workspace</strong><small id="workspaceModeHint">Shared project state</small></div><div class="context-actions"><button id="workspaceComponentsToggle" type="button">Components</button><button id="workspaceCanvasFocus" type="button">Focus canvas</button><button id="workspaceDrawerToggle" type="button">Tools</button></div>'
  const viewHost=document.createElement('div');viewHost.id='workspaceViews';viewHost.className='workspace-views'
+ const reviewFindings=document.createElement('section')
+ reviewFindings.id='reviewFindings'
+ reviewFindings.className='review-findings'
+ reviewFindings.hidden=true
+ viewHost.append(reviewFindings)
+ const academyView=document.createElement('section')
+ academyView.id='Academy'
+ academyView.className='academy-view'
+ academyView.hidden=true
+ academyView.innerHTML='<div class="academy-intro"><small>ENGINEERING ACADEMY</small><h1>Learn by building.</h1><p>Practice with your current circuit and get grounded feedback from the engineering checks.</p><button type="button" data-go="Architect" class="primary">Open Circuit Studio</button></div>'
+ viewHost.append(academyView)
  const reviewIntro=document.createElement('section')
  reviewIntro.id='reviewIntro'
  reviewIntro.className='review-intro'
  reviewIntro.innerHTML='<div><small>ENGINEERING REVIEW</small><h1>Review your circuit</h1><p id="reviewProjectName"></p></div><button type="button" class="primary" data-go="Architect">Back to Studio</button>'
  workspace.append(reviewIntro)
+ const reviewExtras=document.createElement('details')
+ reviewExtras.id='reviewExtras'
+ reviewExtras.className='review-extras'
+ reviewExtras.innerHTML='<summary>More engineering tools</summary>'
+ reviewFindings.append(reviewExtras)
  workspace.append(context,viewHost)
  const move=(id,target)=>{const node=document.getElementById(id);if(node)target.append(node)}
  move('circuits',rail);move('library',rail);move('mentorDock',inspector);move('scanProject',inspector);move('system',inspector);move('architecturePanel',workspace)
  const studio=document.getElementById('Studio')
  if(studio){const article=studio.querySelector('article');if(article){const panel=article.querySelector(':scope > div');const side=article.querySelector(':scope > aside');if(side)inspector.append(side);if(panel)studio.insertBefore(panel,studio.firstChild)}}
+ const findingsCard=inspector.querySelector('#findings')?.closest('aside')
+ if(findingsCard){
+  const advanced=document.createElement('details')
+  advanced.id='reviewAdvanced'
+  advanced.className='review-advanced'
+  advanced.innerHTML='<summary>Electrical intelligence and detailed evidence</summary>'
+  findingsCard.insertBefore(advanced,findingsCard.querySelector('#electricalInspector'))
+  for(const id of ['electricalInspector','stressInspector','reviewNote','coverage']){
+   const node=findingsCard.querySelector('#'+id)
+   if(node)advanced.append(node)
+  }
+  for(const detail of findingsCard.querySelectorAll(':scope > details')){
+   if(detail.querySelector('summary')?.textContent.includes('Engineering coverage'))detail.open=false
+  }
+ }
  move('architect',workspace);move('sheets',inspector);move('simulationPanel',drawer)
  const selectedCard=document.createElement('section')
  selectedCard.id='studioSelectedCard'
@@ -110,6 +141,8 @@ function constructIdeShell(){
   summary?.addEventListener('pointerup',()=>{if(drag){drag=null;saveDrawer()}})
   drawer.__restoreInstrument=()=>{drawer.hidden=false;saveDrawer()}
  }
+ const academyNode=document.getElementById('academy')
+ if(academyNode)academyView.append(academyNode)
  for(const id of ['Overview','Studio','Power','Tutor','Firmware'])move(id,viewHost)
  const status=document.createElement('div');status.id='ideStatusbar';status.className='ide-statusbar';status.innerHTML='<span id="ideStatus">Ready</span><span>Components <b id="ideComponentCount">0</b></span><span>Connections <b id="ideConnectionCount">0</b></span><span class="status-spacer"></span><span>Offline-first · source-backed evidence</span>'
  frame.dataset.library='closed';main.dataset.inspector='collapsed';main.dataset.nav='collapsed'
@@ -117,14 +150,14 @@ function constructIdeShell(){
  const overview=document.getElementById('Overview')
  if(overview&&!document.getElementById('homeDashboard')){
   const home=document.createElement('section');home.id='homeDashboard';home.className='home-dashboard'
-  home.innerHTML='<div class="home-kicker">WORKSPACE <span>/</span> SIGMA</div><div class="home-heading"><div><h1>What will you build?</h1><p>Start with an empty canvas or pick up a recent project.</p></div><button id="homeNewProject" class="primary" type="button">＋ New project</button></div><section class="home-recent"><div class="home-recent-copy"><small>RECENT PROJECT</small><h2 id="homeProjectName">Untitled project</h2><p><span>Circuit Studio</span><b>/</b><span id="homeProjectCount">0 components</span></p><button id="homeOpenProject" class="home-open" type="button">Open project</button></div><div class="home-preview" aria-hidden="true"><i class="home-wire home-wire-red"></i><i class="home-wire home-wire-green"></i><i class="home-wire home-wire-blue"></i><div class="home-preview-board"><span>ESP32-S3</span><small>WROOM</small></div><div class="home-preview-sensor"><span>HC-SR04</span><i></i><i></i></div><div class="home-preview-servo">SG90</div></div></section><div class="home-shortcuts"><button type="button" data-home-route="Architect"><span>✦</span><strong>AI Architect</strong></button><button type="button" data-home-route="Build"><span>✓</span><strong>Hardware Advisor</strong></button><button type="button" data-home-route="Learn"><span>▦</span><strong>Academy</strong></button></div></section>'
+  home.innerHTML='<div class="home-kicker">WORKSPACE <span>/</span> SIGMA</div><div class="home-heading"><div><h1>What will you build?</h1><p>Start with an empty canvas or pick up a recent project.</p></div><button id="homeNewProject" class="primary" type="button">＋ New project</button></div><section class="home-recent"><div class="home-recent-copy"><small>RECENT PROJECT</small><h2 id="homeProjectName">Untitled project</h2><p><span>Circuit Studio</span><b>/</b><span id="homeProjectCount">0 components</span></p><button id="homeOpenProject" class="home-open" type="button">Open project</button></div><div class="home-preview" aria-hidden="true"><i class="home-wire home-wire-red"></i><i class="home-wire home-wire-green"></i><i class="home-wire home-wire-blue"></i><div class="home-preview-board"><span>ESP32-S3</span><small>WROOM</small></div><div class="home-preview-sensor"><span>HC-SR04</span><i></i><i></i></div><div class="home-preview-servo">SG90</div></div></section><div class="home-shortcuts"><button type="button" data-home-route="Architect"><span>✦</span><strong>AI Architect</strong></button><button type="button" data-home-route="Build"><span>✓</span><strong>Hardware Advisor</strong></button><button type="button" data-home-route="Academy"><span>▦</span><strong>Academy</strong></button></div></section>'
   overview.prepend(home)
   home.querySelector('#homeNewProject')?.addEventListener('click',()=>document.getElementById('newProject')?.click())
   home.querySelector('#homeOpenProject')?.addEventListener('click',()=>go('Architect'))
   home.querySelectorAll('[data-home-route]').forEach(button=>button.addEventListener('click',()=>{
    const destination=button.dataset.homeRoute
-   if(destination==='Learn'){
-    document.getElementById('academy').scrollIntoView({block:'start'})
+   if(destination==='Academy'){
+    go('Academy')
    }else if(destination==='Build'){
     go('Review')
     document.getElementById('mentorDock').open=true
@@ -984,11 +1017,12 @@ $('ask').onclick=async()=>{
 
 const icons={Overview:'M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z',Studio:'M5 5h14v14H5z M9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3M19 9h3m-3 6h3M9 9h6v6H9z',Power:'M14 2L4 14h7l-1 8 10-12h-7z',Tutor:'M12 2Q12 12 22 12Q12 12 12 22Q12 12 2 12Q12 12 12 2Z',Issues:'M12 3L2 21h20z M12 9v5m0 2v1',Pins:'M3 6h18M3 12h18M3 18h18M7 3v6m9 0v6m-7 0v6',Learn:'M4 5h16v14H4z M8 3v4m8-4v4m-8 7h8m-8 3h5',Architect:'M4 4h6v6H4z M14 14h6v6h-6z M10 7h4v10h-4z',Build:'M3 7h18v13H3z M7 7V4h10v3',Simulate:'M4 4h16v16H4z M7 15l3-4 2 2 4-6',Code:'M8 6L3 12l5 6m8-12 5 6-5 6m-3-16-4 20',Review:'M5 4h14v16H5z M8 8h8m-8 4h8m-8 4h5'}
 const icon=k=>'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="'+icons[k]+'"/></svg>'
+icons.Academy='M4 5h7v15H4z M13 5h7v15h-7z M8 9h1m8 0h1M8 13h1m8 0h1'
 icons.Firmware='M8 6L2 12L8 18M16 6L22 12L16 18M14 3L10 21'
-const workspaceRoutes={Learn:'Overview',Architect:'Studio',Build:'Studio',Simulate:'Studio',Code:'Firmware',Review:'Overview'}
+const workspaceRoutes={Learn:'Overview',Architect:'Studio',Build:'Studio',Simulate:'Studio',Code:'Firmware',Review:'Overview',Academy:'Academy'}
 const pages=Object.keys(workspaceRoutes)
 const legacyRoutes={Overview:'Learn',Studio:'Architect',Firmware:'Code',Power:'Build',Tutor:'Learn',
- dashboard:'Learn',home:'Learn',main:'Learn',academy:'Learn',circuit:'Architect','circuit-studio':'Architect',
+ dashboard:'Learn',home:'Learn',main:'Learn',academy:'Academy',circuit:'Architect','circuit-studio':'Architect',
  electrical:'Review',simulator:'Simulate','firmware-studio':'Code'}
 const routeKey=value=>{
  const raw=decodeURIComponent(String(value||'')).trim().replace(/^#+/,'').replace(/^\/+|\/+$/g,'').split(/[?#]/)[0]
@@ -997,16 +1031,16 @@ const routeKey=value=>{
  const old=Object.keys(legacyRoutes).find(key=>key.toLowerCase()===raw.toLowerCase())
  return old?legacyRoutes[old]:'Learn'
 }
-const navLabels={Learn:'Home',Architect:'Circuit Studio',Build:'Build Planner',Simulate:'Simulation Lab',Code:'Firmware Studio',Review:'Engineering Review'}
+const navLabels={Learn:'Home',Architect:'Circuit Studio',Build:'Build Planner',Simulate:'Simulation Lab',Code:'Firmware Studio',Review:'Engineering Review',Academy:'Academy'}
 $('nav').innerHTML='<strong aria-label="CircuitMind AI">⌘</strong>'+pages.map(k=>'<button aria-label="'+k+'" data-go="'+k+'" title="'+navLabels[k]+'">'+icon(k)+'<span>'+navLabels[k]+'</span></button>').join('')
 function go(k){
  k=routeKey(k)
  const route=workspaceRoutes[k]
- for(const page of ['Overview','Studio','Firmware','Power','Tutor'])$(page).hidden=page!==route
+ for(const page of ['Overview','Studio','Firmware','Power','Tutor','Academy'])$(page).hidden=page!==route
  for(const btn of $('nav').querySelectorAll('button'))btn.classList.toggle('active',btn.dataset.go===k)
- const labels={Learn:'Learn',Architect:'Architect · Circuit Studio',Build:'Build · Circuit construction',Simulate:'Simulate · Numerical instruments',Code:'Code · Firmware Studio',Review:'Review · Engineering checks'}
+ const labels={Learn:'Home',Architect:'Architect · Circuit Studio',Build:'Build · Circuit construction',Simulate:'Simulate · Numerical instruments',Code:'Code · Firmware Studio',Review:'Review · Engineering checks',Academy:'Academy · Guided learning'}
  $('title').textContent=labels[k]
- $('workspaceHint').textContent={Learn:'Guided learning and current-project orientation.',Architect:'Choose physical variants and build topology on the shared canvas.',Build:'Construct the circuit on the shared canvas; power analysis stays in the inspector.',Simulate:'Start the numerical engine and connect virtual instruments to nodes or branches.',Code:'Generate, review and export firmware from the current topology.',Review:'Inspect deterministic findings, evidence and unresolved requirements.'}[k]
+ $('workspaceHint').textContent={Learn:'Current project and workspace shortcuts.',Architect:'Choose physical variants and build topology on the shared canvas.',Build:'Construct the circuit on the shared canvas; power analysis stays in the inspector.',Simulate:'Start the numerical engine and connect virtual instruments to nodes or branches.',Code:'Generate, review and export firmware from the current topology.',Review:'Inspect deterministic findings, evidence and unresolved requirements.',Academy:'Practice engineering on the shared project.'}[k]
  if($('workspaceMode'))$('workspaceMode').textContent=labels[k]
  if($('workspaceModeHint'))$('workspaceModeHint').textContent=$('workspaceHint').textContent
  if($('ideComponentCount'))$('ideComponentCount').textContent=d.loads.length
@@ -1018,7 +1052,24 @@ function go(k){
  if(frame)frame.dataset.library='closed'
  const main=document.querySelector('main')
  if(main)main.dataset.route=k
- if(main)main.dataset.inspector=['Learn','Review'].includes(k)||Boolean(d.loads?.[idx])?'open':'collapsed'
+ const findingsPanel=$('findings')?.closest('aside')
+ if(findingsPanel){
+  const inReview=k==='Review'
+  $('reviewFindings').hidden=!inReview
+  if(inReview)$('reviewFindings').prepend(findingsPanel)
+  else if(findingsPanel.parentElement!==$('inspectorRail'))$('inspectorRail').insertBefore(findingsPanel,$('sheets'))
+  if(inReview)$('Overview').hidden=true
+ }
+ for(const id of ['scanProject','system','sheets','mentorDock']){
+  const node=$(id)
+  if(!node)continue
+  if(k==='Review')id==='scanProject'?$('reviewFindings').insertBefore(node,$('reviewExtras')):$('reviewExtras').append(node)
+  else if(node.parentElement===$('reviewExtras')||node.parentElement===$('reviewFindings')){
+   if(id==='mentorDock')$('inspectorRail').prepend(node)
+   else $('inspectorRail').append(node)
+  }
+ }
+ if(main)main.dataset.inspector=k==='Review'||(!['Learn','Academy'].includes(k)&&Boolean(d.loads?.[idx]))?'open':'collapsed'
  if($('architect'))$('architect').hidden=!['Architect','Build'].includes(k)
  if($('architecturePanel')){$('architecturePanel').hidden=true;$('architecturePanel').open=false}
  if($('system'))$('system').hidden=!['Architect','Review'].includes(k)
@@ -1027,8 +1078,8 @@ function go(k){
  if(['Architect','Build'].includes(k)&&typeof library==='function')library()
  if(k==='Firmware'||k==='Code'){openEditor();$('title').textContent='Code · Firmware Studio'}
  if(k==='Simulate'){$('simulationPanel')?.setAttribute('open','')}
- if(k==='Review')$('scanProject')?.focus()
- if(k==='Learn')setTimeout(renderAcademy,0)
+ if(k==='Review')$('reviewIntro').querySelector('h1')?.setAttribute('tabindex','-1')
+ if(k==='Academy')setTimeout(renderAcademy,0)
  document.title='CircuitMind AI · '+k
  window.scrollTo(0,0)
  if(location.hash.toLowerCase()!=='#'+k.toLowerCase())history.replaceState(null,'','#'+k.toLowerCase())

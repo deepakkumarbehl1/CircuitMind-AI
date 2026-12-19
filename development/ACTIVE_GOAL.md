@@ -1,5 +1,9 @@
 # Active Goal
 
+## Video-directed UI transformation progress (codex/ui-transformation)
+
+The approved design video remains the visual target. The current branch now gives Academy its own route and moves the actual lesson evaluator out of Home. Engineering Review presents live CircuitGuard findings in a central reading column; electrical intelligence, system review, datasheets and Mentor remain accessible through contextual disclosures. These controls reuse their original application nodes and state. The handler-routed visual browser journey exercised Academy evaluation, Home separation, Review disclosures, physical component placement, theme switching and desktop/tablet/mobile captures; `node --test` passed 335 tests. Production screenshots and a recorded browser journey are under `.review/visual/` (local, untracked review artifacts). This is a progress checkpoint. Full frame-by-frame visual parity and all-workspace acceptance remain open.
+
 ## Controlled P2/P3 engineering integration checkpoint (2026-12-19)
 
 The engineering handoff from `codex/engineering-corrections` was integrated

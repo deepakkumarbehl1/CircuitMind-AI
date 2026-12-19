@@ -49,6 +49,12 @@ async function main(){
   }
   await page.evaluate(()=>{localStorage.clear();sessionStorage.clear()});await page.reload({waitUntil:'domcontentloaded'});await page.waitForFunction(()=>document.documentElement.dataset.startup==='ready')
   await shot(page,'visual-home');
+  await page.getByRole('button',{name:'Academy',exact:true}).click();await page.waitForFunction(()=>document.querySelector('#lessonPick')?.options.length>0);await shot(page,'visual-academy');
+  if(await page.locator('#Academy').isHidden()||await page.locator('#academy').isHidden())throw Error('Dedicated Academy route did not render: '+JSON.stringify(await page.evaluate(()=>({route:document.querySelector('main')?.dataset.route,viewHidden:document.querySelector('#Academy')?.hidden,academyHidden:document.querySelector('#academy')?.hidden,parents:[...document.querySelectorAll('#academy')].map(n=>n.parentElement?.id)}))));
+  await page.locator('#lessonEvaluate').click();
+  if(!(await page.locator('#lessonFeedback').innerText()).trim())throw Error('Academy did not evaluate the shared circuit');
+  await page.locator('#nav button[data-go="Learn"]').click();
+  if(!(await page.locator('#homeDashboard').isVisible())||await page.locator('#academy').isVisible())throw Error('Home still contains the Academy panel');
   await page.getByRole('button',{name:'Architect',exact:true}).click();await page.waitForTimeout(120)
   const base=await page.evaluate(()=>({nav:document.querySelector('main>nav')?.getBoundingClientRect().width,canvas:document.querySelector('#map')?.getBoundingClientRect(),drawer:document.querySelector('#componentRail')?.getBoundingClientRect(),inspector:document.querySelector('#inspectorRail')?.getBoundingClientRect(),empty:document.querySelector('main')?.dataset.emptyCircuit,library:document.querySelector('#ideFrame')?.dataset.library,overflow:document.documentElement.scrollWidth>innerWidth}))
   await shot(page,'visual-empty-studio');results.push({state:'empty-studio',...base})
@@ -65,6 +71,11 @@ async function main(){
   await page.locator('#studioInspectorClose').click()
   await page.locator('#studioSelectedCard').waitFor({state:'hidden'})
   await page.locator('button[aria-label="Review"]').click();await page.waitForTimeout(100);await shot(page,'visual-engineering-review')
+  results.push({state:'review-layout',...(await page.evaluate(()=>({advancedParent:document.querySelector('#electricalInspector')?.parentElement?.id,advancedOpen:document.querySelector('#reviewAdvanced')?.open,findingsVisible:!!document.querySelector('#reviewFindings:not([hidden]) #findings'),scanVisible:!!document.querySelector('#reviewFindings #scanProject')})))})
+  await page.locator('#reviewAdvanced>summary').click();
+  if(!(await page.locator('#electricalInspector').isVisible()))throw Error('Electrical intelligence disclosure did not open');
+  await page.locator('#reviewExtras>summary').click();
+  if(!(await page.locator('#mentorDock').isVisible())||!(await page.locator('#sheets').isVisible()))throw Error('Engineering tools were lost from Review');
   await page.getByRole('button',{name:'Architect',exact:true}).click();await page.waitForTimeout(100);await page.getByRole('button',{name:'Tools'}).click();await page.waitForTimeout(80);await shot(page,'visual-instrument-expanded');await page.getByRole('button',{name:'Minimize instruments'}).click();await page.waitForTimeout(80);await shot(page,'visual-instrument-minimized')
   for(const [label,name] of [['Soft Ivory','visual-light'],['Midnight Black','visual-dark'],['Nature Green','visual-nature']]){await page.getByRole('button',{name:'Appearance'}).click();await page.locator('#appearanceTheme').selectOption({label});await page.locator('#appearanceDialog button[value=cancel]').click();await page.waitForTimeout(50);await shot(page,name)}
   const viewportChecks=await page.evaluate(()=>({canvas:document.querySelector('#map')?.getBoundingClientRect(),bodyWidth:document.body.scrollWidth,viewport:innerWidth,header:document.querySelector('main>header')?.getBoundingClientRect(),nav:document.querySelector('main>nav')?.getBoundingClientRect()}));results.push({state:'desktop-layout',...viewportChecks})

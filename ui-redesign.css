@@ -36,8 +36,32 @@ main[data-route=Review] .review-intro{display:flex;align-items:center;justify-co
 .review-intro small{font-size:11px;font-weight:750;letter-spacing:.06em}
 .review-intro h1{font:750 clamp(24px,3vw,40px)/1.12 system-ui;letter-spacing:-.035em;margin:12px 0 6px}
 .review-intro p{margin:0;color:var(--muted);overflow-wrap:anywhere}
+.review-findings:not([hidden]){padding:0 clamp(16px,3vw,42px) 32px}
+.review-findings>aside.card{width:100%;margin:0;padding:clamp(16px,2vw,26px);border-radius:20px;background:var(--surface);box-shadow:0 5px 0 #8291a21a}
+.review-findings #findings{display:grid;gap:10px;margin:14px 0}
+.review-findings .issue{padding:12px 14px;border-radius:10px;overflow-wrap:anywhere}
+main[data-route=Review] #workspaceViews{overflow:auto;box-shadow:none;border:0;background:transparent}
 main[data-route=Review] #workspaceContext,main[data-route=Review] #homeDashboard{display:none}
 main[data-route=Review] #instrumentDrawer{visibility:hidden}
+main[data-route=Review] #ideFrame{grid-template-columns:minmax(0,1fr)!important}
+main[data-route=Review] #inspectorRail{display:none}
+main[data-route=Review] #workspaceSurface{overflow:auto}
+main[data-route=Review] #reviewFindings{max-width:1020px;margin:0 auto}
+main[data-route=Review] #scanProject{display:block;width:auto;margin:14px 0;border-radius:10px;padding:12px 18px}
+.review-extras{margin:20px 0;padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+.review-extras>summary{font-weight:700;cursor:pointer}
+.review-extras>*:not(summary){margin-top:14px}
+.academy-view{max-width:1120px;margin:0 auto;padding:clamp(20px,4vw,64px)}
+.academy-intro{padding:0 0 26px}
+.academy-intro small{font-size:11px;font-weight:800;letter-spacing:.08em;color:var(--accent)}
+.academy-intro h1{font:750 clamp(30px,4vw,50px)/1.1 system-ui;letter-spacing:-.04em;margin:12px 0}
+.academy-intro p{color:var(--muted);font-size:17px;max-width:620px}
+.academy-view #academy{max-width:none;border-radius:20px;padding:clamp(18px,3vw,32px);box-shadow:0 10px 30px #20383a10}
+main[data-route=Academy] #workspaceSurface{padding:0;overflow:auto}
+main[data-route=Academy] #workspaceViews{border:0;background:transparent;box-shadow:none;overflow:visible}
+main[data-route=Academy] #workspaceContext,main[data-route=Academy] #instrumentDrawer{display:none}
+main[data-route=Academy] #ideFrame{grid-template-columns:minmax(0,1fr)!important}
+main[data-route=Academy] #inspectorRail{display:none}
 @media(min-width:1051px){
  main[data-route=Review]{grid-template-columns:208px minmax(0,1fr)!important}
  main[data-route=Review]>nav#nav button{justify-content:flex-start;padding-inline:12px}
