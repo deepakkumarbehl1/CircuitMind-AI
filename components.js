@@ -129,8 +129,18 @@ const Parts=(()=>{
   const target=item.signals?.[slot]||item,key=item.bus&&pad.label==='SCL'?'clock':'pin'
   return {item,pad,target,key}
  }
+ const nodeKey=n=>n.i+':'+n.pad
+ const edgeKey=pair=>pair.map(nodeKey).sort().join('|')
+ function toggleCrossing(c,a,b){
+  const first=String(a||''),second=String(b||''),crossings=c.crossings??(c.crossings=[])
+  const i=crossings.findIndex(item=>(item.a===first&&item.b===second)||(item.a===second&&item.b===first))
+  if(i>=0){crossings.splice(i,1);return false}
+  if(!first||!second||first===second)return false
+  crossings.push({schema:1,a:first,b:second,connected:true})
+  return true
+ }
  function edges(c){
-  const b=model(c,true),out=[...(c.wires||[])]
+  const b=model(c,true),physical=[...(c.wires||[])],out=[...physical]
   c.loads.forEach((l,i)=>{
    for(const a of model(l).pads){
     if(a.kind!=='gpio')continue
@@ -139,6 +149,13 @@ const Parts=(()=>{
     if(h)out.push([{i:-1,pad:h.id},node])
    }
   })
+  const byKey=new Map(physical.map(pair=>[edgeKey(pair),pair]))
+  for(const crossing of c.crossings||[]){
+   const first=byKey.get(crossing.a),second=byKey.get(crossing.b)
+   if(!first||!second||crossing.connected===false)continue
+   const link=[first[0],second[0]]
+   link.virtual=true;link.crossing=crossing;out.push(link)
+  }
   return out
  }
  const same=(a,b)=>a.i===b.i&&a.pad===b.pad
@@ -195,7 +212,7 @@ const Parts=(()=>{
   if(c.wires?.length)issues.push(['Review','Additional wire nets are checked for board rail conflicts. Indirect GPIO routing and output direction require manual review.'])
   return issues
  }
- return {definitions,get,ports,board,peripheral,model,symbol,edges,connect,detach,inspect,ref}
+ return {definitions,get,ports,board,peripheral,model,symbol,edges,edgeKey,toggleCrossing,connect,detach,inspect,ref}
 })()
 if(typeof module!=='undefined')module.exports=Parts
 if(typeof window!=='undefined')window.CircuitMindParts=Parts

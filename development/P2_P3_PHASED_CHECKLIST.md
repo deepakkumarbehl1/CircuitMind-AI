@@ -23,7 +23,7 @@ Started`.
 - [x] `Verified` Independent duplication, duplicate undo, component locking and lock-protected pointer movement are exercised in the IDE journey.
 - [ ] `Partial` Snap-to-grid state persists and keyboard nudge uses the 16-unit snap grid; real mobile Chromium verifies touch canvas panning, but only one documented terminal is exposed above the 390px card stack, so touch terminal wiring and a pointer-drag snap delta remain partial.
 - [x] `Verified` Generic net highlighting is available from the toolbar and shift-click, with Escape clearing the selection; handler-routed Chromium verifies the selected net without changing the netlist.
-- [x] `Verified` Mobile Chromium uses the generic Multi-select control to select two physical components and move the group with a real touch drag; the same run verifies single-component movement, terminal wiring and zero page errors. Explicit crossing-vs-connected editing remains partial: wires are terminal-connected only and crossings are not auto-connected.
+- [x] `Verified` Mobile Chromium uses the generic Multi-select control to select two physical components and move the group with a real touch drag; the same run verifies single-component movement, terminal wiring and zero page errors. `APP-CROSSING-LOCAL` verifies a generic crossing marker can explicitly connect/separate two wires, persists through reload and updates the shared virtual edge without automatic crossing connections.
 
 ## Phase 3 — Unified project/workspace workflow
 

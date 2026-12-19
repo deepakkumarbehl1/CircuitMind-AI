@@ -30,6 +30,22 @@ test('stable connector IDs survive wiring and model inspection', () => {
   assert.equal(Parts.ref(board, { i: 0, pad: 'JP1.3' }).pad.id, 'JP1.3')
 })
 
+test('explicit wire crossings remain separate until the user connects them', () => {
+  const board = Parts.board(Parts.get('s3-N8@1'))
+  board.loads.push(Parts.peripheral(Parts.get('rtc@1')), Parts.peripheral(Parts.get('rtc@1')))
+  const first = [{ i: 0, pad: 'JP1.3' }, { i: 1, pad: 'JP1.4' }]
+  const second = [{ i: 0, pad: 'JP1.4' }, { i: 1, pad: 'JP1.3' }]
+  board.wires = [first, second]
+  const a = Parts.edgeKey(first), b = Parts.edgeKey(second)
+  assert.equal(Parts.edges(board).some(edge => edge.virtual), false)
+  assert.equal(Parts.toggleCrossing(board, a, b), true)
+  const connected = Parts.edges(board).filter(edge => edge.virtual)
+  assert.equal(connected.length, 1)
+  assert.deepEqual(connected[0].crossing, { schema: 1, a, b, connected: true })
+  assert.equal(Parts.toggleCrossing(board, a, b), false)
+  assert.equal(Parts.edges(board).some(edge => edge.virtual), false)
+})
+
 test('imported physical artwork is rendered without a fabricated container', () => {
   const context = {}
   vm.createContext(context)

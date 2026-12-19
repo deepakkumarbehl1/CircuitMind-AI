@@ -7,7 +7,7 @@ evidence and remaining limitations.
 
 ## Evidence
 
-- `node --test`: 299 tests passed.
+- `node --test`: 300 tests passed.
 - `node tools/verify-acceptance-gates.cjs`: 35 unique gates valid; 41 focused
   acceptance checks passed.
 - `node tools/browser-performance-acceptance.cjs`: measured startup, keyboard
@@ -24,12 +24,15 @@ evidence and remaining limitations.
 - `node tools/browser-touch-acceptance.cjs`: touch panning, single movement,
   `touchMultiSelect=true`, `selectedGroup=2`, group movement, two exposed
   terminals and one wire.
+- `node tools/browser-crossing-acceptance.cjs`: one separate crossing marker,
+  explicit connect (`virtualEdgesAfterConnect=1`), reload persistence and
+  explicit separation (`virtualEdgesAfterSeparate=0`), with no page errors.
 
 ## Boundaries
 
 The direct localhost browser socket remains externally blocked; handler-routed
-Chromium is the reproducible local substitute. Crossing-specific editing is
-still partial because wires do not become electrically connected at a geometric
-crossing. The separate engineering worktree remains unmerged pending its owning
+Chromium is the reproducible local substitute. Crossings are not connected
+automatically; connection requires the explicit marker action described in
+`CROSSING_ACCEPTANCE.md`. The separate engineering worktree remains unmerged pending its owning
 checkpoint and diff review. These limitations are recorded rather than inferred
 away by the passing regression suite.

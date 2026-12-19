@@ -226,8 +226,37 @@ function labelPlan(p,zoomScale,connections,componentIndex){
  }
  return result
 }
+function cubicPoint(a,b,t){
+ const c1={x:a.x+(b.x-a.x)*.42,y:a.y},c2={x:b.x-(b.x-a.x)*.42,y:b.y},u=1-t
+ return {x:u*u*u*a.x+3*u*u*t*c1.x+3*u*t*t*c2.x+t*t*t*b.x,y:u*u*u*a.y+3*u*u*t*c1.y+3*u*t*t*c2.y+t*t*t*b.y}
+}
+function segmentIntersection(a,b,c,e){
+ const den=(b.x-a.x)*(e.y-c.y)-(b.y-a.y)*(e.x-c.x)
+ if(Math.abs(den)<1e-7)return null
+ const t=((c.x-a.x)*(e.y-c.y)-(c.y-a.y)*(e.x-c.x))/den,u=((c.x-a.x)*(b.y-a.y)-(c.y-a.y)*(b.x-a.x))/den
+ if(t<0||t>1||u<0||u>1)return null
+ return {x:a.x+t*(b.x-a.x),y:a.y+t*(b.y-a.y)}
+}
+function detectWireCrossings(connections,spots){
+ const result=[]
+ for(let i=0;i<connections.length;i++)for(let j=i+1;j<connections.length;j++){
+  const first=connections[i],second=connections[j],a=spots.get(keyForNode(first[0])),b=spots.get(keyForNode(first[1])),c=spots.get(keyForNode(second[0])),e=spots.get(keyForNode(second[1]))
+  if(!a||!b||!c||!e)continue
+  let hit=null,previous=cubicPoint(a,b,0)
+  for(let step=1;step<=18&&!hit;step++){const next=cubicPoint(a,b,step/18),otherStart=cubicPoint(c,e,0);let otherPrevious=otherStart
+   for(let otherStep=1;otherStep<=18&&!hit;otherStep++){const otherNext=cubicPoint(c,e,otherStep/18);hit=segmentIntersection(previous,next,otherPrevious,otherNext);otherPrevious=otherNext}
+   previous=next
+  }
+  if(!hit)continue
+  const near=[a,b,c,e].some(point=>Math.hypot(point.x-hit.x,point.y-hit.y)<8)
+  if(near)continue
+  result.push({a:Parts.edgeKey(first),b:Parts.edgeKey(second),x:hit.x,y:hit.y})
+ }
+ return result
+}
+function crossingIsConnected(crossing){return Boolean((d.crossings||[]).some(item=>(item.a===crossing.a&&item.b===crossing.b)||(item.a===crossing.b&&item.b===crossing.a))) }
 function renderCanvas(){
- const all=layout(),b=all[0].p,connections=Parts.edges(d)
+ const all=layout(),b=all[0].p,allConnections=Parts.edges(d),connections=allConnections.filter(pair=>!pair.virtual)
  if(selectedWire!==null&&!connections[selectedWire])selectedWire=null
  const highlighted=selectedWire===null?new Set():wireNet(selectedWire,connections),junctions=new Map()
  connections.forEach(pair=>pair.forEach(node=>{const id=keyForNode(node);junctions.set(id,(junctions.get(id)||0)+1)}))
@@ -273,12 +302,16 @@ function renderCanvas(){
   const path='M'+from.x+' '+from.y+' C'+(from.x+75)+' '+from.y+' '+(to.x-75)+' '+to.y+' '+to.x+' '+to.y
   wires+='<g data-wire="'+i+'" data-selected="'+(highlighted.has(i)?'true':'false')+'" tabindex="0" role="button" aria-label="Wire '+HardwareArt.esc(h.id+' '+h.label+' to '+t.label)+'. Shift-click to highlight this net."><title>'+HardwareArt.esc(h.id+' '+h.label+' → '+t.label)+' · Click to disconnect · Shift-click to highlight net</title><path class="wire-hit" d="'+path+'" stroke="transparent" stroke-width="14" fill="none"/><path class="wire-visible'+(highlighted.has(i)?' wire-selected':'')+'" d="'+path+'" stroke="'+color+'" stroke-width="2.5" fill="none"/></g>'
  })
+ const crossings=detectWireCrossings((d.wires||[]),spots),crossingMarkup=crossings.map(crossing=>{
+  const connected=crossingIsConnected(crossing),id=HardwareArt.esc(crossing.a+'~'+crossing.b)
+  return '<g class="wire-crossing" data-crossing="'+id+'" data-connected="'+connected+'" tabindex="0" role="button" aria-label="'+(connected?'Connected junction':'Separate wire crossing')+'. Activate to '+(connected?'separate':'connect')+' these wires."><circle class="wire-crossing-indicator" cx="'+crossing.x+'" cy="'+crossing.y+'" r="'+(connected?7:5)+'"><title>'+(connected?'Connected junction at wire crossing. Click to separate.':'Separate wire crossing. Click to connect explicitly.')+'</title></circle></g>'
+ }).join('')
  let junctionMarkup=''
  for(const [id,count] of junctions){if(count<2)continue;const point=spots.get(id);if(!point)continue;junctionMarkup+='<circle class="junction-indicator" data-junction="'+id+'" cx="'+point.x+'" cy="'+point.y+'" r="5"><title>Connected junction · '+count+' wires</title></circle>'}
  const startNode=selectedPad||gesture?.node,start=startNode&&spots.get(key(startNode)),end=previewPoint
  const preview=start&&end?'<path id="ghost" class="wire-preview" d="M'+start.x+' '+start.y+' C'+(start.x+45)+' '+start.y+' '+(end.x-45)+' '+end.y+' '+end.x+' '+end.y+'" fill="none"/>'+('<g class="wire-crosshair"><path d="M'+(end.x-9)+' '+end.y+'H'+(end.x+9)+'M'+end.x+' '+(end.y-9)+'V'+(end.y+9)+'"/></g>'):'<path id="ghost" class="wire-preview" fill="none"/>'
  const selection=selectionBox?'<rect class="selection-box" x="'+Math.min(selectionBox.x,selectionBox.x2)+'" y="'+Math.min(selectionBox.y,selectionBox.y2)+'" width="'+Math.abs(selectionBox.x2-selectionBox.x)+'" height="'+Math.abs(selectionBox.y2-selectionBox.y)+'" fill="rgba(119,230,210,.12)" stroke="#77e6d2" stroke-dasharray="6 4" pointer-events="none"/>':''
- map.innerHTML='<svg viewBox="'+[view.x,view.y,view.w,view.h].join(' ')+'" font-family="monospace">'+HardwareArt.defs+bodies+wires+junctionMarkup+contacts+preview+selection+'</svg>'
+ map.innerHTML='<svg viewBox="'+[view.x,view.y,view.w,view.h].join(' ')+'" font-family="monospace">'+HardwareArt.defs+bodies+wires+crossingMarkup+junctionMarkup+contacts+preview+selection+'</svg>'
 }
 function padNode(t){
  if(!t?.matches('[data-node]'))return null
@@ -381,12 +414,18 @@ function wire(first,last){
  }catch(e){renderCanvas();$('hint').textContent=e.message}
 }
 map.onkeydown=e=>{
+ const crossingNode=e.target.closest?.('[data-crossing]')
+ if(crossingNode&&['Enter',' '].includes(e.key)){e.preventDefault();toggleCrossingAt(crossingNode);return}
  const wireNode=e.target.closest?.('[data-wire]')
  if(wireNode&&['Delete','Backspace'].includes(e.key)){e.preventDefault();disconnectWire(Number(wireNode.dataset.wire));return}
  if(['Enter',' '].includes(e.key)&&padNode(e.target)){
   e.preventDefault();const t=e.target,sel='[data-node="'+t.dataset.node+'"][data-pad="'+t.dataset.pad+'"]'
   wire(selectedPad,padNode(t));map.querySelector(sel)?.focus()
  }
+}
+function toggleCrossingAt(node){
+ const parts=String(node?.dataset.crossing||'').split('~');if(parts.length!==2)return
+ const state=snapshot(),connected=Parts.toggleCrossing(d,parts[0],parts[1]);remember(state);draw();$('hint').textContent=connected?'Wire crossing connected explicitly. Click it again to separate the wires.':'Wire crossing left separate.'
 }
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(selectedPad){selectedPad=null;renderCanvas()}if(selectedWire!==null){selectedWire=null;renderCanvas()}}})
 map.onmouseover=map.onfocusin=e=>{
@@ -397,6 +436,8 @@ map.onpointerdown=e=>{
  if(gesture||e.button!==0)return
  const p=point(e),t=e.target,node=padNode(t)||padAtPoint(e.clientX,e.clientY)
  const screenElements=document.elementsFromPoint(e.clientX,e.clientY)
+ const crossing=t?.closest?.('[data-crossing]')||screenElements.map(el=>el.closest?.('[data-crossing]')).find(Boolean)
+ if(crossing){toggleCrossingAt(crossing);return}
  const wire=t?.closest?.('[data-wire]')||screenElements.map(el=>el.closest?.('[data-wire]')).find(Boolean)
  if(wire){
   const wireIndex=Number(wire.dataset.wire)

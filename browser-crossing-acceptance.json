@@ -1,0 +1,12 @@
+{
+  "transport": "server-handler",
+  "crossings": 1,
+  "initialConnected": false,
+  "connected": true,
+  "virtualEdgesAfterConnect": 1,
+  "persistedAfterReload": true,
+  "separatedAgain": true,
+  "virtualEdgesAfterSeparate": 0,
+  "pageErrors": [],
+  "failedRequests": []
+}

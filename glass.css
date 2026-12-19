@@ -46,6 +46,10 @@ body[data-canvas-pattern=plain] #map,body[data-grid-visible=false] #map{backgrou
 #map .wire-visible.wire-selected{stroke:var(--accent,#77e6d2)!important;stroke-width:4.5;filter:drop-shadow(0 0 3px var(--accent,#77e6d2))}
 #map [data-wire]:focus .wire-visible{stroke:var(--accent,#77e6d2);stroke-width:4}
 #map .junction-indicator{fill:var(--accent,#77e6d2);stroke:var(--canvas-bg,#11161a);stroke-width:1.5;pointer-events:none}
+#map .wire-crossing{cursor:pointer;outline:none}
+#map .wire-crossing-indicator{fill:var(--canvas-bg,#11161a);stroke:#fac85d;stroke-width:2;vector-effect:non-scaling-stroke}
+#map .wire-crossing[data-connected="true"] .wire-crossing-indicator{fill:#fac85d;stroke:var(--canvas-bg,#11161a)}
+#map .wire-crossing:focus .wire-crossing-indicator{stroke:var(--accent,#77e6d2);stroke-width:3}
 #map [data-part][data-selected="true"]{filter:drop-shadow(0 0 4px var(--accent,#78d7c8))}#map [data-part][data-locked="true"]{opacity:.78}#map .selection-box{vector-effect:non-scaling-stroke}
 #map .wire-preview{stroke:var(--accent,#78d7c8);stroke-width:2;stroke-dasharray:7 5;opacity:.95}
 #map .wire-crosshair{stroke:var(--accent,#78d7c8);stroke-width:1.5;stroke-dasharray:3 2;pointer-events:none}
