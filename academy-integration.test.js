@@ -32,6 +32,16 @@ test('Studio passes live engine snapshots into Academy evaluation',()=>{
 
 test('lazy Academy loading hydrates Learn after a late script response',()=>{
  const studio=fs.readFileSync('studio.js','utf8')
- assert.match(studio,/script\.addEventListener\('load',\(\)=>\{if\(typeof renderAcademy==='function'\)renderAcademy\(\)\}/)
+ assert.match(studio,/ready:\(\)=>\{if\(typeof renderAcademy==='function'\)renderAcademy\(\)\}/)
  assert.match(studio,/Engineering Academy is unavailable for this session/)
+})
+
+test('optional Studio modules use one bounded, deduplicated loader',()=>{
+ const studio=fs.readFileSync('studio.js','utf8')
+ assert.match(studio,/const studioOptionalLoads=new Map\(\)/)
+ assert.match(studio,/Optional resource timed out:/)
+ assert.match(studio,/if\(studioOptionalLoads\.has\(name\)\)/)
+ assert.match(studio,/loadStudioOptional\('mentor-ui\.js'\)/)
+ assert.match(studio,/loadStudioOptional\('hardware-advisor\.js'\)/)
+ assert.match(studio,/loadStudioOptional\('simulation\.js'\)/)
 })

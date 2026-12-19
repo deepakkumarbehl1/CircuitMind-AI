@@ -37,6 +37,15 @@ Review scan 294.93 ms, with zero page errors or failed requests. The slower
 sample is recorded as process/cache variance, not treated as a hidden failure
 or a reason to begin another optimization loop.
 
+## Optional-module reliability checkpoint (2026-12-19)
+
+Academy, Mentor UI, Smart Hardware Advisor and Simulation now use one bounded,
+deduplicated optional-script loader. Failed or stalled presentation modules are
+removed without blocking Studio, while Academy still hydrates Learn after a
+late successful response. Focused integration/startup/server checks pass and
+the full regression suite is 302/302; handler-routed Academy acceptance still
+reports six cards, persistence and zero page errors or failed requests.
+
 ## Shared-workspace journey checkpoint (2026-12-19)
 
 The release browser journey now carries one physical circuit through

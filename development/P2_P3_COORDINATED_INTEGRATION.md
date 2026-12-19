@@ -38,7 +38,7 @@ node tools/browser-ide-acceptance.cjs
 node tools/browser-release-acceptance.cjs
 ```
 
-Current local evidence: 301 regression tests, 36 unique acceptance gates, IDE,
+Current local evidence: 302 regression tests, 36 unique acceptance gates, IDE,
 release, Academy, offline, touch and explicit-crossing browser journeys with
 zero page errors/failed requests. Direct
 localhost socket acceptance remains in `EXTERNAL_BLOCKERS.md` and must be run

@@ -82,22 +82,40 @@ function setupDialogFocusManagement(){
  })
 }
 window.addEventListener('load',()=>setTimeout(setupDialogFocusManagement,0))
-// Academy is intentionally optional at startup, but a late script load must
-// still hydrate the visible Learn panel. Without the callback a slow local
-// disk or a busy browser could leave the panel in its pre-load state until the
-// user changed workspaces and came back.
-if(!window.CircuitMindAcademy){
- const script=document.createElement('script');script.src='academy.js'
- script.addEventListener('load',()=>{if(typeof renderAcademy==='function')renderAcademy()},{once:true})
- script.addEventListener('error',()=>{
-  const feedback=document.getElementById('lessonFeedback')
-  if(feedback)feedback.textContent='Engineering Academy is unavailable for this session. Studio remains usable.'
- },{once:true})
- document.head.append(script)
+// These presentation/education modules are optional at startup. Keep their
+// loading bounded and deduplicated so a stalled resource cannot hold the
+// application in an unresolved state. A late Academy response still hydrates
+// Learn; the other modules retain their existing graceful feature guards.
+const studioOptionalLoads=new Map()
+function loadStudioOptional(name,{ready=()=>{},failed=()=>{},timeoutMs=6000}={}){
+ if(studioOptionalLoads.has(name)){
+  const pending=studioOptionalLoads.get(name);if(ready||failed)pending.then(ready,failed);return pending
+ }
+ const script=document.createElement('script');script.src=name
+ const pending=new Promise((resolve,reject)=>{
+  let settled=false
+  const finish=error=>{
+   if(settled)return
+   settled=true;clearTimeout(timer)
+   script.onload=script.onerror=null
+   if(error){script.remove();reject(error)}else resolve()
+  }
+  const timer=setTimeout(()=>finish(Error('Optional resource timed out: '+name)),timeoutMs)
+  script.onload=()=>finish()
+  script.onerror=()=>finish(Error('Optional resource unavailable: '+name))
+  document.head.append(script)
+ })
+ studioOptionalLoads.set(name,pending)
+ pending.then(ready,failed)
+ return pending
 }
-if(!window.CircuitMindMentorUI){const script=document.createElement('script');script.src='mentor-ui.js';document.head.append(script)}
-if(!window.CircuitMindHardwareAdvisor){const script=document.createElement('script');script.src='hardware-advisor.js';document.head.append(script)}
-if(!window.CircuitMindSimulation){const script=document.createElement('script');script.src='simulation.js';document.head.append(script)}
+if(!window.CircuitMindAcademy)loadStudioOptional('academy.js',{
+ ready:()=>{if(typeof renderAcademy==='function')renderAcademy()},
+ failed:()=>{const feedback=document.getElementById('lessonFeedback');if(feedback)feedback.textContent='Engineering Academy is unavailable for this session. Studio remains usable.'}
+})
+if(!window.CircuitMindMentorUI)loadStudioOptional('mentor-ui.js')
+if(!window.CircuitMindHardwareAdvisor)loadStudioOptional('hardware-advisor.js')
+if(!window.CircuitMindSimulation)loadStudioOptional('simulation.js')
 const maxWorkspaceBytes=5*1024*1024,maxSnapshots=8
 const isValidWorkspace=value=>Boolean(value&&Array.isArray(value.projects)&&value.projects.length&&Number.isInteger(value.active)&&value.projects[value.active]&&value.projects.every(p=>p&&typeof p.name==='string'&&Array.isArray(p.circuits)&&p.circuits.length&&Number.isInteger(p.current)&&p.circuits[p.current]&&Array.isArray(p.links)&&p.circuits.every(c=>c&&typeof c.name==='string'&&Array.isArray(c.loads)&&Array.isArray(c.ports))))
 const isValidProject=value=>Boolean(value&&typeof value.name==='string'&&Array.isArray(value.circuits)&&value.circuits.length&&Array.isArray(value.links)&&value.circuits.every(c=>c&&typeof c.name==='string'&&Array.isArray(c.loads)&&Array.isArray(c.ports)))
