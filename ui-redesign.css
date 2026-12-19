@@ -24,6 +24,38 @@ main[data-inspector="collapsed"] #ideFrame{grid-template-columns:minmax(0,1fr)!i
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001ms!important;transition-duration:.001ms!important;scroll-behavior:auto!important}}
 
 /* Release visual rectification: Studio is canvas-first by default. */
+body[data-theme="Soft Ivory"] main{--bg:#f5f8fc;--canvas-bg:#f5f8fc;--surface:#fff;--surface-2:#edf4f6;--text:#172739;--muted:#566979;--line:#d6dfe8;--accent:#f46560}
+main[data-route=Learn] #homeDashboard h1{font:700 clamp(32px,3.4vw,50px)/1.12 system-ui;letter-spacing:-.035em;margin:26px 0 12px}
+main[data-route=Learn] #workspaceSurface{padding:0}
+main[data-route=Learn] #workspaceViews{border:0;border-radius:0}
+#Studio #tools{position:sticky;top:10px;z-index:5;width:max-content;max-width:100%;margin:0 auto -44px;padding:5px;display:flex;gap:3px;border:1px solid var(--line);border-radius:14px;background:var(--surface);box-shadow:0 4px 0 #8291a21a}
+#tools button,#tools summary{font:600 12px system-ui;padding:7px;cursor:pointer}
+#tools .canvas-more{position:relative;margin:0;background:var(--surface);border:0}
+#tools .canvas-more[open]{display:grid;gap:3px;max-height:45vh;overflow:auto}
+#Studio .terminal-label text,#Studio text.terminal-label{fill:var(--text)}
+main[data-route=Architect] .workspace-views{border:0;border-radius:0}
+main[data-route=Architect] .workspace-surface{padding:0}
+main[data-empty-circuit=true][data-route=Architect] .workspace-views #map::before{content:'＋';inset:34% auto auto 50%;display:grid;place-items:center;width:54px;height:54px;border:0;border-radius:50%;background:#def0ec;color:#12685b;font:28px system-ui}
+main[data-empty-circuit=true][data-route=Architect] #map::after{content:'Start with any component';position:absolute;left:50%;top:45%;transform:translateX(-50%);font:700 clamp(18px,2.4vw,34px) system-ui;color:var(--text);white-space:nowrap;pointer-events:none}
+.home-dashboard{display:block;padding:clamp(20px,4vw,70px);font:16px/1.5 system-ui;color:var(--text)}
+.home-heading,.home-recent,.home-shortcuts,.studio-quick-actions{display:flex;align-items:center;gap:16px}
+.home-heading,.home-recent{justify-content:space-between}
+.home-heading h1{font:700 clamp(30px,3.4vw,50px)/1.12 system-ui;letter-spacing:-.035em;margin:24px 0 12px}
+.home-heading p{font-size:18px;margin:0}
+.home-kicker,.home-recent small{font-weight:700;font-size:12px;letter-spacing:.07em}
+.home-recent{margin:40px 0 28px;padding:clamp(22px,3vw,46px);border-radius:24px;background:color-mix(in srgb,var(--surface) 87%,#239f88);border:1px solid var(--line)}
+.home-recent h2{font:700 30px/1.2 system-ui;overflow-wrap:anywhere;margin:22px 0 6px}
+.home-recent p{display:flex;gap:14px}.home-open{background:#104c43;color:white;padding:12px 24px}
+.home-preview{width:44%;min-height:180px;position:relative;background:radial-gradient(#a3bebc 1px,transparent 1px) 0 0/17px 17px}
+.home-preview-board,.home-preview-sensor,.home-preview-servo{position:absolute;display:grid;place-content:center;border-radius:7px;color:white;font:bold 12px system-ui}
+.home-preview-board{inset:12% 65% 8% 8%;background:#20282b;border:5px dotted #c99c56}.home-preview-board span{background:#c9b78a;color:#242c2c;padding:12px 3px}
+.home-preview-sensor{inset:12% 5% 49% 50%;background:#20618a;border:4px solid #163f59}.home-preview-servo{inset:65% 8% 9% 65%;background:#304697}
+.home-shortcuts button{flex:1;background:var(--surface);padding:20px;text-align:left;border-radius:14px}.home-shortcuts span{margin-right:12px;color:#238d77}
+.studio-quick-actions{display:none}main[data-route=Architect] .studio-quick-actions{display:flex;flex-wrap:wrap;gap:5px}
+main:not([data-route=Learn]) #homeDashboard{display:none}
+main[data-route=Learn] #workspaceContext,main[data-route=Learn] #instrumentDrawer{display:none}
+@media(min-width:1000px){main[data-route=Learn]{grid-template-columns:228px minmax(0,1fr)!important}main[data-route=Learn]>nav#nav button{justify-content:flex-start;padding-left:16px}main[data-route=Learn]>nav#nav button span{display:inline}main[data-route=Learn] #ideFrame{grid-template-columns:1fr!important}main[data-route=Learn] #inspectorRail{display:none}main[data-route=Learn] #workspaceViews{overflow:auto}main[data-route=Learn] #homeDashboard{min-height:calc(100vh - 140px)}}
+@media(max-width:760px){.home-heading,.home-shortcuts{align-items:stretch;flex-direction:column}.home-preview{display:none}.home-recent{margin:18px 0}.studio-quick-actions{max-width:100%}}
 main{grid-template-columns:68px minmax(0,1fr)!important}
 main[data-nav="expanded"]{grid-template-columns:208px minmax(0,1fr)!important}
 main>nav#nav{padding:18px 9px;align-items:stretch}

@@ -70,6 +70,31 @@ function constructIdeShell(){
  const status=document.createElement('div');status.id='ideStatusbar';status.className='ide-statusbar';status.innerHTML='<span id="ideStatus">Ready</span><span>Components <b id="ideComponentCount">0</b></span><span>Connections <b id="ideConnectionCount">0</b></span><span class="status-spacer"></span><span>Offline-first · source-backed evidence</span>'
  frame.dataset.library='closed';main.dataset.inspector='collapsed';main.dataset.nav='collapsed'
  frame.append(rail,workspace,inspector,drawer,status);main.append(frame)
+ const overview=document.getElementById('Overview')
+ if(overview&&!document.getElementById('homeDashboard')){
+  const home=document.createElement('section');home.id='homeDashboard';home.className='home-dashboard'
+  home.innerHTML='<div class="home-kicker">WORKSPACE <span>/</span> SIGMA</div><div class="home-heading"><div><h1>What will you build?</h1><p>Start with an empty canvas or pick up a recent project.</p></div><button id="homeNewProject" class="primary" type="button">＋ New project</button></div><section class="home-recent"><div class="home-recent-copy"><small>RECENT PROJECT</small><h2 id="homeProjectName">Untitled project</h2><p><span>Circuit Studio</span><b>/</b><span id="homeProjectCount">0 components</span></p><button id="homeOpenProject" class="home-open" type="button">Open project</button></div><div class="home-preview" aria-hidden="true"><i class="home-wire home-wire-red"></i><i class="home-wire home-wire-green"></i><i class="home-wire home-wire-blue"></i><div class="home-preview-board"><span>ESP32-S3</span><small>WROOM</small></div><div class="home-preview-sensor"><span>HC-SR04</span><i></i><i></i></div><div class="home-preview-servo">SG90</div></div></section><div class="home-shortcuts"><button type="button" data-home-route="Architect"><span>✦</span><strong>AI Architect</strong></button><button type="button" data-home-route="Build"><span>✓</span><strong>Hardware Advisor</strong></button><button type="button" data-home-route="Learn"><span>▦</span><strong>Academy</strong></button></div></section>'
+  overview.prepend(home)
+  home.querySelector('#homeNewProject')?.addEventListener('click',()=>document.getElementById('newProject')?.click())
+  home.querySelector('#homeOpenProject')?.addEventListener('click',()=>go('Architect'))
+  home.querySelectorAll('[data-home-route]').forEach(button=>button.addEventListener('click',()=>{
+   const destination=button.dataset.homeRoute
+   if(destination==='Learn'){
+    document.getElementById('academy').scrollIntoView({block:'start'})
+   }else if(destination==='Build'){
+    go('Review')
+    document.getElementById('mentorDock').open=true
+    document.getElementById('prePurchasePanel').open=true
+    document.getElementById('prePurchaseComponents').focus()
+   }else{
+    go('Architect')
+    const panel=document.getElementById('architecturePanel')
+    panel.hidden=false
+    panel.open=true
+    panel.scrollIntoView({block:'start'})
+   }
+  }))
+ }
  const header=document.querySelector('main>header')
  if(header&&!document.getElementById('navigationToggle')){
   const navToggle=document.createElement('button');navToggle.id='navigationToggle';navToggle.type='button';navToggle.className='header-icon';navToggle.setAttribute('aria-label','Expand navigation');navToggle.textContent='☰'
@@ -78,12 +103,21 @@ function constructIdeShell(){
  }
  if(header&&!document.getElementById('projectMenu')){
   const menu=document.createElement('details');menu.id='projectMenu';menu.className='project-menu';const summary=document.createElement('summary');summary.textContent='Project';menu.append(summary)
-  for(const id of ['duplicateProject','importProject','recoverProject','exportBtn','documentationBtn','toggleInspector','panelSize']){
+  for(const id of ['projectSearch','newProject','duplicateProject','importProject','recoverProject','exportBtn','documentationBtn','toggleInspector','panelSize']){
    const node=document.getElementById(id);if(!node)continue
    const wrapper=id==='panelSize'?document.createElement('label'):null
    if(wrapper){wrapper.className='menu-range';wrapper.textContent='Inspector width ';wrapper.append(node);menu.append(wrapper)}else menu.append(node)
   }
   header.append(menu)
+ }
+ if(header&&!document.getElementById('studioQuickActions')){
+  const quick=document.createElement('div');quick.id='studioQuickActions';quick.className='studio-quick-actions'
+  quick.innerHTML='<button id="studioAdd" class="primary" type="button">＋ Add component</button><button id="studioUndo" type="button" aria-label="Undo">↶</button><span class="studio-themes" role="group" aria-label="Theme"><button type="button" data-studio-theme="Soft Ivory">Light</button><button type="button" data-studio-theme="Midnight Black">Dark</button><button type="button" data-studio-theme="Nature Green">Nature</button></span><button type="button" data-studio-route="Simulate">Simulate</button><button type="button" data-studio-route="Code">Code</button><button type="button" data-studio-route="Review">Review</button>'
+  header.append(quick)
+  quick.querySelector('#studioAdd')?.addEventListener('click',()=>document.getElementById('add')?.click())
+  quick.querySelector('#studioUndo')?.addEventListener('click',()=>document.getElementById('undo')?.click())
+  quick.querySelectorAll('[data-studio-route]').forEach(button=>button.addEventListener('click',()=>go(button.dataset.studioRoute)))
+  quick.querySelectorAll('[data-studio-theme]').forEach(button=>button.addEventListener('click',()=>{const dialog=document.getElementById('appearanceDialog'),select=document.getElementById('appearanceTheme');if(dialog&&!dialog.open)dialog.showModal();if(select){select.value=button.dataset.studioTheme;select.dispatchEvent(new Event('change',{bubbles:true}))}dialog?.close()}))
  }
  document.getElementById('workspaceCanvasFocus')?.addEventListener('click',()=>document.getElementById('map')?.scrollIntoView({block:'center'}))
  document.getElementById('workspaceDrawerToggle')?.addEventListener('click',()=>{const panel=document.getElementById('simulationPanel');if(panel){if(drawer.hidden){drawer.__restoreInstrument?.();return}panel.open=!panel.open}})
@@ -91,6 +125,20 @@ function constructIdeShell(){
  document.getElementById('library')?.addEventListener('toggle',event=>{frame.dataset.library=event.target.open?'open':'closed'})
 }
 constructIdeShell()
+window.addEventListener('load', () => {
+ const toolbar = document.getElementById('tools')
+ if (!toolbar) return
+ const more = document.createElement('details')
+ more.className = 'canvas-more'
+ const summary = document.createElement('summary')
+ summary.textContent = 'Edit tools'
+ more.append(summary)
+ for (const id of ['snapToggle','duplicatePart','multiSelectToggle','lockPart','alignLeft','alignTop','distributeX','distributeY','highlightNet','clearNetHighlight','zoomSelection','resetView']) {
+  const button = document.getElementById(id)
+  if (button) more.append(button)
+ }
+ toolbar.append(more)
+})
 function initializeFloatingInstrument(){
  const drawer=document.getElementById('instrumentDrawer'),panel=document.getElementById('simulationPanel'),summary=panel?.querySelector('summary')
  if(!drawer||!panel||!summary||document.getElementById('instrumentPanelControls'))return
@@ -917,7 +965,7 @@ function go(k){
  if(main)main.dataset.route=k
  if(main)main.dataset.inspector=['Learn','Review'].includes(k)||Boolean(d.loads?.[idx])?'open':'collapsed'
  if($('architect'))$('architect').hidden=!['Architect','Build'].includes(k)
- if($('architecturePanel')){$('architecturePanel').hidden=k!=='Architect';$('architecturePanel').open=k==='Architect'}
+ if($('architecturePanel')){$('architecturePanel').hidden=true;$('architecturePanel').open=false}
  if($('system'))$('system').hidden=!['Architect','Review'].includes(k)
  if($('library'))$('library').hidden=['Code','Review'].includes(k)
  if($('library'))$('library').open=false
@@ -1282,6 +1330,10 @@ function refreshWorkspace(){
  const controllerLabel=d.board||'No controller placed'
  const main=document.querySelector('main'),empty=!d.loads.length&&!((d.wires||[]).length)
  if(main)main.dataset.emptyCircuit=empty?'true':'false'
+ const header=document.querySelector('main>header')
+ if(header){header.dataset.projectName=project.name||'Untitled project';header.dataset.savedLabel=$('status')?.textContent||'Saved locally'}
+ if($('homeProjectName'))$('homeProjectName').textContent=project.name||'Untitled project'
+ if($('homeProjectCount'))$('homeProjectCount').textContent=d.loads.length+' component'+(d.loads.length===1?'':'s')
  $('breadcrumb').textContent=d.name+' / '+controllerLabel+(d.board?' · '+(d.boardEvidence?'Provisional map':d.board===evBoard?'J1 subset':'Verified registry map'):' · passive circuit ready')
  if(d.boardEvidence){
  const b=document.createElement('button');b.textContent='Controller evidence'

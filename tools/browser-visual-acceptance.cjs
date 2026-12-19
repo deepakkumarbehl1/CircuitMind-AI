@@ -5,6 +5,7 @@ async function main(){
  const handler=createServer('').listeners('request')[0]
  const out=path.join(__dirname,'..','.review','visual');fs.mkdirSync(out,{recursive:true})
  const results=[]
+ let recording, capture, pending = Promise.resolve()
  async function open(viewport){
   const page=await browser.newPage({viewport});
   const responses=[]
@@ -20,9 +21,35 @@ async function main(){
  async function shot(page,name){await page.screenshot({path:path.join(out,name+'.png'),fullPage:false})}
  try{
   const desktop=await open({width:1366,height:768}),page=desktop.page
+  if(process.env.CIRCUITMIND_RECORD){
+   recording=await browser.newPage()
+   await recording.goto('about:blank')
+   await recording.evaluate(()=>{
+    const canvas=document.createElement('canvas')
+    canvas.width=1366;canvas.height=768
+    const stream=canvas.captureStream(12), recorder=new MediaRecorder(stream,{mimeType:'video/webm;codecs=vp8'})
+    const chunks=[]
+    recorder.ondataavailable=e=>chunks.push(e.data)
+    window.drawFrame=async data=>{
+     const img=new Image();img.src='data:image/jpeg;base64,'+data
+     await img.decode();canvas.getContext('2d').drawImage(img,0,0,1366,768)
+    }
+    window.finish=()=>new Promise(resolve=>{
+     recorder.onstop=async()=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result.split(',')[1]);reader.readAsDataURL(new Blob(chunks,{type:'video/webm'}))}
+     recorder.stop()
+    })
+    recorder.start()
+   })
+   let busy=false
+   capture=setInterval(()=>{
+    if(busy)return
+    busy=true
+    pending=page.screenshot({type:'jpeg',quality:72}).then(bytes=>recording.evaluate(data=>window.drawFrame(data),bytes.toString('base64'))).finally(()=>{busy=false})
+   },120)
+  }
   await page.evaluate(()=>{localStorage.clear();sessionStorage.clear()});await page.reload({waitUntil:'domcontentloaded'});await page.waitForFunction(()=>document.documentElement.dataset.startup==='ready')
   await shot(page,'visual-home');
-  await page.getByRole('button',{name:'Architect'}).click();await page.waitForTimeout(120)
+  await page.getByRole('button',{name:'Architect',exact:true}).click();await page.waitForTimeout(120)
   const base=await page.evaluate(()=>({nav:document.querySelector('main>nav')?.getBoundingClientRect().width,canvas:document.querySelector('#map')?.getBoundingClientRect(),drawer:document.querySelector('#componentRail')?.getBoundingClientRect(),inspector:document.querySelector('#inspectorRail')?.getBoundingClientRect(),empty:document.querySelector('main')?.dataset.emptyCircuit,library:document.querySelector('#ideFrame')?.dataset.library,overflow:document.documentElement.scrollWidth>innerWidth}))
   await shot(page,'visual-empty-studio');results.push({state:'empty-studio',...base})
   await page.getByRole('button',{name:'Components'}).click();await page.waitForTimeout(350)
@@ -34,15 +61,20 @@ async function main(){
   await shot(page,'visual-populated-studio');results.push({state:'populated-studio',...populated})
   const firstPart=page.locator('#map [data-part]').first();if(await firstPart.count())await firstPart.click();await page.waitForTimeout(80);await shot(page,'visual-selected-controller')
   await page.locator('button[aria-label="Review"]').click();await page.waitForTimeout(100);await shot(page,'visual-engineering-review')
-  await page.getByRole('button',{name:'Architect'}).click();await page.waitForTimeout(100);await page.getByRole('button',{name:'Tools'}).click();await page.waitForTimeout(80);await shot(page,'visual-instrument-expanded');await page.getByRole('button',{name:'Minimize instruments'}).click();await page.waitForTimeout(80);await shot(page,'visual-instrument-minimized')
+  await page.getByRole('button',{name:'Architect',exact:true}).click();await page.waitForTimeout(100);await page.getByRole('button',{name:'Tools'}).click();await page.waitForTimeout(80);await shot(page,'visual-instrument-expanded');await page.getByRole('button',{name:'Minimize instruments'}).click();await page.waitForTimeout(80);await shot(page,'visual-instrument-minimized')
   for(const [label,name] of [['Soft Ivory','visual-light'],['Midnight Black','visual-dark'],['Nature Green','visual-nature']]){await page.getByRole('button',{name:'Appearance'}).click();await page.locator('#appearanceTheme').selectOption({label});await page.locator('#appearanceDialog button[value=cancel]').click();await page.waitForTimeout(50);await shot(page,name)}
   const viewportChecks=await page.evaluate(()=>({canvas:document.querySelector('#map')?.getBoundingClientRect(),bodyWidth:document.body.scrollWidth,viewport:innerWidth,header:document.querySelector('main>header')?.getBoundingClientRect(),nav:document.querySelector('main>nav')?.getBoundingClientRect()}));results.push({state:'desktop-layout',...viewportChecks})
+  if(recording){
+   clearInterval(capture);await pending
+   fs.writeFileSync(path.join(out,'studio-demo.webm'),Buffer.from(await recording.evaluate(()=>window.finish()),'base64'))
+   await recording.close()
+  }
   await page.close()
-  const compactDesktop=await open({width:1280,height:720});await compactDesktop.page.getByRole('button',{name:'Architect'}).click();await compactDesktop.page.waitForTimeout(100);await shot(compactDesktop.page,'visual-1280x720');results.push({state:'compact-desktop',...(await compactDesktop.page.evaluate(()=>({width:innerWidth,height:innerHeight,overflow:document.documentElement.scrollWidth>innerWidth,canvas:document.querySelector('#map')?.getBoundingClientRect()})))});await compactDesktop.page.close()
-  const tablet=await open({width:1024,height:768});await tablet.page.getByRole('button',{name:'Architect'}).click();await tablet.page.waitForTimeout(100);await shot(tablet.page,'visual-tablet');results.push({state:'tablet',...(await tablet.page.evaluate(()=>({width:innerWidth,overflow:document.documentElement.scrollWidth>innerWidth,canvas:document.querySelector('#map')?.getBoundingClientRect()}))) });await tablet.page.close()
-  const mobile=await open({width:390,height:844});await mobile.page.getByRole('button',{name:'Architect'}).click();await mobile.page.waitForTimeout(100);await shot(mobile.page,'visual-mobile');results.push({state:'mobile',...(await mobile.page.evaluate(()=>({width:innerWidth,overflow:document.documentElement.scrollWidth>innerWidth,canvas:document.querySelector('#map')?.getBoundingClientRect()}))) });await mobile.page.close()
+  const compactDesktop=await open({width:1280,height:720});await compactDesktop.page.getByRole('button',{name:'Architect',exact:true}).click();await compactDesktop.page.waitForTimeout(100);await shot(compactDesktop.page,'visual-1280x720');results.push({state:'compact-desktop',...(await compactDesktop.page.evaluate(()=>({width:innerWidth,height:innerHeight,overflow:document.documentElement.scrollWidth>innerWidth,canvas:document.querySelector('#map')?.getBoundingClientRect()})))});await compactDesktop.page.close()
+  const tablet=await open({width:1024,height:768});await tablet.page.getByRole('button',{name:'Architect',exact:true}).click();await tablet.page.waitForTimeout(100);await shot(tablet.page,'visual-tablet');results.push({state:'tablet',...(await tablet.page.evaluate(()=>({width:innerWidth,overflow:document.documentElement.scrollWidth>innerWidth,canvas:document.querySelector('#map')?.getBoundingClientRect()}))) });await tablet.page.close()
+  const mobile=await open({width:390,height:844});await mobile.page.getByRole('button',{name:'Architect',exact:true}).click();await mobile.page.waitForTimeout(100);await shot(mobile.page,'visual-mobile');results.push({state:'mobile',...(await mobile.page.evaluate(()=>({width:innerWidth,overflow:document.documentElement.scrollWidth>innerWidth,canvas:document.querySelector('#map')?.getBoundingClientRect()}))) });await mobile.page.close()
   const bad=desktop.responses.filter(r=>r.status>=400&&!['/session','/health'].includes(r.url));if(bad.length)throw Error('HTTP asset failures: '+JSON.stringify(bad.slice(0,10)))
   console.log(JSON.stringify({screenshots:out,results},null,2))
- }finally{await browser.close()}
+ }finally{clearInterval(capture);await browser.close()}
 }
 main().catch(error=>{console.error(error.stack||error);process.exitCode=1})
