@@ -24,6 +24,18 @@ main[data-inspector="collapsed"] #ideFrame{grid-template-columns:minmax(0,1fr)!i
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001ms!important;transition-duration:.001ms!important;scroll-behavior:auto!important}}
 
 /* Release visual rectification: Studio is canvas-first by default. */
+.review-intro{display:none}
+main[data-route=Review] .review-intro{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:clamp(16px,3vw,42px)}
+.review-intro small{font-size:11px;font-weight:750;letter-spacing:.06em}
+.review-intro h1{font:750 clamp(24px,3vw,40px)/1.12 system-ui;letter-spacing:-.035em;margin:12px 0 6px}
+.review-intro p{margin:0;color:var(--muted);overflow-wrap:anywhere}
+main[data-route=Review] #workspaceContext,main[data-route=Review] #homeDashboard{display:none}
+main[data-route=Review] #instrumentDrawer{visibility:hidden}
+@media(min-width:1051px){
+ main[data-route=Review]{grid-template-columns:208px minmax(0,1fr)!important}
+ main[data-route=Review]>nav#nav button{justify-content:flex-start;padding-inline:12px}
+ main[data-route=Review]>nav#nav button span{display:inline}
+}
 .studio-selection{display:none}
 main[data-route=Architect] .studio-selection:not([hidden]){display:block;padding:18px;margin:0 0 12px;border-radius:17px;box-shadow:0 5px 0 #8291a21a}
 .studio-selection header,.studio-selection>div{display:flex;align-items:center;justify-content:space-between;gap:10px}

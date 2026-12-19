@@ -45,6 +45,11 @@ function constructIdeShell(){
  const drawer=document.createElement('section');drawer.id='instrumentDrawer';drawer.className='instrument-drawer'
  const context=document.createElement('div');context.id='workspaceContext';context.className='workspace-context';context.innerHTML='<div><strong id="workspaceMode">Interactive workspace</strong><small id="workspaceModeHint">Shared project state</small></div><div class="context-actions"><button id="workspaceComponentsToggle" type="button">Components</button><button id="workspaceCanvasFocus" type="button">Focus canvas</button><button id="workspaceDrawerToggle" type="button">Tools</button></div>'
  const viewHost=document.createElement('div');viewHost.id='workspaceViews';viewHost.className='workspace-views'
+ const reviewIntro=document.createElement('section')
+ reviewIntro.id='reviewIntro'
+ reviewIntro.className='review-intro'
+ reviewIntro.innerHTML='<div><small>ENGINEERING REVIEW</small><h1>Review your circuit</h1><p id="reviewProjectName"></p></div><button type="button" class="primary" data-go="Architect">Back to Studio</button>'
+ workspace.append(reviewIntro)
  workspace.append(context,viewHost)
  const move=(id,target)=>{const node=document.getElementById(id);if(node)target.append(node)}
  move('circuits',rail);move('library',rail);move('mentorDock',inspector);move('scanProject',inspector);move('system',inspector);move('architecturePanel',workspace)
@@ -1353,6 +1358,7 @@ function refreshWorkspace(){
  const header=document.querySelector('main>header')
  if(header){header.dataset.projectName=project.name||'Untitled project';header.dataset.savedLabel=$('status')?.textContent||'Saved locally'}
  if($('homeProjectName'))$('homeProjectName').textContent=project.name||'Untitled project'
+ if($('reviewProjectName'))$('reviewProjectName').textContent=(project.name||'Untitled project')+' / '+d.name
  if($('homeProjectCount'))$('homeProjectCount').textContent=d.loads.length+' component'+(d.loads.length===1?'':'s')
  $('breadcrumb').textContent=d.name+' / '+controllerLabel+(d.board?' · '+(d.boardEvidence?'Provisional map':d.board===evBoard?'J1 subset':'Verified registry map'):' · passive circuit ready')
  if(d.boardEvidence){
