@@ -72,9 +72,9 @@ library records.
 
 ## Portable source artifact
 
-`git archive --format=zip --output=CircuitMind-AI-ui-transformation-5d60429.zip
+`git archive --format=zip --output=CircuitMind-AI-ui-transformation-b2c5a13.zip
 HEAD` produced the clean source package from this checkpoint. The archive is
-107,046,777 bytes and contains 17,037 tracked entries, including `package.json`,
+107,048,333 bytes and contains 17,038 tracked entries, including `package.json`,
 `package-lock.json`, `server.js`, source-backed assets, tests and development
 records. It contains no `.git` directory, `.review` captures or `node_modules`.
 The archive is a source distribution: run `npm ci` and `npm start` on the target
