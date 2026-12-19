@@ -66,6 +66,29 @@ function constructIdeShell(){
  selectedCard.querySelector('#studioSelectedRemove').onclick=()=>document.getElementById('remove').click()
  selectedCard.querySelector('#studioSelectedReview').onclick=()=>go('Review')
  const simulationPanel=document.getElementById('simulationPanel')
+ if(simulationPanel){
+  const summary=simulationPanel.querySelector('summary')
+  const instrument=document.getElementById('instrumentKind')
+  const readings=document.getElementById('simulationReadings')
+  const mode=document.getElementById('multimeterMode')
+  const title=document.createElement('span')
+  const display=document.createElement('div')
+  display.className='instrument-display'
+  display.innerHTML='<small>Simulation</small><output aria-live="polite">—</output>'
+  summary.replaceChildren(title)
+  summary.after(display)
+  const update=()=>{
+   const kind=instrument.value
+   title.textContent=kind==='multimeter'?'Multimeter':instrument.selectedOptions[0]?.textContent||'Virtual instruments'
+   display.querySelector('small').textContent=kind==='multimeter'?'Simulation / '+mode.selectedOptions[0]?.textContent:'Simulation'
+   let reading
+   try{const data=JSON.parse(readings.textContent);reading=data.measurement||data}catch{}
+   display.querySelector('output').textContent=reading?.ok&&Number.isFinite(reading.value)?Number(reading.value.toPrecision(5))+' '+(reading.unit||''):'—'
+  }
+  for(const control of [instrument,mode])control.addEventListener('change',()=>{readings.replaceChildren();update()})
+  new MutationObserver(update).observe(readings,{childList:true,subtree:true,characterData:true})
+  update()
+ }
  if(simulationPanel&&!document.getElementById('instrumentPanelControls')){
   const summary=simulationPanel.querySelector('summary'),controls=document.createElement('span');controls.id='instrumentPanelControls';controls.className='instrument-panel-controls';controls.innerHTML='<button type="button" data-instrument-action="minimize" aria-label="Minimize instruments">−</button><button type="button" data-instrument-action="close" aria-label="Close instruments">×</button>'
   summary?.append(' ',controls)

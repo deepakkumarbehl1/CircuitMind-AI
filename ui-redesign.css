@@ -24,6 +24,9 @@ main[data-inspector="collapsed"] #ideFrame{grid-template-columns:minmax(0,1fr)!i
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001ms!important;transition-duration:.001ms!important;scroll-behavior:auto!important}}
 
 /* Release visual rectification: Studio is canvas-first by default. */
+.instrument-display{display:grid;gap:8px;padding:14px;margin:8px 0 12px;border-radius:11px;color:#ebf8f5;background:#142e30}
+.instrument-display small{color:#a2d8cf;font-size:11px;text-transform:uppercase;letter-spacing:.06em}
+.instrument-display output{font:700 27px/1.3 ui-monospace,monospace;text-align:center}
 .review-intro{display:none}
 main[data-route=Review] .review-intro{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:clamp(16px,3vw,42px)}
 .review-intro small{font-size:11px;font-weight:750;letter-spacing:.06em}
