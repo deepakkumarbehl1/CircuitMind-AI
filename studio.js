@@ -82,7 +82,19 @@ function setupDialogFocusManagement(){
  })
 }
 window.addEventListener('load',()=>setTimeout(setupDialogFocusManagement,0))
-if(!window.CircuitMindAcademy){const script=document.createElement('script');script.src='academy.js';document.head.append(script)}
+// Academy is intentionally optional at startup, but a late script load must
+// still hydrate the visible Learn panel. Without the callback a slow local
+// disk or a busy browser could leave the panel in its pre-load state until the
+// user changed workspaces and came back.
+if(!window.CircuitMindAcademy){
+ const script=document.createElement('script');script.src='academy.js'
+ script.addEventListener('load',()=>{if(typeof renderAcademy==='function')renderAcademy()},{once:true})
+ script.addEventListener('error',()=>{
+  const feedback=document.getElementById('lessonFeedback')
+  if(feedback)feedback.textContent='Engineering Academy is unavailable for this session. Studio remains usable.'
+ },{once:true})
+ document.head.append(script)
+}
 if(!window.CircuitMindMentorUI){const script=document.createElement('script');script.src='mentor-ui.js';document.head.append(script)}
 if(!window.CircuitMindHardwareAdvisor){const script=document.createElement('script');script.src='hardware-advisor.js';document.head.append(script)}
 if(!window.CircuitMindSimulation){const script=document.createElement('script');script.src='simulation.js';document.head.append(script)}

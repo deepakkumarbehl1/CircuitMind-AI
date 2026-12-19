@@ -29,3 +29,9 @@ test('Studio passes live engine snapshots into Academy evaluation',()=>{
  assert.match(studio,/createHardwareAdvisor/)
  assert.match(studio,/academy\.evaluate\(lesson\.id,d,\{audit,mentor,advisor\}\)/)
 })
+
+test('lazy Academy loading hydrates Learn after a late script response',()=>{
+ const studio=fs.readFileSync('studio.js','utf8')
+ assert.match(studio,/script\.addEventListener\('load',\(\)=>\{if\(typeof renderAcademy==='function'\)renderAcademy\(\)\}/)
+ assert.match(studio,/Engineering Academy is unavailable for this session/)
+})

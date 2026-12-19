@@ -4,6 +4,15 @@ The comprehensive P2/P3 execution checklist is maintained in
 [`P2_P3_PHASED_CHECKLIST.md`](P2_P3_PHASED_CHECKLIST.md). Its unchecked items
 remain active work; this record is updated at each meaningful checkpoint.
 
+## Academy lazy-load reliability checkpoint (2026-12-19)
+
+`academy.js` remains a tracked source file and is still loaded on demand to
+protect startup time. The loader now re-renders the Learn panel when the late
+script response arrives and reports a bounded session-local message if the
+optional resource fails. `academy-integration.test.js` covers both paths; the
+handler-routed Academy/Universe browser journey continues to report six lesson
+cards, persistence, zero page errors and zero failed requests.
+
 ## Performance acceptance checkpoint (2026-12-19)
 
 The performance sub-goal is complete with measured before/after evidence rather
