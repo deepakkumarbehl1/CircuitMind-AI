@@ -77,6 +77,13 @@ function constructIdeShell(){
   display.innerHTML='<small>Simulation</small><output aria-live="polite">—</output>'
   summary.replaceChildren(title)
   summary.after(display)
+  const diagnostics=document.createElement('details')
+  diagnostics.className='instrument-diagnostics'
+  const diagnosticsLabel=document.createElement('summary')
+  diagnosticsLabel.textContent='Numerical output'
+  diagnostics.append(diagnosticsLabel)
+  readings.before(diagnostics)
+  diagnostics.append(readings)
   const update=()=>{
    const kind=instrument.value
    title.textContent=kind==='multimeter'?'Multimeter':instrument.selectedOptions[0]?.textContent||'Virtual instruments'
