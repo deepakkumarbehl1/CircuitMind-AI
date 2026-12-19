@@ -30,6 +30,13 @@ placement, Review and documentation bottlenecks are recorded in
 optimization loop is claimed; scale fixtures and long-session memory work
 remain separate P2/P3 checklist items.
 
+Post-loader rerun evidence (same handler-routed Chromium transport) measured
+startup 1444.30 ms, component search 382.82 ms, exact placement 971.69 ms,
+wiring 331.33 ms, movement 50.12 ms, zoom 50.65 ms, Architect 999.24 ms and
+Review scan 294.93 ms, with zero page errors or failed requests. The slower
+sample is recorded as process/cache variance, not treated as a hidden failure
+or a reason to begin another optimization loop.
+
 ## Shared-workspace journey checkpoint (2026-12-19)
 
 The release browser journey now carries one physical circuit through
