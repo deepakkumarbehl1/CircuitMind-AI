@@ -166,3 +166,44 @@ picker by `copy` without changing the underlying project index, cleared the
 filter, imported a bounded JSON fixture and recovered a local snapshot as an
 independent copy. This closes project-search acceptance while leaving
 cross-device synchronization out of scope.
+
+## Unified evidence reconciliation (checkpoint 789cba5)
+
+This canonical pack incorporates the preliminary consolidation from `789cba5`. The temporary `UNIFIED_EVIDENCE_PACK.md` filename is intentionally retired; Git history preserves that preliminary version and all detailed supporting records remain in place.
+
+### Provenance boundary
+
+The final consolidation was prepared on isolated branch `codex/unified-evidence-pack` in worktree `C:\Users\darsh\Downloads\atelier-study-nov-30-2026-8-25-03-pm\CircuitMind-AI\.worktrees\unified-evidence-pack`, based on `8229b79717db0ee27f5f401fc29142ca9edb9451`. The uploaded integration branch is `codex/p2p3-integration`; the active UI branch is `codex/ui-transformation` and was not modified. The base contains 323 reachable commits.
+
+### Two-thread contribution reconciliation
+
+The first Codex development thread is evidenced by the integrated application, Studio/canvas, Architect, Academy/Circuit Universe, Mentor, Virtual Lab, firmware, P2/P3, browser, performance, portability and GitHub-backup records already linked above and in `EVIDENCE_INDEX.md`.
+
+The second engineering thread is evidenced by the following unique checkpoint lineage, recorded once to prevent double-counting:
+
+| Checkpoint | Full commit | Contribution |
+|---|---|---|
+| `d0beb29` | `d0beb29dd89a8d5ca09a3c96476b27fad1576d01` | Source-backed electrical profiles and engineering integration handoff; originating branch `codex/engineering-corrections`. |
+| `2aa9647` | `2aa96474972d2c068ff07b8d6b47a6aef8b48452` | Proactive pre-purchase hardware analysis. |
+| `f5d33d1` | `f5d33d1ad1a3a9680b54db8fb995ff705e935bc3` | Engineering handoff and pre-purchase advisor integration. |
+| `1ff0d3f` | `1ff0d3f68eb215c1331c8e65ce14766eb5d15685` | Unified Smart Hardware Warning coordinator. |
+| `46ed198` | `46ed1982409256aaeb0435c7d67bf110285b94c4` | Warning coverage and lifecycle audit; originating branch `codex/smart-hardware-warning`. |
+| `b94a299` | `b94a299968b814209769628e7d09804900d7b62d` | Portability and distribution audit. |
+| `90f3cc3` | `90f3cc3f866570a4048f5d300f91d4b42210ac45` | Smart Hardware Warning integration into Studio. |
+| `bc34eff` | `bc34eff1e965bee32452e07dde0b74288e703e9b` | Final warning integration portability audit. |
+| `c7771fc` | `c7771fc6e54e032bfc38499c79f682e40023be93` | Architect workspace and consolidation manifest. |
+| `8229b79` | `8229b79717db0ee27f5f401fc29142ca9edb9451` | Consolidation verification evidence and uploaded integration baseline. |
+
+Additional relevant checkpoints are preserved in Git and indexed by the central evidence index, including `d2b7bd3` (Virtual Lab), `be9b744` (datasheet intelligence), `bf8b493` (firmware compiler acceptance), `76376ab` (external firmware acceptance), `736a563` (measured performance), `a1c9d68` (crossing junction editing), `6375227` (project duplication/import/recovery) and `0155986` (Academy/Circuit Universe). These are references to existing records, not duplicate contribution counts.
+
+### Authenticity and unavailable metadata
+
+Available session records, original prompt records, human contribution records, model-usage notes, Git checkpoints, acceptance reports, browser screenshots, firmware reports, security/licensing audits and blockers are indexed in `EVIDENCE_INDEX.md`. The repository does not contain raw platform transcript exports, exact parallel session identifiers, account information, hidden model/reasoning configuration, or complete per-message token and duration telemetry. These fields remain unavailable and are not reconstructed. The current conversation remains an additional prompt/response source where the raw transcript is not exportable.
+
+### Reconciliation of adjacent project records
+
+`AGENTS.md` already contains the Competition Evidence Preservation Protocol and needs no change. `README.md`, `MODEL_USAGE.md`, `HUMAN_CONTRIBUTIONS.md` and `DEVELOPMENT_TIMELINE.md` were reviewed as supporting records; no genuine correction is required for this evidence-only reconciliation. Manual toolchain installation, corrected Arduino data-directory selection, browser/dependency setup and owner-supplied external compilation results remain attributed to the human contribution record. Account-usage limits, competition eligibility rules, final submission-form requirements and any platform-specific quota requirements remain unverified unless explicitly recorded by the competition organizer.
+
+### Pending evidence
+
+The active UI transformation and any subsequent rectification/acceptance work remain explicitly pending. This pack does not convert handler-routed browser evidence into direct localhost acceptance, does not claim physical hardware verification from compilation, and does not claim final licensing clearance or competition eligibility.

@@ -4,7 +4,7 @@ This is the central additive index for the final Evidence Pack. Detailed records
 
 ## Current repository and records
 
-| Unified master pack | [`UNIFIED_EVIDENCE_PACK.md`](UNIFIED_EVIDENCE_PACK.md) | New isolated consolidation from checkpoint `8229b79`; links original records without overwriting them |
+| Canonical master pack | [`CODEX_EVIDENCE_PACK.md`](CODEX_EVIDENCE_PACK.md) | Authoritative consolidated pack; reconciliation from preliminary checkpoint `789cba5` is included here |
 
 | Evidence | Location | State |
 |---|---|---|
