@@ -1,5 +1,30 @@
 # Active Goal
 
+## Controlled P2/P3 engineering integration checkpoint (2026-12-19)
+
+The engineering handoff from `codex/engineering-corrections` was integrated
+into the isolated `codex/p2p3-integration` worktree from main checkpoint
+`3980550`. Handoff commits `0493c89`, `dead283`, `beeda50`, `3a7d5e7`,
+`0dfda35`, `d0beb29` and `2aa9647` were cherry-picked cleanly. Main and the
+engineering worktree remain unchanged. The compact pre-purchase Smart Hardware
+Advisor form is integrated into the existing Mentor dock through stable
+`analyzePurchase()` interfaces; exact registry candidates and source-backed
+profiles are used when available and unknowns remain explicit.
+
+Integrated evidence: `node --test` 316/316; acceptance validator 37 valid
+gates and 41 focused checks; startup, release, IDE, registry, touch,
+Academy/Universe and pre-purchase browser journeys passed through the
+server-handler transport with zero page errors/failed requests. Registry audit:
+10,126 source definitions, 8,732 unique variants, 8,125 unique physical
+artworks, 10,126 valid graphics/terminal/placement records, 1,394 preserved
+duplicates and 3 exact source-backed electrical profiles. Performance evidence
+is recorded in `P2_P3_INTEGRATION_REPORT.md` and
+`browser-performance-acceptance.json`.
+
+This branch is verified but not promoted to `main`; promotion requires explicit
+user authorization. Direct localhost sockets, live external retrieval, OCR,
+hardware and external toolchain limitations remain in `EXTERNAL_BLOCKERS.md`.
+
 The comprehensive P2/P3 execution checklist is maintained in
 [`P2_P3_PHASED_CHECKLIST.md`](P2_P3_PHASED_CHECKLIST.md). Its unchecked items
 remain active work; this record is updated at each meaningful checkpoint.

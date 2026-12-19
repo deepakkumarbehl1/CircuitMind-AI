@@ -1,0 +1,19 @@
+{
+  "transport": "server-handler",
+  "viewport": {
+    "width": 1366,
+    "height": 768
+  },
+  "report": {
+    "mode": "pre-purchase",
+    "components": 3,
+    "findings": 3,
+    "requirements": 1,
+    "gaps": 2,
+    "unknowns": 0
+  },
+  "prePurchaseVisible": true,
+  "mentorShoppingVisible": true,
+  "pageErrors": [],
+  "failedRequests": []
+}

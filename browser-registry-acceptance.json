@@ -45,10 +45,10 @@
     },
     {
       "bucket": "Adafruit Fritzing · minimal",
-      "name": "12978-alligator_clip_cable_half-yellow",
-      "id": "physical:12978-alligator_clip",
-      "source": "Fritzing core",
-      "terminals": 2
+      "name": "Alligator Clip",
+      "id": "physical:clipSideBlack_97a7e8",
+      "source": "Adafruit Fritzing Library",
+      "terminals": 1
     },
     {
       "bucket": "Adafruit Fritzing · medium",
@@ -71,7 +71,7 @@
   },
   "placed": 8,
   "visible": 9,
-  "terminals": 135,
+  "terminals": 134,
   "wired": true,
   "rotation": 90,
   "undoRedo": true,

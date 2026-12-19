@@ -1149,7 +1149,7 @@ function refreshWorkspace(){
  renderArchitecture(circuits)
  updateMentorContext()
 }
- function updateMentorContext(){window.CircuitMindMentorUI?.updateMentorContext({project:{name:project.name,active:project.current},circuit:d,workspace:'CircuitMind',brief:[project.name,d.name,d.board].filter(Boolean).join(' '),audit:currentAudit(),registry:window.CircuitMindPhysicalLibrary,simulation:simulationSession?.getState?.().result||null})}
+ function updateMentorContext(){window.CircuitMindMentorUI?.updateMentorContext({project:{name:project.name,active:project.current},circuit:d,workspace:'CircuitMind',brief:[project.name,d.name,d.board].filter(Boolean).join(' '),audit:currentAudit(),registry:window.CircuitMindPhysicalLibrary,profiles:window.CircuitMindElectricalProfiles,simulation:simulationSession?.getState?.().result||null})}
  window.addEventListener('mentor:ready',updateMentorContext)
 function renderArchitecture(circuits){const host=$('architectureMap');if(!host)return;host.replaceChildren();circuits.forEach((c,i)=>{const node=document.createElement('button');node.className='architecture-node';node.innerHTML='<strong>'+c.name+'</strong><small>'+c.loads.length+' loads · '+c.ports.length+' ports</small>';node.onclick=()=>{selectCircuit(i);go('Architect')};host.append(node)});if(!project.links.length){const note=document.createElement('small');note.className='architecture-link';note.textContent='No subsystem links yet. Add one below to create a shared architecture relationship.';host.append(note)}else project.links.forEach(link=>{const line=document.createElement('div');line.className='architecture-link';line.textContent=circuits[link.from].name+' TX '+link.tx+' → '+circuits[link.to].name+' RX '+link.rx;host.append(line)})}
 

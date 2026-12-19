@@ -1,20 +1,25 @@
 # P2/P3 Coordinated Integration Checklist
 
-This checklist records the handoff boundary between the active `main` checkout
-and the separate component/electrical/firmware worktrees. It does not merge or
-modify those worktrees.
+This checklist records the controlled P2/P3 integration in an isolated
+worktree. The `main` checkout and engineering worktree remain untouched.
 
-## Active main checkpoint
+## Integrated checkpoint
 
 - [x] `main` remains the intended runtime repository and `npm start` serves its
-  `server.js`.
+  `server.js`; this branch is `codex/p2p3-integration` in
+  `CircuitMind-AI/.worktrees/p2p3-integration`.
 - [x] Performance checkpoint `548cbdc`, canvas checkpoint `1019e0f`, Advisor
   checkpoint `bc82aee` and accessibility checkpoint `3664a3a` are ancestors of
   the current branch.
 - [x] Firmware acceptance checkpoint `76376ab` remains in history.
 - [x] Academy (`academy.js`), Mentor, Architect, Circuit Studio and release
   evidence remain in the active tree.
-- [x] No parallel worktree changes were staged by this goal.
+- [x] Engineering handoff `codex/engineering-corrections` at `2aa9647` was
+  reviewed and cherry-picked in order (`0493c89`, `dead283`, `beeda50`,
+  `3a7d5e7`, `0dfda35`, `d0beb29`, `2aa9647`) with no conflicts. Main and the
+  engineering worktree were not changed.
+- [x] The compact Smart Hardware Advisor/pre-purchase form is integrated into
+  the existing Mentor dock; it does not create a second workspace.
 
 ## Shared contracts to verify before any future merge
 
@@ -38,24 +43,22 @@ node tools/browser-ide-acceptance.cjs
 node tools/browser-release-acceptance.cjs
 ```
 
-Current local evidence: 302 regression tests, 36 unique acceptance gates, IDE,
-release, Academy, offline, touch and explicit-crossing browser journeys with
-zero page errors/failed requests. Direct
+Current integrated evidence: 316 regression tests, 37 unique acceptance gates,
+IDE, release, Academy, registry, pre-purchase, offline and touch browser
+journeys with zero page errors/failed requests. The registry audit reports
+10,126 source definitions, 8,732 unique variants, 8,125 unique artworks and
+3 exact source-backed electrical profiles; these counts are intentionally
+separate. Direct
 localhost socket acceptance remains in `EXTERNAL_BLOCKERS.md` and must be run
 only in an environment with loopback browser access.
 
-## Deferred merge gate
+## Promotion gate
 
-- [ ] Obtain the parallel worktree checkpoint and author from its owning
-  session.
-- [ ] Review its diff for changes to `registry.js`, `electrical-*`,
-  `power-tree.js`, `firmware.js`, `simulation.js`, `index.html`, `studio.js`
-  and security-sensitive server code.
-- [ ] Resolve shared-schema and serializer conflicts without replacing the
-  current generic renderer, Mentor contracts or firmware acceptance.
-- [ ] Run the evidence commands above plus the owning worktree's focused tests.
-- [ ] Append the source checkpoint, merged commit, tests and unresolved
-  limitations to `CODEX_EVIDENCE_PACK.md` before claiming integration.
+- [x] Review the source diff and run the integrated regression, gate and
+  browser journeys; no shared-schema or serializer conflict occurred.
+- [x] Record source checkpoints, integrated evidence and limitations in
+  `P2_P3_INTEGRATION_REPORT.md` and the competition session index.
+- [ ] Promote this branch into `main` only after explicit user authorization.
 
-Until the external checkpoint and review are available, this boundary remains
-pending rather than inferred from conversation history.
+This branch is verified for controlled integration. Promotion is deliberately
+not inferred from the passing tests or performed automatically.

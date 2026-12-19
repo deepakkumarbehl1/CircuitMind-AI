@@ -115,9 +115,12 @@
     "duplicateUndo": true,
     "groupNudge": true,
     "alignment": true,
+    "distribution": true,
     "locked": true,
     "lockedPositionPreserved": true,
-    "snapPersistence": true
+    "snapPersistence": true,
+    "pointerSnap": true,
+    "netHighlight": true
   },
   "placement": {
     "before": 1,
@@ -135,7 +138,7 @@
   "visibleParts": 9,
   "reopenedVisible": true,
   "terminals": 84,
-  "wires": 1,
+  "wires": 2,
   "persistedLoads": 7,
   "rotation": 90,
   "zoomPan": true,
