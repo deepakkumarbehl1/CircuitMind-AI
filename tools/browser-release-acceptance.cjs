@@ -48,6 +48,28 @@ async function main() {
       await page.goto('http://127.0.0.1:4178/', { waitUntil: 'domcontentloaded', timeout: 30000 })
       await page.waitForFunction(() => document.documentElement.dataset.startup === 'ready')
       if (viewport.width === 1920) {
+        const legacyRoutes = await page.evaluate(async () => {
+          const check = async (hash, title) => {
+            location.hash = hash
+            await new Promise(resolve => setTimeout(resolve, 0))
+            return { title: document.getElementById('title')?.textContent || '', hash: location.hash }
+          }
+          return {
+            studio: await check('#studio', 'Architect'),
+            firmware: await check('#firmware', 'Code'),
+            overview: await check('#overview', 'Learn'),
+            power: await check('#power', 'Build')
+          }
+        })
+        assert.match(legacyRoutes.studio.title, /Architect/)
+        assert.equal(legacyRoutes.studio.hash, '#architect')
+        assert.match(legacyRoutes.firmware.title, /Code/)
+        assert.equal(legacyRoutes.firmware.hash, '#code')
+        assert.match(legacyRoutes.overview.title, /Learn/)
+        assert.equal(legacyRoutes.overview.hash, '#learn')
+        assert.match(legacyRoutes.power.title, /Build/)
+        assert.equal(legacyRoutes.power.hash, '#build')
+        evidence.legacyRoutes = { passed: true, checked: ['#studio', '#firmware', '#overview', '#power'] }
         const dirtyGuard = await page.evaluate(() => {
           const project = window.CircuitMindStudio?.getProject?.(), original = project?.name
           if (!project || !original) return { supported: false }

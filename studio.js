@@ -703,10 +703,19 @@ const icon=k=>'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" strok
 icons.Firmware='M8 6L2 12L8 18M16 6L22 12L16 18M14 3L10 21'
 const workspaceRoutes={Learn:'Overview',Architect:'Studio',Build:'Studio',Simulate:'Studio',Code:'Firmware',Review:'Overview'}
 const pages=Object.keys(workspaceRoutes)
+const legacyRoutes={Overview:'Learn',Studio:'Architect',Firmware:'Code',Power:'Build',Tutor:'Learn',
+ dashboard:'Learn',home:'Learn',main:'Learn',academy:'Learn',circuit:'Architect','circuit-studio':'Architect',
+ electrical:'Review',simulator:'Simulate','firmware-studio':'Code'}
+const routeKey=value=>{
+ const raw=decodeURIComponent(String(value||'')).trim().replace(/^#+/,'').replace(/^\/+|\/+$/g,'').split(/[?#]/)[0]
+ const match=pages.find(page=>page.toLowerCase()===raw.toLowerCase())
+ if(match)return match
+ const old=Object.keys(legacyRoutes).find(key=>key.toLowerCase()===raw.toLowerCase())
+ return old?legacyRoutes[old]:'Learn'
+}
 $('nav').innerHTML='<strong>⌘</strong>'+pages.map(k=>'<button aria-label="'+k+'" data-go="'+k+'">'+icon(k)+'<span>'+k+'</span></button>').join('')
 function go(k){
- const legacy={Overview:'Learn',Studio:'Architect',Firmware:'Code',Power:'Build',Tutor:'Learn'}
- if(!pages.includes(k))k=legacy[k]||'Learn'
+ k=routeKey(k)
  const route=workspaceRoutes[k]
  for(const page of ['Overview','Studio','Firmware','Power','Tutor'])$(page).hidden=page!==route
  for(const btn of $('nav').querySelectorAll('button'))btn.classList.toggle('active',btn.dataset.go===k)
@@ -732,7 +741,9 @@ function go(k){
  if(k==='Learn')setTimeout(renderAcademy,0)
  document.title='CircuitMind AI · '+k
  window.scrollTo(0,0)
+ if(location.hash.toLowerCase()!=='#'+k.toLowerCase())history.replaceState(null,'','#'+k.toLowerCase())
 }
+window.addEventListener('hashchange',()=>go(location.hash))
 function renderAcademy(){const academy=window.CircuitMindAcademy,pick=$('lessonPick');if(!academy||!pick)return;if(!pick.options.length)pick.replaceChildren(...academy.lessons.map(l=>new Option(l.title,l.id)));const lesson=academy.lessons.find(l=>l.id===pick.value)||academy.lessons[0];pick.value=lesson.id;$('lessonBody').innerHTML='<small>'+lesson.domain+' · Requirements</small><p>'+lesson.requirements.join(' · ')+'</p>';$('lessonHint').onclick=()=>{$('lessonFeedback').textContent='Hint: '+lesson.hints[Math.min(lesson.hints.length-1,Number($('lessonFeedback').dataset.hint||0))];$('lessonFeedback').dataset.hint=String(Number($('lessonFeedback').dataset.hint||0)+1)};$('lessonEvaluate').onclick=()=>{let audit={};try{audit=currentAudit()}catch(error){audit={issues:[['Unknown','CircuitGuard audit unavailable: '+error.message]]}}let mentor=null;try{mentor=window.CircuitMindMentor?.buildMentorResponse?.({prompt:'Engineering Academy '+lesson.title,circuit:d,registry:window.CircuitMindPhysicalLibrary,audit})||null}catch{}let advisor=null;try{const factory=window.CircuitMindHardwareAdvisor?.createHardwareAdvisor;if(typeof factory==='function'){const instance=factory({inspectElectricalSafety:window.inspectElectricalSafety,analyzePowerTree:window.analyzePowerTree,resolveDependencies:window.resolveDependencies,registry:window.CircuitMindPhysicalLibrary,profiles:window.CircuitMindElectricalProfiles});advisor=instance?.analyze?.({circuit:d,profiles:window.CircuitMindElectricalProfiles})||null}}catch{}const result=academy.evaluate(lesson.id,d,{audit,mentor,advisor});$('lessonFeedback').textContent=result.message};pick.onchange=()=>{delete $('lessonFeedback').dataset.hint;renderAcademy()}}
 document.addEventListener('click',e=>{const target=e.target.closest('[data-go]');if(target)go(target.dataset.go)})
 const fmt=n=>Number.isFinite(n)?String(+n.toFixed(2)):'?'

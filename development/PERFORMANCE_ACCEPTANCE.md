@@ -8,22 +8,22 @@ application DOM or CircuitGuard result is mocked.
 
 | Interaction | Baseline (before this goal) | Current run | Notes |
 |---|---:|---:|---|
-| Startup ready | 2019.26 ms | 1321.19 ms | Lazy physical/supplier loading improves the checkpoint result; startup varies with Chromium process/cache state. |
-| Keyboard: dashboard search | 44.53 ms | 43.18 ms | Ordinary text input remains responsive. |
-| Keyboard: component search | 832.74 ms | 231.39 ms | Live result rendering is substantially reduced; first physical search includes bounded debounce/render work. |
-| HC-SR04 component search | 144.47 ms | 186.05 ms | Indexed matching remains bounded as the registry grows. |
-| Exact-variant placement | 529.47 ms | 612.72 ms | Collision-aware placement, SVG redraw and deterministic reassessment remain the largest ordinary canvas cost. |
-| Physical wiring | 333.71 ms | 344.25 ms | Actual Chromium click-to-connect on documented terminals; screen-coordinate fallback handles missing SVG targets. |
-| Canvas movement | — | 49.94 ms | Pointer movement remains below the 100 ms interaction budget. |
-| Workspace switch: Learn | — | 175.60 ms | Shared shell route. |
-| Workspace switch: Architect | 230.23 ms | 566.35 ms | First switch includes one-time lazy physical-registry normalization. |
-| Workspace switch: Build | — | 84.69 ms | Shared power/build route. |
-| Workspace switch: Simulate | 100.31 ms | 88.55 ms | Nonessential laboratory code remains responsive. |
-| Workspace switch: Code | — | 109.91 ms | Firmware workspace route. |
-| Workspace switch: Review | 129.61 ms | 117.95 ms | Deterministic audit remains synchronous for correctness. |
-| Canvas zoom | 46.64 ms | 50.15 ms | Stable under the 100 ms interaction budget. |
-| Review scan | 129.61 ms | 130.87 ms | Current run is close to the prior baseline; long tasks remain observable. |
-| Documentation open | 93.52 ms | 89.69 ms | Report generation remains evidence-backed. |
+| Startup ready | 2019.26 ms | 702.10 ms | Lazy physical/supplier loading and warm handler state improve the latest run; startup remains process/cache sensitive. |
+| Keyboard: dashboard search | 44.53 ms | 38.70 ms | Ordinary text input remains responsive. |
+| Keyboard: component search | 832.74 ms | 228.08 ms | Live result rendering is substantially reduced; first physical search includes bounded debounce/render work. |
+| HC-SR04 component search | 144.47 ms | 186.03 ms | Indexed matching remains bounded as the registry grows. |
+| Exact-variant placement | 529.47 ms | 382.06 ms | Collision-aware placement, SVG redraw and deterministic reassessment remain the largest ordinary canvas cost. |
+| Physical wiring | 333.71 ms | 157.41 ms | Actual Chromium click-to-connect on documented terminals; screen-coordinate fallback handles missing SVG targets. |
+| Canvas movement | — | 48.98 ms | Pointer movement remains below the 100 ms interaction budget. |
+| Workspace switch: Learn | — | 134.94 ms | Shared shell route. |
+| Workspace switch: Architect | 230.23 ms | 376.63 ms | First switch includes one-time lazy physical-registry normalization. |
+| Workspace switch: Build | — | 57.46 ms | Shared power/build route. |
+| Workspace switch: Simulate | 100.31 ms | 50.53 ms | Nonessential laboratory code remains responsive. |
+| Workspace switch: Code | — | 115.17 ms | Firmware workspace route. |
+| Workspace switch: Review | 129.61 ms | 55.42 ms | Deterministic audit remains synchronous for correctness. |
+| Canvas zoom | 46.64 ms | 51.45 ms | Stable under the 100 ms interaction budget. |
+| Review scan | 129.61 ms | 98.02 ms | Current run is below the 100 ms interaction budget; long tasks remain observable. |
+| Documentation open | 93.52 ms | 120.36 ms | Report generation remains evidence-backed; this run exceeded the aspirational budget. |
 
 The baseline was run against checkpoint `76376ab` in an isolated read-only
 worktree; the current run was executed from the working repository. Both use
