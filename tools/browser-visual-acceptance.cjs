@@ -76,6 +76,7 @@ async function main(){
   await page.locator('#studioSelectedCard').waitFor({state:'hidden'})
   await page.locator('button[aria-label="Review"]').click();await page.waitForTimeout(100);await shot(page,'visual-engineering-review')
   results.push({state:'review-layout',...(await page.evaluate(()=>({advancedParent:document.querySelector('#electricalInspector')?.parentElement?.id,advancedOpen:document.querySelector('#reviewAdvanced')?.open,findingsVisible:!!document.querySelector('#reviewFindings:not([hidden]) #findings'),scanVisible:!!document.querySelector('#reviewFindings #scanProject')})))})
+  if(!(await page.locator('#reviewHero').isVisible())||!(await page.locator('#reviewCircuitGraphic svg [data-part]').count()))throw Error('Review does not show the actual placed circuit')
   await page.locator('#reviewAdvanced>summary').click();
   if(!(await page.locator('#electricalInspector').isVisible()))throw Error('Electrical intelligence disclosure did not open');
   await page.locator('#reviewExtras>summary').click();

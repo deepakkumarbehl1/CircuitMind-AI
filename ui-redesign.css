@@ -39,6 +39,14 @@ main[data-route=Review] .review-intro{display:flex;align-items:center;justify-co
 .review-findings:not([hidden]){padding:0 clamp(16px,3vw,42px) 32px}
 .review-findings>aside.card{width:100%;margin:0;padding:clamp(16px,2vw,26px);border-radius:20px;background:var(--surface);box-shadow:0 5px 0 #8291a21a}
 .review-findings #findings{display:grid;gap:10px;margin:14px 0}
+.review-hero:not([hidden]){display:grid;grid-template-columns:minmax(0,1.1fr) minmax(240px,.9fr);gap:20px;align-items:center;min-height:260px;padding:22px;margin:0 0 20px;border:1px solid var(--line);border-radius:18px;background:color-mix(in srgb,var(--surface) 92%,var(--accent));box-shadow:0 5px 0 #8291a21a}
+.review-circuit-graphic{height:220px;min-width:0;overflow:hidden;border-radius:13px;background:radial-gradient(color-mix(in srgb,var(--line) 72%,transparent) 1px,transparent 1px) 0 0/18px 18px}
+.review-circuit-graphic svg{max-width:100%;max-height:100%;object-fit:contain}
+.review-hero-copy small{font-size:10px;font-weight:800;letter-spacing:.08em;color:var(--accent)}
+.review-hero-copy h2{font:750 clamp(18px,2vw,25px)/1.15 system-ui;margin:11px 0;color:var(--text)}
+.review-hero-copy p{color:var(--muted);font-size:13px;line-height:1.5}
+.review-hero-copy button{margin-top:12px;padding:10px 15px;border-radius:9px;background:#124e43;color:white;border:0}
+@media(max-width:760px){.review-hero:not([hidden]){grid-template-columns:1fr}.review-circuit-graphic{height:180px}}
 .review-findings .issue{padding:12px 14px;border-radius:10px;overflow-wrap:anywhere}
 main[data-route=Review] #workspaceViews{overflow:auto;box-shadow:none;border:0;background:transparent}
 main[data-route=Review] #workspaceContext,main[data-route=Review] #homeDashboard{display:none}
@@ -154,6 +162,12 @@ main[data-route="Architect"] .inspector-rail #findings,
 main[data-route="Architect"] .inspector-rail #missingBom,
 main[data-route="Architect"] .inspector-rail>[data-go="Tutor"]{display:none!important}
 main[data-route="Architect"] .inspector-rail #warningPanel{max-height:180px;overflow:auto}
+main[data-route=Architect] .inspector-rail>aside.card>#reviewChanges,
+main[data-route=Architect] .inspector-rail>aside.card>#reviewAdvanced,
+main[data-route=Architect] .inspector-rail>aside.card>details:not(#warningPanel),
+main[data-route=Architect] .inspector-rail>aside.card>[data-go=Tutor],
+main[data-route=Architect] .inspector-rail>aside.card>#reviewNote{display:none!important}
+main[data-route=Architect] .inspector-rail>aside.card{padding:15px;margin:0;border-radius:16px;box-shadow:0 5px 0 #8291a21a}
 main[data-empty-circuit="true"] .workspace-views #map::before{content:'Start with a component';position:absolute;inset:38% auto auto 50%;transform:translate(-50%,-50%);padding:10px 14px;border:1px dashed var(--line-strong);border-radius:999px;color:var(--muted);background:color-mix(in srgb,var(--surface) 86%,transparent);font-size:12px;pointer-events:none}
 body[data-canvas-pattern="dots"] #map{background-image:radial-gradient(color-mix(in srgb,var(--grid-color) 48%,transparent) var(--grid-thickness,1px),transparent var(--grid-thickness,1px));background-size:var(--grid-size,24px) var(--grid-size,24px)}
 body[data-theme="Soft Ivory"] .issue,body[data-theme="Nature Green"] .issue{background:color-mix(in srgb,var(--surface-2) 92%,var(--danger));color:var(--text)}

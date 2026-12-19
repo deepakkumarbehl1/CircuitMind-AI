@@ -52,6 +52,13 @@ function constructIdeShell(){
  reviewFindings.className='review-findings'
  reviewFindings.hidden=true
  viewHost.append(reviewFindings)
+ const reviewHero=document.createElement('section')
+ reviewHero.id='reviewHero'
+ reviewHero.className='review-hero'
+ reviewHero.hidden=true
+ reviewHero.innerHTML='<div id="reviewCircuitGraphic" class="review-circuit-graphic" aria-label="Current physical circuit"></div><div class="review-hero-copy"><small>LIVE CIRCUIT REVIEW</small><h2 id="reviewHeroTitle">Inspect your circuit</h2><p id="reviewHeroDescription"></p><button type="button" id="reviewInspectFindings">Inspect findings</button></div>'
+ reviewFindings.append(reviewHero)
+ reviewHero.querySelector('#reviewInspectFindings').onclick=()=>document.getElementById('findings')?.scrollIntoView({block:'start',behavior:'smooth'})
  const academyView=document.createElement('section')
  academyView.id='Academy'
  academyView.className='academy-view'
@@ -155,6 +162,7 @@ function constructIdeShell(){
  const status=document.createElement('div');status.id='ideStatusbar';status.className='ide-statusbar';status.innerHTML='<span id="ideStatus">Ready</span><span>Components <b id="ideComponentCount">0</b></span><span>Connections <b id="ideConnectionCount">0</b></span><span class="status-spacer"></span><span>Offline-first · source-backed evidence</span>'
  frame.dataset.library='closed';main.dataset.inspector='collapsed';main.dataset.nav='collapsed'
  frame.append(rail,workspace,inspector,drawer,status);main.append(frame)
+ if(findingsCard)new MutationObserver(()=>{if(main.dataset.route==='Review')requestAnimationFrame(renderReviewHero)}).observe(findingsCard,{subtree:true,childList:true,characterData:true})
  const overview=document.getElementById('Overview')
  if(overview&&!document.getElementById('homeDashboard')){
   const home=document.createElement('section');home.id='homeDashboard';home.className='home-dashboard'
@@ -1065,7 +1073,7 @@ function go(k){
  if(findingsPanel){
   const inReview=k==='Review'
   $('reviewFindings').hidden=!inReview
-  if(inReview)$('reviewFindings').prepend(findingsPanel)
+  if(inReview)$('reviewFindings').insertBefore(findingsPanel,$('reviewExtras'))
   else if(findingsPanel.parentElement!==$('inspectorRail'))$('inspectorRail').insertBefore(findingsPanel,$('sheets'))
   if(inReview)$('Overview').hidden=true
  }
@@ -1088,12 +1096,31 @@ function go(k){
  if(k==='Firmware'||k==='Code'){openEditor();$('title').textContent='Code · Firmware Studio'}
  if(k==='Simulate'){$('simulationPanel')?.setAttribute('open','');$('instrumentDrawer')?.__restoreInstrument?.()}
  if(k==='Review')$('reviewIntro').querySelector('h1')?.setAttribute('tabindex','-1')
+ if(k==='Review')setTimeout(renderReviewHero,0)
  if(k==='Academy')setTimeout(renderAcademy,0)
  document.title='CircuitMind AI · '+k
  window.scrollTo(0,0)
  if(location.hash.toLowerCase()!=='#'+k.toLowerCase())history.replaceState(null,'','#'+k.toLowerCase())
 }
 window.addEventListener('hashchange',()=>go(location.hash))
+function renderReviewHero(){
+ const hero=$('reviewHero'),graphic=$('reviewCircuitGraphic'),source=$('map')?.querySelector('svg')
+ if(!hero||!graphic)return
+ const partCount=$('map')?.querySelectorAll('[data-part]')?.length||0
+ hero.hidden=partCount===0||!source
+ if(hero.hidden){graphic.replaceChildren();return}
+ const copy=source.cloneNode(true)
+ copy.removeAttribute('id')
+ copy.setAttribute('aria-hidden','true')
+ copy.style.pointerEvents='none'
+ copy.style.width='100%'
+ copy.style.height='100%'
+ copy.style.display='block'
+ graphic.replaceChildren(copy)
+ const findingCount=parseInt($('num')?.textContent||'',10)
+ $('reviewHeroTitle').textContent=Number.isFinite(findingCount)&&findingCount>0?(findingCount===1?'One finding to review':findingCount+' findings to review'):'Inspect the physical circuit'
+ $('reviewHeroDescription').textContent=Number.isFinite(findingCount)&&findingCount>0?'CircuitGuard found items that need inspection. Select a finding below to see its evidence and recommended action.':'Review the actual placed components and documented terminals before connecting hardware.'
+}
 function renderAcademy(){const academy=window.CircuitMindAcademy,pick=$('lessonPick');if(!academy||!pick)return;if(!pick.options.length)pick.replaceChildren(...academy.lessons.map(l=>new Option(l.title,l.id)));const lesson=academy.lessons.find(l=>l.id===pick.value)||academy.lessons[0];pick.value=lesson.id;$('lessonBody').innerHTML='<small>'+lesson.domain+' · Requirements</small><p>'+lesson.requirements.join(' · ')+'</p>';$('lessonHint').onclick=()=>{$('lessonFeedback').textContent='Hint: '+lesson.hints[Math.min(lesson.hints.length-1,Number($('lessonFeedback').dataset.hint||0))];$('lessonFeedback').dataset.hint=String(Number($('lessonFeedback').dataset.hint||0)+1)};$('lessonEvaluate').onclick=()=>{let audit={};try{audit=currentAudit()}catch(error){audit={issues:[['Unknown','CircuitGuard audit unavailable: '+error.message]]}}let mentor=null;try{mentor=window.CircuitMindMentor?.buildMentorResponse?.({prompt:'Engineering Academy '+lesson.title,circuit:d,registry:window.CircuitMindPhysicalLibrary,audit})||null}catch{}let advisor=null;try{const factory=window.CircuitMindHardwareAdvisor?.createHardwareAdvisor;if(typeof factory==='function'){const instance=factory({inspectElectricalSafety:window.inspectElectricalSafety,analyzePowerTree:window.analyzePowerTree,resolveDependencies:window.resolveDependencies,registry:window.CircuitMindPhysicalLibrary,profiles:window.CircuitMindElectricalProfiles});advisor=instance?.analyze?.({circuit:d,profiles:window.CircuitMindElectricalProfiles})||null}}catch{}const result=academy.evaluate(lesson.id,d,{audit,mentor,advisor});$('lessonFeedback').textContent=result.message};pick.onchange=()=>{delete $('lessonFeedback').dataset.hint;renderAcademy()}}
 document.addEventListener('click',e=>{const target=e.target.closest('[data-go]');if(target)go(target.dataset.go)})
 const fmt=n=>Number.isFinite(n)?String(+n.toFixed(2)):'?'
