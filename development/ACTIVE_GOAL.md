@@ -45,6 +45,10 @@ removed without blocking Studio, while Academy still hydrates Learn after a
 late successful response. Focused integration/startup/server checks pass and
 the full regression suite is 302/302; handler-routed Academy acceptance still
 reports six cards, persistence and zero page errors or failed requests.
+The production startup smoke also passed all eight scenarios, including
+optional-resource unavailable/timeout degradation, malformed workspace
+recovery, legacy migration, saved electrical evidence and divider correction
+undo.
 
 ## Shared-workspace journey checkpoint (2026-12-19)
 
