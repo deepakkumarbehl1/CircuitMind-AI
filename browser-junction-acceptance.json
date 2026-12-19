@@ -1,0 +1,16 @@
+{
+  "transport": "server-handler",
+  "parts": 4,
+  "wires": 2,
+  "junctionMarkers": 1,
+  "markerBoxes": [
+    {
+      "x": 655.3515625,
+      "y": 262.8377380371094,
+      "w": 8.5552978515625,
+      "h": 8.5552978515625
+    }
+  ],
+  "pageErrors": [],
+  "failedRequests": []
+}

@@ -123,6 +123,16 @@ mapping was removed without touching the user-owned file; tracked hash-backed
 XL6009 artwork remains available. Evidence is in
 `RELEASE_SNAPSHOT_ACCEPTANCE.md` and gate `APP-RELEASE-SNAPSHOT-LOCAL`.
 
+## Junction-marker checkpoint (2026-12-19)
+
+The generic wiring acceptance now creates two wires on one documented physical
+terminal and observes the shared-net marker in the actual canvas: four rendered
+parts, two wires, one 8.56×8.56 px junction marker and zero page errors. The
+result is recorded in `JUNCTION_ACCEPTANCE.md` and gate `APP-JUNCTION-LOCAL`.
+Wire crossings remain explicitly non-connected; multi-component touch movement
+and crossing-editing controls remain partial rather than being inferred from
+this marker test.
+
 ## Net highlighting acceptance checkpoint (2026-12-19)
 
 The generic canvas now supports explicit net focus through the Highlight net
