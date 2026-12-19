@@ -67,3 +67,19 @@ test('paginated search reports one cached result set and invalidates after regis
  assert.equal(second.items[0].variant,'Fixture page board v1')
  assert.equal(library.count('fixture'),1)
 })
+
+test('bulk registration validates once, deduplicates variants and invalid batches atomically',()=>{
+ const context={window:{addEventListener(){}},document:{getElementById(){return null}},coreLibrary:[],adafruitLibrary:[],kicadPackageLibrary:[],importedLibrary:[]}
+ vm.createContext(context);vm.runInContext(fs.readFileSync('catalog.js','utf8'),context)
+ const library=context.window.CircuitMindPhysicalLibrary,base={source:'https://fixture.invalid/batch',sourceName:'Fixture',license:'CC BY-SA 3.0',asset:'/assets/components/batch.svg',pads:[{id:'1',label:'VCC',x:1,y:1}]}
+ const result=library.registerMany([{...base,id:'fixture:batch-a',name:'Batch A',variant:'Batch A v1'},{...base,id:'fixture:batch-b',name:'Batch B',variant:'Batch B v1'},{...base,id:'fixture:batch-a-duplicate',name:'Batch A duplicate',variant:'Batch A v1'}])
+ assert.equal(result[0].added,true)
+ assert.equal(result[1].added,true)
+ assert.equal(result[2].added,false)
+ assert.equal(result[2].duplicate,true)
+ assert.equal(library.search('Batch').length,2)
+ const before=library.stats.searchIndexedDefinitions
+ assert.throws(()=>library.registerMany([{...base,id:'fixture:batch-c',name:'Batch C',variant:'Batch C v1'},{...base,id:'bad id',name:'Broken',variant:'Broken v1'}]))
+ assert.equal(library.stats.searchIndexedDefinitions,before)
+ assert.equal(library.search('Batch C').length,0)
+})

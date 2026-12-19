@@ -37,6 +37,18 @@ clear → import → recovery through the production DOM.
 The same run now submits malformed JSON and confirms the project count and
 active workspace remain unchanged after the rejection.
 
+## Registry and large-circuit scale checkpoint (2026-12-19)
+
+The isolated scale acceptance run now exercises the generic registry and Studio
+at controlled sizes instead of treating the normal 3,182-record run as proof of
+large-circuit behavior. `registerMany` validates a batch and rebuilds the search
+index once. Handler-routed Chromium indexed 10,000 and 25,000 isolated fixture
+rows, found exact variants and broad resistor searches, and rendered 25, 50 and
+100 physical loads through the generic renderer. A bounded 20-cycle route/search
+session recorded residual DOM counts, precise-memory-info support and a 9.36 MB
+reported heap delta with zero page errors or failed requests. Results and limits
+are in `SCALE_ACCEPTANCE.md` and gate `APP-SCALE-PERFORMANCE-LOCAL`.
+
 ## Canvas editing acceptance checkpoint (2026-12-19)
 
 The shared IDE journey now verifies shift-click multi-selection, independent

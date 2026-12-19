@@ -104,17 +104,30 @@
  const counts={}
  const refreshCounts=()=>Object.assign(counts,{sourceDefinitions:rows.length,importedDefinitions:profiles.length,rejectedDefinitions:profiles.filter(p=>!validTerminals(p)).length,searchIndexedDefinitions:searchProfiles.length,searchablePhysicalDefinitions:searchProfiles.filter(validTerminals).length,validPhysicalGraphics:searchProfiles.filter(validGraphics).length,validTerminalMappings:searchProfiles.filter(validTerminals).length,placementEligibleDefinitions:searchProfiles.filter(p=>validTerminals(p)&&validGraphics(p)).length,electricallyDocumentedDefinitions:0,uniqueComponentVariants:searchProfiles.length,uniquePhysicalArtwork:new Set(profiles.map(p=>p.asset).filter(Boolean)).size})
  refreshCounts()
- const register=raw=>{
+ const normalizeRegistration=raw=>{
   if(!raw||typeof raw!=='object')throw Error('Invalid discovered component')
   const p={...raw,id:String(raw.id||''),name:String(raw.name||''),variant:String(raw.variant||raw.name||''),aliases:Array.isArray(raw.aliases)?raw.aliases:[],pads:Array.isArray(raw.pads)?raw.pads:[]}
   if(!/^[-\w:.]{2,180}$/.test(p.id)||p.name.length<2||p.variant.length<2||!validTerminals(p))throw Error('Discovered component needs exact identity and terminals')
   if(!p.source||!p.license||!p.asset||(!/^https:\/\//i.test(p.source)&&!/^\/assets\//.test(p.asset)))throw Error('Discovered component needs source, license and artwork')
-  const existing=searchProfiles.find(x=>x.variant===p.variant)
-  if(existing)return {profile:existing,added:false}
-  profiles.push(p);rows.push(p);searchProfiles.push(p);rebuildSearchIndex();refreshCounts()
-  return {profile:p,added:true}
+  return p
  }
+ // Discovery/import pipelines may deliver batches. Validate the complete batch
+ // before changing the registry, then rebuild the indexed search text once.
+ // This preserves the single-record API while keeping resumable bulk imports
+ // bounded and deterministic at library scale.
+ const registerMany=raws=>{
+  if(!Array.isArray(raws))throw Error('Discovered component batch must be an array')
+  const normalized=raws.map(normalizeRegistration),existingByVariant=new Map(searchProfiles.map(p=>[p.variant,p])),accepted=[],results=[]
+  for(const p of normalized){
+   const existing=existingByVariant.get(p.variant)
+   if(existing){results.push({profile:existing,added:false,duplicate:true});continue}
+   existingByVariant.set(p.variant,p);accepted.push(p);results.push({profile:p,added:true,duplicate:false})
+  }
+  if(accepted.length){profiles.push(...accepted);rows.push(...accepted);searchProfiles.push(...accepted);rebuildSearchIndex();refreshCounts()}
+  return results
+ }
+ const register=raw=>registerMany([raw])[0]
  window.CircuitMindCoreLibrary=rows
- window.CircuitMindPhysicalLibrary={rows,profiles,search,page,count:(query,options={})=>page(query,options).total,get:id=>profiles.find(p=>p.id===id)||null,toPart:profile,register,validate:{terminals:validTerminals,graphics:validGraphics},sources:[...new Map(profiles.map(p=>[p.sourceName,{name:p.sourceName,url:p.source,license:p.license}])).values()],stats:counts}
+ window.CircuitMindPhysicalLibrary={rows,profiles,search,page,count:(query,options={})=>page(query,options).total,get:id=>profiles.find(p=>p.id===id)||null,toPart:profile,register,registerMany,validate:{terminals:validTerminals,graphics:validGraphics},sources:[...new Map(profiles.map(p=>[p.sourceName,{name:p.sourceName,url:p.source,license:p.license}])).values()],stats:counts}
  window.CircuitMindLibraryStats=counts
 })()

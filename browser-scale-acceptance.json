@@ -1,0 +1,78 @@
+{
+  "transport": "server-handler",
+  "registry": [
+    {
+      "target": 10000,
+      "before": 3182,
+      "added": 6818,
+      "duplicates": 0,
+      "after": 10000,
+      "searchMs": 13.8,
+      "broadSearchMs": 16.9,
+      "exactHit": true,
+      "importMs": 196.3,
+      "base": {
+        "id": "physical:a50bb2108a84edc7191d",
+        "pads": 1,
+        "art": "/assets/parts/b26daf7b4014966b84267952edaf65da5264b277c8953099e5495c682782f6d8.png"
+      }
+    },
+    {
+      "target": 25000,
+      "before": 3182,
+      "added": 21818,
+      "duplicates": 0,
+      "after": 25000,
+      "searchMs": 26.1,
+      "broadSearchMs": 42.4,
+      "exactHit": true,
+      "importMs": 438.8,
+      "base": {
+        "id": "physical:a50bb2108a84edc7191d",
+        "pads": 1,
+        "art": "/assets/parts/b26daf7b4014966b84267952edaf65da5264b277c8953099e5495c682782f6d8.png"
+      }
+    }
+  ],
+  "placed": [
+    {
+      "count": 25,
+      "importMs": 116.9,
+      "serializedBytes": 32612,
+      "renderedParts": 26,
+      "errors": 0
+    },
+    {
+      "count": 50,
+      "importMs": 147.9,
+      "serializedBytes": 65104,
+      "renderedParts": 51,
+      "errors": 0
+    },
+    {
+      "count": 100,
+      "importMs": 213.4,
+      "serializedBytes": 130106,
+      "renderedParts": 101,
+      "errors": 0
+    }
+  ],
+  "longSession": {
+    "cycles": 20,
+    "elapsedMs": 789.9,
+    "before": {
+      "used": 47378862,
+      "total": 77194578
+    },
+    "after": {
+      "used": 56733964,
+      "total": 92863860
+    },
+    "heapDelta": 9355102,
+    "maxHeap": 80106319,
+    "residualParts": 1,
+    "residualCards": 1
+  },
+  "pageErrors": [],
+  "failedRequests": []
+}
