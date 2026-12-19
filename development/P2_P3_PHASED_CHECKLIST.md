@@ -11,8 +11,8 @@ Started`.
 - [x] `Implemented` Lazy registry/supplier loading, paginated search and audit reuse.
 - [x] `Verified` Startup, keyboard, search, placement, wiring, zoom and all six workspace timings are recorded in `PERFORMANCE_ACCEPTANCE.md`; the lazy XL6009 search/place path is verified after reload.
 - [x] `Accepted with measured limitations` First Architect normalization and exact placement remain above the aspirational 100 ms budget in the current machine run; long tasks and variance are recorded, and this performance sub-goal is not being extended into repetitive optimization loops.
-- [ ] `Not Started` Controlled 10k/25k registry and 25/50/100 placed-component scale fixtures.
-- [ ] `Not Started` Memory-retention and long-session measurements.
+- [x] `Verified` Controlled 10k/25k registry and 25/50/100 placed-component scale fixtures run through the generic catalog and Studio renderer; isolated fixture evidence is recorded in `SCALE_ACCEPTANCE.md`.
+- [x] `Verified` Bounded 20-cycle route/search session records Chromium heap support, reported heap delta, residual part/card counts, elapsed time and zero page errors; a multi-hour soak remains outside this local gate.
 
 ## Phase 2 — Professional canvas editing
 
