@@ -13,6 +13,20 @@ const values = value => value == null ? [] : (Array.isArray(value) ? value : [va
 const text = value => String(value ?? '').trim()
 const first = (...values) => values.find(value => value !== undefined && value !== null)
 
+function normalizeReferences(value, field = 'component') {
+  return values(value).map(item => {
+    if (item && typeof item === 'object') {
+      if (field === 'terminal') {
+        const component = text(first(item.component, item.instance, item.owner))
+        const pin = text(first(item.pin, item.pad, item.id, item.label))
+        return component && pin ? `${component} · ${pin}` : component || pin
+      }
+      return text(first(item[field], item.name, item.id, item.value))
+    }
+    return text(item)
+  }).filter(Boolean)
+}
+
 function severity(value) {
   const normalized = text(value).toLowerCase()
   if (normalized === 'critical') return 'CRITICAL'
@@ -24,12 +38,15 @@ function severity(value) {
 
 function stableParts(item = {}) {
   const affected = item.affected && typeof item.affected === 'object' && !Array.isArray(item.affected) ? item.affected : {}
+  const affectedList = Array.isArray(item.affected) ? item.affected : []
+  const componentRefs = affectedList.filter(value => !value || typeof value !== 'object' || (!('pin' in value) && !('pad' in value)))
+  const terminalRefs = affectedList.filter(value => value && typeof value === 'object' && ('pin' in value || 'pad' in value))
   return {
     rule: text(first(item.rule, item.kind, 'UNCLASSIFIED')),
-    components: values(first(affected.components, item.components, item.component)).map(text).sort(),
-    terminals: values(first(affected.terminals, item.terminals)).map(text).sort(),
-    nets: values(first(affected.nets, item.nets)).map(text).sort(),
-    powerDomains: values(first(affected.powerDomains, item.powerDomains)).map(text).sort()
+    components: normalizeReferences(first(affected.components, item.components, item.component, componentRefs), 'component').sort(),
+    terminals: normalizeReferences(first(affected.terminals, item.terminals, terminalRefs), 'terminal').sort(),
+    nets: normalizeReferences(first(affected.nets, item.nets), 'net').sort(),
+    powerDomains: normalizeReferences(first(affected.powerDomains, item.powerDomains), 'powerDomain').sort()
   }
 }
 

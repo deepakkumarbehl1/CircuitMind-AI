@@ -51,7 +51,7 @@ function renderPurchaseReport(report){
 function analyzePurchaseFromForm(){
  const context=mentorSnapshot||{},advisor=advisorFor(context),status=document.getElementById('prePurchaseStatus')
  if(!advisor||advisor.error||typeof advisor.analyzePurchase!=='function'){if(status)status.textContent='Pre-purchase analysis is unavailable. Existing Mentor guidance remains active.';return null}
- try{const report=advisor.analyzePurchase(purchaseInputFromForm(context));lastPurchaseReport=report;mentorSnapshot={...mentorSnapshot,prePurchaseReport:report};renderPurchaseReport(report);renderMentor();return report}catch(error){if(status)status.textContent='Pre-purchase analysis could not run safely: '+error.message;return null}
+ try{const input=purchaseInputFromForm(context),report=advisor.analyzePurchase(input);lastPurchaseReport=report;mentorSnapshot={...mentorSnapshot,prePurchaseReport:report};renderPurchaseReport(report);renderMentor();window.dispatchEvent(new CustomEvent('circuitmind:pre-purchase',{detail:{input,report}}));return report}catch(error){if(status)status.textContent='Pre-purchase analysis could not run safely: '+error.message;return null}
 }
 function setupPurchaseForm(){
  const form=document.getElementById('prePurchaseForm');if(!form)return
@@ -63,13 +63,14 @@ function localMentorAdapter(){
  if(!engine)return null
  const response=context=>engine.buildMentorResponse({prompt:context?.brief||[context?.project?.name,context?.circuit?.name,context?.circuit?.board].filter(Boolean).join(' '),circuit:context?.circuit||{},registry:context?.registry||null,audit:context?.audit||{},simulation:context?.simulation||null,correctionPlan:context?.correctionPlan||null})
  return {get(tab,context){
-  const result=response(context),advanced=result.advanced||{},advisor=advisorFor(context),report=advisor&&!advisor.error?(()=>{try{return advisor.analyze({circuit:context?.circuit||{},profiles:context?.profiles||{}})}catch{return null}})():null,purchase=context?.prePurchaseReport
+ const result=response(context),advanced=result.advanced||{},advisor=advisorFor(context),report=advisor&&!advisor.error?(()=>{try{return advisor.analyze({circuit:context?.circuit||{},profiles:context?.profiles||{}})}catch{return null}})():null,purchase=context?.prePurchaseReport,warningReport=context?.warningReport
   const purchaseFindings=purchaseMessages(purchase?.prePurchaseFindings),purchaseRequirements=purchaseMessages(purchase?.requirements)
+  const warningFindings=purchaseMessages(warningReport?.warnings?.map(item=>({...item,message:item.explanation,component:item.affected?.components?.join(', '),severity:item.severity})))
   if(tab==='recommendations')return [{message:result.beginner}].concat(mentorList(advanced.recommendations),report?report.bom:[],purchaseRequirements,result.actions.map(message=>({message})))
   if(tab==='architecture')return [advanced.architecture||{message:'No architecture proposal is available yet.'}]
-  if(tab==='compatibility')return mentorList(advanced.findings).concat(report?.compatibility||[]).concat(purchaseFindings).concat(mentorList(advanced.pinPlan?.recommendations)).concat(advanced.pinPlan?.conflicts||[])
+  if(tab==='compatibility')return mentorList(advanced.findings).concat(report?.compatibility||[]).concat(purchaseFindings).concat(warningFindings).concat(mentorList(advanced.pinPlan?.recommendations)).concat(advanced.pinPlan?.conflicts||[])
   if(tab==='bom')return mentorList(advanced.artifacts?.bom).concat(report?.bom||[]).concat(purchase?.bom||[]).concat(advanced.artifacts?.assembly||[]).map(item=>typeof item==='string'?{message:item}:item)
-  if(tab==='troubleshooting')return mentorList(advanced.findings).concat(report?.findings||[]).concat(purchaseFindings).concat([{message:advanced.simulation?.message||'No simulation reading has been run.'}])
+  if(tab==='troubleshooting')return mentorList(advanced.findings).concat(report?.findings||[]).concat(purchaseFindings).concat(warningFindings).concat([{message:advanced.simulation?.message||'No simulation reading has been run.'}])
   if(tab==='corrections')return mentorList(advanced.proposals).concat(report?.corrections||[]).concat([{message:'Approval is required before any correction changes the circuit.'}])
   return [{message:result.beginner}]
  }}
@@ -84,7 +85,7 @@ function scheduleMentorRender(){
  else if(typeof setTimeout==='function')setTimeout(run,0)
  else run()
 }
-function updateMentorContext(snapshot){const previous=mentorSnapshot?.prePurchaseReport;mentorSnapshot=snapshot&&typeof snapshot==='object'?{...snapshot}:{};if(!mentorSnapshot.prePurchaseReport&&previous)mentorSnapshot.prePurchaseReport=previous;scheduleMentorRender()}
+function updateMentorContext(snapshot){const previousPurchase=mentorSnapshot?.prePurchaseReport,previousWarnings=mentorSnapshot?.warningReport;mentorSnapshot=snapshot&&typeof snapshot==='object'?{...snapshot}:{};if(!mentorSnapshot.prePurchaseReport&&previousPurchase)mentorSnapshot.prePurchaseReport=previousPurchase;if(!mentorSnapshot.warningReport&&previousWarnings)mentorSnapshot.warningReport=previousWarnings;scheduleMentorRender()}
 window.CircuitMindHardwareAdvisorUI={analyzePurchase:analyzePurchaseFromForm,renderPurchaseReport,purchaseInputFromForm,getLastReport:()=>lastPurchaseReport}
 window.CircuitMindMentorUI={registerMentorAdapter,updateMentorContext,renderMentor,tabs:mentorTabs,analyzePurchase:analyzePurchaseFromForm}
 window.addEventListener('load',()=>{registerMentorAdapter(localMentorAdapter()||{get:()=>[]});document.querySelectorAll('[data-mentor-tab]').forEach(button=>{button.onclick=()=>{mentorActive=button.dataset.mentorTab;renderMentor()}});setupPurchaseForm();renderMentor();window.dispatchEvent(new CustomEvent('mentor:ready'))})

@@ -8,6 +8,13 @@ test('normalizes the unified warning contract and stable IDs',()=>{
  assert.equal(a.id,b.id); assert.equal(a.severity,'CRITICAL'); assert.equal(a.lifecycleSource,'wiring'); assert.equal(a.evidence.kind,'manufacturer-backed'); assert.equal(a.recommendations[0].mandatory,false)
 })
 
+test('normalizes CircuitGuard object terminals and array affected references for the UI',()=>{
+ const warning=normalizeWarning({rule:'CM-PIN-001',severity:'Critical',affected:['instance:-1',{component:'instance:-1',pin:'J1.4'}],message:'terminal limit exceeded'},'wiring')
+ assert.deepEqual(warning.affected.components,['instance:-1'])
+ assert.deepEqual(warning.affected.terminals,['instance:-1 · J1.4'])
+ assert.equal(warning.id,warningId({rule:'CM-PIN-001',affected:['instance:-1',{component:'instance:-1',pin:'J1.4'}]}))
+})
+
 test('stable warning identities distinguish separate instances of the same model',()=>{
  const first=warningId({rule:'CM-VOLT-002',component:'DRV8833#1',terminals:['VM']})
  const second=warningId({rule:'CM-VOLT-002',component:'DRV8833#2',terminals:['VM']})

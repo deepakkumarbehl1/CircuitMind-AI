@@ -76,13 +76,13 @@ function chooseHardware(p,at){
   let name=p.name
   for(let n=2;project.circuits.some(c=>c.name===name);n++)name=p.name+' '+n
   project.current=project.circuits.push(Parts.board(p,name))-1
-  commitView()
+  commitView();window.CircuitMindWarningUI?.evaluate('controller-change')
  }else{
   remember();idx=d.loads.length
   const physical={...p,type:p.type||'module',w:Number(p.w)||180,h:Number(p.h)||120,pads:Array.isArray(p.pads)?p.pads:[],asset:p.asset||null,art:p.art||'physical'}
   const pos=resolvePlacement(physical,at)
   d.loads.push({...Parts.peripheral(physical),...pos})
-  $('library').open=true;edit();fit()
+  $('library').open=true;edit();fit();window.CircuitMindWarningUI?.evaluate('placement')
  }
  $('map').scrollIntoView({block:'nearest'})
 }
@@ -464,6 +464,7 @@ map.onpointerdown=e=>{
   if(e.shiftKey){if(selectedParts.has(g.i))selectedParts.delete(g.i);else selectedParts.add(g.i);idx=g.i;gesture=null;renderCanvas();return}
   if(!selectedParts.has(g.i)){selectedParts.clear();selectedParts.add(g.i)}
   if(g.i>=0)idx=g.i
+  window.CircuitMindWarningUI?.evaluate('selection')
   g.group=[...selectedParts];g.origins=new Map(selectedLayout().map(item=>[item.i,item]));g.locked=g.group.some(i=>i>=0&&d.loads[i]?.locked)
  }
 }

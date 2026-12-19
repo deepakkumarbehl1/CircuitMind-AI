@@ -49,6 +49,7 @@ files.set('/simulation.js','simulation.js')
 files.set('/virtual-lab.js','virtual-lab.js')
 files.set('/mentor-ui.js','mentor-ui.js')
 files.set('/hardware-advisor.js','hardware-advisor.js')
+files.set('/warning-coordinator.js','warning-coordinator.js')
 files.set('/mentor.js','mentor.js')
 function createServer(key=process.env.OPENROUTER_API_KEY,request=fetch,guard=require('./access')()){
  const lookup=makeLookup(request,{local:discoveryFixtures,cachePath:__dirname+'/.review/physical/discovery-cache.json'})

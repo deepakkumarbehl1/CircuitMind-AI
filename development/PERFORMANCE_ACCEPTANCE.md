@@ -39,6 +39,19 @@ zero page errors and failed requests.
 Timings are environment-sensitive; values above 100 ms remain visible rather
 than being hidden behind a green threshold.
 
+## Warning integration comparison (2026-12-19)
+
+The post-integration `node tools/browser-performance-acceptance.cjs` run used
+the same handler-routed Chromium path. It measured startup `1382.46 ms`,
+component search `267.75 ms`, HC-SR04 search `157.05 ms`, placement `557.77 ms`,
+wiring `811.69 ms`, movement `50.30 ms`, zoom `49.89 ms`, and workspace switches
+Learn `397.09 ms`, Architect `877.71 ms`, Build `101.34 ms`, Simulate `115.46 ms`,
+Code `82.84 ms`, Review `836.20 ms`. No page errors or failed requests occurred.
+The warning coordinator's own 100-component scheduled/debounced regression
+completed in under 250 ms. The comparison is recorded as evidence, not as a new
+optimization loop; synchronous CircuitGuard review and first-use registry work
+remain visible bottlenecks.
+
 ## Implemented changes
 
 - `catalog.js` builds one normalized, name-sorted index and bounds a 64-entry

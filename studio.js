@@ -171,7 +171,7 @@ window.CircuitMindStudio={getCircuit:()=>d,getProject:()=>project,getParts:()=>w
 }}
 Object.assign(window.CircuitMindStudio,{isDirty:workspaceDirty,save:()=>ensureWorkspaceSaved('manual')})
 let simulationSession=null
- function setupSimulation(){const api=window.CircuitMindSimulation;if(!api||!$('simulationStart'))return;const status=$('simulationStatus'),readings=$('simulationReadings');const show=()=>{const state=simulationSession?.getState();status.textContent=state?state.status:'Idle';readings.textContent=state?.result?.ok?JSON.stringify(state.result.analysis==='transient'?state.result.state:state.result,null,2):(state?.result?.error||'')};$('simulationStart').onclick=()=>{simulationSession=api.createSimulationSession(d,Parts);simulationSession.configure({analysis:$('simulationAnalysis').value});simulationSession.start();show()};$('simulationPause').onclick=()=>{simulationSession?.pause();show()};$('simulationResume').onclick=()=>{simulationSession?.resume();show()};$('simulationStop').onclick=()=>{simulationSession?.stop();show()};$('simulationReset').onclick=()=>{simulationSession?.reset();show()};$('instrumentRead').onclick=()=>{const result=simulationSession?.getState().result;if(!result){status.textContent='Start a simulation before reading.';return}const kind=$('instrumentKind').value,node=$('instrumentNode')?.value||$('probePositive')?.value||'',branch=$('instrumentBranch')?.value||'',config={node,branch};if($('instrumentRange')?.value)config.range=Number($('instrumentRange').value);try{readings.textContent=JSON.stringify(api.measure(result,api.createInstrument(kind,config)),null,2)}catch(error){readings.textContent=error.message}}}
+ function setupSimulation(){const api=window.CircuitMindSimulation;if(!api||!$('simulationStart'))return;const status=$('simulationStatus'),readings=$('simulationReadings');const show=()=>{const state=simulationSession?.getState();status.textContent=state?state.status:'Idle';readings.textContent=state?.result?.ok?JSON.stringify(state.result.analysis==='transient'?state.result.state:state.result,null,2):(state?.result?.error||'')};$('simulationStart').onclick=()=>{simulationSession=api.createSimulationSession(d,Parts);simulationSession.configure({analysis:$('simulationAnalysis').value});simulationSession.start();show();window.CircuitMindWarningUI?.evaluate('simulation-readiness')};$('simulationPause').onclick=()=>{simulationSession?.pause();show()};$('simulationResume').onclick=()=>{simulationSession?.resume();show()};$('simulationStop').onclick=()=>{simulationSession?.stop();show()};$('simulationReset').onclick=()=>{simulationSession?.reset();show()};$('instrumentRead').onclick=()=>{const result=simulationSession?.getState().result;if(!result){status.textContent='Start a simulation before reading.';return}const kind=$('instrumentKind').value,node=$('instrumentNode')?.value||$('probePositive')?.value||'',branch=$('instrumentBranch')?.value||'',config={node,branch};if($('instrumentRange')?.value)config.range=Number($('instrumentRange').value);try{readings.textContent=JSON.stringify(api.measure(result,api.createInstrument(kind,config)),null,2)}catch(error){readings.textContent=error.message}}}
 window.addEventListener('load',()=>setTimeout(setupSimulation,0))
 const applyElectricalEvidence=window.CircuitMindElectricalBridge?.applyElectricalEvidence||(()=>{})
 function auditStudioCircuit(circuit,index,result=verifyCircuit(project,index,circuit)){
@@ -196,7 +196,59 @@ const currentAudit=()=>{
  auditCacheVersion=version
  return auditCache
 }
-if(window.CircuitMindStudio)Object.assign(window.CircuitMindStudio,{getAudit:()=>currentAudit(),reassess:()=>{const audit=currentAudit();edit();return audit}})
+let warningCoordinator=null,warningContext=null,warningReport=null
+function warningAdvisor(){
+ const factory=window.CircuitMindHardwareAdvisor?.createHardwareAdvisor
+ if(typeof factory!=='function')return null
+ try{return factory({inspectElectricalSafety:window.inspectElectricalSafety,analyzePowerTree:window.analyzePowerTree,resolveDependencies:window.resolveDependencies,registry:window.CircuitMindPhysicalLibrary,profiles:window.CircuitMindElectricalProfiles,planVoltageDivider:window.CircuitMindCorrections?.planVoltageDivider})}catch{return null}
+}
+function warningInput(){return {project,circuit:d,profiles:window.CircuitMindElectricalProfiles||{},registry:window.CircuitMindPhysicalLibrary}}
+function warningCircuitReport(input){
+ const circuit=input?.circuit||d,index=project.circuits.indexOf(circuit),advisor=warningAdvisor(),base=advisor?.analyze?.({circuit,profiles:input?.profiles||window.CircuitMindElectricalProfiles||{}})||{},audit=index===project.current?currentAudit():auditStudioCircuit(circuit,index)
+ const safetyFindings=audit?.safety?.findings||[],supporting=(audit?.supporting||[]).map(item=>({...item,rule:item.rule||item.kind||'CM-SUPPORTING-001',severity:item.severity||'Warning',message:item.message||item.reason||('Verify '+(item.kind||'supporting requirement')+'.'),affected:item.affected||item.component||null}))
+ return {...base,findings:[...(base.findings||[]),...safetyFindings,...supporting],coverage:base.coverage||audit?.safety?.coverage||{status:'unknown'}}
+}
+function ensureWarningCoordinator(){
+ const api=window.CircuitMindWarningCoordinator
+ if(!api?.createWarningCoordinator)return null
+ if(warningCoordinator&&warningContext?.project===project&&warningContext?.circuit===d)return warningCoordinator
+ const advisor=warningAdvisor()
+ warningCoordinator=api.createWarningCoordinator({advisor,evaluateCircuit:warningCircuitReport,evaluatePurchase:input=>input?.report||advisor?.analyzePurchase?.(input)||{prePurchaseFindings:[],coverage:{status:'unknown'}}})
+ warningContext={project,circuit:d}
+ warningReport=null
+ return warningCoordinator
+}
+function warningSeverityClass(value){return String(value||'unknown').toLowerCase().replace(/[^a-z]/g,'')}
+function locateWarning(item){
+ const component=item?.affected?.components?.[0],match=String(component||'').match(/(?:instance:|#)?(\d+)$/)
+ if(match){idx=Number(match[1]);edit();$('map')?.scrollIntoView({block:'center'})}
+ const pin=item?.affected?.terminals?.[0],node=pin&&$('map')?.querySelector('[data-pad="'+String(pin).replace(/"/g,'')+'"]');node?.focus?.();node?.scrollIntoView?.({block:'center',inline:'center'})
+}
+function renderWarningReport(result){
+ warningReport=result
+ const summary=$('warningSummary'),status=$('warningStatus'),host=$('warningList');if(!host)return
+ const active=result?.warnings||[],resolved=result?.resolved||[]
+ if(summary)summary.textContent=active.length?`${active.length} active · ${active.filter(item=>item.severity==='CRITICAL').length} critical`:(resolved.length?`resolved ${resolved.length}`:'no active warnings')
+ if(status)status.textContent=result?.coverage?.status==='incomplete'?'Evaluation is incomplete; missing wiring or specifications are not treated as safe.':active.length?'Review the affected nets, evidence and recommended actions before approving changes.':'No active deterministic warnings in the current evidence.'
+ host.replaceChildren()
+ const add=(item,resolvedItem=false)=>{const details=document.createElement('details');details.className='warning-item '+warningSeverityClass(item.severity)+(resolvedItem?' resolved':'');const head=document.createElement('summary');head.textContent=(resolvedItem?'Resolved · ':'')+item.severity+' · '+(item.ruleId||'Engineering review');details.append(head);const body=document.createElement('div');body.className='warning-item-body';const explanation=document.createElement('strong');explanation.textContent=item.explanation||'The available engineering evidence requires review.';body.append(explanation);const affected=[...(item.affected?.components||[]),...(item.affected?.terminals||[]),...(item.affected?.nets||[])];if(affected.length){const line=document.createElement('span');line.textContent='Affected: '+affected.join(', ');body.append(line)}const evidence=document.createElement('span');evidence.textContent='Evidence: '+(item.evidence?.kind||'unknown')+' · confidence '+(item.evidence?.confidence||'unknown');body.append(evidence);for(const rec of item.recommendations||[]){const line=document.createElement('span');line.textContent=(rec.mandatory?'Mandatory: ':'Recommended: ')+rec.text;body.append(line)}if(!resolvedItem){const actions=document.createElement('section');const locate=document.createElement('button');locate.type='button';locate.textContent='Locate affected item';locate.onclick=()=>locateWarning(item);actions.append(locate);if(item.recommendations?.length){const preview=document.createElement('button');preview.type='button';preview.textContent='Preview corrections';preview.onclick=()=>$('reviewChanges')?.click();actions.append(' ',preview)}body.append(actions)}details.append(body);host.append(details)}
+ active.forEach(item=>add(item));resolved.slice(0,4).forEach(item=>add(item,true))
+ if(!active.length&&!resolved.length)host.textContent='No warnings have been reported for this context.'
+ const context=warningInput();context.warningReport=result;window.CircuitMindMentorUI?.updateMentorContext(context)
+}
+function evaluateWarnings(lifecycle='final-review',detail={}){
+ const coordinator=ensureWarningCoordinator();if(!coordinator)return Promise.resolve(null)
+ const input=lifecycle==='pre-purchase'?{...(detail.input||{}),report:detail.report}:warningInput()
+ if(lifecycle!=='pre-purchase'&&lifecycle!=='selection')$('warningStatus').textContent='Checking committed circuit changes…'
+ return coordinator.schedule(input,lifecycle,60).then(result=>{if(!result||result.cancelled)return result;renderWarningReport(result);return result}).catch(error=>{if($('warningStatus'))$('warningStatus').textContent='Warning evaluation unavailable: '+error.message;return null})
+}
+window.CircuitMindWarningUI={evaluate:evaluateWarnings,getReport:()=>warningReport,render:renderWarningReport}
+window.addEventListener('circuitmind:pre-purchase',event=>evaluateWarnings('pre-purchase',event.detail||{}))
+window.addEventListener('circuitmind:warning-lifecycle',event=>evaluateWarnings(event.detail?.lifecycle||'final-review',event.detail||{}))
+if(window.CircuitMindStudio)Object.assign(window.CircuitMindStudio,{getAudit:()=>currentAudit(),reassess:()=>{
+ auditCacheVersion=-1;auditCache=null
+ const audit=currentAudit();edit();evaluateWarnings('final-review');return audit
+}})
 function reviewLine(parent,title,detail){
  const line=document.createElement('div'),head=document.createElement('b'),body=document.createElement('small')
  head.textContent=title;body.textContent=detail;line.append(head,body);$(parent).append(line)
@@ -274,7 +326,7 @@ function field(parent,obj,key,title){
  const label=document.createElement('label'),input=document.createElement('input')
  label.textContent=title
  input.type='number';input.min=0;input.step='any';input.value=Number.isFinite(obj[key])?obj[key]:''
- input.oninput=()=>{remember();obj[key]=input.valueAsNumber;draw()}
+ input.oninput=()=>{remember();obj[key]=input.valueAsNumber;draw();window.CircuitMindWarningUI?.evaluate('value-change')}
  label.append(input);$(parent).append(label)
 }
 function observation(parent,obj,key,title,yes,no){
@@ -282,7 +334,7 @@ function observation(parent,obj,key,title,yes,no){
  label.textContent=title
  for(const [value,text] of [['','Unknown'],['present',yes],['missing',no]])select.add(new Option(text,value))
  select.value=obj[key]||''
- select.onchange=()=>{remember();obj[key]=select.value;edit()}
+ select.onchange=()=>{remember();obj[key]=select.value;edit();window.CircuitMindWarningUI?.evaluate(key==='converter'||key==='ground'?'power-source-change':'value-change')}
  label.append(select);$(parent).append(label)
 }
 function renderStressInspector(load){
@@ -651,10 +703,11 @@ function draw(){
  $('power').textContent=(Number.isFinite(total)?+total.toFixed(3):'?')+' mA listed / '+(Number.isFinite(d.budget)?d.budget:'?')+' mA available'
  $('gauge').value=d.budget>0&&Number.isFinite(total)?Math.min(total/d.budget,1):0
  renderCanvas()
+ evaluateWarnings('final-review')
 }
 $('pick').onchange=e=>{idx=e.target.selectedIndex;edit()}
 $('add').onclick=()=>{go('Studio');$('library').open=true;$('filter').focus()}
-$('remove').onclick=()=>{remember();d.loads.splice(idx,1);idx=0;edit()}
+$('remove').onclick=()=>{remember();d.loads.splice(idx,1);idx=0;edit();window.CircuitMindWarningUI?.evaluate('removal')}
 
 function setupDocumentationExports(){
  const dialog=$('documentationDialog'),button=$('documentationBtn'),preview=$('documentationPreview');
@@ -1068,7 +1121,7 @@ $('projectForm').onsubmit=e=>{
  workspace.active=workspace.projects.push(project)-1
  }else project.current=project.circuits.push(c)-1
  }
- $('manager').close();commitView();ensureWorkspaceSaved(mode==='project'?'project-switch':'circuit-edit')
+ $('manager').close();commitView();ensureWorkspaceSaved(mode==='project'?'project-switch':'circuit-edit');window.CircuitMindWarningUI?.evaluate(mode==='settings'?'controller-change':'placement')
  }catch(err){$('formError').textContent=err.message}
 }
 function connectionPins(select,field){

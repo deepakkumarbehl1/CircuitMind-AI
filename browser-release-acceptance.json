@@ -351,9 +351,9 @@
             },
             "content": {
               "left": 1649,
-              "top": 429.078125,
+              "top": 620.265625,
               "right": 1892,
-              "bottom": 774.046875,
+              "bottom": 965.234375,
               "width": 243,
               "height": 344.96875
             }
@@ -728,9 +728,9 @@
             },
             "content": {
               "left": 1095,
-              "top": 466.609375,
+              "top": 657.796875,
               "right": 1338,
-              "bottom": 811.578125,
+              "bottom": 1002.765625,
               "width": 243,
               "height": 344.96875
             }
@@ -1105,9 +1105,9 @@
             },
             "content": {
               "left": 770,
-              "top": 482.453125,
+              "top": 673.640625,
               "right": 999,
-              "bottom": 846.265625,
+              "bottom": 1037.453125,
               "width": 229,
               "height": 363.8125
             }
@@ -1482,9 +1482,9 @@
             },
             "content": {
               "left": 514,
-              "top": 482.453125,
+              "top": 673.640625,
               "right": 743,
-              "bottom": 846.265625,
+              "bottom": 1037.453125,
               "width": 229,
               "height": 363.8125
             }
@@ -1526,9 +1526,9 @@
               "left": 0,
               "top": 281.375,
               "right": 390,
-              "bottom": 2261.6875,
+              "bottom": 2399.25,
               "width": 390,
-              "height": 1980.3125
+              "height": 2117.875
             },
             "rail": {
               "left": 0,
@@ -1550,9 +1550,9 @@
               "left": 0,
               "top": 1395.328125,
               "right": 390,
-              "bottom": 2192.96875,
+              "bottom": 2330.53125,
               "width": 390,
-              "height": 797.640625
+              "height": 935.203125
             },
             "anchor": {
               "left": 18,
@@ -1585,9 +1585,9 @@
               "left": 0,
               "top": 281.375,
               "right": 390,
-              "bottom": 3188.453125,
+              "bottom": 3326.015625,
               "width": 390,
-              "height": 2907.078125
+              "height": 3044.640625
             },
             "rail": {
               "left": 0,
@@ -1609,9 +1609,9 @@
               "left": 0,
               "top": 2259.25,
               "right": 390,
-              "bottom": 3119.734375,
+              "bottom": 3257.296875,
               "width": 390,
-              "height": 860.484375
+              "height": 998.046875
             },
             "anchor": {
               "left": 16,
@@ -1644,9 +1644,9 @@
               "left": 0,
               "top": 281.375,
               "right": 390,
-              "bottom": 3062.765625,
+              "bottom": 3200.328125,
               "width": 390,
-              "height": 2781.390625
+              "height": 2918.953125
             },
             "rail": {
               "left": 0,
@@ -1668,9 +1668,9 @@
               "left": 0,
               "top": 2196.40625,
               "right": 390,
-              "bottom": 2994.046875,
+              "bottom": 3131.609375,
               "width": 390,
-              "height": 797.640625
+              "height": 935.203125
             },
             "anchor": {
               "left": 16,
@@ -1703,9 +1703,9 @@
               "left": 0,
               "top": 281.375,
               "right": 390,
-              "bottom": 3434.171875,
+              "bottom": 3571.734375,
               "width": 390,
-              "height": 3152.796875
+              "height": 3290.359375
             },
             "rail": {
               "left": 0,
@@ -1727,23 +1727,23 @@
               "left": 0,
               "top": 2141.5625,
               "right": 390,
-              "bottom": 2939.203125,
+              "bottom": 3076.765625,
               "width": 390,
-              "height": 797.640625
+              "height": 935.203125
             },
             "anchor": {
               "left": 12,
-              "top": 2947.203125,
+              "top": 3084.765625,
               "right": 378,
-              "bottom": 3394.296875,
+              "bottom": 3531.859375,
               "width": 366,
               "height": 447.09375
             },
             "content": {
               "left": 200.953125,
-              "top": 3047.640625,
+              "top": 3185.203125,
               "right": 297.015625,
-              "bottom": 3075.578125,
+              "bottom": 3213.140625,
               "width": 96.0625,
               "height": 27.9375
             }
@@ -1762,9 +1762,9 @@
               "left": 0,
               "top": 281.375,
               "right": 390,
-              "bottom": 4330.5625,
+              "bottom": 4452.1875,
               "width": 390,
-              "height": 4049.1875
+              "height": 4170.8125
             },
             "rail": {
               "left": 0,
@@ -1786,9 +1786,9 @@
               "left": 0,
               "top": 3037.953125,
               "right": 390,
-              "bottom": 3835.59375,
+              "bottom": 3957.21875,
               "width": 390,
-              "height": 797.640625
+              "height": 919.265625
             },
             "anchor": {
               "left": 0,
@@ -1821,9 +1821,9 @@
               "left": 0,
               "top": -743.625,
               "right": 390,
-              "bottom": 1707.84375,
+              "bottom": 1845.40625,
               "width": 390,
-              "height": 2451.46875
+              "height": 2589.03125
             },
             "rail": {
               "left": 0,
@@ -1845,9 +1845,9 @@
               "left": 0,
               "top": 352.390625,
               "right": 390,
-              "bottom": 1212.875,
+              "bottom": 1350.4375,
               "width": 390,
-              "height": 860.484375
+              "height": 998.046875
             },
             "anchor": {
               "left": 9,
@@ -1859,9 +1859,9 @@
             },
             "content": {
               "left": 25,
-              "top": 674.6875,
+              "top": 812.25,
               "right": 365,
-              "bottom": 963.125,
+              "bottom": 1100.6875,
               "width": 340,
               "height": 288.4375
             }
@@ -1918,16 +1918,16 @@
         "preview": "{\"controller\":\"ESP32-S3\",\"subsystems\":{\"controller\":[\"ESP32-S3\"],\"sensors\":[\"HC-SR04\"],\"actuators\":[],\"power\":[],\"interfaces\":[]},\"communication\":[],\"unresolved\":[]}"
       },
       "compatibility": {
-        "length": 117,
-        "preview": "HC-SR04 Echo is 5 V logic and the receiving ESP32 input is limited to 3.3 V.\nUnspecified finding Open verified source"
+        "length": 177,
+        "preview": "HC-SR04 Echo is 5 V logic and the receiving ESP32 input is limited to 3.3 V.\nUnspecified finding Open verified source\nThe available evidence is incomplete or needs confirmation."
       },
       "bom": {
         "length": 752,
         "preview": "{\"kind\":\"voltage-divider\",\"quantity\":1,\"reasons\":[\"Reduce the documented 5 V Echo signal before the 3.3 V GPIO.\"],\"severity\":\"Critical\",\"specification\":\"10 kΩ / 20 kΩ, source-backed calculation\",\"classification\":\"mandatory\",\"source\":\"https:"
       },
       "troubleshooting": {
-        "length": 226,
-        "preview": "HC-SR04 Echo is 5 V logic and the receiving ESP32 input is limited to 3.3 V.\nUnspecified finding Open verified source\nNo simulation or virtual-instrument reading has been run yet. Start one before asking for measured behavior."
+        "length": 286,
+        "preview": "HC-SR04 Echo is 5 V logic and the receiving ESP32 input is limited to 3.3 V.\nUnspecified finding Open verified source\nThe available evidence is incomplete or needs confirmation.\nNo simulation or virtual-instrument reading has been run yet. "
       },
       "corrections": {
         "length": 336,

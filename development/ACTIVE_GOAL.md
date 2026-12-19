@@ -407,3 +407,18 @@ Current Goal: transform CircuitMind AI into a professional beginner-friendly int
 **Completion evidence (2026-12-15):** `node tools/verify-acceptance-gates.cjs` passed (5/5 gates) and `node --test` passed (123/123). Browser, outbound-network and hardware limitations remain in `EXTERNAL_BLOCKERS.md` and were not retried.
 
 **Next handoff:** return to the ordered milestone in `TASK_QUEUE.md` after this Goal is committed. Do not infer application completion from this workflow audit.
+
+## Controlled Smart Hardware Warning integration (2026-12-19)
+
+The active integration branch now includes the independent Smart Hardware
+Warning System handoff (`ef5593f`, `5a0147b`) without modifying `main` or the
+warning worktree. `warning-coordinator.js` is the stable orchestration contract;
+Studio, canvas, Mentor, Advisor, Review, simulation-readiness and
+firmware-readiness request lifecycle-aware evaluations through it. The
+user-facing warning panel is recorded in `development/WARNING_SYSTEM_ACCEPTANCE.md`
+and gate `APP-WARNING-SYSTEM-LOCAL`.
+
+The handler-routed browser acceptance is verified. Direct localhost sockets and
+physical hardware remain in `EXTERNAL_BLOCKERS.md`; no direct-socket pass is
+claimed. Promotion to `main` or publication to GitHub remains authorization-
+gated.
