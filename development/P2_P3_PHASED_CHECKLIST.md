@@ -46,7 +46,7 @@ Started`.
 - [ ] `Partial` Generic dialog focus restoration, Tab wrapping and reduced-motion behavior are browser-verified; full keyboard traversal across every non-dialog drawer and mobile terminal wiring remain partial.
 - [ ] `Partial` Malformed/legacy project recovery and optional-service degradation are covered in core paths but need broader browser acceptance.
 - [x] `Verified` Static allowlist, MIME, import bounds, local-first storage and security regression checks.
-- [ ] `Partial` Clean-snapshot installation and runtime asset classification; external source/toolchain blockers remain separate.
+- [x] `Verified` Clean Git-snapshot runtime classification confirms 55 mapped resources, zero missing/untracked application files, the lockfile and `node server.js` start contract; fresh-machine `npm ci` and external source/toolchain blockers remain separate release-operator steps.
 
 ## Phase 6 — End-to-end integration and handoff
 
