@@ -1,0 +1,33 @@
+# P2/P3 Acceptance Matrix
+
+This matrix is the canonical completion audit for the professional-environment
+goal. It records the current main-checkout evidence without inferring results
+from the parallel component/electrical/firmware worktree.
+
+| ID | Requirement | Status | Implementation and evidence | Integration result | Remaining limitation |
+|---|---|---|---|---|---|
+| P2-01 | Startup, keyboard input, component search, placement, wiring, zoom and six-workspace responsiveness are measured before/after | Verified with measured limitations | `catalog.js`, `studio.js`, `discovery.js`, `mentor-ui.js`; `tools/browser-performance-acceptance.cjs`; `development/PERFORMANCE_ACCEPTANCE.md`; gate `APP-PERFORMANCE-LOCAL` | Latest handler-routed Chromium run recorded startup 1193.59 ms, component search 363.59 ms, placement 885.78 ms, wiring 341.66 ms, movement 44.77 ms, zoom 50.65 ms and all six workspace timings; 299 Node tests pass | Architect normalization, exact placement, Review scan and documentation opening exceed the aspirational 100 ms budget; timing variance is retained rather than hidden |
+| P2-02 | Professional canvas editing and large-circuit interaction | Partial | `canvas.js`; `tools/browser-ide-acceptance.cjs`; `tools/browser-touch-acceptance.cjs`; gates `APP-IDE-BROWSER`, `APP-TOUCH-MOBILE`, `APP-SCALE-PERFORMANCE-LOCAL` | Placement, wiring, movement, rotation, selection, duplication, alignment, distribution, locking, snap, net highlighting, touch group movement and 10k/25k scale fixtures are verified | Crossing-specific editing is not yet a user-editable junction model; crossings remain explicitly non-connected |
+| P2-03 | Shared project workflow across all six workspaces | Verified | `studio.js`, `startup.js`, `tools/browser-release-acceptance.cjs`, `competition/sessions/2026-12-19-shared-workspace-journey.md` | Architect → Build → Review → Simulate → Code → JSON export → reload preserves the same project; malformed import, snapshots, search, dirty-state protection and legacy migration are covered | Cross-device synchronization remains out of scope |
+| P2-04 | Beginner Mentor, Academy and Smart Hardware Advisor interfaces | Verified | `academy.js`, `mentor.js`, `mentor-ui.js`, `hardware-advisor.js`; `tools/browser-academy-universe.cjs`; `APP-UX-ACADEMY`, `APP-MENTOR-INTEGRATION` | Academy/Universe persistence, six Mentor tabs, source-safe purchasing links and contextual workspace guidance pass with zero page errors/failed requests | Optional cloud tutor providers remain nonessential and local-first |
+| P3-01 | Accessibility, keyboard navigation and touch interaction | Verified with limitation | `canvas.js`, `tools/browser-keyboard-acceptance.cjs`, `tools/browser-touch-acceptance.cjs`; gates `APP-KEYBOARD-LOCAL`, `APP-TOUCH-MOBILE` | 185 Tab steps reach every visible non-dialog control; touch panning, single movement, two-component Multi-select movement and terminal wiring pass at 390×844 | Direct localhost socket browser verification remains externally blocked; crossing editing remains P2-02 partial |
+| P3-02 | Reliability, error handling, safe project switching and release reproducibility | Verified | `startup.js`, `server.js`, `tools/browser-startup-smoke.cjs`, `tools/release-snapshot-acceptance.cjs`, `APP-RELEASE-SNAPSHOT-LOCAL` | Optional dependency failures, malformed workspaces, legacy migration, dirty-state protection and tracked runtime mapping pass; 55 server resources have no missing/untracked mappings | Fresh-machine `npm ci`, direct socket and external toolchain checks remain release-operator steps |
+| P3-03 | Complete user-facing project journeys and evidence records | Verified | `tools/browser-release-acceptance.cjs`, `tools/browser-ide-acceptance.cjs`, `tools/browser-academy-universe.cjs`, `development/ACTIVE_GOAL.md`, competition session records | Browser journeys cover physical search/placement/wiring, CircuitGuard, Mentor, simulation, firmware view, export and reload; evidence is indexed in `competition/EVIDENCE_INDEX.md` | Unsupported simulation states remain explicit and are not safety certification |
+| P3-04 | Coordinated integration with the separate engineering worktree | Blocked pending external handoff | `development/P2_P3_COORDINATED_INTEGRATION.md` | Main contracts and preserved checkpoints are documented; no parallel changes were merged or modified | Owning session must provide its checkpoint/author and allow diff review before merge |
+
+## Required verification commands
+
+```text
+node --test
+node tools/verify-acceptance-gates.cjs
+node tools/browser-performance-acceptance.cjs
+node tools/browser-ide-acceptance.cjs
+node tools/browser-release-acceptance.cjs
+node tools/browser-academy-universe.cjs
+node tools/browser-offline-smoke.cjs
+node tools/browser-touch-acceptance.cjs
+```
+
+The matrix deliberately distinguishes `Verified`, `Partial` and `Blocked`.
+Passing local tests does not override the crossing-editing or external merge
+limitations.
