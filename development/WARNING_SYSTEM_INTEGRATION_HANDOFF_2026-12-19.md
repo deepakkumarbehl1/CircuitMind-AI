@@ -52,3 +52,9 @@ Load `warning-coordinator.js` after `hardware-advisor.js`, `electrical-safety.js
 ## Known limits
 
 The coordinator does not invent electrical data or add new component-specific rules. Coverage remains bounded by existing source-backed profiles and engine rules. Direct browser loopback and physical hardware acceptance remain separate environment limitations. Frontend browser acceptance is required after integration.
+
+## Engine coverage audit
+
+The underlying engines, rather than the coordinator, are authoritative for rule coverage. Existing source/test evidence covers MOSFET on-state conditions, motor running/startup/stall and driver limits, regulator input/output/efficiency/current/thermal checks, battery charging/protection/balancing, GPIO/ADC/PWM/mux/boot sensitivity, SPI/UART/I²C, common-ground uncertainty and recursive supporting dependencies. Servo transient, LED-strip peak-current and cable/connector current/polarity checks are generic power/terminal checks or remain evidence-limited; they are not claimed as dedicated manufacturer-specific rules. Unknown values remain `Unknown` and intentional isolation is accepted only when explicitly documented.
+
+The coordinator tests separately verify that identical component models with different instance identities receive different warning IDs, stale asynchronous results cannot replace newer results, and incomplete wiring does not create an invented warning.

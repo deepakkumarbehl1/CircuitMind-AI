@@ -8,6 +8,12 @@ test('normalizes the unified warning contract and stable IDs',()=>{
  assert.equal(a.id,b.id); assert.equal(a.severity,'CRITICAL'); assert.equal(a.lifecycleSource,'wiring'); assert.equal(a.evidence.kind,'manufacturer-backed'); assert.equal(a.recommendations[0].mandatory,false)
 })
 
+test('stable warning identities distinguish separate instances of the same model',()=>{
+ const first=warningId({rule:'CM-VOLT-002',component:'DRV8833#1',terminals:['VM']})
+ const second=warningId({rule:'CM-VOLT-002',component:'DRV8833#2',terminals:['VM']})
+ assert.notEqual(first,second)
+})
+
 test('deduplicates CircuitGuard and Advisor copies while preserving highest severity',()=>{
  const coordinator=createWarningCoordinator({evaluateCircuit:()=>({findings:[
   {rule:'CM-LOGIC-001',severity:'Warning',component:'U1',message:'level mismatch'},
@@ -31,6 +37,13 @@ test('pre-purchase lifecycle delegates to analyzePurchase and preserves unknowns
  const coordinator=createWarningCoordinator({evaluatePurchase:input=>{calls.push(input);return {prePurchaseFindings:[{rule:'CM-PREBUY-UNKNOWN-001',severity:'Unknown',component:'board',message:'rating unavailable'}],coverage:{status:'partial'}}}})
  const result=coordinator.evaluate({proposedComponents:[{id:'board'}]},'pre-purchase')
  assert.equal(calls.length,1); assert.equal(result.warnings[0].severity,'UNKNOWN'); assert.equal(result.coverage.status,'partial')
+})
+
+test('incomplete wiring does not become an invented unsafe warning',()=>{
+ const coordinator=createWarningCoordinator({evaluateCircuit:input=>({findings:[],coverage:{status:'incomplete',reason:'wiring in progress'},topology:{components:input.components?.length||0,wires:0}})})
+ const result=coordinator.evaluate({components:[{id:'U1',name:'controller'}],wires:[]},'wiring')
+ assert.equal(result.warnings.length,0)
+ assert.equal(result.coverage.status,'incomplete')
 })
 
 test('stale async evaluations are cancelled and newer results win',async()=>{
