@@ -238,10 +238,10 @@ function segmentIntersection(a,b,c,e){
  return {x:a.x+t*(b.x-a.x),y:a.y+t*(b.y-a.y)}
 }
 function detectWireCrossings(connections,spots){
- const result=[]
- for(let i=0;i<connections.length;i++)for(let j=i+1;j<connections.length;j++){
-  const first=connections[i],second=connections[j],a=spots.get(keyForNode(first[0])),b=spots.get(keyForNode(first[1])),c=spots.get(keyForNode(second[0])),e=spots.get(keyForNode(second[1]))
-  if(!a||!b||!c||!e)continue
+ const result=[],paths=connections.map(pair=>{const a=spots.get(keyForNode(pair[0])),b=spots.get(keyForNode(pair[1]));return {pair,a,b,left:a&&b?Math.min(a.x,b.x):Infinity,right:a&&b?Math.max(a.x,b.x):-Infinity,top:a&&b?Math.min(a.y,b.y):Infinity,bottom:a&&b?Math.max(a.y,b.y):-Infinity}})
+ for(let i=0;i<paths.length;i++)for(let j=i+1;j<paths.length;j++){
+  const first=paths[i],second=paths[j],a=first.a,b=first.b,c=second.a,e=second.b
+  if(!a||!b||!c||!e||first.right<second.left||second.right<first.left||first.bottom<second.top||second.bottom<first.top)continue
   let hit=null,previous=cubicPoint(a,b,0)
   for(let step=1;step<=18&&!hit;step++){const next=cubicPoint(a,b,step/18),otherStart=cubicPoint(c,e,0);let otherPrevious=otherStart
    for(let otherStep=1;otherStep<=18&&!hit;otherStep++){const otherNext=cubicPoint(c,e,otherStep/18);hit=segmentIntersection(previous,next,otherPrevious,otherNext);otherPrevious=otherNext}
@@ -250,7 +250,7 @@ function detectWireCrossings(connections,spots){
   if(!hit)continue
   const near=[a,b,c,e].some(point=>Math.hypot(point.x-hit.x,point.y-hit.y)<8)
   if(near)continue
-  result.push({a:Parts.edgeKey(first),b:Parts.edgeKey(second),x:hit.x,y:hit.y})
+  result.push({a:Parts.edgeKey(first.pair),b:Parts.edgeKey(second.pair),x:hit.x,y:hit.y})
  }
  return result
 }
