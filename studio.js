@@ -134,6 +134,34 @@ if(storageOK&&!lastPersistedWorkspace)lastPersistedWorkspace=encodeWorkspace(wor
 if(storageOK&&lastPersistedWorkspace){try{if(!readSnapshots().length)localStorage.cmWorkspaceSnapshots=JSON.stringify([{at:new Date().toISOString(),reason:'initial',data:lastPersistedWorkspace}])}catch{} }
 let project=workspace.projects[workspace.active],d=project.circuits[project.current],idx=0,version=0
 let auditCacheVersion=-1,auditCache=null
+let architectureDesigner=null,architectureDesignerProject=null
+function mountArchitectWorkspace(){
+ const host=$('architectureDesigner')||$('architectureMap')
+ if(!host||!window.CircuitMindArchitect)return null
+ if(architectureDesigner&&architectureDesignerProject===project)return architectureDesigner
+ const initial=project.architecture||{version:1,nodes:[],edges:[],groups:[],camera:{x:0,y:0,scale:1}}
+ architectureDesigner=window.CircuitMindArchitect.mountArchitecture(host,{initial,registry:window.CircuitMindPhysicalLibrary,context:{audit:typeof currentAudit==='function'?currentAudit():null},onChange(state){
+  project.architecture=state
+  try{persistWorkspace('architecture-edit')}catch(error){if($('status'))$('status').textContent='Architecture kept for this session: '+error.message}
+  updateMentorContext()
+ },placeCandidate(node,candidate){
+  const profile=candidate?.profile||candidate
+  if(typeof window.chooseHardware!=='function')return {status:'unavailable'}
+  if(d.loads.some(load=>load.architectureNodeId===node.id||load.profile===profile.id))return {status:'duplicate'}
+  const before=d.loads.length
+  window.chooseHardware(profile)
+  const placed=d.loads[before]
+  if(!placed)return {status:'unplaced'}
+  placed.architectureNodeId=node.id
+  placed.architectureIdentity={id:profile.id,name:profile.name,source:profile.sourceName||profile.source||'registry'}
+  edit()
+  try{persistWorkspace('architecture-transfer')}catch{}
+  return {status:'placed',load:placed}
+ }})
+ architectureDesignerProject=project
+ window.CircuitMindArchitectureDesigner=()=>architectureDesigner
+ return architectureDesigner
+}
 function readSnapshots(){
  try{const value=JSON.parse(localStorage.cmWorkspaceSnapshots||'[]');return Array.isArray(value)?value.filter(item=>item&&typeof item.data==='string'&&item.data.length<=maxWorkspaceBytes).slice(0,maxSnapshots):[]}catch{return []}
 }
@@ -811,7 +839,7 @@ function go(k){
  if($('ideConnectionCount'))$('ideConnectionCount').textContent=String(typeof Parts!=='undefined'?Parts.edges(d).length:(d.wires||[]).length)
  if($('ideStatus'))$('ideStatus').textContent='Ready · '+k
  if($('architect'))$('architect').hidden=!['Architect','Build'].includes(k)
- if($('architecturePanel'))$('architecturePanel').hidden=k!=='Architect'
+ if($('architecturePanel')){$('architecturePanel').hidden=k!=='Architect';$('architecturePanel').open=k==='Architect'}
  if($('system'))$('system').hidden=!['Architect','Review'].includes(k)
  if($('library'))$('library').hidden=['Code','Review'].includes(k)
  if(['Architect','Build'].includes(k)&&$('library')){
@@ -1202,8 +1230,8 @@ function refreshWorkspace(){
  renderArchitecture(circuits)
  updateMentorContext()
 }
- function updateMentorContext(){window.CircuitMindMentorUI?.updateMentorContext({project:{name:project.name,active:project.current},circuit:d,workspace:'CircuitMind',brief:[project.name,d.name,d.board].filter(Boolean).join(' '),audit:currentAudit(),registry:window.CircuitMindPhysicalLibrary,profiles:window.CircuitMindElectricalProfiles,simulation:simulationSession?.getState?.().result||null})}
+ function updateMentorContext(){window.CircuitMindMentorUI?.updateMentorContext({project:{name:project.name,active:project.current},circuit:d,workspace:'CircuitMind',brief:[project.name,d.name,d.board].filter(Boolean).join(' '),audit:currentAudit(),architecture:architectureDesigner?.designer?.mentorContext?.()||project.architecture||null,registry:window.CircuitMindPhysicalLibrary,profiles:window.CircuitMindElectricalProfiles,simulation:simulationSession?.getState?.().result||null})}
  window.addEventListener('mentor:ready',updateMentorContext)
-function renderArchitecture(circuits){const host=$('architectureMap');if(!host)return;host.replaceChildren();circuits.forEach((c,i)=>{const node=document.createElement('button');node.className='architecture-node';node.innerHTML='<strong>'+c.name+'</strong><small>'+c.loads.length+' loads · '+c.ports.length+' ports</small>';node.onclick=()=>{selectCircuit(i);go('Architect')};host.append(node)});if(!project.links.length){const note=document.createElement('small');note.className='architecture-link';note.textContent='No subsystem links yet. Add one below to create a shared architecture relationship.';host.append(note)}else project.links.forEach(link=>{const line=document.createElement('div');line.className='architecture-link';line.textContent=circuits[link.from].name+' TX '+link.tx+' → '+circuits[link.to].name+' RX '+link.rx;host.append(line)})}
+function renderArchitecture(circuits){const host=$('architectureMap');if(!host)return;host.replaceChildren();circuits.forEach((c,i)=>{const node=document.createElement('button');node.className='architecture-node';node.innerHTML='<strong>'+c.name+'</strong><small>'+c.loads.length+' loads · '+c.ports.length+' ports</small>';node.onclick=()=>{selectCircuit(i);go('Architect')};host.append(node)});if(!project.links.length){const note=document.createElement('small');note.className='architecture-link';note.textContent='No subsystem links yet. Add one below to create a shared architecture relationship.';host.append(note)}else project.links.forEach(link=>{const line=document.createElement('div');line.className='architecture-link';line.textContent=circuits[link.from].name+' TX '+link.tx+' → '+circuits[link.to].name+' RX '+link.rx;host.append(line)});mountArchitectWorkspace()}
 
 
