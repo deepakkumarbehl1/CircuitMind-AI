@@ -159,3 +159,43 @@ body[data-canvas-pattern="dots"] #map{background-image:radial-gradient(color-mix
 body[data-theme="Soft Ivory"] .issue,body[data-theme="Nature Green"] .issue{background:color-mix(in srgb,var(--surface-2) 92%,var(--danger));color:var(--text)}
 @media(max-width:1050px){main{grid-template-columns:60px minmax(0,1fr)!important}main[data-nav="expanded"]{grid-template-columns:190px minmax(0,1fr)!important}main>nav#nav span{display:none}main[data-nav="expanded"]>nav#nav span{display:inline}.instrument-drawer{right:18px;width:min(420px,calc(100vw - 90px))}}
 @media(max-width:760px){main{display:block!important}main>nav#nav{height:50px;padding:7px 10px}main>nav#nav button span,main[data-nav="expanded"]>nav#nav button span{display:inline}main>header{padding:8px 10px;gap:6px}main>header>strong{font-size:15px}main>header>#projectSearch{order:5;flex:1 1 100%;max-width:none}main>header>#projectPick{max-width:142px}.project-menu{order:4}.component-rail{left:8px;right:8px;top:176px;width:auto;max-height:calc(100% - 188px)}.workspace-surface{padding:8px}.workspace-views #map{height:470px;min-height:380px}.instrument-drawer{left:8px;right:8px;bottom:8px;width:auto;max-height:55vh}}
+/* The physical canvas occupies the Studio workspace. Library and instrument
+   controls float above it and can be closed independently. */
+main[data-route=Architect] #workspaceContext{display:none}
+main[data-route=Architect] #workspaceSurface{padding:0}
+main[data-route=Architect] #workspaceViews{height:100%;border:0;border-radius:0;box-shadow:none}
+main[data-route=Architect] #Studio,main[data-route=Architect] #Studio>article,main[data-route=Architect] #Studio>div.card{height:100%;min-height:0}
+main[data-route=Architect] #Studio>div.card{position:relative;padding:0;border:0;border-radius:0;background:transparent}
+main[data-route=Architect] #map{height:calc(100vh - 106px);min-height:0;border-radius:0}
+main[data-route=Architect] #tools{position:absolute;z-index:8;top:14px;left:50%;transform:translateX(-50%);margin:0;white-space:nowrap}
+main[data-route=Architect] .component-rail{top:14px;left:14px;max-height:calc(100% - 28px);width:316px;padding:16px;background:var(--surface)}
+.component-drawer-heading{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;font:700 16px system-ui}
+.component-drawer-heading button{width:30px;height:30px;padding:0;border:0;background:transparent;color:var(--muted);font-size:22px}
+main[data-route=Architect] #componentRail #circuits{display:none}
+main[data-route=Architect] #componentRail #library>summary{display:none}
+main[data-route=Architect] #componentRail #library{padding:0!important;box-shadow:none}
+main[data-route=Architect] #componentRail #filter{width:100%;max-width:none}
+main[data-route=Architect] #componentRail #parts{max-height:calc(100vh - 255px);overflow:auto}
+.component-rail #library>section{display:block}
+.component-rail .library-options{margin:6px 0 10px;border:0;background:transparent;font-size:11px;color:var(--muted)}
+.component-rail .library-options>summary{cursor:pointer;font-weight:650}
+.component-rail .library-options[open]{display:grid;gap:8px}
+.component-rail .library-options>select,.component-rail .library-options>button{max-width:100%}
+.component-rail #parts .physical-card{position:relative;grid-template-columns:42px minmax(0,1fr);padding:8px 31px 8px 8px;min-height:52px}
+.component-rail #parts .physical-card::after{content:'+';position:absolute;right:10px;top:50%;transform:translateY(-50%);color:#087f74;font:700 18px system-ui}
+.component-rail #parts .physical-card b{font-size:12px}
+.component-rail #parts .physical-card small{font-size:10px;color:var(--muted)}
+main[data-route=Architect] #Studio>div.card>section:has(#pick),main[data-route=Architect] #Studio>div.card>#fields,main[data-route=Architect] #Studio>div.card>#source,main[data-route=Architect] #Studio>div.card>[data-go=Power]{display:none}
+main[data-route=Architect] #instrumentDrawer{max-height:46vh}
+.instrument-drawer[hidden]{display:none!important}
+main[data-route=Architect] #architect{display:none!important}
+main>header #studioQuickActions{margin-left:auto}
+main>header #studioQuickActions button{white-space:nowrap}
+.project-menu{order:20}
+.project-menu-content{display:none;position:absolute;right:0;top:calc(100% + 8px);width:250px;max-height:calc(100vh - 90px);overflow:auto;z-index:45;padding:10px;border:1px solid var(--line);border-radius:14px;background:var(--surface);box-shadow:0 18px 42px #15293529}
+.project-menu[open] .project-menu-content{display:grid;gap:6px}
+.project-menu-content>button,.project-menu-content>select,.project-menu-content>input,.project-menu-content>.menu-range{display:block!important;width:100%;min-width:0;max-width:none;margin:0!important}
+.project-menu-content>button{text-align:left}
+.project-menu-content>.menu-range{font-size:11px;color:var(--muted)}
+.project-menu-content>.menu-range input{width:100%}
+@media(max-width:1365px){main>header{gap:5px;padding:8px 12px}main>header>strong{font-size:14px}main>header #studioQuickActions{gap:3px}main>header #studioQuickActions button{font-size:11px;padding-inline:8px}}

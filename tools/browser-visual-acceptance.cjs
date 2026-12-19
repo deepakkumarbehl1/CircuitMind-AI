@@ -56,9 +56,13 @@ async function main(){
   await page.locator('#nav button[data-go="Learn"]').click();
   if(!(await page.locator('#homeDashboard').isVisible())||await page.locator('#academy').isVisible())throw Error('Home still contains the Academy panel');
   await page.getByRole('button',{name:'Architect',exact:true}).click();await page.waitForTimeout(120)
-  const base=await page.evaluate(()=>({nav:document.querySelector('main>nav')?.getBoundingClientRect().width,canvas:document.querySelector('#map')?.getBoundingClientRect(),drawer:document.querySelector('#componentRail')?.getBoundingClientRect(),inspector:document.querySelector('#inspectorRail')?.getBoundingClientRect(),empty:document.querySelector('main')?.dataset.emptyCircuit,library:document.querySelector('#ideFrame')?.dataset.library,overflow:document.documentElement.scrollWidth>innerWidth}))
+  const base=await page.evaluate(()=>({nav:document.querySelector('main>nav')?.getBoundingClientRect().width,canvas:document.querySelector('#map')?.getBoundingClientRect(),drawer:document.querySelector('#componentRail')?.getBoundingClientRect(),inspector:document.querySelector('#inspectorRail')?.getBoundingClientRect(),instrumentHidden:document.querySelector('#instrumentDrawer')?.hidden,empty:document.querySelector('main')?.dataset.emptyCircuit,library:document.querySelector('#ideFrame')?.dataset.library,overflow:document.documentElement.scrollWidth>innerWidth}))
   await shot(page,'visual-empty-studio');results.push({state:'empty-studio',...base})
-  await page.getByRole('button',{name:'Components'}).click();await page.waitForTimeout(350)
+  if(base.library!=='open')throw Error('Studio did not open its component drawer')
+  if(!base.instrumentHidden)throw Error('Instrument drawer is visible before the user opens it')
+  await page.getByRole('button',{name:'Close component library'}).click();
+  if(await page.locator('#componentRail').isVisible())throw Error('Component drawer did not close')
+  await page.getByRole('button',{name:'Add component'}).click();await page.waitForTimeout(350)
   const images=await page.locator('#parts img').evaluateAll(nodes=>nodes.slice(0,20).map(img=>({src:img.currentSrc||img.src,naturalWidth:img.naturalWidth,naturalHeight:img.naturalHeight,complete:img.complete})))
   const imageFailures=images.filter(x=>!x.complete||x.naturalWidth===0)
   await shot(page,'visual-library-open');results.push({state:'library-open',imageCount:images.length,imageFailures,drawerOpen:await page.locator('#ideFrame').getAttribute('data-library')})
@@ -76,8 +80,8 @@ async function main(){
   if(!(await page.locator('#electricalInspector').isVisible()))throw Error('Electrical intelligence disclosure did not open');
   await page.locator('#reviewExtras>summary').click();
   if(!(await page.locator('#mentorDock').isVisible())||!(await page.locator('#sheets').isVisible()))throw Error('Engineering tools were lost from Review');
-  await page.getByRole('button',{name:'Architect',exact:true}).click();await page.waitForTimeout(100);await page.getByRole('button',{name:'Tools'}).click();await page.waitForTimeout(80);await shot(page,'visual-instrument-expanded');await page.getByRole('button',{name:'Minimize instruments'}).click();await page.waitForTimeout(80);await shot(page,'visual-instrument-minimized')
-  for(const [label,name] of [['Soft Ivory','visual-light'],['Midnight Black','visual-dark'],['Nature Green','visual-nature']]){await page.getByRole('button',{name:'Appearance'}).click();await page.locator('#appearanceTheme').selectOption({label});await page.locator('#appearanceDialog button[value=cancel]').click();await page.waitForTimeout(50);await shot(page,name)}
+  await page.getByRole('button',{name:'Architect',exact:true}).click();await page.waitForTimeout(100);await page.getByRole('button',{name:'Instruments',exact:true}).click();await page.waitForTimeout(80);await shot(page,'visual-instrument-expanded');await page.getByRole('button',{name:'Minimize instruments'}).click();await page.waitForTimeout(80);await shot(page,'visual-instrument-minimized')
+  for(const [label,name] of [['Light','visual-light'],['Dark','visual-dark'],['Nature','visual-nature']]){await page.locator('#studioQuickActions').getByRole('button',{name:label,exact:true}).click();await page.waitForTimeout(50);await shot(page,name)}
   const viewportChecks=await page.evaluate(()=>({canvas:document.querySelector('#map')?.getBoundingClientRect(),bodyWidth:document.body.scrollWidth,viewport:innerWidth,header:document.querySelector('main>header')?.getBoundingClientRect(),nav:document.querySelector('main>nav')?.getBoundingClientRect()}));results.push({state:'desktop-layout',...viewportChecks})
   if(recording){
    clearInterval(capture);await pending
