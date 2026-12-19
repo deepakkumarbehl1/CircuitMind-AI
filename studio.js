@@ -51,6 +51,15 @@ function constructIdeShell(){
  const studio=document.getElementById('Studio')
  if(studio){const article=studio.querySelector('article');if(article){const panel=article.querySelector(':scope > div');const side=article.querySelector(':scope > aside');if(side)inspector.append(side);if(panel)studio.insertBefore(panel,studio.firstChild)}}
  move('architect',workspace);move('sheets',inspector);move('simulationPanel',drawer)
+ const selectedCard=document.createElement('section')
+ selectedCard.id='studioSelectedCard'
+ selectedCard.className='card studio-selection'
+ selectedCard.hidden=true
+ selectedCard.innerHTML='<header><h2 id="studioSelectedName"></h2><button type="button" id="studioInspectorClose" aria-label="Close component inspector">×</button></header><p id="studioSelectedPins"></p><div><button type="button" id="studioSelectedRemove">Delete component</button><button type="button" id="studioSelectedReview">Engineering Review</button></div>'
+ inspector.prepend(selectedCard)
+ selectedCard.querySelector('#studioInspectorClose').onclick=()=>{main.dataset.inspector='collapsed'}
+ selectedCard.querySelector('#studioSelectedRemove').onclick=()=>document.getElementById('remove').click()
+ selectedCard.querySelector('#studioSelectedReview').onclick=()=>go('Review')
  const simulationPanel=document.getElementById('simulationPanel')
  if(simulationPanel&&!document.getElementById('instrumentPanelControls')){
   const summary=simulationPanel.querySelector('summary'),controls=document.createElement('span');controls.id='instrumentPanelControls';controls.className='instrument-panel-controls';controls.innerHTML='<button type="button" data-instrument-action="minimize" aria-label="Minimize instruments">−</button><button type="button" data-instrument-action="close" aria-label="Close instruments">×</button>'
@@ -739,6 +748,17 @@ function edit(){
  $('pick').replaceChildren(...d.loads.map((l,i)=>new Option(l.name+' #'+(i+1),i)))
  $('pick').selectedIndex=idx
  const l=d.loads[idx]
+ const selection=$('studioSelectedCard')
+ if(selection){
+  selection.hidden=!l
+  if(l){
+   const terminals=Parts.model(l)?.pads?.length||0
+   $('studioSelectedName').textContent=l.name
+   $('studioSelectedPins').textContent=(Parts.isController(l)?'Controller':'Component')+' · '+(terminals?terminals+' physical terminals':'Terminal mapping unavailable')
+   $('studioSelectedRemove').textContent=Parts.isController(l)?'Delete controller':'Delete component'
+   $('studioSelectedRemove').disabled=Boolean(l.locked)
+  }
+ }
  const main=document.querySelector('main')
  if(main&&l)main.dataset.inspector='open'
  renderStressInspector(l)

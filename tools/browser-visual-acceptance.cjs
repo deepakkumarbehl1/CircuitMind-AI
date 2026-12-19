@@ -60,6 +60,10 @@ async function main(){
   const populated=await page.evaluate(()=>({loads:document.querySelectorAll('#parts .hardwareCard').length,svg:document.querySelector('#map svg')?.getBoundingClientRect(),parts:[...document.querySelectorAll('#map [data-part]')].length,empty:document.querySelector('main')?.dataset.emptyCircuit}))
   await shot(page,'visual-populated-studio');results.push({state:'populated-studio',...populated})
   const firstPart=page.locator('#map [data-part]').first();if(await firstPart.count())await firstPart.click();await page.waitForTimeout(80);await shot(page,'visual-selected-controller')
+  await page.locator('#studioSelectedCard').waitFor({state:'visible'})
+  if(!(await page.locator('#studioSelectedPins').innerText()).includes('physical terminals'))throw Error('Controller terminal summary missing')
+  await page.locator('#studioInspectorClose').click()
+  await page.locator('#studioSelectedCard').waitFor({state:'hidden'})
   await page.locator('button[aria-label="Review"]').click();await page.waitForTimeout(100);await shot(page,'visual-engineering-review')
   await page.getByRole('button',{name:'Architect',exact:true}).click();await page.waitForTimeout(100);await page.getByRole('button',{name:'Tools'}).click();await page.waitForTimeout(80);await shot(page,'visual-instrument-expanded');await page.getByRole('button',{name:'Minimize instruments'}).click();await page.waitForTimeout(80);await shot(page,'visual-instrument-minimized')
   for(const [label,name] of [['Soft Ivory','visual-light'],['Midnight Black','visual-dark'],['Nature Green','visual-nature']]){await page.getByRole('button',{name:'Appearance'}).click();await page.locator('#appearanceTheme').selectOption({label});await page.locator('#appearanceDialog button[value=cancel]').click();await page.waitForTimeout(50);await shot(page,name)}

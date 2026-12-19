@@ -24,6 +24,13 @@ main[data-inspector="collapsed"] #ideFrame{grid-template-columns:minmax(0,1fr)!i
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001ms!important;transition-duration:.001ms!important;scroll-behavior:auto!important}}
 
 /* Release visual rectification: Studio is canvas-first by default. */
+.studio-selection{display:none}
+main[data-route=Architect] .studio-selection:not([hidden]){display:block;padding:18px;margin:0 0 12px;border-radius:17px;box-shadow:0 5px 0 #8291a21a}
+.studio-selection header,.studio-selection>div{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.studio-selection header h2{margin:0;font:700 17px/1.2 system-ui;overflow-wrap:anywhere;min-width:0}
+.studio-selection p{margin:14px 0;padding:9px;border-radius:9px;background:color-mix(in srgb,var(--surface) 85%,#36a995);color:var(--text)}
+.studio-selection #studioSelectedRemove{background:color-mix(in srgb,var(--surface) 85%,#eb645c);color:var(--text)}
+main[data-route=Architect] .inspector-rail{background:var(--bg);border-left:0}
 body[data-theme="Soft Ivory"] main{--bg:#f5f8fc;--canvas-bg:#f5f8fc;--surface:#fff;--surface-2:#edf4f6;--text:#172739;--muted:#566979;--line:#d6dfe8;--accent:#f46560}
 main[data-route=Learn] #homeDashboard h1{font:700 clamp(32px,3.4vw,50px)/1.12 system-ui;letter-spacing:-.035em;margin:26px 0 12px}
 main[data-route=Learn] #workspaceSurface{padding:0}
