@@ -1,0 +1,399 @@
+{
+  "snapshot": "git-tracked-working-tree",
+  "startScript": "node server.js",
+  "packageLock": true,
+  "serverEntries": 55,
+  "dependencyFiles": [
+    "node_modules/fflate/umd/index.js"
+  ],
+  "runtime": [
+    {
+      "file": "index.html",
+      "url": "/",
+      "tracked": true,
+      "exists": true,
+      "class": "runtime-code"
+    },
+    {
+      "file": "glass.css",
+      "url": "/glass.css",
+      "tracked": true,
+      "exists": true,
+      "class": "runtime-code"
+    },
+    {
+      "file": "engine.js",
+      "url": "/engine.js",
+      "tracked": true,
+      "exists": true,
+      "class": "runtime-code"
+    },
+    {
+      "file": "studio.js",
+      "url": "/studio.js",
+      "tracked": true,
+      "exists": true,
+      "class": "runtime-code"
+    },
+    {
+      "file": "firmware.js",
+      "url": "/firmware.js",
+      "tracked": true,
+      "exists": true,
+      "class": "runtime-code"
+    },
+    {
+      "file": "documentation.js",
+      "url": "/documentation.js",
+      "tracked": true,
+      "exists": true,
+      "class": "runtime-code"
+    },
+    {
+      "file": "node_modules/fflate/umd/index.js",
+      "url": "/fflate.js",
+      "tracked": true,
+      "exists": true,
+      "class": "installed-dependency"
+    },
+    {
+      "file": "account.js",
+      "url": "/account.js",
+      "tracked": true,
+      "exists": true,
+      "class": "runtime-code"
+    },
+    {
+      "file": "schema.js",
+      "url": "/schema.js",
+      "tracked": true,
+      "exists": true,
+      "class": "runtime-code"
+    },
+    {
+      "file": "registry.js",
+      "url": "/registry.js",
+      "tracked": true,
+      "exists": true,
+      "class": "runtime-code"
+    },
+    {
+      "file": "physical-assets.js",
+      "url": "/physical-assets.js",
+      "tracked": true,
+      "exists": true,
+      "class": "runtime-code"
+    },
+    {
+      "file": "coreLibrary.js",
+      "url": "/coreLibrary.js",
+      "tracked": true,
+      "exists": true,
+      "class": "runtime-code"
+    },
+    {
+      "file": "adafruitLibrary.js",
+      "url": "/adafruitLibrary.js",
+      "tracked": true,
+      "exists": true,
+      "class": "runtime-code"
+    },
+    {
+      "file": "kicadPackageLibrary.js",
+      "url": "/kicadPackageLibrary.js",
+      "tracked": true,
+      "exists": true,
+      "class": "runtime-code"
+    },
+    {
+      "file": "imported-library.js",
+      "url": "/imported-library.js",
+      "tracked": true,
+      "exists": true,
+      "class": "runtime-code"
+    },
+    {
+      "file": "electrical-profiles.js",
+      "url": "/electrical-profiles.js",
+      "tracked": true,
+      "exists": true,
+      "class": "runtime-code"
+    },
+    {
+      "file": "dependency-rules.js",
+      "url": "/dependency-rules.js",
+      "tracked": true,
+      "exists": true,
+      "class": "runtime-code"
+    },
+    {
+      "file": "electrical-safety.js",
+      "url": "/electrical-safety.js",
+      "tracked": true,
+      "exists": true,
+      "class": "runtime-code"
+    },
+    {
+      "file": "power-tree.js",
+      "url": "/power-tree.js",
+      "tracked": true,
+      "exists": true,
+      "class": "runtime-code"
+    },
+    {
+      "file": "datasheet-engine.js",
+      "url": "/datasheet-engine.js",
+      "tracked": true,
+      "exists": true,
+      "class": "runtime-code"
+    },
+    {
+      "file": "component-intelligence.js",
+      "url": "/component-intelligence.js",
+      "tracked": true,
+      "exists": true,
+      "class": "runtime-code"
+    },
+    {
+      "file": "engineering-review.js",
+      "url": "/engineering-review.js",
+      "tracked": true,
+      "exists": true,
+      "class": "runtime-code"
+    },
+    {
+      "file": "engineering-bom.js",
+      "url": "/engineering-bom.js",
+      "tracked": true,
+      "exists": true,
+      "class": "runtime-code"
+    },
+    {
+      "file": "engineering-corrections.js",
+      "url": "/engineering-corrections.js",
+      "tracked": true,
+      "exists": true,
+      "class": "runtime-code"
+    },
+    {
+      "file": "correction-engine.js",
+      "url": "/correction-engine.js",
+      "tracked": true,
+      "exists": true,
+      "class": "runtime-code"
+    },
+    {
+      "file": "enrichment.js",
+      "url": "/enrichment.js",
+      "tracked": true,
+      "exists": true,
+      "class": "runtime-code"
+    },
+    {
+      "file": "enrichment-dashboard.js",
+      "url": "/enrichment-dashboard.js",
+      "tracked": true,
+      "exists": true,
+      "class": "runtime-code"
+    },
+    {
+      "file": "catalog.js",
+      "url": "/catalog.js",
+      "tracked": true,
+      "exists": true,
+      "class": "runtime-code"
+    },
+    {
+      "file": "universal.js",
+      "url": "/universal.js",
+      "tracked": true,
+      "exists": true,
+      "class": "runtime-code"
+    },
+    {
+      "file": "universal-canvas.js",
+      "url": "/universal-canvas.js",
+      "tracked": true,
+      "exists": true,
+      "class": "runtime-code"
+    },
+    {
+      "file": "assets/components/esp32-s3-generated.png",
+      "url": "/assets/components/esp32-s3-generated.png",
+      "tracked": true,
+      "exists": true,
+      "class": "runtime-artwork"
+    },
+    {
+      "file": "editor.js",
+      "url": "/editor.js",
+      "tracked": true,
+      "exists": true,
+      "class": "runtime-code"
+    },
+    {
+      "file": "suppliers.js",
+      "url": "/suppliers.js",
+      "tracked": true,
+      "exists": true,
+      "class": "runtime-code"
+    },
+    {
+      "file": "discovery.js",
+      "url": "/discovery.js",
+      "tracked": true,
+      "exists": true,
+      "class": "runtime-code"
+    },
+    {
+      "file": "academy.js",
+      "url": "/academy.js",
+      "tracked": true,
+      "exists": true,
+      "class": "runtime-code"
+    },
+    {
+      "file": "circuit-universe.js",
+      "url": "/circuit-universe.js",
+      "tracked": true,
+      "exists": true,
+      "class": "runtime-code"
+    },
+    {
+      "file": "simulation.js",
+      "url": "/simulation.js",
+      "tracked": true,
+      "exists": true,
+      "class": "runtime-code"
+    },
+    {
+      "file": "virtual-lab.js",
+      "url": "/virtual-lab.js",
+      "tracked": true,
+      "exists": true,
+      "class": "runtime-code"
+    },
+    {
+      "file": "mentor-ui.js",
+      "url": "/mentor-ui.js",
+      "tracked": true,
+      "exists": true,
+      "class": "runtime-code"
+    },
+    {
+      "file": "hardware-advisor.js",
+      "url": "/hardware-advisor.js",
+      "tracked": true,
+      "exists": true,
+      "class": "runtime-code"
+    },
+    {
+      "file": "mentor.js",
+      "url": "/mentor.js",
+      "tracked": true,
+      "exists": true,
+      "class": "runtime-code"
+    },
+    {
+      "file": "assets/components/ds3231-breakout.svg",
+      "url": "assets/components/ds3231-breakout.svg",
+      "tracked": true,
+      "exists": true,
+      "class": "runtime-artwork"
+    },
+    {
+      "file": "assets/components/drv8833-breakout.svg",
+      "url": "assets/components/drv8833-breakout.svg",
+      "tracked": true,
+      "exists": true,
+      "class": "runtime-artwork"
+    },
+    {
+      "file": "assets/components/resistor-axial.svg",
+      "url": "assets/components/resistor-axial.svg",
+      "tracked": true,
+      "exists": true,
+      "class": "runtime-artwork"
+    },
+    {
+      "file": "assets/components/liion-2s-pack.svg",
+      "url": "assets/components/liion-2s-pack.svg",
+      "tracked": true,
+      "exists": true,
+      "class": "runtime-artwork"
+    },
+    {
+      "file": "assets/components/hc-sr04-module.svg",
+      "url": "assets/components/hc-sr04-module.svg",
+      "tracked": true,
+      "exists": true,
+      "class": "runtime-artwork"
+    },
+    {
+      "file": "pdf.min.mjs",
+      "url": "/pdf.min.mjs",
+      "tracked": true,
+      "exists": true,
+      "class": "runtime-code"
+    },
+    {
+      "file": "pdf.worker.min.mjs",
+      "url": "/pdf.worker.min.mjs",
+      "tracked": true,
+      "exists": true,
+      "class": "runtime-code"
+    },
+    {
+      "file": "sheets.js",
+      "url": "/sheets.js",
+      "tracked": true,
+      "exists": true,
+      "class": "runtime-code"
+    },
+    {
+      "file": "evelta.js",
+      "url": "/evelta.js",
+      "tracked": true,
+      "exists": true,
+      "class": "runtime-code"
+    },
+    {
+      "file": "components.js",
+      "url": "/components.js",
+      "tracked": true,
+      "exists": true,
+      "class": "runtime-code"
+    },
+    {
+      "file": "art.js",
+      "url": "/art.js",
+      "tracked": true,
+      "exists": true,
+      "class": "runtime-code"
+    },
+    {
+      "file": "kicad.js",
+      "url": "/kicad.js",
+      "tracked": true,
+      "exists": true,
+      "class": "runtime-code"
+    },
+    {
+      "file": "symbol-data.js",
+      "url": "/symbol-data.js",
+      "tracked": true,
+      "exists": true,
+      "class": "runtime-code"
+    },
+    {
+      "file": "canvas.js",
+      "url": "/canvas.js",
+      "tracked": true,
+      "exists": true,
+      "class": "runtime-code"
+    }
+  ],
+  "missing": [],
+  "untracked": [],
+  "status": "clean-tracked-runtime"
+}

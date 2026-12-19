@@ -113,6 +113,16 @@ The complete handler-routed run passed with zero page errors and zero failed
 requests. This closes the guidance acceptance item without changing the
 workspace layout or the independent Mentor/Advisor contracts.
 
+## Clean snapshot runtime checkpoint (2026-12-19)
+
+The release snapshot audit now parses the production server map against the
+tracked Git tree and package contract. It reports 55 existing mapped resources,
+zero missing resources, zero untracked mapped application files, a present lock
+file and `node server.js` as the start script. The orphaned untracked XL6009 SVG
+mapping was removed without touching the user-owned file; tracked hash-backed
+XL6009 artwork remains available. Evidence is in
+`RELEASE_SNAPSHOT_ACCEPTANCE.md` and gate `APP-RELEASE-SNAPSHOT-LOCAL`.
+
 ## Net highlighting acceptance checkpoint (2026-12-19)
 
 The generic canvas now supports explicit net focus through the Highlight net
