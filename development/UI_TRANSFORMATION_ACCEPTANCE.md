@@ -70,6 +70,16 @@ loads. It records 20 route/search cycles, residual DOM counts and reported heap
 delta. Synthetic rows are isolated fixtures and are not counted as production
 library records.
 
+## Portable source artifact
+
+`git archive --format=zip --output=CircuitMind-AI-ui-transformation-5d60429.zip
+HEAD` produced the clean source package from this checkpoint. The archive is
+107,046,777 bytes and contains 17,037 tracked entries, including `package.json`,
+`package-lock.json`, `server.js`, source-backed assets, tests and development
+records. It contains no `.git` directory, `.review` captures or `node_modules`.
+The archive is a source distribution: run `npm ci` and `npm start` on the target
+machine rather than relying on files outside the repository.
+
 ## Remaining UI goal items
 
 - `development/UI_CONTROL_INVENTORY.md` records the complete route-level
