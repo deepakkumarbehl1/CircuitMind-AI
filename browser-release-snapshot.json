@@ -3,9 +3,7 @@
   "startScript": "node server.js",
   "packageLock": true,
   "serverEntries": 55,
-  "dependencyFiles": [
-    "node_modules/fflate/umd/index.js"
-  ],
+  "dependencyFiles": [],
   "runtime": [
     {
       "file": "index.html",
@@ -48,13 +46,6 @@
       "tracked": true,
       "exists": true,
       "class": "runtime-code"
-    },
-    {
-      "file": "node_modules/fflate/umd/index.js",
-      "url": "/fflate.js",
-      "tracked": true,
-      "exists": true,
-      "class": "installed-dependency"
     },
     {
       "file": "account.js",
@@ -283,6 +274,13 @@
     {
       "file": "hardware-advisor.js",
       "url": "/hardware-advisor.js",
+      "tracked": true,
+      "exists": true,
+      "class": "runtime-code"
+    },
+    {
+      "file": "warning-coordinator.js",
+      "url": "/warning-coordinator.js",
       "tracked": true,
       "exists": true,
       "class": "runtime-code"

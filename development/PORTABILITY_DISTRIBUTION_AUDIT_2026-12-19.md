@@ -146,3 +146,25 @@ This audit establishes source-tree portability. It does not claim that every
 component has a verified electrical profile, that every external library can be
 re-imported without its source archive, or that physical hardware/toolchains
 are bundled.
+
+## Final combined checkpoint: `90f3cc3`
+
+The audit was repeated from a fresh `git archive 90f3cc3` export containing
+16,976 tracked files. No files from the parent Sigma project, another Codex
+worktree or a personal directory were copied into the export.
+
+- `npm ci --ignore-scripts`: passed; 11 locked packages installed.
+- `node --test`: **326 passed, 0 failed**.
+- `npm start` on isolated port `127.0.0.1:4287`: HTTP **200**.
+- `node tools/browser-warning-acceptance.cjs`: passed; real physical terminal
+  wiring, `CM-PIN-001` active/resolved lifecycle, pre-purchase Mentor handoff,
+  reload reevaluation and 390×844 panel visibility; zero page errors/failed
+  requests.
+- `node tools/browser-release-acceptance.cjs`: passed from the clean export,
+  including six workspaces, project export/reload, Mentor and responsive checks.
+
+The warning coordinator, browser acceptance harness, warning evidence JSON and
+acceptance records are tracked in the distributable tree. Direct localhost
+socket navigation, physical hardware, OCR/live external retrieval and native
+cross-family compiler setup remain separate limitations; they were not copied
+from personal state and are not misreported as portable runtime dependencies.
