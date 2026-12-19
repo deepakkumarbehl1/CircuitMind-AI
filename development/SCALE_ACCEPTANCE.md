@@ -1,6 +1,7 @@
 # Registry and large-circuit scale acceptance
 
-Checkpoint: `pending commit` (P2/P3 continuation from `47460f1`).
+Checkpoint: UI transformation follow-up checkpoint (P2/P3 continuation from
+`47460f1`).
 
 The controlled browser fixture uses the production server request handler, the
 real `catalog.js` bulk-registration API and the generic Studio renderer. Fixture

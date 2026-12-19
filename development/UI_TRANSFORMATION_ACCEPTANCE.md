@@ -40,9 +40,9 @@ passed: movable/minimizable/restorable/closable instrument drawer with preserved
 transient analysis selection and deterministic reopen behavior
 node tools/browser-visual-acceptance.cjs
 passed: empty, library-open, populated, selected-controller, review, instrument,
-light/dark/nature, tablet and mobile screenshots; 17 card images loaded with
-0 failures; no desktop/tablet/mobile horizontal overflow; populated SVG stayed
-inside the canvas viewport
+light/dark/nature, 1366×768, 1280×720, tablet and mobile screenshots; 17 card
+images loaded with 0 failures; no desktop/tablet/mobile horizontal overflow;
+populated SVG stayed inside the canvas viewport
 node tools/browser-control-inventory.cjs
 observed visible control inventory across Learn, Architect, Build, Simulate,
 Code and Review: 55 / 129 / 60 / 56 / 42 / 55 controls respectively
@@ -52,17 +52,37 @@ The browser journeys use the existing server-handler transport because direct
 localhost socket navigation remains documented as an external blocker. No
 direct-socket browser pass is claimed here.
 
+## Performance and scale evidence
+
+The measured interaction record is maintained in
+[`PERFORMANCE_ACCEPTANCE.md`](PERFORMANCE_ACCEPTANCE.md) and
+`browser-performance-acceptance.json`. It includes startup, keyboard input,
+component search, exact placement, physical wiring, movement, zoom and all six
+workspace switches, with page-error and failed-request capture. The recorded
+before/after comparison against checkpoint `76376ab` remains explicit about
+cache/process variance and interactions that exceed the aspirational 100 ms
+budget; no threshold is used to hide those costs.
+
+The generic scale record in [`SCALE_ACCEPTANCE.md`](SCALE_ACCEPTANCE.md) and
+`browser-scale-acceptance.json` verifies indexed search at isolated 10,000 and
+25,000-row registries and generic rendering of 25, 50 and 100 placed physical
+loads. It records 20 route/search cycles, residual DOM counts and reported heap
+delta. Synthetic rows are isolated fixtures and are not counted as production
+library records.
+
 ## Remaining UI goal items
 
 - `development/UI_CONTROL_INVENTORY.md` records the complete route-level
   inventory and behavior matrix for the visible controls. Dedicated product
   functions remain grouped under the existing task routes rather than being
   split into additional top-level URLs.
-- Performance measurements for startup, keyboard input, search, placement,
-  wiring, zoom and workspace switching need a new before/after run against this
-  branch; existing performance evidence remains historical and is not replaced.
-- Tablet/mobile and 25/50/100-component acceptance remain pending beyond the
-  existing broad IDE and touch records.
+- The latest measured run retains visible bottlenecks in first Architect load,
+  exact placement, Review scan and documentation opening. These are recorded
+  limitations rather than reasons for an unbounded optimization loop.
+- A fresh replay of the performance harness after the drawer became on-demand
+  timed out while waiting for a DOM milestone in the handler-routed browser;
+  the previously successful before/after run remains the canonical timing
+  evidence, and this retry is not claimed as a pass.
 - Direct localhost socket/browser verification remains blocked as recorded in
   `development/EXTERNAL_BLOCKERS.md`.
 
