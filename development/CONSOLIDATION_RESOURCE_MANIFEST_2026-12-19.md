@@ -109,3 +109,23 @@ The source ZIP must be produced from the final committed integration checkpoint 
 external C/D archives. The ZIP path, entry count, byte size and SHA-256 must be recorded
 in the final handoff after the checkpoint is committed. Main promotion and GitHub push
 remain explicit manual actions.
+
+## Verification evidence for this checkpoint
+
+- `npm test`: **331 passed, 0 failed** on the integration worktree.
+- Clean archive export `cm-portability-c7771fc`: `npm ci` installed 11 packages; the
+  committed server returned HTTP 200 and served both `architect.js` and `startup.js`.
+- Clean-export regression: **331 passed, 0 failed**.
+- Clean-export browser journeys: startup (normal, timeout, optional failure and saved
+  workspace recovery), release six-workspace journey, Smart Warning, Academy/Universe,
+  Virtual Lab, pre-purchase, registry integrity and the Architect module/physical
+  transfer journey all passed with zero page errors. The registry browser journey
+  selected eight components across Fritzing and Adafruit categories and verified
+  placement, terminals, wiring, rotation, undo/redo and reload.
+- The legacy `browser-wiring-smoke.cjs` assumes an older visible search control and
+  reports a selector timeout when run against the current consolidated shell; this is
+  a harness limitation, not a failed production path. The current `browser-ide-acceptance`
+  and registry journeys cover the same user-facing search, placement and wiring paths.
+- Final registry audit: 10,126 source definitions, 8,732 unique variants, 8,125 unique
+  physical artworks, 10,126 placement-eligible definitions and 3 source-backed
+  electrical profiles. These remain separate counts by design.
