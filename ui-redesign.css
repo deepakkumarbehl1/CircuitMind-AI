@@ -206,6 +206,8 @@ main[data-route=Architect] #componentRail #parts{max-height:calc(100vh - 255px);
 .component-rail #parts .physical-card::after{content:'+';position:absolute;right:10px;top:50%;transform:translateY(-50%);color:#087f74;font:700 18px system-ui}
 .component-rail #parts .physical-card b{font-size:12px}
 .component-rail #parts .physical-card small{font-size:10px;color:var(--muted)}
+.physical-evidence-badge{display:block;margin-top:3px;font-style:normal;font-size:9px;color:#14786d}
+.physical-evidence-badge[data-status="incomplete"]{color:#a35c32}
 main[data-route=Architect] #Studio>div.card>section:has(#pick),main[data-route=Architect] #Studio>div.card>#fields,main[data-route=Architect] #Studio>div.card>#source,main[data-route=Architect] #Studio>div.card>[data-go=Power]{display:none}
 main[data-route=Architect] #instrumentDrawer{max-height:46vh}
 .instrument-drawer[hidden]{display:none!important}

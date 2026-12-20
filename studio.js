@@ -1274,7 +1274,7 @@ function library(){
     const rawImage=p.thumbnail||p.asset
     const image=typeof rawImage==='string'&&(/^(?:data:image\/|\/assets\/|assets\/)/i.test(rawImage))
       ?(rawImage.startsWith('assets/')?'/'+rawImage:rawImage):null
-    btn.innerHTML='<img loading="lazy" decoding="async" alt=""><span><b></b><small></small></span>'
+    btn.innerHTML='<img loading="lazy" decoding="async" alt=""><span><b></b><small></small><em class="physical-evidence-badge"></em></span>'
     const img=btn.querySelector('img');
     img.alt=p.name+' physical artwork'
     const fallback='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 80"><rect width="120" height="80" rx="8" fill="#263746"/><path d="M28 22h64v36H28zM18 30h10M18 40h10M18 50h10M92 30h10M92 40h10M92 50h10" fill="none" stroke="#d0a86e" stroke-width="3"/><text x="60" y="72" fill="#fff" font-size="8" text-anchor="middle">source artwork pending</text></svg>')
@@ -1285,6 +1285,10 @@ function library(){
     const profileKind=p.profileKind||(p.type==='board'?'controller':'physical')
     const dimension=Number.isFinite(p.widthMM)&&Number.isFinite(p.heightMM)?' · '+p.widthMM.toFixed(1)+'×'+p.heightMM.toFixed(1)+' mm':''
     btn.querySelector('small').textContent=p.pads.length+' terminals · '+(kindLabels[profileKind]||'Physical component')+' · '+(p.manufacturer||'CircuitMind registry')+' · '+(p.sourceName||'CircuitMind verified board registry')
+    const evidenceBadge=btn.querySelector('.physical-evidence-badge')
+    const incomplete=profileKind==='bare-ic'||profileKind==='schematic-symbol'||String(p.license||'').toUpperCase().includes('UNVERIFIED')||p.electricalStatus==='incomplete'
+    evidenceBadge.textContent=incomplete?'Evidence incomplete':'Physical definition verified'
+    evidenceBadge.dataset.status=incomplete?'incomplete':'verified'
     btn.title=(p.variant||p.name)+' · '+(p.license||'source tracked')+dimension+(profileKind==='bare-ic'?' · bare package, not a complete converter/module':'')
     btn.ondragstart=e=>e.dataTransfer.setData('application/x-physical',p.id)
     btn.onclick=()=>{ if(typeof window.chooseHardware==='function')window.chooseHardware(p) }
