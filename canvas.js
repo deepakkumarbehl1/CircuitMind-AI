@@ -299,13 +299,22 @@ function renderCanvas(){
   })
   contacts+='</g>'
  }
+ const routedPath=(from,to)=>{
+  const dx=to.x-from.x,dy=to.y-from.y
+  // Keep short nets direct; longer nets use a restrained orthogonal route so
+  // connections remain legible and stable while components move or zoom.
+  if(Math.hypot(dx,dy)<90)return 'M'+from.x+' '+from.y+' L'+to.x+' '+to.y
+  const midX=Math.round((from.x+to.x)/2)
+  return 'M'+from.x+' '+from.y+' L'+midX+' '+from.y+' L'+midX+' '+to.y+' L'+to.x+' '+to.y
+ }
  connections.forEach(([a,z],i)=>{
   const from=spots.get(key(a)),to=spots.get(key(z))
   if(!from||!to)return
   const h=Parts.ref(d,a).pad,t=Parts.ref(d,z).pad
-  const color=({ground:'#a3b6ce',power:'#ff6c78'})[h.kind]||(t.label==='SCL'?'#fac85d':'#53e5c1')
-  const path='M'+from.x+' '+from.y+' C'+(from.x+75)+' '+from.y+' '+(to.x-75)+' '+to.y+' '+to.x+' '+to.y
-  wires+='<g data-wire="'+i+'" data-selected="'+(highlighted.has(i)?'true':'false')+'" tabindex="0" role="button" aria-label="Wire '+HardwareArt.esc(h.id+' '+h.label+' to '+t.label)+'. Shift-click to highlight this net."><title>'+HardwareArt.esc(h.id+' '+h.label+' → '+t.label)+' · Click to disconnect · Shift-click to highlight net</title><path class="wire-hit" d="'+path+'" stroke="transparent" stroke-width="14" fill="none"/><path class="wire-visible'+(highlighted.has(i)?' wire-selected':'')+'" d="'+path+'" stroke="'+color+'" stroke-width="2.5" fill="none"/></g>'
+  const configured=getComputedStyle(map).getPropertyValue('--wire-color').trim()||'#53e5c1'
+  const color=({ground:'#a3b6ce',power:'#ff6c78'})[h.kind]||(t.label==='SCL'?'#fac85d':configured)
+  const path=routedPath(from,to)
+  wires+='<g data-wire="'+i+'" data-selected="'+(highlighted.has(i)?'true':'false')+'" tabindex="0" role="button" aria-label="Wire '+HardwareArt.esc(h.id+' '+h.label+' to '+t.label)+'. Shift-click to highlight this net."><title>'+HardwareArt.esc(h.id+' '+h.label+' → '+t.label)+' · Click to disconnect · Shift-click to highlight net</title><path class="wire-hit" d="'+path+'" stroke="transparent" stroke-width="16" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path class="wire-visible'+(highlighted.has(i)?' wire-selected':'')+'" d="'+path+'" stroke="'+color+'" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>'
  })
  const crossings=detectWireCrossings((d.wires||[]),spots),crossingMarkup=crossings.map(crossing=>{
   const connected=crossingIsConnected(crossing),id=HardwareArt.esc(crossing.a+'~'+crossing.b)
