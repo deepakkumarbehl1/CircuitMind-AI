@@ -1066,6 +1066,8 @@ function go(k){
  $('workspaceHint').textContent={Learn:'Current project and workspace shortcuts.',Architect:'Choose physical variants and build topology on the shared canvas.',Build:'Construct the circuit on the shared canvas; power analysis stays in the inspector.',Simulate:'Start the numerical engine and connect virtual instruments to nodes or branches.',Code:'Generate, review and export firmware from the current topology.',Review:'Inspect deterministic findings, evidence and unresolved requirements.',Academy:'Practice engineering on the shared project.'}[k]
  if($('workspaceMode'))$('workspaceMode').textContent=labels[k]
  if($('workspaceModeHint'))$('workspaceModeHint').textContent=$('workspaceHint').textContent
+ const headerTitle=document.querySelector('main>header>strong')
+ if(headerTitle)headerTitle.textContent=k==='Learn'?'My projects':(d?.name||'Untitled project')
  if($('ideComponentCount'))$('ideComponentCount').textContent=d.loads.length
  if($('ideConnectionCount'))$('ideConnectionCount').textContent=String(typeof Parts!=='undefined'?Parts.edges(d).length:(d.wires||[]).length)
  if($('ideStatus'))$('ideStatus').textContent='Ready · '+k
