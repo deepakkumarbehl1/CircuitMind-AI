@@ -83,13 +83,23 @@ async function main(){
   await page.getByRole('button',{name:'Add component'}).click()
   await page.locator('#filter').fill('HC-SR04');await page.waitForFunction(()=>[...document.querySelectorAll('#parts .physical-card')].some(card=>card.textContent.includes('HC-SR04')))
   await page.locator('#parts .physical-card').filter({hasText:'HC-SR04'}).first().click();await page.waitForTimeout(150)
+  await page.getByRole('button',{name:'Add component'}).click();await page.waitForTimeout(80)
+  const categoryJourneys=[['Resistor','resistor'],['LED','LED'],['rocker','switch'],['motor','motor'],['Battery','battery']]
+  const categoryResults=[]
+  for(const [query,label] of categoryJourneys){
+   if(!(await page.locator('#filter').isVisible())){await page.getByRole('button',{name:'Add component'}).click();await page.waitForTimeout(80)}
+   await page.locator('#filter').fill(query);await page.waitForTimeout(120)
+   const card=page.locator('#parts .physical-card').first();const available=await card.count()
+   if(!available)throw Error('No searchable physical definition for '+label)
+   await card.click();await page.waitForTimeout(100);categoryResults.push({label,placed:true})
+  }
   const populated=await page.evaluate(()=>({loads:document.querySelectorAll('#parts .hardwareCard').length,svg:document.querySelector('#map svg')?.getBoundingClientRect(),parts:[...document.querySelectorAll('#map [data-part]')].length,empty:document.querySelector('main')?.dataset.emptyCircuit}))
-  if(populated.parts<2)throw Error('The design comparison circuit lacks its board and sensor')
+  if(populated.parts<7)throw Error('The multi-category Studio journey did not place all requested generic components')
   await page.locator('.canvas-more').evaluate(el=>{el.open=true})
   const wireControl=page.locator('#wireColor');if(!(await wireControl.count()))throw Error('Studio toolbar is missing direct wire colour control')
   await wireControl.evaluate((el,value)=>{el.value=value;el.dispatchEvent(new Event('input',{bubbles:true}))},'#276f67');await page.waitForTimeout(40)
   if((await page.evaluate(()=>getComputedStyle(document.documentElement).getPropertyValue('--wire-color').trim()))!=='#276f67')throw Error('Wire colour control did not update the shared canvas palette')
-  await shot(page,'visual-populated-studio');results.push({state:'populated-studio',...populated})
+  await shot(page,'visual-populated-studio');results.push({state:'populated-studio',...populated,categoryResults})
   const firstPart=page.locator('#map [data-part]').first();if(await firstPart.count())await firstPart.click();await page.waitForTimeout(80);await shot(page,'visual-selected-controller')
   await page.locator('#studioSelectedCard').waitFor({state:'visible'})
   if(!(await page.locator('#studioSelectedPins').innerText()).includes('physical terminals'))throw Error('Controller terminal summary missing')
