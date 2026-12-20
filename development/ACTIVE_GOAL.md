@@ -12,6 +12,8 @@ Dedicated workspace follow-up: Build Planner now opens the actual power/architec
 
 Navigation fidelity follow-up: Home and Engineering Review now enter with the expanded green navigation rail used by the approved reference, while Studio, Build, Simulation and Firmware retain the compact rail. The refreshed Home and Review captures match the reference hierarchy more closely and the visual journey remains green across the responsive viewports. Exact typography, artwork scale and final frame parity remain open.
 
+Rail proportion follow-up: the expanded Home and Review rail is now 124 px at desktop widths, matching the reference's narrow labeled rail more closely than the previous 208 px layout. The updated Home capture preserves the heading, recent-project card and quick links while giving the content more horizontal room. Handler-routed visual acceptance still passes with no overflow or runtime errors.
+
 ## Controlled P2/P3 engineering integration checkpoint (2026-12-19)
 
 The engineering handoff from `codex/engineering-corrections` was integrated

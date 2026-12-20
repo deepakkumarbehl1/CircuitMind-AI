@@ -234,4 +234,10 @@ main[data-route=Simulate] #simulationPanel[open]{max-height:none;overflow:visibl
 main[data-route=Simulate] #instrumentDrawer #simulationPanel{position:absolute;top:10px;left:8px;right:8px;width:auto}
 main[data-route=Simulate] #workspaceComponentsToggle{display:none}
 main[data-route=Code] #workspaceContext .context-actions{display:none}
+@media(min-width:1051px){
+ main[data-route=Learn],main[data-route=Review]{grid-template-columns:124px minmax(0,1fr)!important}
+ main[data-route=Learn]>nav#nav button,main[data-route=Review]>nav#nav button{justify-content:flex-start;padding-inline:10px;gap:8px}
+ main[data-route=Learn]>nav#nav button span,main[data-route=Review]>nav#nav button span{display:inline;font-size:11px}
+ main[data-route=Learn]>nav#nav strong,main[data-route=Review]>nav#nav strong{margin-left:auto;margin-right:auto}
+}
 @media(max-width:900px){main[data-route=Simulate] #workspaceSurface{width:100%;min-height:500px}main[data-route=Simulate] #instrumentDrawer:not([hidden]){position:relative!important;top:auto!important;right:auto!important;bottom:auto!important;left:auto!important;width:100%;max-height:none;border-radius:0}}
