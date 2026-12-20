@@ -71,8 +71,24 @@
   return {schema:1,id:'physical:'+key,type:'module',name:name||variant,manufacturer:author||null,variant,revision:revision||null,category,profileKind,aliases:[file,moduleId,name].filter(Boolean),asset:hash?'/assets/parts/'+hash+'.png':null,thumbnail:hash?'/assets/parts/'+hash+'.png':null,art:'physical',w,h,sourceW:rawWidth,sourceH:rawHeight,pads:scaledPads,internal,widthMM,heightMM,dimensionSource,props:evidenceProps,source:source.url,sourceName:source.name,license:source.license,assetStatus:hash?'source-backed-physical-artwork':'missing-artwork'}
  }
  const profiles=rows.map(profile)
+ // A physical asset hash is only safe when every source definition using it
+ // identifies the same component. Several imported archives reused one SVG
+ // for unrelated records; displaying it would mislead users. Quarantine those
+ // collisions universally and let HardwareArt render its labelled fallback.
+ const artworkNames=new Map()
+ for(const p of profiles){if(!p.asset)continue;const hash=p.asset.split('/').pop().replace(/\.png$/,'');if(!artworkNames.has(hash))artworkNames.set(hash,new Set());artworkNames.get(hash).add(normalize(p.name))}
+ const ambiguousArtwork=new Set([...artworkNames].filter(([,names])=>names.size>1).map(([hash])=>hash))
+ for(let i=0;i<profiles.length;i++){
+  const p=profiles[i],hash=p.asset?.split('/').pop().replace(/\.png$/,'')
+  if(hash&&ambiguousArtwork.has(hash))profiles[i]={...p,asset:null,thumbnail:null,assetStatus:'ambiguous-source-artwork',artworkIssue:'The source hash is shared by unrelated component identities; artwork is quarantined.'}
+ }
  // Keep every source row for provenance and audit, but expose one deterministic
  // variant in Studio search so repeated community copies do not clutter results.
+ // If the same exact identity/name has genuinely different terminal counts, do
+ // not silently discard one revision: expose both with a stable disambiguator.
+ const countConflicts=new Map(),conflictSeen=new Map()
+ for(const p of profiles){const k=p.variant+'|'+normalize(p.name),set=countConflicts.get(k)||new Set();set.add(p.pads.length);countConflicts.set(k,set)}
+ for(let i=0;i<profiles.length;i++){const p=profiles[i],k=p.variant+'|'+normalize(p.name),set=countConflicts.get(k);if(set?.size>1){const ordinal=(conflictSeen.get(k)||0)+1;conflictSeen.set(k,ordinal);profiles[i]={...p,variant:p.variant+' · '+p.sourceName+' · '+p.pads.length+' terminals',aliases:[...p.aliases,p.variant],identityConflict:'same identity has conflicting terminal counts',conflictOrdinal:ordinal}}}
  let searchProfiles=[...new Map(profiles.map(p=>[p.variant,p])).values()]
  const validTerminals=p=>Array.isArray(p.pads)&&p.pads.length>0&&p.pads.every(a=>a.id&&Number.isFinite(a.x)&&Number.isFinite(a.y))
  const validGraphics=p=>Boolean(p.asset&&(/^[a-f0-9]{64}\.(?:png|svg)$/.test(p.asset.split('/').pop())||/^\/assets\/components\/[a-z0-9_.-]+\.(?:svg|png)$/i.test(p.asset)))
@@ -102,7 +118,7 @@
  const page=(query,options={})=>{const offset=Math.max(0,Number(options.offset)||0),limit=Math.max(0,Math.min(500,Number(options.limit)||120)),matches=matching(query,options);return {items:matches.slice(offset,offset+limit),total:matches.length}}
  const search=(query,options={})=>page(query,options).items
  const counts={}
- const refreshCounts=()=>Object.assign(counts,{sourceDefinitions:rows.length,importedDefinitions:profiles.length,rejectedDefinitions:profiles.filter(p=>!validTerminals(p)).length,searchIndexedDefinitions:searchProfiles.length,searchablePhysicalDefinitions:searchProfiles.filter(validTerminals).length,validPhysicalGraphics:searchProfiles.filter(validGraphics).length,validTerminalMappings:searchProfiles.filter(validTerminals).length,placementEligibleDefinitions:searchProfiles.filter(p=>validTerminals(p)&&validGraphics(p)).length,electricallyDocumentedDefinitions:0,uniqueComponentVariants:searchProfiles.length,uniquePhysicalArtwork:new Set(profiles.map(p=>p.asset).filter(Boolean)).size})
+ const refreshCounts=()=>Object.assign(counts,{sourceDefinitions:rows.length,importedDefinitions:profiles.length,rejectedDefinitions:profiles.filter(p=>!validTerminals(p)).length,searchIndexedDefinitions:searchProfiles.length,searchablePhysicalDefinitions:searchProfiles.filter(validTerminals).length,validPhysicalGraphics:searchProfiles.filter(validGraphics).length,validTerminalMappings:searchProfiles.filter(validTerminals).length,placementEligibleDefinitions:searchProfiles.filter(validTerminals).length,electricallyDocumentedDefinitions:0,uniqueComponentVariants:searchProfiles.length,uniquePhysicalArtwork:new Set(profiles.map(p=>p.asset).filter(Boolean)).size,ambiguousArtworkDefinitions:searchProfiles.filter(p=>p.assetStatus==='ambiguous-source-artwork').length})
  refreshCounts()
  const normalizeRegistration=raw=>{
   if(!raw||typeof raw!=='object')throw Error('Invalid discovered component')

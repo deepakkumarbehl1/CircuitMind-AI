@@ -9,6 +9,8 @@ const HardwareArt=(()=>{
  const defs='<defs><linearGradient id="steel" x2="1" y2=".3"><stop stop-color="#839399"/><stop offset=".33" stop-color="#f2f3eb"/><stop offset=".7" stop-color="#b1bdc3"/><stop offset="1" stop-color="#78848a"/></linearGradient></defs>'
  const metal='url(#steel)'
  function art(p){
+  const placeholder=()=>'<g class="asset-fallback" data-artwork-status="'+esc(p.assetStatus||'missing-artwork')+'" pointer-events="none" opacity=".95">'+box(0,0,p.w,p.h,'#263746',8)+box(12,12,Math.max(20,p.w-24),Math.max(20,p.h-40),'#17232f',5)+txt(p.w/2,Math.max(24,p.h-28),'ARTWORK UNAVAILABLE',Math.min(12,Math.max(8,p.w/18)),'#f0c674')+txt(p.w/2,Math.max(38,p.h-10),String(p.name||'physical component').slice(0,30),Math.min(12,Math.max(8,p.w/18)),'#d9e3ea')+'</g>'
+  if(p.art==='physical'&&(!p.asset||p.assetStatus==='ambiguous-source-artwork'))return placeholder()
   // Imported physical artwork already contains the documented body and
   // markings. Keep it on its own visual layer so the generic renderer does
   // not add an unrelated card/rectangle or duplicate component label.
@@ -16,7 +18,7 @@ const HardwareArt=(()=>{
    // Keep a clearly labelled fallback when an asset is unavailable. A failed
    // request must never turn a valid placed component into an empty, invisible
    // record; the fallback is intentionally distinct from source-backed art.
-   const fallback='<g class="asset-fallback" pointer-events="none" opacity=".9">'+box(0,0,p.w,p.h,'#263746',8)+box(12,12,Math.max(20,p.w-24),Math.max(20,p.h-40),'#17232f',5)+txt(p.w/2,Math.max(24,p.h-12),String(p.name||'physical component').slice(0,28),Math.min(13,Math.max(8,p.w/16)),'#d9e3ea')+'</g>'
+   const fallback='<g class="asset-fallback" data-artwork-status="source-backed-physical-artwork" pointer-events="none" opacity=".9">'+box(0,0,p.w,p.h,'#263746',8)+box(12,12,Math.max(20,p.w-24),Math.max(20,p.h-40),'#17232f',5)+txt(p.w/2,Math.max(24,p.h-12),String(p.name||'physical component').slice(0,28),Math.min(13,Math.max(8,p.w/16)),'#d9e3ea')+'</g>'
    return fallback+'<image href="'+esc(p.asset)+'" x="0" y="0" width="'+p.w+'" height="'+p.h+'" preserveAspectRatio="xMidYMid meet" pointer-events="none" onerror="this.remove()"/>'
   }
   let body=box(0,0,p.w,p.h,p.type==='board'?'#142d32':p.art==='rtc'?'#165d87':'#4b327d',10)
