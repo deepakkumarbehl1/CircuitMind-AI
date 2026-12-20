@@ -952,6 +952,7 @@ function draw(){
  const critical=issues.filter(([k])=>k==='Critical').length
  const open=issues.filter(([k])=>['Unknown','Unverified','Review'].includes(k)).length
  $('checkStatus').textContent='Critical '+critical+' · Missing evidence '+open+' · Other '+(issues.length-critical-open)
+ $('checkStatus').title='Missing evidence means the selected variants or operating conditions are not fully documented; it is separate from verified unsafe circuit findings.'
  $('num').textContent=issues.length+' findings'
  if($('coverageStats'))$('coverageStats').textContent='Components analyzed: '+d.loads.length+' · Requirements evaluated: '+(checks.length+dependencyFindings.length)+' · Power transitions: '+(safety?.powerTree?.coverage?.transitions||0)+' · Source-backed profiles: '+Object.keys(window.CircuitMindElectricalProfiles||{}).length+' · Unknowns remain unresolved.'
  if($('missingBom')&&typeof engineeringBom==='function'){$('missingBom').replaceChildren();for(const item of engineeringBom([...dependencyFindings.filter(f=>f.missing!==false),...safetyBomRequirements(safety?.findings)])){const line=document.createElement('p');line.textContent=item.quantity+'× '+item.kind+' · '+item.severity+' · '+item.reasons.join('; ');$('missingBom').append(line)}if(!$('missingBom').children.length)$('missingBom').textContent='No additional BOM items identified by the current evidence.'}
