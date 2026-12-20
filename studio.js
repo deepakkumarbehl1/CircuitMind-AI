@@ -1073,6 +1073,7 @@ function go(k){
  if(frame)frame.dataset.library=k==='Architect'?'open':'closed'
  const main=document.querySelector('main')
  if(main)main.dataset.route=k
+ if(main)main.dataset.nav=['Learn','Review'].includes(k)?'expanded':'collapsed'
  if(k!=='Simulate')$('instrumentDrawer').hidden=true
  const findingsPanel=$('findings')?.closest('aside')
  if(findingsPanel){
