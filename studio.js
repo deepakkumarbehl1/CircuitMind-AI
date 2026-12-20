@@ -1067,7 +1067,7 @@ function go(k){
  if($('workspaceMode'))$('workspaceMode').textContent=labels[k]
  if($('workspaceModeHint'))$('workspaceModeHint').textContent=$('workspaceHint').textContent
  const headerTitle=document.querySelector('main>header>strong')
- if(headerTitle)headerTitle.textContent=k==='Learn'?'My projects':(d?.name||'Untitled project')
+ if(headerTitle)headerTitle.textContent=k==='Learn'?'My projects':(project?.name||'Untitled project')
  if($('ideComponentCount'))$('ideComponentCount').textContent=d.loads.length
  if($('ideConnectionCount'))$('ideConnectionCount').textContent=String(typeof Parts!=='undefined'?Parts.edges(d).length:(d.wires||[]).length)
  if($('ideStatus'))$('ideStatus').textContent='Ready · '+k
@@ -1145,6 +1145,8 @@ function renderReviewHero(){
  hero.hidden=clonePhysicalCircuit(graphic)===0
  if(hero.hidden)return
  const findingCount=parseInt($('num')?.textContent||'',10)
+ const introTitle=$('reviewIntro')?.querySelector('h1')
+ if(introTitle)introTitle.textContent=Number.isFinite(findingCount)&&findingCount>0?(findingCount===1?'One connection to check':findingCount+' connections to check'):'Review your circuit'
  $('reviewHeroTitle').textContent=Number.isFinite(findingCount)&&findingCount>0?(findingCount===1?'One finding to review':findingCount+' findings to review'):'Inspect the physical circuit'
  $('reviewHeroDescription').textContent=Number.isFinite(findingCount)&&findingCount>0?'CircuitGuard found items that need inspection. Select a finding below to see its evidence and recommended action.':'Review the actual placed components and documented terminals before connecting hardware.'
 }
