@@ -1,6 +1,14 @@
 const test=require('node:test')
 const assert=require('node:assert/strict')
-const {createArchitecture}=require('./architect')
+const {createArchitecture,escapeHtml}=require('./architect')
+
+test('architecture renderer escapes imported names and attribute delimiters',()=>{
+ const payload='<img src=x onerror=alert(1)> "quoted" & unsafe'
+ assert.equal(escapeHtml(payload),'&lt;img src=x onerror=alert(1)&gt; &quot;quoted&quot; &amp; unsafe')
+ const a=createArchitecture({nodes:[{id:'n',name:payload,type:'module',properties:{voltageDomain:payload}}]})
+ assert.equal(a.findNode('n').name,payload)
+ assert.equal(a.findNode('n').properties.voltageDomain,payload)
+})
 
 test('architecture graph supports diverse embedded topology editing and persistence',()=>{
  const a=createArchitecture()
