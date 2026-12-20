@@ -5,6 +5,8 @@ This is the central additive index for the final Evidence Pack. Detailed records
 ## Current repository and records
 
 | Canonical master pack | [`CODEX_EVIDENCE_PACK.md`](CODEX_EVIDENCE_PACK.md) | Authoritative consolidated pack; reconciliation from preliminary checkpoint `789cba5` is included here |
+| Latest UI/library descendants | Git checkpoints `cb81b7d`, `5ec049e`, `8bcdb49`, `36702e4` | Artwork quarantine, triage report, production contact sheets and descendant-count reconciliation; exact unsupported figures remain marked unavailable |
+| Evidence validator | [`../tools/validate-evidence.cjs`](../tools/validate-evidence.cjs) | Deterministic development/release/submission checks; development passes, release/submission fail closed while unresolved requirements remain |
 
 | Evidence | Location | State |
 |---|---|---|

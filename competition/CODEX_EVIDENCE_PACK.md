@@ -207,3 +207,23 @@ Available session records, original prompt records, human contribution records, 
 ### Pending evidence
 
 The active UI transformation and any subsequent rectification/acceptance work remain explicitly pending. This pack does not convert handler-routed browser evidence into direct localhost acceptance, does not claim physical hardware verification from compilation, and does not claim final licensing clearance or competition eligibility.
+
+## Latest UI and component-library descendant evidence
+
+The verified descendant chain after `8229b79` is `cb81b7d` → `5ec049e` → `8bcdb49` → `36702e4`; Git inspection confirms the parent relationships. The descendants quarantine ambiguous artwork, preserve terminal conflicts, report triage resolution and render production contact sheets. They are not merged into this evidence-only branch, so their source and browser artifacts are referenced by commit rather than copied.
+
+The following figures are distinguished by evidence strength:
+
+| Figure | Status | Evidence boundary |
+|---|---|---|
+| 10,126 source definitions | Verified | `development/ACTIVE_GOAL.md`, `P2_P3_INTEGRATION_REPORT.md` and the registry audit records at `5ec049e`. |
+| 8,732 unique variants | Verified browser/audit result | `browser-registry-acceptance.json` reports 8,732 physical/search/render/terminal/placement records; several development reports independently repeat 8,732. |
+| 8,733 normalized/search-indexed variants | Discrepant source assertion | `tools/catalog.test.cjs` at `5ec049e` asserts 8,733, while the browser report and narrative audit report 8,732. This is recorded as an unresolved one-record discrepancy, not a final count. |
+| 1,140 ambiguous-artwork records; 938 quarantined definitions; 968 triage records; 94 review-required cases | Not independently verified in the available canonical records | These requested figures were not found as authoritative values in the inspected descendant reports. They require the originating audit artifact before being claimed. |
+| 3 exact electrical profiles | Verified | Source-backed profile and engineering handoff records report three exact documented profiles. |
+| 5 unmatched reference profiles | Not independently verified | No authoritative matching report with this exact figure was found in the base evidence. |
+| 336 recovered definitions | Verified as a recovery count, not a test count | `ACTIVE_GOAL.md` records 336 definitions recovered from rejected batches. It must not be described as 336 passing regression tests. |
+| 336 passing regression tests | Not supported | The latest descendant record inspected reports 302 full regression tests; earlier records report 294/294 and 297/297. No authentic 336-test result was found. |
+| 10 priority browser placements | Not independently verified | Existing browser evidence verifies representative placement journeys and registry-wide handler-routed checks, but not this exact priority count. |
+
+Representative browser checks prove renderer, terminal validation, placement, wiring and fallback behavior for selected samples; they do not prove that every definition has correct manufacturer artwork or electrical semantics. Labelled artwork fallbacks preserve searchability and placement when artwork is quarantined, but are not equivalent to verified physical artwork. These limitations remain explicit.
