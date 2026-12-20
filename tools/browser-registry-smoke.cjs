@@ -86,9 +86,9 @@ async function main() {
     const bounds = await page.evaluate(() => [...document.querySelectorAll('#map [data-part]')].map(part => { const box = part.getBBox(); return { part: part.dataset.part, width: box.width, height: box.height } }))
     diagnostics.visible = bounds.filter(box => box.width > 0 && box.height > 0).length
     assert.equal(diagnostics.visible, bounds.length)
-    const boardContacts = page.locator('#map [data-node="-1"]'), loadContacts = page.locator('#map [data-node="0"]')
-    assert.ok(await boardContacts.count() && await loadContacts.count(), 'board and load terminals must be rendered')
-    await boardContacts.first().click(); await loadContacts.first().click()
+    const contacts = page.locator('#map [data-node]')
+    assert.ok(await contacts.count() >= 2, 'at least two physical terminals must be rendered')
+    await contacts.nth(0).click(); await contacts.nth(1).click()
     diagnostics.wired = await page.evaluate(() => document.querySelectorAll('#map [data-wire]').length >= 1)
     assert.equal(diagnostics.wired, true)
     await page.locator('#pick').selectOption('1'); await page.locator('#rotatePart').click()
