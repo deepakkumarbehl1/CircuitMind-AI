@@ -181,6 +181,8 @@ body[data-theme="Soft Ivory"] .issue,body[data-theme="Nature Green"] .issue{back
 /* The physical canvas occupies the Studio workspace. Library and instrument
    controls float above it and can be closed independently. */
 main[data-route=Architect] #workspaceContext{display:none}
+main[data-route=Architect] #navigationToggle{display:none}
+main[data-route=Architect] .project-menu{display:none}
 main[data-route=Architect] #workspaceSurface{padding:0}
 main[data-route=Architect] #workspaceViews{height:100%;border:0;border-radius:0;box-shadow:none}
 main[data-route=Architect] #Studio,main[data-route=Architect] #Studio>article,main[data-route=Architect] #Studio>div.card{height:100%;min-height:0}
