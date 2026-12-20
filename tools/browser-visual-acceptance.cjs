@@ -85,6 +85,10 @@ async function main(){
   await page.locator('#parts .physical-card').filter({hasText:'HC-SR04'}).first().click();await page.waitForTimeout(150)
   const populated=await page.evaluate(()=>({loads:document.querySelectorAll('#parts .hardwareCard').length,svg:document.querySelector('#map svg')?.getBoundingClientRect(),parts:[...document.querySelectorAll('#map [data-part]')].length,empty:document.querySelector('main')?.dataset.emptyCircuit}))
   if(populated.parts<2)throw Error('The design comparison circuit lacks its board and sensor')
+  await page.locator('.canvas-more').evaluate(el=>{el.open=true})
+  const wireControl=page.locator('#wireColor');if(!(await wireControl.count()))throw Error('Studio toolbar is missing direct wire colour control')
+  await wireControl.evaluate((el,value)=>{el.value=value;el.dispatchEvent(new Event('input',{bubbles:true}))},'#276f67');await page.waitForTimeout(40)
+  if((await page.evaluate(()=>getComputedStyle(document.documentElement).getPropertyValue('--wire-color').trim()))!=='#276f67')throw Error('Wire colour control did not update the shared canvas palette')
   await shot(page,'visual-populated-studio');results.push({state:'populated-studio',...populated})
   const firstPart=page.locator('#map [data-part]').first();if(await firstPart.count())await firstPart.click();await page.waitForTimeout(80);await shot(page,'visual-selected-controller')
   await page.locator('#studioSelectedCard').waitFor({state:'visible'})
@@ -101,7 +105,7 @@ async function main(){
   if(!(await page.locator('#electricalInspector').isVisible()))throw Error('Electrical intelligence disclosure did not open');
   await page.locator('#reviewExtras>summary').click();
   if(!(await page.locator('#mentorDock').isVisible())||!(await page.locator('#sheets').isVisible()))throw Error('Engineering tools were lost from Review');
-  await page.getByRole('button',{name:'Architect',exact:true}).click();await page.waitForTimeout(100);await page.getByRole('button',{name:'Instruments',exact:true}).click();await page.waitForTimeout(80);await shot(page,'visual-instrument-expanded');await page.getByRole('button',{name:'Minimize instruments'}).click();await page.waitForTimeout(80);await shot(page,'visual-instrument-minimized')
+  await page.getByRole('button',{name:'Simulate',exact:true}).click();await page.waitForTimeout(100);await page.locator('#simulationPanel').evaluate(el=>{el.open=true});await page.waitForTimeout(80);await shot(page,'visual-instrument-expanded');if(!(await page.locator('#simulationPanel').isVisible()))throw Error('Simulation instruments did not remain available from the dedicated workspace');await page.getByRole('button',{name:'Architect',exact:true}).click();await page.waitForTimeout(100)
   for(const [label,name] of [['Light','visual-light'],['Dark','visual-dark'],['Nature','visual-nature']]){await page.locator('#studioQuickActions').getByRole('button',{name:label,exact:true}).click();await page.waitForTimeout(50);await shot(page,name)}
   const viewportChecks=await page.evaluate(()=>({canvas:document.querySelector('#map')?.getBoundingClientRect(),bodyWidth:document.body.scrollWidth,viewport:innerWidth,header:document.querySelector('main>header')?.getBoundingClientRect(),nav:document.querySelector('main>nav')?.getBoundingClientRect()}));results.push({state:'desktop-layout',...viewportChecks})
   if(recording){

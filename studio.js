@@ -210,11 +210,10 @@ function constructIdeShell(){
  }
  if(header&&!document.getElementById('studioQuickActions')){
   const quick=document.createElement('div');quick.id='studioQuickActions';quick.className='studio-quick-actions'
-  quick.innerHTML='<button id="studioAdd" class="primary" type="button">＋ Add component</button><button id="studioUndo" type="button" aria-label="Undo">↶</button><span class="studio-themes" role="group" aria-label="Theme"><button type="button" data-studio-theme="Soft Ivory">Light</button><button type="button" data-studio-theme="Midnight Black">Dark</button><button type="button" data-studio-theme="Nature Green">Nature</button></span><button type="button" id="studioInstruments">Instruments</button><button type="button" data-studio-route="Simulate">Simulate</button><button type="button" data-studio-route="Code">Code</button><button type="button" data-studio-route="Review">Review</button>'
+  quick.innerHTML='<button id="studioAdd" class="primary" type="button">＋ Add component</button><button id="studioUndo" type="button" aria-label="Undo">↶</button><span class="studio-themes" role="group" aria-label="Theme"><button type="button" data-studio-theme="Soft Ivory">Light</button><button type="button" data-studio-theme="Midnight Black">Dark</button><button type="button" data-studio-theme="Nature Green">Nature</button></span><button type="button" data-studio-route="Simulate">Simulate</button><button type="button" data-studio-route="Code">Code</button><button type="button" data-studio-route="Review">Review</button>'
   header.append(quick)
   quick.querySelector('#studioAdd')?.addEventListener('click',()=>document.getElementById('add')?.click())
   quick.querySelector('#studioUndo')?.addEventListener('click',()=>document.getElementById('undo')?.click())
-  quick.querySelector('#studioInstruments')?.addEventListener('click',()=>{drawer.__restoreInstrument?.();const panel=document.getElementById('simulationPanel');if(panel)panel.open=true})
   quick.querySelectorAll('[data-studio-route]').forEach(button=>button.addEventListener('click',()=>go(button.dataset.studioRoute)))
   quick.querySelectorAll('[data-studio-theme]').forEach(button=>button.addEventListener('click',()=>{const dialog=document.getElementById('appearanceDialog'),select=document.getElementById('appearanceTheme');if(dialog&&!dialog.open)dialog.showModal();if(select){select.value=button.dataset.studioTheme;select.dispatchEvent(new Event('change',{bubbles:true}))}dialog?.close()}))
  }
