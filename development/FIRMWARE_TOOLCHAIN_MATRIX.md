@@ -20,6 +20,18 @@ Set `$cli` and `ARDUINO_DIRECTORIES_DATA` first, then run only the package requi
 & $cli core install rp2040:rp2040@6.5.0 --additional-urls https://github.com/earlephilhower/arduino-pico/releases/download/global/package_rp2040_index.json
 ```
 
+## Final compiler acceptance boundary (2026-12-16)
+
+The application compiler now uses bounded configurable deadlines from 1 second through 15 minutes (default 15 minutes), emits target/elapsed/progress events, accepts cancellation, classifies timeout/cancel/compiler/environment outcomes, and reuses only successful cache entries with exact target/source/dependency/toolchain identity. The acceptance harness supports `CIRCUITMIND_ACCEPT_TARGETS`, `CIRCUITMIND_DEADLINE_MS`, `CIRCUITMIND_CACHE_TTL_MS` and `CIRCUITMIND_PROGRESS=1`.
+
+Required human intervention: repair the previously observed external `bits/c++config.h` / `bits/os_defines.h` native sysroot defects, then run only the outstanding representative targets.
+
+Single-line PowerShell acceptance command:
+
+```powershell
+$env:ARDUINO_DIRECTORIES_DATA='R:\'; $env:CIRCUITMIND_ACCEPT_TARGETS='ESP32-S3,ESP32-P4,RP2040,RP2350'; $env:CIRCUITMIND_DEADLINE_MS='900000'; $env:CIRCUITMIND_PROGRESS='1'; node tools/firmware-compiler-acceptance.cjs
+```
+
 Generated BME280/SHT31 projects require these Library Manager identities:
 
 ```powershell

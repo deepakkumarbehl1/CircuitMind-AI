@@ -91,6 +91,12 @@ circuit, duplicate and import switches use the bounded save routine, while
 The recovery dialog also selects a historical snapshot entry before restore;
 legacy-data switching remains partial.
 
+The startup smoke also now exercises the legacy `cmStudy` migration in real
+Chromium: the V4 rover project and Legacy ultrasonic load appear and the data
+is promoted into the current `cmWorkspace` serializer. The same harness covers
+malformed saved workspaces, optional 404/timeout degradation and saved
+electrical evidence; arbitrary legacy route aliases remain partial.
+
 The mobile touch acceptance uses a real `hasTouch` Chromium context and CDP
 touch events. Canvas panning and physical placement pass at 390×844 with zero
 page errors; only one documented terminal is exposed above the stacked card

@@ -1,5 +1,21 @@
 # CircuitMind AI
-Open index.html directly for a zero-install audit. For optional AI, run node server.js and visit http://127.0.0.1:4178 with Ollama running and a local chat model already downloaded. Click Find models, choose a local model and click Explain. The browser calls localhost:11434 only on request. Use a local-only Ollama configuration for private work. No API key or package installation required.
+
+CircuitMind AI is an offline-first engineering workspace for exploring circuits, placing physical component variants, reviewing deterministic electrical findings, generating firmware and documenting design evidence. Its differentiators are source-aware component identity, direct circuit manipulation, numerical virtual instruments, CircuitGuard safety findings, contextual Mentor guidance and reproducible evidence records.
+
+## Recommended competition demonstration
+
+1. Install Node.js 22 or newer and run `npm ci`.
+2. Start the application with `node server.js`, then open `http://127.0.0.1:4178`.
+3. Open the V4 rover sample, run the project scan and show the high-rail, overload and conflicting-pin findings.
+4. Preview a deterministic correction, apply it, then undo it.
+5. Open Build, search for a physical component, place it, wire terminals and show contextual properties.
+6. Open Simulate and demonstrate calculated multimeter, supply, signal-generator and waveform readings.
+7. Open Code, select an Uno circuit, generate BME280/SHT31-D firmware, inspect the source and export the project.
+8. Show Review, the evidence records and the known limitations. Do not claim hardware verification.
+
+For the exact fresh-checkout procedure, see [`INSTALLATION.md`](INSTALLATION.md). For release assets, licensing and submission preparation, see [`competition/FINAL_SUBMISSION_PACKAGE.md`](competition/FINAL_SUBMISSION_PACKAGE.md).
+
+Open `index.html` directly only for a limited offline audit. The recommended demonstration uses the local server so project persistence, protected compilation and server-routed workflows are available. Optional local AI requires Ollama with a locally installed model; optional cloud tutoring requires the user's own OpenRouter key and is disabled by default.
 
 Select a sensor on the map, edit the example inputs and watch findings change. Export JSON before resetting. Browser storage is specific to the origin and may be unavailable for file URLs.
 

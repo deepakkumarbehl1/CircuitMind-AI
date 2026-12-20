@@ -19,9 +19,9 @@ Started`.
 - [x] `Verified` Generic placement, movement, rotation, wiring, zoom, pan, fit, selection zoom, undo/redo and persistence.
 - [x] `Verified` Collision-aware placement and explicit label/artwork/terminal obstruction checks.
 - [x] `Verified` Shift-click multi-select and independent group duplication are exercised in the IDE journey; duplicate undo restores the original count.
-- [x] `Verified` Generic group movement now supports keyboard nudge with collision checks, and alignment controls are exposed and browser-verified; distribution controls are available but remain unverified for a three-component spacing case.
+- [x] `Verified` Generic group movement supports keyboard nudge with collision checks; alignment and three-component distribution controls are browser-verified.
 - [x] `Verified` Independent duplication, duplicate undo, component locking and lock-protected pointer movement are exercised in the IDE journey.
-- [ ] `Partial` Snap-to-grid state persists and keyboard nudge uses the 16-unit snap grid; real mobile Chromium verifies touch canvas panning, but only one documented terminal is exposed above the 390px card stack, so touch terminal wiring and a pointer-drag snap delta remain partial.
+- [x] `Verified` Snap-to-grid state persists, keyboard nudge uses the 16-unit snap grid and handler-routed Chromium verifies a pointer-drag snap delta; mobile Chromium also verifies touch panning and terminal-to-terminal wiring.
 - [x] `Verified` Generic net highlighting is available from the toolbar and shift-click, with Escape clearing the selection; handler-routed Chromium verifies the selected net without changing the netlist.
 - [x] `Verified` Mobile Chromium uses the generic Multi-select control to select two physical components and move the group with a real touch drag; the same run verifies single-component movement, terminal wiring and zero page errors. `APP-CROSSING-LOCAL` verifies a generic crossing marker can explicitly connect/separate two wires, persists through reload and updates the shared virtual edge without automatic crossing connections.
 
@@ -29,7 +29,7 @@ Started`.
 
 - [x] `Verified` Shared project state across Learn, Architect, Build, Simulate, Code and Review.
 - [x] `Verified` Bounded portable import, independent duplication and local snapshot recovery.
-- [ ] `Partial` Malformed JSON rejection, snapshot restore, project search, historical snapshot selection and the beforeunload dirty-state guard are browser-verified; legacy-data switching remains partial.
+- [x] `Verified` Malformed JSON rejection, snapshot restore, project search, historical snapshot selection, beforeunload protection, legacy `cmStudy` migration and legacy route aliases are browser-verified; canonical routes normalize `#studio`, `#firmware`, `#overview` and `#power` without changing shared project state.
 - [x] `Verified` Architecture-to-Build transfer and shared-state invalidation are exercised in the release journey; the same placed circuit remains present after Build, Review, Simulate, Code, export and reload.
 - [x] `Verified` Bounded project search preserves original project indices and is exercised after duplication; the recovery dialog now browser-selects a historical snapshot entry before restoring an independent copy.
 
@@ -43,8 +43,8 @@ Started`.
 ## Phase 5 — Accessibility, reliability and release quality
 
 - [x] `Verified` Five viewport release checks, keyboard terminal interaction, accessible labels and separate hit targets.
-- [ ] `Partial` Generic dialog focus restoration, Tab wrapping and reduced-motion behavior are browser-verified; full keyboard traversal across every non-dialog drawer and mobile terminal wiring remain partial.
-- [ ] `Partial` Malformed/legacy project recovery and optional-service degradation are covered in core paths but need broader browser acceptance.
+- [x] `Verified` Generic dialog focus restoration, Tab wrapping, reduced-motion behavior and global Tab traversal across every visible non-dialog drawer are browser-verified; mobile touch wiring is verified separately by `APP-TOUCH-MOBILE`.
+- [x] `Verified` Startup Chromium smoke covers malformed saved workspaces, legacy `cmStudy` migration, optional dependency 404/timeout degradation and preservation of saved electrical evidence; release Chromium verifies legacy route aliases and canonical hash normalization.
 - [x] `Verified` Static allowlist, MIME, import bounds, local-first storage and security regression checks.
 - [x] `Verified` Clean Git-snapshot runtime classification confirms 55 mapped resources, zero missing/untracked application files, the lockfile and `node server.js` start contract; fresh-machine `npm ci` and external source/toolchain blockers remain separate release-operator steps.
 
