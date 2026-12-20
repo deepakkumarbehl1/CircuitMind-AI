@@ -237,6 +237,11 @@ window.addEventListener('load', () => {
   const button = document.getElementById(id)
   if (button) more.append(button)
  }
+ const colorLabel=document.createElement('label');colorLabel.className='wire-color-control';colorLabel.title='Signal wire colour';colorLabel.textContent='Wire '
+ const color=document.createElement('input');color.type='color';color.id='wireColor';color.setAttribute('aria-label','Signal wire colour')
+ try{color.value=localStorage.cmWireColor||getComputedStyle(document.documentElement).getPropertyValue('--wire-color').trim()||'#2f8f86'}catch{color.value='#2f8f86'}
+ color.addEventListener('input',()=>{document.documentElement.style.setProperty('--wire-color',color.value);try{localStorage.cmWireColor=color.value}catch{};window.renderCanvas?.()})
+ colorLabel.append(color);more.append(colorLabel)
  toolbar.append(more)
 })
 function initializeFloatingInstrument(){

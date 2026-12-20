@@ -217,6 +217,8 @@ main>header #studioQuickActions button{white-space:nowrap}
 .project-menu-content>button{text-align:left}
 .project-menu-content>.menu-range{font-size:11px;color:var(--muted)}
 .project-menu-content>.menu-range input{width:100%}
+.wire-color-control{display:inline-flex;align-items:center;gap:5px;padding:4px 7px;color:var(--muted);font-size:11px;white-space:nowrap}
+.wire-color-control input{width:22px;height:22px;padding:0;border:1px solid var(--line);border-radius:6px;background:transparent;cursor:pointer}
 @media(max-width:1365px){main>header{gap:5px;padding:8px 12px}main>header>strong{font-size:14px}main>header #studioQuickActions{gap:3px}main>header #studioQuickActions button{font-size:11px;padding-inline:8px}}
 main[data-route=Build] #workspaceSurface{padding:0;overflow:auto}
 main[data-route=Build] #workspaceContext,main[data-route=Build] #instrumentDrawer{display:none}
