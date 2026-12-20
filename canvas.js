@@ -461,7 +461,7 @@ map.onpointerdown=e=>{
  if(selectedWire!==null){selectedWire=null;renderCanvas()}
  const part=t?.closest?.('[data-part]')||screenElements.map(el=>el.closest?.('[data-part]')).find(Boolean)
  if(!node&&selectedPad){selectedPad=null;renderCanvas()}
- if(e.shiftKey&&!node&&!part){map.setPointerCapture(e.pointerId);selectionBox={x:p.x,y:p.y,x2:p.x,y2:p.y};gesture={id:e.pointerId,p,selecting:true};renderCanvas();return}
+ if(e.shiftKey&&!node&&!part){if(e.isPrimary&&e.pointerId)map.setPointerCapture(e.pointerId);selectionBox={x:p.x,y:p.y,x2:p.x,y2:p.y};gesture={id:e.pointerId,p,selecting:true};renderCanvas();return}
  if(!part&&!node){selectedParts.clear();renderCanvas()}
  if(multiSelectMode&&part&&!node){
   const selectedIndex=Number(part.dataset.part)
@@ -470,7 +470,7 @@ map.onpointerdown=e=>{
   renderCanvas();$('hint').textContent=selectedParts.size+' component'+(selectedParts.size===1?'':'s')+' selected. Turn off Multi-select, then drag to move the group.'
   return
  }
- map.setPointerCapture(e.pointerId)
+ if(e.isPrimary&&e.pointerId)map.setPointerCapture(e.pointerId)
  const g=gesture={id:e.pointerId,p,state:snapshot(),node}
  previewPoint=node?point(e):null
  if(part){
