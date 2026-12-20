@@ -227,3 +227,21 @@ The following figures are distinguished by evidence strength:
 | 10 priority browser placements | Not independently verified | Existing browser evidence verifies representative placement journeys and registry-wide handler-routed checks, but not this exact priority count. |
 
 Representative browser checks prove renderer, terminal validation, placement, wiring and fallback behavior for selected samples; they do not prove that every definition has correct manufacturer artwork or electrical semantics. Labelled artwork fallbacks preserve searchability and placement when artwork is quarantined, but are not equivalent to verified physical artwork. These limitations remain explicit.
+
+## Release-candidate reconciliation (`c355447`)
+
+The UI/audit descendant chain is now integrated with the unified Evidence Pack in release commit `c355447` (parent `36702e4`, merged evidence commit `bc66598`). Historical rows above remain unchanged; this section records the current executable state and supersedes only their “not independently verified” status for the artifacts listed here.
+
+| Current fact | Evidence | Result |
+|---|---|---|
+| Source definitions | `catalog.js`, `tools/catalog.test.cjs` | 10,126 |
+| Raw unique variants | registry audit at `5ec049e` | 8,732 |
+| Normalized searchable variants | `tools/catalog.test.cjs` and production catalog | 8,733; the SparkFun CAN-Bus Shield’s 36- and 34-terminal mappings are retained as separate variants |
+| Ambiguous source artwork | final audit manifest and `Fallback_State_Reconciliation.json` | 1,140 source records, 938 searchable definitions; all are quarantined from unrelated artwork and remain placeable with labelled fallback art |
+| Triage disposition | `Triage_Resolution_Report.csv` | 968 rows; 94 remain review-required |
+| Exact electrical profiles | `Electrical_Evidence_Report.json` | 3 exact registry-attached profiles; 5 reference profiles remain unmatched |
+| Regression suite | `node --test` on integrated release `c355447` | 338/338 passing (includes evidence-validator tests) |
+| Browser priority coverage | `Browser_Artwork_Triage.json`, production renderer sheets | 10 priority components placed; expected fallback/image state and terminal counts observed |
+| Corrected audit archive | external final package | `CircuitMind-component-library-audit-final-8bcdb49.zip`, SHA-256 `a314a077b4aa7b0881cb071488f0a6a549773555fb350a023e2463ec6ee7e623` |
+
+The final ZIP is intentionally external to Git because it contains 254 raster contact sheets. Its separate checksum and manifest are retained in Downloads. The evidence validator and release checklist continue to disclose unresolved licensing, direct-browser, hardware and competition-submission limitations.
