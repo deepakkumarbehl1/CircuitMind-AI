@@ -84,13 +84,14 @@ async function main(){
   await page.locator('#filter').fill('HC-SR04');await page.waitForFunction(()=>[...document.querySelectorAll('#parts .physical-card')].some(card=>card.textContent.includes('HC-SR04')))
   await page.locator('#parts .physical-card').filter({hasText:'HC-SR04'}).first().click();await page.waitForTimeout(150)
   await page.getByRole('button',{name:'Add component'}).click();await page.waitForTimeout(80)
-  const categoryJourneys=[['Resistor','resistor'],['LED','LED'],['rocker','switch'],['motor','motor'],['Battery','battery']]
+  const categoryJourneys=[['Resistor','resistor'],['LED','LED'],['Push button','switch'],['DC motor','motor'],['Battery','battery']]
   const categoryResults=[]
   for(const [query,label] of categoryJourneys){
    if(!(await page.locator('#filter').isVisible())){await page.getByRole('button',{name:'Add component'}).click();await page.waitForTimeout(80)}
    await page.locator('#filter').fill(query);await page.waitForTimeout(120)
-   const card=page.locator('#parts .physical-card').first();const available=await card.count()
+   const card=query==='LED'?page.locator('#parts .physical-card').filter({hasText:/LED/i}).filter({hasNotText:/LCD/i}).first():page.locator('#parts .physical-card').first();const available=await card.count()
    if(!available)throw Error('No searchable physical definition for '+label)
+   if(!(await card.innerText()).toLowerCase().includes(query.toLowerCase().split(' ')[0]))throw Error('Search returned an unrelated first variant for '+label)
    await card.click();await page.waitForTimeout(100);categoryResults.push({label,placed:true})
   }
   const populated=await page.evaluate(()=>({loads:document.querySelectorAll('#parts .hardwareCard').length,svg:document.querySelector('#map svg')?.getBoundingClientRect(),parts:[...document.querySelectorAll('#map [data-part]')].length,empty:document.querySelector('main')?.dataset.emptyCircuit}))

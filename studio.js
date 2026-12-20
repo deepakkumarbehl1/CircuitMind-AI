@@ -232,7 +232,9 @@ window.addEventListener('load', () => {
  const summary = document.createElement('summary')
  summary.textContent = 'Edit tools'
  more.append(summary)
- for (const id of ['pick','rotatePart','detach','remove','snapToggle','duplicatePart','multiSelectToggle','lockPart','alignLeft','alignTop','distributeX','distributeY','highlightNet','clearNetHighlight','zoomSelection','resetView']) {
+ const essential=['pick','rotatePart','detach','remove','zoomSelection','resetView']
+ for (const id of essential) { const button=document.getElementById(id);if(button)toolbar.append(button) }
+ for (const id of ['snapToggle','duplicatePart','multiSelectToggle','lockPart','alignLeft','alignTop','distributeX','distributeY','highlightNet','clearNetHighlight']) {
   const button = document.getElementById(id)
   if (button) more.append(button)
  }
