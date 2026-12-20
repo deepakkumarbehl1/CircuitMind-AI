@@ -1,5 +1,44 @@
 # Active Goal
 
+## Video-directed UI transformation progress (codex/ui-transformation)
+
+The approved design video remains the visual target. The current branch now gives Academy its own route and moves the actual lesson evaluator out of Home. Engineering Review presents live CircuitGuard findings in a central reading column; electrical intelligence, system review, datasheets and Mentor remain accessible through contextual disclosures. These controls reuse their original application nodes and state. The handler-routed visual browser journey exercised Academy evaluation, Home separation, Review disclosures, physical component placement, theme switching and desktop/tablet/mobile captures; `node --test` passed 335 tests. Production screenshots and a recorded browser journey are under `.review/visual/` (local, untracked review artifacts). This is a progress checkpoint. Full frame-by-frame visual parity and all-workspace acceptance remain open.
+
+Studio visual follow-up: the physical canvas now fills the workspace, the searchable component drawer opens on entry and closes explicitly, filter/custom options are collapsed, the toolbar floats over the canvas, and the instrument panel opens only by user action. Project management and advanced appearance controls are grouped in the Project menu. The visual browser journey passed across desktop, tablet and mobile; 335 Node regression tests passed. `tools/compare-design-video.cjs` produced six side-by-side comparisons from the owner-supplied 30.5 s, 1440×810 video. The comparison still shows a material Review gap: the video has a visual connection card, while the application currently shows a finding list. The old `tools/browser-release-acceptance.cjs` checks pre-redesign visible controls and fails; it must be rewritten as part of final all-workspace acceptance rather than used as evidence of a product regression. No final parity claim is made.
+
+Review visual follow-up: the main Review column now includes a read-only clone of the current physical circuit SVG with the current CircuitGuard finding count. It appears only when a real component is placed, and a link goes to the actual findings. The selected Studio inspector keeps its contextual component and warning cards while detailed evidence remains on Review. The visual browser journey asserted that the Review graphic contains a real `[data-part]` from the canvas; 335 Node tests and the handler-routed visual journey passed. Comparison against the supplied video still shows differences in artwork scale, typography, theme colors, and the number/type of findings in the demonstration fixture. Production demonstration recording and final all-workspace acceptance remain open.
+
+Dedicated workspace follow-up: Build Planner now opens the actual power/architecture view with the system review at its side. Simulation Lab uses the same physical circuit canvas beside a full-height instrument dock; the existing simulation engine and probe controls remain active. Firmware Studio no longer inherits the floating instrument panel. Home's recent-project artwork is derived from the actual circuit SVG, with an honest empty-state placeholder. A Review exit bug was found and corrected: the findings card could be restored before the Datasheet panel returned to the inspector, aborting route changes. The browser journey now asserts a real circuit preview on Home after placement and captures frontend runtime exceptions. It exercised all seven visible routes, an Architect draft, a simulation run, Academy evaluation, two-component placement, themes and responsive widths with zero runtime errors. `node --test` passed 335/335 and the canonical acceptance validator reported 38 valid gates plus 41 focused checks. The old release script still needs redesign-specific assertions, and exact visual parity remains unproven.
+
+Navigation fidelity follow-up: Home and Engineering Review now enter with the expanded green navigation rail used by the approved reference, while Studio, Build, Simulation and Firmware retain the compact rail. The refreshed Home and Review captures match the reference hierarchy more closely and the visual journey remains green across the responsive viewports. Exact typography, artwork scale and final frame parity remain open.
+
+Rail proportion follow-up: the expanded Home and Review rail is now 124 px at desktop widths, matching the reference's narrow labeled rail more closely than the previous 208 px layout. The updated Home capture preserves the heading, recent-project card and quick links while giving the content more horizontal room. Handler-routed visual acceptance still passes with no overflow or runtime errors.
+
+## Controlled P2/P3 engineering integration checkpoint (2026-12-19)
+
+The engineering handoff from `codex/engineering-corrections` was integrated
+into the isolated `codex/p2p3-integration` worktree from main checkpoint
+`3980550`. Handoff commits `0493c89`, `dead283`, `beeda50`, `3a7d5e7`,
+`0dfda35`, `d0beb29` and `2aa9647` were cherry-picked cleanly. Main and the
+engineering worktree remain unchanged. The compact pre-purchase Smart Hardware
+Advisor form is integrated into the existing Mentor dock through stable
+`analyzePurchase()` interfaces; exact registry candidates and source-backed
+profiles are used when available and unknowns remain explicit.
+
+Integrated evidence: `node --test` 316/316; acceptance validator 37 valid
+gates and 41 focused checks; startup, release, IDE, registry, touch,
+Academy/Universe and pre-purchase browser journeys passed through the
+server-handler transport with zero page errors/failed requests. Registry audit:
+10,126 source definitions, 8,732 unique variants, 8,125 unique physical
+artworks, 10,126 valid graphics/terminal/placement records, 1,394 preserved
+duplicates and 3 exact source-backed electrical profiles. Performance evidence
+is recorded in `P2_P3_INTEGRATION_REPORT.md` and
+`browser-performance-acceptance.json`.
+
+This branch is verified but not promoted to `main`; promotion requires explicit
+user authorization. Direct localhost sockets, live external retrieval, OCR,
+hardware and external toolchain limitations remain in `EXTERNAL_BLOCKERS.md`.
+
 The comprehensive P2/P3 execution checklist is maintained in
 [`P2_P3_PHASED_CHECKLIST.md`](P2_P3_PHASED_CHECKLIST.md). Its unchecked items
 remain active work; this record is updated at each meaningful checkpoint.
@@ -382,3 +421,18 @@ Current Goal: transform CircuitMind AI into a professional beginner-friendly int
 **Completion evidence (2026-12-15):** `node tools/verify-acceptance-gates.cjs` passed (5/5 gates) and `node --test` passed (123/123). Browser, outbound-network and hardware limitations remain in `EXTERNAL_BLOCKERS.md` and were not retried.
 
 **Next handoff:** return to the ordered milestone in `TASK_QUEUE.md` after this Goal is committed. Do not infer application completion from this workflow audit.
+
+## Controlled Smart Hardware Warning integration (2026-12-19)
+
+The active integration branch now includes the independent Smart Hardware
+Warning System handoff (`ef5593f`, `5a0147b`) without modifying `main` or the
+warning worktree. `warning-coordinator.js` is the stable orchestration contract;
+Studio, canvas, Mentor, Advisor, Review, simulation-readiness and
+firmware-readiness request lifecycle-aware evaluations through it. The
+user-facing warning panel is recorded in `development/WARNING_SYSTEM_ACCEPTANCE.md`
+and gate `APP-WARNING-SYSTEM-LOCAL`.
+
+The handler-routed browser acceptance is verified. Direct localhost sockets and
+physical hardware remain in `EXTERNAL_BLOCKERS.md`; no direct-socket pass is
+claimed. Promotion to `main` or publication to GitHub remains authorization-
+gated.

@@ -52,8 +52,8 @@ Started`.
 
 - [x] `Verified` Representative Academy, physical wiring, CircuitGuard, correction, simulation, firmware and documentation paths exist independently.
 - [x] `Verified` One genuine multi-workspace journey covers Architect → Build → Review → Simulate → Code → JSON export → reload; Review and simulation outcomes remain explicit rather than being treated as safety certification.
-- [x] `Implemented` Coordinated integration checklist records the active main contracts, preserved checkpoints, evidence commands and the explicit external merge gate; parallel worktree integration itself remains pending.
-- [x] `Verified` Final P2/P3 acceptance matrix, competition evidence index and limitations are refreshed in `P2_P3_ACCEPTANCE_MATRIX.md` and `competition/sessions/2026-12-19-p2p3-final-audit.md`; crossing editing and external parallel-worktree integration remain explicitly partial/blocked.
+- [x] `Verified` Coordinated integration was completed in the isolated `codex/p2p3-integration` branch from the reviewed engineering handoff; all seven commits cherry-picked cleanly, with main and the engineering worktree unchanged. Promotion remains an explicit authorization gate.
+- [x] `Verified` Final P2/P3 acceptance matrix, controlled integration report, competition evidence index and session record are refreshed; 316 regression tests, 37 gates and the integrated browser journeys pass. Direct localhost, external retrieval/toolchain and hardware limitations remain explicitly recorded.
 
 ## Permanent boundaries
 

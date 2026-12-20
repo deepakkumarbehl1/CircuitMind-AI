@@ -29,7 +29,7 @@ registry.add('dc-supply',{kind:'source',terminals:2,validate:p=>finite(p.voltage
 registry.add('function-generator',{kind:'source-transient',terminals:2,validate:p=>finite(p.offsetV)&&finite(p.amplitudeV)&&finite(p.frequencyHz)&&p.amplitudeV>=0&&p.frequencyHz>0?null:'Generator offset, amplitude or frequency is invalid.'})
 function endpointKey(node){return String(node.i)+':'+String(node.pad)}
 function buildNetlist(circuit,Parts,models=registry){
- const issues=[],edges=Parts.edges(circuit),nodes=[],index=new Map(),parent=[]
+ const issues=[],warnings=[],unsupportedLoads=[],edges=Parts.edges(circuit),nodes=[],index=new Map(),parent=[]
  const add=node=>{const key=endpointKey(node);if(!index.has(key)){index.set(key,parent.length);parent.push(parent.length);nodes.push(node)}return index.get(key)}
  const find=i=>{while(parent[i]!==i){parent[i]=parent[parent[i]];i=parent[i]}return i}
  const join=(a,b)=>{const x=find(add(a)),y=find(add(b));if(x!==y)parent[y]=x}
@@ -38,7 +38,8 @@ function buildNetlist(circuit,Parts,models=registry){
  const netId=root=>{const r=find(root);if(!rootToNet.has(r)){const id=rootToNet.size;rootToNet.set(r,id);netNames[id]='N'+(id+1)}return rootToNet.get(r)}
  const ground=[]
  for(const [key,i] of index){const node=nodes[i],ref=Parts.ref(circuit,node),label=ref?.pad?.label||'';if(ref?.pad?.kind==='ground'||/^(gnd|0v|vss|agnd)$/i.test(label))ground.push(i)}
- if(ground.length)for(const i of ground)for(const j of ground)join(nodes[i],nodes[j])
+ const groundRoots=new Set(ground.map(find))
+ if(groundRoots.size>1)warnings.push('Disconnected ground domains remain separate; connect an explicit physical return path before combining measurements.')
  for(const [key,i] of index)netOf.set(key,netId(i))
  const reference=ground.length?netOf.get(endpointKey(nodes[ground[0]])):null
  if(reference===null)issues.push('No explicit reference node. Connect a modeled ground terminal.')
@@ -46,17 +47,19 @@ function buildNetlist(circuit,Parts,models=registry){
  const elements=[]
  circuit.loads.forEach((load,i)=>{
   const spec=load.simulation
-  if(!spec||typeof spec.model!=='string'){if(spec?.model===null)issues.push('Unsupported simulation model on '+(load.name||'component')+'.');return}
+  if(!spec||typeof spec.model!=='string'){unsupportedLoads.push({index:i,name:load.name||'component',reason:'No validated simulation model declared.'});return}
   const model=models.get(spec.model)
   if(!model){issues.push('Unknown simulation model '+spec.model+' on '+(load.name||'component')+'.');return}
   const error=model.validate(spec);if(error){issues.push((load.name||spec.model)+': '+error);return}
-  const pads=Parts.model(load).pads.filter(p=>p.kind!=='power'||true).slice(0,model.terminals)
+  const definition=Parts.model(load),requested=Array.isArray(spec.terminals)?spec.terminals:(spec.terminalMap&&typeof spec.terminalMap==='object'?Object.values(spec.terminalMap):null)
+  const pads=requested?requested.map(id=>definition.pads.find(p=>p.id===id)).filter(Boolean):definition.pads.filter(p=>p.kind!=='power'||true).slice(0,model.terminals)
   if(pads.length!==model.terminals){issues.push((load.name||spec.model)+': expected '+model.terminals+' modeled terminals.');return}
   const terminals=pads.map(p=>netOf.get(i+':'+p.id))
   if(terminals.some(n=>n===undefined)){issues.push((load.name||spec.model)+': terminal net is not connected.');return}
   elements.push({id:'E'+elements.length,name:load.name||spec.model,model:spec.model,params:{...spec},terminals})
  })
- return {version:1,reference,nets:netNames.map((name,id)=>({id,name,reference:id===reference})),endpointNets:Object.fromEntries([...netOf].map(([key,id])=>[key,netNames[id]])),elements,issues}
+ const status=issues.length?'unsupported':unsupportedLoads.length?'partial':'complete'
+ return {version:1,reference,nets:netNames.map((name,id)=>({id,name,reference:id===reference})),endpointNets:Object.fromEntries([...netOf].map(([key,id])=>[key,netNames[id]])),elements,issues,warnings,unsupportedLoads,status}
 }
 function gaussian(matrix,vector){
  const n=vector.length,a=matrix.map((row,i)=>row.slice().concat(vector[i]))

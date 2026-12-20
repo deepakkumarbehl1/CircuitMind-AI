@@ -11,9 +11,11 @@ const AppearanceManager=(()=>{
   'Solarized Light':['#fdf6e3','#eee8d5','#e3dcc8','#268bd2','#586e75','#93a1a1'],
   'Solarized Dark':['#002b36','#073642','#0b4050','#2aa198','#eee8d5','#285866'],
   'Warm Sepia':['#f4ead7','#fff7e9','#eadcc5','#9a5f2e','#3b2a1d','#c5ad8c'],
+  'Soft Ivory':['#f4efe6','#fffdf8','#e8eef0','#e87563','#20383a','#a8b7ba'],
+  'Nature Green':['#edf2e8','#fffaf0','#dfe9dc','#d87950','#173c31','#9ab3a2'],
   'High Contrast':['#000000','#050505','#111111','#00ffff','#ffffff','#ffffff']
  }
- const keys=['app','sidebar','canvas','accent','text','line'], defaults={theme:'Graphite Dark',pattern:'square',spacing:24,opacity:.55,thickness:1,visible:true,colors:{}}
+ const keys=['app','sidebar','canvas','accent','text','line'], defaults={theme:'Soft Ivory',pattern:'dots',spacing:24,opacity:.35,thickness:1,visible:true,colors:{}}
  const colorNames={app:'Application background',canvas:'Canvas background',sidebar:'Sidebar background',accent:'Accent color',grid:'Grid color',wire:'Wire color',terminal:'Terminal highlight',text:'Text color'}
  let state
  const read=()=>{try{return JSON.parse(localStorage.cmAppearance||'null')||{}}catch{return {}}}
@@ -21,7 +23,7 @@ const AppearanceManager=(()=>{
  const setVar=(k,v)=>document.documentElement.style.setProperty('--'+k,v)
  const luminance=hex=>{const m=String(hex).match(/^#([0-9a-f]{6})$/i);if(!m)return .5;const c=[0,2,4].map(i=>parseInt(m[1].slice(i,i+2),16)/255).map(v=>v<=.03928?v/12.92:((v+.055)/1.055)**2.4);return .2126*c[0]+.7152*c[1]+.0722*c[2]}
  const contrast=()=>{const ratio=(Math.max(luminance(state.colors.text),luminance(state.colors.app))+.05)/(Math.min(luminance(state.colors.text),luminance(state.colors.app))+.05);const n=document.getElementById('contrastNotice');if(n)n.textContent=ratio<4.5?'Readability warning: text contrast is below WCAG AA for normal text.':'Contrast check: readable text and controls.';document.body.dataset.contrast=ratio<4.5?'warning':'ok'}
- const apply=()=>{const p=themes[state.theme]||themes['Graphite Dark'];const c=Object.assign({app:p[0],sidebar:p[1],canvas:p[2],accent:p[3],text:p[4],line:p[5],grid:p[5],wire:p[3],terminal:p[3]},state.colors);state.colors=c;setVar('bg',c.app);setVar('surface',c.sidebar);setVar('surface-2',c.canvas);setVar('surface-3',c.line);setVar('line',c.line);setVar('line-strong',c.accent);setVar('text',c.text);setVar('accent',c.accent);setVar('canvas-bg',c.canvas);setVar('grid-color',c.grid);setVar('grid-opacity',state.opacity);setVar('grid-size',state.spacing+'px');setVar('grid-thickness',state.thickness+'px');setVar('wire-color',c.wire);setVar('terminal-color',c.terminal);document.body.dataset.canvasPattern=state.pattern;document.body.dataset.gridVisible=state.visible?'true':'false';document.body.dataset.theme=state.theme;contrast();save();const preview=document.getElementById('appearancePreview');if(preview)preview.style.background=c.accent}
+ const apply=()=>{const p=themes[state.theme]||themes['Graphite Dark'];const palette={"Soft Ivory":'#2f8f86',"Midnight Black":'#77e6d2',"Nature Green":'#328f68'};const c=Object.assign({app:p[0],sidebar:p[1],canvas:p[2],accent:p[3],text:p[4],line:p[5],grid:p[5],wire:palette[state.theme]||p[3],terminal:p[3]},state.colors);state.colors=c;setVar('bg',c.app);setVar('surface',c.sidebar);setVar('surface-2',c.canvas);setVar('surface-3',c.line);setVar('line',c.line);setVar('line-strong',c.accent);setVar('text',c.text);setVar('accent',c.accent);setVar('canvas-bg',c.canvas);setVar('grid-color',c.grid);setVar('grid-opacity',state.opacity);setVar('grid-size',state.spacing+'px');setVar('grid-thickness',state.thickness+'px');setVar('wire-color',c.wire);setVar('terminal-color',c.terminal);document.body.dataset.canvasPattern=state.pattern;document.body.dataset.gridVisible=state.visible?'true':'false';document.body.dataset.theme=state.theme;contrast();save();const preview=document.getElementById('appearancePreview');if(preview)preview.style.background=c.accent}
  const rgbToHex=s=>{const m=s.match(/rgba?\(([^)]+)\)/i);if(!m)return null;const a=m[1].split(',').slice(0,3).map(Number);return '#'+a.map(v=>Math.max(0,Math.min(255,v)).toString(16).padStart(2,'0')).join('')}
  const hslToHex=s=>{const m=s.match(/hsla?\(([-\d.]+)[, ]+([-\d.]+)%[, ]+([-\d.]+)%/i);if(!m)return null;let h=(Number(m[1])%360+360)%360/360,ss=Number(m[2])/100,l=Number(m[3])/100,c=(1-Math.abs(2*l-1))*ss,x=c*(1-Math.abs(h*6%2-1)),q=h<1/6?[c,x,0]:h<2/6?[x,c,0]:h<3/6?[0,c,x]:h<4/6?[0,x,c]:h<5/6?[x,0,c]:[c,0,x],m0=l-c/2;return '#'+q.map(v=>Math.round((v+m0)*255).toString(16).padStart(2,'0')).join('')}
  const normalize=v=>/^#[0-9a-f]{6}$/i.test(v)?v:(rgbToHex(v)||hslToHex(v)||null)
@@ -38,24 +40,225 @@ function constructIdeShell(){
  const main=document.querySelector('main');if(!main||document.getElementById('ideFrame'))return
  const frame=document.createElement('div');frame.id='ideFrame';frame.className='ide-frame'
  const rail=document.createElement('aside');rail.id='componentRail';rail.className='component-rail'
+ const libraryHeader=document.createElement('div');libraryHeader.className='component-drawer-heading';libraryHeader.innerHTML='<strong>Components</strong><button type="button" aria-label="Close component library">×</button>'
+ rail.append(libraryHeader)
  const workspace=document.createElement('section');workspace.id='workspaceSurface';workspace.className='workspace-surface'
  const inspector=document.createElement('aside');inspector.id='inspectorRail';inspector.className='inspector-rail'
  const drawer=document.createElement('section');drawer.id='instrumentDrawer';drawer.className='instrument-drawer'
- const context=document.createElement('div');context.id='workspaceContext';context.className='workspace-context';context.innerHTML='<div><strong id="workspaceMode">Interactive workspace</strong><small id="workspaceModeHint">Shared project state</small></div><div class="context-actions"><button id="workspaceCanvasFocus" type="button">Focus canvas</button><button id="workspaceDrawerToggle" type="button">Tools</button></div>'
+ const context=document.createElement('div');context.id='workspaceContext';context.className='workspace-context';context.innerHTML='<div><strong id="workspaceMode">Interactive workspace</strong><small id="workspaceModeHint">Shared project state</small></div><div class="context-actions"><button id="workspaceComponentsToggle" type="button">Components</button><button id="workspaceCanvasFocus" type="button">Focus canvas</button><button id="workspaceDrawerToggle" type="button">Tools</button></div>'
  const viewHost=document.createElement('div');viewHost.id='workspaceViews';viewHost.className='workspace-views'
+ const reviewFindings=document.createElement('section')
+ reviewFindings.id='reviewFindings'
+ reviewFindings.className='review-findings'
+ reviewFindings.hidden=true
+ viewHost.append(reviewFindings)
+ const reviewHero=document.createElement('section')
+ reviewHero.id='reviewHero'
+ reviewHero.className='review-hero'
+ reviewHero.hidden=true
+ reviewHero.innerHTML='<div id="reviewCircuitGraphic" class="review-circuit-graphic" aria-label="Current physical circuit"></div><div class="review-hero-copy"><small>LIVE CIRCUIT REVIEW</small><h2 id="reviewHeroTitle">Inspect your circuit</h2><p id="reviewHeroDescription"></p><button type="button" id="reviewInspectFindings">Inspect findings</button></div>'
+ reviewFindings.append(reviewHero)
+ reviewHero.querySelector('#reviewInspectFindings').onclick=()=>document.getElementById('findings')?.scrollIntoView({block:'start',behavior:'smooth'})
+ const academyView=document.createElement('section')
+ academyView.id='Academy'
+ academyView.className='academy-view'
+ academyView.hidden=true
+ academyView.innerHTML='<div class="academy-intro"><small>ENGINEERING ACADEMY</small><h1>Learn by building.</h1><p>Practice with your current circuit and get grounded feedback from the engineering checks.</p><button type="button" data-go="Architect" class="primary">Open Circuit Studio</button></div>'
+ viewHost.append(academyView)
+ const reviewIntro=document.createElement('section')
+ reviewIntro.id='reviewIntro'
+ reviewIntro.className='review-intro'
+ reviewIntro.innerHTML='<div><small>ENGINEERING REVIEW</small><h1>Review your circuit</h1><p id="reviewProjectName"></p></div><button type="button" class="primary" data-go="Architect">Back to Studio</button>'
+ workspace.append(reviewIntro)
+ const reviewExtras=document.createElement('details')
+ reviewExtras.id='reviewExtras'
+ reviewExtras.className='review-extras'
+ reviewExtras.innerHTML='<summary>More engineering tools</summary>'
+ reviewFindings.append(reviewExtras)
  workspace.append(context,viewHost)
  const move=(id,target)=>{const node=document.getElementById(id);if(node)target.append(node)}
  move('circuits',rail);move('library',rail);move('mentorDock',inspector);move('scanProject',inspector);move('system',inspector);move('architecturePanel',workspace)
+ const librarySection=rail.querySelector('#library>section')
+ if(librarySection){
+  const options=document.createElement('details');options.className='library-options';options.innerHTML='<summary>Filters and custom parts</summary>'
+  for(const id of ['vendor','custom']){const node=librarySection.querySelector('#'+id);if(node)options.append(node)}
+  librarySection.append(options)
+ }
  const studio=document.getElementById('Studio')
  if(studio){const article=studio.querySelector('article');if(article){const panel=article.querySelector(':scope > div');const side=article.querySelector(':scope > aside');if(side)inspector.append(side);if(panel)studio.insertBefore(panel,studio.firstChild)}}
+ const findingsCard=inspector.querySelector('#findings')?.closest('aside')
+ if(findingsCard){
+  const advanced=document.createElement('details')
+  advanced.id='reviewAdvanced'
+  advanced.className='review-advanced'
+  advanced.innerHTML='<summary>Electrical intelligence and detailed evidence</summary>'
+  findingsCard.insertBefore(advanced,findingsCard.querySelector('#electricalInspector'))
+  for(const id of ['electricalInspector','stressInspector','reviewNote','coverage']){
+   const node=findingsCard.querySelector('#'+id)
+   if(node)advanced.append(node)
+  }
+  for(const detail of findingsCard.querySelectorAll(':scope > details')){
+   if(detail.querySelector('summary')?.textContent.includes('Engineering coverage'))detail.open=false
+  }
+ }
  move('architect',workspace);move('sheets',inspector);move('simulationPanel',drawer)
+ const selectedCard=document.createElement('section')
+ selectedCard.id='studioSelectedCard'
+ selectedCard.className='card studio-selection'
+ selectedCard.hidden=true
+ selectedCard.innerHTML='<header><h2 id="studioSelectedName"></h2><button type="button" id="studioInspectorClose" aria-label="Close component inspector">×</button></header><p id="studioSelectedPins"></p><div><button type="button" id="studioSelectedRemove">Delete component</button><button type="button" id="studioSelectedReview">Engineering Review</button></div>'
+ inspector.prepend(selectedCard)
+ selectedCard.querySelector('#studioInspectorClose').onclick=()=>{main.dataset.inspector='collapsed'}
+ selectedCard.querySelector('#studioSelectedRemove').onclick=()=>document.getElementById('remove').click()
+ selectedCard.querySelector('#studioSelectedReview').onclick=()=>go('Review')
+ const simulationPanel=document.getElementById('simulationPanel')
+ if(simulationPanel){
+  const summary=simulationPanel.querySelector('summary')
+  const instrument=document.getElementById('instrumentKind')
+  const readings=document.getElementById('simulationReadings')
+  const mode=document.getElementById('multimeterMode')
+  const title=document.createElement('span')
+  const display=document.createElement('div')
+  display.className='instrument-display'
+  display.innerHTML='<small>Simulation</small><output aria-live="polite">—</output>'
+  summary.replaceChildren(title)
+  summary.after(display)
+  const diagnostics=document.createElement('details')
+  diagnostics.className='instrument-diagnostics'
+  const diagnosticsLabel=document.createElement('summary')
+  diagnosticsLabel.textContent='Numerical output'
+  diagnostics.append(diagnosticsLabel)
+  readings.before(diagnostics)
+  diagnostics.append(readings)
+  const update=()=>{
+   const kind=instrument.value
+   title.textContent=kind==='multimeter'?'Multimeter':instrument.selectedOptions[0]?.textContent||'Virtual instruments'
+   display.querySelector('small').textContent=kind==='multimeter'?'Simulation / '+mode.selectedOptions[0]?.textContent:'Simulation'
+   let reading
+   try{const data=JSON.parse(readings.textContent);reading=data.measurement||data}catch{}
+   display.querySelector('output').textContent=reading?.ok&&Number.isFinite(reading.value)?Number(reading.value.toPrecision(5))+' '+(reading.unit||''):'—'
+  }
+  for(const control of [instrument,mode])control.addEventListener('change',()=>{readings.replaceChildren();update()})
+  new MutationObserver(update).observe(readings,{childList:true,subtree:true,characterData:true})
+  update()
+ }
+ if(simulationPanel&&!document.getElementById('instrumentPanelControls')){
+  const summary=simulationPanel.querySelector('summary'),controls=document.createElement('span');controls.id='instrumentPanelControls';controls.className='instrument-panel-controls';controls.innerHTML='<button type="button" data-instrument-action="minimize" aria-label="Minimize instruments">−</button><button type="button" data-instrument-action="close" aria-label="Close instruments">×</button>'
+  summary?.append(' ',controls)
+  const drawerState=()=>{try{return JSON.parse(localStorage.cmInstrumentPanel||'{}')}catch{return {}}}
+  const saveDrawer=()=>{try{localStorage.cmInstrumentPanel=JSON.stringify({minimized:drawer.dataset.minimized==='true',hidden:drawer.hidden,left:drawer.style.left,top:drawer.style.top})}catch{}}
+  const restoreDrawer=()=>{const state=drawerState();drawer.hidden=state.hidden!==false;if(state.left)drawer.style.left=state.left;if(state.top)drawer.style.top=state.top;if(state.left){drawer.style.right='auto';drawer.style.bottom='auto'}drawer.dataset.minimized=state.minimized?'true':'false'}
+  restoreDrawer()
+  controls.addEventListener('click',event=>{event.stopPropagation();const action=event.target.closest('[data-instrument-action]')?.dataset.instrumentAction;if(action==='minimize'){drawer.dataset.minimized=drawer.dataset.minimized==='true'?'false':'true';saveDrawer()}if(action==='close'){drawer.hidden=true;saveDrawer()}})
+  let drag=null
+  summary?.addEventListener('pointerdown',event=>{if(event.target.closest('button'))return;drag={x:event.clientX,y:event.clientY,left:drawer.getBoundingClientRect().left,top:drawer.getBoundingClientRect().top};summary.setPointerCapture?.(event.pointerId);event.preventDefault()})
+  summary?.addEventListener('pointermove',event=>{if(!drag)return;const x=Math.max(8,Math.min(window.innerWidth-drawer.offsetWidth-8,drag.left+event.clientX-drag.x)),y=Math.max(8,Math.min(window.innerHeight-44,drag.top+event.clientY-drag.y));drawer.style.left=x+'px';drawer.style.top=y+'px';drawer.style.right='auto';drawer.style.bottom='auto'})
+  summary?.addEventListener('pointerup',()=>{if(drag){drag=null;saveDrawer()}})
+  drawer.__restoreInstrument=()=>{drawer.hidden=false;saveDrawer()}
+ }
+ const academyNode=document.getElementById('academy')
+ if(academyNode)academyView.append(academyNode)
  for(const id of ['Overview','Studio','Power','Tutor','Firmware'])move(id,viewHost)
  const status=document.createElement('div');status.id='ideStatusbar';status.className='ide-statusbar';status.innerHTML='<span id="ideStatus">Ready</span><span>Components <b id="ideComponentCount">0</b></span><span>Connections <b id="ideConnectionCount">0</b></span><span class="status-spacer"></span><span>Offline-first · source-backed evidence</span>'
+ frame.dataset.library='closed';main.dataset.inspector='collapsed';main.dataset.nav='collapsed'
  frame.append(rail,workspace,inspector,drawer,status);main.append(frame)
+ const buildView=document.getElementById('Power')
+ if(buildView){
+  for(const id of ['architecturePanel','architect']){const node=document.getElementById(id);if(node)buildView.prepend(node)}
+ }
+ if(findingsCard)new MutationObserver(()=>{if(main.dataset.route==='Review')requestAnimationFrame(renderReviewHero)}).observe(findingsCard,{subtree:true,childList:true,characterData:true})
+ const physicalMap=document.getElementById('map')
+ if(physicalMap)new MutationObserver(()=>{if(main.dataset.route==='Learn')requestAnimationFrame(renderHomePreview)}).observe(physicalMap,{childList:true,subtree:true})
+ const overview=document.getElementById('Overview')
+ if(overview&&!document.getElementById('homeDashboard')){
+  const home=document.createElement('section');home.id='homeDashboard';home.className='home-dashboard'
+  home.innerHTML='<div class="home-kicker">WORKSPACE <span>/</span> SIGMA</div><div class="home-heading"><div><h1>What will you build?</h1><p>Start with an empty canvas or pick up a recent project.</p></div><button id="homeNewProject" class="primary" type="button">＋ New project</button></div><section class="home-recent"><div class="home-recent-copy"><small>RECENT PROJECT</small><h2 id="homeProjectName">Untitled project</h2><p><span>Circuit Studio</span><b>/</b><span id="homeProjectCount">0 components</span></p><button id="homeOpenProject" class="home-open" type="button">Open project</button></div><div class="home-preview" id="homePreview" aria-label="Current project circuit preview"></div></section><div class="home-shortcuts"><button type="button" data-home-route="Architect"><span>✦</span><strong>AI Architect</strong></button><button type="button" data-home-route="Build"><span>✓</span><strong>Hardware Advisor</strong></button><button type="button" data-home-route="Academy"><span>▦</span><strong>Academy</strong></button></div></section>'
+  overview.prepend(home)
+  home.querySelector('#homeNewProject')?.addEventListener('click',()=>document.getElementById('newProject')?.click())
+  home.querySelector('#homeOpenProject')?.addEventListener('click',()=>go('Architect'))
+  home.querySelectorAll('[data-home-route]').forEach(button=>button.addEventListener('click',()=>{
+   const destination=button.dataset.homeRoute
+   if(destination==='Academy'){
+    go('Academy')
+   }else if(destination==='Build'){
+    go('Build')
+    document.getElementById('architecturePanel').open=true
+   }else{
+    go('Build')
+    const panel=document.getElementById('architecturePanel')
+    panel.hidden=false
+    panel.open=true
+    panel.scrollIntoView({block:'start'})
+   }
+  }))
+ }
+ const header=document.querySelector('main>header')
+ if(header&&!document.getElementById('navigationToggle')){
+  const navToggle=document.createElement('button');navToggle.id='navigationToggle';navToggle.type='button';navToggle.className='header-icon';navToggle.setAttribute('aria-label','Expand navigation');navToggle.textContent='☰'
+  navToggle.onclick=()=>{const expanded=main.dataset.nav==='expanded';main.dataset.nav=expanded?'collapsed':'expanded';navToggle.setAttribute('aria-label',expanded?'Expand navigation':'Collapse navigation')}
+  header.prepend(navToggle)
+ }
+ if(header&&!document.getElementById('projectMenu')){
+  const menu=document.createElement('details');menu.id='projectMenu';menu.className='project-menu';const summary=document.createElement('summary');summary.textContent='Project';menu.append(summary)
+  const menuContent=document.createElement('div');menuContent.className='project-menu-content';menu.append(menuContent)
+  for(const id of ['projectSearch','projectPick','newProject','duplicateProject','importProject','recoverProject','exportBtn','documentationBtn','toggleInspector','panelSize','themeToggle','account']){
+   const node=document.getElementById(id);if(!node)continue
+   const wrapper=id==='panelSize'?document.createElement('label'):null
+   if(wrapper){wrapper.className='menu-range';wrapper.textContent='Inspector width ';wrapper.append(node);menuContent.append(wrapper)}else menuContent.append(node)
+  }
+  header.append(menu)
+ }
+ if(header&&!document.getElementById('studioQuickActions')){
+  const quick=document.createElement('div');quick.id='studioQuickActions';quick.className='studio-quick-actions'
+  quick.innerHTML='<button id="studioAdd" class="primary" type="button">＋ Add component</button><button id="studioUndo" type="button" aria-label="Undo">↶</button><span class="studio-themes" role="group" aria-label="Theme"><button type="button" data-studio-theme="Soft Ivory">Light</button><button type="button" data-studio-theme="Midnight Black">Dark</button><button type="button" data-studio-theme="Nature Green">Nature</button></span><button type="button" data-studio-route="Simulate">Simulate</button><button type="button" data-studio-route="Code">Code</button><button type="button" data-studio-route="Review">Review</button>'
+  header.append(quick)
+  quick.querySelector('#studioAdd')?.addEventListener('click',()=>document.getElementById('add')?.click())
+  quick.querySelector('#studioUndo')?.addEventListener('click',()=>document.getElementById('undo')?.click())
+  quick.querySelectorAll('[data-studio-route]').forEach(button=>button.addEventListener('click',()=>go(button.dataset.studioRoute)))
+  quick.querySelectorAll('[data-studio-theme]').forEach(button=>button.addEventListener('click',()=>{const dialog=document.getElementById('appearanceDialog'),select=document.getElementById('appearanceTheme');if(dialog&&!dialog.open)dialog.showModal();if(select){select.value=button.dataset.studioTheme;select.dispatchEvent(new Event('change',{bubbles:true}))}dialog?.close()}))
+ }
  document.getElementById('workspaceCanvasFocus')?.addEventListener('click',()=>document.getElementById('map')?.scrollIntoView({block:'center'}))
- document.getElementById('workspaceDrawerToggle')?.addEventListener('click',()=>{const panel=document.getElementById('simulationPanel');if(panel)panel.open=!panel.open})
+ document.getElementById('workspaceDrawerToggle')?.addEventListener('click',()=>{const panel=document.getElementById('simulationPanel');if(panel){if(drawer.hidden){drawer.__restoreInstrument?.();return}panel.open=!panel.open}})
+ document.getElementById('workspaceComponentsToggle')?.addEventListener('click',()=>{const open=frame.dataset.library!=='open';frame.dataset.library=open?'open':'closed';const library=document.getElementById('library');if(library)library.open=open})
+ libraryHeader.querySelector('button').onclick=()=>{frame.dataset.library='closed';const library=document.getElementById('library');if(library)library.open=false}
+ document.getElementById('library')?.addEventListener('toggle',event=>{frame.dataset.library=event.target.open?'open':'closed'})
 }
 constructIdeShell()
+window.addEventListener('load', () => {
+ const toolbar = document.getElementById('tools')
+ if (!toolbar) return
+ const more = document.createElement('details')
+ more.className = 'canvas-more'
+ const summary = document.createElement('summary')
+ summary.textContent = 'Edit tools'
+ more.append(summary)
+ const essential=['pick','rotatePart','detach','remove','zoomSelection','resetView']
+ for (const id of essential) { const button=document.getElementById(id);if(button)toolbar.append(button) }
+ for (const id of ['snapToggle','duplicatePart','multiSelectToggle','lockPart','alignLeft','alignTop','distributeX','distributeY','highlightNet','clearNetHighlight']) {
+  const button = document.getElementById(id)
+  if (button) more.append(button)
+ }
+ const colorLabel=document.createElement('label');colorLabel.className='wire-color-control';colorLabel.title='Signal wire colour';colorLabel.textContent='Wire '
+ const color=document.createElement('input');color.type='color';color.id='wireColor';color.setAttribute('aria-label','Signal wire colour')
+ try{color.value=localStorage.cmWireColor||getComputedStyle(document.documentElement).getPropertyValue('--wire-color').trim()||'#2f8f86'}catch{color.value='#2f8f86'}
+ color.addEventListener('input',()=>{document.documentElement.style.setProperty('--wire-color',color.value);try{localStorage.cmWireColor=color.value}catch{};window.renderCanvas?.()})
+ colorLabel.append(color);more.append(colorLabel)
+ toolbar.append(more)
+})
+function initializeFloatingInstrument(){
+ const drawer=document.getElementById('instrumentDrawer'),panel=document.getElementById('simulationPanel'),summary=panel?.querySelector('summary')
+ if(!drawer||!panel||!summary||document.getElementById('instrumentPanelControls'))return
+ const controls=document.createElement('span');controls.id='instrumentPanelControls';controls.className='instrument-panel-controls';controls.innerHTML='<button type="button" data-instrument-action="minimize" aria-label="Minimize instruments">−</button><button type="button" data-instrument-action="close" aria-label="Close instruments">×</button>';summary.append(' ',controls)
+ const save=()=>{try{localStorage.cmInstrumentPanel=JSON.stringify({minimized:drawer.dataset.minimized==='true',hidden:drawer.hidden,left:drawer.style.left,top:drawer.style.top})}catch{}}
+ try{const state=JSON.parse(localStorage.cmInstrumentPanel||'{}');drawer.hidden=state.hidden!==false;drawer.dataset.minimized=state.minimized?'true':'false';if(state.left){drawer.style.left=state.left;drawer.style.right='auto'}if(state.top){drawer.style.top=state.top;drawer.style.bottom='auto'}}catch{drawer.hidden=true}
+ controls.addEventListener('click',event=>{event.stopPropagation();const action=event.target.closest('[data-instrument-action]')?.dataset.instrumentAction;if(action==='minimize')drawer.dataset.minimized=drawer.dataset.minimized==='true'?'false':'true';if(action==='close')drawer.hidden=true;save()})
+ let drag=null
+ summary.addEventListener('pointerdown',event=>{if(event.target.closest('button'))return;const box=drawer.getBoundingClientRect();drag={x:event.clientX,y:event.clientY,left:box.left,top:box.top};summary.setPointerCapture?.(event.pointerId);event.preventDefault()})
+ summary.addEventListener('pointermove',event=>{if(!drag)return;drawer.style.left=Math.max(8,Math.min(window.innerWidth-drawer.offsetWidth-8,drag.left+event.clientX-drag.x))+'px';drawer.style.top=Math.max(8,Math.min(window.innerHeight-44,drag.top+event.clientY-drag.y))+'px';drawer.style.right='auto';drawer.style.bottom='auto'})
+ summary.addEventListener('pointerup',()=>{if(drag){drag=null;save()}})
+ drawer.__restoreInstrument=()=>{drawer.hidden=false;save()}
+}
+window.addEventListener('load',()=>setTimeout(initializeFloatingInstrument,0))
 const $=id=>document.getElementById(id)
 function setupShellControls(){const main=document.querySelector('main'),inspector=$('toggleInspector'),size=$('panelSize');if(!main||!inspector)return;inspector.onclick=()=>{const collapsed=main.dataset.inspector==='collapsed';main.dataset.inspector=collapsed?'open':'collapsed';inspector.setAttribute('aria-pressed',String(!collapsed))};if(size)size.oninput=()=>main.style.setProperty('--inspector-width',size.value+'px')}
 window.addEventListener('load',()=>setTimeout(setupShellControls,0))
@@ -117,8 +320,8 @@ if(!window.CircuitMindMentorUI)loadStudioOptional('mentor-ui.js')
 if(!window.CircuitMindHardwareAdvisor)loadStudioOptional('hardware-advisor.js')
 if(!window.CircuitMindSimulation)loadStudioOptional('simulation.js')
 const maxWorkspaceBytes=5*1024*1024,maxSnapshots=8
-const isValidWorkspace=value=>Boolean(value&&Array.isArray(value.projects)&&value.projects.length&&Number.isInteger(value.active)&&value.projects[value.active]&&value.projects.every(p=>p&&typeof p.name==='string'&&Array.isArray(p.circuits)&&p.circuits.length&&Number.isInteger(p.current)&&p.circuits[p.current]&&Array.isArray(p.links)&&p.circuits.every(c=>c&&typeof c.name==='string'&&Array.isArray(c.loads)&&Array.isArray(c.ports))))
-const isValidProject=value=>Boolean(value&&typeof value.name==='string'&&Array.isArray(value.circuits)&&value.circuits.length&&Array.isArray(value.links)&&value.circuits.every(c=>c&&typeof c.name==='string'&&Array.isArray(c.loads)&&Array.isArray(c.ports)))
+const isValidWorkspace=value=>Boolean(value&&Array.isArray(value.projects)&&value.projects.length&&Number.isInteger(value.active)&&value.projects[value.active]&&value.projects.every(p=>p&&typeof p.name==='string'&&Array.isArray(p.circuits)&&p.circuits.length&&Number.isInteger(p.current)&&p.circuits[p.current]&&Array.isArray(p.links)&&p.circuits.every(c=>c&&typeof c.name==='string'&&Array.isArray(c.loads)&&(c.ports==null||Array.isArray(c.ports)))))
+const isValidProject=value=>Boolean(value&&typeof value.name==='string'&&Array.isArray(value.circuits)&&value.circuits.length&&Array.isArray(value.links)&&value.circuits.every(c=>c&&typeof c.name==='string'&&Array.isArray(c.loads)&&(c.ports==null||Array.isArray(c.ports))))
 let workspace=initialWorkspace(),storageOK=true,lastPersistedWorkspace=null
 try{
  if(localStorage.cmWorkspace){
@@ -132,8 +335,37 @@ try{
 }catch{storageOK=false}
 if(storageOK&&!lastPersistedWorkspace)lastPersistedWorkspace=encodeWorkspace(workspace)
 if(storageOK&&lastPersistedWorkspace){try{if(!readSnapshots().length)localStorage.cmWorkspaceSnapshots=JSON.stringify([{at:new Date().toISOString(),reason:'initial',data:lastPersistedWorkspace}])}catch{} }
+for(const savedProject of workspace.projects)for(const savedCircuit of savedProject.circuits)window.CircuitMindParts?.migrateCircuit?.(savedCircuit)
 let project=workspace.projects[workspace.active],d=project.circuits[project.current],idx=0,version=0
 let auditCacheVersion=-1,auditCache=null
+let architectureDesigner=null,architectureDesignerProject=null
+function mountArchitectWorkspace(){
+ const host=$('architectureDesigner')||$('architectureMap')
+ if(!host||!window.CircuitMindArchitect)return null
+ if(architectureDesigner&&architectureDesignerProject===project)return architectureDesigner
+ const initial=project.architecture||{version:1,nodes:[],edges:[],groups:[],camera:{x:0,y:0,scale:1}}
+ architectureDesigner=window.CircuitMindArchitect.mountArchitecture(host,{initial,registry:window.CircuitMindPhysicalLibrary,context:{audit:typeof currentAudit==='function'?currentAudit():null},onChange(state){
+  project.architecture=state
+  try{persistWorkspace('architecture-edit')}catch(error){if($('status'))$('status').textContent='Architecture kept for this session: '+error.message}
+  updateMentorContext()
+ },placeCandidate(node,candidate){
+  const profile=candidate?.profile||candidate
+  if(typeof window.chooseHardware!=='function')return {status:'unavailable'}
+  if(d.loads.some(load=>load.architectureNodeId===node.id||load.profile===profile.id))return {status:'duplicate'}
+  const before=d.loads.length
+  window.chooseHardware(profile)
+  const placed=d.loads[before]
+  if(!placed)return {status:'unplaced'}
+  placed.architectureNodeId=node.id
+  placed.architectureIdentity={id:profile.id,name:profile.name,source:profile.sourceName||profile.source||'registry'}
+  edit()
+  try{persistWorkspace('architecture-transfer')}catch{}
+  return {status:'placed',load:placed}
+ }})
+ architectureDesignerProject=project
+ window.CircuitMindArchitectureDesigner=()=>architectureDesigner
+ return architectureDesigner
+}
 function readSnapshots(){
  try{const value=JSON.parse(localStorage.cmWorkspaceSnapshots||'[]');return Array.isArray(value)?value.filter(item=>item&&typeof item.data==='string'&&item.data.length<=maxWorkspaceBytes).slice(0,maxSnapshots):[]}catch{return []}
 }
@@ -171,7 +403,7 @@ window.CircuitMindStudio={getCircuit:()=>d,getProject:()=>project,getParts:()=>w
 }}
 Object.assign(window.CircuitMindStudio,{isDirty:workspaceDirty,save:()=>ensureWorkspaceSaved('manual')})
 let simulationSession=null
- function setupSimulation(){const api=window.CircuitMindSimulation;if(!api||!$('simulationStart'))return;const status=$('simulationStatus'),readings=$('simulationReadings');const show=()=>{const state=simulationSession?.getState();status.textContent=state?state.status:'Idle';readings.textContent=state?.result?.ok?JSON.stringify(state.result.analysis==='transient'?state.result.state:state.result,null,2):(state?.result?.error||'')};$('simulationStart').onclick=()=>{simulationSession=api.createSimulationSession(d,Parts);simulationSession.configure({analysis:$('simulationAnalysis').value});simulationSession.start();show()};$('simulationPause').onclick=()=>{simulationSession?.pause();show()};$('simulationResume').onclick=()=>{simulationSession?.resume();show()};$('simulationStop').onclick=()=>{simulationSession?.stop();show()};$('simulationReset').onclick=()=>{simulationSession?.reset();show()};$('instrumentRead').onclick=()=>{const result=simulationSession?.getState().result;if(!result){status.textContent='Start a simulation before reading.';return}const kind=$('instrumentKind').value,node=$('instrumentNode')?.value||$('probePositive')?.value||'',branch=$('instrumentBranch')?.value||'',config={node,branch};if($('instrumentRange')?.value)config.range=Number($('instrumentRange').value);try{readings.textContent=JSON.stringify(api.measure(result,api.createInstrument(kind,config)),null,2)}catch(error){readings.textContent=error.message}}}
+ function setupSimulation(){const api=window.CircuitMindSimulation;if(!api||!$('simulationStart'))return;const status=$('simulationStatus'),readings=$('simulationReadings');const show=()=>{const state=simulationSession?.getState();status.textContent=state?state.status:'Idle';readings.textContent=state?.result?.ok?JSON.stringify(state.result.analysis==='transient'?state.result.state:state.result,null,2):(state?.result?.error||'')};$('simulationStart').onclick=()=>{simulationSession=api.createSimulationSession(d,Parts);simulationSession.configure({analysis:$('simulationAnalysis').value});simulationSession.start();show();window.CircuitMindWarningUI?.evaluate('simulation-readiness')};$('simulationPause').onclick=()=>{simulationSession?.pause();show()};$('simulationResume').onclick=()=>{simulationSession?.resume();show()};$('simulationStop').onclick=()=>{simulationSession?.stop();show()};$('simulationReset').onclick=()=>{simulationSession?.reset();show()};$('instrumentRead').onclick=()=>{const result=simulationSession?.getState().result;if(!result){status.textContent='Start a simulation before reading.';return}const kind=$('instrumentKind').value,node=$('instrumentNode')?.value||$('probePositive')?.value||'',branch=$('instrumentBranch')?.value||'',config={node,branch};if($('instrumentRange')?.value)config.range=Number($('instrumentRange').value);try{readings.textContent=JSON.stringify(api.measure(result,api.createInstrument(kind,config)),null,2)}catch(error){readings.textContent=error.message}}}
 window.addEventListener('load',()=>setTimeout(setupSimulation,0))
 const applyElectricalEvidence=window.CircuitMindElectricalBridge?.applyElectricalEvidence||(()=>{})
 function auditStudioCircuit(circuit,index,result=verifyCircuit(project,index,circuit)){
@@ -196,13 +428,66 @@ const currentAudit=()=>{
  auditCacheVersion=version
  return auditCache
 }
-if(window.CircuitMindStudio)Object.assign(window.CircuitMindStudio,{getAudit:()=>currentAudit(),reassess:()=>{const audit=currentAudit();edit();return audit}})
+let warningCoordinator=null,warningContext=null,warningReport=null
+function warningAdvisor(){
+ const factory=window.CircuitMindHardwareAdvisor?.createHardwareAdvisor
+ if(typeof factory!=='function')return null
+ try{return factory({inspectElectricalSafety:window.inspectElectricalSafety,analyzePowerTree:window.analyzePowerTree,resolveDependencies:window.resolveDependencies,registry:window.CircuitMindPhysicalLibrary,profiles:window.CircuitMindElectricalProfiles,planVoltageDivider:window.CircuitMindCorrections?.planVoltageDivider})}catch{return null}
+}
+function warningInput(){return {project,circuit:d,profiles:window.CircuitMindElectricalProfiles||{},registry:window.CircuitMindPhysicalLibrary}}
+function warningCircuitReport(input){
+ const circuit=input?.circuit||d,index=project.circuits.indexOf(circuit),advisor=warningAdvisor(),base=advisor?.analyze?.({circuit,profiles:input?.profiles||window.CircuitMindElectricalProfiles||{}})||{},audit=index===project.current?currentAudit():auditStudioCircuit(circuit,index)
+ const safetyFindings=audit?.safety?.findings||[],supporting=(audit?.supporting||[]).map(item=>({...item,rule:item.rule||item.kind||'CM-SUPPORTING-001',severity:item.severity||'Warning',message:item.message||item.reason||('Verify '+(item.kind||'supporting requirement')+'.'),affected:item.affected||item.component||null}))
+ return {...base,findings:[...(base.findings||[]),...safetyFindings,...supporting],coverage:base.coverage||audit?.safety?.coverage||{status:'unknown'}}
+}
+function ensureWarningCoordinator(){
+ const api=window.CircuitMindWarningCoordinator
+ if(!api?.createWarningCoordinator)return null
+ if(warningCoordinator&&warningContext?.project===project&&warningContext?.circuit===d)return warningCoordinator
+ const advisor=warningAdvisor()
+ warningCoordinator=api.createWarningCoordinator({advisor,evaluateCircuit:warningCircuitReport,evaluatePurchase:input=>input?.report||advisor?.analyzePurchase?.(input)||{prePurchaseFindings:[],coverage:{status:'unknown'}}})
+ warningContext={project,circuit:d}
+ warningReport=null
+ return warningCoordinator
+}
+function warningSeverityClass(value){return String(value||'unknown').toLowerCase().replace(/[^a-z]/g,'')}
+function locateWarning(item){
+ const component=item?.affected?.components?.[0],match=String(component||'').match(/(?:instance:|#)?(\d+)$/)
+ if(match){idx=Number(match[1]);edit();$('map')?.scrollIntoView({block:'center'})}
+ const pin=item?.affected?.terminals?.[0],node=pin&&$('map')?.querySelector('[data-pad="'+String(pin).replace(/"/g,'')+'"]');node?.focus?.();node?.scrollIntoView?.({block:'center',inline:'center'})
+}
+function renderWarningReport(result){
+ warningReport=result
+ const summary=$('warningSummary'),status=$('warningStatus'),host=$('warningList');if(!host)return
+ const active=result?.warnings||[],resolved=result?.resolved||[]
+ if(summary)summary.textContent=active.length?`${active.length} active · ${active.filter(item=>item.severity==='CRITICAL').length} critical`:(resolved.length?`resolved ${resolved.length}`:'no active warnings')
+ if(status)status.textContent=result?.coverage?.status==='incomplete'?'Evaluation is incomplete; missing wiring or specifications are not treated as safe.':active.length?'Review the affected nets, evidence and recommended actions before approving changes.':'No active deterministic warnings in the current evidence.'
+ host.replaceChildren()
+ const add=(item,resolvedItem=false)=>{const details=document.createElement('details');details.className='warning-item '+warningSeverityClass(item.severity)+(resolvedItem?' resolved':'');const head=document.createElement('summary');head.textContent=(resolvedItem?'Resolved · ':'')+item.severity+' · '+(item.ruleId||'Engineering review');details.append(head);const body=document.createElement('div');body.className='warning-item-body';const explanation=document.createElement('strong');explanation.textContent=item.explanation||'The available engineering evidence requires review.';body.append(explanation);const affected=[...(item.affected?.components||[]),...(item.affected?.terminals||[]),...(item.affected?.nets||[])];if(affected.length){const line=document.createElement('span');line.textContent='Affected: '+affected.join(', ');body.append(line)}const evidence=document.createElement('span');evidence.textContent='Evidence: '+(item.evidence?.kind||'unknown')+' · confidence '+(item.evidence?.confidence||'unknown');body.append(evidence);for(const rec of item.recommendations||[]){const line=document.createElement('span');line.textContent=(rec.mandatory?'Mandatory: ':'Recommended: ')+rec.text;body.append(line)}if(!resolvedItem){const actions=document.createElement('section');const locate=document.createElement('button');locate.type='button';locate.textContent='Locate affected item';locate.onclick=()=>locateWarning(item);actions.append(locate);if(item.recommendations?.length){const preview=document.createElement('button');preview.type='button';preview.textContent='Preview corrections';preview.onclick=()=>$('reviewChanges')?.click();actions.append(' ',preview)}body.append(actions)}details.append(body);host.append(details)}
+ active.forEach(item=>add(item));resolved.slice(0,4).forEach(item=>add(item,true))
+ if(!active.length&&!resolved.length)host.textContent='No warnings have been reported for this context.'
+ const context=warningInput();context.warningReport=result;window.CircuitMindMentorUI?.updateMentorContext(context)
+}
+function evaluateWarnings(lifecycle='final-review',detail={}){
+ const coordinator=ensureWarningCoordinator();if(!coordinator)return Promise.resolve(null)
+ const input=lifecycle==='pre-purchase'?{...(detail.input||{}),report:detail.report}:warningInput()
+ if(lifecycle!=='pre-purchase'&&lifecycle!=='selection')$('warningStatus').textContent='Checking committed circuit changes…'
+ return coordinator.schedule(input,lifecycle,60).then(result=>{if(!result||result.cancelled)return result;renderWarningReport(result);return result}).catch(error=>{if($('warningStatus'))$('warningStatus').textContent='Warning evaluation unavailable: '+error.message;return null})
+}
+window.CircuitMindWarningUI={evaluate:evaluateWarnings,getReport:()=>warningReport,render:renderWarningReport}
+window.addEventListener('circuitmind:pre-purchase',event=>evaluateWarnings('pre-purchase',event.detail||{}))
+window.addEventListener('circuitmind:warning-lifecycle',event=>evaluateWarnings(event.detail?.lifecycle||'final-review',event.detail||{}))
+if(window.CircuitMindStudio)Object.assign(window.CircuitMindStudio,{getAudit:()=>currentAudit(),reassess:()=>{
+ auditCacheVersion=-1;auditCache=null
+ const audit=currentAudit();edit();evaluateWarnings('final-review');return audit
+}})
 function reviewLine(parent,title,detail){
  const line=document.createElement('div'),head=document.createElement('b'),body=document.createElement('small')
  head.textContent=title;body.textContent=detail;line.append(head,body);$(parent).append(line)
 }
 $('reviewChanges').onclick=()=>{
  const revision=version
+ $('library').open=false;const frame=$('ideFrame');if(frame)frame.dataset.library='closed'
  const dependencyFindings=currentAudit().supporting
  const {before,after,candidate,changes}=planCorrections(project,project.current)
  $('delta').textContent=d.name+' · Findings '+before.issues.length+' → '+after.issues.length
@@ -274,7 +559,7 @@ function field(parent,obj,key,title){
  const label=document.createElement('label'),input=document.createElement('input')
  label.textContent=title
  input.type='number';input.min=0;input.step='any';input.value=Number.isFinite(obj[key])?obj[key]:''
- input.oninput=()=>{remember();obj[key]=input.valueAsNumber;draw()}
+ input.oninput=()=>{remember();obj[key]=input.valueAsNumber;draw();window.CircuitMindWarningUI?.evaluate('value-change')}
  label.append(input);$(parent).append(label)
 }
 function observation(parent,obj,key,title,yes,no){
@@ -282,7 +567,7 @@ function observation(parent,obj,key,title,yes,no){
  label.textContent=title
  for(const [value,text] of [['','Unknown'],['present',yes],['missing',no]])select.add(new Option(text,value))
  select.value=obj[key]||''
- select.onchange=()=>{remember();obj[key]=select.value;edit()}
+ select.onchange=()=>{remember();obj[key]=select.value;edit();window.CircuitMindWarningUI?.evaluate(key==='converter'||key==='ground'?'power-source-change':'value-change')}
  label.append(select);$(parent).append(label)
 }
 function renderStressInspector(load){
@@ -560,6 +845,19 @@ function edit(){
  $('pick').replaceChildren(...d.loads.map((l,i)=>new Option(l.name+' #'+(i+1),i)))
  $('pick').selectedIndex=idx
  const l=d.loads[idx]
+ const selection=$('studioSelectedCard')
+ if(selection){
+  selection.hidden=!l
+  if(l){
+   const terminals=Parts.model(l)?.pads?.length||0
+   $('studioSelectedName').textContent=l.name
+   $('studioSelectedPins').textContent=(Parts.isController(l)?'Controller':'Component')+' · '+(terminals?terminals+' physical terminals':'Terminal mapping unavailable')
+   $('studioSelectedRemove').textContent=Parts.isController(l)?'Delete controller':'Delete component'
+   $('studioSelectedRemove').disabled=Boolean(l.locked)
+  }
+ }
+ const main=document.querySelector('main')
+ if(main&&l)main.dataset.inspector='open'
  renderStressInspector(l)
  if(typeof window.setElectricalInspectorLoad==='function')window.setElectricalInspectorLoad(l);else window.__circuitmindPendingLoad=l
  $('fields').replaceChildren();$('rail').replaceChildren()
@@ -604,6 +902,23 @@ function edit(){
  $('remove').disabled=$('pick').disabled=!l
  draw()
 }
+function removeSelectedComponents(){
+ const selection=window.CircuitMindCanvasSelection
+ const requested=selection&&selection.size?[...selection]:[idx]
+ const targets=[...new Set(requested)].filter(i=>Number.isInteger(i)&&i>=0&&i<d.loads.length)
+ if(!targets.length)return
+ const locked=targets.filter(i=>d.loads[i]?.locked)
+ if(locked.length){$('hint').textContent='Unlock the selected component'+(locked.length===1?'':'s')+' before deleting.';return}
+ const before=snapshot()
+ targets.sort((a,b)=>b-a).forEach(i=>Parts.detach(d,i,true))
+ Parts.syncControllerMetadata?.(d)
+ if(selection)selection.clear()
+ idx=Math.min(idx,d.loads.length-1)
+ if(idx<0)idx=0
+ remember(before);edit();window.CircuitMindWarningUI?.evaluate('removal')
+ $('hint').textContent=targets.length+' component'+(targets.length===1?'':'s')+' deleted.'
+}
+window.CircuitMindStudioRemoveSelected=removeSelectedComponents
 // Explicit approval boundary for physical corrections. Callers must provide a
 // conditional plan with documented source/target/ground terminals.
 window.approveVoltageDividerCorrection=plan=>{
@@ -638,8 +953,9 @@ function draw(){
  const critical=issues.filter(([k])=>k==='Critical').length
  const open=issues.filter(([k])=>['Unknown','Unverified','Review'].includes(k)).length
  $('checkStatus').textContent='Critical '+critical+' · Missing evidence '+open+' · Other '+(issues.length-critical-open)
+ $('checkStatus').title='Missing evidence means the selected variants or operating conditions are not fully documented; it is separate from verified unsafe circuit findings.'
  $('num').textContent=issues.length+' findings'
- if($('coverageStats'))$('coverageStats').textContent='Components analyzed: '+(d.loads.length+1)+' · Requirements evaluated: '+(checks.length+dependencyFindings.length)+' · Power transitions: '+(safety?.powerTree?.coverage?.transitions||0)+' · Source-backed profiles: '+Object.keys(window.CircuitMindElectricalProfiles||{}).length+' · Unknowns remain unresolved.'
+ if($('coverageStats'))$('coverageStats').textContent='Components analyzed: '+d.loads.length+' · Requirements evaluated: '+(checks.length+dependencyFindings.length)+' · Power transitions: '+(safety?.powerTree?.coverage?.transitions||0)+' · Source-backed profiles: '+Object.keys(window.CircuitMindElectricalProfiles||{}).length+' · Unknowns remain unresolved.'
  if($('missingBom')&&typeof engineeringBom==='function'){$('missingBom').replaceChildren();for(const item of engineeringBom([...dependencyFindings.filter(f=>f.missing!==false),...safetyBomRequirements(safety?.findings)])){const line=document.createElement('p');line.textContent=item.quantity+'× '+item.kind+' · '+item.severity+' · '+item.reasons.join('; ');$('missingBom').append(line)}if(!$('missingBom').children.length)$('missingBom').textContent='No additional BOM items identified by the current evidence.'}
  $('findings').replaceChildren()
  const locateFinding=finding=>{const terminal=finding?.terminals?.[0];const match=String(terminal?.component||'').match(/instance:(\d+)/);if(match){idx=Number(match[1]);edit()}if(terminal?.pin){const node=$('map')?.querySelector('[data-node="'+(match?Number(match[1]):0)+'"][data-pad="'+terminal.pin+'"]');node?.focus();node?.scrollIntoView?.({block:'center',inline:'center'})}else $('map')?.scrollIntoView({block:'center'})}
@@ -651,10 +967,11 @@ function draw(){
  $('power').textContent=(Number.isFinite(total)?+total.toFixed(3):'?')+' mA listed / '+(Number.isFinite(d.budget)?d.budget:'?')+' mA available'
  $('gauge').value=d.budget>0&&Number.isFinite(total)?Math.min(total/d.budget,1):0
  renderCanvas()
+ evaluateWarnings('final-review')
 }
 $('pick').onchange=e=>{idx=e.target.selectedIndex;edit()}
 $('add').onclick=()=>{go('Studio');$('library').open=true;$('filter').focus()}
-$('remove').onclick=()=>{remember();d.loads.splice(idx,1);idx=0;edit()}
+$('remove').onclick=removeSelectedComponents
 
 function setupDocumentationExports(){
  const dialog=$('documentationDialog'),button=$('documentationBtn'),preview=$('documentationPreview');
@@ -730,11 +1047,12 @@ $('ask').onclick=async()=>{
 
 const icons={Overview:'M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z',Studio:'M5 5h14v14H5z M9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3M19 9h3m-3 6h3M9 9h6v6H9z',Power:'M14 2L4 14h7l-1 8 10-12h-7z',Tutor:'M12 2Q12 12 22 12Q12 12 12 22Q12 12 2 12Q12 12 12 2Z',Issues:'M12 3L2 21h20z M12 9v5m0 2v1',Pins:'M3 6h18M3 12h18M3 18h18M7 3v6m9 0v6m-7 0v6',Learn:'M4 5h16v14H4z M8 3v4m8-4v4m-8 7h8m-8 3h5',Architect:'M4 4h6v6H4z M14 14h6v6h-6z M10 7h4v10h-4z',Build:'M3 7h18v13H3z M7 7V4h10v3',Simulate:'M4 4h16v16H4z M7 15l3-4 2 2 4-6',Code:'M8 6L3 12l5 6m8-12 5 6-5 6m-3-16-4 20',Review:'M5 4h14v16H5z M8 8h8m-8 4h8m-8 4h5'}
 const icon=k=>'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="'+icons[k]+'"/></svg>'
+icons.Academy='M4 5h7v15H4z M13 5h7v15h-7z M8 9h1m8 0h1M8 13h1m8 0h1'
 icons.Firmware='M8 6L2 12L8 18M16 6L22 12L16 18M14 3L10 21'
-const workspaceRoutes={Learn:'Overview',Architect:'Studio',Build:'Studio',Simulate:'Studio',Code:'Firmware',Review:'Overview'}
+const workspaceRoutes={Learn:'Overview',Architect:'Studio',Build:'Power',Simulate:'Studio',Code:'Firmware',Review:'Overview',Academy:'Academy'}
 const pages=Object.keys(workspaceRoutes)
 const legacyRoutes={Overview:'Learn',Studio:'Architect',Firmware:'Code',Power:'Build',Tutor:'Learn',
- dashboard:'Learn',home:'Learn',main:'Learn',academy:'Learn',circuit:'Architect','circuit-studio':'Architect',
+ dashboard:'Learn',home:'Learn',main:'Learn',academy:'Academy',circuit:'Architect','circuit-studio':'Architect',
  electrical:'Review',simulator:'Simulate','firmware-studio':'Code'}
 const routeKey=value=>{
  const raw=decodeURIComponent(String(value||'')).trim().replace(/^#+/,'').replace(/^\/+|\/+$/g,'').split(/[?#]/)[0]
@@ -743,37 +1061,102 @@ const routeKey=value=>{
  const old=Object.keys(legacyRoutes).find(key=>key.toLowerCase()===raw.toLowerCase())
  return old?legacyRoutes[old]:'Learn'
 }
-$('nav').innerHTML='<strong>⌘</strong>'+pages.map(k=>'<button aria-label="'+k+'" data-go="'+k+'">'+icon(k)+'<span>'+k+'</span></button>').join('')
+const navLabels={Learn:'Home',Architect:'Circuit Studio',Build:'Build Planner',Simulate:'Simulation Lab',Code:'Firmware Studio',Review:'Engineering Review',Academy:'Academy'}
+$('nav').innerHTML='<strong aria-label="CircuitMind AI">⌘</strong>'+pages.map(k=>'<button aria-label="'+k+'" data-go="'+k+'" title="'+navLabels[k]+'">'+icon(k)+'<span>'+navLabels[k]+'</span></button>').join('')
 function go(k){
  k=routeKey(k)
  const route=workspaceRoutes[k]
- for(const page of ['Overview','Studio','Firmware','Power','Tutor'])$(page).hidden=page!==route
+ for(const page of ['Overview','Studio','Firmware','Power','Tutor','Academy'])$(page).hidden=page!==route
  for(const btn of $('nav').querySelectorAll('button'))btn.classList.toggle('active',btn.dataset.go===k)
- const labels={Learn:'Learn',Architect:'Architect · Circuit Studio',Build:'Build · Circuit construction',Simulate:'Simulate · Numerical instruments',Code:'Code · Firmware Studio',Review:'Review · Engineering checks'}
+ const labels={Learn:'Home',Architect:'Architect · Circuit Studio',Build:'Build · Circuit construction',Simulate:'Simulate · Numerical instruments',Code:'Code · Firmware Studio',Review:'Review · Engineering checks',Academy:'Academy · Guided learning'}
  $('title').textContent=labels[k]
- $('workspaceHint').textContent={Learn:'Guided learning and current-project orientation.',Architect:'Choose physical variants and build topology on the shared canvas.',Build:'Construct the circuit on the shared canvas; power analysis stays in the inspector.',Simulate:'Start the numerical engine and connect virtual instruments to nodes or branches.',Code:'Generate, review and export firmware from the current topology.',Review:'Inspect deterministic findings, evidence and unresolved requirements.'}[k]
+ $('workspaceHint').textContent={Learn:'Current project and workspace shortcuts.',Architect:'Choose physical variants and build topology on the shared canvas.',Build:'Construct the circuit on the shared canvas; power analysis stays in the inspector.',Simulate:'Start the numerical engine and connect virtual instruments to nodes or branches.',Code:'Generate, review and export firmware from the current topology.',Review:'Inspect deterministic findings, evidence and unresolved requirements.',Academy:'Practice engineering on the shared project.'}[k]
  if($('workspaceMode'))$('workspaceMode').textContent=labels[k]
  if($('workspaceModeHint'))$('workspaceModeHint').textContent=$('workspaceHint').textContent
+ const headerTitle=document.querySelector('main>header>strong')
+ if(headerTitle)headerTitle.textContent=k==='Learn'?'My projects':(project?.name||'Untitled project')
  if($('ideComponentCount'))$('ideComponentCount').textContent=d.loads.length
  if($('ideConnectionCount'))$('ideConnectionCount').textContent=String(typeof Parts!=='undefined'?Parts.edges(d).length:(d.wires||[]).length)
  if($('ideStatus'))$('ideStatus').textContent='Ready · '+k
- if($('architect'))$('architect').hidden=!['Architect','Build'].includes(k)
- if($('architecturePanel'))$('architecturePanel').hidden=k!=='Architect'
- if($('system'))$('system').hidden=!['Architect','Review'].includes(k)
- if($('library'))$('library').hidden=['Code','Review'].includes(k)
- if(['Architect','Build'].includes(k)&&$('library')){
-  $('library').open=true
-  if(typeof library==='function')library()
+ const frame=$('ideFrame')
+ if(frame)frame.dataset.library=k==='Architect'?'open':'closed'
+ const main=document.querySelector('main')
+ if(main)main.dataset.route=k
+ if(main)main.dataset.nav=['Learn','Review'].includes(k)?'expanded':'collapsed'
+ if(k!=='Simulate')$('instrumentDrawer').hidden=true
+ const findingsPanel=$('findings')?.closest('aside')
+ if(findingsPanel){
+  const inReview=k==='Review'
+  $('reviewFindings').hidden=!inReview
+  if(inReview)$('reviewFindings').insertBefore(findingsPanel,$('reviewExtras'))
+  else if(findingsPanel.parentElement!==$('inspectorRail')){
+   const inspector=$('inspectorRail'),sheet=$('sheets')
+   if(sheet?.parentElement===inspector)inspector.insertBefore(findingsPanel,sheet)
+   else inspector.append(findingsPanel)
+  }
+  if(inReview)$('Overview').hidden=true
  }
+ for(const id of ['scanProject','system','sheets','mentorDock']){
+  const node=$(id)
+  if(!node)continue
+  if(k==='Review')id==='scanProject'?$('reviewFindings').insertBefore(node,$('reviewExtras')):$('reviewExtras').append(node)
+  else if(node.parentElement===$('reviewExtras')||node.parentElement===$('reviewFindings')){
+   if(id==='mentorDock')$('inspectorRail').prepend(node)
+   else $('inspectorRail').append(node)
+  }
+ }
+ if(main)main.dataset.inspector=['Review','Build'].includes(k)||(!['Learn','Academy'].includes(k)&&Boolean(d.loads?.[idx]))?'open':'collapsed'
+ if($('architect'))$('architect').hidden=k!=='Build'
+ if($('architecturePanel')){$('architecturePanel').hidden=k!=='Build';if(k!=='Build')$('architecturePanel').open=false}
+ if($('system'))$('system').hidden=!['Build','Review'].includes(k)
+ if($('library'))$('library').hidden=['Code','Review'].includes(k)
+ if($('library'))$('library').open=k==='Architect'
+ if(k==='Architect'&&typeof library==='function')library()
  if(k==='Firmware'||k==='Code'){openEditor();$('title').textContent='Code · Firmware Studio'}
- if(k==='Simulate'){$('simulationPanel')?.setAttribute('open','')}
- if(k==='Review')$('scanProject')?.focus()
- if(k==='Learn')setTimeout(renderAcademy,0)
+ if(k==='Simulate'){$('simulationPanel')?.setAttribute('open','');$('instrumentDrawer')?.__restoreInstrument?.()}
+ if(k==='Review')$('reviewIntro').querySelector('h1')?.setAttribute('tabindex','-1')
+ if(k==='Review')setTimeout(renderReviewHero,0)
+ if(k==='Academy')setTimeout(renderAcademy,0)
+ if(k==='Learn')requestAnimationFrame(renderHomePreview)
  document.title='CircuitMind AI · '+k
  window.scrollTo(0,0)
  if(location.hash.toLowerCase()!=='#'+k.toLowerCase())history.replaceState(null,'','#'+k.toLowerCase())
 }
 window.addEventListener('hashchange',()=>go(location.hash))
+function clonePhysicalCircuit(host){
+ const source=$('map')?.querySelector('svg'),partCount=$('map')?.querySelectorAll('[data-part]')?.length||0
+ if(!host||!source||partCount===0){host?.replaceChildren();return 0}
+ const copy=source.cloneNode(true)
+ copy.removeAttribute('id')
+ copy.setAttribute('aria-hidden','true')
+ copy.style.pointerEvents='none'
+ copy.style.width='100%'
+ copy.style.height='100%'
+ copy.style.display='block'
+ host.replaceChildren(copy)
+ return partCount
+}
+function renderHomePreview(){
+ const host=$('homePreview')
+ if(!host)return
+ if(!clonePhysicalCircuit(host)){
+  const placeholder=document.createElement('span')
+  placeholder.className='home-preview-empty'
+  placeholder.textContent='Your circuit will appear here'
+  host.append(placeholder)
+ }
+}
+function renderReviewHero(){
+ const hero=$('reviewHero'),graphic=$('reviewCircuitGraphic')
+ if(!hero||!graphic)return
+ hero.hidden=clonePhysicalCircuit(graphic)===0
+ if(hero.hidden)return
+ const findingCount=parseInt($('num')?.textContent||'',10)
+ const introTitle=$('reviewIntro')?.querySelector('h1')
+ if(introTitle)introTitle.textContent=Number.isFinite(findingCount)&&findingCount>0?(findingCount===1?'One connection to check':findingCount+' connections to check'):'Review your circuit'
+ $('reviewHeroTitle').textContent=Number.isFinite(findingCount)&&findingCount>0?(findingCount===1?'One finding to review':findingCount+' findings to review'):'Inspect the physical circuit'
+ $('reviewHeroDescription').textContent=Number.isFinite(findingCount)&&findingCount>0?'CircuitGuard found items that need inspection. Select a finding below to see its evidence and recommended action.':'Review the actual placed components and documented terminals before connecting hardware.'
+}
 function renderAcademy(){const academy=window.CircuitMindAcademy,pick=$('lessonPick');if(!academy||!pick)return;if(!pick.options.length)pick.replaceChildren(...academy.lessons.map(l=>new Option(l.title,l.id)));const lesson=academy.lessons.find(l=>l.id===pick.value)||academy.lessons[0];pick.value=lesson.id;$('lessonBody').innerHTML='<small>'+lesson.domain+' · Requirements</small><p>'+lesson.requirements.join(' · ')+'</p>';$('lessonHint').onclick=()=>{$('lessonFeedback').textContent='Hint: '+lesson.hints[Math.min(lesson.hints.length-1,Number($('lessonFeedback').dataset.hint||0))];$('lessonFeedback').dataset.hint=String(Number($('lessonFeedback').dataset.hint||0)+1)};$('lessonEvaluate').onclick=()=>{let audit={};try{audit=currentAudit()}catch(error){audit={issues:[['Unknown','CircuitGuard audit unavailable: '+error.message]]}}let mentor=null;try{mentor=window.CircuitMindMentor?.buildMentorResponse?.({prompt:'Engineering Academy '+lesson.title,circuit:d,registry:window.CircuitMindPhysicalLibrary,audit})||null}catch{}let advisor=null;try{const factory=window.CircuitMindHardwareAdvisor?.createHardwareAdvisor;if(typeof factory==='function'){const instance=factory({inspectElectricalSafety:window.inspectElectricalSafety,analyzePowerTree:window.analyzePowerTree,resolveDependencies:window.resolveDependencies,registry:window.CircuitMindPhysicalLibrary,profiles:window.CircuitMindElectricalProfiles});advisor=instance?.analyze?.({circuit:d,profiles:window.CircuitMindElectricalProfiles})||null}}catch{}const result=academy.evaluate(lesson.id,d,{audit,mentor,advisor});$('lessonFeedback').textContent=result.message};pick.onchange=()=>{delete $('lessonFeedback').dataset.hint;renderAcademy()}}
 document.addEventListener('click',e=>{const target=e.target.closest('[data-go]');if(target)go(target.dataset.go)})
 const fmt=n=>Number.isFinite(n)?String(+n.toFixed(2)):'?'
@@ -833,7 +1216,12 @@ function travel(from,to){
 }
 $('undo').onclick=()=>travel(past,future)
 $('redo').onclick=()=>travel(future,past)
-$('detach').onclick=()=>{remember();if(d.loads[idx].signals)d.loads[idx].signals.forEach(s=>s.pin=NaN);else d.loads[idx].pin=NaN;if(d.loads[idx].bus)d.loads[idx].clock=NaN;edit()}
+$('detach').onclick=()=>{const load=d.loads[idx];if(!load)return;remember();if(load.signals)load.signals.forEach(s=>s.pin=NaN);else load.pin=NaN;if(load.bus)load.clock=NaN;edit()}
+document.addEventListener('keydown',e=>{
+ if(!['Delete','Backspace'].includes(e.key)||$('Studio')?.hidden)return
+ if(e.target?.matches?.('input,textarea,select,[contenteditable="true"]'))return
+ e.preventDefault();removeSelectedComponents()
+})
 document.addEventListener('keydown',e=>{
  if($('Studio').hidden||e.target.matches('input,select')||!(e.ctrlKey||e.metaKey))return
  const key=e.key.toLowerCase()
@@ -877,20 +1265,33 @@ function library(){
   const pageSize=30
   const renderPhysical=()=>{
    const result=physical.page?physical.page(query,{source,offset,limit:pageSize}):{items:physical.search(query,{source,offset,limit:pageSize}),total:physical.count?physical.count(query,{source}):0}
-   const batch=result.items
+   const boardQuery=norm(query)
+   const builtinBoards=(!source||source==='')?(Parts?.definitions||[]).filter(p=>p.type==='board'&&(!boardQuery||norm(p.name+' '+(p.target||'')+' '+(p.sku||'')).includes(boardQuery))):[]
+   const batch=[...builtinBoards,...result.items].filter((part,index,all)=>all.findIndex(other=>(other.id&&part.id&&other.id===part.id)||other.name===part.name)===index)
    batch.forEach(p=>{
     const btn=document.createElement('button');btn.className='hardwareCard physical-card';btn.type='button';btn.draggable=true
-    const image=p.thumbnail||p.asset
-    btn.innerHTML='<img loading="lazy" decoding="async" alt=""><span><b></b><small></small></span>'
+    // Only request assets that the application server can actually serve. A
+    // source archive path is provenance, not a browser URL; using it directly
+    // produced broken-image glyphs before the fallback could run.
+    const rawImage=p.thumbnail||p.asset
+    const image=typeof rawImage==='string'&&(/^(?:data:image\/|\/assets\/|assets\/)/i.test(rawImage))
+      ?(rawImage.startsWith('assets/')?'/'+rawImage:rawImage):null
+    btn.innerHTML='<img loading="lazy" decoding="async" alt=""><span><b></b><small></small><em class="physical-evidence-badge"></em></span>'
     const img=btn.querySelector('img');
     img.alt=p.name+' physical artwork'
-    img.onerror=()=>{img.onerror=null;img.src='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 80"><rect width="120" height="80" rx="8" fill="#263746"/><path d="M28 22h64v36H28zM18 30h10M18 40h10M18 50h10M92 30h10M92 40h10M92 50h10" fill="none" stroke="#d0a86e" stroke-width="3"/><text x="60" y="72" fill="#fff" font-size="8" text-anchor="middle">asset unavailable</text></svg>')}
-    if(image)img.src=image
+    const fallback='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 80"><rect width="120" height="80" rx="8" fill="#263746"/><path d="M28 22h64v36H28zM18 30h10M18 40h10M18 50h10M92 30h10M92 40h10M92 50h10" fill="none" stroke="#d0a86e" stroke-width="3"/><text x="60" y="72" fill="#fff" font-size="8" text-anchor="middle">source artwork pending</text></svg>')
+    img.onerror=()=>{img.onerror=null;img.removeAttribute('src');img.src=fallback}
+    img.src=image||fallback
     btn.querySelector('b').textContent=p.name
     const kindLabels={'complete-module':'Complete module','bare-ic':'Bare IC/package','controller':'Controller','schematic-symbol':'Schematic symbol','supplier-reference':'Supplier reference','discrete-component':'Discrete component'}
+    const profileKind=p.profileKind||(p.type==='board'?'controller':'physical')
     const dimension=Number.isFinite(p.widthMM)&&Number.isFinite(p.heightMM)?' · '+p.widthMM.toFixed(1)+'×'+p.heightMM.toFixed(1)+' mm':''
-    btn.querySelector('small').textContent=p.pads.length+' terminals · '+(kindLabels[p.profileKind]||'Physical component')+' · '+(p.manufacturer||'Unknown manufacturer')+' · '+p.sourceName
-    btn.title=p.variant+' · '+(p.license||'license unknown')+dimension+(p.profileKind==='bare-ic'?' · bare package, not a complete converter/module':'')
+    btn.querySelector('small').textContent=p.pads.length+' terminals · '+(kindLabels[profileKind]||'Physical component')+' · '+(p.manufacturer||'CircuitMind registry')+' · '+(p.sourceName||'CircuitMind verified board registry')
+    const evidenceBadge=btn.querySelector('.physical-evidence-badge')
+    const incomplete=profileKind==='bare-ic'||profileKind==='schematic-symbol'||String(p.license||'').toUpperCase().includes('UNVERIFIED')||p.electricalStatus==='incomplete'
+    evidenceBadge.textContent=incomplete?'Evidence incomplete':'Physical definition verified'
+    evidenceBadge.dataset.status=incomplete?'incomplete':'verified'
+    btn.title=(p.variant||p.name)+' · '+(p.license||'source tracked')+dimension+(profileKind==='bare-ic'?' · bare package, not a complete converter/module':'')
     btn.ondragstart=e=>e.dataTransfer.setData('application/x-physical',p.id)
     btn.onclick=()=>{ if(typeof window.chooseHardware==='function')window.chooseHardware(p) }
     $('parts').append(btn)
@@ -980,7 +1381,7 @@ $('apply').onclick=()=>{
  for(const part of draftParts)d.loads.push({...part,...nextSlot(d.loads.map(coords))})
  $('architect').open=false;edit();fit()
 }
-const boards=[evBoard,'ESP32-S3','ESP32-P4','RP2040','RP2350','Arduino Uno','STM32','Custom']
+const boards=['',evBoard,'ESP32-S3','ESP32-P4','RP2040','RP2350','Arduino Uno','STM32','Custom']
 for(const model of boards)$('boardChoice').add(new Option(model,model))
 let mode
 function showManager(kind){
@@ -993,10 +1394,13 @@ function showManager(kind){
  $('projectName').value=create?'':project.name
  $('projectName').required=mode!=='circuit'
  $('circuitName').value=settings?d.name:create?'Main':'Circuit '+(project.circuits.length+1)
- $('boardChoice').value=settings?(boards.includes(d.board)?d.board:'Custom'):'ESP32-S3'
- $('customName').value=settings?d.board:''
+ $('boardChoice').parentElement.hidden=mode==='project'
+ $('pinList').parentElement.hidden=mode==='project'
+ $('customLabel').hidden=true
+ $('boardChoice').value=settings?(boards.includes(d.board)?d.board:(d.board?'Custom':'')):''
+ $('customName').value=settings?(d.board||''):''
  $('boardChoice').onchange()
- if(settings)$('pinList').value=d.ports.join(', ')
+ if(settings)$('pinList').value=(d.ports||[]).join(', ')
  $('starter').onchange()
  $('formError').textContent=''
  $('manager').showModal()
@@ -1008,17 +1412,22 @@ $('dismiss').onclick=()=>$('manager').close()
 $('boardChoice').onchange=()=>{
  const model=$('boardChoice').value
  $('customLabel').hidden=model!=='Custom'
- $('pinList').value=(model===evBoard||model==='ESP32-P4'?[2,3,4,5,6,8,20,21,22,23]:model==='Arduino Uno'?[18,19,2,3,4,5,6,7,8,9]:model.startsWith('RP')?[4,5,8,9,12,13,16,17,20,21]:standardPorts).join(', ')
+ $('pinList').disabled=!model||mode==='project'&&$('starter').value!=='demo'
+ $('pinList').value=!model?'':(model===evBoard||model==='ESP32-P4'?[2,3,4,5,6,8,20,21,22,23]:model==='Arduino Uno'?[18,19,2,3,4,5,6,7,8,9]:model.startsWith('RP')?[4,5,8,9,12,13,16,17,20,21]:standardPorts).join(', ')
 }
 $('starter').onchange=()=>{
  const sample=$('starter').value==='demo'
- $('boardChoice').disabled=$('pinList').disabled=sample
+ $('boardChoice').parentElement.hidden=mode==='project'&&!sample
+ $('pinList').parentElement.hidden=mode==='project'&&!sample
+ $('boardChoice').disabled=$('pinList').disabled=false
  if(sample){$('boardChoice').value='ESP32-S3';$('boardChoice').onchange()}
+ else if(mode==='project'){$('boardChoice').value='';$('boardChoice').onchange()}
 }
 function commitView(){
  past.length=future.length=0
  idx=0;gesture=null
  d=project.circuits[project.current]
+ Parts.migrateCircuit?.(d)
  $('brief').oninput();$('search').value=''
  $('system').open=false;$('architect').open=false;$('library').open=false
  $('sheets').open=false;$('filter').value='';$('vendor').value='';$('partForm').hidden=true
@@ -1052,15 +1461,18 @@ $('projectForm').onsubmit=e=>{
  try{
  if(!ensureWorkspaceSaved(mode==='project'?'project-switch':'circuit-edit'))throw Error('Save the current project before switching context.')
  const title=$('projectName').value.trim(),name=$('circuitName').value.trim()
- const board=$('boardChoice').value==='Custom'?$('customName').value.trim():$('boardChoice').value
- const ports=parsePorts($('pinList').value)
- if(!name||!board||!title)throw Error('Enter names for the project, circuit and controller.')
+ const board=$('boardChoice').value==='Custom'?$('customName').value.trim():$('boardChoice').value||null
+ const ports=board?parsePorts($('pinList').value):[]
+ if(!name||!title)throw Error('Enter a project and circuit name.')
  const same=(a,b)=>a.toLowerCase()===b.toLowerCase()
  if(workspace.projects.some(p=>(mode==='project'||p!==project)&&same(p.name,title)))throw Error('Use a distinct project name.')
  if(mode!=='project'&&project.circuits.some(c=>(mode!=='settings'||c!==d)&&same(c.name,name)))throw Error('Use a distinct circuit name.')
  if(mode==='settings'){
  if(d.board!==board)delete d.boardEvidence
- project.name=title;Object.assign(d,{name,board,ports})
+ project.name=title
+ if(board)Object.assign(d,{name,board,ports})
+ else {delete d.board;delete d.ports;delete d.limit;delete d.outputHigh;d.name=name}
+ Parts.syncControllerMetadata?.(d)
  }else{
  const c=makeCircuit(name,board,ports,$('starter').value==='demo'?demo():null)
  if(mode==='project'){
@@ -1068,12 +1480,12 @@ $('projectForm').onsubmit=e=>{
  workspace.active=workspace.projects.push(project)-1
  }else project.current=project.circuits.push(c)-1
  }
- $('manager').close();commitView();ensureWorkspaceSaved(mode==='project'?'project-switch':'circuit-edit')
+ $('manager').close();commitView();ensureWorkspaceSaved(mode==='project'?'project-switch':'circuit-edit');window.CircuitMindWarningUI?.evaluate(mode==='settings'?'controller-change':'placement')
  }catch(err){$('formError').textContent=err.message}
 }
 function connectionPins(select,field){
  const circuit=project.circuits[Number($(select).value)]
- $(field).replaceChildren(...circuit.ports.map(n=>new Option(n,n)))
+ $(field).replaceChildren(...(circuit.ports||[]).map(n=>new Option(n,n)))
  $('connect').disabled=$('sender').value===$('receiver').value
 }
 $('sender').onchange=()=>connectionPins('sender','tx')
@@ -1097,7 +1509,15 @@ function workspaceReport(){
  return reportFor(project)
 }
 function refreshWorkspace(){
- $('breadcrumb').textContent=d.name+' / '+d.board+' · '+(d.boardEvidence?'Provisional map':d.board===evBoard?'J1 subset':'Illustrative GPIO map')
+ const controllerLabel=d.board||'No controller placed'
+ const main=document.querySelector('main'),empty=!d.loads.length&&!((d.wires||[]).length)
+ if(main)main.dataset.emptyCircuit=empty?'true':'false'
+ const header=document.querySelector('main>header')
+ if(header){header.dataset.projectName=project.name||'Untitled project';header.dataset.savedLabel=$('status')?.textContent||'Saved locally'}
+ if($('homeProjectName'))$('homeProjectName').textContent=project.name||'Untitled project'
+ if($('reviewProjectName'))$('reviewProjectName').textContent=(project.name||'Untitled project')+' / '+d.name
+ if($('homeProjectCount'))$('homeProjectCount').textContent=d.loads.length+' component'+(d.loads.length===1?'':'s')
+ $('breadcrumb').textContent=d.name+' / '+controllerLabel+(d.board?' · '+(d.boardEvidence?'Provisional map':d.board===evBoard?'J1 subset':'Verified registry map'):' · passive circuit ready')
  if(d.boardEvidence){
  const b=document.createElement('button');b.textContent='Controller evidence'
  b.onclick=()=>{go('Studio');showEvidence(d.boardEvidence)}
@@ -1120,7 +1540,7 @@ function refreshWorkspace(){
  let total=0
  circuits.forEach((c,i)=>{
  const tab=document.createElement('button')
- tab.textContent=c.name+' · '+c.board
+ tab.textContent=c.name+' · '+(c.board||'No controller')
  tab.setAttribute('aria-pressed',String(i===project.current))
  tab.onclick=()=>selectCircuit(i)
  $('circuitTabs').append(tab)
@@ -1149,8 +1569,8 @@ function refreshWorkspace(){
  renderArchitecture(circuits)
  updateMentorContext()
 }
- function updateMentorContext(){window.CircuitMindMentorUI?.updateMentorContext({project:{name:project.name,active:project.current},circuit:d,workspace:'CircuitMind',brief:[project.name,d.name,d.board].filter(Boolean).join(' '),audit:currentAudit(),registry:window.CircuitMindPhysicalLibrary,simulation:simulationSession?.getState?.().result||null})}
+ function updateMentorContext(){window.CircuitMindMentorUI?.updateMentorContext({project:{name:project.name,active:project.current},circuit:d,workspace:'CircuitMind',brief:[project.name,d.name,d.board].filter(Boolean).join(' '),audit:currentAudit(),architecture:architectureDesigner?.designer?.mentorContext?.()||project.architecture||null,registry:window.CircuitMindPhysicalLibrary,profiles:window.CircuitMindElectricalProfiles,simulation:simulationSession?.getState?.().result||null})}
  window.addEventListener('mentor:ready',updateMentorContext)
-function renderArchitecture(circuits){const host=$('architectureMap');if(!host)return;host.replaceChildren();circuits.forEach((c,i)=>{const node=document.createElement('button');node.className='architecture-node';node.innerHTML='<strong>'+c.name+'</strong><small>'+c.loads.length+' loads · '+c.ports.length+' ports</small>';node.onclick=()=>{selectCircuit(i);go('Architect')};host.append(node)});if(!project.links.length){const note=document.createElement('small');note.className='architecture-link';note.textContent='No subsystem links yet. Add one below to create a shared architecture relationship.';host.append(note)}else project.links.forEach(link=>{const line=document.createElement('div');line.className='architecture-link';line.textContent=circuits[link.from].name+' TX '+link.tx+' → '+circuits[link.to].name+' RX '+link.rx;host.append(line)})}
+function renderArchitecture(circuits){const host=$('architectureMap');if(!host)return;host.replaceChildren();circuits.forEach((c,i)=>{const node=document.createElement('button');node.className='architecture-node';node.innerHTML='<strong>'+c.name+'</strong><small>'+c.loads.length+' loads · '+(c.ports||[]).length+' ports</small>';node.onclick=()=>{selectCircuit(i);go('Architect')};host.append(node)});if(!project.links.length){const note=document.createElement('small');note.className='architecture-link';note.textContent='No subsystem links yet. Add one below to create a shared architecture relationship.';host.append(note)}else project.links.forEach(link=>{const line=document.createElement('div');line.className='architecture-link';line.textContent=circuits[link.from].name+' TX '+link.tx+' → '+circuits[link.to].name+' RX '+link.rx;host.append(line)});mountArchitectWorkspace()}
 
 

@@ -4,6 +4,10 @@ This is the central additive index for the final Evidence Pack. Detailed records
 
 ## Current repository and records
 
+| Canonical master pack | [`CODEX_EVIDENCE_PACK.md`](CODEX_EVIDENCE_PACK.md) | Authoritative consolidated pack; reconciliation from preliminary checkpoint `789cba5` is included here |
+| Latest UI/library descendants | Git checkpoints `cb81b7d`, `5ec049e`, `8bcdb49`, `36702e4`, integrated release `c355447` | Artwork quarantine, triage report, production-renderer contact sheets, count reconciliation and unified Evidence Pack integration |
+| Evidence validator | [`../tools/validate-evidence.cjs`](../tools/validate-evidence.cjs) | Deterministic checks; `node tools/validate-evidence.cjs --mode development` passes. Release/submission remain fail-closed while unresolved requirements remain. |
+
 | Evidence | Location | State |
 |---|---|---|
 | Competition pack and implementation checkpoints | [`CODEX_EVIDENCE_PACK.md`](CODEX_EVIDENCE_PACK.md) | Preserved; update at milestone boundaries |
@@ -21,6 +25,9 @@ This is the central additive index for the final Evidence Pack. Detailed records
 | P2/P3 acceptance matrix | [`../development/P2_P3_ACCEPTANCE_MATRIX.md`](../development/P2_P3_ACCEPTANCE_MATRIX.md) | Requirement-by-requirement main-checkout audit with source functions, gates, browser evidence and explicit partial/blocked limitations |
 | Explicit crossing acceptance | [`../development/CROSSING_ACCEPTANCE.md`](../development/CROSSING_ACCEPTANCE.md) | Generic diagonal wire crossing is separately rendered, explicitly connected/disconnected, persisted through reload and exposed as a shared virtual net edge |
 | P2/P3 coordinated integration boundary | [`../development/P2_P3_COORDINATED_INTEGRATION.md`](../development/P2_P3_COORDINATED_INTEGRATION.md) | Active-main contracts, preserved checkpoints, evidence commands and explicit parallel-worktree merge gate |
+| P2/P3 engineering integration | [`sessions/2026-12-19-p2p3-engineering-integration.md`](sessions/2026-12-19-p2p3-engineering-integration.md) | Seven engineering handoff commits integrated in an isolated branch; 316 tests, 37 gates, registry counts and pre-purchase browser evidence; promotion remains authorization-gated |
+| Smart Hardware Warning integration | [`sessions/2026-12-19-warning-system-integration.md`](sessions/2026-12-19-warning-system-integration.md) | Independent warning-system commits integrated on `codex/p2p3-integration`; real physical HC-SR04→ESP32 wiring produced a CircuitGuard warning, Locate/resolution/reload/mobile/pre-purchase Mentor evidence passed; direct sockets and hardware remain blocked |
+| Portability and distribution audit | [`../development/PORTABILITY_DISTRIBUTION_AUDIT_2026-12-19.md`](../development/PORTABILITY_DISTRIBUTION_AUDIT_2026-12-19.md) | Clean `git archive` export installed from the lockfile, passed 316 tests, server startup, six-workspace browser acceptance and pre-purchase acceptance; external/optional dependencies and release exclusions classified |
 | Daily activity logs | [`daily-logs/`](daily-logs/) | Partial; missing dates are not reconstructed |
 | Human contributions and manual setup | [`HUMAN_CONTRIBUTIONS.md`](HUMAN_CONTRIBUTIONS.md), [`MODEL_USAGE.md`](MODEL_USAGE.md) | Preserved; unavailable model/reasoning/session metadata is identified there |
 | Blockers and resolutions | [`../development/EXTERNAL_BLOCKERS.md`](../development/EXTERNAL_BLOCKERS.md) | Preserved with reproduction and required input |
@@ -28,6 +35,9 @@ This is the central additive index for the final Evidence Pack. Detailed records
 | Firmware toolchain matrix | [`../development/FIRMWARE_TOOLCHAIN_MATRIX.md`](../development/FIRMWARE_TOOLCHAIN_MATRIX.md) | Exact CircuitMind FQBNs, observed package state, dependencies and manual commands |
 | Electrical evidence | [`../development/ELECTRICAL_SAFETY_ACCEPTANCE_MATRIX.md`](../development/ELECTRICAL_SAFETY_ACCEPTANCE_MATRIX.md) | Canonical safety/calculation limitations and results |
 | Browser screenshots/reports | [`../.review/visual/`](../.review/visual/), root `browser-*-acceptance.json` files | Preserve generated reports and screenshots; direct-socket limitations remain explicit |
+| UI transformation checkpoint | [`../development/UI_TRANSFORMATION_ACCEPTANCE.md`](../development/UI_TRANSFORMATION_ACCEPTANCE.md), `controller-lifecycle.test.js`, `tools/browser-controller-lifecycle.cjs`, `tools/browser-ide-acceptance.cjs` | Controller-centric lifecycle, blank projects, original canvas-first shell, themes, physical hit handling and handler-routed browser evidence on `codex/ui-transformation`; compact instrument and full performance/control inventory remain partial |
+| UI transformation follow-up | [`sessions/2026-12-19-ui-transformation-followup.md`](sessions/2026-12-19-ui-transformation-followup.md) | 1280×720 visual capture, clean tracked-source ZIP audit, current regression/gate counts and explicit mobile/performance replay limitations |
+| Approved-video UI comparison | [`sessions/2026-12-19-ui-video-comparison.md`](sessions/2026-12-19-ui-video-comparison.md) | Dedicated Academy and Review, canvas-first Studio, six side-by-side reference comparisons, handler-routed browser screenshots and explicit remaining visual/release-gate limitations on `codex/ui-transformation` |
 | Architecture and decisions | [`../development/ACTIVE_GOAL.md`](../development/ACTIVE_GOAL.md), [`../development/DECISION_LOG.md`](../development/DECISION_LOG.md) | Canonical implementation history |
 | Git checkpoints | Repository Git history | Use `git log --oneline --decorate --all` and checkpoint records; do not rewrite history |
 

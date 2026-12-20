@@ -5,143 +5,163 @@
     "height": 768
   },
   "timesMs": {
-    "startup": 1193.59,
-    "workspace:Learn": 157.98,
-    "workspace:Architect": 667.13,
-    "workspace:Build": 148.72,
-    "workspace:Simulate": 125.63,
-    "workspace:Code": 162.77,
-    "workspace:Review": 170.6,
-    "keyboard:load-search": 69.9,
-    "search:HC-SR04": 184.74,
-    "keyboard:component-search": 363.59,
-    "placement": 885.78,
-    "wiring": 341.66,
-    "canvas:move": 44.77,
-    "canvas:zoom": 50.65,
-    "search:last": 154.54,
-    "review:scan": 229.3,
-    "documentation:open": 138.2
+    "startup": 1382.46,
+    "workspace:Learn": 397.09,
+    "workspace:Architect": 877.71,
+    "workspace:Build": 101.34,
+    "workspace:Simulate": 115.46,
+    "workspace:Code": 82.84,
+    "workspace:Review": 836.2,
+    "keyboard:load-search": 46.44,
+    "search:HC-SR04": 157.05,
+    "keyboard:component-search": 267.75,
+    "placement": 557.77,
+    "wiring": 811.69,
+    "canvas:move": 50.3,
+    "canvas:zoom": 49.89,
+    "search:last": 117.73,
+    "review:scan": 282.58,
+    "documentation:open": 233.45
   },
   "repeatedSearchMs": [
-    157.4,
-    165.48,
-    138.42,
-    140.31,
-    166.18,
-    146.59,
-    147.29,
-    141.42,
-    159.53,
-    154.54
+    140.79,
+    132.23,
+    140.48,
+    132.78,
+    133.53,
+    116.89,
+    116.26,
+    153.22,
+    129.85,
+    117.73
   ],
   "interactionBudgetMs": 100,
   "repeatStable": true,
   "longTasks": [
     {
       "name": "self",
-      "start": 763.0999999977648,
-      "duration": 89
+      "start": 1112.8999999985099,
+      "duration": 72
     },
     {
       "name": "self",
-      "start": 853.6999999992549,
-      "duration": 70
+      "start": 1203.8000000044703,
+      "duration": 85
     },
     {
       "name": "self",
-      "start": 953.3999999985099,
-      "duration": 76
+      "start": 1856.2000000029802,
+      "duration": 63
     },
     {
       "name": "self",
-      "start": 1441.8999999985099,
-      "duration": 379
+      "start": 1935.8999999985099,
+      "duration": 509
     },
     {
       "name": "self",
-      "start": 1852.7999999970198,
-      "duration": 54
+      "start": 2485.10000000149,
+      "duration": 56
     },
     {
       "name": "self",
-      "start": 3082.39999999851,
-      "duration": 132
+      "start": 2978,
+      "duration": 768
     },
     {
       "name": "self",
-      "start": 4006.89999999851,
-      "duration": 83
+      "start": 4198.70000000298,
+      "duration": 88
     },
     {
       "name": "self",
-      "start": 4101.199999999255,
-      "duration": 693
-    },
-    {
-      "name": "self",
-      "start": 5014.599999997765,
-      "duration": 57
-    },
-    {
-      "name": "self",
-      "start": 5082.79999999702,
-      "duration": 118
-    },
-    {
-      "name": "self",
-      "start": 5451.79999999702,
-      "duration": 90
-    },
-    {
-      "name": "self",
-      "start": 5552,
-      "duration": 97
-    },
-    {
-      "name": "self",
-      "start": 5951.29999999702,
-      "duration": 95
-    },
-    {
-      "name": "self",
-      "start": 6109.099999997765,
-      "duration": 97
-    },
-    {
-      "name": "self",
-      "start": 6401.699999999255,
-      "duration": 142
-    },
-    {
-      "name": "self",
-      "start": 6603.5,
-      "duration": 138
-    },
-    {
-      "name": "self",
-      "start": 7019.5,
-      "duration": 124
-    },
-    {
-      "name": "self",
-      "start": 7187.89999999851,
-      "duration": 78
-    },
-    {
-      "name": "self",
-      "start": 7430.79999999702,
+      "start": 4783.80000000447,
       "duration": 50
     },
     {
       "name": "self",
-      "start": 7493.79999999702,
-      "duration": 100
+      "start": 4843.80000000447,
+      "duration": 184
     },
     {
       "name": "self",
-      "start": 9550.39999999851,
-      "duration": 62
+      "start": 5314.60000000149,
+      "duration": 164
+    },
+    {
+      "name": "self",
+      "start": 5670.70000000298,
+      "duration": 154
+    },
+    {
+      "name": "self",
+      "start": 5853.89999999851,
+      "duration": 173
+    },
+    {
+      "name": "self",
+      "start": 6252,
+      "duration": 155
+    },
+    {
+      "name": "self",
+      "start": 6437.80000000447,
+      "duration": 166
+    },
+    {
+      "name": "self",
+      "start": 6882.70000000298,
+      "duration": 56
+    },
+    {
+      "name": "self",
+      "start": 6948.70000000298,
+      "duration": 155
+    },
+    {
+      "name": "self",
+      "start": 7134.20000000298,
+      "duration": 195
+    },
+    {
+      "name": "self",
+      "start": 7515,
+      "duration": 107
+    },
+    {
+      "name": "self",
+      "start": 7738.10000000149,
+      "duration": 271
+    },
+    {
+      "name": "self",
+      "start": 8117.10000000149,
+      "duration": 113
+    },
+    {
+      "name": "self",
+      "start": 8290.89999999851,
+      "duration": 176
+    },
+    {
+      "name": "self",
+      "start": 8597.70000000298,
+      "duration": 186
+    },
+    {
+      "name": "self",
+      "start": 8844.39999999851,
+      "duration": 207
+    },
+    {
+      "name": "self",
+      "start": 9084.80000000447,
+      "duration": 188
+    },
+    {
+      "name": "self",
+      "start": 11031.10000000149,
+      "duration": 167
     }
   ],
   "pageErrors": [],

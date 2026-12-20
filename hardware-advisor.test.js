@@ -59,3 +59,64 @@ test('value requests use delegated calculations and never invent unsupported val
   assert.equal(report.calculations[0].verification,'delegated')
   assert.equal(report.calculations[1].verification,'unknown')
 })
+
+test('pre-purchase analysis works without a circuit and separates mandatory, recommended and unknown requirements', () => {
+  const advisor = createHardwareAdvisor({
+    inspectElectricalSafety: () => ({findings:[], coverage:{status:'partial'}}),
+    analyzePowerTree: () => ({findings:[], coverage:{status:'partial'}}),
+    resolveDependencies: component => component.id === 'sensor' ? [{kind:'decoupling capacitor', specification:'100nF', mandatory:true, missing:true, source:'datasheet'}] : [],
+    registry: [{id:'C-100nF',name:'100nF capacitor',source:'local'}]
+  })
+  const report = advisor.analyzePurchase({
+    intendedFunctionality:'Battery-powered temperature logger',
+    proposedComponents:[{id:'sensor',name:'I2C sensor',interface:'I2C',requiresDecoupling:true,source:'manufacturer datasheet'}, {id:'controller',name:'3.3V controller',logicVoltage:3.3}],
+    controller:{id:'controller',name:'3.3V controller',logicVoltage:3.3},
+    powerSource:{type:'battery',chemistry:'Li-ion',voltage:3.7}
+  })
+  assert.equal(report.mode,'pre-purchase')
+  assert.equal(report.topology.components,2)
+  assert.ok(report.requirements.some(item=>item.class==='mandatory' && /decoupling/.test(item.kind)))
+  assert.ok(report.requirements.some(item=>item.class==='mandatory' && /charger/.test(item.kind)))
+  assert.ok(report.requirements.some(item=>item.class==='unknown' && /current capacity/.test(item.kind)))
+  assert.ok(report.bom.some(item=>item.requirementType==='purchase-item'))
+})
+
+test('pre-purchase analysis detects unsafe voltage, logic and source-current combinations', () => {
+  const advisor = createHardwareAdvisor({inspectElectricalSafety:()=>({findings:[]}), analyzePowerTree:()=>({findings:[]})})
+  const report = advisor.analyzePurchase({
+    proposedComponents:[
+      {id:'motor',name:'motor module',voltage:12,maxVoltage:5,currentDraw:1,logicVoltage:3.3,interfaces:['PWM']},
+      {id:'display',name:'I2C display',voltage:3.3,currentDraw:1,logicVoltage:5,interfaces:['I2C'],i2cAddress:60},
+      {id:'sensor',name:'I2C sensor',voltage:3.3,currentDraw:1,logicVoltage:5,interfaces:['I2C'],i2cAddress:60}
+    ],
+    controller:{name:'3.3V controller',logicVoltage:3.3},
+    powerSource:{type:'adapter',voltage:12,currentCapacity:2}
+  })
+  const rules=report.prePurchaseFindings.map(item=>item.rule)
+  assert.ok(rules.includes('CM-PREBUY-VOLTAGE-001'))
+  assert.ok(rules.includes('CM-PREBUY-LOGIC-001'))
+  assert.ok(rules.includes('CM-PREBUY-CURRENT-001'))
+  assert.ok(rules.includes('CM-PREBUY-I2C-001'))
+})
+
+test('pre-purchase analysis preserves exact/source-backed versus family and unknown evidence', () => {
+  const advisor=createHardwareAdvisor({inspectElectricalSafety:()=>({findings:[]}),analyzePowerTree:()=>({findings:[]})})
+  const report=advisor.analyzePurchase({proposedComponents:[
+    {id:'exact',name:'exact module',voltage:3.3,source:'https://manufacturer.example/datasheet.pdf'},
+    {id:'family',name:'family module',interface:'UART',familySpecification:'3.3V family'},
+    {id:'unknown',name:'undocumented board',interface:'SPI'}
+  ],powerSource:{type:'adapter',voltage:5,currentCapacity:2}})
+  assert.equal(report.prePurchaseFindings.find(item=>item.component==='exact'),undefined)
+  assert.equal(report.prePurchaseFindings.find(item=>item.component==='family module')?.evidenceKind,'generic-family')
+  assert.equal(report.prePurchaseFindings.find(item=>item.component==='undocumented board')?.verification,'unknown')
+  assert.equal(report.requirements.every(item=>item.class),true)
+})
+
+test('available inventory gaps do not claim supplier availability or prices', () => {
+  const advisor=createHardwareAdvisor({inspectElectricalSafety:()=>({findings:[]}),analyzePowerTree:()=>({findings:[]})})
+  const report=advisor.analyzePurchase({proposedComponents:[{id:'U1',name:'controller',source:'manufacturer'}],availableInventory:[]})
+  assert.equal(report.inventoryGaps.length,1)
+  assert.equal(report.inventoryGaps[0].source.source,'manufacturer')
+  assert.equal('price' in report.inventoryGaps[0],false)
+  assert.equal('availability' in report.inventoryGaps[0],false)
+})

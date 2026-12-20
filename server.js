@@ -1,12 +1,17 @@
-const http=require('node:http'),fs=require('node:fs')
-const files=new Map([['/','index.html'],['/glass.css','glass.css'],['/engine.js','engine.js'],['/studio.js','studio.js']])
+const http=require('node:http'),fs=require('node:fs'),path=require('node:path')
+const files=new Map([['/','index.html'],['/glass.css','glass.css'],['/ui-redesign.css','ui-redesign.css'],['/engine.js','engine.js'],['/studio.js','studio.js']])
 const host=process.env.CIRCUITMIND_HOST||'127.0.0.1:4178'
 const {makeLookup,documents}=require('./lookup')
 const discoveryFixtures=JSON.parse(fs.readFileSync(__dirname+'/discovery-fixtures.json','utf8'))
 const {compile,compileProject}=require('./compiler')
 files.set('/firmware.js','firmware.js')
 files.set('/documentation.js','documentation.js')
-files.set('/fflate.js','node_modules/fflate/umd/index.js')
+// Resolve the already-installed browser bundle through Node's module search path.
+// This keeps isolated worktrees portable without copying or reinstalling node_modules.
+const fflateNodeEntry=require.resolve('fflate')
+const fflateBrowserEntry=path.resolve(fflateNodeEntry,'..','..','umd','index.js')
+if(!fs.existsSync(fflateBrowserEntry))throw Error('Installed fflate browser bundle is unavailable: '+fflateBrowserEntry)
+files.set('/fflate.js',fflateBrowserEntry)
 files.set('/account.js','account.js')
 files.set('/schema.js','schema.js')
 files.set('/registry.js','registry.js')
@@ -44,6 +49,8 @@ files.set('/simulation.js','simulation.js')
 files.set('/virtual-lab.js','virtual-lab.js')
 files.set('/mentor-ui.js','mentor-ui.js')
 files.set('/hardware-advisor.js','hardware-advisor.js')
+files.set('/warning-coordinator.js','warning-coordinator.js')
+files.set('/architect.js','architect.js')
 files.set('/mentor.js','mentor.js')
 function createServer(key=process.env.OPENROUTER_API_KEY,request=fetch,guard=require('./access')()){
  const lookup=makeLookup(request,{local:discoveryFixtures,cachePath:__dirname+'/.review/physical/discovery-cache.json'})
@@ -56,7 +63,7 @@ function createServer(key=process.env.OPENROUTER_API_KEY,request=fetch,guard=req
  const file=files.get(req.url)
  if(file){
  let content
- try{content=fs.readFileSync(__dirname+'/'+file)}catch{return send(404,{error:'Application resource unavailable.'})}
+ try{content=fs.readFileSync(path.isAbsolute(file)?file:__dirname+'/'+file)}catch{return send(404,{error:'Application resource unavailable.'})}
  if(file==='index.html')content=Buffer.from(content.toString().replace('<script src=engine.js>','<script src=fflate.js></script><script src=documentation.js></script><script src=engine.js>').replace('<button id=exportBtn>Export project ↓</button>','<button id=exportBtn>Export project ↓</button><button id=documentationBtn type="button">Documentation & exports</button>').replace('</header>','</header><dialog id=documentationDialog aria-labelledby=documentationTitle><form method="dialog" class="export-form"><div class="appearance-heading"><div><h2 id="documentationTitle">Project documentation & exports</h2><p>Generated from saved topology and deterministic findings. Unknown values remain marked for review.</p></div><button value="cancel">Close</button></div><div id="documentationPreview" class="export-preview"></div><section class="export-actions"><button type="button" data-export="report">Report PDF</button><button type="button" data-export="bom">BOM CSV</button><button type="button" data-export="wiring">Wiring CSV</button><button type="button" data-export="svg">Diagram SVG</button><button type="button" data-export="json">Portable project JSON</button></section></form></dialog>'))
  const ext=String(file).toLowerCase().match(/\.[a-z0-9]+$/)?.[0]||''
  const contentType={'.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8','.mjs':'text/javascript; charset=utf-8','.html':'text/html; charset=utf-8','.svg':'image/svg+xml','.png':'image/png','.jpg':'image/jpeg','.jpeg':'image/jpeg','.webp':'image/webp'}[ext]||'application/octet-stream'

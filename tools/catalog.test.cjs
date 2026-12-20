@@ -9,10 +9,10 @@ test('legacy source records normalize into one searchable, placeable registry', 
   for (const file of ['coreLibrary.js', 'adafruitLibrary.js', 'kicadPackageLibrary.js', 'imported-library.js']) vm.runInContext(fs.readFileSync(file, 'utf8'), context)
   vm.runInContext(fs.readFileSync('catalog.js', 'utf8'), context)
   const library = context.window.CircuitMindPhysicalLibrary
-  assert.equal(library.stats.sourceDefinitions, 4575)
-  assert.equal(library.stats.searchIndexedDefinitions, 3182)
-  assert.equal(library.stats.placementEligibleDefinitions, 3182)
-  assert.equal(library.stats.uniqueComponentVariants, 3182)
+  assert.equal(library.stats.sourceDefinitions, 10126)
+  assert.equal(library.stats.searchIndexedDefinitions, 8733)
+  assert.equal(library.stats.placementEligibleDefinitions, 8733)
+  assert.equal(library.stats.uniqueComponentVariants, 8733)
   assert.ok(library.stats.uniquePhysicalArtwork > 0)
   assert.equal(library.search('XL6009').length, 1)
   assert.ok(library.search('sparkfun').length > 0)
@@ -31,6 +31,16 @@ test('legacy source records normalize into one searchable, placeable registry', 
   assert.ok(part.pads.every(pin=>pin.x>=0&&pin.x<=part.w&&pin.y>=0&&pin.y<=part.h))
   const resistor=library.search('resistor')[0]
   assert.equal(resistor.profileKind,'discrete-component')
+  const can=library.search('SparkFun_CAN-Bus_Shield');assert.equal(can.length,2);assert.notEqual(can[0].pads.length,can[1].pads.length);assert.ok(can.every(p=>p.identityConflict))
+})
+
+test('shared artwork hashes are quarantined without losing physical placement', () => {
+ const hash='b'.repeat(64),context={window:{addEventListener(){}},document:{getElementById(){return null}},coreLibrary:[['a','Component A','a.fzp','source','Author','a',hash,40,20,[['1','1',4,10]],[],null,null,[],null,'CC']],adafruitLibrary:[],kicadPackageLibrary:[],importedLibrary:[['b','Component B','b.fzp','source','Author','b',hash,40,20,[['1','1',4,10]],[],null,null,[],null,'CC']]}
+ vm.createContext(context);vm.runInContext(fs.readFileSync('catalog.js','utf8'),context)
+ const profiles=context.window.CircuitMindPhysicalLibrary.search('Component')
+ assert.equal(profiles.length,2);assert.equal(profiles[0].assetStatus,'ambiguous-source-artwork');assert.equal(profiles[0].asset,null)
+ assert.equal(context.window.CircuitMindPhysicalLibrary.stats.ambiguousArtworkDefinitions,2)
+ assert.equal(context.window.CircuitMindPhysicalLibrary.stats.placementEligibleDefinitions,2)
 })
 
 test('generated local archive definitions join the same universal registry',()=>{

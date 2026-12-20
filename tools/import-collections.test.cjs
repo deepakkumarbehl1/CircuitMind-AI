@@ -2,7 +2,7 @@ const test=require('node:test')
 const assert=require('node:assert/strict')
 const fs=require('node:fs'),os=require('node:os'),path=require('node:path')
 const {zipSync,strToU8}=require('fflate')
-const {importCollections}=require('./import-collections.cjs')
+const {importCollections,discoverSources}=require('./import-collections.cjs')
 
 const footprint='(footprint "Collection_R" (version 20240108) (generator pcbnew) (pad "1" smd round (at 0 0) (size 1 1) (layers "F.Cu" "F.Paste" "F.Mask")) (pad "2" smd round (at 3 0) (size 1 1) (layers "F.Cu" "F.Paste" "F.Mask")))'
 test('manifest runner imports available collections and reports pending sources',async()=>{
@@ -27,5 +27,16 @@ test('manifest runner preserves an unavailable-source report',async()=>{
   const result=await importCollections({root:path.join(root,'does-not-exist'),manifest:[{id:'missing',name:'Missing source'}],reportFile:path.join(root,'report.json'),libraryFile:path.join(root,'library.js')})
   assert.equal(result.pending[0].status,'unavailable')
   assert.equal(fs.existsSync(path.join(root,'report.json')),true)
+ }finally{fs.rmSync(root,{recursive:true,force:true})}
+})
+
+test('content discovery identifies renamed collections from internal content',()=>{
+ const root=fs.mkdtempSync(path.join(os.tmpdir(),'circuitmind-discovery-'))
+ try{
+  fs.writeFileSync(path.join(root,'unrelated-name.zip'),Buffer.from(zipSync({'README.md':strToU8('Seeed Studio community parts'),'parts/R.kicad_mod':strToU8(footprint)})))
+  const found=discoverSources([root])
+  assert.equal(found.length,1)
+  assert.match(found[0].name,/Seeed Studio/)
+  assert.equal(found[0].candidateCount,1)
  }finally{fs.rmSync(root,{recursive:true,force:true})}
 })

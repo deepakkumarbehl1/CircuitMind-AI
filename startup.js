@@ -37,6 +37,7 @@ function startCircuitMind(){
 }
 
 $('scanProject').onclick=()=>{
+ window.CircuitMindWarningUI?.evaluate('final-review')
  const report=reportFor(project)
  $('scanDetails').replaceChildren()
  let count=0

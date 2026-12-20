@@ -101,7 +101,7 @@
     }
   ],
   "visualLabelMetrics": {
-    "visibleLabels": 14,
+    "visibleLabels": 24,
     "artworkObstructions": 0,
     "terminalObstructions": 0,
     "visibleComponentNames": 0,
@@ -115,27 +115,30 @@
     "duplicateUndo": true,
     "groupNudge": true,
     "alignment": true,
+    "distribution": true,
     "locked": true,
     "lockedPositionPreserved": true,
-    "snapPersistence": true
+    "snapPersistence": true,
+    "pointerSnap": true,
+    "netHighlight": true
   },
   "placement": {
-    "before": 1,
-    "after": 9,
-    "afterRemoval": 8,
-    "afterUndo": 9,
-    "afterRedo": 9
+    "before": 0,
+    "after": 8,
+    "afterRemoval": 7,
+    "afterUndo": 8,
+    "afterRedo": 8
   },
   "lazyReload": {
     "query": "XL6009",
-    "placedAfterReload": 9,
-    "lazyReloadedParts": 9,
+    "placedAfterReload": 8,
+    "lazyReloadedParts": 8,
     "searchableAfterReload": true
   },
-  "visibleParts": 9,
+  "visibleParts": 8,
   "reopenedVisible": true,
-  "terminals": 84,
-  "wires": 1,
+  "terminals": 40,
+  "wires": 2,
   "persistedLoads": 7,
   "rotation": 90,
   "zoomPan": true,

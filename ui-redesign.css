@@ -1,0 +1,258 @@
+/* CircuitMind original canvas-first shell. Existing feature panels remain in
+   the DOM and are revealed by route or a contextual drawer. */
+main{display:grid!important;grid-template-columns:232px minmax(0,1fr)!important;grid-template-rows:72px minmax(0,1fr)!important;height:100vh!important;min-height:0!important;background:var(--bg)}
+main>nav#nav{grid-column:1;grid-row:1 / span 2;display:flex;flex-direction:column;align-items:stretch;gap:6px;width:auto;height:100vh;padding:22px 14px;background:#123d31;border:0;border-radius:0;color:#f7f5ee;box-shadow:8px 0 28px #102a221c}
+main>nav#nav strong{width:42px;height:42px;margin:0 0 28px 8px;border-radius:13px;background:#e87563;color:#fff;font-size:22px;box-shadow:0 8px 18px #b9514530}
+main>nav#nav button{height:42px;justify-content:flex-start;border:0;border-radius:11px;padding:0 12px;color:#c7d9d0;gap:11px;font-size:12px;transition:background .16s,color .16s}
+main>nav#nav button:hover,main>nav#nav .active{background:#f4efe61c;color:#fff;border:0;box-shadow:inset 3px 0 #e87563}
+main>nav#nav button svg{flex:0 0 20px}main>nav#nav span{display:inline;position:static;background:transparent;color:inherit;padding:0}
+main>header{grid-column:2;grid-row:1;display:flex;align-items:center;gap:10px;min-height:72px;padding:14px 24px;background:var(--surface);border-bottom:1px solid var(--line);box-shadow:0 3px 18px #20383a0c}
+main>header strong{font-size:18px;letter-spacing:-.03em;color:var(--text);margin-right:auto}main>header small{color:var(--muted)}main>header input[type=search]{min-width:170px;max-width:230px}
+main>header button{border-radius:10px}main>header #newProject{background:var(--accent);color:#fff;border-color:transparent}
+#ideFrame{grid-column:2;grid-row:2;display:grid!important;grid-template-columns:minmax(0,1fr) 328px!important;grid-template-rows:minmax(0,1fr) 34px!important;position:relative;min-height:0;overflow:hidden;background:var(--bg)}
+.component-rail{position:absolute;z-index:12;left:16px;top:16px;width:292px;max-height:calc(100% - 32px);padding:14px;background:color-mix(in srgb,var(--surface) 96%,transparent);border:1px solid var(--line);border-radius:18px;box-shadow:0 18px 50px #20383a26;overflow:auto;display:none}
+#ideFrame[data-library=open] .component-rail{display:block}.component-rail #circuits{margin:0 0 12px}.component-rail #library{display:block!important;margin:0;border:0;padding:0;background:transparent}.component-rail #parts{max-height:none}.component-rail .hardwareCard{border-radius:12px;margin:6px 0;background:var(--surface-2);border-color:var(--line)}
+.workspace-surface{grid-column:1;grid-row:1;min-width:0;min-height:0;padding:16px;background:var(--bg);overflow:hidden}.workspace-context{height:42px;flex-basis:42px;padding:3px 8px 12px;background:transparent;border:0}.workspace-context strong{font-size:13px}.workspace-context small{color:var(--muted)}.context-actions button{border-radius:9px;padding:6px 10px;background:var(--surface);border:1px solid var(--line)}
+.workspace-views{min-height:0;border:1px solid var(--line);border-radius:18px;background:var(--canvas-bg,var(--surface-2));overflow:hidden;box-shadow:0 14px 40px #20383a12}.workspace-views #Studio:not([hidden]){padding:0}.workspace-views #Studio>article{min-height:100%;padding:0}.workspace-views #map{height:calc(100vh - 190px);min-height:420px;background-color:var(--canvas-bg,#f4efe6);border-radius:16px}
+.inspector-rail{grid-column:2;grid-row:1;min-width:0;min-height:0;padding:16px;background:var(--surface);border-left:1px solid var(--line);border-right:0;overflow:auto}.inspector-rail>.card,.inspector-rail>details{border-radius:14px}.inspector-rail #scanProject{border-radius:14px}.instrument-drawer{position:fixed;z-index:20;right:348px;bottom:48px;width:min(560px,calc(100vw - 380px));max-height:48vh;padding:10px;background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:0 18px 50px #20383a2a;overflow:auto}.instrument-drawer #simulationPanel{background:transparent;border:0;margin:0}.ide-statusbar{grid-column:1 / span 2;grid-row:2;height:34px;background:#123d31;border:0;color:#d2e1da;border-radius:0;font-size:10px}
+.instrument-drawer #simulationPanel>summary{cursor:grab;user-select:none;display:flex;align-items:center;gap:6px}.instrument-drawer #simulationPanel>summary:active{cursor:grabbing}.instrument-panel-controls{margin-left:auto;display:inline-flex;gap:4px}.instrument-panel-controls button{width:25px;height:24px;padding:0;border:1px solid var(--line);border-radius:7px;background:var(--surface-2);color:var(--text);font-size:16px;line-height:1}.instrument-drawer[data-minimized="true"] #simulationPanel>*:not(summary){display:none!important}.instrument-drawer[data-minimized="true"]{max-height:none;width:min(300px,calc(100vw - 32px))}
+body[data-theme="Soft Ivory"]{--canvas-bg:#f4efe6;--grid-color:#c5d1d4}body[data-theme="Nature Green"]{--canvas-bg:#f5f0e4;--grid-color:#b8cdb9}body[data-theme="Arctic White"]{--canvas-bg:#f8fbfc}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid color-mix(in srgb,var(--accent) 65%,white);outline-offset:2px}
+main[data-inspector="collapsed"] #ideFrame{grid-template-columns:minmax(0,1fr)!important}main[data-inspector="collapsed"] .inspector-rail{display:none}
+@media(max-width:1050px){main{grid-template-columns:196px minmax(0,1fr)!important}main>nav#nav button{padding-inline:9px}main>nav#nav span{font-size:11px}.inspector-rail{padding:10px}.instrument-drawer{right:20px;width:min(560px,calc(100vw - 40px))}}
+@media(max-width:760px){main{display:block!important;height:auto!important;min-height:100vh}main>nav#nav{position:sticky;top:0;z-index:30;display:flex;flex-direction:row;width:100%;height:54px;padding:7px 10px;overflow-x:auto}main>nav#nav strong{flex:0 0 34px;width:34px;height:34px;margin:0 8px 0 0}main>nav#nav button{flex:0 0 auto;height:38px;padding:0 10px}main>nav#nav span{font-size:11px}main>header{min-height:62px;padding:9px 12px;flex-wrap:wrap}main>header strong{font-size:16px}#ideFrame{display:flex!important;flex-direction:column;height:auto;min-height:calc(100vh - 116px);overflow:visible}.workspace-surface{order:1;padding:8px;min-height:640px}.workspace-views #map{height:470px;min-height:380px}.component-rail{position:absolute;left:8px;right:8px;top:8px;width:auto;max-height:55vh}.inspector-rail{order:2;max-height:none;padding:10px;border-top:1px solid var(--line)}.instrument-drawer{position:fixed;left:8px;right:8px;bottom:8px;width:auto;max-height:55vh}.ide-statusbar{order:3;min-height:30px}.status-spacer{display:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001ms!important;transition-duration:.001ms!important;scroll-behavior:auto!important}}
+
+/* Release visual rectification: Studio is canvas-first by default. */
+.instrument-display{display:grid;gap:8px;padding:14px;margin:8px 0 12px;border-radius:11px;color:#ebf8f5;background:#142e30}
+.instrument-display small{color:#a2d8cf;font-size:11px;text-transform:uppercase;letter-spacing:.06em}
+.instrument-display output{font:700 27px/1.3 ui-monospace,monospace;text-align:center}
+.instrument-diagnostics{margin:6px 0 0}
+.instrument-drawer:not([data-minimized="true"]){max-height:min(58vh,500px)}
+.instrument-drawer #simulationPanel>summary{font:700 16px/1.35 system-ui;color:var(--text)}
+.instrument-drawer[data-minimized="true"] #simulationPanel>summary{font-size:13px}
+.review-intro{display:none}
+main[data-route=Review] .review-intro{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:clamp(16px,3vw,42px)}
+.review-intro small{font-size:11px;font-weight:750;letter-spacing:.06em}
+.review-intro h1{font:750 clamp(24px,3vw,40px)/1.12 system-ui;letter-spacing:-.035em;margin:12px 0 6px}
+.review-intro p{margin:0;color:var(--muted);overflow-wrap:anywhere}
+.review-findings:not([hidden]){padding:0 clamp(16px,3vw,42px) 32px}
+.review-findings>aside.card{width:100%;margin:0;padding:clamp(16px,2vw,26px);border-radius:20px;background:var(--surface);box-shadow:0 5px 0 #8291a21a}
+.review-findings #findings{display:grid;gap:10px;margin:14px 0}
+.review-hero:not([hidden]){display:grid;grid-template-columns:minmax(0,1.1fr) minmax(240px,.9fr);gap:20px;align-items:center;min-height:260px;padding:22px;margin:0 0 20px;border:1px solid var(--line);border-radius:18px;background:color-mix(in srgb,var(--surface) 92%,var(--accent));box-shadow:0 5px 0 #8291a21a}
+.review-circuit-graphic{height:220px;min-width:0;overflow:hidden;border-radius:13px;background:radial-gradient(color-mix(in srgb,var(--line) 72%,transparent) 1px,transparent 1px) 0 0/18px 18px}
+.review-circuit-graphic svg{max-width:100%;max-height:100%;object-fit:contain}
+.review-hero-copy small{font-size:10px;font-weight:800;letter-spacing:.08em;color:var(--accent)}
+.review-hero-copy h2{font:750 clamp(18px,2vw,25px)/1.15 system-ui;margin:11px 0;color:var(--text)}
+.review-hero-copy p{color:var(--muted);font-size:13px;line-height:1.5}
+.review-hero-copy button{margin-top:12px;padding:10px 15px;border-radius:9px;background:#124e43;color:white;border:0}
+@media(max-width:760px){.review-hero:not([hidden]){grid-template-columns:1fr}.review-circuit-graphic{height:180px}}
+.review-findings .issue{padding:12px 14px;border-radius:10px;overflow-wrap:anywhere}
+main[data-route=Review] #workspaceViews{overflow:auto;box-shadow:none;border:0;background:transparent}
+main[data-route=Review] #workspaceContext,main[data-route=Review] #homeDashboard{display:none}
+main[data-route=Review] #instrumentDrawer{visibility:hidden}
+main[data-route=Review] #ideFrame{grid-template-columns:minmax(0,1fr)!important}
+main[data-route=Review] #inspectorRail{display:none}
+main[data-route=Review] #workspaceSurface{overflow:auto}
+main[data-route=Review] #reviewFindings{max-width:1020px;margin:0 auto}
+main[data-route=Review] #scanProject{display:block;width:auto;margin:14px 0;border-radius:10px;padding:12px 18px}
+.review-extras{margin:20px 0;padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+.review-extras>summary{font-weight:700;cursor:pointer}
+.review-extras>*:not(summary){margin-top:14px}
+.academy-view{max-width:1120px;margin:0 auto;padding:clamp(20px,4vw,64px)}
+.academy-intro{padding:0 0 26px}
+.academy-intro small{font-size:11px;font-weight:800;letter-spacing:.08em;color:var(--accent)}
+.academy-intro h1{font:750 clamp(30px,4vw,50px)/1.1 system-ui;letter-spacing:-.04em;margin:12px 0}
+.academy-intro p{color:var(--muted);font-size:17px;max-width:620px}
+.academy-view #academy{max-width:none;border-radius:20px;padding:clamp(18px,3vw,32px);box-shadow:0 10px 30px #20383a10}
+main[data-route=Academy] #workspaceSurface{padding:0;overflow:auto}
+main[data-route=Academy] #workspaceViews{border:0;background:transparent;box-shadow:none;overflow:visible}
+main[data-route=Academy] #workspaceContext,main[data-route=Academy] #instrumentDrawer{display:none}
+main[data-route=Academy] #ideFrame{grid-template-columns:minmax(0,1fr)!important}
+main[data-route=Academy] #inspectorRail{display:none}
+@media(min-width:1051px){
+ main[data-route=Review]{grid-template-columns:208px minmax(0,1fr)!important}
+ main[data-route=Review]>nav#nav button{justify-content:flex-start;padding-inline:12px}
+ main[data-route=Review]>nav#nav button span{display:inline}
+}
+.studio-selection{display:none}
+main[data-route=Architect] .studio-selection:not([hidden]){display:block;padding:18px;margin:0 0 12px;border-radius:17px;box-shadow:0 5px 0 #8291a21a}
+.studio-selection header,.studio-selection>div{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.studio-selection header h2{margin:0;font:700 17px/1.2 system-ui;overflow-wrap:anywhere;min-width:0}
+.studio-selection p{margin:14px 0;padding:9px;border-radius:9px;background:color-mix(in srgb,var(--surface) 85%,#36a995);color:var(--text)}
+.studio-selection #studioSelectedRemove{background:color-mix(in srgb,var(--surface) 85%,#eb645c);color:var(--text)}
+main[data-route=Architect] .inspector-rail{background:var(--bg);border-left:0}
+body[data-theme="Soft Ivory"] main{--bg:#f5f8fc;--canvas-bg:#f5f8fc;--surface:#fff;--surface-2:#edf4f6;--text:#172739;--muted:#566979;--line:#d6dfe8;--accent:#f46560}
+main[data-route=Learn] #homeDashboard h1{font:700 clamp(32px,3.4vw,50px)/1.12 system-ui;letter-spacing:-.035em;margin:26px 0 12px}
+main[data-route=Learn] #workspaceSurface{padding:0}
+main[data-route=Learn] #workspaceViews{border:0;border-radius:0}
+#Studio #tools{position:sticky;top:10px;z-index:5;width:max-content;max-width:100%;margin:0 auto -44px;padding:5px;display:flex;gap:3px;border:1px solid var(--line);border-radius:14px;background:var(--surface);box-shadow:0 4px 0 #8291a21a}
+#tools button,#tools summary{font:600 12px system-ui;padding:7px;cursor:pointer}
+#tools .canvas-more{position:relative;margin:0;background:var(--surface);border:0}
+#tools .canvas-more[open]{display:grid;gap:3px;max-height:45vh;overflow:auto}
+#Studio .terminal-label text,#Studio text.terminal-label{fill:var(--text)}
+main[data-route=Architect] .workspace-views{border:0;border-radius:0}
+main[data-route=Architect] .workspace-surface{padding:0}
+main[data-empty-circuit=true][data-route=Architect] .workspace-views #map::before{content:'＋';inset:34% auto auto 50%;display:grid;place-items:center;width:54px;height:54px;border:0;border-radius:50%;background:#def0ec;color:#12685b;font:28px system-ui}
+main[data-empty-circuit=true][data-route=Architect] #map::after{content:'Start with any component';position:absolute;left:50%;top:45%;transform:translateX(-50%);font:700 clamp(18px,2.4vw,34px) system-ui;color:var(--text);white-space:nowrap;pointer-events:none}
+.home-dashboard{display:block;padding:clamp(20px,4vw,70px);font:16px/1.5 system-ui;color:var(--text)}
+.home-heading,.home-recent,.home-shortcuts,.studio-quick-actions{display:flex;align-items:center;gap:16px}
+.home-heading,.home-recent{justify-content:space-between}
+.home-heading h1{font:700 clamp(30px,3.4vw,50px)/1.12 system-ui;letter-spacing:-.035em;margin:24px 0 12px}
+.home-heading p{font-size:18px;margin:0}
+.home-kicker,.home-recent small{font-weight:700;font-size:12px;letter-spacing:.07em}
+.home-recent{margin:40px 0 28px;padding:clamp(22px,3vw,46px);border-radius:24px;background:color-mix(in srgb,var(--surface) 87%,#239f88);border:1px solid var(--line)}
+.home-recent h2{font:700 30px/1.2 system-ui;overflow-wrap:anywhere;margin:22px 0 6px}
+.home-recent p{display:flex;gap:14px}.home-open{background:#104c43;color:white;padding:12px 24px}
+.home-preview{width:44%;min-height:180px;position:relative;background:radial-gradient(#a3bebc 1px,transparent 1px) 0 0/17px 17px}
+.home-preview{display:grid;place-items:center;overflow:hidden;border-radius:12px}
+.home-preview svg{width:100%;height:180px;pointer-events:none}
+.home-preview-empty{display:grid;place-items:center;width:100%;min-height:180px;color:#366a61;font:650 14px system-ui}
+.home-shortcuts button{flex:1;background:var(--surface);padding:20px;text-align:left;border-radius:14px}.home-shortcuts span{margin-right:12px;color:#238d77}
+.studio-quick-actions{display:none}main[data-route=Architect] .studio-quick-actions{display:flex;flex-wrap:wrap;gap:5px}
+main:not([data-route=Learn]) #homeDashboard{display:none}
+main[data-route=Learn] #workspaceContext,main[data-route=Learn] #instrumentDrawer{display:none}
+@media(min-width:1000px){main[data-route=Learn]{grid-template-columns:228px minmax(0,1fr)!important}main[data-route=Learn]>nav#nav button{justify-content:flex-start;padding-left:16px}main[data-route=Learn]>nav#nav button span{display:inline}main[data-route=Learn] #ideFrame{grid-template-columns:1fr!important}main[data-route=Learn] #inspectorRail{display:none}main[data-route=Learn] #workspaceViews{overflow:auto}main[data-route=Learn] #homeDashboard{min-height:calc(100vh - 140px)}}
+@media(max-width:760px){.home-heading,.home-shortcuts{align-items:stretch;flex-direction:column}.home-preview{display:none}.home-recent{margin:18px 0}.studio-quick-actions{max-width:100%}}
+main{grid-template-columns:78px minmax(0,1fr)!important}
+main[data-nav="expanded"]{grid-template-columns:248px minmax(0,1fr)!important}
+main>nav#nav{padding:18px 9px;align-items:stretch}
+main>nav#nav strong{margin:0 auto 22px}
+main>nav#nav button{justify-content:center;padding:0 8px}
+main>nav#nav button span{display:none}
+main[data-nav="expanded"]>nav#nav button{justify-content:flex-start;padding-inline:12px}
+main[data-nav="expanded"]>nav#nav button span{display:inline}
+main>header{gap:8px;min-width:0;padding:10px 16px}
+main>header>strong{flex:0 0 auto;white-space:nowrap;font-size:17px}
+main>header>#projectSearch{min-width:130px;max-width:190px}
+main>header>#projectPick{min-width:126px;max-width:160px}
+main>header>#newProject{flex:0 0 auto}
+.header-icon{width:34px;height:34px;padding:0!important;font-size:17px;line-height:1}
+.project-menu{position:relative;z-index:40;display:block;flex:0 0 auto;border:1px solid var(--line);border-radius:10px;background:var(--surface-2);padding:0}
+.project-menu>summary{padding:8px 10px;list-style:none;font-size:12px;cursor:pointer;color:var(--text)}
+.project-menu>summary::-webkit-details-marker{display:none}
+.project-menu[open]{position:relative}
+.project-menu[open]>button,.project-menu[open]>.menu-range{display:flex;margin:5px;min-width:150px;justify-content:flex-start}
+.project-menu[open]>button{width:calc(100% - 10px)}
+.project-menu[open]>.menu-range{align-items:center;gap:6px;padding:5px;font-size:11px;color:var(--muted)}
+.project-menu[open]>.menu-range input{min-width:90px}
+.project-menu:not([open])>button,.project-menu:not([open])>.menu-range{display:none}
+.shell-control{display:none!important}
+#ideFrame{grid-template-columns:minmax(0,1fr) 360px!important}
+main[data-inspector="collapsed"] #ideFrame{grid-template-columns:minmax(0,1fr)!important}
+.inspector-rail{display:block}
+.component-rail{left:12px;top:132px;width:min(330px,calc(100% - 24px));max-height:calc(100% - 144px);box-shadow:0 16px 42px #20383a30}
+.workspace-surface{padding:12px}
+.workspace-views{box-shadow:0 10px 30px #20383a0c}
+.workspace-views #map{height:calc(100vh - 176px);min-height:420px}
+#map>svg{width:100%;height:100%;display:block}
+#map .wire-visible{stroke-width:2px;vector-effect:non-scaling-stroke;transition:stroke-width .12s ease,filter .12s ease}
+#map .wire-hit{vector-effect:non-scaling-stroke;cursor:pointer}
+#map [data-wire][data-selected="true"] .wire-visible,#map [data-wire]:focus .wire-visible{stroke-width:3px;filter:drop-shadow(0 0 3px color-mix(in srgb,var(--wire-color) 55%,transparent))}
+#map .wire-preview{stroke:var(--wire-color,#53e5c1);stroke-width:2px;stroke-dasharray:7 5;vector-effect:non-scaling-stroke;opacity:.8}
+#map .junction-indicator{fill:var(--wire-color,#53e5c1);stroke:var(--canvas-bg,#f4efe6);stroke-width:1.5px;vector-effect:non-scaling-stroke}
+.instrument-drawer{right:24px;bottom:42px;width:min(420px,calc(100vw - 120px));max-height:42vh;padding:8px;border-radius:13px}
+.instrument-drawer[data-minimized="true"]{width:auto;min-width:196px;padding:5px 8px;border-radius:999px}
+.instrument-drawer[data-minimized="true"] #simulationPanel>summary{font-size:11px;white-space:nowrap}
+main[data-empty-circuit="true"][data-route="Architect"] .inspector-rail{display:none}
+/* Studio keeps only the contextual safety summary and selected-component
+   intelligence in view. Full reports, BOM and mentor workflows live in
+   Engineering Review and remain mounted for route navigation. */
+main[data-route="Architect"] .inspector-rail>#mentorDock,
+main[data-route="Architect"] .inspector-rail>#scanProject,
+main[data-route="Architect"] .inspector-rail>#system,
+main[data-route="Architect"] .inspector-rail>#sheets,
+main[data-route="Architect"] .inspector-rail #coverage,
+main[data-route="Architect"] .inspector-rail #findings,
+main[data-route="Architect"] .inspector-rail #missingBom,
+main[data-route="Architect"] .inspector-rail>[data-go="Tutor"]{display:none!important}
+main[data-route="Architect"] .inspector-rail #warningPanel{max-height:180px;overflow:auto}
+main[data-route=Architect] .inspector-rail>aside.card>#reviewChanges,
+main[data-route=Architect] .inspector-rail>aside.card>#reviewAdvanced,
+main[data-route=Architect] .inspector-rail>aside.card>details:not(#warningPanel),
+main[data-route=Architect] .inspector-rail>aside.card>[data-go=Tutor],
+main[data-route=Architect] .inspector-rail>aside.card>#reviewNote{display:none!important}
+main[data-route=Architect] .inspector-rail>aside.card{padding:15px;margin:0;border-radius:16px;box-shadow:0 5px 0 #8291a21a}
+main[data-empty-circuit="true"] .workspace-views #map::before{content:'Start with a component';position:absolute;inset:38% auto auto 50%;transform:translate(-50%,-50%);padding:10px 14px;border:1px dashed var(--line-strong);border-radius:999px;color:var(--muted);background:color-mix(in srgb,var(--surface) 86%,transparent);font-size:12px;pointer-events:none}
+body[data-canvas-pattern="dots"] #map{background-image:radial-gradient(color-mix(in srgb,var(--grid-color) 48%,transparent) var(--grid-thickness,1px),transparent var(--grid-thickness,1px));background-size:var(--grid-size,24px) var(--grid-size,24px)}
+body[data-theme="Soft Ivory"] .issue,body[data-theme="Nature Green"] .issue{background:color-mix(in srgb,var(--surface-2) 92%,var(--danger));color:var(--text)}
+@media(max-width:1050px){main{grid-template-columns:60px minmax(0,1fr)!important}main[data-nav="expanded"]{grid-template-columns:190px minmax(0,1fr)!important}main>nav#nav span{display:none}main[data-nav="expanded"]>nav#nav span{display:inline}.instrument-drawer{right:18px;width:min(420px,calc(100vw - 90px))}}
+@media(max-width:760px){main{display:block!important}main>nav#nav{height:50px;padding:7px 10px}main>nav#nav button span,main[data-nav="expanded"]>nav#nav button span{display:inline}main>header{padding:8px 10px;gap:6px}main>header>strong{font-size:15px}main>header>#projectSearch{order:5;flex:1 1 100%;max-width:none}main>header>#projectPick{max-width:142px}.project-menu{order:4}.component-rail{left:8px;right:8px;top:176px;width:auto;max-height:calc(100% - 188px)}.workspace-surface{padding:8px}.workspace-views #map{height:470px;min-height:380px}.instrument-drawer{left:8px;right:8px;bottom:8px;width:auto;max-height:55vh}}
+/* The physical canvas occupies the Studio workspace. Library and instrument
+   controls float above it and can be closed independently. */
+main[data-route=Architect] #workspaceContext{display:none}
+main[data-route=Architect] #navigationToggle{display:none}
+main[data-route=Architect] .project-menu{display:none}
+main[data-route=Architect] #workspaceSurface{padding:0}
+main[data-route=Architect] #workspaceViews{height:100%;border:0;border-radius:0;box-shadow:none}
+main[data-route=Architect] #Studio,main[data-route=Architect] #Studio>article,main[data-route=Architect] #Studio>div.card{height:100%;min-height:0}
+main[data-route=Architect] #Studio>div.card{position:relative;padding:0;border:0;border-radius:0;background:transparent}
+main[data-route=Architect] #map{height:calc(100vh - 106px);min-height:0;border-radius:0}
+main[data-route=Architect] #tools{position:absolute;z-index:8;top:14px;left:50%;transform:translateX(-50%);margin:0;white-space:nowrap}
+main[data-route=Architect] .component-rail{top:14px;left:18px;max-height:calc(100% - 28px);width:344px;padding:16px;background:var(--surface)}
+.component-drawer-heading{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;font:700 16px system-ui}
+.component-drawer-heading button{width:30px;height:30px;padding:0;border:0;background:transparent;color:var(--muted);font-size:22px}
+main[data-route=Architect] #componentRail #circuits{display:none}
+main[data-route=Architect] #componentRail #library>summary{display:none}
+main[data-route=Architect] #componentRail #library{padding:0!important;box-shadow:none}
+main[data-route=Architect] #componentRail #filter{width:100%;max-width:none}
+main[data-route=Architect] #componentRail #parts{max-height:calc(100vh - 255px);overflow:auto}
+.component-rail #library>section{display:block}
+.component-rail .library-options{margin:6px 0 10px;border:0;background:transparent;font-size:11px;color:var(--muted)}
+.component-rail .library-options>summary{cursor:pointer;font-weight:650}
+.component-rail .library-options[open]{display:grid;gap:8px}
+.component-rail .library-options>select,.component-rail .library-options>button{max-width:100%}
+.component-rail #parts .physical-card{position:relative;grid-template-columns:42px minmax(0,1fr);padding:8px 31px 8px 8px;min-height:52px}
+.component-rail #parts .physical-card::after{content:'+';position:absolute;right:10px;top:50%;transform:translateY(-50%);color:#087f74;font:700 18px system-ui}
+.component-rail #parts .physical-card b{font-size:12px}
+.component-rail #parts .physical-card small{font-size:10px;color:var(--muted)}
+.physical-evidence-badge{display:block;margin-top:3px;font-style:normal;font-size:9px;color:#14786d}
+.physical-evidence-badge[data-status="incomplete"]{color:#a35c32}
+main[data-route=Architect] #Studio>div.card>section:has(#pick),main[data-route=Architect] #Studio>div.card>#fields,main[data-route=Architect] #Studio>div.card>#source,main[data-route=Architect] #Studio>div.card>[data-go=Power]{display:none}
+main[data-route=Architect] #instrumentDrawer{max-height:46vh}
+.instrument-drawer[hidden]{display:none!important}
+main[data-route=Architect] #architect{display:none!important}
+main>header #studioQuickActions{margin-left:auto}
+main>header #studioQuickActions button{white-space:nowrap}
+.project-menu{order:20}
+.project-menu{margin:0;width:auto;padding:0}
+.project-menu>summary{list-style:none;text-align:center;color:var(--muted);font-size:0;cursor:pointer}
+.project-menu>summary::before{content:'⋯';font-size:22px;line-height:24px}
+.project-menu-content{left:auto;right:0;top:calc(100% + 8px);bottom:auto}
+.project-menu-content{display:none;position:absolute;right:0;top:calc(100% + 8px);width:250px;max-height:calc(100vh - 90px);overflow:auto;z-index:45;padding:10px;border:1px solid var(--line);border-radius:14px;background:var(--surface);box-shadow:0 18px 42px #15293529}
+.project-menu[open] .project-menu-content{display:grid;gap:6px}
+.project-menu-content>button,.project-menu-content>select,.project-menu-content>input,.project-menu-content>.menu-range{display:block!important;width:100%;min-width:0;max-width:none;margin:0!important}
+.project-menu-content>button{text-align:left}
+.project-menu-content>.menu-range{font-size:11px;color:var(--muted)}
+.project-menu-content>.menu-range input{width:100%}
+.wire-color-control{display:inline-flex;align-items:center;gap:5px;padding:4px 7px;color:var(--muted);font-size:11px;white-space:nowrap}
+.wire-color-control input{width:22px;height:22px;padding:0;border:1px solid var(--line);border-radius:6px;background:transparent;cursor:pointer}
+@media(max-width:1365px){main>header{gap:5px;padding:8px 12px}main>header>strong{font-size:14px}main>header #studioQuickActions{gap:3px}main>header #studioQuickActions button{font-size:11px;padding-inline:8px}}
+main[data-route=Build] #workspaceSurface{padding:0;overflow:auto}
+main[data-route=Build] #workspaceContext,main[data-route=Build] #instrumentDrawer{display:none}
+main[data-route=Build] #workspaceViews{border:0;box-shadow:none;background:transparent;overflow:auto}
+main[data-route=Build] #Power{max-width:1200px;margin:0 auto;padding:clamp(18px,3vw,42px);height:auto}
+main[data-route=Build] #Power::before{content:'BUILD PLANNER';display:block;margin:0 0 8px;color:var(--accent);font:800 11px system-ui;letter-spacing:.09em}
+main[data-route=Build] #Power>.card,main[data-route=Build] #Power>#architecturePanel,main[data-route=Build] #Power>#architect{max-width:none;margin:14px 0;padding:20px;border-radius:17px;background:var(--surface);box-shadow:0 5px 0 #8291a21a}
+main[data-route=Build] #Power>.card{margin-top:22px}
+main[data-route=Build] #inspectorRail{background:var(--bg)}
+main[data-route=Build] #inspectorRail>*:not(#system){display:none!important}
+main[data-route=Build] #system{max-height:none;overflow:auto}
+main[data-route=Simulate] #ideFrame{grid-template-columns:minmax(0,1fr)!important}
+main[data-route=Simulate] #inspectorRail,main[data-route=Simulate] #componentRail{display:none!important}
+main[data-route=Simulate] #workspaceSurface{width:calc(100% - 410px);padding:0}
+main[data-route=Simulate] #workspaceViews{border:0;border-radius:0;box-shadow:none}
+main[data-route=Simulate] #map{height:calc(100vh - 150px);border-radius:0}
+main[data-route=Simulate] #instrumentDrawer:not([hidden]){position:fixed!important;top:72px!important;right:0!important;bottom:34px!important;left:auto!important;width:410px;max-height:none;border-radius:0;border-top:0;box-shadow:-8px 0 28px #102a2215}
+main[data-route=Simulate] #instrumentPanelControls{display:none}
+main[data-route=Simulate] #simulationPanel[open]{max-height:none;overflow:visible}
+main[data-route=Simulate] #instrumentDrawer #simulationPanel{position:absolute;top:10px;left:8px;right:8px;width:auto}
+main[data-route=Simulate] #workspaceComponentsToggle{display:none}
+main[data-route=Code] #workspaceContext .context-actions{display:none}
+@media(min-width:1051px){
+ main[data-route=Learn],main[data-route=Review]{grid-template-columns:124px minmax(0,1fr)!important}
+ main[data-route=Learn]>nav#nav button,main[data-route=Review]>nav#nav button{justify-content:flex-start;padding-inline:10px;gap:8px}
+ main[data-route=Learn]>nav#nav button span,main[data-route=Review]>nav#nav button span{display:inline;font-size:11px}
+ main[data-route=Learn]>nav#nav strong,main[data-route=Review]>nav#nav strong{margin-left:auto;margin-right:auto}
+}
+@media(max-width:900px){main[data-route=Simulate] #workspaceSurface{width:100%;min-height:500px}main[data-route=Simulate] #instrumentDrawer:not([hidden]){position:relative!important;top:auto!important;right:auto!important;bottom:auto!important;left:auto!important;width:100%;max-height:none;border-radius:0}}

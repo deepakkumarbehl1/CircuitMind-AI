@@ -41,6 +41,7 @@ function renderCompilerCorrections(proposals=[]){
  if(proposals.length){const note=document.createElement('p');note.textContent='These proposals are review-only. Approve a specific change after checking the source and target; dependencies and unsupported APIs require manual intervention.';host.append(note)}
 }
 function openEditor(){
+ window.CircuitMindWarningUI?.evaluate('firmware-readiness')
  editEpoch++
  editorKey='cmSketch.'+workspace.active+'.'+project.current
  firmwareProject=typeof generateFirmwareProject==='function'?generateFirmwareProject(project):null

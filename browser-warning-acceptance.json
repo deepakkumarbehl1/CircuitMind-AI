@@ -1,0 +1,46 @@
+{
+  "transport": "server-handler",
+  "lifecycle": [
+    {
+      "name": "wiring",
+      "active": 1,
+      "rule": "CM-PIN-001",
+      "terminal": "J1.4",
+      "physicalWire": true,
+      "locateAction": true
+    },
+    {
+      "name": "wiring correction/removal",
+      "active": 0,
+      "resolved": 1,
+      "unrelatedCircuitPreserved": true
+    }
+  ],
+  "placement": null,
+  "prePurchase": {
+    "mode": "pre-purchase",
+    "findings": 3,
+    "requirements": 1,
+    "mentorIntegrated": true
+  },
+  "reload": {
+    "wires": 1,
+    "warningsReevaluated": true,
+    "active": 0
+  },
+  "mobile": {
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "visible": true,
+    "box": {
+      "x": 25,
+      "y": 2582.953125,
+      "width": 340,
+      "height": 85.625
+    }
+  },
+  "pageErrors": [],
+  "failedRequests": []
+}

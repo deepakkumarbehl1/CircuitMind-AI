@@ -166,3 +166,82 @@ picker by `copy` without changing the underlying project index, cleared the
 filter, imported a bounded JSON fixture and recovered a local snapshot as an
 independent copy. This closes project-search acceptance while leaving
 cross-device synchronization out of scope.
+
+## Unified evidence reconciliation (checkpoint 789cba5)
+
+This canonical pack incorporates the preliminary consolidation from `789cba5`. The temporary `UNIFIED_EVIDENCE_PACK.md` filename is intentionally retired; Git history preserves that preliminary version and all detailed supporting records remain in place.
+
+### Provenance boundary
+
+The final consolidation was prepared on isolated branch `codex/unified-evidence-pack` in worktree `C:\Users\darsh\Downloads\atelier-study-nov-30-2026-8-25-03-pm\CircuitMind-AI\.worktrees\unified-evidence-pack`, based on `8229b79717db0ee27f5f401fc29142ca9edb9451`. The uploaded integration branch is `codex/p2p3-integration`; the active UI branch is `codex/ui-transformation` and was not modified. The base contains 323 reachable commits.
+
+### Two-thread contribution reconciliation
+
+The first Codex development thread is evidenced by the integrated application, Studio/canvas, Architect, Academy/Circuit Universe, Mentor, Virtual Lab, firmware, P2/P3, browser, performance, portability and GitHub-backup records already linked above and in `EVIDENCE_INDEX.md`.
+
+The second engineering thread is evidenced by the following unique checkpoint lineage, recorded once to prevent double-counting:
+
+| Checkpoint | Full commit | Contribution |
+|---|---|---|
+| `d0beb29` | `d0beb29dd89a8d5ca09a3c96476b27fad1576d01` | Source-backed electrical profiles and engineering integration handoff; originating branch `codex/engineering-corrections`. |
+| `2aa9647` | `2aa96474972d2c068ff07b8d6b47a6aef8b48452` | Proactive pre-purchase hardware analysis. |
+| `f5d33d1` | `f5d33d1ad1a3a9680b54db8fb995ff705e935bc3` | Engineering handoff and pre-purchase advisor integration. |
+| `1ff0d3f` | `1ff0d3f68eb215c1331c8e65ce14766eb5d15685` | Unified Smart Hardware Warning coordinator. |
+| `46ed198` | `46ed1982409256aaeb0435c7d67bf110285b94c4` | Warning coverage and lifecycle audit; originating branch `codex/smart-hardware-warning`. |
+| `b94a299` | `b94a299968b814209769628e7d09804900d7b62d` | Portability and distribution audit. |
+| `90f3cc3` | `90f3cc3f866570a4048f5d300f91d4b42210ac45` | Smart Hardware Warning integration into Studio. |
+| `bc34eff` | `bc34eff1e965bee32452e07dde0b74288e703e9b` | Final warning integration portability audit. |
+| `c7771fc` | `c7771fc6e54e032bfc38499c79f682e40023be93` | Architect workspace and consolidation manifest. |
+| `8229b79` | `8229b79717db0ee27f5f401fc29142ca9edb9451` | Consolidation verification evidence and uploaded integration baseline. |
+
+Additional relevant checkpoints are preserved in Git and indexed by the central evidence index, including `d2b7bd3` (Virtual Lab), `be9b744` (datasheet intelligence), `bf8b493` (firmware compiler acceptance), `76376ab` (external firmware acceptance), `736a563` (measured performance), `a1c9d68` (crossing junction editing), `6375227` (project duplication/import/recovery) and `0155986` (Academy/Circuit Universe). These are references to existing records, not duplicate contribution counts.
+
+### Authenticity and unavailable metadata
+
+Available session records, original prompt records, human contribution records, model-usage notes, Git checkpoints, acceptance reports, browser screenshots, firmware reports, security/licensing audits and blockers are indexed in `EVIDENCE_INDEX.md`. The repository does not contain raw platform transcript exports, exact parallel session identifiers, account information, hidden model/reasoning configuration, or complete per-message token and duration telemetry. These fields remain unavailable and are not reconstructed. The current conversation remains an additional prompt/response source where the raw transcript is not exportable.
+
+### Reconciliation of adjacent project records
+
+`AGENTS.md` already contains the Competition Evidence Preservation Protocol and needs no change. `README.md`, `MODEL_USAGE.md`, `HUMAN_CONTRIBUTIONS.md` and `DEVELOPMENT_TIMELINE.md` were reviewed as supporting records; no genuine correction is required for this evidence-only reconciliation. Manual toolchain installation, corrected Arduino data-directory selection, browser/dependency setup and owner-supplied external compilation results remain attributed to the human contribution record. Account-usage limits, competition eligibility rules, final submission-form requirements and any platform-specific quota requirements remain unverified unless explicitly recorded by the competition organizer.
+
+### Pending evidence
+
+The active UI transformation and any subsequent rectification/acceptance work remain explicitly pending. This pack does not convert handler-routed browser evidence into direct localhost acceptance, does not claim physical hardware verification from compilation, and does not claim final licensing clearance or competition eligibility.
+
+## Latest UI and component-library descendant evidence
+
+The verified descendant chain after `8229b79` is `cb81b7d` → `5ec049e` → `8bcdb49` → `36702e4`; Git inspection confirms the parent relationships. The descendants quarantine ambiguous artwork, preserve terminal conflicts, report triage resolution and render production contact sheets. They are not merged into this evidence-only branch, so their source and browser artifacts are referenced by commit rather than copied.
+
+The following figures are distinguished by evidence strength:
+
+| Figure | Status | Evidence boundary |
+|---|---|---|
+| 10,126 source definitions | Verified | `development/ACTIVE_GOAL.md`, `P2_P3_INTEGRATION_REPORT.md` and the registry audit records at `5ec049e`. |
+| 8,732 unique variants | Verified browser/audit result | `browser-registry-acceptance.json` reports 8,732 physical/search/render/terminal/placement records; several development reports independently repeat 8,732. |
+| 8,733 normalized/search-indexed variants | Discrepant source assertion | `tools/catalog.test.cjs` at `5ec049e` asserts 8,733, while the browser report and narrative audit report 8,732. This is recorded as an unresolved one-record discrepancy, not a final count. |
+| 1,140 ambiguous-artwork records; 938 quarantined definitions; 968 triage records; 94 review-required cases | Not independently verified in the available canonical records | These requested figures were not found as authoritative values in the inspected descendant reports. They require the originating audit artifact before being claimed. |
+| 3 exact electrical profiles | Verified | Source-backed profile and engineering handoff records report three exact documented profiles. |
+| 5 unmatched reference profiles | Not independently verified | No authoritative matching report with this exact figure was found in the base evidence. |
+| 336 recovered definitions | Verified as a recovery count, not a test count | `ACTIVE_GOAL.md` records 336 definitions recovered from rejected batches. It must not be described as 336 passing regression tests. |
+| 336 passing regression tests | Not supported | The latest descendant record inspected reports 302 full regression tests; earlier records report 294/294 and 297/297. No authentic 336-test result was found. |
+| 10 priority browser placements | Not independently verified | Existing browser evidence verifies representative placement journeys and registry-wide handler-routed checks, but not this exact priority count. |
+
+Representative browser checks prove renderer, terminal validation, placement, wiring and fallback behavior for selected samples; they do not prove that every definition has correct manufacturer artwork or electrical semantics. Labelled artwork fallbacks preserve searchability and placement when artwork is quarantined, but are not equivalent to verified physical artwork. These limitations remain explicit.
+
+## Release-candidate reconciliation (`c355447`)
+
+The UI/audit descendant chain is now integrated with the unified Evidence Pack in release commit `c355447` (parent `36702e4`, merged evidence commit `bc66598`). Historical rows above remain unchanged; this section records the current executable state and supersedes only their “not independently verified” status for the artifacts listed here.
+
+| Current fact | Evidence | Result |
+|---|---|---|
+| Source definitions | `catalog.js`, `tools/catalog.test.cjs` | 10,126 |
+| Raw unique variants | registry audit at `5ec049e` | 8,732 |
+| Normalized searchable variants | `tools/catalog.test.cjs` and production catalog | 8,733; the SparkFun CAN-Bus Shield’s 36- and 34-terminal mappings are retained as separate variants |
+| Ambiguous source artwork | final audit manifest and `Fallback_State_Reconciliation.json` | 1,140 source records, 938 searchable definitions; all are quarantined from unrelated artwork and remain placeable with labelled fallback art |
+| Triage disposition | `Triage_Resolution_Report.csv` | 968 rows; 94 remain review-required |
+| Exact electrical profiles | `Electrical_Evidence_Report.json` | 3 exact registry-attached profiles; 5 reference profiles remain unmatched |
+| Regression suite | `node --test` on integrated release `c355447` | 338/338 passing (includes evidence-validator tests) |
+| Browser priority coverage | `Browser_Artwork_Triage.json`, production renderer sheets | 10 priority components placed; expected fallback/image state and terminal counts observed |
+| Corrected audit archive | external final package | `CircuitMind-component-library-audit-final-8bcdb49.zip`, SHA-256 `a314a077b4aa7b0881cb071488f0a6a549773555fb350a023e2463ec6ee7e623` |
+
+The final ZIP is intentionally external to Git because it contains 254 raster contact sheets. Its separate checksum and manifest are retained in Downloads. The evidence validator and release checklist continue to disclose unresolved licensing, direct-browser, hardware and competition-submission limitations.

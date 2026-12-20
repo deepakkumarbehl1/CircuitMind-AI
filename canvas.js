@@ -1,6 +1,7 @@
 // One canvas for documented boards, imported symbols and legacy projects.
 let gesture=null,selectedPad=null,previewPoint=null,selectionBox=null,selectedWire=null,multiSelectMode=false
 const selectedParts=new Set()
+if(typeof window!=='undefined')window.CircuitMindCanvasSelection=selectedParts
 if($('map')){$('map').tabIndex=0;$('map').setAttribute('role','application');$('map').setAttribute('aria-label','Circuit canvas. Use arrow keys to nudge selected components.')}
 let snapEnabled=true
 try{snapEnabled=localStorage.cmCanvasSnap!=='off'}catch{}
@@ -35,7 +36,8 @@ function placementBox(p,x,y,angle=0,margin=placementMargin){
 }
 function boxesOverlap(a,b){return a.left<b.right&&b.left<a.right&&a.top<b.bottom&&b.top<a.bottom}
 function occupiedPlacementBoxes(ignore=-1){
- return layout().filter(o=>o.i!==ignore).map(o=>placementBox(o.p,o.left,o.top,o.angle))
+ const showLegacy=Boolean(d.board)&&!d.loads?.some(l=>Parts.isController?.(l)||l.controller)
+ return layout().filter(o=>o.i!==ignore&&(showLegacy||o.i>=0)).map(o=>placementBox(o.p,o.left,o.top,o.angle))
 }
 function placementAvailable(p,x,y,angle=0,ignore=-1){
  const candidate=placementBox(p,x,y,angle)
@@ -72,18 +74,16 @@ function resolvePlacement(p,requested,ignore=-1){
  return physicalSlot(0,p,ignore)
 }
 function chooseHardware(p,at){
- if(p.type==='board'){
-  let name=p.name
-  for(let n=2;project.circuits.some(c=>c.name===name);n++)name=p.name+' '+n
-  project.current=project.circuits.push(Parts.board(p,name))-1
-  commitView()
- }else{
-  remember();idx=d.loads.length
-  const physical={...p,type:p.type||'module',w:Number(p.w)||180,h:Number(p.h)||120,pads:Array.isArray(p.pads)?p.pads:[],asset:p.asset||null,art:p.art||'physical'}
-  const pos=resolvePlacement(physical,at)
-  d.loads.push({...Parts.peripheral(physical),...pos})
-  $('library').open=true;edit();fit()
- }
+ remember();idx=d.loads.length
+ const physical={...p,type:p.type||'module',w:Number(p.w)||180,h:Number(p.h)||120,pads:Array.isArray(p.pads)?p.pads:[],asset:p.asset||null,art:p.art||'physical'}
+ const pos=resolvePlacement(physical,at)
+ const load={...Parts.peripheral(physical),...pos,instanceId:Parts.componentId?.(p,idx)||('component-'+idx)}
+ if(p.type==='board'){load.controller=true;load.componentKind='controller';load.board=p.name;load.ports=Parts.ports(p);load.controllerId=p.id;load.outputHigh=3.3;load.limit=3.3}
+ d.loads.push(load)
+ Parts.syncControllerMetadata?.(d)
+ $('library').open=false
+ const frame=$('ideFrame');if(frame)frame.dataset.library='closed'
+ edit();fit();window.CircuitMindWarningUI?.evaluate(p.type==='board'?'controller-change':'placement')
  $('map').scrollIntoView({block:'nearest'})
 }
 let results=[]
@@ -174,7 +174,9 @@ function transformPart(origin,p,angle=0){
 
 function fit(items=layout()){
  const all=items.length?items:layout(),bounds=[]
+ const showLegacy=Boolean(d.board)&&!d.loads?.some(l=>Parts.isController?.(l)||l.controller)
  for(const o of all){
+  if(!showLegacy&&o.i<0)continue
   bounds.push({left:o.left,top:o.top,right:o.left+o.w,bottom:o.top+o.h})
   // Physical pads may legitimately extend beyond the artwork body (for
   // example, through-hole headers and compact passives). Include their
@@ -185,6 +187,7 @@ function fit(items=layout()){
    bounds.push({left:point.x-radius,top:point.y-radius,right:point.x+radius,bottom:point.y+radius})
   }
  }
+ if(!bounds.length){Object.assign(view,{x:0,y:0,w:760,h:430});renderCanvas();return}
  const x=Math.min(...bounds.map(o=>o.left))-45,y=Math.min(...bounds.map(o=>o.top))-36
  const w=Math.max(...bounds.map(o=>o.right))-x+48,h=Math.max(...bounds.map(o=>o.bottom))-y+42
  const scale=Math.max(w/760,h/490,.68)
@@ -264,7 +267,7 @@ function renderCanvas(){
  if($('detach'))$('detach').disabled=!connections.some(pair=>pair.some(n=>n.i===idx))
  if($('rotatePart'))$('rotatePart').disabled=!d.loads[idx]
  $('hint').textContent='Click two pads or drag between them. Click a wire to disconnect. Drag a board to move it.'
- if($('boardInfo'))$('boardInfo').textContent=b.name+' · '+b.pads.length+' pads · '+d.ports.length+' GPIO on map'
+ if($('boardInfo'))$('boardInfo').textContent=d.board?(b.name+' · '+b.pads.length+' pads · '+(d.ports?.length||0)+' GPIO on map'):'No controller placed · physical terminals load automatically when a component is added.'
  if($('boardSource'))sourceLink($('boardSource'),b)
  const key=n=>n.i+':'+n.pad
  // Keep a generous screen-space target without changing the documented terminal.
@@ -277,7 +280,9 @@ function renderCanvas(){
  }
  const linked=new Set(connections.flat().map(key)),spots=new Map()
  let bodies='',contacts='',wires=''
+ const showLegacy=Boolean(d.board)&&!d.loads?.some(l=>Parts.isController?.(l)||l.controller)
  for(const o of all){
+  if(!showLegacy&&o.i<0)continue
   const {p,i}=o,transform=transformPart(o,p,o.angle)
   const selected=selectedParts.has(i)||(!selectedParts.size&&i===idx),locked=Boolean(o.item.locked)
   bodies+='<g data-part="'+i+'" data-selected="'+(selected?'true':'false')+'" data-locked="'+(locked?'true':'false')+'" transform="'+transform+'">'+HardwareArt.art(p)+'<rect class="part-hit" x="0" y="0" width="'+p.w+'" height="'+p.h+'" fill="transparent" pointer-events="all" aria-hidden="true"/>'
@@ -294,13 +299,22 @@ function renderCanvas(){
   })
   contacts+='</g>'
  }
+ const routedPath=(from,to)=>{
+  const dx=to.x-from.x,dy=to.y-from.y
+  // Keep short nets direct; longer nets use a restrained orthogonal route so
+  // connections remain legible and stable while components move or zoom.
+  if(Math.hypot(dx,dy)<90)return 'M'+from.x+' '+from.y+' L'+to.x+' '+to.y
+  const midX=Math.round((from.x+to.x)/2)
+  return 'M'+from.x+' '+from.y+' L'+midX+' '+from.y+' L'+midX+' '+to.y+' L'+to.x+' '+to.y
+ }
  connections.forEach(([a,z],i)=>{
   const from=spots.get(key(a)),to=spots.get(key(z))
   if(!from||!to)return
   const h=Parts.ref(d,a).pad,t=Parts.ref(d,z).pad
-  const color=({ground:'#a3b6ce',power:'#ff6c78'})[h.kind]||(t.label==='SCL'?'#fac85d':'#53e5c1')
-  const path='M'+from.x+' '+from.y+' C'+(from.x+75)+' '+from.y+' '+(to.x-75)+' '+to.y+' '+to.x+' '+to.y
-  wires+='<g data-wire="'+i+'" data-selected="'+(highlighted.has(i)?'true':'false')+'" tabindex="0" role="button" aria-label="Wire '+HardwareArt.esc(h.id+' '+h.label+' to '+t.label)+'. Shift-click to highlight this net."><title>'+HardwareArt.esc(h.id+' '+h.label+' → '+t.label)+' · Click to disconnect · Shift-click to highlight net</title><path class="wire-hit" d="'+path+'" stroke="transparent" stroke-width="14" fill="none"/><path class="wire-visible'+(highlighted.has(i)?' wire-selected':'')+'" d="'+path+'" stroke="'+color+'" stroke-width="2.5" fill="none"/></g>'
+  const configured=getComputedStyle(map).getPropertyValue('--wire-color').trim()||'#53e5c1'
+  const color=({ground:'#a3b6ce',power:'#ff6c78'})[h.kind]||(t.label==='SCL'?'#fac85d':configured)
+  const path=routedPath(from,to)
+  wires+='<g data-wire="'+i+'" data-selected="'+(highlighted.has(i)?'true':'false')+'" tabindex="0" role="button" aria-label="Wire '+HardwareArt.esc(h.id+' '+h.label+' to '+t.label)+'. Shift-click to highlight this net."><title>'+HardwareArt.esc(h.id+' '+h.label+' → '+t.label)+' · Click to disconnect · Shift-click to highlight net</title><path class="wire-hit" d="'+path+'" stroke="transparent" stroke-width="16" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path class="wire-visible'+(highlighted.has(i)?' wire-selected':'')+'" d="'+path+'" stroke="'+color+'" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>'
  })
  const crossings=detectWireCrossings((d.wires||[]),spots),crossingMarkup=crossings.map(crossing=>{
   const connected=crossingIsConnected(crossing),id=HardwareArt.esc(crossing.a+'~'+crossing.b)
@@ -439,7 +453,7 @@ map.onpointerdown=e=>{
  const crossing=t?.closest?.('[data-crossing]')||screenElements.map(el=>el.closest?.('[data-crossing]')).find(Boolean)
  if(crossing){toggleCrossingAt(crossing);return}
  const wire=t?.closest?.('[data-wire]')||screenElements.map(el=>el.closest?.('[data-wire]')).find(Boolean)
- if(wire){
+ if(wire&&!node){
   const wireIndex=Number(wire.dataset.wire)
   if(e.shiftKey||e.altKey){selectedWire=wireIndex;selectedPad=null;renderCanvas();$('hint').textContent='Net highlighted. Click a wire to disconnect it, or press Escape to clear.';return}
   disconnectWire(wireIndex);return
@@ -447,7 +461,7 @@ map.onpointerdown=e=>{
  if(selectedWire!==null){selectedWire=null;renderCanvas()}
  const part=t?.closest?.('[data-part]')||screenElements.map(el=>el.closest?.('[data-part]')).find(Boolean)
  if(!node&&selectedPad){selectedPad=null;renderCanvas()}
- if(e.shiftKey&&!node&&!part){map.setPointerCapture(e.pointerId);selectionBox={x:p.x,y:p.y,x2:p.x,y2:p.y};gesture={id:e.pointerId,p,selecting:true};renderCanvas();return}
+ if(e.shiftKey&&!node&&!part){if(e.isPrimary&&e.pointerId)map.setPointerCapture(e.pointerId);selectionBox={x:p.x,y:p.y,x2:p.x,y2:p.y};gesture={id:e.pointerId,p,selecting:true};renderCanvas();return}
  if(!part&&!node){selectedParts.clear();renderCanvas()}
  if(multiSelectMode&&part&&!node){
   const selectedIndex=Number(part.dataset.part)
@@ -456,14 +470,15 @@ map.onpointerdown=e=>{
   renderCanvas();$('hint').textContent=selectedParts.size+' component'+(selectedParts.size===1?'':'s')+' selected. Turn off Multi-select, then drag to move the group.'
   return
  }
- map.setPointerCapture(e.pointerId)
+ if(e.isPrimary&&e.pointerId)map.setPointerCapture(e.pointerId)
  const g=gesture={id:e.pointerId,p,state:snapshot(),node}
  previewPoint=node?point(e):null
  if(part){
   g.i=Number(part.dataset.part);g.origin=layout()[g.i+1]
-  if(e.shiftKey){if(selectedParts.has(g.i))selectedParts.delete(g.i);else selectedParts.add(g.i);idx=g.i;gesture=null;renderCanvas();return}
+  if(e.shiftKey){const previous=idx;if(!selectedParts.size&&previous>=0&&previous!==g.i)selectedParts.add(previous);if(selectedParts.has(g.i))selectedParts.delete(g.i);else selectedParts.add(g.i);idx=g.i;gesture=null;renderCanvas();return}
   if(!selectedParts.has(g.i)){selectedParts.clear();selectedParts.add(g.i)}
   if(g.i>=0)idx=g.i
+  window.CircuitMindWarningUI?.evaluate('selection')
   g.group=[...selectedParts];g.origins=new Map(selectedLayout().map(item=>[item.i,item]));g.locked=g.group.some(i=>i>=0&&d.loads[i]?.locked)
  }
 }

@@ -95,7 +95,8 @@ function componentRequirements(circuit, resolveDependencies, profiles, maxDepth 
 
 function procurementItem(item) {
   const evidence = sourceRecord(item)
-  return {kind:first(item.kind, item.category, 'supporting component'), quantity:Math.max(1, Number(item.quantity) || 1),
+  const mandatory=item.mandatory===true||item.required===true||item.missing===true
+  return {kind:first(item.kind, item.category, 'supporting component'), quantity:Math.max(1, Number(item.quantity) || 1), mandatory, requirementType:mandatory?'manufacturer-required':'engineering-recommendation',
     specification:first(item.specification, item.value, 'Documented specification required'), reason:first(item.reason, 'Required by the verified circuit evidence.'),
     severity:first(item.severity, 'Review'), missing:item.missing === true, source:evidence, alternatives:[]}
 }
@@ -119,6 +120,85 @@ function delegatedCalculation(request, dependencies) {
     return result ? {kind:request.kind, result, verification:'delegated'} : {kind:request.kind, result:null, verification:'unknown'}
   }
   return {kind:first(request?.kind, 'component-value'), result:null, verification:'unsupported'}
+}
+
+function requirementClass(item) {
+  if (item?.unknown === true || item?.verification === 'unknown') return 'unknown'
+  if (item?.mandatory === true || item?.required === true || item?.missing === true) return 'mandatory'
+  if (item?.optional === true) return 'optional'
+  return 'recommended'
+}
+
+function evidenceKind(value) {
+  if (!value || typeof value !== 'object') return 'unknown'
+  if (value.evidenceKind) return value.evidenceKind
+  if (value.source || value.sourceUrl || value.datasheet || value.profileVersion) return 'exact-or-source-backed'
+  if (value.family || value.familySpecification) return 'generic-family'
+  if (value.calculation || value.calculated) return 'calculated'
+  return 'unknown'
+}
+
+function purchaseComponents(input) {
+  return list(first(input?.proposedComponents, input?.components, input?.loads)).map((item, index) => {
+    if (typeof item === 'string') return {id:item, name:item, purchaseIndex:index}
+    return {...item, purchaseIndex:index}
+  })
+}
+
+function inventoryMatch(item, inventory) {
+  const key = text(first(item?.id, item?.partNumber, item?.mpn, item?.name, item?.value)).toLowerCase()
+  return list(inventory).find(candidate => {
+    const candidateKey = text(first(candidate?.id, candidate?.partNumber, candidate?.mpn, candidate?.name, candidate?.value)).toLowerCase()
+    return key && candidateKey && key === candidateKey
+  }) || null
+}
+
+function prePurchaseRequirements(components, input, registry) {
+  const present = components.map(item => text(first(item.id, item.partNumber, item.mpn, item.name, item.value)).toLowerCase()).filter(Boolean)
+  const requirements = []
+  const add = (kind, specification, reason, options = {}) => {
+    const match = present.some(value => value.includes(text(options.match || kind).toLowerCase()))
+    requirements.push({kind, specification: specification || 'Documented specification required', reason, ...options,
+      missing: options.missing ?? !match, class: requirementClass({...options, missing: options.missing ?? !match}), evidenceKind: evidenceKind(options)})
+  }
+  components.forEach(component => {
+    const name = componentName(component, component.purchaseIndex)
+    if (component.requiresRegulator || component.minimumInputVoltage || component.maximumInputVoltage) add('voltage regulator', component.regulatorSpecification, `${name} declares a regulated input requirement.`, {mandatory:true, match:'regulator', source:component.source})
+    if (component.requiresDriver || component.driverType) add('driver', component.driverSpecification || component.driverType, `${name} declares a driver requirement.`, {mandatory:true, match:'driver', source:component.source})
+    if (component.requiresLevelShifter || component.logicVoltage && input.controller?.logicVoltage && component.logicVoltage !== input.controller.logicVoltage) add('logic-level translator', component.logicLevelSpecification, `${name} and the selected controller expose different documented logic domains.`, {mandatory:true, match:'level', source:component.source})
+    if (component.requiresDecoupling || component.decoupling) add('decoupling capacitor', component.decouplingSpecification || component.decoupling, `${name} declares local decoupling evidence.`, {mandatory:true, match:'capacitor', source:component.source})
+    if (component.requiresPullUp || component.pullUp) add('pull-up resistor', component.pullUpSpecification || component.pullUp, `${name} declares a pull-up requirement.`, {mandatory:true, match:'resistor', source:component.source})
+    if (component.requiresPullDown || component.pullDown) add('pull-down resistor', component.pullDownSpecification || component.pullDown, `${name} declares a pull-down requirement.`, {mandatory:true, match:'resistor', source:component.source})
+    if (component.requiresProtection || component.protection) add('protection device', component.protectionSpecification || component.protection, `${name} declares protection requirements.`, {mandatory:true, match:'protection', source:component.source})
+    if (component.connectorRequirement || component.connector) add('connector/cable', component.connectorRequirement || component.connector, `${name} declares a connector or cable compatibility requirement.`, {recommended:true, match:'connector', source:component.source})
+  })
+  const controller = input.controller || {}
+  const source = input.powerSource || {}
+  if (source.type && /battery|lipo|li-ion|lead/i.test(source.type) && !components.some(item => /charger|bms|battery management/i.test(componentName(item, 0)))) add('battery charger/BMS', source.chemistry || 'charger and protection matched to the stated battery chemistry', 'A rechargeable source was proposed without a matching charger or protection component.', {mandatory:true, match:'charger', evidenceKind:'unknown'})
+  if (controller.logicVoltage && !finite(controller.logicVoltage)) add('controller logic specification', 'Known controller logic voltage', 'The selected controller logic domain is not numeric.', {unknown:true, mandatory:false})
+  if (source.voltage == null && components.length) add('power-source voltage', 'Numeric source voltage', 'Compatibility cannot be calculated without a numeric source voltage.', {unknown:true, mandatory:false})
+  if (source.currentCapacity == null && components.length) add('power-source current capacity', 'Numeric current capacity', 'Power margin cannot be calculated without a source current capacity.', {unknown:true, mandatory:false})
+  return requirements
+}
+
+function prePurchaseFindings(components, input) {
+  const findings = []
+  const source = input.powerSource || {}, controller = input.controller || {}
+  components.forEach(component => {
+    const name = componentName(component, component.purchaseIndex)
+    const voltage = first(component.operatingVoltage, component.voltage, component.minimumVoltage)
+    const maxVoltage = first(component.absoluteMaximum, component.maxVoltage)
+    if (finite(source.voltage) && finite(maxVoltage) && source.voltage > maxVoltage) findings.push({severity:'Critical', rule:'CM-PREBUY-VOLTAGE-001', component:name, message:`${name} exceeds its documented maximum voltage from the proposed source.`, verification:'deterministic', evidenceKind:evidenceKind(component)})
+    if (finite(controller.logicVoltage) && finite(component.logicVoltage) && controller.logicVoltage !== component.logicVoltage) findings.push({severity:'Critical', rule:'CM-PREBUY-LOGIC-001', component:name, message:`${name} logic voltage is not documented as compatible with the selected controller.`, verification:'deterministic', evidenceKind:evidenceKind(component)})
+    if (voltage == null && (component.interface || component.category)) findings.push({severity:'Unknown', rule:'CM-PREBUY-UNKNOWN-001', component:name, message:`${name} has no numeric operating voltage evidence for pre-purchase compatibility.`, verification:'unknown', evidenceKind:evidenceKind(component)})
+  })
+  const totalCurrent = components.reduce((sum, item) => sum + (finite(item.currentDraw) ? item.currentDraw : 0), 0)
+  if (finite(source.currentCapacity) && totalCurrent > source.currentCapacity) findings.push({severity:'Critical', rule:'CM-PREBUY-CURRENT-001', message:'The proposed component current exceeds the stated source capacity.', calculation:{totalCurrent, currentCapacity:source.currentCapacity}, verification:'calculated', evidenceKind:'calculated'})
+  if (source.currentCapacity == null && components.some(item => finite(item.currentDraw))) findings.push({severity:'Unknown', rule:'CM-PREBUY-CURRENT-UNKNOWN', message:'Source current capacity is required before power margin can be established.', verification:'unknown', evidenceKind:'unknown'})
+  const buses = components.flatMap(item => list(item.interfaces).filter(Boolean).map(interfaceName => `${interfaceName}:${item.i2cAddress ?? ''}`))
+  const duplicates = buses.filter((value, index) => buses.indexOf(value) !== index && /i2c/i.test(value))
+  if (duplicates.length) findings.push({severity:'Critical', rule:'CM-PREBUY-I2C-001', message:'The proposed I²C components contain duplicate documented addresses.', affected:duplicates, verification:'deterministic', evidenceKind:'exact-or-source-backed'})
+  return findings
 }
 
 function createHardwareAdvisor(dependencies = {}) {
@@ -145,6 +225,17 @@ function createHardwareAdvisor(dependencies = {}) {
         findings, compatibility:findings.filter(item => item.rule !== 'CircuitGuard'), bom, sources,
         powerTree, coverage:first(safety.coverage, powerTree.coverage, {status:'unknown'}), corrections, calculations,
         topology:{components:list(circuit?.loads || circuit?.components).length, nets:list(circuit?.nets).length, wires:list(circuit?.wires).length}}
+    },
+    analyzePurchase(input = {}) {
+      const components = purchaseComponents(input)
+      const proposed = {...input, circuit:{components, loads:components, nets:list(input.nets), wires:list(input.wires)}}
+      const report = this.analyze(proposed)
+      const requirements = prePurchaseRequirements(components, input, dependencies.registry)
+      const purchaseFindings = prePurchaseFindings(components, input)
+      const inventory = list(input.availableInventory)
+      const inventoryGaps = components.filter(item => !inventoryMatch(item, inventory)).map(item => ({kind:'proposed component', name:componentName(item, item.purchaseIndex), class:'mandatory', missing:true, requirementType:'purchase-item', specification:first(item.partNumber, item.mpn, item.name, item.value, 'Exact variant required'), reason:'The proposed component is not present in the available hardware inventory.', evidenceKind:evidenceKind(item), source:sourceRecord(item)}))
+      const bom = [...report.bom, ...requirements.filter(item => item.missing).map(procurementItem), ...inventoryGaps]
+      return {...report, mode:'pre-purchase', proposedFunctionality:first(input.intendedFunctionality, input.projectFunctionality, null), powerSource:sourceRecord(input.powerSource) || (input.powerSource ? {source:null,url:null,partNumber:null} : null), controller:sourceRecord(input.controller), requirements, bom, prePurchaseFindings:purchaseFindings, inventoryGaps, coverage:{...report.coverage, prePurchase:'calculated from proposed inputs; unknowns retained'}}
     },
     adapter(context = {}) {
       const report = this.analyze(context)

@@ -20,7 +20,12 @@ function describeCompilerInvocation({target,sketchDir,buildPath,librariesPath=pa
  const args=['compile','--fqbn',target,'--jobs','2','--no-color','--build-path',buildPath]
  if(librariesPath&&fs.existsSync(librariesPath))args.push('--libraries',librariesPath)
  args.push(sketchDir)
- return {executable:cli,args,cwd:path.dirname(sketchDir),dataPath:toolchainData,librariesPath:fs.existsSync(librariesPath)?librariesPath:null,environment:compilerEnvironment()}
+ return {executable:cli,executableAccessible:cli==='arduino-cli'||fs.existsSync(cli),args,cwd:path.dirname(sketchDir),dataPath:toolchainData,librariesPath:fs.existsSync(librariesPath)?librariesPath:null,environment:compilerEnvironment()}
+}
+function validateCompilerInvocation(invocation){
+ if(!invocation||!invocation.executableAccessible)return 'Arduino CLI executable is not accessible. Set ARDUINO_CLI to an existing executable path.'
+ if(!invocation.cwd||!fs.existsSync(invocation.cwd))return 'Compiler working directory is inaccessible.'
+ return null
 }
 function cacheKey(target,code,identity={}){return crypto.createHash('sha256').update(JSON.stringify({target,code,toolchain:identity.toolchain||null,dependencies:[...(identity.dependencies||[])].sort(),compiler:identity.compiler||null})).digest('hex')}
 function readCache(cachePath){try{const data=JSON.parse(fs.readFileSync(cachePath,'utf8'));return data?.version===1&&Array.isArray(data.entries)?data.entries:[]}catch{return []}}
@@ -80,6 +85,8 @@ async function compile({target,code,dependencies=[],cachePath=defaultCachePath,c
  fs.writeFileSync(path.join(sketch,'CircuitMind.ino'),code)
  const libs=path.join(__dirname,'.arduino','libraries')
  const invocation=describeCompilerInvocation({target,sketchDir:sketch,buildPath:path.join(dir,'out'),librariesPath:libs})
+ const invocationError=validateCompilerInvocation(invocation)
+ if(invocationError)return {error:invocationError,status:'environment-failure',target,toolchain:toolchainStatus(),invocation}
  const deadline=boundedDeadline(deadlineMs),startedAt=Date.now()
  const result=await new Promise(resolve=>{
  let expired=false,cancelled=false,settled=false,stdout='',stderr=''
@@ -124,4 +131,4 @@ async function compileProject(project,generate,options={}){
  }
  return {results,ok:results.length>0&&results.every(item=>item.ok)}
 }
-module.exports={compile,validate,diagnostics,classifyDiagnostics,proposeCorrections,safeCorrection,compileProject,cacheKey,readCache,writeCache,cachedEntry,toolchainStatus,compilerEnvironment,describeCompilerInvocation,boundedDeadline}
+module.exports={compile,validate,diagnostics,classifyDiagnostics,proposeCorrections,safeCorrection,compileProject,cacheKey,readCache,writeCache,cachedEntry,toolchainStatus,compilerEnvironment,describeCompilerInvocation,validateCompilerInvocation,boundedDeadline}
