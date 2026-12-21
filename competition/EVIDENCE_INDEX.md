@@ -105,3 +105,5 @@ The previous assistant response and the current thread’s prior prompts are par
 [Header documentation](verification/visual-usability/header-documentation/README.md) records source-matched functions and unclipped Studio labels.
 
 [Final Studio journey](verification/visual-usability/final-end-to-end/README.md) records fresh production browser captures, animated wire replay, an exported project and the complete supported probe journey.
+
+[Physical firmware](verification/visual-usability/physical-firmware/README.md) records actual sketch generation from wired pins and the local compiler limitation.

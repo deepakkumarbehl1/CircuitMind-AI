@@ -1,0 +1,7 @@
+{
+  "ok": false,
+  "status": "compiler-error",
+  "target": "esp32:esp32:adafruit_feather_esp32s3_reversetft",
+  "reason": "Windows refused to launch the Xtensa C++ compiler with Illegal System DLL Relocation.",
+  "scope": "Local Arduino CLI compilation attempted; no successful binary or hardware upload verified."
+}

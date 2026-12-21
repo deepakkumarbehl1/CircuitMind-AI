@@ -5,6 +5,7 @@ const {makeLookup,documents}=require('./lookup')
 const discoveryFixtures=JSON.parse(fs.readFileSync(__dirname+'/discovery-fixtures.json','utf8'))
 const {compile,compileProject}=require('./compiler')
 files.set('/firmware.js','firmware.js')
+files.set('/physical-firmware.js','physical-firmware.js')
 files.set('/documentation.js','documentation.js')
 // Resolve the already-installed browser bundle through Node's module search path.
 // This keeps isolated worktrees portable without copying or reinstalling node_modules.

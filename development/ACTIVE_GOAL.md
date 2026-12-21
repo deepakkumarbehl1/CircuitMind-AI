@@ -517,3 +517,5 @@ The live Studio and CircuitGuard now support source-bound A4988 logic and motor 
 # Final Studio journey follow-up
 
 [Fresh production browser results](../competition/verification/visual-usability/final-end-to-end/README.md) verify the supported project journey and sequential wire animation. Broad manufacturer verification remains open.
+
+[Physical firmware follow-up](../competition/verification/visual-usability/physical-firmware/README.md) verifies generated sketch parity for a documented wired pair. Compilation remains blocked by the local Windows compiler launch failure.

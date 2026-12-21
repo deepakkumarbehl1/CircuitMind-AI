@@ -1,0 +1,11 @@
+✔ physical documented wiring generates the exact board target and I2C sketch without mutating the circuit (3863.9192ms)
+✔ missing, shorted, conflicting or unverified physical connections do not produce a sketch (1.5685ms)
+✔ documented address straps and multiple controller ambiguity are preserved (1.0066ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3995.5941

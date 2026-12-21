@@ -1,4 +1,5 @@
 const platformAdapters={
+ 'ESP32-S3 Reverse TFT Feather':Object.freeze({id:'adafruit-esp32s3-reversetft',target:'esp32:esp32:adafruit_feather_esp32s3_reversetft',serial:'Serial',i2c:'assignable',libraries:Object.freeze({BME280:['Adafruit_BME280','Adafruit_BusIO','Adafruit_Unified_Sensor'],SHT31:['Adafruit_SHT31','Adafruit_BusIO']}),validatePair:(pin,clock)=>pin!==clock}),
  'Arduino Uno':Object.freeze({id:'arduino-avr',target:'arduino:avr:uno',serial:'Serial',i2c:'fixed',libraries:Object.freeze({BME280:['Adafruit_BME280','Adafruit_BusIO','Adafruit_Unified_Sensor'],SHT31:['Adafruit_SHT31','Adafruit_BusIO']}),validatePair:(pin,clock)=>pin===18&&clock===19}),
  'ESP32-S3':Object.freeze({id:'esp32-arduino',target:'esp32:esp32:esp32s3',serial:'Serial',i2c:'assignable',libraries:Object.freeze({BME280:['Adafruit_BME280','Adafruit_BusIO','Adafruit_Unified_Sensor'],SHT31:['Adafruit_SHT31','Adafruit_BusIO']}),validatePair:(pin,clock)=>pin!==clock}),
  'ESP32-P4':Object.freeze({id:'esp32-arduino',target:'esp32:esp32:esp32p4',serial:'Serial',i2c:'assignable',libraries:Object.freeze({BME280:['Adafruit_BME280','Adafruit_BusIO','Adafruit_Unified_Sensor'],SHT31:['Adafruit_SHT31','Adafruit_BusIO']}),validatePair:(pin,clock)=>pin!==clock}),
@@ -11,13 +12,14 @@ const platformIdentities=Object.freeze(Object.fromEntries(Object.entries(platfor
  [adapter.target,{name,id:adapter.id,target:adapter.target}]
 ])))
 function platformFor(board){
- if(typeof board==='string')return platformAdapters[board]||platformIdentities[board]||null
+ const resolve=identity=>{const name=platformAdapters[identity]?identity:platformIdentities[identity]?.name;return name?{...platformAdapters[name],name}:null}
+ if(typeof board==='string')return resolve(board)
  if(!board||typeof board!=='object')return null
  const placed=Array.isArray(board.loads)?board.loads.find(load=>load.controller===true||load.componentKind==='controller'):null
  const documented=placed?.definition?.target
- if(documented&&(platformAdapters[documented]||platformIdentities[documented]))return platformAdapters[documented]||platformIdentities[documented]
+ if(documented&&resolve(documented))return resolve(documented)
  const identity=board.platformId||board.platform||board.target||board.controllerId||board.boardId||board.board||board.id
- return platformIdentities[identity]||platformAdapters[identity]||null
+ return resolve(identity)
 }
 function resolvePlatformController(controller){
  const adapter=platformFor(controller)
@@ -29,7 +31,15 @@ function registerPlatformAdapter(name,adapter){
  platformAdapters[name]=Object.freeze({...adapter,libraries:Object.freeze({...adapter.libraries})})
  return platformAdapters[name]
 }
+function physicalFirmwareCircuit(c){
+ const bridge=typeof module!=='undefined'?require('./physical-firmware'):globalThis.CircuitMindPhysicalFirmware
+ const parts=typeof module!=='undefined'?require('./components'):globalThis.CircuitMindParts
+ const evidence=typeof module!=='undefined'?require('./module-electrical-evidence'):globalThis.CircuitMindModuleEvidence
+ const bus=typeof module!=='undefined'?require('./i2c-probe'):globalThis.CircuitMindI2CProbe
+ return bridge?.project(c,parts,evidence,bus)||c
+}
 function firmwarePreflight(c,links=[]){
+ c=physicalFirmwareCircuit(c)
  const controller=c?.controller||c
  const adapter=platformFor(controller?.board==='ESP32-P4 Function EV v1.5.2'?{target:'esp32:esp32:esp32p4'}:controller)
  const errors=[],warnings=[],libraries=new Set(['Arduino']),headers=new Set(['Arduino']),protocols=new Set(),assignments=[]
@@ -39,7 +49,7 @@ function firmwarePreflight(c,links=[]){
  const validPin=n=>Number.isInteger(n)&&ports.includes(n)
  const used=new Set((Array.isArray(links)?links:[]))
  for(const [i,load] of (Array.isArray(c?.loads)?c.loads:[]).entries()){
-  if(load?.controller===true||load?.componentKind==='controller')continue
+  if(load?.controller===true||load?.componentKind==='controller'||load?.firmwarePassive===true)continue
   if(load?.requiresElectrical===true&&!load.electricalProfile)errors.push('Unresolved electrical requirements on '+String(load.name||'component')+' #'+(i+1)+'.')
   if(Array.isArray(load?.firmware?.libraries))for(const library of load.firmware.libraries){if(typeof library==='string'&&/^[A-Za-z0-9_.+ -]{1,100}$/.test(library))libraries.add(library);else errors.push('Invalid declared firmware library on '+String(load.name||'component')+'.')}
   if(Array.isArray(load?.firmware?.headers))for(const header of load.firmware.headers){if(typeof header==='string'&&/^[A-Za-z0-9_.-]{1,100}$/.test(header))headers.add(header);else errors.push('Invalid declared firmware header on '+String(load.name||'component')+'.')}
@@ -71,6 +81,7 @@ function firmwarePreflight(c,links=[]){
  return {adapter,errors:[...new Set(errors)],warnings:[...new Set(warnings)],libraries:[...libraries],headers:[...headers],protocols:[...protocols],assignments}
 }
 function generateSketch(c,links=[]){
+ c=physicalFirmwareCircuit(c)
  const identity=c.controller||c,adapter=platformFor(identity),board=adapter?.name||(c.board==='ESP32-P4 Function EV v1.5.2'?'ESP32-P4':c.board||''),target=adapter?.target||''
  const preflight=firmwarePreflight({...c,board,controller:identity},links)
  const warnings=[...preflight.warnings],errors=[...preflight.errors],libs=new Set(preflight.libraries),headers=new Set(preflight.headers||['Arduino'])
@@ -119,7 +130,7 @@ function generateSketch(c,links=[]){
  }
  }
  c.loads.forEach((l,i)=>{
- if(l.bus||l.controller===true||l.componentKind==='controller')return
+ if(l.bus||l.controller===true||l.componentKind==='controller'||l.firmwarePassive===true)return
  if(l.signals||l.custom||l.volts===null){
  warnings.push(label(l.name)+' · no driver, pins recorded only.')
  }
@@ -155,5 +166,5 @@ function generateFirmwareProject(project){
  const errors=firmware.flatMap(item=>item.errors.map(error=>item.name+': '+error)).concat(contracts.filter(x=>x.status==='unresolved').map(x=>x.id+' has unresolved TX/RX assignments'))
  return {schemaVersion:1,firmware,contracts,errors:[...new Set(errors)],ready:errors.length===0}
 }
-if(typeof module!=='undefined')module.exports={targets,platformAdapters,platformFor,resolvePlatformController,registerPlatformAdapter,firmwarePreflight,generateSketch,generateFirmwareProject}
-if(typeof window!=='undefined')window.CircuitMindFirmware={targets,platformAdapters,platformFor,resolvePlatformController,registerPlatformAdapter,firmwarePreflight,generateSketch,generateFirmwareProject}
+if(typeof module!=='undefined')module.exports={targets,platformAdapters,platformFor,resolvePlatformController,registerPlatformAdapter,physicalFirmwareCircuit,firmwarePreflight,generateSketch,generateFirmwareProject}
+if(typeof window!=='undefined')window.CircuitMindFirmware={targets,platformAdapters,platformFor,resolvePlatformController,registerPlatformAdapter,physicalFirmwareCircuit,firmwarePreflight,generateSketch,generateFirmwareProject}

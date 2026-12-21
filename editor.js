@@ -53,10 +53,19 @@ function openEditor(){
  original=draft?.base??generated.code
  codeBox.value=draft?.code??generated.code
  const controllers=d.loads.filter(load=>Parts.isController?.(load)||load.controller)
- const boardName=d.board||controllers[0]?.board||controllers[0]?.name
+ const boardName=d.board||controllers[0]?.board||controllers[0]?.name||physicalFirmwareCircuit(d)?.board
  $('targetName').textContent=generated.target?((boardName||'Controller')+' · '+generated.target):boardName?('Unsupported build target · '+boardName):'No controller selected'
  if(controllers.length>1)$('targetName').append(' · '+controllers.length+' controllers in this circuit')
- $('dependencies').textContent=boardName?(generated.libraries.join('\n')||'Arduino core'):'Choose a controller first.'
+ const dependencies=$('dependencies');dependencies.replaceChildren()
+ if(!boardName)dependencies.textContent='Choose a controller first.'
+ else{
+  const unique=new Map()
+  for(const library of generated.libraries.length?generated.libraries:['Arduino core']){
+   const key=library.toLowerCase().replace(/[_ -]/g,'').replace(/library$/,'')
+   if(!unique.has(key)||/ library$/i.test(library))unique.set(key,library)
+  }
+  for(const library of unique.values()){const chip=document.createElement('span');chip.className='dependency-chip';chip.textContent=library.replace(/_/g,' ');dependencies.append(chip)}
+ }
  const box=$('codeWarnings')
  box.replaceChildren()
  const findings=currentAudit().issues

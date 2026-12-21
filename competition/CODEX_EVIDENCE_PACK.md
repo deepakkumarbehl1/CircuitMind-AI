@@ -282,3 +282,5 @@ The [latest evidence](sessions/fritzing-cross-folder-source-recovery.md) records
 # Current Studio verification follow-up
 
 The [production journey](verification/visual-usability/final-end-to-end/README.md) records the latest IDE and release browser checks, screenshots, a real-browser wire animation capture, project export and reload. The [header follow-up](verification/visual-usability/header-documentation/README.md) distinguishes documented pin functions from unverified physical positions. The BME280 probe remains an ideal register model and does not establish hardware operation or firmware compilation.
+
+The [physical firmware follow-up](verification/visual-usability/physical-firmware/README.md) connects documented physical nets to the exact Feather target. Chrome generated and downloaded the BME280 sketch and matched it to server generation from the exported project. The local compilation attempt failed at the Windows Xtensa compiler launch.
