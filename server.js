@@ -41,6 +41,11 @@ files.set('/catalog.js','catalog.js')
 for(const file of ['pin-label.js','pin-agreement-signature.js','pin-agreement.js','source-pin-agreement.json'])files.set('/'+file,file)
 files.set('/board-pin-evidence.js','board-pin-evidence.js')
 files.set('/board-layouts.js','board-layouts.js')
+files.set('/board-art-layouts.js','board-art-layouts.js')
+for(const key of Object.keys(require('./board-art-layouts').layouts)){
+ const asset='assets/components/espressif-'+key+'-layout.png'
+ files.set('/'+asset,asset)
+}
 for(const layout of require('./board-layouts.js')){
  if(/^assets\/components\/pcb-[a-z0-9_]+\.svg$/.test(layout.asset))files.set('/'+layout.asset,layout.asset)
 }
@@ -54,6 +59,7 @@ files.set('/reference-modules.js','reference-modules.js')
 files.set('/universal.js','universal.js')
 files.set('/universal-canvas.js','universal-canvas.js')
 files.set('/assets/components/esp32-s3-generated.png','assets/components/esp32-s3-generated.png')
+files.set('/assets/components/esp32-s3-devkitc-1-v11-layout.png','assets/components/esp32-s3-devkitc-1-v11-layout.png')
 for(const asset of ['ds3231-breakout.svg','drv8833-breakout.svg','resistor-axial.svg','liion-2s-pack.svg','hc-sr04-module.svg','xl6009-ane.svg'])files.set('/assets/components/'+asset,'assets/components/'+asset)
 files.set('/editor.js','editor.js')
 for(const asset of ['pdf.min.mjs','pdf.worker.min.mjs','sheets.js','evelta.js'])files.set('/'+asset,asset)

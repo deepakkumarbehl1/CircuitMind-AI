@@ -931,6 +931,17 @@ function edit(){
    $('studioSelectedName').textContent=l.name
    $('studioSelectedPins').textContent=(Parts.isController(l)?'Controller':'Component')+' · '+(terminals?terminals+' physical terminals':'Terminal mapping unavailable')+(physical?.assetStatus==='source-shared-module-artwork'?' · Shared source board artwork — verify revision':'')+(physical?.assetStatus==='source-package-adapter'?' · Shared '+physical.packageArtwork.package+' adapter drawing — verify pinout':'')+(physical?.sourceReview?' · Source mapping requires review: '+physical.sourceReview:'')+(physical?.identityConflict?' · Conflicting source pin counts — verify exact variant':'')+(physical?.profileKind==='module-package'?' · Module footprint — generated view, verify board':physical?.profileKind==='footprint-template'?' · Footprint template — pad numbers only; no device functions':physical?.assetStatus==='illustrated-provisional'?' · Provisional illustration — verify pin locations':!physical?.asset&&physical?.art!=='physical'?' · Illustrated artwork':'')
    if(physical?.geometryStatus==='illustrative-unverified')$('studioSelectedPins').textContent+=' · Illustrative layout — physical pin positions unverified'
+   if(physical?.geometryStatus==='manufacturer-illustration')$('studioSelectedPins').textContent+=' · Header positions from manufacturer illustration; PCB geometry unverified'
+   let artworkLink=$('studioBoardArtworkSource')
+   if(!artworkLink){
+    artworkLink=document.createElement('a');artworkLink.id='studioBoardArtworkSource'
+    $('studioSelectedPins').insertAdjacentElement('afterend',artworkLink)
+   }
+   artworkLink.hidden=!physical?.artworkSource
+   if(physical?.artworkSource){
+    artworkLink.href=physical.artworkSource;artworkLink.target='_blank';artworkLink.rel='noopener noreferrer'
+    artworkLink.textContent=physical.artworkCredit||'Manufacturer artwork source'
+   }
    const busInfo=$('studioInternalBusInfo')
    if(busInfo){
     const evidence=physical?.internalBusEvidence

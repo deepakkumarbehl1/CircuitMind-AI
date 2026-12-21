@@ -1,0 +1,56 @@
+{
+  "transport": "production loopback HTTP",
+  "results": [
+    {
+      "name": "ESP32-S3-DevKitC-1-N8 v1.1",
+      "asset": "/assets/components/espressif-s3-layout.png",
+      "terminals": 44,
+      "first": "J1.1",
+      "source": "https://github.com/espressif/esp-dev-kits/blob/d9298299d2b666eea5f289dc397ee132b81fa8be/docs/_static/esp32-s3-devkitc-1/ESP32-S3_DevKitC-1_pinlayout_v1.1.jpg",
+      "hits": 44,
+      "mouseConnected": 44,
+      "persistenceVerified": true
+    },
+    {
+      "name": "ESP32-S3-DevKitC-1-N8R2 v1.1",
+      "asset": "/assets/components/espressif-s3-layout.png",
+      "terminals": 44,
+      "first": "J1.1",
+      "source": "https://github.com/espressif/esp-dev-kits/blob/d9298299d2b666eea5f289dc397ee132b81fa8be/docs/_static/esp32-s3-devkitc-1/ESP32-S3_DevKitC-1_pinlayout_v1.1.jpg",
+      "hits": 44,
+      "mouseConnected": 44,
+      "persistenceVerified": true
+    },
+    {
+      "name": "ESP32-S3-DevKitC-1-N16R8 v1.1",
+      "asset": "/assets/components/espressif-s3-layout.png",
+      "terminals": 44,
+      "first": "J1.1",
+      "source": "https://github.com/espressif/esp-dev-kits/blob/d9298299d2b666eea5f289dc397ee132b81fa8be/docs/_static/esp32-s3-devkitc-1/ESP32-S3_DevKitC-1_pinlayout_v1.1.jpg",
+      "hits": 44,
+      "mouseConnected": 41,
+      "persistenceVerified": true
+    },
+    {
+      "name": "ESP32-C3-DevKitM-1",
+      "asset": "/assets/components/espressif-c3-layout.png",
+      "terminals": 30,
+      "first": "J1.1",
+      "source": "https://github.com/espressif/esp-dev-kits/blob/d9298299d2b666eea5f289dc397ee132b81fa8be/docs/_static/esp32-c3-devkitm-1/esp32-c3-devkitm-1-v1-pinout.png",
+      "hits": 30,
+      "mouseConnected": 30,
+      "persistenceVerified": true
+    },
+    {
+      "name": "ESP32-C6-DevKitC-1 v1.2",
+      "asset": "/assets/components/espressif-c6-layout.png",
+      "terminals": 32,
+      "first": "J1.1",
+      "source": "https://github.com/espressif/esp-dev-kits/blob/d9298299d2b666eea5f289dc397ee132b81fa8be/docs/_static/esp32-c6-devkitc-1/esp32-c6-devkitc-1-pin-layout.png",
+      "hits": 32,
+      "mouseConnected": 30,
+      "persistenceVerified": true
+    }
+  ],
+  "errors": []
+}

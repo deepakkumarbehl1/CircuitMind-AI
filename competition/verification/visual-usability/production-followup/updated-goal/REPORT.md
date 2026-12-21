@@ -17,6 +17,19 @@ full pin map and through Locate when the overview cannot display them safely.
 The latest layout prevents callouts from crossing other component bodies and
 uses local callouts when a label rail is too distant.
 
+The [Espressif layout browser run](../espressif-layout/report.json) covers
+three S3 DevKitC-1 v1.1 variants, C3 DevKitM-1 and C6 DevKitC-1 v1.2.
+The board images are cropped manufacturer illustrations with source links and
+attribution. All 194 header positions were rendered; 189 unlocked terminals
+were connected by actual mouse clicks. Five reserved or NC terminals were
+excluded. Header coordinates are measured from the published illustrations,
+and are not independently measured PCB coordinates. The source images and
+rebuild instructions are in `third_party/espressif-board-layouts`.
+All five tested variants retained their artwork and last connection after
+reload. Fresh production captures are in
+[visual-journey](../espressif-layout/visual-journey/). The latest full run
+passed 425 regression tests and 41 focused acceptance tests.
+
 Resolved wires retain a thin base line and show a moving highlight. Browser
 checks confirmed the animation advances, the setting turns it off and persists,
 and reduced-motion preferences disable it. The highlight indicates connection

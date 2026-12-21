@@ -139,6 +139,11 @@ function sourceLink(el,p){
   const a=document.createElement('a')
   a.href=p.source;a.target='_blank';a.rel='noopener';a.textContent=' · Pin reference ↗';el.append(a)
  }
+ if(p.artworkSource&&/^https:\/\//.test(p.artworkSource)){
+  const a=document.createElement('a')
+  a.href=p.artworkSource;a.target='_blank';a.rel='noopener noreferrer'
+  a.textContent=' · '+(p.artworkCredit||'Artwork source')+' ↗';el.append(a)
+ }
 }
 function physicalFields(l){
  const b=Parts.model(d,true),p=Parts.model(l)

@@ -1,5 +1,6 @@
 // Connector identities are stable within a version. Coordinates are illustration units.
 const Parts=(()=>{
+ const boardArtwork=globalThis.CircuitMindBoardArtwork||(typeof require==='function'?require('./board-art-layouts'):null)
  const source='https://docs.espressif.com/projects/esp-idf/en/v5.3.1/esp32s3/hw-reference/esp32s3/user-guide-devkitc-1.html'
  const functions=[
  "3.3 V power supply",
@@ -49,6 +50,7 @@ const Parts=(()=>{
 ]
  const definitions=[]
  function register(part){
+  part=boardArtwork?.apply(part)||part
   const ids=new Set()
   for(const p of part.pads){
    if(ids.has(p.id)||!p.label||!Number.isFinite(p.x)||!Number.isFinite(p.y))throw Error('Invalid connector')
@@ -58,17 +60,18 @@ const Parts=(()=>{
   Object.freeze(part.pads)
   definitions.push(Object.freeze({schema:1,...part}))
  }
- for(const sku of ['N8','N8R2','N8R8']){
+ for(const sku of ['N8','N8R2','N8R8','N16R8']){
   const pads=functions.map((detail,i)=>{
    const n=detail.match(/\bGPIO(\d+)\b/)
    const gpio=n?Number(n[1]):null
    const label=n?String(gpio):i<2?'3V3':i===2?'RST':i===20?'5V':'GND'
-   const locked=sku==='N8R8'&&[35,36,37].includes(gpio)
+   const locked=['N8R8','N16R8'].includes(sku)&&[35,36,37].includes(gpio)
    return {id:(i<22?'J1.':'J3.')+(i%22+1),gpio,label,locked,detail:locked?'Reserved for octal memory':detail,
     kind:n?'gpio':label==='GND'?'ground':label==='RST'?'reset':'power',x:i<22?12:194,y:15+i%22*21}
   })
   register({id:'s3-'+sku+'@1',name:'ESP32-S3-DevKitC-1-'+sku+' v1.1',type:'board',art:'s3',target:'ESP32-S3',sku,source,pads,w:206,h:478,
-   note:'WROOM-1 · 8 MB flash · '+({N8:'No PSRAM',N8R2:'2 MB PSRAM',N8R8:'8 MB octal PSRAM'})[sku]+' · RGB LED on GPIO38'})
+   ...(sku==='N8R8'?{geometryStatus:'illustrative-unverified'}:{}),
+   note:'WROOM-1 · '+({N8:'8 MB flash · No PSRAM',N8R2:'8 MB flash · 2 MB PSRAM',N8R8:'8 MB flash · 8 MB octal PSRAM',N16R8:'16 MB flash · 8 MB octal PSRAM'})[sku]+' · RGB LED on GPIO38'})
  }
  function row(header,labels,x,y,dx,dy){
   return labels.split(' ').map((label,i)=>({id:header+'.'+(i+1),label,x:x+dx*i,y:y+dy*i,
