@@ -44,7 +44,10 @@
  }
  const sourceRepairs=new Map((window.CircuitMindSourcePinRepairs||[]).map(r=>[r.id+'|'+r.variant+'|'+r.previousArtwork,r]))
  const sourceBuses=new Map((window.CircuitMindSourceInternalBuses||[]).map(r=>[r.id+'|'+r.variant+'|'+r.artwork,r]))
+ const sourceLabels=new Map((window.CircuitMindSourceLabelRepairs||[]).map(r=>[r.id+'|'+r.variant+'|'+r.artwork,r]))
  function profile(row){
+  const labelEvidence=sourceLabels.get(row[0]+'|'+row[5]+'|'+row[6])
+  if(labelEvidence&&row[16]?.sourceReview===labelEvidence.review){row=row.slice();row[16]={...row[16],sourceReview:null}}
   const repair=sourceRepairs.get(row[0]+'|'+row[5]+'|'+row[6])
   if(repair){row=row.slice();row[6]=repair.artwork;row[7]=repair.w;row[8]=repair.h;row[9]=repair.pads;row[10]=repair.internal;row[11]=repair.widthMM||row[11];row[12]=repair.heightMM||row[12]}
   const busEvidence=sourceBuses.get(row[0]+'|'+row[5]+'|'+row[6])

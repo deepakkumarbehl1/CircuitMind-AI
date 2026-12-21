@@ -1,0 +1,65 @@
+{
+  "transport": "real loopback HTTP and browser UI",
+  "placed": [
+    {
+      "id": "reference:xl6009-flying-fish",
+      "name": "XL6009 Flying Fish boost module",
+      "kind": "complete-module"
+    },
+    {
+      "id": "physical:adafruit_60542663bce:v7ea843a8994bbad4",
+      "name": "OLED Monochrome 128x32 I2C",
+      "kind": "complete-module"
+    },
+    {
+      "id": "physical:73187e572e0b6021f47a",
+      "name": "LED Matrix - Serial Interface - Red/Green/Blue",
+      "kind": "complete-module"
+    },
+    {
+      "id": "physical:adafruit_b2adbcfe96d",
+      "name": "Adafruit ESP32-S3 Reverse TFT Feather",
+      "kind": "complete-module"
+    },
+    {
+      "id": "physical:d8f1f3a1ef3d990af2c8",
+      "name": "HC-SR04 Ultrasonic Distance Sensor",
+      "kind": "complete-module"
+    },
+    {
+      "id": "physical:5BandResistorModuleI",
+      "name": "Resistor",
+      "kind": "discrete-component"
+    }
+  ],
+  "coverage": "partial",
+  "unsupported": [
+    {
+      "index": 0,
+      "name": "XL6009 Flying Fish boost module",
+      "reason": "No validated simulation model declared."
+    },
+    {
+      "index": 1,
+      "name": "OLED Monochrome 128x32 I2C",
+      "reason": "No validated simulation model declared."
+    },
+    {
+      "index": 2,
+      "name": "LED Matrix - Serial Interface - Red/Green/Blue",
+      "reason": "No validated simulation model declared."
+    },
+    {
+      "index": 3,
+      "name": "Adafruit ESP32-S3 Reverse TFT Feather",
+      "reason": "No validated simulation model declared."
+    },
+    {
+      "index": 4,
+      "name": "HC-SR04 Ultrasonic Distance Sensor",
+      "reason": "No validated simulation model declared."
+    }
+  ],
+  "modeledResistorCurrentA": 0.005,
+  "limitations": "Only the explicitly configured resistor and test supply are simulated. The five module models are unavailable."
+}

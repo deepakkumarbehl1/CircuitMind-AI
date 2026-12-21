@@ -21,6 +21,9 @@ const sources=[
 ]
 const imported=loadRows('imported-library.js').filter(r=>(!r[16]?.kind||r[16].kind==='illustrative-visual')&&/\.fzp(?:z)?$/i.test(String(r[2])))
 const repairs=new Map(require('../source-pin-repairs.js').map(r=>[r.id+'|'+r.variant+'|'+r.previousArtwork,r]))
+const busOverlay=new Map(require('../source-internal-buses.js').map(r=>[r.id+'|'+r.variant+'|'+r.artwork,r]))
+const labelReviews=require('../source-label-repairs.js'),verifiedLabelReviews=[]
+const labelOverlay=new Map(labelReviews.map(r=>[r.id+'|'+r.variant+'|'+r.artwork,r]))
 function effective(row){const r=repairs.get(row[0]+'|'+row[5]+'|'+row[6]);if(!r)return row;const copy=row.slice();copy[6]=r.artwork;copy[7]=r.w;copy[8]=r.h;copy[9]=r.pads;copy[10]=r.internal;return copy}
 const seen=new Set(),results=[],exceptions=[],busRepairs=[],busConflicts=[]
 const canonicalBuses=groups=>JSON.stringify((Array.isArray(groups)?groups:[]).filter(Array.isArray).map(g=>[...new Set(g)].sort()).filter(g=>g.length>1).sort((a,b)=>JSON.stringify(a).localeCompare(JSON.stringify(b))))
@@ -74,29 +77,46 @@ for(const source of sources){
    const sameArt=served&&parsed.asset.hash===row[6]
    if(sameArt)count.exactArtwork++
    const pins=new Map(parsed.pads.map(p=>[p.id,p]))
-   const samePins=pins.size===row[9].length&&row[9].every(([id,label,x,y])=>{
+   const pinDifferences=[];let normalizedLabels=0
+   const pinMatches=row[9].map(([id,label,x,y])=>{
     const p=pins.get(id),tolerance=source.kind==='core'?.04:1.1
-    return p&&p.label===label&&Math.abs(p.x*row[7]/parsed.w-x)<=tolerance&&Math.abs(p.y*row[7]/parsed.w-y)<=tolerance
+    const sameLabel=p&&String(p.label).trim()===String(label).trim()
+    if(sameLabel&&p.label!==label)normalizedLabels++
+    const matches=sameLabel&&Math.abs(p.x*row[7]/parsed.w-x)<=tolerance&&Math.abs(p.y*row[7]/parsed.w-y)<=tolerance
+    if(!matches)pinDifferences.push({id,label,position:[x,y],sourceLabel:p?.label??null,sourcePosition:p?[p.x*row[7]/parsed.w,p.y*row[7]/parsed.w]:null})
+    return matches
    })
+   const samePins=pins.size===row[9].length&&pinMatches.every(Boolean)
+   count.normalizedLabels=(count.normalizedLabels||0)+normalizedLabels
+   const labelReview=labelOverlay.get(row[0]+'|'+row[5]+'|'+row[6])
+   if(labelReview){
+    if(!sameArt||!samePins||!normalizedLabels||labelReview.sha256!==source.sha||labelReview.source!==source.file||original[16]?.sourceReview!==labelReview.review)throw Error('Pinned label review no longer matches source')
+    verifiedLabelReviews.push(labelReview.id)
+   }
    if(samePins)count.matchingPins++
    if(sameArt&&samePins&&canonicalBuses(parsed.internal)!==canonicalBuses(row[10])){
     const evidence={id:row[0],variant:row[5],artwork:row[6],buses:parsed.internal,source:source.file,sourceSha256:source.sha}
+    const overlay=busOverlay.get(row[0]+'|'+row[5]+'|'+row[6])
+    if(overlay&&canonicalBuses(overlay.buses)===canonicalBuses(parsed.internal)){busRepairs.push({...evidence,alreadyApplied:true});}
+    else
     if(canonicalBuses(row[10])==='[]'&&canonicalBuses(parsed.internal)!=='[]')busRepairs.push(evidence)
     else busConflicts.push(evidence)
    }
-   if(!sameArt||!samePins){count.review++;exceptions.push({id:row[0],variant:row[5],library,name:row[1],source:source.file,servedHashValid:served,exactArtwork:sameArt,matchingPins:samePins,sourceArtwork:parsed.asset.hash,servedArtwork:row[6]})}
+   if(!sameArt||!samePins){count.review++;exceptions.push({id:row[0],variant:row[5],library,name:row[1],source:source.file,servedHashValid:served,exactArtwork:sameArt,matchingPins:samePins,sourcePinCount:pins.size,recordPinCount:row[9].length,pinDifferences,sourceArtwork:parsed.asset.hash,servedArtwork:row[6]})}
   }catch(error){exceptions.push({id:row[0],name:row[1],source:source.file,error:error.message,stage:'candidate-source-parse'})}
  }
  results.push(count)
 }
 const unmatched=imported.filter(r=>!seen.has('imported-library.js:'+r[0]+':'+r[5])).map(r=>({id:r[0],name:r[1],file:r[2]}))
-const report={scope:'Pinned Fritzing source SVG sanitization hash and terminal ID/name/coordinate agreement. Shared or generated artwork and hardware electrical certification require separate review.',results,unmatched,exceptions,internalBuses:{missing:busRepairs.length,conflicting:busConflicts.length}}
+const applied=busRepairs.filter(r=>r.alreadyApplied).length
+if(verifiedLabelReviews.length!==labelReviews.length)throw Error('Not all pinned label reviews were verified')
+const report={scope:'Pinned Fritzing source SVG sanitization hash and terminal ID/name/coordinate agreement. Whitespace is trimmed for label comparison. Shared or generated artwork and hardware electrical certification require separate review.',results,unmatched,exceptions,verifiedLabelReviews,internalBuses:{sourceDeclarations:busRepairs.length,applied,missing:busRepairs.length-applied,conflicting:busConflicts.length}}
 fs.mkdirSync(path.dirname(output),{recursive:true});fs.writeFileSync(output,JSON.stringify(report,null,2)+'\n')
 console.log(JSON.stringify({results,unmatched:unmatched.length,exceptions:exceptions.length}))
-if(process.argv[4])fs.writeFileSync(path.resolve(process.argv[4]),JSON.stringify({busRepairs,busConflicts},null,2)+'\n')
+if(process.argv[4]&&!process.argv[4].startsWith('--'))fs.writeFileSync(path.resolve(process.argv[4]),JSON.stringify({busRepairs,busConflicts},null,2)+'\n')
 if(process.argv.includes('--write-buses')){
  if(results.some(r=>!r.available)||busConflicts.length)throw Error('Cannot replace bus evidence with incomplete or conflicting sources.')
- const lines=busRepairs.map(r=>JSON.stringify(r))
+ const lines=busRepairs.map(({alreadyApplied,...r})=>JSON.stringify(r))
  const body='// Source-declared Fritzing buses. Generated by tools/audit-source-artwork.cjs.\n'+
   '(function(){const buses=[\n'+lines.join(',\n')+'\n];if(typeof module!=="undefined")module.exports=buses;else window.CircuitMindSourceInternalBuses=buses})()\n'
  fs.writeFileSync('source-internal-buses.js.tmp',body);fs.renameSync('source-internal-buses.js.tmp','source-internal-buses.js')

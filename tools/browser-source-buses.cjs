@@ -47,9 +47,16 @@ async function main(){
     assert.match(await page.locator('#studioInternalBusInfo').textContent(),/Source declares/)
     if(category==='breadboard')assert.ok(await page.locator('#map [data-terminal-group="0"] .terminal-label').count()<=2,'dense board labels should not cover artwork')
     await page.mouse.move(10,10);await page.screenshot({path:'.review/source-bus-'+category+'.png'})
+    let zoomedLabels=null
+    if(category==='breadboard'){
+     for(let zoom=0;zoom<14;zoom++)await page.locator('#plus').click()
+     zoomedLabels=await page.locator('#map [data-terminal-group="0"] .terminal-label').count()
+     assert.ok(zoomedLabels>2,'Zoomed dense headers should expose individual pin names')
+     await page.locator('#fit').click()
+    }
     await page.reload();await page.waitForFunction(()=>document.documentElement.dataset.startup==='ready')
     const after=await inspect();assert.equal(after.wires.length,2);assert.equal(after.nets['1:'+anchorIds[0]],after.nets['1:'+anchorIds[1]])
-    assert.deepEqual(errors,[]);results.push({category,part:selection.part,terminals:selection.pins,drawnWires:2,netJoined:true,reloaded:true})
+    assert.deepEqual(errors,[]);results.push({category,part:selection.part,terminals:selection.pins,drawnWires:2,netJoined:true,reloaded:true,zoomedLabels})
    }finally{await page.close()}
   }
   fs.mkdirSync('competition/verification/visual-usability/source-bus-followup',{recursive:true})

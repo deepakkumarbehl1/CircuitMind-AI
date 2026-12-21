@@ -22,7 +22,8 @@
       ],
       "drawnWires": 2,
       "netJoined": true,
-      "reloaded": true
+      "reloaded": true,
+      "zoomedLabels": 150
     },
     {
       "category": "module",
@@ -45,7 +46,8 @@
       ],
       "drawnWires": 2,
       "netJoined": true,
-      "reloaded": true
+      "reloaded": true,
+      "zoomedLabels": null
     }
   ]
 }

@@ -1,0 +1,3084 @@
+{
+  "scope": "Pinned Fritzing source SVG sanitization hash and terminal ID/name/coordinate agreement. Whitespace is trimmed for label comparison. Shared or generated artwork and hardware electrical certification require separate review.",
+  "results": [
+    {
+      "source": "core.zip",
+      "available": true,
+      "sha256": "7e556f4b8efb3c2210e39c7d5061e84a39673bbb5814ddc81f812da43f9da13b",
+      "matched": 2077,
+      "exactArtwork": 2077,
+      "matchingPins": 2077,
+      "servedHashValid": 2077,
+      "review": 0,
+      "normalizedLabels": 0
+    },
+    {
+      "source": "adafruit.zip",
+      "available": true,
+      "sha256": "82e9cc450944b40a0a202f44c30d6fdcaacfb48ac0c62a9049d3af19a6f6e829",
+      "matched": 1849,
+      "exactArtwork": 1849,
+      "matchingPins": 1849,
+      "servedHashValid": 1849,
+      "review": 0,
+      "normalizedLabels": 0
+    },
+    {
+      "source": "Fritzing_Parts-main.zip",
+      "available": true,
+      "sha256": "ada9888bb0914ac099547a36204875f0cc2ae731f12dd0cfbb4166b095690165",
+      "matched": 287,
+      "exactArtwork": 287,
+      "matchingPins": 287,
+      "servedHashValid": 287,
+      "review": 0,
+      "normalizedLabels": 4
+    },
+    {
+      "source": "Fritzing-master.zip",
+      "available": true,
+      "sha256": "1ce649ca55956410f2587ea24524d528de5973c00ee748b4300488efc6391508",
+      "matched": 55,
+      "exactArtwork": 55,
+      "matchingPins": 55,
+      "servedHashValid": 55,
+      "review": 0,
+      "normalizedLabels": 3
+    },
+    {
+      "source": "fritzing-parts-main.zip",
+      "available": true,
+      "sha256": "0ddb2722b946b7e591cb0594f045f80842ee3dd9d999aa1537e60741dc240544",
+      "matched": 21,
+      "exactArtwork": 21,
+      "matchingPins": 21,
+      "servedHashValid": 21,
+      "review": 0,
+      "normalizedLabels": 0
+    },
+    {
+      "source": "fritzing_parts-master.zip",
+      "available": true,
+      "sha256": "28009341d78bd5f3851bb42accb265381bf77e16015a5793283c9c2050da8300",
+      "matched": 37,
+      "exactArtwork": 37,
+      "matchingPins": 37,
+      "servedHashValid": 37,
+      "review": 0,
+      "normalizedLabels": 1
+    },
+    {
+      "source": "requested-sources/GreenShoeGarage--Fritzing-Parts-Modern-Arduino-Boards-65e4695c74728fb2cd41ecfc7ce55f5aea28b849.zip",
+      "available": true,
+      "sha256": "50fb714c98e5f823b37381c211ad9e48ccee5181714e20fa7a3df98dbecc489e",
+      "matched": 6,
+      "exactArtwork": 6,
+      "matchingPins": 6,
+      "servedHashValid": 6,
+      "review": 0,
+      "normalizedLabels": 0
+    },
+    {
+      "source": "requested-sources/OgreTransporter--fritzing-parts-extra-d2b6cd12f8b231a97ab975f715358e4212efd0df.zip",
+      "available": true,
+      "sha256": "462f8664aca4530c86a5861c5d1953ec11231b7c7477c3c83aebd6616e1f9b7f",
+      "matched": 4,
+      "exactArtwork": 4,
+      "matchingPins": 4,
+      "servedHashValid": 4,
+      "review": 0,
+      "normalizedLabels": 0
+    },
+    {
+      "source": "requested-sources/MatsRobot--Fritzing_Part_Catalogue-9e02881669420e177a9a0958e5f01fc75f609154.zip",
+      "available": true,
+      "sha256": "abbd6690c09bc5ff2d90ffeec31308f5a8586a4223f60800b70ffa173b56efa2",
+      "matched": 0,
+      "exactArtwork": 0,
+      "matchingPins": 0,
+      "servedHashValid": 0,
+      "review": 0
+    }
+  ],
+  "unmatched": [
+    {
+      "id": "LuaNode32_ESP32_f7c9",
+      "name": "LuaNode32 / ESP32",
+      "file": "fritzing-parts-master/LuaNode32_ESP32/LuaNode32_ESP32.fzpz"
+    },
+    {
+      "id": "MH-Z19_CO2_a37d490e3",
+      "name": "MH-Z19 CO2 sensor",
+      "file": "fritzing-parts-master/MH-Z19_CO2/MH-Z19 CO2 sensor.fzpz"
+    },
+    {
+      "id": "OLED_SSD1306_I2C_GND",
+      "name": "OLED 0.91\" 128x32 I2C SSD1306 (GND/VCC)",
+      "file": "fritzing-parts-master/OLED_SSD1306_I2C_128x32/OLED_091_128x32_I2C_GND_VCC_SSD1306.fzpz"
+    },
+    {
+      "id": "OLED_SSD1306_I2C_GND",
+      "name": "OLED 0.96\" 128x64 I2C SSD1306 (GND/VCC)",
+      "file": "fritzing-parts-master/OLED_SSD1306_I2C_128x64/OLED_096_128x64_I2C_GND_VCC_SSD1306.fzpz"
+    },
+    {
+      "id": "OLED_SSD1306_I2C_128",
+      "name": "OLED 0.96\" 128x64 I2C SSD1306",
+      "file": "fritzing-parts-master/OLED_SSD1306_I2C_128x64/OLED_096_128x64_I2C_SSD1306.fzpz"
+    },
+    {
+      "id": "OLED_130_SSH1106_I2C",
+      "name": "OLED 1.3\" 128x64 I2C SSH1106 (GND/VCC)",
+      "file": "fritzing-parts-master/OLED_SSH1106_I2C_128x64/OLED_130_128x64_I2C_SSH1106.fzpz"
+    },
+    {
+      "id": "NodeMCU v1.0_affe85f",
+      "name": "NodeMCU V1.0",
+      "file": "fritzing-parts-master/nodemcu-v1.0/NodeMCUV1.0.fzpz"
+    },
+    {
+      "id": "adafruit_46c6640fdef",
+      "name": "Adafruit DS2413 1-Wire Two GPIO Controller Breakout",
+      "file": "contrib/adafruit_46c6640fdefb98953a89b9f0d3e038b3_1_C3.fzp"
+    },
+    {
+      "id": "adafruit_48c59e191bb",
+      "name": "14-segment LED Alphanumeric Backpack",
+      "file": "contrib/adafruit_48c59e191bb0f90cf2bcd3a78258d42f_3_A6.fzp"
+    },
+    {
+      "id": "adafruit_48c700f614c",
+      "name": "L3GD20H Triple-Axis Gyro Breakout Board",
+      "file": "contrib/adafruit_48c700f614c599f23f6d762b8a7a01da_1_A8.fzp"
+    },
+    {
+      "id": "adafruit_49fc4d85260",
+      "name": "10-DOF IMU L3GD20H + LSM303 + BMP180",
+      "file": "contrib/adafruit_49fc4d85260bbc33d064f6627ef083a2_1_7B.fzp"
+    },
+    {
+      "id": "adafruit_4a79120e4f8",
+      "name": "Adafruit MAX9814 Electret Microphone Amplifier",
+      "file": "contrib/adafruit_4a79120e4f8d2353ff46de26342f2842_1_16.fzp"
+    },
+    {
+      "id": "adafruit_4b102cee636",
+      "name": "Adafruit Audio FX Mini Sound Board",
+      "file": "contrib/adafruit_4b102cee63685c3993818c224dc1e9b0_13_1F.fzp"
+    },
+    {
+      "id": "Adafruit_4e95c19bd8e",
+      "name": "Adafruit NeoKey CHOC Breakout",
+      "file": "contrib/Adafruit_4e95c19bd8e141ea86d2761d24235f36_1_A0.fzp"
+    },
+    {
+      "id": "adafruit_4ebb890bd67",
+      "name": "Adafruit PiRTC PCF8523",
+      "file": "contrib/adafruit_4ebb890bd6700a22ab9a6050634b911b_4_1D.fzp"
+    },
+    {
+      "id": "adafruit_517427713e1",
+      "name": "24-Channel 12-bit PWM LED Driver - SPI",
+      "file": "contrib/adafruit_517427713e138326ebed767d65dbed61_1_BA.fzp"
+    },
+    {
+      "id": "adafruit_52fbbd93fa9",
+      "name": "Adafruit ADXL335",
+      "file": "contrib/adafruit_52fbbd93fa96f849d776f2f8f60f70ec_7_F9.fzp"
+    },
+    {
+      "id": "adafruit_53c75a42fec",
+      "name": "Adafruit LM4040 Voltage Reference",
+      "file": "contrib/adafruit_53c75a42fecb65d8cb9b57d31fd0dd46_1_BD.fzp"
+    },
+    {
+      "id": "adafruit_541a923e3b2",
+      "name": "Adafruit 2.0 inch 240x320 IPS TFT",
+      "file": "contrib/adafruit_541a923e3b2036cb58fe229ee013978a_1_13.fzp"
+    },
+    {
+      "id": "adafruit_5513c9ca8e2",
+      "name": "Adafruit HUZZAH ESP8266",
+      "file": "contrib/adafruit_5513c9ca8e25150ff15a65b1dc852bed_1_53.fzp"
+    },
+    {
+      "id": "adafruit_5b853729847",
+      "name": "Quarter 60 NeoPixel Ring",
+      "file": "contrib/adafruit_5b8537298473cf749a4148ed9547c214_1_F8.fzp"
+    },
+    {
+      "id": "adafruit_5ee35b060de",
+      "name": "16x8 LED Matrix Backpack",
+      "file": "contrib/adafruit_5ee35b060de3ea5b68d0a9a80ccde3bb_5_A4.fzp"
+    },
+    {
+      "id": "adafruit_60542663bce",
+      "name": "OLED Monochrome 128x32 I2C",
+      "file": "contrib/adafruit_60542663bce230ec7006806d5c50bc86_1_DA.fzp"
+    },
+    {
+      "id": "adafruit_6145501b43f",
+      "name": "Adafruit Bluefruit LE SPI Friend",
+      "file": "contrib/adafruit_6145501b43f5816ebc33e3bf34369729_1_1C.fzp"
+    },
+    {
+      "id": "adafruit_634c898de88",
+      "name": "2.13in Tri-Color eInk Display",
+      "file": "contrib/adafruit_634c898de88f576afe676ee2b70b5543_1_97.fzp"
+    },
+    {
+      "id": "adafruit_64428f4fc9f",
+      "name": "Adafruit ADXL326",
+      "file": "contrib/adafruit_64428f4fc9f0ac58ff542487ec66102c_7_B8.fzp"
+    },
+    {
+      "id": "adafruit_6530a5d9a89",
+      "name": "NeoPixel Stick",
+      "file": "contrib/adafruit_6530a5d9a89aa5dfd404e4335177b1a6_1_71.fzp"
+    },
+    {
+      "id": "adafruit_6609f8449e2",
+      "name": "Adafruit TB6612 DC and Stepper Motor Driver",
+      "file": "contrib/adafruit_6609f8449e258ae7e31b5367b618ff28_1_68.fzp"
+    },
+    {
+      "id": "adafruit_674edc4e1c0",
+      "name": "Adafruit LM3671 Buck Converter",
+      "file": "contrib/adafruit_674edc4e1c0c931e5b34b9f67214d8d2_1_4A.fzp"
+    },
+    {
+      "id": "adafruit_67b30a95777",
+      "name": "Adafruit eInk Breakout Friend",
+      "file": "contrib/adafruit_67b30a95777626397489f978247fafb1_1_FF.fzp"
+    },
+    {
+      "id": "adafruit_6863052f060",
+      "name": "Adafruit Slide Trinkey",
+      "file": "contrib/adafruit_6863052f06039a65510f5884fd55569d_1_E2.fzp"
+    },
+    {
+      "id": "adafruit_68eda7281cc",
+      "name": "Adafruit MAX98306 Stereo 3.7W Class D Audio Amplifier",
+      "file": "contrib/adafruit_68eda7281cc4d48be280df509aa4d38b_1_2F.fzp"
+    },
+    {
+      "id": "adafruit_6e3f65227ae",
+      "name": "0.56\" 7-segment LED Backpack",
+      "file": "contrib/adafruit_6e3f65227ae6d0ed0f6edc84a0f60d13_3_92.fzp"
+    },
+    {
+      "id": "adafruit_6ff1044d9ef",
+      "name": "Trellis Monochrome Driver PCB for 4x4 Keypad and 3mm LEDs",
+      "file": "contrib/adafruit_6ff1044d9effa304727e59981a29f0ad_2_C0.fzp"
+    },
+    {
+      "id": "adafruit_7111b699a21",
+      "name": "14-segment LED Alphanumeric Backpack",
+      "file": "contrib/adafruit_7111b699a21ebc340d7e55a4ddcf3bc3_3_E0.fzp"
+    },
+    {
+      "id": "adafruit_736093255da",
+      "name": "14-segment LED Alphanumeric Backpack",
+      "file": "contrib/adafruit_736093255da8c4de723edae217642f8e_3_D0.fzp"
+    },
+    {
+      "id": "adafruit_79e03929cd6",
+      "name": "Adafruit TCS34725 RGB Color Sensor",
+      "file": "contrib/adafruit_79e03929cd60efb5be394548d08bdfc7_1_87.fzp"
+    },
+    {
+      "id": "adafruit_7bed4411165",
+      "name": "OLED Monochrome 128x64 0.96 inch",
+      "file": "contrib/adafruit_7bed4411165d8a23a3d211d4abc65c2e_1_D1.fzp"
+    },
+    {
+      "id": "adafruit_7c223aa5ccd",
+      "name": "FadeCandy USB NeoPixel Driver",
+      "file": "contrib/adafruit_7c223aa5ccd15e317d3fd11ac9b489b6_1_17.fzp"
+    },
+    {
+      "id": "adafruit_7d08c4e2b59",
+      "name": "Adafruit VEML6075 UV Sensor Breakout",
+      "file": "contrib/adafruit_7d08c4e2b598fb300dbff7e6365bb638_1_E9.fzp"
+    },
+    {
+      "id": "adafruit_7f2066ccf49",
+      "name": "Mini 8x8 LED Matrix Backpack",
+      "file": "contrib/adafruit_7f2066ccf495ae1c7b77c3feaf83df7e_3_AF.fzp"
+    },
+    {
+      "id": "adafruit_8106318beff",
+      "name": "Adafruit ItsyBitsy RP2040",
+      "file": "contrib/adafruit_8106318beffe9690c151e1f455d16d09_1_17.fzp"
+    },
+    {
+      "id": "adafruit_8502109fd65",
+      "name": "Adafruit EYESPI Pi Beret",
+      "file": "contrib/adafruit_8502109fd655e65467182aa62005fab7_1_5E.fzp"
+    },
+    {
+      "id": "adafruit_85a8ed1e6f2",
+      "name": "Adafruit ADXL377",
+      "file": "contrib/adafruit_85a8ed1e6f240f3461dd0e944e1b15a6_13_3E.fzp"
+    },
+    {
+      "id": "adafruit_85cecdd9791",
+      "name": "Adafruit PCA9685 PWM/Servo Breakout",
+      "file": "contrib/adafruit_85cecdd9791ec52b2a29adf1da2a7753_1_C0.fzp"
+    },
+    {
+      "id": "adafruit_85dfab4ca8a",
+      "name": "14-segment LED Alphanumeric Backpack",
+      "file": "contrib/adafruit_85dfab4ca8a596fe1c690c98650c67b2_3_75.fzp"
+    },
+    {
+      "id": "adafruit_8842142a0bb",
+      "name": "16x8 LED Matrix Backpack",
+      "file": "contrib/adafruit_8842142a0bb2f4614ba4c8a54500b228_4_CA.fzp"
+    },
+    {
+      "id": "adafruit_8a92c281f47",
+      "name": "1.2 Inch 8x8 LED Matrix Backpack",
+      "file": "contrib/adafruit_8a92c281f47d73ac8b1ca5c3207a2bd0_3_7C.fzp"
+    },
+    {
+      "id": "adafruit_8b114e360a6",
+      "name": "Adafruit UDA1334 I2S DAC",
+      "file": "contrib/adafruit_8b114e360a67d82fe89bec7c7fcbc0ad_1_0F.fzp"
+    },
+    {
+      "id": "adafruit_8cd77659222",
+      "name": "NeoPixel Jewel",
+      "file": "contrib/adafruit_8cd7765922293ad66b1956a9f1782c76_1_BF.fzp"
+    },
+    {
+      "id": "adafruit_8e080b44fc3",
+      "name": "Adafruit Arcade Bonnet",
+      "file": "contrib/adafruit_8e080b44fc33b5f613f577a12d6bd7e8_1_F5.fzp"
+    },
+    {
+      "id": "adafruit_8e176f3d2d2",
+      "name": "Adafruit AR1100 Breakout",
+      "file": "contrib/adafruit_8e176f3d2d2921066463db9d58e17ab4_1_A9.fzp"
+    },
+    {
+      "id": "adafruit_8e7170eb9d4",
+      "name": "0.56\" 7-segment LED Backpack",
+      "file": "contrib/adafruit_8e7170eb9d4a5fa720c380efd24d9822_3_37.fzp"
+    },
+    {
+      "id": "adafruit_8f381f5b313",
+      "name": "Mini 8x8 LED Matrix Backpack",
+      "file": "contrib/adafruit_8f381f5b313bfba8e3b1426d0660851c_3_6A.fzp"
+    },
+    {
+      "id": "adafruit_92ff2bccd2c",
+      "name": "Adafruit Pixie",
+      "file": "contrib/adafruit_92ff2bccd2cc37f280f0b2a385af6967_1_ED.fzp"
+    },
+    {
+      "id": "adafruit_9453beb626c",
+      "name": "Adafruit WINC1500 (uFL Antenna) Breakout",
+      "file": "contrib/adafruit_9453beb626ca652a97df5a6cafe66c8e_1_D8.fzp"
+    },
+    {
+      "id": "adafruit_94fae75b7bb",
+      "name": "1.2 Inch 8x8 LED Matrix Backpack",
+      "file": "contrib/adafruit_94fae75b7bbf8b106a254488cb2e45f6_2_6B.fzp"
+    },
+    {
+      "id": "adafruit_9628eb8477c",
+      "name": "Adafruit 1.3in 240x240 IPS TFT",
+      "file": "contrib/adafruit_9628eb8477cd39aaad52cca8857036aa_1_00.fzp"
+    },
+    {
+      "id": "adafruit_965234d43ad",
+      "name": "Adafruit RFM9x LoRa Radio",
+      "file": "contrib/adafruit_965234d43ad6ccbd28452b1ef8836527_1_B9.fzp"
+    },
+    {
+      "id": "adafruit_966d8385ae3",
+      "name": "Adafruit 2.7in Tri-Color eInk Display",
+      "file": "contrib/adafruit_966d8385ae3d5a1567e86014c5d026fc_1_43.fzp"
+    },
+    {
+      "id": "adafruit_99e366b95e2",
+      "name": "Adafruit RGB LCD Pi Plate",
+      "file": "contrib/adafruit_99e366b95e24f4cd7b867b1fe6cde956_1_F0.fzp"
+    },
+    {
+      "id": "adafruit_9ad7aedd1d7",
+      "name": "1.2 Inch 8x8 LED Matrix Backpack",
+      "file": "contrib/adafruit_9ad7aedd1d7c75c40d8e8d61117ae86e_3_6C.fzp"
+    },
+    {
+      "id": "adafruit_9bb1adb6049",
+      "name": "Adafruit WINC1500 (PCB Antenna) Breakout",
+      "file": "contrib/adafruit_9bb1adb6049d57c847e9c246c72d2798_1_41.fzp"
+    },
+    {
+      "id": "adafruit_9bd9d55435a",
+      "name": "OLED Color 0.96 inch 96x64 w microSD",
+      "file": "contrib/adafruit_9bd9d55435a8f64825d1512fa84fcf21_1_95.fzp"
+    },
+    {
+      "id": "adafruit_9be8201374b",
+      "name": "Adafruit Si5351A Clock Generator",
+      "file": "contrib/adafruit_9be8201374b8a10852fc2e7a0961f040_7_4A.fzp"
+    },
+    {
+      "id": "adafruit_9c24dc4c13b",
+      "name": "TFT 2.8 inch 320x240 Touch w microSD",
+      "file": "contrib/adafruit_9c24dc4c13beeb597fc32e5042688b3a_1_96.fzp"
+    },
+    {
+      "id": "adafruit_9e036c16aa4",
+      "name": "USB Mini-B Breakout",
+      "file": "contrib/adafruit_9e036c16aa405eab5b3c0b7c338955b6_1_B1.fzp"
+    },
+    {
+      "id": "adafruit_a574a58bd64",
+      "name": "Mini 8x8 LED Matrix Backpack",
+      "file": "contrib/adafruit_a574a58bd64275b64ca064c5c750e9cb_3_06.fzp"
+    },
+    {
+      "id": "adafruit_a5c52504515",
+      "name": "Mini 8x8 LED Matrix Backpack",
+      "file": "contrib/adafruit_a5c52504515367bb41a6a7206f0e9885_3_29.fzp"
+    },
+    {
+      "id": "adafruit_a76223a01ec",
+      "name": "LED Charlieplexed Matrix - 9x16",
+      "file": "contrib/adafruit_a76223a01ec7d67103f475587430e912_1_62.fzp"
+    },
+    {
+      "id": "adafruit_aa7279c0137",
+      "name": "SHARP Memory Display 1.3 inch 96x96",
+      "file": "contrib/adafruit_aa7279c0137832f9817167d1a855f335_1_01.fzp"
+    },
+    {
+      "id": "adafruit_ad0bd3821a1",
+      "name": "1.2 Inch 8x8 LED Matrix Backpack",
+      "file": "contrib/adafruit_ad0bd3821a1c69080327ac892f9a1e35_3_7B.fzp"
+    },
+    {
+      "id": "adafruit_b18d2071a36",
+      "name": "Adafruit AMG8833 IR Camera FeatherWing",
+      "file": "contrib/adafruit_b18d2071a36fb0a350ec98d62ddb6df2_1_45.fzp"
+    },
+    {
+      "id": "adafruit_b46736c7029",
+      "name": "Adafruit USB Type C Breakout",
+      "file": "contrib/adafruit_b46736c70294e3c9bd996045768aa74c_1_98.fzp"
+    },
+    {
+      "id": "adafruit_b4c060a3cb5",
+      "name": "16x8 LED Matrix Backpack",
+      "file": "contrib/adafruit_b4c060a3cb5092d85ad825ebe1cc2471_3_F9.fzp"
+    },
+    {
+      "id": "adafruit_b736abbd2e4",
+      "name": "Adafruit INA219 Current Sensor FeatherWing",
+      "file": "contrib/adafruit_b736abbd2e4c40207ad13bac95005909_1_28.fzp"
+    },
+    {
+      "id": "adafruit_c08b7b6def8",
+      "name": "0.56\" 7-segment LED Backpack",
+      "file": "contrib/adafruit_c08b7b6def80e5f4a2bb94aa2ec0b218_3_81.fzp"
+    },
+    {
+      "id": "adafruit_c7092688f87",
+      "name": "0.56\" 7-segment LED Backpack",
+      "file": "contrib/adafruit_c7092688f879e81aa715e7a40512a1db_3_2F.fzp"
+    },
+    {
+      "id": "adafruit_cb51d58d589",
+      "name": "1.2 Inch 8x8 LED Matrix Backpack",
+      "file": "contrib/adafruit_cb51d58d589f2382f9965e2f659a7951_3_37.fzp"
+    },
+    {
+      "id": "adafruit_dc2e1d9ac57",
+      "name": "16x8 LED Matrix Backpack",
+      "file": "contrib/adafruit_dc2e1d9ac57880af3c438490fac5df4c_3_71.fzp"
+    },
+    {
+      "id": "adafruit_e1078e5a38e",
+      "name": "16x8 LED Matrix Backpack",
+      "file": "contrib/adafruit_e1078e5a38e4f6e4da9adaa980bf189b_3_A5.fzp"
+    },
+    {
+      "id": "adafruit_eaac8e7ab06",
+      "name": "Bicolor 8x8 LED Matrix Backpack",
+      "file": "contrib/adafruit_eaac8e7ab063e22ed418f9f30c1f3ea5_1_EE.fzp"
+    },
+    {
+      "id": "adafruit_eefa609b051",
+      "name": "Mini 8x8 LED Matrix Backpack",
+      "file": "contrib/adafruit_eefa609b051d6eb7d79ddb81ecc12b68_3_FA.fzp"
+    },
+    {
+      "id": "Adafruit-_023e7e818b",
+      "name": "Adafruit A4988 Stepper Motor Driver Breakout",
+      "file": "contrib/Adafruit-_023e7e818b9f1f4a25bc7b8b8475500e_1_8E.fzp"
+    },
+    {
+      "id": "Adafruit-_0599ead2e8",
+      "name": "Adafruit ANO Rotary Navigation Encoder to I2C Stemma QT Adapter - with Encoder",
+      "file": "contrib/Adafruit-_0599ead2e86b5ba9a0792e3c168ce610_1_2E.fzp"
+    },
+    {
+      "id": "Adafruit-_078bc6bf0b",
+      "name": "Adafruit INA228 I2C Power Monitor",
+      "file": "contrib/Adafruit-_078bc6bf0bc8881ea189f952a916165e_1_A3.fzp"
+    },
+    {
+      "id": "Adafruit-_0a14526b57",
+      "name": "Adafruit UPDI Friend",
+      "file": "contrib/Adafruit-_0a14526b57ce0e445a36ec8125564d0a_1_29.fzp"
+    },
+    {
+      "id": "Adafruit-_0e7172013d",
+      "name": "Adafruit I2C SPI LCD STEMMA Backpack",
+      "file": "contrib/Adafruit-_0e7172013dde2cd76ef62b4f2c9363a1_1_70.fzp"
+    },
+    {
+      "id": "Adafruit-_0f8d4938fe",
+      "name": "Adafruit HDC3021 Precision Temperature Humidity Sensor",
+      "file": "contrib/Adafruit-_0f8d4938fec6bf5f65c841642b8a44bb_1_58.fzp"
+    },
+    {
+      "id": "Adafruit-_133af98a27",
+      "name": "Adafruit Reversible USB Type A Plug Connector Breakout",
+      "file": "contrib/Adafruit-_133af98a27bdb4ce20eca0b9473404f6_1_C3.fzp"
+    },
+    {
+      "id": "Adafruit-_17c720b589",
+      "name": "Adafruit TPS61169 Constant Current Boost Converter LED Driver",
+      "file": "contrib/Adafruit-_17c720b589ba234a927a8f5224094006_1_68.fzp"
+    },
+    {
+      "id": "Adafruit-_1803a86e63",
+      "name": "Adafruit TCA8418 Keypad Matrix and GPIO Expander Breakout - STEMMA QT / Qwiic",
+      "file": "contrib/Adafruit-_1803a86e63662d430b39f65accc61c59_1_71.fzp"
+    },
+    {
+      "id": "Adafruit-_1baecd6866",
+      "name": "Adafruit TSSP77038 IR Demodulator Breakout",
+      "file": "contrib/Adafruit-_1baecd68664535ae6b87dd514725a1f4_1_D7.fzp"
+    },
+    {
+      "id": "Adafruit-_1d6a13ed47",
+      "name": "Adafruit CH552 QT Py",
+      "file": "contrib/Adafruit-_1d6a13ed47b68439b62684970cb76f4b_1_D7.fzp"
+    },
+    {
+      "id": "Adafruit-_1fae3c54fb",
+      "name": "Adafruit Sparkle Motion Stick",
+      "file": "contrib/Adafruit-_1fae3c54fbd038bc866841e9f6e15bd3_1_36.fzp"
+    },
+    {
+      "id": "Adafruit-_208160ac7e",
+      "name": "Adafruit EYESPI Breakout Board",
+      "file": "contrib/Adafruit-_208160ac7e6dd0b6a6ea553d4f40b9a8_1_FD.fzp"
+    },
+    {
+      "id": "Adafruit-_2096f5d3e7",
+      "name": "Adafruit bq25185 with 3.3V Output",
+      "file": "contrib/Adafruit-_2096f5d3e722afb83e4ad6abb636482f_1_F2.fzp"
+    },
+    {
+      "id": "Adafruit-_2182648251",
+      "name": "Adafruit USB Type C Power Delivery Dummy - I2C or Switchable - HUSB238 - STEMMA QT",
+      "file": "contrib/Adafruit-_21826482517ac24b21d6a931a0c70033_1_E0.fzp"
+    },
+    {
+      "id": "Adafruit-_21db3b2849",
+      "name": "Adafruit Sunken USB Type C Breakout",
+      "file": "contrib/Adafruit-_21db3b28492182fdbc7d0fedc04e6109_1_4B.fzp"
+    },
+    {
+      "id": "Adafruit-_24274951ca",
+      "name": "Adafruit Wiz5500 Ethernet Co-Processor Breakout Board",
+      "file": "contrib/Adafruit-_24274951ca426707d0ddb2f8a7b0a729_1_43.fzp"
+    },
+    {
+      "id": "Adafruit-_2584f48bf4",
+      "name": "Adafruit LSM6DS3TR-C",
+      "file": "contrib/Adafruit-_2584f48bf4f8fe4c85a17f6ef555d859_1_39.fzp"
+    },
+    {
+      "id": "Adafruit-_265334546d",
+      "name": "Adafruit Pi Stemma QT Breakout",
+      "file": "contrib/Adafruit-_265334546d1b3148459232b576aaa4de_1_15.fzp"
+    },
+    {
+      "id": "Adafruit-_27b538861d",
+      "name": "Adafruit 24LC32 I2C EEPROM Breakout - 32Kbit / 4 KB - Stemma QT",
+      "file": "contrib/Adafruit-_27b538861d63abeb1c99b0d55958a79f_1_DB.fzp"
+    },
+    {
+      "id": "Adafruit-_299cf6509b",
+      "name": "Adafruit Pixel Shifter",
+      "file": "contrib/Adafruit-_299cf6509b878fe2cf233f0ff2ed0e2f_1_5F.fzp"
+    },
+    {
+      "id": "Adafruit-_2c6b9ea3b5",
+      "name": "Adafruit Triple LED Matrix Bonnet",
+      "file": "contrib/Adafruit-_2c6b9ea3b562d51afdd0d80c4014c448_1_86.fzp"
+    },
+    {
+      "id": "Adafruit-_2c6c948fc2",
+      "name": "Adafruit ADS1115 16-Bit ADC",
+      "file": "contrib/Adafruit-_2c6c948fc2eb5773329f8c0b9342d161_1_3A.fzp"
+    },
+    {
+      "id": "adafruit_f69cfc477b5",
+      "name": "0.56\" 7-segment LED Backpack",
+      "file": "contrib/adafruit_f69cfc477b5825ded2469711f0fe6484_4_FB.fzp"
+    },
+    {
+      "id": "adafruit_fb55112ec04",
+      "name": "Touch Screen Breakout",
+      "file": "contrib/adafruit_fb55112ec047de560586c15c97323a60_1_E5.fzp"
+    },
+    {
+      "id": "adafruit_fbae1424623",
+      "name": "12-Channel 16-bit PWM LED Driver - SPI",
+      "file": "contrib/adafruit_fbae1424623bccda2bda2a1f1c58cf05_1_05.fzp"
+    },
+    {
+      "id": "adafruit_fe5949d30e7",
+      "name": "16x8 LED Matrix Backpack",
+      "file": "contrib/adafruit_fe5949d30e7ed962a1afebdbd70e3cbd_3_B7.fzp"
+    },
+    {
+      "id": "adafruit_ffd51df0b54",
+      "name": "12 NeoPixel Ring",
+      "file": "contrib/adafruit_ffd51df0b5410b3e06f7e782c37b6870_1_15.fzp"
+    },
+    {
+      "id": "Adafruit-_30431b9c2f",
+      "name": "Adafruit 3.5in Capacitive Touch TFT FeatherWing",
+      "file": "contrib/Adafruit-_30431b9c2f8a6e2e24597606fe2d8f59_1_51.fzp"
+    },
+    {
+      "id": "Adafruit-_3704b395fa",
+      "name": "Adafruit QSPI DIP Breakout Board",
+      "file": "contrib/Adafruit-_3704b395faf750deb405c11ffc5ca106_1_49.fzp"
+    },
+    {
+      "id": "Adafruit-_3a45c95562",
+      "name": "Adafruit Infrared IR Remote Transceiver",
+      "file": "contrib/Adafruit-_3a45c9556281cde0314d936c77350306_1_4E.fzp"
+    },
+    {
+      "id": "Adafruit-_3c843db1fd",
+      "name": "Adafruit Color Newxie TFT Display",
+      "file": "contrib/Adafruit-_3c843db1fd6a38bf460b65a170d2fce1_1_95.fzp"
+    },
+    {
+      "id": "Adafruit-_46ab47b280",
+      "name": "Adafruit SEN6x Breakout",
+      "file": "contrib/Adafruit-_46ab47b280cdca75301e29c6600d5f8a_1_47.fzp"
+    },
+    {
+      "id": "Adafruit-_4dfd14f82b",
+      "name": "Adafruit Triple-axis Magnetometer - MMC5603 - STEMMA QT / Qwiic",
+      "file": "contrib/Adafruit-_4dfd14f82b6af3cab826504383ee4e41_1_36.fzp"
+    },
+    {
+      "id": "Adafruit-_623e038f5f",
+      "name": "Adafruit TS3USB30 USB 1 to 2 Switch",
+      "file": "contrib/Adafruit-_623e038f5ff7c519951219eadc98ce14_1_AC.fzp"
+    },
+    {
+      "id": "Adafruit-_68446eda2e",
+      "name": "Adafruit VCNL4020 Proximity and Light Sensor",
+      "file": "contrib/Adafruit-_68446eda2e88bb8cc8e3233ead4cd206_1_49.fzp"
+    },
+    {
+      "id": "Adafruit-_6db9ac55ad",
+      "name": "Adafruit HX711 ADC Breakout",
+      "file": "contrib/Adafruit-_6db9ac55adc87a45b014156ca8ef42e0_1_B6.fzp"
+    },
+    {
+      "id": "Adafruit-_791b70cb34",
+      "name": "Adafruit TFT FeatherWing - 3.5 inch 480x320 - V2",
+      "file": "contrib/Adafruit-_791b70cb340e60198fa379aaafc892de_1_35.fzp"
+    },
+    {
+      "id": "Adafruit-_795b5e5cd9",
+      "name": "Adafruit TPS65131 Split Power Supply Boost Converter",
+      "file": "contrib/Adafruit-_795b5e5cd920f33a6c84863d3d7360b5_1_3A.fzp"
+    },
+    {
+      "id": "Adafruit-_7a81dc3861",
+      "name": "Adafruit DVI Breakout",
+      "file": "contrib/Adafruit-_7a81dc38613d184e5b50624e7d3f20ee_1_76.fzp"
+    },
+    {
+      "id": "Adafruit-_7cb1537a9b",
+      "name": "Adafruit LTC4316 I2C Address Translator - Stemma QT / Qwiic",
+      "file": "contrib/Adafruit-_7cb1537a9b3bfce1c5784d2f8adb02ea_1_78.fzp"
+    },
+    {
+      "id": "Adafruit-_7dc9ccc64e",
+      "name": "Adafruit NeoKey BFF",
+      "file": "contrib/Adafruit-_7dc9ccc64efab9148dce710583300463_1_C8.fzp"
+    },
+    {
+      "id": "Adafruit-_7f747447fa",
+      "name": "Adafruit PCA9546 4-Channel STEMMA QT I2C Multiplexer",
+      "file": "contrib/Adafruit-_7f747447faf6580bacd04f6913797d47_1_DF.fzp"
+    },
+    {
+      "id": "Adafruit-_82ef849f42",
+      "name": "Adafruit Qwiic / Stemma QT 5 Port Hub",
+      "file": "contrib/Adafruit-_82ef849f42c1a92d9e18c125052c0695_1_04.fzp"
+    },
+    {
+      "id": "Adafruit-_83631d353b",
+      "name": "Adafruit NAU7802 Breakout Rev C",
+      "file": "contrib/Adafruit-_83631d353bf40441bed3923ba54de296_1_8C.fzp"
+    },
+    {
+      "id": "Adafruit-_88395b20e2",
+      "name": "Adafruit CH334F Mini 4-Port USB Hub Breakout",
+      "file": "contrib/Adafruit-_88395b20e2b00ab8847ffb17fb900a40_1_60.fzp"
+    },
+    {
+      "id": "Adafruit-_8c33f351ab",
+      "name": "Adafruit CP2105 Friend - USB to Dual UART Serial Converters",
+      "file": "contrib/Adafruit-_8c33f351ab99d1baed7f0c1fa15f5b86_1_9B.fzp"
+    },
+    {
+      "id": "Adafruit-_8da72ed6b2",
+      "name": "Adafruit Simple Soil Moisture Sensor",
+      "file": "contrib/Adafruit-_8da72ed6b228da377b9f6f94da8b8070_1_65.fzp"
+    },
+    {
+      "id": "Adafruit-_8dc5c3d264",
+      "name": "Adafruit MicroLipo Charger v2",
+      "file": "contrib/Adafruit-_8dc5c3d2642cf405085d4e6ef9666b33_1_B2.fzp"
+    },
+    {
+      "id": "Adafruit-_8ec7a38182",
+      "name": "Adafruit IS31FL3731 STEMMA QT",
+      "file": "contrib/Adafruit-_8ec7a3818244ca4e7732fa5976aacd58_2_64.fzp"
+    },
+    {
+      "id": "Adafruit-_8f6d2c36a7",
+      "name": "Adafruit OPT4048 XYZ Color Sensor",
+      "file": "contrib/Adafruit-_8f6d2c36a70d3c586a7c9f5b678b1e0e_1_3C.fzp"
+    },
+    {
+      "id": "Adafruit-_9860344a76",
+      "name": "Adafruit QT 5V to 3V Shifter Breakout",
+      "file": "contrib/Adafruit-_9860344a76e4cd277198a911be9fd70a_1_5F.fzp"
+    },
+    {
+      "id": "Adafruit-_98c1e769f1",
+      "name": "Adafruit QT 3V to 5V Level Booster Breakout",
+      "file": "contrib/Adafruit-_98c1e769f16462341d7991abe230e6be_1_93.fzp"
+    },
+    {
+      "id": "Adafruit-_9daf72ace2",
+      "name": "Adafruit DC Power BFF",
+      "file": "contrib/Adafruit-_9daf72ace2b56aff838413acaaaf32e2_1_A2.fzp"
+    },
+    {
+      "id": "Adafruit-_a3e8ffb60f",
+      "name": "Adafruit RS232 Pal",
+      "file": "contrib/Adafruit-_a3e8ffb60fb55067fd58135b6f119958_1_A6.fzp"
+    },
+    {
+      "id": "Adafruit-_a7454345fa",
+      "name": "Adafruit AS5600 Magnetic Angle Sensor",
+      "file": "contrib/Adafruit-_a7454345faccae19896a04aeb0d17df5_1_B6.fzp"
+    },
+    {
+      "id": "Adafruit-_aaf2e5ecd2",
+      "name": "Adafruit CH9328 UART to HID Keyboard Breakout",
+      "file": "contrib/Adafruit-_aaf2e5ecd2bac48c0dc60a705db50080_1_0F.fzp"
+    },
+    {
+      "id": "Adafruit-_ab6b07bd4f",
+      "name": "Adafruit 2.13in eInk Breakout Rev D",
+      "file": "contrib/Adafruit-_ab6b07bd4f92b09f7ceef6e7d1176f23_1_71.fzp"
+    },
+    {
+      "id": "Adafruit-_adae0de6a7",
+      "name": "Adafruit CP2102N Friend",
+      "file": "contrib/Adafruit-_adae0de6a7454081ff06c1c93d5f2b65_1_8E.fzp"
+    },
+    {
+      "id": "Adafruit-_ae275d8819",
+      "name": "Adafruit NeoPixel JST SH Breakout",
+      "file": "contrib/Adafruit-_ae275d881932883b6b303f12888b643b_1_0C.fzp"
+    },
+    {
+      "id": "Adafruit-_aea40e77a3",
+      "name": "Adafruit MOSFET Driver STEMMA Breakout",
+      "file": "contrib/Adafruit-_aea40e77a33212757db2b2d068d1ea4d_1_BC.fzp"
+    },
+    {
+      "id": "Adafruit-_b06e259df6",
+      "name": "Adafruit ADG729 Dual 1-to-4 Analog Switch",
+      "file": "contrib/Adafruit-_b06e259df6ffe6962a99d70772584b32_1_A0.fzp"
+    },
+    {
+      "id": "Adafruit-_b12ec7f7dc",
+      "name": "Adafruit TPS61040 12V Boost Converter",
+      "file": "contrib/Adafruit-_b12ec7f7dc33b47b865b960c500326f9_1_AA.fzp"
+    },
+    {
+      "id": "Adafruit-_b6fa443ffa",
+      "name": "Adafruit PCM510x I2S DAC",
+      "file": "contrib/Adafruit-_b6fa443ffa75fbeec71cf64561069de1_1_EF.fzp"
+    },
+    {
+      "id": "Adafruit-_b7f7d203e2",
+      "name": "Adafruit DS2484 I2C to 1-Wire Breakout",
+      "file": "contrib/Adafruit-_b7f7d203e2556d6341161fe60ab24c1c_1_C5.fzp"
+    },
+    {
+      "id": "Adafruit-_ba220fd8f8",
+      "name": "Adafruit LM73100 Ideal Diode Breakout",
+      "file": "contrib/Adafruit-_ba220fd8f88641fabd0186c79b9c688c_1_B5.fzp"
+    },
+    {
+      "id": "Adafruit-_bba3afbd46",
+      "name": "Adafruit EYESPI Breakout Board with EYESPI Cable",
+      "file": "contrib/Adafruit-_bba3afbd46a404cbc7d696bfe940e4d6_1_5F.fzp"
+    },
+    {
+      "id": "Adafruit-_c008b6f109",
+      "name": "Adafruit DS2482S-800 8 Channel I2C to 1-Wire Bus Adapter",
+      "file": "contrib/Adafruit-_c008b6f109df1215d46545b1c9d34b33_1_84.fzp"
+    },
+    {
+      "id": "Adafruit-_c219d7da3c",
+      "name": "Adafruit Sparkle Motion WLED Friend",
+      "file": "contrib/Adafruit-_c219d7da3c86195867e2c1f02ed1351c_1_43.fzp"
+    },
+    {
+      "id": "Adafruit-_c24f72efa6",
+      "name": "Adafruit ADG728 1-to-8 Analog Matrix Switch",
+      "file": "contrib/Adafruit-_c24f72efa69fa2aafe94f16af8cfb704_1_29.fzp"
+    },
+    {
+      "id": "Adafruit-_c3619f78a5",
+      "name": "Adafruit S-35710 Low-Power Wake Up Timer Breakout",
+      "file": "contrib/Adafruit-_c3619f78a5ab3e30edeb119f1476fc4f_1_70.fzp"
+    },
+    {
+      "id": "Adafruit-_c6656fc0d8",
+      "name": "Adafruit TSMP96000 Code Learning IR Breakout",
+      "file": "contrib/Adafruit-_c6656fc0d84a3b48f3d02af88ec373e6_1_D6.fzp"
+    },
+    {
+      "id": "Adafruit-_c7c0747ed7",
+      "name": "Adafruit 1.28 240x240 Round Display",
+      "file": "contrib/Adafruit-_c7c0747ed757a07550a6b508454f45a8_1_C8.fzp"
+    },
+    {
+      "id": "Adafruit-_caea382ff8",
+      "name": "Adafruit USB Type C Plug Breakout",
+      "file": "contrib/Adafruit-_caea382ff82e4539d514ce5c84bf3e68_1_33.fzp"
+    },
+    {
+      "id": "Adafruit-_d247236d7b",
+      "name": "Adafruit SPI FLASH Breakout",
+      "file": "contrib/Adafruit-_d247236d7b900100b7a6788512286c77_1_56.fzp"
+    },
+    {
+      "id": "Adafruit-_d2b3c10d78",
+      "name": "Adafruit DRV2605L Haptic Motor Controller - STEMMA QT",
+      "file": "contrib/Adafruit-_d2b3c10d781b0335afb2f33e023a49af_1_4D.fzp"
+    },
+    {
+      "id": "Adafruit-_d31e9e0d8d",
+      "name": "Adafruit LPS28 Pressure Sensor",
+      "file": "contrib/Adafruit-_d31e9e0d8d80d516f39addb304c37277_1_22.fzp"
+    },
+    {
+      "id": "Adafruit-_d433d676af",
+      "name": "Adafruit PiCowbell CAN Bus",
+      "file": "contrib/Adafruit-_d433d676afbdec0667ce090a5f7aea33_1_3D.fzp"
+    },
+    {
+      "id": "Adafruit-_d4a0bd61a9",
+      "name": "Adafruit PiCowbell Camera Breakout",
+      "file": "contrib/Adafruit-_d4a0bd61a9860cbdc506cc4c8bf0e785_1_BB.fzp"
+    },
+    {
+      "id": "Adafruit-_d4e88bacdb",
+      "name": "Adafruit CH334F Mini 2-Port USB Hub Breakout",
+      "file": "contrib/Adafruit-_d4e88bacdbb77342d1031ac5ee973016_1_F1.fzp"
+    },
+    {
+      "id": "Adafruit-_d5197f6dd9",
+      "name": "Adafruit AD5693R Breakout Board",
+      "file": "contrib/Adafruit-_d5197f6dd95d48f2cfc5b3be6f76cad5_1_61.fzp"
+    },
+    {
+      "id": "Adafruit-_d7a519d131",
+      "name": "Adafruit STSPIN220 Stepper Motor Driver",
+      "file": "contrib/Adafruit-_d7a519d131758ce506a871f768d29f75_1_6E.fzp"
+    },
+    {
+      "id": "Adafruit-_daa8a98712",
+      "name": "Adafruit 2.4 inch TFT FeatherWing V2",
+      "file": "contrib/Adafruit-_daa8a98712bacf296e406c465515eccc_1_18.fzp"
+    },
+    {
+      "id": "Adafruit-_dc41562669",
+      "name": "Adafruit ADT7410 Temperature Sensor STEMMA QT",
+      "file": "contrib/Adafruit-_dc415626694498ff9ba18f1dc1c21a4e_1_5B.fzp"
+    },
+    {
+      "id": "Adafruit-_dcbb756570",
+      "name": "Adafruit SEN54 or SEN55 Adapter Breakout",
+      "file": "contrib/Adafruit-_dcbb7565705c82174b919c58969ffada_1_9B.fzp"
+    },
+    {
+      "id": "Adafruit-_dd924dad6f",
+      "name": "Adafruit FPC Breakout - Pi 5 DSI - RP2350 HSTX",
+      "file": "contrib/Adafruit-_dd924dad6f835a4b63b6c97ed0be6add_1_E4.fzp"
+    },
+    {
+      "id": "Adafruit-_dec6e07caa",
+      "name": "Adafruit SHT4x Trinkey",
+      "file": "contrib/Adafruit-_dec6e07caa18710dd0e6c1245adac4cf_1_C7.fzp"
+    },
+    {
+      "id": "Adafruit-_df98e3d707",
+      "name": "Adafruit PCA9546 4-Channel I2C Multiplexer",
+      "file": "contrib/Adafruit-_df98e3d707b1f8eb3742797b25e56b76_1_28.fzp"
+    },
+    {
+      "id": "Adafruit-_e04706a218",
+      "name": "Adafruit TFT 2.8in Resistive Touchshield rev E",
+      "file": "contrib/Adafruit-_e04706a218a6dcfae3b395e0c8e05145_1_E6.fzp"
+    },
+    {
+      "id": "Adafruit-_e201a58247",
+      "name": "Adafruit Switchable USB Type A to C Breakout Board",
+      "file": "contrib/Adafruit-_e201a58247c9814000cd53d2c2931835_1_16.fzp"
+    },
+    {
+      "id": "Adafruit-_e23bd4ce2a",
+      "name": "Adafruit High Power Infrared LED Emitter - STEMMA JST PH 2mm",
+      "file": "contrib/Adafruit-_e23bd4ce2a9690d186e7c1f3b638e193_1_96.fzp"
+    },
+    {
+      "id": "Adafruit-_e35262e8d3",
+      "name": "Adafruit ENS160 MOX Gas Sensor - Sciosense CCS811 Upgrade - STEMMA QT / Qwiic",
+      "file": "contrib/Adafruit-_e35262e8d30f9b2a2859ac49f3be69b5_1_81.fzp"
+    },
+    {
+      "id": "Adafruit-_e398de3f18",
+      "name": "Adafruit ADS7830 8-Channel 8-Bit ADC",
+      "file": "contrib/Adafruit-_e398de3f187ea5f1f3aababf5ffa3be0_1_F7.fzp"
+    },
+    {
+      "id": "Adafruit-_eb29ec9f6e",
+      "name": "Adafruit USB Host FeatherWing",
+      "file": "contrib/Adafruit-_eb29ec9f6e13fc464b9195c87b422f8b_1_AE.fzp"
+    },
+    {
+      "id": "Adafruit-_ec7ad5cf04",
+      "name": "Adafruit VCNL4200 Long Distance IR Sensor Breakout - STEMMA QT / Qwiic",
+      "file": "contrib/Adafruit-_ec7ad5cf04ef0b392e3aedfc323c36a4_1_3F.fzp"
+    },
+    {
+      "id": "Adafruit-_ed118f5ad2",
+      "name": "Adafruit MCP3421 18-Bit ADC",
+      "file": "contrib/Adafruit-_ed118f5ad2fa9e6dde4f8531ce97986d_1_6B.fzp"
+    },
+    {
+      "id": "Adafruit-_f02004e68d",
+      "name": "Adafruit Feather RP2040 Adalogger",
+      "file": "contrib/Adafruit-_f02004e68d5947250fc770f9edac7c3c_1_84.fzp"
+    },
+    {
+      "id": "Adafruit-_f3ecc21768",
+      "name": "Adafruit Mini PiTFT - 135x240 Color TFT Add-on for Raspberry Pi",
+      "file": "contrib/Adafruit-_f3ecc21768a5ba4e021c1c8dc9f6739c_1_32.fzp"
+    },
+    {
+      "id": "Adafruit-_f46de9ae1b",
+      "name": "Adafruit OV5640 Camera Breakout",
+      "file": "contrib/Adafruit-_f46de9ae1b2280b6d305671649303d97_1_22.fzp"
+    },
+    {
+      "id": "Adafruit-_f5a59c24b0",
+      "name": "Adafruit ATtinyx16 Breakout",
+      "file": "contrib/Adafruit-_f5a59c24b0cb3b3d92b99dea651644bd_1_FA.fzp"
+    },
+    {
+      "id": "Adafruit-_fab087a1a7",
+      "name": "Adafruit Si5351A Clock Generator with STEMMA QT - 8KHz to 160MHz",
+      "file": "contrib/Adafruit-_fab087a1a758ec43b3c5f7c194d1f187_1_3C.fzp"
+    },
+    {
+      "id": "Adafruit-_fbd558818f",
+      "name": "Adafruit LSM6DS3TR-C + LIS3MDL - Precision 9 DoF IMU - STEMMA QT / Qwiic",
+      "file": "contrib/Adafruit-_fbd558818fc12eaadace7bb71a4f9f39_1_94.fzp"
+    },
+    {
+      "id": "Adafruit-_fe3009c1b3",
+      "name": "Adafruit GPIO Expander Bonnet with STEMMA QT",
+      "file": "contrib/Adafruit-_fe3009c1b3de6e86e2cff013715b7845_1_3F.fzp"
+    },
+    {
+      "id": "Adafruit-_ff481aac37",
+      "name": "Adafruit Chainable DS18B20 Extender Breakout",
+      "file": "contrib/Adafruit-_ff481aac37eb64a1248f4142b20dcf45_2_30.fzp"
+    },
+    {
+      "id": "UV_4a11ec6dc03c210b4",
+      "name": "GUVA-S12SD UV Light Sensor",
+      "file": "contrib/UV_4a11ec6dc03c210b49b146cce5fc634e_4_08.fzp"
+    },
+    {
+      "id": "SparkFun-Connectors-",
+      "name": "Header 1",
+      "file": "core/sparkfun-connectors-m01-offset.fzp"
+    },
+    {
+      "id": "SparkFun-Electromech",
+      "name": "ENCODER-QUADRATURE",
+      "file": "core/sparkfun-electromechanical-encoder-quadrature-.fzp"
+    },
+    {
+      "id": "SparkFun-Electromech",
+      "name": "POT",
+      "file": "core/sparkfun-electromechanical-pot--rv16af-20.fzp"
+    },
+    {
+      "id": "SparkFun-Electromech",
+      "name": "POT",
+      "file": "core/sparkfun-electromechanical-pot-mam.fzp"
+    },
+    {
+      "id": "SparkFun-Electromech",
+      "name": "SLIDER",
+      "file": "core/sparkfun-electromechanical-slider-.fzp"
+    },
+    {
+      "id": "SparkFun-Passives-CA",
+      "name": "Capacitor",
+      "file": "core/sparkfun-passives-cap-kit.fzp"
+    },
+    {
+      "id": "SparkFun-Passives-CA",
+      "name": "Capacitor",
+      "file": "core/sparkfun-passives-cap-pth.fzp"
+    },
+    {
+      "id": "SparkFun-Passives-CA",
+      "name": "Capacitor",
+      "file": "core/sparkfun-passives-cap-pth1.fzp"
+    },
+    {
+      "id": "SparkFun-Passives-CA",
+      "name": "Capacitor",
+      "file": "core/sparkfun-passives-cap-pth2.fzp"
+    },
+    {
+      "id": "SparkFun-Passives-CA",
+      "name": "Capacitor",
+      "file": "core/sparkfun-passives-cap-pth3.fzp"
+    },
+    {
+      "id": "96dbe71554ce3f1d1ef4",
+      "name": "2.1mm DC Barrel Jack",
+      "file": "contrib/2.1mm_DC_Barrel_Jack__0d81611f192da410c39c2b4301ccb3cb_15.fzp"
+    },
+    {
+      "id": "87dcb0bbf2b729b09994",
+      "name": "3xAAA Switchable Battery Pack w/Bare Wire",
+      "file": "contrib/3xAAA_Switchable_Battery_Pack_w_Bare_Wire_Connectors__d238f586aa178a4fdedc3c4b9fd923fe_CB.fzp"
+    },
+    {
+      "id": "ae7b264ce49d3e0e8a04",
+      "name": "4xAA Switchable Battery Pack w/JST connector",
+      "file": "contrib/4xAA_Switchable_Battery_Pack_w_JST_connector__74f0f194e535f309bdb7f7b45398bd99_A4.fzp"
+    },
+    {
+      "id": "8a096443fe991cb26dee",
+      "name": "7-Segment Panel Celsius Thermometer",
+      "file": "contrib/7_Segment_Panel_Celsius_Thermometer___f1fa055e70b3a0bca76cadde10b9863a_C9.fzp"
+    },
+    {
+      "id": "d5314926190e7f38121c",
+      "name": "Arcade Button (blue)",
+      "file": "contrib/Arcade_Button__blue___0c30cbbdde0863c5df34b75e4acddb07_20.fzp"
+    },
+    {
+      "id": "26261b720ada961cb156",
+      "name": "Arcade Button (pink)",
+      "file": "contrib/Arcade_Button__pink___6eef0f7f9c57e71e47b697a8b9021d71_9D.fzp"
+    },
+    {
+      "id": "7c302c13f06bcdaf3a59",
+      "name": "Arcade Button (red)",
+      "file": "contrib/Arcade_Button__red___c12cc3bca053e12377a7a3c856ef34e4_24.fzp"
+    },
+    {
+      "id": "e23f64e3f24020ebd77f",
+      "name": "Arcade Button (white)",
+      "file": "contrib/Arcade_Button__white___56f11dd8030025047c5ba1044fac4aa2_37.fzp"
+    },
+    {
+      "id": "fc3431126180c824f258",
+      "name": "Arcade Button (yellow)",
+      "file": "contrib/Arcade_Button__yellow___afee1ba07e56f9a78a19f30fa6b24e7f_B2.fzp"
+    },
+    {
+      "id": "429554780853871ee7a5",
+      "name": "LiPoly Battery (1300mAh)",
+      "file": "contrib/LiPoly_Battery__1300mAh___bc55d3710a708443197b3fc3d08dd188_CD.fzp"
+    },
+    {
+      "id": "SparkFun-AnalogIC-LM",
+      "name": "LM358",
+      "file": "core/sparkfun-analogic-lm358-.fzp"
+    },
+    {
+      "id": "SparkFun-AnalogIC-LM",
+      "name": "LM386",
+      "file": "core/sparkfun-analogic-lm386-.fzp"
+    },
+    {
+      "id": "SparkFun-AnalogIC-NE",
+      "name": "General purpose bipolar Timer",
+      "file": "core/sparkfun-analogic-ne555-p.fzp"
+    },
+    {
+      "id": "SparkFun-AnalogIC-OP",
+      "name": "Dual Op-Amp",
+      "file": "core/sparkfun-analogic-opamp-dual-.fzp"
+    },
+    {
+      "id": "SparkFun-DigitalIC-A",
+      "name": "ATTINY13",
+      "file": "core/sparkfun-digitalic-attiny13-dip.fzp"
+    },
+    {
+      "id": "SparkFun-DigitalIC-A",
+      "name": "ATTINY45",
+      "file": "core/sparkfun-digitalic-attiny45-dip8.fzp"
+    },
+    {
+      "id": "SparkFun-DigitalIC-A",
+      "name": "MICROCONTROLLER",
+      "file": "core/sparkfun-digitalic-avr-mega8-p-kit.fzp"
+    },
+    {
+      "id": "SparkFun-DigitalIC-A",
+      "name": "MICROCONTROLLER",
+      "file": "core/sparkfun-digitalic-avr-mega8-p-pth.fzp"
+    },
+    {
+      "id": "SparkFun-DigitalIC-A",
+      "name": "MICROCONTROLLER",
+      "file": "core/sparkfun-digitalic-avr-mega8-p-sim.fzp"
+    },
+    {
+      "id": "SparkFun-DigitalIC-A",
+      "name": "MICROCONTROLLER",
+      "file": "core/sparkfun-digitalic-avr-mega8-p-zif_socket.fzp"
+    },
+    {
+      "id": "SparkFun-DigitalIC-H",
+      "name": "HEF4543",
+      "file": "core/sparkfun-digitalic-hef4543-pth.fzp"
+    },
+    {
+      "id": "SparkFun-DigitalIC-I",
+      "name": "ICL3232",
+      "file": "core/sparkfun-digitalic-icl3232-.fzp"
+    },
+    {
+      "id": "SparkFun-DigitalIC-M",
+      "name": "M74HC238",
+      "file": "core/sparkfun-digitalic-m74hc238-.fzp"
+    },
+    {
+      "id": "SparkFun-DigitalIC-M",
+      "name": "RS232 Transceiver",
+      "file": "core/sparkfun-digitalic-max232-pth.fzp"
+    },
+    {
+      "id": "SparkFun-DigitalIC-M",
+      "name": "MAX485",
+      "file": "core/sparkfun-digitalic-max485-dil.fzp"
+    },
+    {
+      "id": "SparkFun-DigitalIC-M",
+      "name": "MAX7219",
+      "file": "core/sparkfun-digitalic-max7219-dip.fzp"
+    },
+    {
+      "id": "SparkFun-DigitalIC-M",
+      "name": "MBED_NXP_LPC1768",
+      "file": "core/sparkfun-digitalic-mbed_nxp_lpc1768-.fzp"
+    },
+    {
+      "id": "SparkFun-DigitalIC-P",
+      "name": "PIC16F88-DIP",
+      "file": "core/sparkfun-digitalic-pic16f88-dip-.fzp"
+    },
+    {
+      "id": "SparkFun-DigitalIC-P",
+      "name": "PIC18F2550",
+      "file": "core/sparkfun-digitalic-pic18f2550-.fzp"
+    },
+    {
+      "id": "SparkFun-DigitalIC-P",
+      "name": "PIC24HJ32GP202",
+      "file": "core/sparkfun-digitalic-pic24hj32gp202-dip.fzp"
+    },
+    {
+      "id": "SparkFun-DigitalIC-S",
+      "name": "SPEAKJET",
+      "file": "core/sparkfun-digitalic-speakjet-dip.fzp"
+    },
+    {
+      "id": "SparkFun-DigitalIC-T",
+      "name": "Packages:",
+      "file": "core/sparkfun-digitalic-tlc5940--nt.fzp"
+    },
+    {
+      "id": "SparkFun-DigitalIC-U",
+      "name": "UM-FPU_V3_1",
+      "file": "core/sparkfun-digitalic-um-fpu_v3_1-dil.fzp"
+    },
+    {
+      "id": "SparkFun-DigitalIC-X",
+      "name": "XR2206",
+      "file": "core/sparkfun-digitalic-xr2206-.fzp"
+    },
+    {
+      "id": "SparkFun-DiscreteSem",
+      "name": "MOC3031-M",
+      "file": "core/sparkfun-discretesemi-moc3031-m-.fzp"
+    },
+    {
+      "id": "SparkFun-PowerIC-ULN",
+      "name": "Darlington Driver",
+      "file": "core/sparkfun-poweric-uln2803-dip.fzp"
+    },
+    {
+      "id": "Battery_Earth_1",
+      "name": "Battery_Earth",
+      "file": "Fritzing_Part_Catalogue-main/assets/parts-files/Battery_Earth.fzpz"
+    },
+    {
+      "id": "Battery_switch__1",
+      "name": "Battery_Switch",
+      "file": "Fritzing_Part_Catalogue-main/assets/parts-files/Battery_Switch.fzpz"
+    },
+    {
+      "id": "Car_Relay_1",
+      "name": "CAR RELAY",
+      "file": "Fritzing_Part_Catalogue-main/assets/parts-files/Car Relay.fzpz"
+    },
+    {
+      "id": "Car_Battery_1",
+      "name": "12 battery",
+      "file": "Fritzing_Part_Catalogue-main/assets/parts-files/Car_Battery.fzpz"
+    },
+    {
+      "id": "Car_Fuse_1",
+      "name": "Car_Fuse",
+      "file": "Fritzing_Part_Catalogue-main/assets/parts-files/Car_Fuse.fzpz"
+    },
+    {
+      "id": "ITC3780_Module_1",
+      "name": "ITC3780_Module",
+      "file": "Fritzing_Part_Catalogue-main/assets/parts-files/ITC3780_Module_1.fzpz"
+    },
+    {
+      "id": "JST-XH-4A-F_1",
+      "name": "JST-XH-4A-F",
+      "file": "Fritzing_Part_Catalogue-main/assets/parts-files/JST-XH-4A-F.fzpz"
+    },
+    {
+      "id": "JST-XH-4A-M_1",
+      "name": "JST-XH-4A-M",
+      "file": "Fritzing_Part_Catalogue-main/assets/parts-files/JST-XH-4A-M.fzpz"
+    },
+    {
+      "id": "KSD301_Thermal_Switc",
+      "name": "KSD301_Thermal_Switch",
+      "file": "Fritzing_Part_Catalogue-main/assets/parts-files/KSD301_Thermal_Switch.fzpz"
+    },
+    {
+      "id": "MT6701_Module_1",
+      "name": "MT6701",
+      "file": "Fritzing_Part_Catalogue-main/assets/parts-files/MT6701_Module.fzpz"
+    },
+    {
+      "id": "Shunt_Resistor_1",
+      "name": "Shunt_Resistor",
+      "file": "Fritzing_Part_Catalogue-main/assets/parts-files/Shunt_Resistor_0.01_Ohms.fzpz"
+    },
+    {
+      "id": "Speed_Switch_1",
+      "name": "Speed_Switch",
+      "file": "Fritzing_Part_Catalogue-main/assets/parts-files/Speed_Switch.fzpz"
+    },
+    {
+      "id": "Split_Charge_Relay__",
+      "name": "Battery_Switch",
+      "file": "Fritzing_Part_Catalogue-main/assets/parts-files/Split_Charge_Relay.fzpz"
+    },
+    {
+      "id": "VL53L1X_Module_1",
+      "name": "VL53L1X",
+      "file": "Fritzing_Part_Catalogue-main/assets/parts-files/VL53L1X_Module_1.fzpz"
+    },
+    {
+      "id": "SparkFun_CAN-Bus_Shi",
+      "name": "CAN-Bus Shield",
+      "file": "Fritzing_Parts-main/products/10039_sfe_can_bus_shield.fzpz"
+    },
+    {
+      "id": "14997_sfe_lte_cat_m1",
+      "name": "SparkFun LTE Cat M1 Shield Sara R4",
+      "file": "Fritzing_Parts-main/SparkFun Plus.fzbz/part.14997_sfe_lte_cat_m1_shield_sara_r4_eb4b0a6a9cca61b466d8e62f80132864_1.fzp"
+    },
+    {
+      "id": "15442_SparkFun_RedBo",
+      "name": "SparkFun RedBoard Artemis ATP",
+      "file": "Fritzing_Parts-main/SparkFun Plus.fzbz/part.15442_SparkFun_RedBoard_Artemis_ATP_f2528508d4bc00103f9b33dc8cbdc2b7_1.fzp"
+    },
+    {
+      "id": "15443_sfe_redboard_a",
+      "name": "RedBoard Artemis Nano",
+      "file": "Fritzing_Parts-main/SparkFun Plus.fzbz/part.15443_sfe_redboard_artemis_nano_fbf1ca8cca159e1c438a901081bc6f08_3.fzp"
+    },
+    {
+      "id": "15444_SparkFun_RedBo",
+      "name": "SparkFun RedBoard Artemis",
+      "file": "Fritzing_Parts-main/SparkFun Plus.fzbz/part.15444_SparkFun_RedBoard_Artemis_53f908f56f888eda7e890f176515d6fc_1.fzp"
+    },
+    {
+      "id": "TMP102_0236d405bab45",
+      "name": "Digital Temperature Sensor Breakout - TMP102",
+      "file": "Fritzing_Parts-main/SparkFun Plus.fzbz/part.TMP102_0236d405bab45be0dce2a8198d00689a_1.fzp"
+    },
+    {
+      "id": "prefix0000_f9797888a",
+      "name": "SparkFun LiPo Charger Booster-5V1A",
+      "file": "Fritzing_Parts-main/SparkFun Plus.fzbz/part.prefix0000_f9797888ab9b62a5d86429d73a023d66_2.fzp"
+    },
+    {
+      "id": "sparkfun-samd21-mini",
+      "name": "sparkfun-samd21-mini-breakout",
+      "file": "Fritzing_Parts-main/SparkFun Plus.fzbz/part.sparkfun-samd21-mini-breakout.fzp"
+    },
+    {
+      "id": "arch_pro_v1",
+      "name": "Arch Pro V1.0",
+      "file": "fritzing_parts-master/seeed_fritzing_parts.fzbz/part.arch_pro_v1.fzp"
+    },
+    {
+      "id": "arch_v1.1",
+      "name": "Arch V1.1",
+      "file": "fritzing_parts-master/seeed_fritzing_parts.fzbz/part.arch_v1.1.fzp"
+    },
+    {
+      "id": "grove_chainable_rgb_",
+      "name": "Grove Chainable RGB LED",
+      "file": "fritzing_parts-master/seeed_fritzing_parts.fzbz/part.grove_chainable_rgb_led_274e57ac0b7cbfe5c9225af54fbb68b5_15.fzp"
+    },
+    {
+      "id": "grove_potentiometer_",
+      "name": "Grove Rotary Angle Sensor",
+      "file": "fritzing_parts-master/seeed_fritzing_parts.fzbz/part.grove_potentiometer_c62032f7ee35ddfe7b9a0e6976db948f_3.fzp"
+    },
+    {
+      "id": "seeeduino_v3",
+      "name": "Seeeduino V3.0",
+      "file": "fritzing_parts-master/seeed_fritzing_parts.fzbz/part.seeeduino_v3.fzp"
+    },
+    {
+      "id": "tiny_ble_25bbf3726c1",
+      "name": "SEEED Tiny BLE",
+      "file": "fritzing_parts-master/seeed_fritzing_parts.fzbz/part.tiny_ble_25bbf3726c16cf5e50695e3048eac21f_1.fzp"
+    },
+    {
+      "id": "adafruit_3245edf4a11",
+      "name": "DotStar Strip -- White (60/m)",
+      "file": "Fritzing-Library-177b43989c4e827ac2f1cb4581ed4ea3efc07ac6/AdaFruit.fzbz/part.adafruit_3245edf4a1189534586d42708e7b6d33_1.fzp"
+    },
+    {
+      "id": "adafruit_4c5ec83d932",
+      "name": "DotStar Strip -- Black (60/m)",
+      "file": "Fritzing-Library-177b43989c4e827ac2f1cb4581ed4ea3efc07ac6/AdaFruit.fzbz/part.adafruit_4c5ec83d93285fe31834a14eb6fc3930_1.fzp"
+    },
+    {
+      "id": "adafruit_09283c26129",
+      "name": "Lithium Ion Battery Pack 3.7V 6600mAh",
+      "file": "Fritzing-Library-177b43989c4e827ac2f1cb4581ed4ea3efc07ac6/Adafruit Batteries.fzbz/part.adafruit_09283c2612963e0eb1be99ddb886cbb7_4.fzp"
+    },
+    {
+      "id": "adafruit_3c690712a61",
+      "name": "Lithium Ion Polymer Battery 3.7v 1200mAh",
+      "file": "Fritzing-Library-177b43989c4e827ac2f1cb4581ed4ea3efc07ac6/Adafruit Batteries.fzbz/part.adafruit_3c690712a61964ce15564fa095f31177_4.fzp"
+    },
+    {
+      "id": "adafruit_5428d3df520",
+      "name": "Lithium Ion Polymer Battery 3.7v 2500mAh",
+      "file": "Fritzing-Library-177b43989c4e827ac2f1cb4581ed4ea3efc07ac6/Adafruit Batteries.fzbz/part.adafruit_5428d3df520ffe116f4c840cc6527430_4.fzp"
+    },
+    {
+      "id": "adafruit_6ad2e227ba1",
+      "name": "Lithium Ion Cylindrical Battery 3.7v 2200mAh",
+      "file": "Fritzing-Library-177b43989c4e827ac2f1cb4581ed4ea3efc07ac6/Adafruit Batteries.fzbz/part.adafruit_6ad2e227ba1623bbcd120b924e6f56a3_6.fzp"
+    },
+    {
+      "id": "adafruit_9941dcffc7d",
+      "name": "Lithium Ion Polymer Battery 3.7v 350mAh",
+      "file": "Fritzing-Library-177b43989c4e827ac2f1cb4581ed4ea3efc07ac6/Adafruit Batteries.fzbz/part.adafruit_9941dcffc7dc876d4d94af6d90d00e5d_1.fzp"
+    },
+    {
+      "id": "adafruit_9e231999573",
+      "name": "Lithium Ion Polymer Battery 3.7v 2000mAh",
+      "file": "Fritzing-Library-177b43989c4e827ac2f1cb4581ed4ea3efc07ac6/Adafruit Batteries.fzbz/part.adafruit_9e2319995736c0d3fac9afe467a14306_4.fzp"
+    },
+    {
+      "id": "adafruit_9f330ae1329",
+      "name": "Lithium Ion Polymer Battery 3.7v 100mAh",
+      "file": "Fritzing-Library-177b43989c4e827ac2f1cb4581ed4ea3efc07ac6/Adafruit Batteries.fzbz/part.adafruit_9f330ae1329f388f881a4190f18ee6b2_1.fzp"
+    },
+    {
+      "id": "adafruit_cb384e1c6b2",
+      "name": "Lithium Ion Polymer Battery 3.7v 150mAh",
+      "file": "Fritzing-Library-177b43989c4e827ac2f1cb4581ed4ea3efc07ac6/Adafruit Batteries.fzbz/part.adafruit_cb384e1c6b261660335a47c107b6094d_1.fzp"
+    },
+    {
+      "id": "adafruit_e2678fc2111",
+      "name": "Lithium Ion Battery Pack 3.7V 4400mAh",
+      "file": "Fritzing-Library-177b43989c4e827ac2f1cb4581ed4ea3efc07ac6/Adafruit Batteries.fzbz/part.adafruit_e2678fc2111242b0f08aed88410fda25_4.fzp"
+    },
+    {
+      "id": "adafruit_ebb16d8ee99",
+      "name": "Lithium Ion Polymer Battery 3.7v 500mAh",
+      "file": "Fritzing-Library-177b43989c4e827ac2f1cb4581ed4ea3efc07ac6/Adafruit Batteries.fzbz/part.adafruit_ebb16d8ee99edfe84d904adfa5bc42e8_1.fzp"
+    }
+  ],
+  "exceptions": [
+    {
+      "id": "adafruit_46c6640fdef",
+      "name": "Adafruit DS2413 1-Wire Two GPIO Controller Breakout",
+      "source": "core.zip",
+      "error": "Missing breadboard source",
+      "stage": "candidate-source-parse"
+    },
+    {
+      "id": "adafruit_48c59e191bb",
+      "name": "14-segment LED Alphanumeric Backpack",
+      "source": "core.zip",
+      "error": "Missing breadboard source",
+      "stage": "candidate-source-parse"
+    },
+    {
+      "id": "adafruit_48c700f614c",
+      "name": "L3GD20H Triple-Axis Gyro Breakout Board",
+      "source": "core.zip",
+      "error": "Missing breadboard source",
+      "stage": "candidate-source-parse"
+    },
+    {
+      "id": "adafruit_49fc4d85260",
+      "name": "10-DOF IMU L3GD20H + LSM303 + BMP180",
+      "source": "core.zip",
+      "error": "Missing breadboard source",
+      "stage": "candidate-source-parse"
+    },
+    {
+      "id": "adafruit_4a79120e4f8",
+      "name": "Adafruit MAX9814 Electret Microphone Amplifier",
+      "source": "core.zip",
+      "error": "Missing breadboard source",
+      "stage": "candidate-source-parse"
+    },
+    {
+      "id": "adafruit_4b102cee636",
+      "name": "Adafruit Audio FX Mini Sound Board",
+      "source": "core.zip",
+      "error": "Missing breadboard source",
+      "stage": "candidate-source-parse"
+    },
+    {
+      "id": "Adafruit_4e95c19bd8e",
+      "name": "Adafruit NeoKey CHOC Breakout",
+      "source": "core.zip",
+      "error": "Missing breadboard source",
+      "stage": "candidate-source-parse"
+    },
+    {
+      "id": "adafruit_4ebb890bd67",
+      "name": "Adafruit PiRTC PCF8523",
+      "source": "core.zip",
+      "error": "Missing breadboard source",
+      "stage": "candidate-source-parse"
+    },
+    {
+      "id": "adafruit_517427713e1",
+      "name": "24-Channel 12-bit PWM LED Driver - SPI",
+      "source": "core.zip",
+      "error": "Missing breadboard source",
+      "stage": "candidate-source-parse"
+    },
+    {
+      "id": "adafruit_52fbbd93fa9",
+      "name": "Adafruit ADXL335",
+      "source": "core.zip",
+      "error": "Missing breadboard source",
+      "stage": "candidate-source-parse"
+    },
+    {
+      "id": "adafruit_53c75a42fec",
+      "name": "Adafruit LM4040 Voltage Reference",
+      "source": "core.zip",
+      "error": "Missing breadboard source",
+      "stage": "candidate-source-parse"
+    },
+    {
+      "id": "adafruit_541a923e3b2",
+      "name": "Adafruit 2.0 inch 240x320 IPS TFT",
+      "source": "core.zip",
+      "error": "Missing breadboard source",
+      "stage": "candidate-source-parse"
+    },
+    {
+      "id": "adafruit_5513c9ca8e2",
+      "name": "Adafruit HUZZAH ESP8266",
+      "source": "core.zip",
+      "error": "Missing breadboard source",
+      "stage": "candidate-source-parse"
+    },
+    {
+      "id": "adafruit_5b853729847",
+      "name": "Quarter 60 NeoPixel Ring",
+      "source": "core.zip",
+      "error": "Missing breadboard source",
+      "stage": "candidate-source-parse"
+    },
+    {
+      "id": "adafruit_5ee35b060de",
+      "name": "16x8 LED Matrix Backpack",
+      "source": "core.zip",
+      "error": "Missing breadboard source",
+      "stage": "candidate-source-parse"
+    },
+    {
+      "id": "adafruit_60542663bce",
+      "name": "OLED Monochrome 128x32 I2C",
+      "source": "core.zip",
+      "error": "Missing breadboard source",
+      "stage": "candidate-source-parse"
+    },
+    {
+      "id": "adafruit_6145501b43f",
+      "name": "Adafruit Bluefruit LE SPI Friend",
+      "source": "core.zip",
+      "error": "Missing breadboard source",
+      "stage": "candidate-source-parse"
+    },
+    {
+      "id": "adafruit_634c898de88",
+      "name": "2.13in Tri-Color eInk Display",
+      "source": "core.zip",
+      "error": "Missing breadboard source",
+      "stage": "candidate-source-parse"
+    },
+    {
+      "id": "adafruit_64428f4fc9f",
+      "name": "Adafruit ADXL326",
+      "source": "core.zip",
+      "error": "Missing breadboard source",
+      "stage": "candidate-source-parse"
+    },
+    {
+      "id": "adafruit_6530a5d9a89",
+      "name": "NeoPixel Stick",
+      "source": "core.zip",
+      "error": "Missing breadboard source",
+      "stage": "candidate-source-parse"
+    },
+    {
+      "id": "adafruit_6609f8449e2",
+      "name": "Adafruit TB6612 DC and Stepper Motor Driver",
+      "source": "core.zip",
+      "error": "Missing breadboard source",
+      "stage": "candidate-source-parse"
+    },
+    {
+      "id": "adafruit_674edc4e1c0",
+      "name": "Adafruit LM3671 Buck Converter",
+      "source": "core.zip",
+      "error": "Missing breadboard source",
+      "stage": "candidate-source-parse"
+    },
+    {
+      "id": "adafruit_67b30a95777",
+      "name": "Adafruit eInk Breakout Friend",
+      "source": "core.zip",
+      "error": "Missing breadboard source",
+      "stage": "candidate-source-parse"
+    },
+    {
+      "id": "adafruit_6863052f060",
+      "name": "Adafruit Slide Trinkey",
+      "source": "core.zip",
+      "error": "Missing breadboard source",
+      "stage": "candidate-source-parse"
+    },
+    {
+      "id": "adafruit_68eda7281cc",
+      "name": "Adafruit MAX98306 Stereo 3.7W Class D Audio Amplifier",
+      "source": "core.zip",
+      "error": "Missing breadboard source",
+      "stage": "candidate-source-parse"
+    },
+    {
+      "id": "adafruit_6e3f65227ae",
+      "name": "0.56\" 7-segment LED Backpack",
+      "source": "core.zip",
+      "error": "Missing breadboard source",
+      "stage": "candidate-source-parse"
+    },
+    {
+      "id": "adafruit_6ff1044d9ef",
+      "name": "Trellis Monochrome Driver PCB for 4x4 Keypad and 3mm LEDs",
+      "source": "core.zip",
+      "error": "Missing breadboard source",
+      "stage": "candidate-source-parse"
+    },
+    {
+      "id": "adafruit_7111b699a21",
+      "name": "14-segment LED Alphanumeric Backpack",
+      "source": "core.zip",
+      "error": "Missing breadboard source",
+      "stage": "candidate-source-parse"
+    },
+    {
+      "id": "adafruit_736093255da",
+      "name": "14-segment LED Alphanumeric Backpack",
+      "source": "core.zip",
+      "error": "Missing breadboard source",
+      "stage": "candidate-source-parse"
+    },
+    {
+      "id": "adafruit_79e03929cd6",
+      "name": "Adafruit TCS34725 RGB Color Sensor",
+      "source": "core.zip",
+      "error": "Missing breadboard source",
+      "stage": "candidate-source-parse"
+    },
+    {
+      "id": "adafruit_7bed4411165",
+      "name": "OLED Monochrome 128x64 0.96 inch",
+      "source": "core.zip",
+      "error": "Missing breadboard source",
+      "stage": "candidate-source-parse"
+    },
+    {
+      "id": "adafruit_7c223aa5ccd",
+      "name": "FadeCandy USB NeoPixel Driver",
+      "source": "core.zip",
+      "error": "Missing breadboard source",
+      "stage": "candidate-source-parse"
+    },
+    {
+      "id": "adafruit_7d08c4e2b59",
+      "name": "Adafruit VEML6075 UV Sensor Breakout",
+      "source": "core.zip",
+      "error": "Missing breadboard source",
+      "stage": "candidate-source-parse"
+    },
+    {
+      "id": "adafruit_7f2066ccf49",
+      "name": "Mini 8x8 LED Matrix Backpack",
+      "source": "core.zip",
+      "error": "Missing breadboard source",
+      "stage": "candidate-source-parse"
+    },
+    {
+      "id": "adafruit_8106318beff",
+      "name": "Adafruit ItsyBitsy RP2040",
+      "source": "core.zip",
+      "error": "Missing breadboard source",
+      "stage": "candidate-source-parse"
+    },
+    {
+      "id": "adafruit_8502109fd65",
+      "name": "Adafruit EYESPI Pi Beret",
+      "source": "core.zip",
+      "error": "Missing breadboard source",
+      "stage": "candidate-source-parse"
+    },
+    {
+      "id": "adafruit_85a8ed1e6f2",
+      "name": "Adafruit ADXL377",
+      "source": "core.zip",
+      "error": "Missing breadboard source",
+      "stage": "candidate-source-parse"
+    },
+    {
+      "id": "adafruit_85cecdd9791",
+      "name": "Adafruit PCA9685 PWM/Servo Breakout",
+      "source": "core.zip",
+      "error": "Missing breadboard source",
+      "stage": "candidate-source-parse"
+    },
+    {
+      "id": "adafruit_85dfab4ca8a",
+      "name": "14-segment LED Alphanumeric Backpack",
+      "source": "core.zip",
+      "error": "Missing breadboard source",
+      "stage": "candidate-source-parse"
+    },
+    {
+      "id": "adafruit_8842142a0bb",
+      "name": "16x8 LED Matrix Backpack",
+      "source": "core.zip",
+      "error": "Missing breadboard source",
+      "stage": "candidate-source-parse"
+    },
+    {
+      "id": "adafruit_8a92c281f47",
+      "name": "1.2 Inch 8x8 LED Matrix Backpack",
+      "source": "core.zip",
+      "error": "Missing breadboard source",
+      "stage": "candidate-source-parse"
+    },
+    {
+      "id": "adafruit_8b114e360a6",
+      "name": "Adafruit UDA1334 I2S DAC",
+      "source": "core.zip",
+      "error": "Missing breadboard source",
+      "stage": "candidate-source-parse"
+    },
+    {
+      "id": "adafruit_8cd77659222",
+      "name": "NeoPixel Jewel",
+      "source": "core.zip",
+      "error": "Missing breadboard source",
+      "stage": "candidate-source-parse"
+    },
+    {
+      "id": "adafruit_8e080b44fc3",
+      "name": "Adafruit Arcade Bonnet",
+      "source": "core.zip",
+      "error": "Missing breadboard source",
+      "stage": "candidate-source-parse"
+    },
+    {
+      "id": "adafruit_8e176f3d2d2",
+      "name": "Adafruit AR1100 Breakout",
+      "source": "core.zip",
+      "error": "Missing breadboard source",
+      "stage": "candidate-source-parse"
+    },
+    {
+      "id": "adafruit_8e7170eb9d4",
+      "name": "0.56\" 7-segment LED Backpack",
+      "source": "core.zip",
+      "error": "Missing breadboard source",
+      "stage": "candidate-source-parse"
+    },
+    {
+      "id": "adafruit_8f381f5b313",
+      "name": "Mini 8x8 LED Matrix Backpack",
+      "source": "core.zip",
+      "error": "Missing breadboard source",
+      "stage": "candidate-source-parse"
+    },
+    {
+      "id": "adafruit_92ff2bccd2c",
+      "name": "Adafruit Pixie",
+      "source": "core.zip",
+      "error": "Missing breadboard source",
+      "stage": "candidate-source-parse"
+    },
+    {
+      "id": "adafruit_9453beb626c",
+      "name": "Adafruit WINC1500 (uFL Antenna) Breakout",
+      "source": "core.zip",
+      "error": "Missing breadboard source",
+      "stage": "candidate-source-parse"
+    },
+    {
+      "id": "adafruit_94fae75b7bb",
+      "name": "1.2 Inch 8x8 LED Matrix Backpack",
+      "source": "core.zip",
+      "error": "Missing breadboard source",
+      "stage": "candidate-source-parse"
+    },
+    {
+      "id": "adafruit_9628eb8477c",
+      "name": "Adafruit 1.3in 240x240 IPS TFT",
+      "source": "core.zip",
+      "error": "Missing breadboard source",
+      "stage": "candidate-source-parse"
+    },
+    {
+      "id": "adafruit_965234d43ad",
+      "name": "Adafruit RFM9x LoRa Radio",
+      "source": "core.zip",
+      "error": "Missing breadboard source",
+      "stage": "candidate-source-parse"
+    },
+    {
+      "id": "adafruit_966d8385ae3",
+      "name": "Adafruit 2.7in Tri-Color eInk Display",
+      "source": "core.zip",
+      "error": "Missing breadboard source",
+      "stage": "candidate-source-parse"
+    },
+    {
+      "id": "adafruit_99e366b95e2",
+      "name": "Adafruit RGB LCD Pi Plate",
+      "source": "core.zip",
+      "error": "Missing breadboard source",
+      "stage": "candidate-source-parse"
+    },
+    {
+      "id": "adafruit_9ad7aedd1d7",
+      "name": "1.2 Inch 8x8 LED Matrix Backpack",
+      "source": "core.zip",
+      "error": "Missing breadboard source",
+      "stage": "candidate-source-parse"
+    },
+    {
+      "id": "adafruit_9bb1adb6049",
+      "name": "Adafruit WINC1500 (PCB Antenna) Breakout",
+      "source": "core.zip",
+      "error": "Missing breadboard source",
+      "stage": "candidate-source-parse"
+    },
+    {
+      "id": "adafruit_9bd9d55435a",
+      "name": "OLED Color 0.96 inch 96x64 w microSD",
+      "source": "core.zip",
+      "error": "Missing breadboard source",
+      "stage": "candidate-source-parse"
+    },
+    {
+      "id": "adafruit_9be8201374b",
+      "name": "Adafruit Si5351A Clock Generator",
+      "source": "core.zip",
+      "error": "Missing breadboard source",
+      "stage": "candidate-source-parse"
+    },
+    {
+      "id": "adafruit_9c24dc4c13b",
+      "name": "TFT 2.8 inch 320x240 Touch w microSD",
+      "source": "core.zip",
+      "error": "Missing breadboard source",
+      "stage": "candidate-source-parse"
+    },
+    {
+      "id": "adafruit_9e036c16aa4",
+      "name": "USB Mini-B Breakout",
+      "source": "core.zip",
+      "error": "Missing breadboard source",
+      "stage": "candidate-source-parse"
+    },
+    {
+      "id": "adafruit_a574a58bd64",
+      "name": "Mini 8x8 LED Matrix Backpack",
+      "source": "core.zip",
+      "error": "Missing breadboard source",
+      "stage": "candidate-source-parse"
+    },
+    {
+      "id": "adafruit_a5c52504515",
+      "name": "Mini 8x8 LED Matrix Backpack",
+      "source": "core.zip",
+      "error": "Missing breadboard source",
+      "stage": "candidate-source-parse"
+    },
+    {
+      "id": "adafruit_a76223a01ec",
+      "name": "LED Charlieplexed Matrix - 9x16",
+      "source": "core.zip",
+      "error": "Missing breadboard source",
+      "stage": "candidate-source-parse"
+    },
+    {
+      "id": "adafruit_aa7279c0137",
+      "name": "SHARP Memory Display 1.3 inch 96x96",
+      "source": "core.zip",
+      "error": "Missing breadboard source",
+      "stage": "candidate-source-parse"
+    },
+    {
+      "id": "adafruit_ad0bd3821a1",
+      "name": "1.2 Inch 8x8 LED Matrix Backpack",
+      "source": "core.zip",
+      "error": "Missing breadboard source",
+      "stage": "candidate-source-parse"
+    },
+    {
+      "id": "adafruit_b18d2071a36",
+      "name": "Adafruit AMG8833 IR Camera FeatherWing",
+      "source": "core.zip",
+      "error": "Missing breadboard source",
+      "stage": "candidate-source-parse"
+    },
+    {
+      "id": "adafruit_b46736c7029",
+      "name": "Adafruit USB Type C Breakout",
+      "source": "core.zip",
+      "error": "Missing breadboard source",
+      "stage": "candidate-source-parse"
+    },
+    {
+      "id": "adafruit_b4c060a3cb5",
+      "name": "16x8 LED Matrix Backpack",
+      "source": "core.zip",
+      "error": "Missing breadboard source",
+      "stage": "candidate-source-parse"
+    },
+    {
+      "id": "adafruit_b736abbd2e4",
+      "name": "Adafruit INA219 Current Sensor FeatherWing",
+      "source": "core.zip",
+      "error": "Missing breadboard source",
+      "stage": "candidate-source-parse"
+    },
+    {
+      "id": "adafruit_c08b7b6def8",
+      "name": "0.56\" 7-segment LED Backpack",
+      "source": "core.zip",
+      "error": "Missing breadboard source",
+      "stage": "candidate-source-parse"
+    },
+    {
+      "id": "adafruit_c7092688f87",
+      "name": "0.56\" 7-segment LED Backpack",
+      "source": "core.zip",
+      "error": "Missing breadboard source",
+      "stage": "candidate-source-parse"
+    },
+    {
+      "id": "adafruit_cb51d58d589",
+      "name": "1.2 Inch 8x8 LED Matrix Backpack",
+      "source": "core.zip",
+      "error": "Missing breadboard source",
+      "stage": "candidate-source-parse"
+    },
+    {
+      "id": "adafruit_dc2e1d9ac57",
+      "name": "16x8 LED Matrix Backpack",
+      "source": "core.zip",
+      "error": "Missing breadboard source",
+      "stage": "candidate-source-parse"
+    },
+    {
+      "id": "adafruit_e1078e5a38e",
+      "name": "16x8 LED Matrix Backpack",
+      "source": "core.zip",
+      "error": "Missing breadboard source",
+      "stage": "candidate-source-parse"
+    },
+    {
+      "id": "adafruit_eaac8e7ab06",
+      "name": "Bicolor 8x8 LED Matrix Backpack",
+      "source": "core.zip",
+      "error": "Missing breadboard source",
+      "stage": "candidate-source-parse"
+    },
+    {
+      "id": "adafruit_eefa609b051",
+      "name": "Mini 8x8 LED Matrix Backpack",
+      "source": "core.zip",
+      "error": "Missing breadboard source",
+      "stage": "candidate-source-parse"
+    },
+    {
+      "id": "Adafruit-_023e7e818b",
+      "name": "Adafruit A4988 Stepper Motor Driver Breakout",
+      "source": "core.zip",
+      "error": "Missing breadboard source",
+      "stage": "candidate-source-parse"
+    },
+    {
+      "id": "Adafruit-_0599ead2e8",
+      "name": "Adafruit ANO Rotary Navigation Encoder to I2C Stemma QT Adapter - with Encoder",
+      "source": "core.zip",
+      "error": "Missing breadboard source",
+      "stage": "candidate-source-parse"
+    },
+    {
+      "id": "Adafruit-_078bc6bf0b",
+      "name": "Adafruit INA228 I2C Power Monitor",
+      "source": "core.zip",
+      "error": "Missing breadboard source",
+      "stage": "candidate-source-parse"
+    },
+    {
+      "id": "Adafruit-_0a14526b57",
+      "name": "Adafruit UPDI Friend",
+      "source": "core.zip",
+      "error": "Missing breadboard source",
+      "stage": "candidate-source-parse"
+    },
+    {
+      "id": "Adafruit-_0e7172013d",
+      "name": "Adafruit I2C SPI LCD STEMMA Backpack",
+      "source": "core.zip",
+      "error": "Missing breadboard source",
+      "stage": "candidate-source-parse"
+    },
+    {
+      "id": "Adafruit-_0f8d4938fe",
+      "name": "Adafruit HDC3021 Precision Temperature Humidity Sensor",
+      "source": "core.zip",
+      "error": "Missing breadboard source",
+      "stage": "candidate-source-parse"
+    },
+    {
+      "id": "Adafruit-_133af98a27",
+      "name": "Adafruit Reversible USB Type A Plug Connector Breakout",
+      "source": "core.zip",
+      "error": "Missing breadboard source",
+      "stage": "candidate-source-parse"
+    },
+    {
+      "id": "Adafruit-_17c720b589",
+      "name": "Adafruit TPS61169 Constant Current Boost Converter LED Driver",
+      "source": "core.zip",
+      "error": "Missing breadboard source",
+      "stage": "candidate-source-parse"
+    },
+    {
+      "id": "Adafruit-_1803a86e63",
+      "name": "Adafruit TCA8418 Keypad Matrix and GPIO Expander Breakout - STEMMA QT / Qwiic",
+      "source": "core.zip",
+      "error": "Missing breadboard source",
+      "stage": "candidate-source-parse"
+    },
+    {
+      "id": "Adafruit-_1baecd6866",
+      "name": "Adafruit TSSP77038 IR Demodulator Breakout",
+      "source": "core.zip",
+      "error": "Missing breadboard source",
+      "stage": "candidate-source-parse"
+    },
+    {
+      "id": "Adafruit-_1d6a13ed47",
+      "name": "Adafruit CH552 QT Py",
+      "source": "core.zip",
+      "error": "Missing breadboard source",
+      "stage": "candidate-source-parse"
+    },
+    {
+      "id": "Adafruit-_1fae3c54fb",
+      "name": "Adafruit Sparkle Motion Stick",
+      "source": "core.zip",
+      "error": "Missing breadboard source",
+      "stage": "candidate-source-parse"
+    },
+    {
+      "id": "Adafruit-_208160ac7e",
+      "name": "Adafruit EYESPI Breakout Board",
+      "source": "core.zip",
+      "error": "Missing breadboard source",
+      "stage": "candidate-source-parse"
+    },
+    {
+      "id": "Adafruit-_2096f5d3e7",
+      "name": "Adafruit bq25185 with 3.3V Output",
+      "source": "core.zip",
+      "error": "Missing breadboard source",
+      "stage": "candidate-source-parse"
+    },
+    {
+      "id": "Adafruit-_2182648251",
+      "name": "Adafruit USB Type C Power Delivery Dummy - I2C or Switchable - HUSB238 - STEMMA QT",
+      "source": "core.zip",
+      "error": "Missing breadboard source",
+      "stage": "candidate-source-parse"
+    },
+    {
+      "id": "Adafruit-_21db3b2849",
+      "name": "Adafruit Sunken USB Type C Breakout",
+      "source": "core.zip",
+      "error": "Missing breadboard source",
+      "stage": "candidate-source-parse"
+    },
+    {
+      "id": "Adafruit-_24274951ca",
+      "name": "Adafruit Wiz5500 Ethernet Co-Processor Breakout Board",
+      "source": "core.zip",
+      "error": "Missing breadboard source",
+      "stage": "candidate-source-parse"
+    },
+    {
+      "id": "Adafruit-_2584f48bf4",
+      "name": "Adafruit LSM6DS3TR-C",
+      "source": "core.zip",
+      "error": "Missing breadboard source",
+      "stage": "candidate-source-parse"
+    },
+    {
+      "id": "Adafruit-_265334546d",
+      "name": "Adafruit Pi Stemma QT Breakout",
+      "source": "core.zip",
+      "error": "Missing breadboard source",
+      "stage": "candidate-source-parse"
+    },
+    {
+      "id": "Adafruit-_27b538861d",
+      "name": "Adafruit 24LC32 I2C EEPROM Breakout - 32Kbit / 4 KB - Stemma QT",
+      "source": "core.zip",
+      "error": "Missing breadboard source",
+      "stage": "candidate-source-parse"
+    },
+    {
+      "id": "Adafruit-_299cf6509b",
+      "name": "Adafruit Pixel Shifter",
+      "source": "core.zip",
+      "error": "Missing breadboard source",
+      "stage": "candidate-source-parse"
+    },
+    {
+      "id": "Adafruit-_2c6b9ea3b5",
+      "name": "Adafruit Triple LED Matrix Bonnet",
+      "source": "core.zip",
+      "error": "Missing breadboard source",
+      "stage": "candidate-source-parse"
+    },
+    {
+      "id": "Adafruit-_2c6c948fc2",
+      "name": "Adafruit ADS1115 16-Bit ADC",
+      "source": "core.zip",
+      "error": "Missing breadboard source",
+      "stage": "candidate-source-parse"
+    },
+    {
+      "id": "adafruit_f69cfc477b5",
+      "name": "0.56\" 7-segment LED Backpack",
+      "source": "core.zip",
+      "error": "Missing breadboard source",
+      "stage": "candidate-source-parse"
+    },
+    {
+      "id": "adafruit_fb55112ec04",
+      "name": "Touch Screen Breakout",
+      "source": "core.zip",
+      "error": "Missing breadboard source",
+      "stage": "candidate-source-parse"
+    },
+    {
+      "id": "adafruit_fbae1424623",
+      "name": "12-Channel 16-bit PWM LED Driver - SPI",
+      "source": "core.zip",
+      "error": "Missing breadboard source",
+      "stage": "candidate-source-parse"
+    },
+    {
+      "id": "adafruit_fe5949d30e7",
+      "name": "16x8 LED Matrix Backpack",
+      "source": "core.zip",
+      "error": "Missing breadboard source",
+      "stage": "candidate-source-parse"
+    },
+    {
+      "id": "adafruit_ffd51df0b54",
+      "name": "12 NeoPixel Ring",
+      "source": "core.zip",
+      "error": "Missing breadboard source",
+      "stage": "candidate-source-parse"
+    },
+    {
+      "id": "Adafruit-_30431b9c2f",
+      "name": "Adafruit 3.5in Capacitive Touch TFT FeatherWing",
+      "source": "core.zip",
+      "error": "Missing breadboard source",
+      "stage": "candidate-source-parse"
+    },
+    {
+      "id": "Adafruit-_3704b395fa",
+      "name": "Adafruit QSPI DIP Breakout Board",
+      "source": "core.zip",
+      "error": "Missing breadboard source",
+      "stage": "candidate-source-parse"
+    },
+    {
+      "id": "Adafruit-_3a45c95562",
+      "name": "Adafruit Infrared IR Remote Transceiver",
+      "source": "core.zip",
+      "error": "Missing breadboard source",
+      "stage": "candidate-source-parse"
+    },
+    {
+      "id": "Adafruit-_3c843db1fd",
+      "name": "Adafruit Color Newxie TFT Display",
+      "source": "core.zip",
+      "error": "Missing breadboard source",
+      "stage": "candidate-source-parse"
+    },
+    {
+      "id": "Adafruit-_46ab47b280",
+      "name": "Adafruit SEN6x Breakout",
+      "source": "core.zip",
+      "error": "Missing breadboard source",
+      "stage": "candidate-source-parse"
+    },
+    {
+      "id": "Adafruit-_4dfd14f82b",
+      "name": "Adafruit Triple-axis Magnetometer - MMC5603 - STEMMA QT / Qwiic",
+      "source": "core.zip",
+      "error": "Missing breadboard source",
+      "stage": "candidate-source-parse"
+    },
+    {
+      "id": "Adafruit-_623e038f5f",
+      "name": "Adafruit TS3USB30 USB 1 to 2 Switch",
+      "source": "core.zip",
+      "error": "Missing breadboard source",
+      "stage": "candidate-source-parse"
+    },
+    {
+      "id": "Adafruit-_68446eda2e",
+      "name": "Adafruit VCNL4020 Proximity and Light Sensor",
+      "source": "core.zip",
+      "error": "Missing breadboard source",
+      "stage": "candidate-source-parse"
+    },
+    {
+      "id": "Adafruit-_6db9ac55ad",
+      "name": "Adafruit HX711 ADC Breakout",
+      "source": "core.zip",
+      "error": "Missing breadboard source",
+      "stage": "candidate-source-parse"
+    },
+    {
+      "id": "Adafruit-_791b70cb34",
+      "name": "Adafruit TFT FeatherWing - 3.5 inch 480x320 - V2",
+      "source": "core.zip",
+      "error": "Missing breadboard source",
+      "stage": "candidate-source-parse"
+    },
+    {
+      "id": "Adafruit-_795b5e5cd9",
+      "name": "Adafruit TPS65131 Split Power Supply Boost Converter",
+      "source": "core.zip",
+      "error": "Missing breadboard source",
+      "stage": "candidate-source-parse"
+    },
+    {
+      "id": "Adafruit-_7a81dc3861",
+      "name": "Adafruit DVI Breakout",
+      "source": "core.zip",
+      "error": "Missing breadboard source",
+      "stage": "candidate-source-parse"
+    },
+    {
+      "id": "Adafruit-_7cb1537a9b",
+      "name": "Adafruit LTC4316 I2C Address Translator - Stemma QT / Qwiic",
+      "source": "core.zip",
+      "error": "Missing breadboard source",
+      "stage": "candidate-source-parse"
+    },
+    {
+      "id": "Adafruit-_7dc9ccc64e",
+      "name": "Adafruit NeoKey BFF",
+      "source": "core.zip",
+      "error": "Missing breadboard source",
+      "stage": "candidate-source-parse"
+    },
+    {
+      "id": "Adafruit-_7f747447fa",
+      "name": "Adafruit PCA9546 4-Channel STEMMA QT I2C Multiplexer",
+      "source": "core.zip",
+      "error": "Missing breadboard source",
+      "stage": "candidate-source-parse"
+    },
+    {
+      "id": "Adafruit-_82ef849f42",
+      "name": "Adafruit Qwiic / Stemma QT 5 Port Hub",
+      "source": "core.zip",
+      "error": "Missing breadboard source",
+      "stage": "candidate-source-parse"
+    },
+    {
+      "id": "Adafruit-_83631d353b",
+      "name": "Adafruit NAU7802 Breakout Rev C",
+      "source": "core.zip",
+      "error": "Missing breadboard source",
+      "stage": "candidate-source-parse"
+    },
+    {
+      "id": "Adafruit-_88395b20e2",
+      "name": "Adafruit CH334F Mini 4-Port USB Hub Breakout",
+      "source": "core.zip",
+      "error": "Missing breadboard source",
+      "stage": "candidate-source-parse"
+    },
+    {
+      "id": "Adafruit-_8c33f351ab",
+      "name": "Adafruit CP2105 Friend - USB to Dual UART Serial Converters",
+      "source": "core.zip",
+      "error": "Missing breadboard source",
+      "stage": "candidate-source-parse"
+    },
+    {
+      "id": "Adafruit-_8da72ed6b2",
+      "name": "Adafruit Simple Soil Moisture Sensor",
+      "source": "core.zip",
+      "error": "Missing breadboard source",
+      "stage": "candidate-source-parse"
+    },
+    {
+      "id": "Adafruit-_8dc5c3d264",
+      "name": "Adafruit MicroLipo Charger v2",
+      "source": "core.zip",
+      "error": "Missing breadboard source",
+      "stage": "candidate-source-parse"
+    },
+    {
+      "id": "Adafruit-_8ec7a38182",
+      "name": "Adafruit IS31FL3731 STEMMA QT",
+      "source": "core.zip",
+      "error": "Missing breadboard source",
+      "stage": "candidate-source-parse"
+    },
+    {
+      "id": "Adafruit-_8f6d2c36a7",
+      "name": "Adafruit OPT4048 XYZ Color Sensor",
+      "source": "core.zip",
+      "error": "Missing breadboard source",
+      "stage": "candidate-source-parse"
+    },
+    {
+      "id": "Adafruit-_9860344a76",
+      "name": "Adafruit QT 5V to 3V Shifter Breakout",
+      "source": "core.zip",
+      "error": "Missing breadboard source",
+      "stage": "candidate-source-parse"
+    },
+    {
+      "id": "Adafruit-_98c1e769f1",
+      "name": "Adafruit QT 3V to 5V Level Booster Breakout",
+      "source": "core.zip",
+      "error": "Missing breadboard source",
+      "stage": "candidate-source-parse"
+    },
+    {
+      "id": "Adafruit-_9daf72ace2",
+      "name": "Adafruit DC Power BFF",
+      "source": "core.zip",
+      "error": "Missing breadboard source",
+      "stage": "candidate-source-parse"
+    },
+    {
+      "id": "Adafruit-_a3e8ffb60f",
+      "name": "Adafruit RS232 Pal",
+      "source": "core.zip",
+      "error": "Missing breadboard source",
+      "stage": "candidate-source-parse"
+    },
+    {
+      "id": "Adafruit-_a7454345fa",
+      "name": "Adafruit AS5600 Magnetic Angle Sensor",
+      "source": "core.zip",
+      "error": "Missing breadboard source",
+      "stage": "candidate-source-parse"
+    },
+    {
+      "id": "Adafruit-_aaf2e5ecd2",
+      "name": "Adafruit CH9328 UART to HID Keyboard Breakout",
+      "source": "core.zip",
+      "error": "Missing breadboard source",
+      "stage": "candidate-source-parse"
+    },
+    {
+      "id": "Adafruit-_ab6b07bd4f",
+      "name": "Adafruit 2.13in eInk Breakout Rev D",
+      "source": "core.zip",
+      "error": "Missing breadboard source",
+      "stage": "candidate-source-parse"
+    },
+    {
+      "id": "Adafruit-_adae0de6a7",
+      "name": "Adafruit CP2102N Friend",
+      "source": "core.zip",
+      "error": "Missing breadboard source",
+      "stage": "candidate-source-parse"
+    },
+    {
+      "id": "Adafruit-_ae275d8819",
+      "name": "Adafruit NeoPixel JST SH Breakout",
+      "source": "core.zip",
+      "error": "Missing breadboard source",
+      "stage": "candidate-source-parse"
+    },
+    {
+      "id": "Adafruit-_aea40e77a3",
+      "name": "Adafruit MOSFET Driver STEMMA Breakout",
+      "source": "core.zip",
+      "error": "Missing breadboard source",
+      "stage": "candidate-source-parse"
+    },
+    {
+      "id": "Adafruit-_b06e259df6",
+      "name": "Adafruit ADG729 Dual 1-to-4 Analog Switch",
+      "source": "core.zip",
+      "error": "Missing breadboard source",
+      "stage": "candidate-source-parse"
+    },
+    {
+      "id": "Adafruit-_b12ec7f7dc",
+      "name": "Adafruit TPS61040 12V Boost Converter",
+      "source": "core.zip",
+      "error": "Missing breadboard source",
+      "stage": "candidate-source-parse"
+    },
+    {
+      "id": "Adafruit-_b6fa443ffa",
+      "name": "Adafruit PCM510x I2S DAC",
+      "source": "core.zip",
+      "error": "Missing breadboard source",
+      "stage": "candidate-source-parse"
+    },
+    {
+      "id": "Adafruit-_b7f7d203e2",
+      "name": "Adafruit DS2484 I2C to 1-Wire Breakout",
+      "source": "core.zip",
+      "error": "Missing breadboard source",
+      "stage": "candidate-source-parse"
+    },
+    {
+      "id": "Adafruit-_ba220fd8f8",
+      "name": "Adafruit LM73100 Ideal Diode Breakout",
+      "source": "core.zip",
+      "error": "Missing breadboard source",
+      "stage": "candidate-source-parse"
+    },
+    {
+      "id": "Adafruit-_bba3afbd46",
+      "name": "Adafruit EYESPI Breakout Board with EYESPI Cable",
+      "source": "core.zip",
+      "error": "Missing breadboard source",
+      "stage": "candidate-source-parse"
+    },
+    {
+      "id": "Adafruit-_c008b6f109",
+      "name": "Adafruit DS2482S-800 8 Channel I2C to 1-Wire Bus Adapter",
+      "source": "core.zip",
+      "error": "Missing breadboard source",
+      "stage": "candidate-source-parse"
+    },
+    {
+      "id": "Adafruit-_c219d7da3c",
+      "name": "Adafruit Sparkle Motion WLED Friend",
+      "source": "core.zip",
+      "error": "Missing breadboard source",
+      "stage": "candidate-source-parse"
+    },
+    {
+      "id": "Adafruit-_c24f72efa6",
+      "name": "Adafruit ADG728 1-to-8 Analog Matrix Switch",
+      "source": "core.zip",
+      "error": "Missing breadboard source",
+      "stage": "candidate-source-parse"
+    },
+    {
+      "id": "Adafruit-_c3619f78a5",
+      "name": "Adafruit S-35710 Low-Power Wake Up Timer Breakout",
+      "source": "core.zip",
+      "error": "Missing breadboard source",
+      "stage": "candidate-source-parse"
+    },
+    {
+      "id": "Adafruit-_c6656fc0d8",
+      "name": "Adafruit TSMP96000 Code Learning IR Breakout",
+      "source": "core.zip",
+      "error": "Missing breadboard source",
+      "stage": "candidate-source-parse"
+    },
+    {
+      "id": "Adafruit-_c7c0747ed7",
+      "name": "Adafruit 1.28 240x240 Round Display",
+      "source": "core.zip",
+      "error": "Missing breadboard source",
+      "stage": "candidate-source-parse"
+    },
+    {
+      "id": "Adafruit-_caea382ff8",
+      "name": "Adafruit USB Type C Plug Breakout",
+      "source": "core.zip",
+      "error": "Missing breadboard source",
+      "stage": "candidate-source-parse"
+    },
+    {
+      "id": "Adafruit-_d247236d7b",
+      "name": "Adafruit SPI FLASH Breakout",
+      "source": "core.zip",
+      "error": "Missing breadboard source",
+      "stage": "candidate-source-parse"
+    },
+    {
+      "id": "Adafruit-_d2b3c10d78",
+      "name": "Adafruit DRV2605L Haptic Motor Controller - STEMMA QT",
+      "source": "core.zip",
+      "error": "Missing breadboard source",
+      "stage": "candidate-source-parse"
+    },
+    {
+      "id": "Adafruit-_d31e9e0d8d",
+      "name": "Adafruit LPS28 Pressure Sensor",
+      "source": "core.zip",
+      "error": "Missing breadboard source",
+      "stage": "candidate-source-parse"
+    },
+    {
+      "id": "Adafruit-_d433d676af",
+      "name": "Adafruit PiCowbell CAN Bus",
+      "source": "core.zip",
+      "error": "Missing breadboard source",
+      "stage": "candidate-source-parse"
+    },
+    {
+      "id": "Adafruit-_d4a0bd61a9",
+      "name": "Adafruit PiCowbell Camera Breakout",
+      "source": "core.zip",
+      "error": "Missing breadboard source",
+      "stage": "candidate-source-parse"
+    },
+    {
+      "id": "Adafruit-_d4e88bacdb",
+      "name": "Adafruit CH334F Mini 2-Port USB Hub Breakout",
+      "source": "core.zip",
+      "error": "Missing breadboard source",
+      "stage": "candidate-source-parse"
+    },
+    {
+      "id": "Adafruit-_d5197f6dd9",
+      "name": "Adafruit AD5693R Breakout Board",
+      "source": "core.zip",
+      "error": "Missing breadboard source",
+      "stage": "candidate-source-parse"
+    },
+    {
+      "id": "Adafruit-_d7a519d131",
+      "name": "Adafruit STSPIN220 Stepper Motor Driver",
+      "source": "core.zip",
+      "error": "Missing breadboard source",
+      "stage": "candidate-source-parse"
+    },
+    {
+      "id": "Adafruit-_daa8a98712",
+      "name": "Adafruit 2.4 inch TFT FeatherWing V2",
+      "source": "core.zip",
+      "error": "Missing breadboard source",
+      "stage": "candidate-source-parse"
+    },
+    {
+      "id": "Adafruit-_dc41562669",
+      "name": "Adafruit ADT7410 Temperature Sensor STEMMA QT",
+      "source": "core.zip",
+      "error": "Missing breadboard source",
+      "stage": "candidate-source-parse"
+    },
+    {
+      "id": "Adafruit-_dcbb756570",
+      "name": "Adafruit SEN54 or SEN55 Adapter Breakout",
+      "source": "core.zip",
+      "error": "Missing breadboard source",
+      "stage": "candidate-source-parse"
+    },
+    {
+      "id": "Adafruit-_dd924dad6f",
+      "name": "Adafruit FPC Breakout - Pi 5 DSI - RP2350 HSTX",
+      "source": "core.zip",
+      "error": "Missing breadboard source",
+      "stage": "candidate-source-parse"
+    },
+    {
+      "id": "Adafruit-_dec6e07caa",
+      "name": "Adafruit SHT4x Trinkey",
+      "source": "core.zip",
+      "error": "Missing breadboard source",
+      "stage": "candidate-source-parse"
+    },
+    {
+      "id": "Adafruit-_df98e3d707",
+      "name": "Adafruit PCA9546 4-Channel I2C Multiplexer",
+      "source": "core.zip",
+      "error": "Missing breadboard source",
+      "stage": "candidate-source-parse"
+    },
+    {
+      "id": "Adafruit-_e04706a218",
+      "name": "Adafruit TFT 2.8in Resistive Touchshield rev E",
+      "source": "core.zip",
+      "error": "Missing breadboard source",
+      "stage": "candidate-source-parse"
+    },
+    {
+      "id": "Adafruit-_e201a58247",
+      "name": "Adafruit Switchable USB Type A to C Breakout Board",
+      "source": "core.zip",
+      "error": "Missing breadboard source",
+      "stage": "candidate-source-parse"
+    },
+    {
+      "id": "Adafruit-_e23bd4ce2a",
+      "name": "Adafruit High Power Infrared LED Emitter - STEMMA JST PH 2mm",
+      "source": "core.zip",
+      "error": "Missing breadboard source",
+      "stage": "candidate-source-parse"
+    },
+    {
+      "id": "Adafruit-_e35262e8d3",
+      "name": "Adafruit ENS160 MOX Gas Sensor - Sciosense CCS811 Upgrade - STEMMA QT / Qwiic",
+      "source": "core.zip",
+      "error": "Missing breadboard source",
+      "stage": "candidate-source-parse"
+    },
+    {
+      "id": "Adafruit-_e398de3f18",
+      "name": "Adafruit ADS7830 8-Channel 8-Bit ADC",
+      "source": "core.zip",
+      "error": "Missing breadboard source",
+      "stage": "candidate-source-parse"
+    },
+    {
+      "id": "Adafruit-_eb29ec9f6e",
+      "name": "Adafruit USB Host FeatherWing",
+      "source": "core.zip",
+      "error": "Missing breadboard source",
+      "stage": "candidate-source-parse"
+    },
+    {
+      "id": "Adafruit-_ec7ad5cf04",
+      "name": "Adafruit VCNL4200 Long Distance IR Sensor Breakout - STEMMA QT / Qwiic",
+      "source": "core.zip",
+      "error": "Missing breadboard source",
+      "stage": "candidate-source-parse"
+    },
+    {
+      "id": "Adafruit-_ed118f5ad2",
+      "name": "Adafruit MCP3421 18-Bit ADC",
+      "source": "core.zip",
+      "error": "Missing breadboard source",
+      "stage": "candidate-source-parse"
+    },
+    {
+      "id": "Adafruit-_f02004e68d",
+      "name": "Adafruit Feather RP2040 Adalogger",
+      "source": "core.zip",
+      "error": "Missing breadboard source",
+      "stage": "candidate-source-parse"
+    },
+    {
+      "id": "Adafruit-_f3ecc21768",
+      "name": "Adafruit Mini PiTFT - 135x240 Color TFT Add-on for Raspberry Pi",
+      "source": "core.zip",
+      "error": "Missing breadboard source",
+      "stage": "candidate-source-parse"
+    },
+    {
+      "id": "Adafruit-_f46de9ae1b",
+      "name": "Adafruit OV5640 Camera Breakout",
+      "source": "core.zip",
+      "error": "Missing breadboard source",
+      "stage": "candidate-source-parse"
+    },
+    {
+      "id": "Adafruit-_f5a59c24b0",
+      "name": "Adafruit ATtinyx16 Breakout",
+      "source": "core.zip",
+      "error": "Missing breadboard source",
+      "stage": "candidate-source-parse"
+    },
+    {
+      "id": "Adafruit-_fab087a1a7",
+      "name": "Adafruit Si5351A Clock Generator with STEMMA QT - 8KHz to 160MHz",
+      "source": "core.zip",
+      "error": "Missing breadboard source",
+      "stage": "candidate-source-parse"
+    },
+    {
+      "id": "Adafruit-_fbd558818f",
+      "name": "Adafruit LSM6DS3TR-C + LIS3MDL - Precision 9 DoF IMU - STEMMA QT / Qwiic",
+      "source": "core.zip",
+      "error": "Missing breadboard source",
+      "stage": "candidate-source-parse"
+    },
+    {
+      "id": "Adafruit-_fe3009c1b3",
+      "name": "Adafruit GPIO Expander Bonnet with STEMMA QT",
+      "source": "core.zip",
+      "error": "Missing breadboard source",
+      "stage": "candidate-source-parse"
+    },
+    {
+      "id": "Adafruit-_ff481aac37",
+      "name": "Adafruit Chainable DS18B20 Extender Breakout",
+      "source": "core.zip",
+      "error": "Missing breadboard source",
+      "stage": "candidate-source-parse"
+    },
+    {
+      "id": "UV_4a11ec6dc03c210b4",
+      "name": "GUVA-S12SD UV Light Sensor",
+      "source": "core.zip",
+      "error": "Missing breadboard source",
+      "stage": "candidate-source-parse"
+    },
+    {
+      "id": "SparkFun-Connectors-",
+      "name": "Header 1",
+      "source": "core.zip",
+      "error": "Missing breadboard source",
+      "stage": "candidate-source-parse"
+    },
+    {
+      "id": "SparkFun-Electromech",
+      "name": "ENCODER-QUADRATURE",
+      "source": "core.zip",
+      "error": "Missing breadboard source",
+      "stage": "candidate-source-parse"
+    },
+    {
+      "id": "SparkFun-Electromech",
+      "name": "POT",
+      "source": "core.zip",
+      "error": "Missing breadboard source",
+      "stage": "candidate-source-parse"
+    },
+    {
+      "id": "SparkFun-Electromech",
+      "name": "POT",
+      "source": "core.zip",
+      "error": "Missing breadboard source",
+      "stage": "candidate-source-parse"
+    },
+    {
+      "id": "SparkFun-Electromech",
+      "name": "SLIDER",
+      "source": "core.zip",
+      "error": "Missing breadboard source",
+      "stage": "candidate-source-parse"
+    },
+    {
+      "id": "SparkFun-Passives-CA",
+      "name": "Capacitor",
+      "source": "core.zip",
+      "error": "Missing breadboard source",
+      "stage": "candidate-source-parse"
+    },
+    {
+      "id": "SparkFun-Passives-CA",
+      "name": "Capacitor",
+      "source": "core.zip",
+      "error": "Missing breadboard source",
+      "stage": "candidate-source-parse"
+    },
+    {
+      "id": "SparkFun-Passives-CA",
+      "name": "Capacitor",
+      "source": "core.zip",
+      "error": "Missing breadboard source",
+      "stage": "candidate-source-parse"
+    },
+    {
+      "id": "SparkFun-Passives-CA",
+      "name": "Capacitor",
+      "source": "core.zip",
+      "error": "Missing breadboard source",
+      "stage": "candidate-source-parse"
+    },
+    {
+      "id": "SparkFun-Passives-CA",
+      "name": "Capacitor",
+      "source": "core.zip",
+      "error": "Missing breadboard source",
+      "stage": "candidate-source-parse"
+    },
+    {
+      "id": "96dbe71554ce3f1d1ef4",
+      "name": "2.1mm DC Barrel Jack",
+      "source": "core.zip",
+      "error": "Missing breadboard source",
+      "stage": "candidate-source-parse"
+    },
+    {
+      "id": "87dcb0bbf2b729b09994",
+      "name": "3xAAA Switchable Battery Pack w/Bare Wire",
+      "source": "core.zip",
+      "error": "Missing breadboard source",
+      "stage": "candidate-source-parse"
+    },
+    {
+      "id": "ae7b264ce49d3e0e8a04",
+      "name": "4xAA Switchable Battery Pack w/JST connector",
+      "source": "core.zip",
+      "error": "Missing breadboard source",
+      "stage": "candidate-source-parse"
+    },
+    {
+      "id": "8a096443fe991cb26dee",
+      "name": "7-Segment Panel Celsius Thermometer",
+      "source": "core.zip",
+      "error": "Missing breadboard source",
+      "stage": "candidate-source-parse"
+    },
+    {
+      "id": "d5314926190e7f38121c",
+      "name": "Arcade Button (blue)",
+      "source": "core.zip",
+      "error": "Missing breadboard source",
+      "stage": "candidate-source-parse"
+    },
+    {
+      "id": "26261b720ada961cb156",
+      "name": "Arcade Button (pink)",
+      "source": "core.zip",
+      "error": "Missing breadboard source",
+      "stage": "candidate-source-parse"
+    },
+    {
+      "id": "7c302c13f06bcdaf3a59",
+      "name": "Arcade Button (red)",
+      "source": "core.zip",
+      "error": "Missing breadboard source",
+      "stage": "candidate-source-parse"
+    },
+    {
+      "id": "e23f64e3f24020ebd77f",
+      "name": "Arcade Button (white)",
+      "source": "core.zip",
+      "error": "Missing breadboard source",
+      "stage": "candidate-source-parse"
+    },
+    {
+      "id": "fc3431126180c824f258",
+      "name": "Arcade Button (yellow)",
+      "source": "core.zip",
+      "error": "Missing breadboard source",
+      "stage": "candidate-source-parse"
+    },
+    {
+      "id": "429554780853871ee7a5",
+      "name": "LiPoly Battery (1300mAh)",
+      "source": "core.zip",
+      "error": "Missing breadboard source",
+      "stage": "candidate-source-parse"
+    },
+    {
+      "id": "SparkFun-AnalogIC-LM",
+      "name": "LM358",
+      "source": "core.zip",
+      "error": "Missing breadboard source",
+      "stage": "candidate-source-parse"
+    },
+    {
+      "id": "SparkFun-AnalogIC-LM",
+      "name": "LM386",
+      "source": "core.zip",
+      "error": "Missing breadboard source",
+      "stage": "candidate-source-parse"
+    },
+    {
+      "id": "SparkFun-AnalogIC-NE",
+      "name": "General purpose bipolar Timer",
+      "source": "core.zip",
+      "error": "Missing breadboard source",
+      "stage": "candidate-source-parse"
+    },
+    {
+      "id": "SparkFun-AnalogIC-OP",
+      "name": "Dual Op-Amp",
+      "source": "core.zip",
+      "error": "Missing breadboard source",
+      "stage": "candidate-source-parse"
+    },
+    {
+      "id": "SparkFun-DigitalIC-A",
+      "name": "ATTINY13",
+      "source": "core.zip",
+      "error": "Missing breadboard source",
+      "stage": "candidate-source-parse"
+    },
+    {
+      "id": "SparkFun-DigitalIC-A",
+      "name": "ATTINY45",
+      "source": "core.zip",
+      "error": "Missing breadboard source",
+      "stage": "candidate-source-parse"
+    },
+    {
+      "id": "SparkFun-DigitalIC-A",
+      "name": "MICROCONTROLLER",
+      "source": "core.zip",
+      "error": "Missing breadboard source",
+      "stage": "candidate-source-parse"
+    },
+    {
+      "id": "SparkFun-DigitalIC-A",
+      "name": "MICROCONTROLLER",
+      "source": "core.zip",
+      "error": "Missing breadboard source",
+      "stage": "candidate-source-parse"
+    },
+    {
+      "id": "SparkFun-DigitalIC-A",
+      "name": "MICROCONTROLLER",
+      "source": "core.zip",
+      "error": "Missing breadboard source",
+      "stage": "candidate-source-parse"
+    },
+    {
+      "id": "SparkFun-DigitalIC-A",
+      "name": "MICROCONTROLLER",
+      "source": "core.zip",
+      "error": "Missing breadboard source",
+      "stage": "candidate-source-parse"
+    },
+    {
+      "id": "SparkFun-DigitalIC-H",
+      "name": "HEF4543",
+      "source": "core.zip",
+      "error": "Missing breadboard source",
+      "stage": "candidate-source-parse"
+    },
+    {
+      "id": "SparkFun-DigitalIC-I",
+      "name": "ICL3232",
+      "source": "core.zip",
+      "error": "Missing breadboard source",
+      "stage": "candidate-source-parse"
+    },
+    {
+      "id": "SparkFun-DigitalIC-M",
+      "name": "M74HC238",
+      "source": "core.zip",
+      "error": "Missing breadboard source",
+      "stage": "candidate-source-parse"
+    },
+    {
+      "id": "SparkFun-DigitalIC-M",
+      "name": "RS232 Transceiver",
+      "source": "core.zip",
+      "error": "Missing breadboard source",
+      "stage": "candidate-source-parse"
+    },
+    {
+      "id": "SparkFun-DigitalIC-M",
+      "name": "MAX485",
+      "source": "core.zip",
+      "error": "Missing breadboard source",
+      "stage": "candidate-source-parse"
+    },
+    {
+      "id": "SparkFun-DigitalIC-M",
+      "name": "MAX7219",
+      "source": "core.zip",
+      "error": "Missing breadboard source",
+      "stage": "candidate-source-parse"
+    },
+    {
+      "id": "SparkFun-DigitalIC-M",
+      "name": "MBED_NXP_LPC1768",
+      "source": "core.zip",
+      "error": "Missing breadboard source",
+      "stage": "candidate-source-parse"
+    },
+    {
+      "id": "SparkFun-DigitalIC-P",
+      "name": "PIC16F88-DIP",
+      "source": "core.zip",
+      "error": "Missing breadboard source",
+      "stage": "candidate-source-parse"
+    },
+    {
+      "id": "SparkFun-DigitalIC-P",
+      "name": "PIC18F2550",
+      "source": "core.zip",
+      "error": "Missing breadboard source",
+      "stage": "candidate-source-parse"
+    },
+    {
+      "id": "SparkFun-DigitalIC-P",
+      "name": "PIC24HJ32GP202",
+      "source": "core.zip",
+      "error": "Missing breadboard source",
+      "stage": "candidate-source-parse"
+    },
+    {
+      "id": "SparkFun-DigitalIC-S",
+      "name": "SPEAKJET",
+      "source": "core.zip",
+      "error": "Missing breadboard source",
+      "stage": "candidate-source-parse"
+    },
+    {
+      "id": "SparkFun-DigitalIC-T",
+      "name": "Packages:",
+      "source": "core.zip",
+      "error": "Missing breadboard source",
+      "stage": "candidate-source-parse"
+    },
+    {
+      "id": "SparkFun-DigitalIC-U",
+      "name": "UM-FPU_V3_1",
+      "source": "core.zip",
+      "error": "Missing breadboard source",
+      "stage": "candidate-source-parse"
+    },
+    {
+      "id": "SparkFun-DigitalIC-X",
+      "name": "XR2206",
+      "source": "core.zip",
+      "error": "Missing breadboard source",
+      "stage": "candidate-source-parse"
+    },
+    {
+      "id": "SparkFun-DiscreteSem",
+      "name": "MOC3031-M",
+      "source": "core.zip",
+      "error": "Missing breadboard source",
+      "stage": "candidate-source-parse"
+    },
+    {
+      "id": "SparkFun-PowerIC-ULN",
+      "name": "Darlington Driver",
+      "source": "core.zip",
+      "error": "Missing breadboard source",
+      "stage": "candidate-source-parse"
+    },
+    {
+      "id": "SparkFun_CAN-Bus_Shi",
+      "name": "CAN-Bus Shield",
+      "source": "Fritzing_Parts-main.zip",
+      "error": "Reporting fatalError \"Error constructing the DOM: NamespaceError: prefix is non-null and namespace is null\" caused Error: Error constructing the DOM: NamespaceError: prefix is non-null and namespace is null",
+      "stage": "candidate-source-parse"
+    }
+  ],
+  "verifiedLabelReviews": [
+    "prefix0000_WRL-12820",
+    "HM-11_303c85db9a6c7a",
+    "base_shield_v2_cd2b6"
+  ],
+  "internalBuses": {
+    "sourceDeclarations": 711,
+    "applied": 711,
+    "missing": 0,
+    "conflicting": 0
+  }
+}

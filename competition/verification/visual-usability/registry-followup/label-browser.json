@@ -1,0 +1,26 @@
+{
+  "transport": "real loopback HTTP and mouse",
+  "results": [
+    {
+      "id": "prefix0000_WRL-12820",
+      "name": "WiFi SMD Module - CC3000",
+      "asset": "/assets/parts/984ac28b64534b373d78af83cc11694e59c7abfb9ee9881d9686652a715b724a.svg",
+      "mouseWires": 2,
+      "reloaded": true
+    },
+    {
+      "id": "HM-11_303c85db9a6c7a",
+      "name": "Bluetooth HM-11",
+      "asset": "/assets/parts/514688cddbcecd97d7387deedfd86fab74861314f48362e2a54aac3f675c5839.svg",
+      "mouseWires": 2,
+      "reloaded": true
+    },
+    {
+      "id": "base_shield_v2_cd2b6",
+      "name": "Base Shield V2",
+      "asset": "/assets/parts/68935925dbf29bce963ebaad836512fa959ff499c53d70e80239c705960a3aab.svg",
+      "mouseWires": 2,
+      "reloaded": true
+    }
+  ]
+}

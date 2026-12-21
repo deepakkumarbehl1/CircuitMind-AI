@@ -477,3 +477,7 @@ Twelve additional source illustrations and their source-defined terminals are in
 ## Approved production visual design
 
 The owner approved the workspace design. The production interface now loads the navy navigation, teal actions, responsive menu, live review breakdown, pin previews, grouped instrument settings and Build headings. [Production screenshots and verification](../competition/verification/visual-usability/approved-production/README.md) record the browser results and remaining component verification limitations. Full manufacturer verification and 10,000 complete modules remain open.
+
+## Registry and production follow-up
+
+Three whitespace-only source pin reviews were recovered after replaying pinned artwork and connector coordinates. Dense pin labels now appear where space permits at zoom. [Current verification](../competition/verification/visual-usability/registry-followup/README.md) records full canvas geometry, real passive wiring and remaining manufacturer and simulation limitations. The full module verification target remains open.

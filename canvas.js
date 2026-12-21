@@ -290,7 +290,7 @@ function labelPlan(p,zoomScale){
 }
 function canvasLabelPlans(all,scale,showLegacy,highlighted=new Set()){
  const parts=all.filter(o=>showLegacy||o.i>=0),plans=new Map()
- const occupied=parts.map(o=>({left:o.left-3,right:o.left+o.w+3,top:o.top-3,bottom:o.top+o.h+3}))
+ const occupied=parts.map(o=>({owner:o.i,left:o.left-3,right:o.left+o.w+3,top:o.top-3,bottom:o.top+o.h+3}))
  // Floating controls cover the canvas. Reserve their screen area when
  // positioning labels so a pin name cannot disappear under the toolbar.
  const toolbar=document.getElementById('tools'),bounds=map.getBoundingClientRect(),bar=toolbar?.getBoundingClientRect()
@@ -302,6 +302,16 @@ function canvasLabelPlans(all,scale,showLegacy,highlighted=new Set()){
  const overlaps=(a,b)=>a.left<b.right&&b.left<a.right&&a.top<b.bottom&&b.top<a.bottom
  for(const o of parts){
   const labels=labelPlan(o.p,scale)
+  // Dense headers remain quiet at fit scale. When zoomed in, expose individual
+  // names where neighbouring terminals have enough screen space for a label.
+  const dense=o.p.pads.length>64,bins=new Map(),cell=22/Math.max(scale,.01)
+  if(dense&&!autoFrame){for(const pin of o.p.pads){const k=Math.floor(pin.x/cell)+','+Math.floor(pin.y/cell),list=bins.get(k)||[];list.push(pin);bins.set(k,list)}}
+  const separated=pin=>{
+   const x=Math.floor(pin.x/cell),y=Math.floor(pin.y/cell)
+   for(let a=x-1;a<=x+1;a++)for(let b=y-1;b<=y+1;b++)for(const other of bins.get(a+','+b)||[])
+    if(other!==pin&&Math.hypot(other.x-pin.x,other.y-pin.y)<cell)return false
+   return true
+  }
   // At overview scale the physical artwork takes priority. Pin names remain
   // available in the inspector and return automatically when zooming in.
   const detail=Math.min(o.w,o.h)*scale>=48&&Math.max(o.w,o.h)*scale>=95
@@ -309,7 +319,9 @@ function canvasLabelPlans(all,scale,showLegacy,highlighted=new Set()){
    const label=labels.get(pin.id),text=String(label.text||(o.p.type==='board'&&pin.kind==='gpio'&&/^\d+$/.test(String(pin.label))?'IO'+pin.label:pin.label||pin.id))
    // Dense socket arrays retain every physical hit target and inspector entry.
    // Only connected or selected terminals need leaders at overview scale.
-   if(!detail||(o.p.pads.length>64&&!highlighted.has(o.i+':'+pin.id))){label.visible=false;continue}
+   const inline=dense&&!highlighted.has(o.i+':'+pin.id)&&!autoFrame&&separated(pin)
+   if(!detail||(dense&&!inline&&!highlighted.has(o.i+':'+pin.id))){label.visible=false;continue}
+   if(inline){label.x=pin.x+8/scale;label.y=pin.y+label.fontSize*.3;label.anchor='start';label.leader=false}
    const width=text.length*label.fontSize*.68
    label.angle=o.angle||0
    const boxAt=y=>{
@@ -325,12 +337,13 @@ function canvasLabelPlans(all,scale,showLegacy,highlighted=new Set()){
    }
    const origin=label.y,step=label.fontSize*1.6
    let box=boxAt(origin)
-   for(let attempt=0;attempt<8&&occupied.some(other=>overlaps(box,other));attempt++){
+   const collides=box=>occupied.some(other=>(!inline||other.owner!==o.i)&&overlaps(box,other))
+   for(let attempt=0;attempt<8&&collides(box);attempt++){
     const distance=Math.floor(attempt/2)+1
     label.y=origin+(attempt%2?-1:1)*distance*step
     box=boxAt(label.y)
    }
-   if(occupied.some(other=>overlaps(box,other))||
+   if(collides(box)||
       box.left<view.x||box.right>view.x+view.w||
       box.top<view.y||box.bottom>view.y+view.h){label.visible=false;continue}
    occupied.push(box)

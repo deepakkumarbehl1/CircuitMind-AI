@@ -1,0 +1,1037 @@
+{
+  "scope": "Real mouse clicks to every unlocked, noncoincident terminal of searchable resistor/capacitor records selected by name or category. Locked and coincident terminals need separate verification; not hardware certification.",
+  "results": [
+    {
+      "id": "physical:10264_flexSensor_ea7",
+      "name": "2.2 inch Basic Flex Resistor",
+      "variant": "10264_flexSensor_ea7ce46660526fc8d7157f2ef211f63e_4",
+      "terminals": 2,
+      "unavailable": [
+        false,
+        false
+      ],
+      "status": "passed",
+      "connected": 2
+    },
+    {
+      "id": "physical:SparkFun-Passives-RE:va1586e6639120bd4",
+      "name": "220 Ω Resistor",
+      "variant": "SparkFun-Passives-RESISTOR-0402-ResistorModuleID",
+      "terminals": 2,
+      "unavailable": [
+        false,
+        false
+      ],
+      "status": "passed",
+      "connected": 2
+    },
+    {
+      "id": "physical:lijaenargnn-Resistor",
+      "name": "220 Ω Resistor",
+      "variant": "lijaenargnn-ResistorModuleID",
+      "terminals": 2,
+      "unavailable": [
+        false,
+        false
+      ],
+      "status": "passed",
+      "connected": 2
+    },
+    {
+      "id": "physical:lijae56546nar346gnn-",
+      "name": "220 Ω Resistor",
+      "variant": "lijae56546nar346gnn-ResistorModuleID",
+      "terminals": 2,
+      "unavailable": [
+        false,
+        false
+      ],
+      "status": "passed",
+      "connected": 2
+    },
+    {
+      "id": "physical:lijaeag5654yx6narfd3",
+      "name": "220 Ω Resistor",
+      "variant": "lijaeag5654yx6narfd346gnn-ResistorModuleID",
+      "terminals": 2,
+      "unavailable": [
+        false,
+        false
+      ],
+      "status": "passed",
+      "connected": 2
+    },
+    {
+      "id": "physical:ResistorModuleID",
+      "name": "220 Ω Resistor",
+      "variant": "ResistorModuleID",
+      "terminals": 2,
+      "unavailable": [
+        false,
+        false
+      ],
+      "status": "passed",
+      "connected": 2
+    },
+    {
+      "id": "physical:dc959898bf9cf4698a37",
+      "name": "4609X-101-103LF",
+      "variant": "digikey-kicad:Bourns Inc.:4609X-101-103LF:digikey-footprints:SIP-9_P2.54mm",
+      "terminals": 9,
+      "unavailable": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "status": "passed",
+      "connected": 9
+    },
+    {
+      "id": "physical:SparkFun-Passives-RE:v1f0dbbba7e5a678a",
+      "name": "Array Chip Resistor",
+      "variant": "SparkFun-Passives-RESISTOR-ARRAY-0603-ARV",
+      "terminals": 8,
+      "unavailable": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "status": "passed",
+      "connected": 8
+    },
+    {
+      "id": "physical:9ef368ca4f907c222008",
+      "name": "Basic Flex Resistor",
+      "variant": "force_sensor_resistor_025in_6in_5_FsrModuleID",
+      "terminals": 2,
+      "unavailable": [
+        false,
+        false
+      ],
+      "status": "passed",
+      "connected": 2
+    },
+    {
+      "id": "physical:78156115052f5ddd79bc",
+      "name": "Basic Force Sensing Resistor (FSR)",
+      "variant": "force_sensor_resistor_circular_05in_5_FsrModuleID",
+      "terminals": 2,
+      "unavailable": [
+        false,
+        false
+      ],
+      "status": "passed",
+      "connected": 2
+    },
+    {
+      "id": "physical:SparkFun-Passives-CA:vd2b0b7230c11b8b7",
+      "name": "Capacitor",
+      "variant": "SparkFun-Passives-CAP-0402-CAP",
+      "terminals": 2,
+      "unavailable": [
+        false,
+        false
+      ],
+      "status": "passed",
+      "connected": 2
+    },
+    {
+      "id": "physical:SparkFun-Passives-CA:v58bd97ae6b8b7810",
+      "name": "Capacitor",
+      "variant": "SparkFun-Passives-CAP-0603-CAP",
+      "terminals": 2,
+      "unavailable": [
+        false,
+        false
+      ],
+      "status": "passed",
+      "connected": 2
+    },
+    {
+      "id": "physical:SparkFun-Passives-CA:vb748fbe73a9755f3",
+      "name": "Capacitor",
+      "variant": "SparkFun-Passives-CAP-0805",
+      "terminals": 2,
+      "unavailable": [
+        false,
+        false
+      ],
+      "status": "passed",
+      "connected": 2
+    },
+    {
+      "id": "physical:SparkFun-Passives-CA:v164cb77dc4d6badf",
+      "name": "Capacitor",
+      "variant": "SparkFun-Passives-CAP-1206",
+      "terminals": 2,
+      "unavailable": [
+        false,
+        false
+      ],
+      "status": "passed",
+      "connected": 2
+    },
+    {
+      "id": "physical:SparkFun-Passives-CA:v0a4a660240fd5430",
+      "name": "Capacitor",
+      "variant": "SparkFun-Passives-CAP-1210",
+      "terminals": 2,
+      "unavailable": [
+        false,
+        false
+      ],
+      "status": "passed",
+      "connected": 2
+    },
+    {
+      "id": "physical:SparkFun-Passives-CA:vdfda501def7b9731",
+      "name": "Capacitor",
+      "variant": "SparkFun-Passives-CAP-_",
+      "terminals": 2,
+      "unavailable": [
+        false,
+        false
+      ],
+      "status": "passed",
+      "connected": 2
+    },
+    {
+      "id": "physical:SparkFun-Passives-CA:v7e28ec39f894a005",
+      "name": "Capacitor",
+      "variant": "SparkFun-Passives-CAP-ASMD",
+      "terminals": 2,
+      "unavailable": [
+        false,
+        false
+      ],
+      "status": "passed",
+      "connected": 2
+    },
+    {
+      "id": "physical:SparkFun-Passives-CA:vd4b4db08092978cc",
+      "name": "Capacitor",
+      "variant": "SparkFun-Passives-CAP-SMD",
+      "terminals": 2,
+      "unavailable": [
+        false,
+        false
+      ],
+      "status": "passed",
+      "connected": 2
+    },
+    {
+      "id": "physical:SparkFun-Passives-CA:vfa7290e4ef1f1fe0",
+      "name": "Capacitor",
+      "variant": "SparkFun-Passives-CAP-KIT",
+      "terminals": 2,
+      "unavailable": [
+        false,
+        false
+      ],
+      "status": "passed",
+      "connected": 2
+    },
+    {
+      "id": "physical:SparkFun-Passives-CA:vca3eaf1c882e3b36",
+      "name": "Capacitor",
+      "variant": "SparkFun-Passives-CAP-PTH",
+      "terminals": 2,
+      "unavailable": [
+        false,
+        false
+      ],
+      "status": "passed",
+      "connected": 2
+    },
+    {
+      "id": "physical:SparkFun-Passives-CA:v8dadc3d7f68efa73",
+      "name": "Capacitor",
+      "variant": "SparkFun-Passives-CAP-PTH1",
+      "terminals": 2,
+      "unavailable": [
+        false,
+        false
+      ],
+      "status": "passed",
+      "connected": 2
+    },
+    {
+      "id": "physical:SparkFun-Passives-CA:v8eadc56aae76efd4",
+      "name": "Capacitor",
+      "variant": "SparkFun-Passives-CAP-PTH2",
+      "terminals": 2,
+      "unavailable": [
+        false,
+        false
+      ],
+      "status": "passed",
+      "connected": 2
+    },
+    {
+      "id": "physical:SparkFun-Passives-CA:v8fadc6fd71299e09",
+      "name": "Capacitor",
+      "variant": "SparkFun-Passives-CAP-PTH3",
+      "terminals": 2,
+      "unavailable": [
+        false,
+        false
+      ],
+      "status": "passed",
+      "connected": 2
+    },
+    {
+      "id": "physical:SparkFun-Passives-CA:v6b876c20ccc56a4c",
+      "name": "Capacitor Polarized",
+      "variant": "SparkFun-Passives-CAP_POL-1206-KIT",
+      "terminals": 2,
+      "unavailable": [
+        false,
+        false
+      ],
+      "status": "passed",
+      "connected": 2
+    },
+    {
+      "id": "physical:SparkFun-Passives-CA:v08243f995d127f33",
+      "name": "Capacitor Polarized",
+      "variant": "SparkFun-Passives-CAP_POL-1206",
+      "terminals": 2,
+      "unavailable": [
+        false,
+        false
+      ],
+      "status": "passed",
+      "connected": 2
+    },
+    {
+      "id": "physical:SparkFun-Passives-CA:vfe4074b76c49c319",
+      "name": "Capacitor Polarized",
+      "variant": "SparkFun-Passives-CAP_POL-3528-KIT",
+      "terminals": 2,
+      "unavailable": [
+        false,
+        false
+      ],
+      "status": "passed",
+      "connected": 2
+    },
+    {
+      "id": "physical:SparkFun-Passives-CA:v6b4a078ab2730fde",
+      "name": "Capacitor Polarized",
+      "variant": "SparkFun-Passives-CAP_POL-3528",
+      "terminals": 2,
+      "unavailable": [
+        false,
+        false
+      ],
+      "status": "passed",
+      "connected": 2
+    },
+    {
+      "id": "physical:SparkFun-Passives-CA:v9244535398d88079",
+      "name": "Capacitor Polarized",
+      "variant": "SparkFun-Passives-CAP_POL-6032",
+      "terminals": 2,
+      "unavailable": [
+        false,
+        false
+      ],
+      "status": "passed",
+      "connected": 2
+    },
+    {
+      "id": "physical:SparkFun-Passives-CA:v332a53e7629113fd",
+      "name": "Capacitor Polarized",
+      "variant": "SparkFun-Passives-CAP_POL-7343",
+      "terminals": 2,
+      "unavailable": [
+        false,
+        false
+      ],
+      "status": "passed",
+      "connected": 2
+    },
+    {
+      "id": "physical:SparkFun-Passives-CA:vd192d825de0c63e1",
+      "name": "Capacitor Polarized",
+      "variant": "SparkFun-Passives-CAP_POL-C",
+      "terminals": 2,
+      "unavailable": [
+        false,
+        false
+      ],
+      "status": "passed",
+      "connected": 2
+    },
+    {
+      "id": "physical:SparkFun-Passives-CA:vca92cd2095f45942",
+      "name": "Capacitor Polarized",
+      "variant": "SparkFun-Passives-CAP_POL-D",
+      "terminals": 2,
+      "unavailable": [
+        false,
+        false
+      ],
+      "status": "passed",
+      "connected": 2
+    },
+    {
+      "id": "physical:SparkFun-Passives-CA:vcb92ceb358a70777",
+      "name": "Capacitor Polarized",
+      "variant": "SparkFun-Passives-CAP_POL-E",
+      "terminals": 2,
+      "unavailable": [
+        false,
+        false
+      ],
+      "status": "passed",
+      "connected": 2
+    },
+    {
+      "id": "physical:SparkFun-Passives-CA:v462381fc0aa9556a",
+      "name": "Capacitor Polarized",
+      "variant": "SparkFun-Passives-CAP_POL-EN_J2",
+      "terminals": 2,
+      "unavailable": [
+        false,
+        false
+      ],
+      "status": "passed",
+      "connected": 2
+    },
+    {
+      "id": "physical:SparkFun-Passives-CA:v448fa8def1a45290",
+      "name": "Capacitor Polarized",
+      "variant": "SparkFun-Passives-CAP_POL-F80",
+      "terminals": 2,
+      "unavailable": [
+        false,
+        false
+      ],
+      "status": "passed",
+      "connected": 2
+    },
+    {
+      "id": "physical:SparkFun-Passives-CA:vcd92d1d9d341ab0d",
+      "name": "Capacitor Polarized",
+      "variant": "SparkFun-Passives-CAP_POL-G",
+      "terminals": 2,
+      "unavailable": [
+        false,
+        false
+      ],
+      "status": "passed",
+      "connected": 2
+    },
+    {
+      "id": "physical:SparkFun-Passives-CA:v8c8119d407c23878",
+      "name": "Capacitor Polarized",
+      "variant": "SparkFun-Passives-CAP_POL-H13",
+      "terminals": 2,
+      "unavailable": [
+        false,
+        false
+      ],
+      "status": "passed",
+      "connected": 2
+    },
+    {
+      "id": "physical:SparkFun-Passives-CA:v3c987f134c99ac67",
+      "name": "Capacitor Polarized",
+      "variant": "SparkFun-Passives-CAP_POL-PTH1",
+      "terminals": 2,
+      "unavailable": [
+        false,
+        false
+      ],
+      "status": "passed",
+      "connected": 2
+    },
+    {
+      "id": "physical:SparkFun-Passives-CA:v3d9880a60481a1c8",
+      "name": "Capacitor Polarized",
+      "variant": "SparkFun-Passives-CAP_POL-PTH2",
+      "terminals": 2,
+      "unavailable": [
+        false,
+        false
+      ],
+      "status": "passed",
+      "connected": 2
+    },
+    {
+      "id": "physical:SparkFun-Passives-CA:v3e988239c7344ffd",
+      "name": "Capacitor Polarized",
+      "variant": "SparkFun-Passives-CAP_POL-PTH3",
+      "terminals": 2,
+      "unavailable": [
+        false,
+        false
+      ],
+      "status": "passed",
+      "connected": 2
+    },
+    {
+      "id": "physical:SparkFun-Passives-CA:v3f9883cc94b1b706",
+      "name": "Capacitor Polarized",
+      "variant": "SparkFun-Passives-CAP_POL-PTH4",
+      "terminals": 2,
+      "unavailable": [
+        false,
+        false
+      ],
+      "status": "passed",
+      "connected": 2
+    },
+    {
+      "id": "physical:SparkFun-Passives-CA:vc259f464874a1268",
+      "name": "Capacitor Polarized",
+      "variant": "SparkFun-Passives-CAP_POL-SMD",
+      "terminals": 2,
+      "unavailable": [
+        false,
+        false
+      ],
+      "status": "passed",
+      "connected": 2
+    },
+    {
+      "id": "physical:a9b4194c-7731-4413-b",
+      "name": "Ceramic Capacitor",
+      "variant": "a9b4194c-7731-4413-b04e-5c544638ef28CapacitorModuleID",
+      "terminals": 2,
+      "unavailable": [
+        false,
+        false
+      ],
+      "status": "passed",
+      "connected": 2
+    },
+    {
+      "id": "physical:75f728f5-a5d6-435d-8",
+      "name": "Ceramic Capacitor",
+      "variant": "75f728f5-a5d6-435d-8790-d57fd4f5cafeCapacitorModuleID",
+      "terminals": 2,
+      "unavailable": [
+        false,
+        false
+      ],
+      "status": "passed",
+      "connected": 2
+    },
+    {
+      "id": "physical:1e1cbd15-a784-4e41-a",
+      "name": "Ceramic Capacitor",
+      "variant": "1e1cbd15-a784-4e41-a3e7-fd0ce4380a2cCapacitorModuleID",
+      "terminals": 2,
+      "unavailable": [
+        false,
+        false
+      ],
+      "status": "passed",
+      "connected": 2
+    },
+    {
+      "id": "physical:100milCeramicCapacit",
+      "name": "Ceramic Capacitor",
+      "variant": "100milCeramicCapacitorModuleID",
+      "terminals": 2,
+      "unavailable": [
+        false,
+        false
+      ],
+      "status": "passed",
+      "connected": 2
+    },
+    {
+      "id": "physical:200milCeramicCapacit",
+      "name": "Ceramic Capacitor",
+      "variant": "200milCeramicCapacitorModuleID",
+      "terminals": 2,
+      "unavailable": [
+        false,
+        false
+      ],
+      "status": "passed",
+      "connected": 2
+    },
+    {
+      "id": "physical:9cb1a483-254b-4e1b-8",
+      "name": "Electrolytic Capacitor",
+      "variant": "9cb1a483-254b-4e1b-840c-fa7afc0ed5f8CapacitorModuleID",
+      "terminals": 2,
+      "unavailable": [
+        false,
+        false
+      ],
+      "status": "passed",
+      "connected": 2
+    },
+    {
+      "id": "physical:f80c6938-71e1-44a1-8",
+      "name": "Electrolytic Capacitor",
+      "variant": "f80c6938-71e1-44a1-867e-442332a78ca8CapacitorModuleID",
+      "terminals": 2,
+      "unavailable": [
+        false,
+        false
+      ],
+      "status": "passed",
+      "connected": 2
+    },
+    {
+      "id": "physical:e593865a-8a0f-4519-9",
+      "name": "Electrolytic Capacitor",
+      "variant": "e593865a-8a0f-4519-9b63-41a9c67e3b51CapacitorModuleID",
+      "terminals": 2,
+      "unavailable": [
+        false,
+        false
+      ],
+      "status": "passed",
+      "connected": 2
+    },
+    {
+      "id": "physical:fb258071-7a2a-49cf-b",
+      "name": "Electrolytic Capacitor",
+      "variant": "fb258071-7a2a-49cf-ba81-3dd52526a3aaCapacitorModuleID",
+      "terminals": 2,
+      "unavailable": [
+        false,
+        false
+      ],
+      "status": "passed",
+      "connected": 2
+    },
+    {
+      "id": "physical:LargeElectrolyticCap",
+      "name": "Electrolytic Capacitor",
+      "variant": "LargeElectrolyticCapacitorModuleID",
+      "terminals": 2,
+      "unavailable": [
+        false,
+        false
+      ],
+      "status": "passed",
+      "connected": 2
+    },
+    {
+      "id": "physical:MediumElectrolyticCa",
+      "name": "Electrolytic Capacitor",
+      "variant": "MediumElectrolyticCapacitorModuleID",
+      "terminals": 2,
+      "unavailable": [
+        false,
+        false
+      ],
+      "status": "passed",
+      "connected": 2
+    },
+    {
+      "id": "physical:SmallElectrolyticCap",
+      "name": "Electrolytic Capacitor",
+      "variant": "SmallElectrolyticCapacitorModuleID",
+      "terminals": 2,
+      "unavailable": [
+        false,
+        false
+      ],
+      "status": "passed",
+      "connected": 2
+    },
+    {
+      "id": "physical:capacitor_elko_goldc",
+      "name": "Electrolytic Capacitor",
+      "variant": "capacitor_elko_goldcap_4.0F_92eef0d1d2f548b9db9918a1769107d3_2",
+      "terminals": 2,
+      "unavailable": [
+        false,
+        false
+      ],
+      "status": "passed",
+      "connected": 2
+    },
+    {
+      "id": "physical:10mmPPCapacitor_Capa",
+      "name": "Film/Foil Capacitor",
+      "variant": "10mmPPCapacitor_CapacitorModuleID",
+      "terminals": 2,
+      "unavailable": [
+        false,
+        false
+      ],
+      "status": "passed",
+      "connected": 2
+    },
+    {
+      "id": "physical:15mmPPCapacitor_Capa",
+      "name": "Film/Foil Capacitor",
+      "variant": "15mmPPCapacitor_CapacitorModuleID",
+      "terminals": 2,
+      "unavailable": [
+        false,
+        false
+      ],
+      "status": "passed",
+      "connected": 2
+    },
+    {
+      "id": "physical:22.5mmPPCapacitor_Ca",
+      "name": "Film/Foil Capacitor",
+      "variant": "22.5mmPPCapacitor_CapacitorModuleID",
+      "terminals": 2,
+      "unavailable": [
+        false,
+        false
+      ],
+      "status": "passed",
+      "connected": 2
+    },
+    {
+      "id": "physical:27.5mmPPCapacitor_Ca",
+      "name": "Film/Foil Capacitor",
+      "variant": "27.5mmPPCapacitor_CapacitorModuleID",
+      "terminals": 2,
+      "unavailable": [
+        false,
+        false
+      ],
+      "status": "passed",
+      "connected": 2
+    },
+    {
+      "id": "physical:37.5mmPPCapacitor_Ca",
+      "name": "Film/Foil Capacitor",
+      "variant": "37.5mmPPCapacitor_CapacitorModuleID",
+      "terminals": 2,
+      "unavailable": [
+        false,
+        false
+      ],
+      "status": "passed",
+      "connected": 2
+    },
+    {
+      "id": "physical:5mmPPCapacitor_Capac",
+      "name": "Film/Foil Capacitor",
+      "variant": "5mmPPCapacitor_CapacitorModuleID",
+      "terminals": 2,
+      "unavailable": [
+        false,
+        false
+      ],
+      "status": "passed",
+      "connected": 2
+    },
+    {
+      "id": "physical:7.5mmPPCapacitor_Cap",
+      "name": "Film/Foil Capacitor",
+      "variant": "7.5mmPPCapacitor_CapacitorModuleID",
+      "terminals": 2,
+      "unavailable": [
+        false,
+        false
+      ],
+      "status": "passed",
+      "connected": 2
+    },
+    {
+      "id": "physical:8ef233d04556fe380f16",
+      "name": "P120PK-Y25BR10K",
+      "variant": "digikey-kicad:TT Electronics/BI:P120PK-Y25BR10K:digikey-footprints:Potentiometer_P120PK-Y25BR10K",
+      "terminals": 5,
+      "unavailable": [
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "status": "passed",
+      "connected": 5
+    },
+    {
+      "id": "physical:bda6bd75ae6f19212d62",
+      "name": "PHOTORESISTOR-SENSOR · Wokwi illustration",
+      "variant": "wokwi-photoresistor-sensor@34a216f66ec3b862c57e52d2232a9e39b108a4c7",
+      "terminals": 4,
+      "unavailable": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "status": "passed",
+      "connected": 4
+    },
+    {
+      "id": "physical:5BandResistorModuleI",
+      "name": "Resistor",
+      "variant": "5BandResistorModuleID",
+      "terminals": 2,
+      "unavailable": [
+        false,
+        false
+      ],
+      "status": "passed",
+      "connected": 2
+    },
+    {
+      "id": "physical:SparkFun-Passives-RE:v1ee92cf9560109ad",
+      "name": "Resistor",
+      "variant": "SparkFun-Passives-RESISTOR-2010-ResistorModuleID",
+      "terminals": 2,
+      "unavailable": [
+        false,
+        false
+      ],
+      "status": "passed",
+      "connected": 2
+    },
+    {
+      "id": "physical:SparkFun-Passives-RE:v5e4235d297a3a132",
+      "name": "Resistor",
+      "variant": "SparkFun-Passives-RESISTOR-2512-ResistorModuleID",
+      "terminals": 2,
+      "unavailable": [
+        false,
+        false
+      ],
+      "status": "passed",
+      "connected": 2
+    },
+    {
+      "id": "physical:857050e985cfa890908e",
+      "name": "RESISTOR · Wokwi illustration",
+      "variant": "wokwi-resistor@34a216f66ec3b862c57e52d2232a9e39b108a4c7",
+      "terminals": 2,
+      "unavailable": [
+        false,
+        false
+      ],
+      "status": "passed",
+      "connected": 2
+    },
+    {
+      "id": "physical:Shunt_Resistor_1",
+      "name": "Shunt_Resistor",
+      "variant": "Shunt_Resistor_1",
+      "terminals": 2,
+      "unavailable": [
+        false,
+        false
+      ],
+      "status": "passed",
+      "connected": 2
+    },
+    {
+      "id": "physical:fd80c64b-5cb0-4ae6-8",
+      "name": "Tantalum Capacitor",
+      "variant": "fd80c64b-5cb0-4ae6-8254-6db49f6504ebCapacitorModuleID",
+      "terminals": 2,
+      "unavailable": [
+        false,
+        false
+      ],
+      "status": "passed",
+      "connected": 2
+    },
+    {
+      "id": "physical:6c575724-27cc-446c-a",
+      "name": "Tantalum Capacitor",
+      "variant": "6c575724-27cc-446c-a1f0-febb6321a5c9CapacitorModuleID",
+      "terminals": 2,
+      "unavailable": [
+        false,
+        false
+      ],
+      "status": "passed",
+      "connected": 2
+    },
+    {
+      "id": "physical:89068509-60af-45bf-a",
+      "name": "Tantalum Capacitor",
+      "variant": "89068509-60af-45bf-a80d-a6a3b79f787fCapacitorModuleID",
+      "terminals": 2,
+      "unavailable": [
+        false,
+        false
+      ],
+      "status": "passed",
+      "connected": 2
+    },
+    {
+      "id": "physical:788a4e21-da42-4423-b",
+      "name": "Tantalum Capacitor",
+      "variant": "788a4e21-da42-4423-b1af-fcd61c29b057CapacitorModuleID",
+      "terminals": 2,
+      "unavailable": [
+        false,
+        false
+      ],
+      "status": "passed",
+      "connected": 2
+    },
+    {
+      "id": "physical:100milTantalumCapaci",
+      "name": "Tantalum Capacitor",
+      "variant": "100milTantalumCapacitorModuleID",
+      "terminals": 2,
+      "unavailable": [
+        false,
+        false
+      ],
+      "status": "passed",
+      "connected": 2
+    },
+    {
+      "id": "physical:200milTantalumCapaci",
+      "name": "Tantalum Capacitor",
+      "variant": "200milTantalumCapacitorModuleID",
+      "terminals": 2,
+      "unavailable": [
+        false,
+        false
+      ],
+      "status": "passed",
+      "connected": 2
+    },
+    {
+      "id": "physical:8e0a0f88d0be8b6b1db3",
+      "name": "TC33X-2-103E",
+      "variant": "digikey-kicad:Bourns Inc.:TC33X-2-103E:digikey-footprints:Trimpot_3.8mmx3.6mm_TC33X-2-103E",
+      "terminals": 3,
+      "unavailable": [
+        false,
+        false,
+        false
+      ],
+      "status": "passed",
+      "connected": 3
+    },
+    {
+      "id": "physical:5bdc998f54397aeafe0a",
+      "name": "Variable Capacitor",
+      "variant": "trimmer_2_1VariableCapacitorModuleID",
+      "terminals": 2,
+      "unavailable": [
+        false,
+        false
+      ],
+      "status": "passed",
+      "connected": 2
+    },
+    {
+      "id": "physical:c6149edf28fc8f99cb7d",
+      "name": "Variable Capacitor",
+      "variant": "trimmer_2_2VariableCapacitorModuleID",
+      "terminals": 2,
+      "unavailable": [
+        false,
+        false
+      ],
+      "status": "passed",
+      "connected": 2
+    },
+    {
+      "id": "physical:f445e3a161f9f84786b3",
+      "name": "Variable Capacitor",
+      "variant": "trimmer_2_2_holeVariableCapacitorModuleID",
+      "terminals": 2,
+      "unavailable": [
+        false,
+        false
+      ],
+      "status": "passed",
+      "connected": 2
+    },
+    {
+      "id": "physical:504bdd32dfb85963a330",
+      "name": "Variable Capacitor",
+      "variant": "trimmer_3_1_vVariableCapacitorModuleID",
+      "terminals": 3,
+      "unavailable": [
+        false,
+        false,
+        false
+      ],
+      "status": "passed",
+      "connected": 3
+    },
+    {
+      "id": "physical:658c8b82498a8d5da8db",
+      "name": "Variable Capacitor",
+      "variant": "trimmer_3_2_v_holeVariableCapacitorModuleID",
+      "terminals": 3,
+      "unavailable": [
+        false,
+        false,
+        false
+      ],
+      "status": "passed",
+      "connected": 3
+    },
+    {
+      "id": "physical:adc8d0089aa2433f14b8",
+      "name": "Variable Capacitor",
+      "variant": "trimmer_3_3_pVariableCapacitorModuleID",
+      "terminals": 3,
+      "unavailable": [
+        false,
+        false,
+        false
+      ],
+      "status": "passed",
+      "connected": 3
+    },
+    {
+      "id": "physical:0674c2b0a2cd07a701a4",
+      "name": "Variable Capacitor",
+      "variant": "trimmer_3_4_pVariableCapacitorModuleID",
+      "terminals": 3,
+      "unavailable": [
+        false,
+        false,
+        false
+      ],
+      "status": "passed",
+      "connected": 3
+    },
+    {
+      "id": "physical:3053baa90c5e9524f211",
+      "name": "Variable Capacitor",
+      "variant": "trimmer_smd1VariableCapacitorModuleID",
+      "terminals": 2,
+      "unavailable": [
+        false,
+        false
+      ],
+      "status": "passed",
+      "connected": 2
+    },
+    {
+      "id": "physical:74d74c6c66af55f1c450",
+      "name": "Variable Capacitor",
+      "variant": "trimmer_smd2VariableCapacitorModuleID",
+      "terminals": 2,
+      "unavailable": [
+        false,
+        false
+      ],
+      "status": "passed",
+      "connected": 2
+    }
+  ],
+  "errors": []
+}

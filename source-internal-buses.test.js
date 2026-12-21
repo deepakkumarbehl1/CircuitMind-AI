@@ -1,7 +1,7 @@
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm')
 test('source-declared buses reach every matching production definition and survive old snapshots',()=>{
  const context={window:{addEventListener(){}},document:{getElementById(){return null}}};vm.createContext(context)
- for(const file of ['coreLibrary.js','adafruitLibrary.js','kicadPackageLibrary.js','imported-library.js','source-pin-repairs.js','source-internal-buses.js','catalog.js','components.js'])
+ for(const file of ['coreLibrary.js','adafruitLibrary.js','kicadPackageLibrary.js','imported-library.js','source-pin-repairs.js','source-internal-buses.js','source-label-repairs.js','catalog.js','components.js'])
   vm.runInContext(fs.readFileSync(file,'utf8'),context,{filename:file})
  const lib=context.window.CircuitMindPhysicalLibrary,parts=context.window.CircuitMindParts,records=context.window.CircuitMindSourceInternalBuses
  const profiles=new Map(lib.profiles.map(p=>[p.id+'|'+p.variant,p]))
