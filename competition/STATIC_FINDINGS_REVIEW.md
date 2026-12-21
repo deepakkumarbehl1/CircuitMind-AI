@@ -8,9 +8,9 @@ Local addresses in browser harnesses, installation instructions and the local co
 
 The application review found an unresolved architecture link could dereference a missing circuit. The map now displays an unresolved-link message. Academy lesson text is escaped before insertion into markup. Firmware export now assigns unique sketch folders when controller names collide.
 
-HTML insertion alone does not prove injection. Existing architecture and canvas escaping controls remain in place. The report's HTML signals include static templates and escaped values; individual data-flow verification remains necessary for any unreviewed dynamic path.
+HTML insertion alone does not prove injection. Reviewed rendering paths include static templates and escaped text in Studio, Architect, the editor and the universal canvas. Physical artwork now accepts local asset paths only and no longer emits an inline error handler. Imported workspace definitions with invalid dimensions, duplicate pin IDs or nonnumeric terminal coordinates are rejected. These checks do not constitute a complete security audit of every HTML sink.
 
 The focused triage script can be run with the original report path as its first argument. The report does not establish that all runtime paths are free of defects.
 
-The full regression suite passed 341 tests on the working tree. Existing uncommitted changes were present during verification.
+The full regression suite passed 343 tests on the working tree after artwork and embedded-definition validation. Existing uncommitted changes were present during verification.
 The startup browser smoke passed after updating its navigation to the current Review and Studio controls. Earlier attempts exposed stale locators and an open component drawer intercepting Undo. The final run includes startup degradation, migration, saved electrical evidence, safety/BOM and correction undo/redo scenarios.

@@ -1,6 +1,7 @@
 // Original vector artwork. Geometry illustrates connector order, not fabrication dimensions.
 const HardwareArt=(()=>{
  const box=(x,y,w,h,color,r=2)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'" fill="'+color+'"/>'
+ const localAsset=value=>typeof value==='string'&&/^(?:\/)?assets\/[a-zA-Z0-9_./-]+\.(?:png|svg|jpe?g|webp)$/i.test(value)&&!value.split('/').includes('..')?value:null
  const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
  const txt=(x,y,s,size=10,color='#f8fcff')=>'<text x="'+x+'" y="'+y+'" font-size="'+size+'" text-anchor="middle" fill="'+color+'">'+esc(s)+'</text>'
  const circle=(x,y,r,c)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>'
@@ -10,22 +11,22 @@ const HardwareArt=(()=>{
  const metal='url(#steel)'
  function art(p){
   const placeholder=()=>'<g class="asset-fallback" data-artwork-status="'+esc(p.assetStatus||'missing-artwork')+'" pointer-events="none">'+box(0,0,p.w,p.h,'#263746',3)+txt(p.w/2,p.h*.48,'ARTWORK UNAVAILABLE',Math.min(12,p.w/13,p.h/4),'#f0c674')+txt(p.w/2,p.h*.75,String(p.name||'Component').slice(0,28),Math.min(11,p.w/20,p.h/4))+'</g>'
-  if(p.art==='physical'&&(!p.asset||p.assetStatus==='ambiguous-source-artwork'))return placeholder()
+  if(p.art==='physical'&&(!localAsset(p.asset)||p.assetStatus==='ambiguous-source-artwork'))return placeholder()
   // Imported physical artwork already contains the documented body and
   // markings. Keep it on its own visual layer so the generic renderer does
   // not add an unrelated card/rectangle or duplicate component label.
-  if(p.asset){
+  if(localAsset(p.asset)){
    // Keep a clearly labelled fallback when an asset is unavailable. A failed
    // request must never turn a valid placed component into an empty, invisible
    // record; the fallback is intentionally distinct from source-backed art.
    const fallback='<g class="asset-fallback" data-artwork-status="source-backed-physical-artwork" pointer-events="none" opacity=".9">'+box(0,0,p.w,p.h,'#263746',8)+box(12,12,Math.max(20,p.w-24),Math.max(20,p.h-40),'#17232f',5)+txt(p.w/2,Math.max(24,p.h-12),String(p.name||'physical component').slice(0,28),Math.min(13,Math.max(8,p.w/16)),'#d9e3ea')+'</g>'
-   return fallback+'<image href="'+esc(p.asset)+'" x="0" y="0" width="'+p.w+'" height="'+p.h+'" preserveAspectRatio="xMidYMid meet" pointer-events="none" onerror="this.remove()"/>'
+   return fallback+'<image href="'+esc(p.asset)+'" x="0" y="0" width="'+p.w+'" height="'+p.h+'" preserveAspectRatio="xMidYMid meet" pointer-events="none"/>'
   }
   let body=box(0,0,p.w,p.h,p.type==='board'?'#142d32':p.art==='rtc'?'#165d87':'#4b327d',10)
   const hole=(x,y)=>circle(x,y,10,'#e4ba79')+circle(x,y,7,'#151d2b')
   if(p.art==='symbol'||p.art==='generic'){
    body+=box(3,3,p.w-6,p.h-6,p.art==='generic'?'#173637':'#213b50',8)
-   if(p.art==='generic'){if(p.asset)body+='<image href="'+String(p.asset).replace(/"/g,'&quot;')+'" x="18" y="24" width="'+(p.w-36)+'" height="'+(p.h-48)+'" preserveAspectRatio="xMidYMid meet"/>';else body+=chip(36,55,86,98,12)+txt(78,108,'MCU',16)+box(51,p.h-36,57,38,metal)}
+   if(p.art==='generic'){body+=chip(36,55,86,98,12)+txt(78,108,'MCU',16)+box(51,p.h-36,57,38,metal)}
   }else if(p.art==='p4'){
    body+=box(4,4,47,421,'#0c1923')+chip(148,133,90,92,20)+txt(193,183,'ESP32-P4',14)+txt(181,267,'FUNCTION EV',15)+txt(181,285,'v1.5.2')
    body+=box(112,8,92,71,metal)+box(223,15,82,53,'#272830')+box(325,110,23,125,'#eee8db')+box(270,182,24,120,'#d9d3ca')

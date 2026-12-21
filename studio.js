@@ -322,8 +322,20 @@ if(!window.CircuitMindMentorUI)loadStudioOptional('mentor-ui.js')
 if(!window.CircuitMindHardwareAdvisor)loadStudioOptional('hardware-advisor.js')
 if(!window.CircuitMindSimulation)loadStudioOptional('simulation.js')
 const maxWorkspaceBytes=5*1024*1024,maxSnapshots=8
-const isValidWorkspace=value=>Boolean(value&&Array.isArray(value.projects)&&value.projects.length&&Number.isInteger(value.active)&&value.projects[value.active]&&value.projects.every(p=>p&&typeof p.name==='string'&&Array.isArray(p.circuits)&&p.circuits.length&&Number.isInteger(p.current)&&p.circuits[p.current]&&Array.isArray(p.links)&&p.circuits.every(c=>c&&typeof c.name==='string'&&Array.isArray(c.loads)&&(c.ports==null||Array.isArray(c.ports)))))
-const isValidProject=value=>Boolean(value&&typeof value.name==='string'&&Array.isArray(value.circuits)&&value.circuits.length&&Array.isArray(value.links)&&value.circuits.every(c=>c&&typeof c.name==='string'&&Array.isArray(c.loads)&&(c.ports==null||Array.isArray(c.ports))))
+const validEmbeddedDefinitions=c=>c.loads.every(load=>{
+ if(!load||typeof load!=='object')return false
+ const p=load.definition
+ if(!p)return true
+ if(!Array.isArray(p.pads))return false
+ if(!Number.isFinite(p.w)||!Number.isFinite(p.h)||p.w<=0||p.h<=0)return false
+ const ids=new Set()
+ return p.pads.every(a=>{
+  if(!a||typeof a.id!=='string'||!a.id||ids.has(a.id)||typeof a.label!=='string'||!Number.isFinite(a.x)||!Number.isFinite(a.y))return false
+  ids.add(a.id);return true
+ })
+})
+const isValidWorkspace=value=>Boolean(value&&Array.isArray(value.projects)&&value.projects.length&&Number.isInteger(value.active)&&value.projects[value.active]&&value.projects.every(p=>p&&typeof p.name==='string'&&Array.isArray(p.circuits)&&p.circuits.length&&Number.isInteger(p.current)&&p.circuits[p.current]&&Array.isArray(p.links)&&p.circuits.every(c=>c&&typeof c.name==='string'&&Array.isArray(c.loads)&&validEmbeddedDefinitions(c)&&(c.ports==null||Array.isArray(c.ports)))))
+const isValidProject=value=>Boolean(value&&typeof value.name==='string'&&Array.isArray(value.circuits)&&value.circuits.length&&Array.isArray(value.links)&&value.circuits.every(c=>c&&typeof c.name==='string'&&Array.isArray(c.loads)&&validEmbeddedDefinitions(c)&&(c.ports==null||Array.isArray(c.ports))))
 let workspace=initialWorkspace(),storageOK=true,lastPersistedWorkspace=null
 try{
  if(localStorage.cmWorkspace){

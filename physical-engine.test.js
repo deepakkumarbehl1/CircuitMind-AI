@@ -13,6 +13,30 @@ test('documented board profiles preserve physical header identity and asset meta
   assert.equal(circuit.asset, '/assets/components/esp32-s3-generated.png')
   assert.equal(circuit.profile, 's3-N8@1')
 })
+test('portable embedded definitions reject malformed geometry and duplicate pins', () => {
+  const source = fs.readFileSync('studio.js', 'utf8')
+  const context = {}
+  vm.createContext(context)
+  vm.runInContext(source.slice(source.indexOf('const validEmbeddedDefinitions='), source.indexOf('const isValidWorkspace=')), context)
+  const valid = vm.runInContext('validEmbeddedDefinitions', context)
+  const pin = {id:'1', label:'IN', x:10, y:20}
+  const circuit = definition => ({loads:[{definition}]})
+  assert.equal(valid(circuit({w:100,h:80,pads:[pin]})), true)
+  assert.equal(valid(circuit({w:'100" onload="x',h:80,pads:[pin]})), false)
+  assert.equal(valid(circuit({w:100,h:80,pads:[pin,pin]})), false)
+  assert.equal(valid(circuit({w:100,h:80,pads:[{...pin,x:'10'}]})), false)
+})
+test('physical artwork rejects external and traversal paths', () => {
+  const context = {}
+  vm.createContext(context)
+  vm.runInContext(fs.readFileSync('art.js', 'utf8'), context)
+  const art = vm.runInContext('HardwareArt', context)
+  for (const asset of ['https://example.com/a.svg', '/assets/../private.svg', '/assets/a.svg" onload="alert(1)']) {
+    const svg = art.art({asset, name:'Test', w:120, h:80, pads:[], type:'module', art:'physical'})
+    assert.doesNotMatch(svg, /<image|onload=/)
+    assert.match(svg, /asset-fallback/)
+  }
+})
 
 test('universal physical modules retain assets through the netlist model', () => {
   const physical = { id: 'fixture-hc', type: 'module', name: 'HC-SR04', asset: '/assets/components/hc-sr04-module.svg', w: 220, h: 100, art: 'generic', pads: [{ id: 'vcc', label: 'VCC', kind: 'power', x: 20, y: 80 }, { id: 'gnd', label: 'GND', kind: 'ground', x: 40, y: 80 }] }
