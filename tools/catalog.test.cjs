@@ -26,6 +26,7 @@ test('legacy source records normalize into one searchable, placeable registry', 
   assert.ok(!library.search('CP_Elec_10x10.5').some(p=>p.profileKind==='footprint-template'))
   assert.equal(library.get(template.id).id,template.id)
   const imu=library.search('SEN0140').find(p=>p.profileKind==='module-package')
+  assert.ok(library.search('Arduino_Pro_Mini').some(p=>p.profileKind==='module-package'&&p.assetStatus==='generated-package'))
   assert.ok(imu&&imu.manufacturer==='DFRobot'&&imu.assetStatus==='generated-package')
   assert.deepEqual(Array.from(imu.pads,p=>p.label).sort(),['GND','SCL','SDA','VIN'])
   assert.ok(imu.pads.every(p=>p.electricalType&&Number.isFinite(p.x)&&Number.isFinite(p.y)))

@@ -234,10 +234,10 @@ function labelPlan(p,zoomScale){
   counts.set(name,(counts.get(name)||0)+1);numberCounts.set(key,(numberCounts.get(key)||0)+1)
  }
  const displayName=pin=>{
-  const name=String(pin.label||pin.id),number=String(pin.number||pin.id).replace(/^connector(\d+)$/i,'$1')
-  if(counts.get(name)<2)return null
+  const raw=String(pin.label||pin.id),name=globalThis.CircuitMindPinLabel?.format(raw).text||raw,number=String(pin.number||pin.id).replace(/^connector(\d+)$/i,'$1')
+  if(counts.get(raw)<2)return null
   if(/^connector\d+$/i.test(pin.id)&&(!pin.number||pin.number===pin.id))return name
-  return name+' ['+number+(numberCounts.get(name+'|'+number)>1?' · '+pin.id:'')+']'
+  return name+' ['+number+(numberCounts.get(raw+'|'+number)>1?' · '+pin.id:'')+']'
  }
  const sides=new Map(p.pads.map(pin=>[pin.id,pin.x<p.w/2?'left':'right']))
  // Headers along a horizontal edge keep their left-to-right order. This
@@ -316,7 +316,7 @@ function canvasLabelPlans(all,scale,showLegacy,highlighted=new Set()){
   // available in the inspector and return automatically when zooming in.
   const detail=Math.min(o.w,o.h)*scale>=48&&Math.max(o.w,o.h)*scale>=95
   for(const pin of o.p.pads){
-   const label=labels.get(pin.id),text=String(label.text||(o.p.type==='board'&&pin.kind==='gpio'&&/^\d+$/.test(String(pin.label))?'IO'+pin.label:pin.label||pin.id))
+   const label=labels.get(pin.id),text=String(label.text||(o.p.type==='board'&&pin.kind==='gpio'&&/^\d+$/.test(String(pin.label))?'IO'+pin.label:globalThis.CircuitMindPinLabel?.format(pin.label).text||pin.label||pin.id))
    // Dense socket arrays retain every physical hit target and inspector entry.
    // Only connected or selected terminals need leaders at overview scale.
    const inline=dense&&!highlighted.has(o.i+':'+pin.id)&&!autoFrame&&separated(pin)
@@ -522,7 +522,8 @@ window.CircuitMindSpotlightTerminal=(i,pad)=>{
   return el
  }
  const scale=Math.max(.1,map.clientWidth/view.w),font=13/scale
- const name=pin.label||'Name unknown',width=Math.min(view.w-12/scale,(name.length*7.9+20)/scale),height=25/scale
+ const formatted=globalThis.CircuitMindPinLabel?.format(pin.label)
+ const name=formatted?.text||pin.label||'Name unknown',width=Math.min(view.w-12/scale,(name.length*7.9+20)/scale),height=25/scale
  let x=point.x+14/scale
  if(x+width>view.x+view.w-4/scale)x=point.x-width-14/scale
  x=Math.max(view.x+4/scale,Math.min(x,view.x+view.w-width-4/scale))
@@ -532,7 +533,8 @@ window.CircuitMindSpotlightTerminal=(i,pad)=>{
  group.append(make('path',{d:'M'+point.x+' '+point.y+' L'+Math.max(x,Math.min(point.x,x+width))+' '+(y+height/2),stroke:'#e75838','stroke-width':1.5/scale}))
  group.append(make('rect',{x,y,width,height,rx:4/scale,fill:'#183445',stroke:'#e75838','stroke-width':1/scale}))
  const label=make('text',{x:x+8/scale,y:y+17/scale,'font-size':font,fill:'#fff','font-family':'monospace'})
- const detail=make('title',{});detail.textContent=name+' · source ID '+pin.id;group.append(detail);label.textContent=name;group.append(label);svg.append(group)
+ if(formatted?.activeLow)label.setAttribute('text-decoration','overline')
+ const detail=make('title',{});detail.textContent=name+(formatted?.activeLow?' · active low':'')+' · source label '+pin.label+' · source ID '+pin.id;group.append(detail);label.textContent=name;group.append(label);svg.append(group)
 }
 window.CircuitMindLocateTerminal=(i,pad)=>{
  const point=terminalWorld({i,pad})

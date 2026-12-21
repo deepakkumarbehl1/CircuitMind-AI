@@ -4,7 +4,7 @@
  'use strict'
  function layout(part){
   const pins=part.pads||[],scale=Math.min(440/Math.max(part.w,1),300/Math.max(part.h,1))
-  const sides=[[],[],[],[]],label=p=>String(p.label||'Name unknown')
+  const sides=[[],[],[],[]],label=p=>globalThis.CircuitMindPinLabel?.format(p.label).text||String(p.label||'Name unknown')
   for(const pin of pins){
    const edge=pin.y<=part.h*.18?2:pin.y>=part.h*.82?3:pin.x<part.w/2?0:1
    sides[edge].push(pin)
@@ -62,12 +62,13 @@
    const {x,y,label,side,labelX,labelY,pin,anchor}=entry
    const g=el('g',{tabindex:0,role:'button','aria-label':'Locate '+label+', source ID '+pin.id,'data-pin-id':pin.id,class:'pin-map-entry'})
    const title=el('title')
-   title.textContent=label+' · source ID '+pin.id+' · '+(pin.positionEvidence?.status||'manufacturer position unverified')+(pin.positionEvidence?' · '+pin.positionEvidence.boardPad:'')+(pin.positionEvidence?.seriesPath?' · Via '+pin.positionEvidence.seriesPath.element+' to '+pin.positionEvidence.seriesPath.toNet:'')
+   title.textContent=label+' · source label '+pin.label+' · source ID '+pin.id+' · '+(pin.positionEvidence?.status||'manufacturer position unverified')+(pin.positionEvidence?' · '+pin.positionEvidence.boardPad:'')+(pin.positionEvidence?.seriesPath?' · Via '+pin.positionEvidence.seriesPath.element+' to '+pin.positionEvidence.seriesPath.toNet:'')
    g.append(title)
    const endX=side<2?(side?labelX-8:labelX+8):labelX,endY=side===2?labelY+7:side===3?labelY-9:labelY
    const leader=el('path',{d:'M'+x+' '+y+' L'+endX+' '+endY,fill:'none',stroke:'#829ba9','stroke-width':1})
    const dot=el('circle',{cx:x,cy:y,r:3,fill:'#e5b774',stroke:'#263a48','stroke-width':1})
    const text=el('text',{x:labelX,y:labelY+4,'text-anchor':anchor,'font-size':13,fill:'currentColor'})
+   if(globalThis.CircuitMindPinLabel?.format(pin.label).activeLow)text.setAttribute('text-decoration','overline')
    text.textContent=label
    const hit=el('rect',{x:side===2||side===3?labelX-label.length*4-5:side?labelX-5:labelX-label.length*8-5,y:labelY-10,width:label.length*8+10,height:20,fill:'transparent'})
    g.append(leader,dot,text,hit)
@@ -76,6 +77,11 @@
    svg.append(g)
   }
   scroll.append(svg);dialog.append(header,help)
+  const agreement=document.createElement('p')
+  agreement.textContent='Checking source drawing…';dialog.append(agreement)
+  root.CircuitMindPinAgreement?.load().then(index=>{
+   agreement.textContent=root.CircuitMindPinAgreement.describe(root.CircuitMindPinAgreement.match(index,part))
+  }).catch(()=>{agreement.textContent='Source comparison unavailable. Verify the physical pinout before wiring.'})
   if(pcb){
    const toggle=document.createElement('button');toggle.type='button'
    toggle.textContent=layoutView?'View assembled module':'View manufacturer PCB layout'

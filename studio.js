@@ -111,6 +111,24 @@ function constructIdeShell(){
  inspector.prepend(selectedCard)
  selectedCard.querySelector('#studioInspectorClose').onclick=()=>{main.dataset.inspector='collapsed'}
  selectedCard.querySelector('#studioSelectedRemove').onclick=()=>document.getElementById('remove').click()
+ const agreementNote=document.createElement('p')
+ agreementNote.id='studioPinAgreement';agreementNote.setAttribute('role','status')
+ selectedCard.querySelector('details').prepend(agreementNote)
+ let agreementRequest=0
+ function refreshPinAgreement(){
+  const request=++agreementRequest,load=d.loads[idx]
+  if(!load){agreementNote.textContent='';return}
+  const part=Parts.model(load)
+  agreementNote.textContent='Checking source drawing…'
+  window.CircuitMindPinAgreement.load().then(index=>{
+   if(request!==agreementRequest||d.loads[idx]!==load)return
+   agreementNote.textContent=window.CircuitMindPinAgreement.describe(window.CircuitMindPinAgreement.match(index,part))
+  }).catch(()=>{
+   if(request===agreementRequest)agreementNote.textContent='Source comparison unavailable. Verify the physical pinout before wiring.'
+  })
+ }
+ selectedCard.querySelector('details').addEventListener('toggle',()=>{if(selectedCard.querySelector('details').open)refreshPinAgreement()})
+ selectedCard.addEventListener('pin-agreement-refresh',refreshPinAgreement)
  selectedCard.querySelector('#studioSelectedReview').onclick=()=>go('Review')
  const simulationPanel=document.getElementById('simulationPanel')
  if(simulationPanel){
@@ -888,6 +906,7 @@ function edit(){
   selection.hidden=!l
   if(l){
    const physical=Parts.model(l),terminals=physical?.pads?.length||0
+   if(selection.querySelector('details').open)selection.dispatchEvent(new Event('pin-agreement-refresh'))
    const pinMapIndex=idx
    $('studioFullPinMap').onclick=()=>window.CircuitMindPinMap?.open(physical,{art:p=>HardwareArt.art(p),locate:pad=>window.CircuitMindLocateTerminal?.(pinMapIndex,pad)})
    $('studioFullPinMap').disabled=!physical?.pads?.length
@@ -904,8 +923,9 @@ function edit(){
     const item=document.createElement('li')
     const label=document.createElement('span'),select=document.createElement('button'),locate=document.createElement('button'),componentIndex=idx
     const name=document.createElement('strong'),note=document.createElement('small')
-    name.textContent=pin.label||'Name unknown'
-    note.textContent='source ID '+pin.id+' · '+(pin.electricalType||'electrical role unverified')+(pin.positionEvidence?' · '+(pin.positionEvidence.status==='board-position-matched'?'Position matches manufacturer PCB':'Net matches PCB; position unverified')+' · '+pin.positionEvidence.boardPad:' · manufacturer position unverified')+(pin.positionEvidence?.seriesPath?' · via '+pin.positionEvidence.seriesPath.element+' to '+pin.positionEvidence.seriesPath.toNet:'')
+    const formatted=globalThis.CircuitMindPinLabel?.format(pin.label)
+    name.textContent=formatted?.text||pin.label||'Name unknown'
+    note.textContent='source ID '+pin.id+(pin.label?.includes('~{')?' · active low (source '+pin.label+')':'')+' · '+(pin.electricalType||'electrical role unverified')+(pin.positionEvidence?' · '+(pin.positionEvidence.status==='board-position-matched'?'Position matches manufacturer PCB':'Net matches PCB; position unverified')+' · '+pin.positionEvidence.boardPad:' · manufacturer position unverified')+(pin.positionEvidence?.seriesPath?' · via '+pin.positionEvidence.seriesPath.element+' to '+pin.positionEvidence.seriesPath.toNet:'')
     label.append(name,note)
     select.type='button';select.textContent='Wire from pin'
     select.onclick=()=>window.CircuitMindSelectTerminal?.(componentIndex,pin.id)

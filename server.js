@@ -38,6 +38,7 @@ files.set('/correction-engine.js','correction-engine.js')
 files.set('/enrichment.js','enrichment.js')
 files.set('/enrichment-dashboard.js','enrichment-dashboard.js')
 files.set('/catalog.js','catalog.js')
+for(const file of ['pin-label.js','pin-agreement-signature.js','pin-agreement.js','source-pin-agreement.json'])files.set('/'+file,file)
 files.set('/board-pin-evidence.js','board-pin-evidence.js')
 files.set('/board-layouts.js','board-layouts.js')
 for(const layout of require('./board-layouts.js')){
@@ -82,7 +83,7 @@ function createServer(key=process.env.OPENROUTER_API_KEY,request=fetch,guard=req
  try{content=fs.readFileSync(path.isAbsolute(file)?file:__dirname+'/'+file)}catch{return send(404,{error:'Application resource unavailable.'})}
  if(file==='index.html')content=Buffer.from(content.toString().replace('<script src=engine.js>','<script src=fflate.js></script><script src=documentation.js></script><script src=engine.js>').replace('<button id=exportBtn>Export project ↓</button>','<button id=exportBtn>Export project ↓</button><button id=documentationBtn type="button">Documentation & exports</button>').replace('</header>','</header><dialog id=documentationDialog aria-labelledby=documentationTitle><form method="dialog" class="export-form"><div class="appearance-heading"><div><h2 id="documentationTitle">Project documentation & exports</h2><p>Generated from saved topology and deterministic findings. Unknown values remain marked for review.</p></div><button value="cancel">Close</button></div><div id="documentationPreview" class="export-preview"></div><section class="export-actions"><button type="button" data-export="report">Report PDF</button><button type="button" data-export="bom">BOM CSV</button><button type="button" data-export="wiring">Wiring CSV</button><button type="button" data-export="svg">Diagram SVG</button><button type="button" data-export="json">Portable project JSON</button></section></form></dialog>'))
  const ext=String(file).toLowerCase().match(/\.[a-z0-9]+$/)?.[0]||''
- const contentType={'.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8','.mjs':'text/javascript; charset=utf-8','.html':'text/html; charset=utf-8','.svg':'image/svg+xml','.png':'image/png','.jpg':'image/jpeg','.jpeg':'image/jpeg','.webp':'image/webp'}[ext]||'application/octet-stream'
+ const contentType={'.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8','.json':'application/json; charset=utf-8','.mjs':'text/javascript; charset=utf-8','.html':'text/html; charset=utf-8','.svg':'image/svg+xml','.png':'image/png','.jpg':'image/jpeg','.jpeg':'image/jpeg','.webp':'image/webp'}[ext]||'application/octet-stream'
  res.writeHead(200,{'Content-Type':contentType,'X-Content-Type-Options':'nosniff'})
  return res.end(content)
  }

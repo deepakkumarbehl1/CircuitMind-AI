@@ -1,5 +1,12 @@
 # Production visual and wiring verification
 
+## Latest source-pin follow-up
+
+See [source pin agreement](SOURCE_PIN_AGREEMENT.md) for the current 6,104-record
+audit, updated category totals, per-record evidence and limitations. The
+historical results below describe the earlier checkpoint. Fresh production
+captures are in [latest studio](latest-studio/).
+
 This follow-up continues the visual-usability branch after `9ac10bf9`. It
 preserves the approved production interface and historical evidence. No
 remote publication was performed.

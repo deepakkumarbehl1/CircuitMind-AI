@@ -1,0 +1,52 @@
+// Load the source comparison index only when the inspector needs it.
+(function(root){
+ let pending
+ function load(){
+  if(!pending)pending=fetch('/source-pin-agreement.json').then(r=>{
+   if(!r.ok)throw Error('Source comparison unavailable')
+   return r.json()
+  }).then(data=>({
+   sources:new Map(data.sources.map(s=>[s.file,s.sha256])),
+   records:new Map(data.records.map(r=>[r.id+'|'+r.variant+'|'+r.artwork,r]))
+  })).catch(error=>{pending=null;throw error})
+  return pending
+ }
+ function match(index,part,registry=root.CircuitMindPhysicalLibrary){
+  if(!part||!['source-backed-physical-artwork','generated-package'].includes(part.assetStatus))return null
+  // Saved projects may contain edited or older snapshots. Verify geometry
+  // against the current definition even if the snapshot carries a signature.
+  const current=registry?.get(part.id,part.variant)
+  if(current!==part){
+   if(!current||current.variant!==part.variant||current.asset!==part.asset||
+      current.w!==part.w||current.h!==part.h||current.pads.length!==part.pads?.length)return null
+   const pins=new Map(current.pads.map(p=>[p.id,p]))
+   if(!part.pads.every(p=>{const q=pins.get(p.id);return q&&q.label===p.label&&q.x===p.x&&q.y===p.y&&q.number===p.number&&q.electricalType===p.electricalType}))return null
+   if(part.sourcePinSignature&&part.sourcePinSignature!==current.sourcePinSignature)return null
+  }
+  const signature=current?.sourcePinSignature
+  if(!signature)return null
+  const artwork=part.asset?.match(/^\/assets\/parts\/([a-f0-9]{64})\.svg$/)?.[1]
+  if(!artwork)return null
+  const id=(part.legacyId||part.id).replace(/^physical:/,'')
+  const record=index.records.get(id+'|'+part.variant+'|'+artwork)
+  if(part.assetStatus==='generated-package'&&record?.scope!=='kicad-symbol-footprint')return null
+  if(part.assetStatus==='source-backed-physical-artwork'&&record?.scope==='kicad-symbol-footprint')return null
+  return record?.signature===signature?{...record,sha256:index.sources.get(record.source)}:null
+ }
+ function describe(record){
+  if(record?.scope==='kicad-symbol-footprint')return 'Pin numbers, names, electrical types and positions match the pinned KiCad symbol and footprint ('+record.source+', SHA-256 '+record.sha256?.slice(0,12)+'). This is a package projection; operating limits and assembled-board wiring remain unverified.'
+  return record?'All displayed pin names and positions match the pinned Fritzing drawing within source rounding ('+record.source+', SHA-256 '+record.sha256?.slice(0,12)+'). This does not certify the physical hardware.':
+   'No matching source comparison is available for this displayed variant. Verify the physical pinout before wiring.'
+ }
+ function unmatchedReason(index,part){
+  if(part.sourceReview)return 'source-mapping-review-required'
+  if(part.assetStatus==='ambiguous-source-artwork')return 'ambiguous-artwork-quarantined'
+  if(!['source-backed-physical-artwork','generated-package'].includes(part.assetStatus))return part.assetStatus||'no-source-artwork'
+  const artwork=part.asset?.match(/^\/assets\/parts\/([a-f0-9]{64})\.svg$/)?.[1]
+  const id=String(part.legacyId||part.id||'').replace(/^physical:/,'')
+  if(!artwork||!index.records.has(id+'|'+part.variant+'|'+artwork))return 'no-pinned-comparison'
+  return 'registry-identity-or-pin-geometry-differs'
+ }
+ root.CircuitMindPinAgreement={load,match,describe,unmatchedReason}
+ if(typeof module!=='undefined')module.exports={match}
+})(typeof window!=='undefined'?window:globalThis)

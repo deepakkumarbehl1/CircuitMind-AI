@@ -264,3 +264,10 @@ three optional manufacturer PCB views, and remaining verification limits.
 The final local regression run passed 399 tests and the acceptance validator
 passed 38 gates with 41 focused checks. The mixed simulation remains partial.
 No remote publication was performed.
+
+The [source-pin follow-up](verification/visual-usability/production-followup/SOURCE_PIN_AGREEMENT.md)
+compares 6,104 searchable records with pinned source mappings. It records
+5,395 matches and 709 without indexed agreement. The live inspector exposes
+the comparison scope and KiCad active-low labels retain their source notation
+in details. The local regression suite passed 402 tests and the acceptance
+validator passed 38 gates. Source agreement is not hardware certification.

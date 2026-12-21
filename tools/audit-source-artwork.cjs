@@ -26,6 +26,7 @@ const labelReviews=require('../source-label-repairs.js'),verifiedLabelReviews=[]
 const labelOverlay=new Map(labelReviews.map(r=>[r.id+'|'+r.variant+'|'+r.artwork,r]))
 function effective(row){const r=repairs.get(row[0]+'|'+row[5]+'|'+row[6]);if(!r)return row;const copy=row.slice();copy[6]=r.artwork;copy[7]=r.w;copy[8]=r.h;copy[9]=r.pads;copy[10]=r.internal;return copy}
 const seen=new Set(),results=[],exceptions=[],busRepairs=[],busConflicts=[]
+const pinAgreement=[],pinSignature=require('../pin-agreement-signature.js')
 const canonicalBuses=groups=>JSON.stringify((Array.isArray(groups)?groups:[]).filter(Array.isArray).map(g=>[...new Set(g)].sort()).filter(g=>g.length>1).sort((a,b)=>JSON.stringify(a).localeCompare(JSON.stringify(b))))
 function parseSource(entry,entries,kind,root){
  if(kind==='core'&&!/\.fzpz$/i.test(entry)){
@@ -94,6 +95,9 @@ for(const source of sources){
     verifiedLabelReviews.push(labelReview.id)
    }
    if(samePins)count.matchingPins++
+   if(sameArt&&samePins&&!original[16]?.sourceReview){
+    pinAgreement.push({id:row[0],variant:row[5],artwork:row[6],signature:pinSignature(row[9]),source:source.file})
+   }
    if(sameArt&&samePins&&canonicalBuses(parsed.internal)!==canonicalBuses(row[10])){
     const evidence={id:row[0],variant:row[5],artwork:row[6],buses:parsed.internal,source:source.file,sourceSha256:source.sha}
     const overlay=busOverlay.get(row[0]+'|'+row[5]+'|'+row[6])
@@ -111,6 +115,12 @@ const unmatched=imported.filter(r=>!seen.has('imported-library.js:'+r[0]+':'+r[5
 const applied=busRepairs.filter(r=>r.alreadyApplied).length
 if(verifiedLabelReviews.length!==labelReviews.length)throw Error('Not all pinned label reviews were verified')
 const report={scope:'Pinned Fritzing source SVG sanitization hash and terminal ID/name/coordinate agreement. Whitespace is trimmed for label comparison. Shared or generated artwork and hardware electrical certification require separate review.',results,unmatched,exceptions,verifiedLabelReviews,internalBuses:{sourceDeclarations:busRepairs.length,applied,missing:busRepairs.length-applied,conflicting:busConflicts.length}}
+if(process.argv.includes('--write-pin-agreement')){
+ if(results.some(r=>!r.available))throw Error('Cannot publish pin agreement with missing source archives')
+ const evidence={scope:'Pinned Fritzing drawing agreement only; physical hardware and electrical ratings require separate verification.',sources:results.map(r=>({file:r.source,sha256:r.sha256})),records:pinAgreement}
+ fs.writeFileSync('source-pin-agreement.json.tmp',JSON.stringify(evidence)+'\n')
+ fs.renameSync('source-pin-agreement.json.tmp','source-pin-agreement.json')
+}
 fs.mkdirSync(path.dirname(output),{recursive:true});fs.writeFileSync(output,JSON.stringify(report,null,2)+'\n')
 console.log(JSON.stringify({results,unmatched:unmatched.length,exceptions:exceptions.length}))
 if(process.argv[4]&&!process.argv[4].startsWith('--'))fs.writeFileSync(path.resolve(process.argv[4]),JSON.stringify({busRepairs,busConflicts},null,2)+'\n')

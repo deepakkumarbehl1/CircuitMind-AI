@@ -79,8 +79,9 @@ const HardwareArt=(()=>{
  function socket(p,a,attr,connected=false,hitRadius=16,labelInfo={visible:true,fontSize:10}){
   const board=p.type==='board',rtc=p.art==='rtc',top=a.id.startsWith('J1.')&&!board
   const x=a.x,y=a.y,color=a.locked?'#746b70':a.kind==='power'?'#ff747c':a.kind==='ground'?'#c2c8d4':a.label==='SCL'?'#ffd06c':'#58ead2'
-  const label=labelInfo.text||(board&&a.kind==='gpio'&&/^\d+$/.test(String(a.label))?'IO'+a.label:a.label)
-  const desc=esc(a.id+' · '+label+' · '+(a.detail||a.kind))
+  const formatted=globalThis.CircuitMindPinLabel?.format(a.label)
+  const label=labelInfo.text||(board&&a.kind==='gpio'&&/^\d+$/.test(String(a.label))?'IO'+a.label:formatted?.text||a.label)
+  const desc=esc(a.id+' · '+label+(formatted?.activeLow?' · active low':'')+' · '+(a.detail||a.kind))
   const radius=terminalSize(p,a)
   const icon=p.assetStatus==='source-package-adapter'?'<circle cx="'+x+'" cy="'+y+'" r="'+(radius*.62)+'" fill="none" stroke="'+(connected?color:'#e5b774')+'" stroke-width="'+Math.max(.35,radius*.15)+'"/>':top?circle(x,y,radius,metal)+box(x-radius*.8,y-radius*.16,radius*1.6,radius*.32,'#383940'):circle(x,y,radius,'#e5b774')+circle(x,y,radius*.62,connected?color:'#121723')
   const lx=labelInfo.x??(p.art==='p4'?(x===15?-13:67):rtc||top?x:x+(x<p.w/2?1:-1)*(p.art==='symbol'?54:24)),ly=labelInfo.y??(y+(rtc?-15:top?24:4)),anchor=labelInfo.anchor||'middle'
@@ -89,7 +90,7 @@ const HardwareArt=(()=>{
   const width=String(p.art==='symbol'?(a.number+' '+label):label).length*font*.68
   const cx=anchor==='end'?lx-width/2:anchor==='middle'?lx:lx+width/2,cy=ly-font*.3
   const textTransform=angle?' transform="rotate('+(-angle)+' '+cx+' '+cy+')"':''
-  const labelMarkup=labelInfo.visible===false?'':leader+'<text class="terminal-label" x="'+(angle?cx:lx)+'" y="'+ly+'"'+textTransform+' font-size="'+font+'" text-anchor="'+(angle?'middle':anchor)+'" fill="'+(a.locked?'#bd9e9f':'#fff')+'">'+esc(p.art==='symbol'?(a.number+' '+label):label)+'</text>'
+  const labelMarkup=labelInfo.visible===false?'':leader+'<text class="terminal-label" x="'+(angle?cx:lx)+'" y="'+ly+'"'+textTransform+(formatted?.activeLow?' text-decoration="overline"':'')+' font-size="'+font+'" text-anchor="'+(angle?'middle':anchor)+'" fill="'+(a.locked?'#bd9e9f':'#fff')+'">'+esc(p.art==='symbol'?(a.number+' '+label):label)+'</text>'
   return '<g class="terminal-indicator" pointer-events="none">'+icon+labelMarkup+'</g>'+
   '<circle class="contact-hit" tabindex="0" role="button" aria-label="'+desc+'" cx="'+x+'" cy="'+y+'" r="'+hitRadius+'" '+attr+'><title>'+desc+'</title></circle>'
  }
