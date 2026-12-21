@@ -210,6 +210,35 @@ function inspectElectricalSafety(circuit={}){
    }
   }
  }
+ // ADC input limits are relative to the actual supply and return, never
+ // the nominal board voltage or the programmed gain/full-scale setting.
+ for(const l of loads){
+  const bounds=l.electricalEvidence?.adcInputs
+  if(!bounds?.source||l.electricalEvidence.conflicts?.length||!Array.isArray(bounds.pinIds))continue
+  const offsets=[bounds.operatingMinOffset,bounds.operatingMaxOffset,bounds.absoluteMinOffset,bounds.absoluteMaxOffset]
+  if(!offsets.every(Number.isFinite))continue
+  const find=pin=>nets.find(n=>(n.terminals||[]).some(t=>t.component===l.id&&t.pin===pin))
+  const supply=find(bounds.supplyId),ground=find(bounds.groundId)
+  for(const pin of bounds.pinIds){
+   const signal=find(pin)
+   if(!signal)continue
+   const extra={affected:[l.name||l.id],terminals:signal.terminals,source:bounds.source}
+   const values=[signal,supply,ground]
+   if(!values.every(n=>n&&Number.isFinite(n.actualVoltage)&&typeof n.reference==='string'&&n.reference)||
+      !values.every(n=>n.reference===signal.reference)||supply.actualVoltage<=ground.actualVoltage){
+    add('CM-ADC-003','Unknown','ADC input limits require consistent operating voltages for the signal, supply and ground.',{...extra,verification:'unknown'})
+    continue
+   }
+   const input=signal.actualVoltage-ground.actualVoltage,rail=supply.actualVoltage-ground.actualVoltage,epsilon=1e-9
+   const min=bounds.absoluteMinOffset,max=rail+bounds.absoluteMaxOffset
+   if(input<min-epsilon||input>max+epsilon)
+    add('CM-ADC-004','Critical','ADC input exceeds the documented absolute voltage limits.',{
+     ...extra,correction:'Limit the input voltage and current before powering the circuit.'})
+   else if(input<bounds.operatingMinOffset-epsilon||input>rail+bounds.operatingMaxOffset+epsilon)
+    add('CM-ADC-003','Review','ADC input is outside the recommended operating range. Absolute limits do not establish normal operation.',{
+     ...extra,correction:'Keep the signal between the ADC ground and supply rails.'})
+  }
+ }
  // A documented operating ceiling is distinct from an absolute maximum.
  for(const l of loads){
   const rating=l.electricalEvidence?.fields?.operatingVoltage,maximum=rating?.normalized?.maximum

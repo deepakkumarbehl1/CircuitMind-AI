@@ -1030,16 +1030,23 @@ function edit(){
   evidencePanel.hidden=!evidence
   evidenceBody.replaceChildren()
   if(evidence){
+   const fieldLinks=[]
    for(const [key,field] of Object.entries(evidence.fields||{})){
     if(key==='pinFunctions')continue
     const row=document.createElement('p')
     row.textContent=key+': '+(Array.isArray(field.value)?field.value.join(', '):String(field.value??'Unknown'))
     evidenceBody.append(row)
+    if(field.condition){const condition=document.createElement('small');condition.textContent=field.condition;evidenceBody.append(condition)}
+    if(/^https:\/\//i.test(field.source||'')&&field.source!==evidence.source){
+     const link=document.createElement('a');link.href=field.source;link.target='_blank';link.rel='noopener noreferrer'
+     link.textContent=key+' source ↗';fieldLinks.push(link)
+    }
    }
    for(const condition of evidence.conditions||[]){const row=document.createElement('p');row.textContent=condition;evidenceBody.append(row)}
    if(/^https:\/\//i.test(evidence.source||'')){
     const link=document.createElement('a');link.href=evidence.source;link.target='_blank';link.rel='noopener noreferrer';link.textContent='Manufacturer guide ↗';evidenceBody.append(link)
    }
+   evidenceBody.append(...fieldLinks)
   }
  }
  renderStressInspector(l)

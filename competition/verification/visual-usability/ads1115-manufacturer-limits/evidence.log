@@ -1,0 +1,10 @@
+{
+  "mode": "development",
+  "ok": true,
+  "failures": [],
+  "warnings": [
+    "unresolved submission requirements are documented"
+  ],
+  "requiredDocuments": 15,
+  "checkpointRows": 10
+}

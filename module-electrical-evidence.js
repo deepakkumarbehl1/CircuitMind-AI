@@ -19,6 +19,19 @@
    name:'Adafruit ADS1115 16Bit I2C ADC',source:'https://learn.adafruit.com/adafruit-4-channel-adc-breakouts/pinouts',
    pins:{AIN0:'Analog channel 0',AIN1:'Analog channel 1',AIN2:'Analog channel 2',AIN3:'Analog channel 3',ALERT:'Comparator or conversion-ready output',ADDR:'I2C address selection',SDA:'I2C data',SCL:'I2C clock',GND:'Power and logic ground',VDD:'Board supply input'},
    voltage:[2,5],interfaces:['I2C'],address:0x48,
+   // TI SBAS444E §§5.1, 5.3. The breakout connects its supply and
+   // return through ferrites. These limits assume negligible DC drop.
+   adcInputs:{labels:['AIN0','AIN1','AIN2','AIN3'],supply:'VDD',ground:'GND',
+    operatingMinOffset:0,operatingMaxOffset:0,absoluteMinOffset:-0.3,absoluteMaxOffset:0.3,
+    source:'https://www.ti.com/lit/ds/symlink/ads1115.pdf#page=4',
+    condition:'ADS1115 die limits; verify actual die rails under load. Absolute ratings are stress limits only.'},
+   dieSpecs:{
+    adcDieAmbient:{value:'−40 to 125 °C',ratingType:'recommended-operating'},
+    adcDieSupplyAbsolute:{value:'−0.3 to 7 V',ratingType:'absolute-maximum'},
+    adcDieSupplyCurrent:{value:'150 µA typical at 3.3 V, 8 SPS, 25 °C',ratingType:'typical'},
+    adcDieSampleRates:{value:'8–860 samples/s',ratingType:'programmable'},
+    adcDieDigitalInput:{value:'GND to 5.5 V',ratingType:'recommended-operating'}
+   },
    notes:['I2C pull-ups connect to the board supply.','Select the supply to match controller logic.']
   }
  }
@@ -863,9 +876,23 @@
    interfaces:{value:guide.interfaces,source},
    pinFunctions:{value:Object.fromEntries(pads.map(p=>[p.id,guide.pins[String(p.label).toUpperCase()]])),source}
   }
+  if(guide.adcInputs){
+   const a=guide.adcInputs
+   fields.adcInputOperating={value:'GND to VDD',source:a.source,ratingType:'recommended-operating',condition:a.condition}
+   fields.adcInputAbsolute={value:'GND − 0.3 V to VDD + 0.3 V',source:a.source,ratingType:'absolute-maximum',condition:a.condition}
+   for(const [key,spec] of Object.entries(guide.dieSpecs||{})){
+    fields[key]={...spec,source:'https://www.ti.com/lit/ds/symlink/ads1115.pdf#page='+
+     (key==='adcDieSupplyCurrent'||key==='adcDieSampleRates'?6:4),
+     condition:'TI ADS1115 IC specification. Breakout limits and total board current may differ.'}
+   }
+  }
+  const adcInputs=guide.adcInputs?{...guide.adcInputs,
+   pinIds:pads.filter(p=>guide.adcInputs.labels.includes(String(p.label).toUpperCase())).map(p=>p.id),
+   supplyId:pads.find(p=>String(p.label).toUpperCase()===guide.adcInputs.supply)?.id,
+   groundId:pads.find(p=>String(p.label).toUpperCase()===guide.adcInputs.ground)?.id}:null
   const supplyRails=(guide.rails||[]).map(r=>({pinIds:pads.filter(p=>String(p.label).toUpperCase()===r.pin).map(p=>p.id),
    groundIds:pads.filter(p=>String(p.label).toUpperCase()===r.ground).map(p=>p.id),minimum:r.minimum,maximum:r.maximum,source}))
-  return {identity:profile.name,variant:profile.variant,source,sources:[source],status:'partial',fields,supplyRails,
+  return {identity:profile.name,variant:profile.variant,source,sources:[source,...(guide.adcInputs?[guide.adcInputs.source]:[])],status:'partial',fields,supplyRails,adcInputs,
    conditions:guide.notes,conflicts:[],evidence:[],unknownFields:['absoluteMaximum','current','thermal limits','physical revision'],
    document:{name:'Adafruit manufacturer pinout guide',variant:profile.variant},i2cDefaultAddress:guide.address??null}
  }

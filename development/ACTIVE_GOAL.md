@@ -522,3 +522,6 @@ The live Studio and CircuitGuard now support source-bound A4988 logic and motor 
 
 ## Updated production verification
 [Fresh production verification](../competition/verification/visual-usability/updated-goal-250899e/README.md) records passing browser journeys, the shared terminal-hover fix, 444 regression tests and remaining manufacturer and simulation gaps. The complete manufacturer-verification goal remains open.
+
+## ADS1115 manufacturer limits
+[Source-backed ADS1115 limits](../competition/verification/visual-usability/ads1115-manufacturer-limits/README.md) now participate in CircuitGuard. Full manufacturer verification of all variants remains open.

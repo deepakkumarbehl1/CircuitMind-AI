@@ -111,3 +111,5 @@ The previous assistant response and the current thread’s prior prompts are par
 [Shared I²C firmware](verification/visual-usability/physical-firmware/dual-sensor/README.md) records the second documented sensor, physical wiring and generated sketch.
 
 [Updated production Studio verification](verification/visual-usability/updated-goal-250899e/README.md) records fresh screenshots, mouse wiring, the hover fix, regression results and manufacturer-verification limits.
+
+[ADS1115 manufacturer limits](verification/visual-usability/ads1115-manufacturer-limits/README.md) records source-backed ADC bounds and Studio verification.

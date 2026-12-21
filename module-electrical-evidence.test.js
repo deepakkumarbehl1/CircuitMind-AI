@@ -2,6 +2,33 @@ const test=require('node:test'),assert=require('node:assert/strict'),fs=require(
 const {evidenceFor}=require('./module-electrical-evidence')
 const {applyElectricalEvidence}=require('./electrical-bridge')
 const {inspectElectricalSafety,studioSafetyTopology}=require('./electrical-safety')
+
+test('ADS1115 manufacturer input limits follow the actual supply and return on every wired channel',()=>{
+ const w=registry(),p=w.CircuitMindPhysicalLibrary.search('ADS1115').find(p=>p.libraryElectricalEvidence)
+ const load=w.CircuitMindParts.peripheral(p),id=label=>p.pads.find(p=>p.label===label).id
+ const ids=['VDD','GND','AIN0','AIN1','AIN2','AIN3'].map(id)
+ const circuit={loads:[load],wires:[]}
+ const operating=volts=>{
+  load.stressOperating={terminalVoltages:Object.fromEntries(ids.map((pin,i)=>[pin,{volts:volts[i],reference:'bench'}]))}
+ }
+ // Connect each physical terminal to a distinct external endpoint.
+ circuit.loads.push({definition:{pads:ids.map(pin=>({id:pin,kind:'passive'}))}})
+ const wires=ids.map(pin=>[{i:0,pad:pin},{i:1,pad:pin}])
+ const resolve=e=>({pad:circuit.loads[e.i].definition.pads.find(p=>p.id===e.pad)})
+ const findings=()=>inspectElectricalSafety(studioSafetyTopology(circuit,wires,resolve)).findings.filter(f=>/^CM-ADC-00[34]$/.test(f.rule))
+ assert.equal(load.electricalEvidence.adcInputs.pinIds.length,4)
+ assert.match(load.electricalEvidence.fields.adcInputAbsolute.source,/ti\.com/)
+ operating([3.3,0,0,3.3,1.65,2]);assert.equal(findings().length,0)
+ operating([3.3,0,3.5,-0.1,3.6,-0.3])
+ assert.equal(findings().filter(f=>f.rule==='CM-ADC-003').length,4)
+ operating([3.3,0,3.61,-0.31,3.6,-0.3])
+ assert.equal(findings().filter(f=>f.rule==='CM-ADC-004').length,2)
+ assert.equal(findings().filter(f=>f.rule==='CM-ADC-003').length,2)
+ operating([5,0,4.5,0,0,0]);assert.equal(findings().length,0,'actual rail changes the limit')
+ load.stressOperating.terminalVoltages[ids[0]].reference='different'
+ assert.ok(findings().every(f=>f.severity==='Unknown'))
+ load.electricalEvidence.conflicts=['unresolved source'];assert.equal(findings().length,0)
+})
 function registry(){
  const context={window:{addEventListener(){}},document:{getElementById(){return null}}}
  vm.createContext(context)
