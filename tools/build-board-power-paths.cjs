@@ -1,0 +1,35 @@
+// Reproduce the reviewed power-path evidence from pinned manufacturer PCB files.
+const fs=require('node:fs'),path=require('node:path')
+const {readBoard}=require('./eagle-board-pins.cjs')
+const proofs=require('../board-pin-evidence')
+const recipes=[
+ {file:'bme280.brd',variant:'adafruit_136a07ae8aaf30250653a8807cd44496_1',
+  parts:{U1:'BME280',U2:'MIC5225-3.3'},paths:[['JP2:1','U2:1'],['U2:5','U1:6','U1:8','JP2:2'],['JP2:3','U2:2','U1:1','U1:7']],
+  isolated:[['JP2:1','JP2:2','JP2:3']],regulator:'MIC5225-3.3'},
+ {file:'vl53l0x.brd',variant:'adafruit_f744bdce577b81d3e9eea180f60030cf_7',
+  parts:{U1:'VL53L0X',U2:'MIC5225_2.8V'},paths:[['JP1:1','U2:1','U2:3'],['U2:5','U1:1','U1:11','JP1:2'],['JP1:3','U2:2','U1:2','U1:3','U1:4','U1:6','U1:12']],
+  isolated:[['JP1:1','JP1:2','JP1:3']],regulator:'MIC5225-2.8'},
+ {file:'ads1115.brd',variant:'adafruit_b5f9951570be0e9678775cd7193acf99_1',
+  parts:{U1:'ADS1115IDGST',FB1:'MMZ2012Y152B',FB2:'MMZ2012Y152B'},
+  paths:[['JP1:10','FB1:1'],['FB1:2','U1:8'],['JP1:9','FB2:1'],['FB2:2','U1:3']],
+  isolated:[['JP1:10','JP1:9']],series:['FB1','FB2']}
+]
+function build(){return recipes.map(r=>{
+ const proof=proofs.find(p=>p.variant===r.variant);if(!proof)throw Error('Missing board proof '+r.variant)
+ const board=readBoard(fs.readFileSync(path.join(__dirname,'../competition/verification/visual-usability/board-sources',r.file)))
+ if(board.sha256!==proof.sha256)throw Error('Board revision mismatch '+r.file)
+ const elements=new Map(board.elements.map(e=>[e.name,e]))
+ for(const [name,value] of Object.entries(r.parts))if(elements.get(name)?.value!==value)throw Error('Part mismatch '+name)
+ const net=key=>{const [part,pad]=key.split(':');return elements.get(part)?.pads.find(p=>p.id===pad)?.net}
+ for(const group of r.paths){const n=net(group[0]);if(!n||group.some(k=>net(k)!==n))throw Error('Path mismatch '+group)}
+ for(const group of r.isolated){const nets=group.map(net);if(nets.some(n=>!n)||new Set(nets).size!==nets.length)throw Error('Rail isolation mismatch')}
+ for(const part of r.series||[])if(new Set(elements.get(part).pads.map(p=>p.net)).size!==2)throw Error('Invalid series part')
+ const isolated=r.isolated.map(group=>group.map(key=>{const pin=proof.pins.find(p=>p.boardPad===key);if(!pin||pin.status!=='board-position-matched')throw Error('Unmatched external pin '+key);return pin.id}))
+ return {name:proof.name,variant:r.variant,source:proof.source,revision:proof.revision,sha256:proof.sha256,
+  parts:r.parts,paths:r.paths.map(group=>({pads:group,net:net(group[0])})),isolated,
+  regulator:r.regulator||null,series:r.series||[]}
+})}
+function render(){return '// Generated from pinned manufacturer PCB sources. Run node tools/build-board-power-paths.cjs --write\n'+
+ '(function(root){const data='+JSON.stringify(build(),null,1)+';if(typeof module!==\'undefined\')module.exports=data;else root.CircuitMindBoardPowerPaths=data})(typeof window!==\'undefined\'?window:globalThis)\n'}
+if(require.main===module){const output=render(),file=path.join(__dirname,'../board-power-paths.js');if(process.argv.includes('--write'))fs.writeFileSync(file,output);else if(fs.readFileSync(file,'utf8').replace(/\r\n/g,'\n')!==output)throw Error('Generated power paths differ');console.log('Verified '+recipes.length+' pinned board power paths')}
+module.exports={build,render}

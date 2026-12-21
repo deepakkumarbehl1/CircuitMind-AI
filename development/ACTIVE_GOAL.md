@@ -555,3 +555,7 @@ The [production verification](../competition/verification/visual-usability/final
 ## ATmega328P package pinouts
 
 [The package follow-up](../competition/verification/visual-usability/atmega328p-pinout/README.md) matches four exact records to manufacturer pinouts and connects supply checks to CircuitGuard. The audit now reports 39 partial profiles, 6,065 unverified and zero fully verified. Land-pattern and complete operating-condition verification remain open.
+
+## Manufacturer PCB power paths
+
+[Three board paths](../competition/verification/visual-usability/board-power-paths/README.md) are reproducible from pinned PCB nets and participate in physical rail-short checks. Full board verification remains open.

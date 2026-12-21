@@ -1,0 +1,154 @@
+// Generated from pinned manufacturer PCB sources. Run node tools/build-board-power-paths.cjs --write
+(function(root){const data=[
+ {
+  "name": "Adafruit BME280",
+  "variant": "adafruit_136a07ae8aaf30250653a8807cd44496_1",
+  "source": "https://github.com/adafruit/Adafruit-BME280-Breakout-PCB/blob/93e2b97928ba906ba19b265e9f2d0024d29472f0/Adafruit%20BME280.brd",
+  "revision": "93e2b97928ba906ba19b265e9f2d0024d29472f0",
+  "sha256": "63b1e8a9b0b54b5bc9d352977e5ebe291e6f45c6409181c8db318636447edf64",
+  "parts": {
+   "U1": "BME280",
+   "U2": "MIC5225-3.3"
+  },
+  "paths": [
+   {
+    "pads": [
+     "JP2:1",
+     "U2:1"
+    ],
+    "net": "5.0V"
+   },
+   {
+    "pads": [
+     "U2:5",
+     "U1:6",
+     "U1:8",
+     "JP2:2"
+    ],
+    "net": "3.3V"
+   },
+   {
+    "pads": [
+     "JP2:3",
+     "U2:2",
+     "U1:1",
+     "U1:7"
+    ],
+    "net": "GND"
+   }
+  ],
+  "isolated": [
+   [
+    "connector6",
+    "connector7",
+    "connector8"
+   ]
+  ],
+  "regulator": "MIC5225-3.3",
+  "series": []
+ },
+ {
+  "name": "Adafruit VL53L0X Time of Flight Distance Sensor",
+  "variant": "adafruit_f744bdce577b81d3e9eea180f60030cf_7",
+  "source": "https://github.com/adafruit/Adafruit-VL53L0X-ToF-Distance-Sensor-PCB/blob/1ef873512150740edc9798f90028facfa35fd81f/Adafruit%20VL53L0X.brd",
+  "revision": "1ef873512150740edc9798f90028facfa35fd81f",
+  "sha256": "1e1f41d7ce8e7c7cf1ce9f71684186378fff93980b69399ed1486062f2738f14",
+  "parts": {
+   "U1": "VL53L0X",
+   "U2": "MIC5225_2.8V"
+  },
+  "paths": [
+   {
+    "pads": [
+     "JP1:1",
+     "U2:1",
+     "U2:3"
+    ],
+    "net": "VIN"
+   },
+   {
+    "pads": [
+     "U2:5",
+     "U1:1",
+     "U1:11",
+     "JP1:2"
+    ],
+    "net": "2.8V"
+   },
+   {
+    "pads": [
+     "JP1:3",
+     "U2:2",
+     "U1:2",
+     "U1:3",
+     "U1:4",
+     "U1:6",
+     "U1:12"
+    ],
+    "net": "GND"
+   }
+  ],
+  "isolated": [
+   [
+    "connector10",
+    "connector11",
+    "connector12"
+   ]
+  ],
+  "regulator": "MIC5225-2.8",
+  "series": []
+ },
+ {
+  "name": "Adafruit ADS1115 16Bit I2C ADC",
+  "variant": "adafruit_b5f9951570be0e9678775cd7193acf99_1",
+  "source": "https://github.com/adafruit/ADS1X15-Breakout-Board-PCBs/blob/5aa7dbfdd92692a7751740b0f622606c2ff9ca55/Adafruit_ADS1115_16Bit_I2C_ADC.brd",
+  "revision": "5aa7dbfdd92692a7751740b0f622606c2ff9ca55",
+  "sha256": "e19603443535fb9a989f4caa97034500353cf259599081b7bb3c008128a8e6fa",
+  "parts": {
+   "U1": "ADS1115IDGST",
+   "FB1": "MMZ2012Y152B",
+   "FB2": "MMZ2012Y152B"
+  },
+  "paths": [
+   {
+    "pads": [
+     "JP1:10",
+     "FB1:1"
+    ],
+    "net": "N$1"
+   },
+   {
+    "pads": [
+     "FB1:2",
+     "U1:8"
+    ],
+    "net": "VDD"
+   },
+   {
+    "pads": [
+     "JP1:9",
+     "FB2:1"
+    ],
+    "net": "N$2"
+   },
+   {
+    "pads": [
+     "FB2:2",
+     "U1:3"
+    ],
+    "net": "GND"
+   }
+  ],
+  "isolated": [
+   [
+    "connector19",
+    "connector18"
+   ]
+  ],
+  "regulator": null,
+  "series": [
+   "FB1",
+   "FB2"
+  ]
+ }
+];if(typeof module!=='undefined')module.exports=data;else root.CircuitMindBoardPowerPaths=data})(typeof window!=='undefined'?window:globalThis)

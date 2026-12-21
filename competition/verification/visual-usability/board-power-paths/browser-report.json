@@ -1,0 +1,7 @@
+{
+  "board": "Adafruit BME280",
+  "physicalWire": true,
+  "railShortFinding": true,
+  "persisted": true,
+  "errors": []
+}

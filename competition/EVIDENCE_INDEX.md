@@ -139,3 +139,5 @@ The previous assistant response and the current thread’s prior prompts are par
 [Controller module rails](verification/visual-usability/controller-module-rails/README.md) records source-bound C3, C6 and S3 reference-board supply checks and browser evidence.
 
 [ATmega328P package pinouts](verification/visual-usability/atmega328p-pinout/README.md) records exact package matches, physical wiring and source-backed supply checks.
+
+[Manufacturer PCB power paths](verification/visual-usability/board-power-paths/README.md) records three traced boards and the Studio rail-short check.

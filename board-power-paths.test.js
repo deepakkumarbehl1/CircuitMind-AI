@@ -1,0 +1,25 @@
+const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm')
+const {render}=require('./tools/build-board-power-paths.cjs')
+const {studioSafetyTopology,inspectElectricalSafety}=require('./electrical-safety')
+test('power-path evidence reproduces pinned manufacturer PCB nets and parts',()=>{
+ assert.equal(render(),fs.readFileSync('board-power-paths.js','utf8').replace(/\r\n/g,'\n'))
+})
+test('exact board records expose power paths and shorted external rails remain independently detectable',()=>{
+ const c={window:{addEventListener(){}},document:{getElementById(){return null}}};vm.createContext(c)
+ for(const f of ['pin-agreement-signature.js','coreLibrary.js','adafruitLibrary.js','kicadPackageLibrary.js','imported-library.js',
+  'electrical-profiles.js','module-electrical-evidence.js','device-electrical-evidence.js','board-pin-evidence.js','board-power-paths.js',
+  'board-layouts.js','board-pullups.js','source-pin-repairs.js','source-internal-buses.js','source-label-repairs.js',
+  'package-art-evidence.js','package-art-manifest.js','shared-module-art-manifest.js','reference-modules.js','catalog.js'])
+  vm.runInContext(fs.readFileSync(f,'utf8'),c,{filename:f})
+ const lib=c.window.CircuitMindPhysicalLibrary
+ for(const [query,variant] of [['Adafruit BME280','adafruit_136a07ae8aaf30250653a8807cd44496_1'],
+  ['Adafruit VL53L0X','adafruit_f744bdce577b81d3e9eea180f60030cf_7'],['Adafruit ADS1115','adafruit_b5f9951570be0e9678775cd7193acf99_1']]){
+  const p=lib.search(query).find(p=>p.variant===variant);assert.ok(p?.libraryElectricalEvidence?.boardPowerPath)
+  const path=p.libraryElectricalEvidence.boardPowerPath,ids=path.isolated[0]
+  const load={name:p.name,definition:p,electricalEvidence:p.libraryElectricalEvidence}
+  const wires=[[{i:0,pad:ids[0]},{i:0,pad:ids[1]}]]
+  const scan=()=>inspectElectricalSafety(studioSafetyTopology({loads:[load]},wires,n=>p.pads.find(q=>q.id===n.pad))).findings
+  assert.ok(scan().some(f=>f.rule==='CM-BOARD-RAIL-001'))
+  wires.length=0;assert.ok(!scan().some(f=>f.rule==='CM-BOARD-RAIL-001'))
+ }
+})

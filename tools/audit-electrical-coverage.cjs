@@ -32,6 +32,7 @@ function summarize(profile,proofs=boardProofs){
   })&&(pcbMatched||packageMatched)
  return {id:profile.id,variant:profile.variant,name:profile.name,status:complete?'verified':'partial',
   source:e.source,fieldSources:Object.fromEntries(fields.map(([k,v])=>[k,v.source])),
+  documentedBoardPowerPath:!!e.boardPowerPath,
   terminalCount:pins.size,packagePinoutMatches:packageMatched?pins.size:0,pcbPositionMatches:matching.filter(p=>p.status==='board-position-matched').length,
   completePcbPositionCoverage:pins.size>0&&matching.length===pins.size&&new Set(matching.map(p=>p.id)).size===pins.size&&matching.every(p=>p.status==='board-position-matched'),
   pcbLayoutView:profile.boardLayoutEvidence?(profile.boardLayoutEvidence.partial?'partial':'complete'):null,
@@ -62,7 +63,7 @@ function run(){
  const c={window:{addEventListener(){}},document:{getElementById(){return null}}}
  vm.createContext(c)
  for(const f of ['pin-agreement-signature.js','coreLibrary.js','adafruitLibrary.js','kicadPackageLibrary.js',
-  'imported-library.js','electrical-profiles.js','module-electrical-evidence.js','device-electrical-evidence.js','board-pin-evidence.js','board-layouts.js','board-pullups.js',
+  'imported-library.js','electrical-profiles.js','module-electrical-evidence.js','device-electrical-evidence.js','board-pin-evidence.js','board-power-paths.js','board-layouts.js','board-pullups.js',
   'source-pin-repairs.js','source-internal-buses.js','source-label-repairs.js','package-art-evidence.js',
   'package-art-manifest.js','shared-module-art-manifest.js','reference-modules.js','catalog.js'])
   vm.runInContext(fs.readFileSync(path.join(root,f),'utf8'),c,{filename:f})
@@ -84,6 +85,7 @@ function run(){
   profilesWithPcbPositionEvidence:profiles.filter(p=>p.pcbPositionMatches>0).length,
   profilesWithCompletePcbPositionCoverage:profiles.filter(p=>p.completePcbPositionCoverage).length,
   profilesWithManufacturerPackagePinout:profiles.filter(p=>p.packagePinoutMatches===p.terminalCount&&p.terminalCount>0).length,
+  profilesWithDocumentedBoardPowerPaths:profiles.filter(p=>p.documentedBoardPowerPath).length,
   completePcbLayoutViews:profiles.filter(p=>p.pcbLayoutView==='complete').length,
   partialPcbLayoutViews:profiles.filter(p=>p.pcbLayoutView==='partial').length,
   profilesWithDocumentedOnboardPullups:profiles.filter(p=>p.documentedOnboardPullups>0).length,

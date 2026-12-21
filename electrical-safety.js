@@ -316,6 +316,14 @@ function inspectElectricalSafety(circuit={}){
   const evidence=l.electricalEvidence
   if(evidence?.conflicts?.length)continue
   const findNet=pin=>nets.find(n=>(n.terminals||[]).some(t=>t.component===l.id&&t.pin===pin))
+  const boardPath=evidence?.boardPowerPath
+  if(/^https:\/\//i.test(boardPath?.source||''))for(const group of boardPath.isolated||[]){
+   const connected=group.map(pin=>({pin,net:findNet(pin)})).filter(p=>p.net)
+   if(new Set(connected.map(p=>p.net)).size<connected.length)
+    add('CM-BOARD-RAIL-001','Critical','Separate documented board power rails are shorted together.',{
+     affected:[l.name||l.id],source:boardPath.source,terminals:connected.map(p=>({component:l.id,pin:p.pin})),
+     correction:'Separate the board supply, regulated output and ground according to the manufacturer PCB.'})
+  }
   const required=evidence?.requiredConnections
   if(/^https:\/\//i.test(required?.source||'')&&Array.isArray(required.pinIds)){
    const touched=nets.some(n=>(n.terminals||[]).some(t=>t.component===l.id))

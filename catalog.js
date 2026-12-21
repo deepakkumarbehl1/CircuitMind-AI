@@ -139,6 +139,16 @@
   const evidence=window.CircuitMindModuleEvidence?.evidenceFor(p)||window.CircuitMindDeviceEvidence?.evidenceFor(p)
   if(!evidence)continue
   p.libraryElectricalEvidence=evidence;p.electricalProfileKey=p.variant;p.documentedElectricalProfile=evidence
+  const powerPath=window.CircuitMindBoardPowerPaths?.find(b=>b.name===p.name&&b.variant===p.variant&&
+   b.source===p.boardPinEvidence?.source&&b.revision===p.boardPinEvidence?.revision)
+  if(powerPath&&powerPath.isolated.every(group=>group.every(id=>p.pads.some(pin=>pin.id===id)))){
+   evidence.boardPowerPath=powerPath
+   evidence.fields.boardPowerPath={value:powerPath.paths.map(path=>path.pads.join(' ↔ ')+' ['+path.net+']'),
+    source:powerPath.source,ratingType:'board-netlist',condition:'Pinned manufacturer PCB nets. '+
+     (powerPath.regulator?powerPath.regulator+' regulator. ':'Ferrite beads separate the external and IC rails. ')+
+     'Board current and thermal capacity remain unverified.'}
+   evidence.sources.push(powerPath.source)
+  }
   const pullups=window.CircuitMindBoardPullups?.find(b=>b.variant===p.variant&&b.name===p.name&&
    b.source===p.boardPinEvidence?.source&&b.revision===p.boardPinEvidence?.revision)
   if(pullups&&pullups.pullups.every(r=>p.pads.some(pin=>pin.id===r.signalPin)&&p.pads.some(pin=>pin.id===r.railPin))){
