@@ -531,6 +531,7 @@ window.CircuitMindLocateTerminal=(i,pad)=>{
  return true
 }
 for(const event of ['pointerover','focusin'])map.addEventListener(event,e=>{
+  if(event==='focusin'&&!e.target.matches?.(':focus-visible'))return
  const hit=e.target.closest?.('[data-node]')
  if(hit){const node=padNode(hit);if(node)window.CircuitMindSpotlightTerminal(node.i,node.pad)}
 })

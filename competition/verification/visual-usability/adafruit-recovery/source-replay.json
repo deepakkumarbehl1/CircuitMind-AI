@@ -1,0 +1,395 @@
+{
+  "scope": "Pinned Adafruit archive replay before reviewed selection",
+  "entries": 1543,
+  "identityDuplicates": 1427,
+  "unmatchedCandidates": 23,
+  "rejectionReasons": {
+    "Invalid bus": 60,
+    "Missing part metadata": 5,
+    "Missing or ambiguous breadboard terminal connectorG33": 2,
+    "Missing or ambiguous breadboard terminal connector0": 2,
+    "Missing or ambiguous breadboard terminal connector512": 2,
+    "FZP metadata has no paired breadboard SVG.": 1,
+    "Unsupported XML": 15,
+    "Terminal outside artwork connector30": 1,
+    "Terminal outside artwork connector218": 1,
+    "Terminal outside artwork connector14": 1,
+    "Complex graphic": 1,
+    "Reporting fatalError \"unclosed xml tag(s): module\" caused Error: unclosed xml tag(s): module": 1,
+    "Missing or ambiguous breadboard terminal connector701": 1
+  },
+  "rejected": [
+    {
+      "entry": "Fritzing-Library-177b43989c4e827ac2f1cb4581ed4ea3efc07ac6/AdaFruit.fzbz/part.adafruit_0d0926aa500e00f1641251b311ab0a5a_1.fzp",
+      "reason": "Invalid bus"
+    },
+    {
+      "entry": "Fritzing-Library-177b43989c4e827ac2f1cb4581ed4ea3efc07ac6/AdaFruit.fzbz/part.adafruit_33d37ec28705ee0cdaa1acc8eb4013cf_13.fzp",
+      "reason": "Missing part metadata"
+    },
+    {
+      "entry": "Fritzing-Library-177b43989c4e827ac2f1cb4581ed4ea3efc07ac6/AdaFruit.fzbz/part.adafruit_4a34a67fa13f20e5334e6a2db3ed98fc_4.fzp",
+      "reason": "Invalid bus"
+    },
+    {
+      "entry": "Fritzing-Library-177b43989c4e827ac2f1cb4581ed4ea3efc07ac6/AdaFruit.fzbz/part.adafruit_56833bfc2324797dfba2eb6bc20240b9_1.fzp",
+      "reason": "Invalid bus"
+    },
+    {
+      "entry": "Fritzing-Library-177b43989c4e827ac2f1cb4581ed4ea3efc07ac6/AdaFruit.fzbz/part.adafruit_5da03837ddc6ac1b309d5db44c700d01_1.fzp",
+      "reason": "Invalid bus"
+    },
+    {
+      "entry": "Fritzing-Library-177b43989c4e827ac2f1cb4581ed4ea3efc07ac6/AdaFruit.fzbz/part.adafruit_8c1dce5261dd5a0bba0ad769588ae1e3_1.fzp",
+      "reason": "Invalid bus"
+    },
+    {
+      "entry": "Fritzing-Library-177b43989c4e827ac2f1cb4581ed4ea3efc07ac6/AdaFruit.fzbz/part.Adafruit_Negative_RGB_2x16_LCD__278fea9778364b2a036784247d35e14f.fzp",
+      "reason": "Invalid bus"
+    },
+    {
+      "entry": "Fritzing-Library-177b43989c4e827ac2f1cb4581ed4ea3efc07ac6/AdaFruit.fzbz/part.Adafruit_Permaproto_Full_sized_Board__ae169a6a52289a88981faa0062203b34.fzp",
+      "reason": "Missing or ambiguous breadboard terminal connectorG33"
+    },
+    {
+      "entry": "Fritzing-Library-177b43989c4e827ac2f1cb4581ed4ea3efc07ac6/AdaFruit.fzbz/part.Adafruit_Positive_RGB_2x16_LCD__ba881b1008ab37d3db5234ae9844d021.fzp",
+      "reason": "Invalid bus"
+    },
+    {
+      "entry": "Fritzing-Library-177b43989c4e827ac2f1cb4581ed4ea3efc07ac6/AdaFruit.fzbz/part.MicroLipo_7ff4a95d3cea2d70ccacb0604ac8b8ae_13.fzp",
+      "reason": "Invalid bus"
+    },
+    {
+      "entry": "Fritzing-Library-177b43989c4e827ac2f1cb4581ed4ea3efc07ac6/AdaFruit.fzbz/part.verter_pad.fzp",
+      "reason": "Invalid bus"
+    },
+    {
+      "entry": "Fritzing-Library-177b43989c4e827ac2f1cb4581ed4ea3efc07ac6/AdaFruit.fzbz/part.verter_screw.fzp",
+      "reason": "Invalid bus"
+    },
+    {
+      "entry": "Fritzing-Library-177b43989c4e827ac2f1cb4581ed4ea3efc07ac6/AdaFruit.fzbz/part.verter_usb.fzp",
+      "reason": "Invalid bus"
+    },
+    {
+      "entry": "Fritzing-Library-177b43989c4e827ac2f1cb4581ed4ea3efc07ac6/Adafruit Arduino.fzbz/part.adafruit_908314bd4b586e2583ea96175d48d49f_1.fzp",
+      "reason": "Invalid bus"
+    },
+    {
+      "entry": "Fritzing-Library-177b43989c4e827ac2f1cb4581ed4ea3efc07ac6/Adafruit Feather.fzbz/part.adafruit_0e72f50894ad1025d5f9aedbc506c3ea_19.fzp",
+      "reason": "Invalid bus"
+    },
+    {
+      "entry": "Fritzing-Library-177b43989c4e827ac2f1cb4581ed4ea3efc07ac6/Adafruit Feather.fzbz/part.adafruit_7fb367f44578f8b8c67e17f91938eab9_4.fzp",
+      "reason": "Invalid bus"
+    },
+    {
+      "entry": "Fritzing-Library-177b43989c4e827ac2f1cb4581ed4ea3efc07ac6/Adafruit Raspberry Pi.fzbz/part.adafruit_334329c5c9887081c43d735b4235dfaf_1.fzp",
+      "reason": "Missing or ambiguous breadboard terminal connector0"
+    },
+    {
+      "entry": "Fritzing-Library-177b43989c4e827ac2f1cb4581ed4ea3efc07ac6/Adafruit Raspberry Pi.fzbz/part.adafruit_d4775b417b6f5c77fa39f6f7d84c909a_1.fzp",
+      "reason": "Missing or ambiguous breadboard terminal connector512"
+    },
+    {
+      "entry": "Fritzing-Library-177b43989c4e827ac2f1cb4581ed4ea3efc07ac6/Adafruit Raspberry Pi.fzbz/part.Adafruit_Pi_Plate.fzp",
+      "reason": "Invalid bus"
+    },
+    {
+      "entry": "Fritzing-Library-177b43989c4e827ac2f1cb4581ed4ea3efc07ac6/RPi_B/Raspberry_Pi__Model_B___00686a34fe2aba685c4f646a55662e10.fzp",
+      "reason": "FZP metadata has no paired breadboard SVG."
+    },
+    {
+      "entry": "Fritzing-Library-177b43989c4e827ac2f1cb4581ed4ea3efc07ac6/parts/Adafruit 3.5 inch 480x320 Capacitive Touch Display.fzpz",
+      "reason": "Unsupported XML"
+    },
+    {
+      "entry": "Fritzing-Library-177b43989c4e827ac2f1cb4581ed4ea3efc07ac6/parts/Adafruit 3.5in 480x320 TFT FeatherWing.fzpz",
+      "reason": "Invalid bus"
+    },
+    {
+      "entry": "Fritzing-Library-177b43989c4e827ac2f1cb4581ed4ea3efc07ac6/parts/Adafruit 3.5in Capacitive Touch TFT FeatherWing.fzpz",
+      "reason": "Unsupported XML"
+    },
+    {
+      "entry": "Fritzing-Library-177b43989c4e827ac2f1cb4581ed4ea3efc07ac6/parts/Adafruit 555 PWM Output STEMMA.fzpz",
+      "reason": "Invalid bus"
+    },
+    {
+      "entry": "Fritzing-Library-177b43989c4e827ac2f1cb4581ed4ea3efc07ac6/parts/Adafruit 7-Segment Backpack - 1.2 Tall Digits STEMMA QT.fzpz",
+      "reason": "Terminal outside artwork connector30"
+    },
+    {
+      "entry": "Fritzing-Library-177b43989c4e827ac2f1cb4581ed4ea3efc07ac6/parts/Adafruit Bicolor 8x8 HT16K33 STEMMA.fzpz",
+      "reason": "Unsupported XML"
+    },
+    {
+      "entry": "Fritzing-Library-177b43989c4e827ac2f1cb4581ed4ea3efc07ac6/parts/Adafruit CAN Bus BFF.fzpz",
+      "reason": "Invalid bus"
+    },
+    {
+      "entry": "Fritzing-Library-177b43989c4e827ac2f1cb4581ed4ea3efc07ac6/parts/Adafruit Circuit Playground Dev Edition.fzpz",
+      "reason": "Invalid bus"
+    },
+    {
+      "entry": "Fritzing-Library-177b43989c4e827ac2f1cb4581ed4ea3efc07ac6/parts/Adafruit Crickit FeatherWing.fzpz",
+      "reason": "Invalid bus"
+    },
+    {
+      "entry": "Fritzing-Library-177b43989c4e827ac2f1cb4581ed4ea3efc07ac6/parts/Adafruit Crickit HAT for Raspberry Pi.fzpz",
+      "reason": "Invalid bus"
+    },
+    {
+      "entry": "Fritzing-Library-177b43989c4e827ac2f1cb4581ed4ea3efc07ac6/parts/Adafruit Crickit for microbit.fzpz",
+      "reason": "Invalid bus"
+    },
+    {
+      "entry": "Fritzing-Library-177b43989c4e827ac2f1cb4581ed4ea3efc07ac6/parts/Adafruit DVI Sock for Pico.fzpz",
+      "reason": "Invalid bus"
+    },
+    {
+      "entry": "Fritzing-Library-177b43989c4e827ac2f1cb4581ed4ea3efc07ac6/parts/Adafruit Digital Audio Bit - I2S Speaker for Microbit and CLUE.fzpz",
+      "reason": "Invalid bus"
+    },
+    {
+      "entry": "Fritzing-Library-177b43989c4e827ac2f1cb4581ed4ea3efc07ac6/parts/Adafruit ESP32-S3 Feather.fzpz",
+      "reason": "Terminal outside artwork connector218"
+    },
+    {
+      "entry": "Fritzing-Library-177b43989c4e827ac2f1cb4581ed4ea3efc07ac6/parts/Adafruit FONA 3G Breakout.fzpz",
+      "reason": "Invalid bus"
+    },
+    {
+      "entry": "Fritzing-Library-177b43989c4e827ac2f1cb4581ed4ea3efc07ac6/parts/Adafruit FONA 808 Breakout.fzpz",
+      "reason": "Invalid bus"
+    },
+    {
+      "entry": "Fritzing-Library-177b43989c4e827ac2f1cb4581ed4ea3efc07ac6/parts/Adafruit Feather nRF52840.fzpz",
+      "reason": "Invalid bus"
+    },
+    {
+      "entry": "Fritzing-Library-177b43989c4e827ac2f1cb4581ed4ea3efc07ac6/parts/Adafruit Fruit Jam Touch Deck - 2.8 Resistive Touch TFT.fzpz",
+      "reason": "Missing part metadata"
+    },
+    {
+      "entry": "Fritzing-Library-177b43989c4e827ac2f1cb4581ed4ea3efc07ac6/parts/Adafruit Fruit Jam.fzpz",
+      "reason": "Invalid bus"
+    },
+    {
+      "entry": "Fritzing-Library-177b43989c4e827ac2f1cb4581ed4ea3efc07ac6/parts/Adafruit GPIO Expander Bonnet with STEMMA QT.fzpz",
+      "reason": "Unsupported XML"
+    },
+    {
+      "entry": "Fritzing-Library-177b43989c4e827ac2f1cb4581ed4ea3efc07ac6/parts/Adafruit HUZZAH32 ESP32 Feather.fzpz",
+      "reason": "Invalid bus"
+    },
+    {
+      "entry": "Fritzing-Library-177b43989c4e827ac2f1cb4581ed4ea3efc07ac6/parts/Adafruit HalloWing.fzpz",
+      "reason": "Unsupported XML"
+    },
+    {
+      "entry": "Fritzing-Library-177b43989c4e827ac2f1cb4581ed4ea3efc07ac6/parts/Adafruit I2S Mic -  SPH0645.fzpz",
+      "reason": "Invalid bus"
+    },
+    {
+      "entry": "Fritzing-Library-177b43989c4e827ac2f1cb4581ed4ea3efc07ac6/parts/Adafruit ICM20649.fzpz",
+      "reason": "Terminal outside artwork connector14"
+    },
+    {
+      "entry": "Fritzing-Library-177b43989c4e827ac2f1cb4581ed4ea3efc07ac6/parts/Adafruit ICS43434 I2S Microphone - Reverse View.fzpz",
+      "reason": "Invalid bus"
+    },
+    {
+      "entry": "Fritzing-Library-177b43989c4e827ac2f1cb4581ed4ea3efc07ac6/parts/Adafruit INA3221 - Triple 0-26 VDC, ±3.2 Amp Power Monitor - STEMMA QT - Qwiic.fzpz",
+      "reason": "Invalid bus"
+    },
+    {
+      "entry": "Fritzing-Library-177b43989c4e827ac2f1cb4581ed4ea3efc07ac6/parts/Adafruit IS31FL3731 STEMMA QT.fzpz",
+      "reason": "Unsupported XML"
+    },
+    {
+      "entry": "Fritzing-Library-177b43989c4e827ac2f1cb4581ed4ea3efc07ac6/parts/Adafruit Infrared IR Remote Receiver.fzpz",
+      "reason": "Invalid bus"
+    },
+    {
+      "entry": "Fritzing-Library-177b43989c4e827ac2f1cb4581ed4ea3efc07ac6/parts/Adafruit ItsyBitsy ESP32.fzpz",
+      "reason": "Invalid bus"
+    },
+    {
+      "entry": "Fritzing-Library-177b43989c4e827ac2f1cb4581ed4ea3efc07ac6/parts/Adafruit LiPoly Charger BFF for QT Py_rev C.fzpz",
+      "reason": "Invalid bus"
+    },
+    {
+      "entry": "Fritzing-Library-177b43989c4e827ac2f1cb4581ed4ea3efc07ac6/parts/Adafruit MEMENTO Camera Board.fzpz",
+      "reason": "Unsupported XML"
+    },
+    {
+      "entry": "Fritzing-Library-177b43989c4e827ac2f1cb4581ed4ea3efc07ac6/parts/Adafruit MIDI FeatherWing Kit (3.5mm Jacks).fzpz",
+      "reason": "Unsupported XML"
+    },
+    {
+      "entry": "Fritzing-Library-177b43989c4e827ac2f1cb4581ed4ea3efc07ac6/parts/Adafruit Metro ESP32-P4 Hydra - with 16 MB PSRAM - v1 Chipset.fzpz",
+      "reason": "Unsupported XML"
+    },
+    {
+      "entry": "Fritzing-Library-177b43989c4e827ac2f1cb4581ed4ea3efc07ac6/parts/Adafruit Metro ESP32-S2.fzpz",
+      "reason": "Complex graphic"
+    },
+    {
+      "entry": "Fritzing-Library-177b43989c4e827ac2f1cb4581ed4ea3efc07ac6/parts/Adafruit Metro ESP32-S3.fzpz",
+      "reason": "Unsupported XML"
+    },
+    {
+      "entry": "Fritzing-Library-177b43989c4e827ac2f1cb4581ed4ea3efc07ac6/parts/Adafruit Metro M0 Express.fzpz",
+      "reason": "Invalid bus"
+    },
+    {
+      "entry": "Fritzing-Library-177b43989c4e827ac2f1cb4581ed4ea3efc07ac6/parts/Adafruit Metro RP2040.fzpz",
+      "reason": "Unsupported XML"
+    },
+    {
+      "entry": "Fritzing-Library-177b43989c4e827ac2f1cb4581ed4ea3efc07ac6/parts/Adafruit Metro RP2350.fzpz",
+      "reason": "Invalid bus"
+    },
+    {
+      "entry": "Fritzing-Library-177b43989c4e827ac2f1cb4581ed4ea3efc07ac6/parts/Adafruit Micro Lipo Charger.fzpz",
+      "reason": "Invalid bus"
+    },
+    {
+      "entry": "Fritzing-Library-177b43989c4e827ac2f1cb4581ed4ea3efc07ac6/parts/Adafruit Mini PiTFT 1.3 - 240x240 TFT Add-on for Raspberry Pi.fzpz",
+      "reason": "Missing part metadata"
+    },
+    {
+      "entry": "Fritzing-Library-177b43989c4e827ac2f1cb4581ed4ea3efc07ac6/parts/Adafruit Mini Sparkle Motion.fzpz",
+      "reason": "Invalid bus"
+    },
+    {
+      "entry": "Fritzing-Library-177b43989c4e827ac2f1cb4581ed4ea3efc07ac6/parts/Adafruit Negative RGB 2x16 LCD.fzpz",
+      "reason": "Invalid bus"
+    },
+    {
+      "entry": "Fritzing-Library-177b43989c4e827ac2f1cb4581ed4ea3efc07ac6/parts/Adafruit NeoRGB Stemma.fzpz",
+      "reason": "Invalid bus"
+    },
+    {
+      "entry": "Fritzing-Library-177b43989c4e827ac2f1cb4581ed4ea3efc07ac6/parts/Adafruit Newxie Nine Controller Board.fzpz",
+      "reason": "Invalid bus"
+    },
+    {
+      "entry": "Fritzing-Library-177b43989c4e827ac2f1cb4581ed4ea3efc07ac6/parts/Adafruit OV5640 Camera Breakout.fzpz",
+      "reason": "Unsupported XML"
+    },
+    {
+      "entry": "Fritzing-Library-177b43989c4e827ac2f1cb4581ed4ea3efc07ac6/parts/Adafruit Perma Proto for Pi Full Size.fzpz",
+      "reason": "Missing or ambiguous breadboard terminal connector512"
+    },
+    {
+      "entry": "Fritzing-Library-177b43989c4e827ac2f1cb4581ed4ea3efc07ac6/parts/Adafruit Pi Plate for Raspberry Pi.fzpz",
+      "reason": "Invalid bus"
+    },
+    {
+      "entry": "Fritzing-Library-177b43989c4e827ac2f1cb4581ed4ea3efc07ac6/parts/Adafruit Pi T-Cobbler.fzpz",
+      "reason": "Missing or ambiguous breadboard terminal connector0"
+    },
+    {
+      "entry": "Fritzing-Library-177b43989c4e827ac2f1cb4581ed4ea3efc07ac6/parts/Adafruit Positive RGB 2x16 LCD.fzpz",
+      "reason": "Invalid bus"
+    },
+    {
+      "entry": "Fritzing-Library-177b43989c4e827ac2f1cb4581ed4ea3efc07ac6/parts/Adafruit PowerBoost 1000C with Terminal Block.fzpz",
+      "reason": "Invalid bus"
+    },
+    {
+      "entry": "Fritzing-Library-177b43989c4e827ac2f1cb4581ed4ea3efc07ac6/parts/Adafruit PowerBoost 1000C with USB Port.fzpz",
+      "reason": "Invalid bus"
+    },
+    {
+      "entry": "Fritzing-Library-177b43989c4e827ac2f1cb4581ed4ea3efc07ac6/parts/Adafruit Proto Doubler PiCowbell.fzpz",
+      "reason": "Unsupported XML"
+    },
+    {
+      "entry": "Fritzing-Library-177b43989c4e827ac2f1cb4581ed4ea3efc07ac6/parts/Adafruit Proto Under Plate PiCowBell.fzpz",
+      "reason": "Unsupported XML"
+    },
+    {
+      "entry": "Fritzing-Library-177b43989c4e827ac2f1cb4581ed4ea3efc07ac6/parts/Adafruit RGB LCD Shield Rev B.fzpz",
+      "reason": "Invalid bus"
+    },
+    {
+      "entry": "Fritzing-Library-177b43989c4e827ac2f1cb4581ed4ea3efc07ac6/parts/Adafruit RP2350 HSTX to DVI Adapter.fzpz",
+      "reason": "Missing part metadata"
+    },
+    {
+      "entry": "Fritzing-Library-177b43989c4e827ac2f1cb4581ed4ea3efc07ac6/parts/Adafruit RS-232 Full Pinout Level-Shifter Breakout.fzpz",
+      "reason": "Invalid bus"
+    },
+    {
+      "entry": "Fritzing-Library-177b43989c4e827ac2f1cb4581ed4ea3efc07ac6/parts/Adafruit RV-8803 High Accuracy Real Time Clock Breakout Board.fzpz",
+      "reason": "Invalid bus"
+    },
+    {
+      "entry": "Fritzing-Library-177b43989c4e827ac2f1cb4581ed4ea3efc07ac6/parts/Adafruit STEMMA Analog SPDT Switch.fzpz",
+      "reason": "Invalid bus"
+    },
+    {
+      "entry": "Fritzing-Library-177b43989c4e827ac2f1cb4581ed4ea3efc07ac6/parts/Adafruit STEMMA Reflective Photo Interrupt Sensor.fzpz",
+      "reason": "Invalid bus"
+    },
+    {
+      "entry": "Fritzing-Library-177b43989c4e827ac2f1cb4581ed4ea3efc07ac6/parts/Adafruit TFT FeatherWing - 3.5 inch 480x320 - V2.fzpz",
+      "reason": "Unsupported XML"
+    },
+    {
+      "entry": "Fritzing-Library-177b43989c4e827ac2f1cb4581ed4ea3efc07ac6/parts/Adafruit TRRS Trinkey.fzpz",
+      "reason": "Invalid bus"
+    },
+    {
+      "entry": "Fritzing-Library-177b43989c4e827ac2f1cb4581ed4ea3efc07ac6/parts/Adafruit USB Host BFF.fzpz",
+      "reason": "Invalid bus"
+    },
+    {
+      "entry": "Fritzing-Library-177b43989c4e827ac2f1cb4581ed4ea3efc07ac6/parts/Adafruit USB Isolator.fzpz",
+      "reason": "Missing part metadata"
+    },
+    {
+      "entry": "Fritzing-Library-177b43989c4e827ac2f1cb4581ed4ea3efc07ac6/parts/Adafruit USB LiPoly Charger.fzpz",
+      "reason": "Invalid bus"
+    },
+    {
+      "entry": "Fritzing-Library-177b43989c4e827ac2f1cb4581ed4ea3efc07ac6/parts/Adafruit USB Type C Vertical Breakout.fzpz",
+      "reason": "Invalid bus"
+    },
+    {
+      "entry": "Fritzing-Library-177b43989c4e827ac2f1cb4581ed4ea3efc07ac6/parts/PermaProtoFullsizedBoard.fzpz",
+      "reason": "Missing or ambiguous breadboard terminal connectorG33"
+    },
+    {
+      "entry": "Fritzing-Library-177b43989c4e827ac2f1cb4581ed4ea3efc07ac6/parts/Step Switch PB86 Breakout.fzpz",
+      "reason": "Invalid bus"
+    },
+    {
+      "entry": "Fritzing-Library-177b43989c4e827ac2f1cb4581ed4ea3efc07ac6/parts/community-contributed/Adafruit MCP3008-RAPTOR7762.fzpz",
+      "reason": "Reporting fatalError \"unclosed xml tag(s): module\" caused Error: unclosed xml tag(s): module"
+    },
+    {
+      "entry": "Fritzing-Library-177b43989c4e827ac2f1cb4581ed4ea3efc07ac6/parts/retired/INA219 DC Current Sensor Breakout.fzpz",
+      "reason": "Invalid bus"
+    },
+    {
+      "entry": "Fritzing-Library-177b43989c4e827ac2f1cb4581ed4ea3efc07ac6/parts/retired/PCA9685 16x12-bit PWM Breakout.fzpz",
+      "reason": "Missing or ambiguous breadboard terminal connector701"
+    },
+    {
+      "entry": "Fritzing-Library-177b43989c4e827ac2f1cb4581ed4ea3efc07ac6/parts/verter_pad.fzpz",
+      "reason": "Invalid bus"
+    },
+    {
+      "entry": "Fritzing-Library-177b43989c4e827ac2f1cb4581ed4ea3efc07ac6/parts/verter_screw.fzpz",
+      "reason": "Invalid bus"
+    },
+    {
+      "entry": "Fritzing-Library-177b43989c4e827ac2f1cb4581ed4ea3efc07ac6/parts/verter_usb.fzpz",
+      "reason": "Invalid bus"
+    }
+  ]
+}

@@ -40,7 +40,8 @@ body[data-canvas-pattern=plain] #map,body[data-grid-visible=false] #map{backgrou
 #map .terminal-label{pointer-events:none;paint-order:stroke;stroke:var(--canvas-bg,#11161a);stroke-width:2px;stroke-linejoin:round}
 #map .terminal-indicator{pointer-events:none}
 #map .contact-hit{fill:transparent;stroke:transparent;pointer-events:all}
-#map .contact-hit:focus{outline:none;stroke:var(--accent);stroke-width:2;stroke-dasharray:3 2}
+#map .contact-hit:focus{outline:none}
+#map .contact-hit:focus-visible{stroke:var(--accent);stroke-width:2;stroke-dasharray:3 2}
 #map .wire-hit{pointer-events:stroke;cursor:pointer}
 #map .wire-visible{pointer-events:none}
 #map .wire-visible.wire-selected{stroke:var(--accent,#77e6d2)!important;stroke-width:4.5;filter:drop-shadow(0 0 3px var(--accent,#77e6d2))}
@@ -50,7 +51,7 @@ body[data-canvas-pattern=plain] #map,body[data-grid-visible=false] #map{backgrou
 #map .wire-crossing-indicator{fill:var(--canvas-bg,#11161a);stroke:#fac85d;stroke-width:2;vector-effect:non-scaling-stroke}
 #map .wire-crossing[data-connected="true"] .wire-crossing-indicator{fill:#fac85d;stroke:var(--canvas-bg,#11161a)}
 #map .wire-crossing:focus .wire-crossing-indicator{stroke:var(--accent,#77e6d2);stroke-width:3}
-#map [data-part][data-selected="true"]{filter:drop-shadow(0 0 4px var(--accent,#78d7c8))}#map [data-part][data-locked="true"]{opacity:.78}#map .selection-box{vector-effect:non-scaling-stroke}
+#map [data-part][data-selected="true"]{filter:drop-shadow(0 0 1px var(--accent,#78d7c8))}#map [data-part][data-locked="true"]{opacity:.78}#map .selection-box{vector-effect:non-scaling-stroke}
 #map .wire-preview{stroke:var(--accent,#78d7c8);stroke-width:2;stroke-dasharray:7 5;opacity:.95}
 #map .wire-crosshair{stroke:var(--accent,#78d7c8);stroke-width:1.5;stroke-dasharray:3 2;pointer-events:none}
 #documentationDialog[open]{display:block;width:min(780px,calc(100vw - 32px));max-height:calc(100vh - 32px);padding:0;background:var(--surface);color:var(--text);border:1px solid var(--line);border-radius:10px}

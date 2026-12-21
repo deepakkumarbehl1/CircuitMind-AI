@@ -1,32 +1,37 @@
 {
-  "transport": "server-handler",
+  "transport": "real loopback HTTP",
   "drawers": {
     "library": {
-      "controls": 66,
-      "reached": 66
+      "workspace": "Architect",
+      "controls": 61,
+      "reached": 61
     },
     "architect": {
+      "workspace": "Build",
       "controls": 4,
       "reached": 4
     },
-    "mentorDock": {
-      "controls": 7,
-      "reached": 7
-    },
     "system": {
+      "workspace": "Build",
       "controls": 1,
       "reached": 1
     },
+    "mentorDock": {
+      "workspace": "Review",
+      "controls": 8,
+      "reached": 8
+    },
     "sheets": {
+      "workspace": "Review",
       "controls": 3,
       "reached": 3
     },
     "simulationPanel": {
+      "workspace": "Simulate",
       "controls": 16,
       "reached": 16
     }
   },
-  "tabSteps": 185,
   "pageErrors": [],
   "failedRequests": []
 }

@@ -1,0 +1,121 @@
+{
+  "transport": "real loopback HTTP and mouse",
+  "screenshots": {
+    "multi-terminal": "multi-terminal.png",
+    "multi-terminal-wired": "multi-terminal-wired.png",
+    "multi-terminal-search": "multi-terminal-search.png",
+    "two-terminal": "two-terminal.png",
+    "two-terminal-wired": "two-terminal-wired.png",
+    "two-terminal-search": "two-terminal-search.png"
+  },
+  "results": [
+    {
+      "identity": "adafruit_3245edf4a1189534586d42708e7b6d33_1",
+      "name": "DotStar Strip -- White (60/m)",
+      "connected": [
+        "connector3",
+        "connector4",
+        "connector5",
+        "connector6",
+        "connector1",
+        "connector2",
+        "connector7",
+        "connector8"
+      ]
+    },
+    {
+      "identity": "adafruit_4c5ec83d93285fe31834a14eb6fc3930_1",
+      "name": "DotStar Strip -- Black (60/m)",
+      "connected": [
+        "connector3",
+        "connector4",
+        "connector5",
+        "connector6",
+        "connector1",
+        "connector2",
+        "connector7",
+        "connector8"
+      ]
+    },
+    {
+      "identity": "adafruit_09283c2612963e0eb1be99ddb886cbb7_4",
+      "name": "Lithium Ion Battery Pack 3.7V 6600mAh",
+      "connected": [
+        "connector1",
+        "connector2"
+      ]
+    },
+    {
+      "identity": "adafruit_3c690712a61964ce15564fa095f31177_4",
+      "name": "Lithium Ion Polymer Battery 3.7v 1200mAh",
+      "connected": [
+        "connector1",
+        "connector2"
+      ]
+    },
+    {
+      "identity": "adafruit_5428d3df520ffe116f4c840cc6527430_4",
+      "name": "Lithium Ion Polymer Battery 3.7v 2500mAh",
+      "connected": [
+        "connector1",
+        "connector2"
+      ]
+    },
+    {
+      "identity": "adafruit_6ad2e227ba1623bbcd120b924e6f56a3_6",
+      "name": "Lithium Ion Cylindrical Battery 3.7v 2200mAh",
+      "connected": [
+        "connector1",
+        "connector2"
+      ]
+    },
+    {
+      "identity": "adafruit_9941dcffc7dc876d4d94af6d90d00e5d_1",
+      "name": "Lithium Ion Polymer Battery 3.7v 350mAh",
+      "connected": [
+        "connector1",
+        "connector2"
+      ]
+    },
+    {
+      "identity": "adafruit_9e2319995736c0d3fac9afe467a14306_4",
+      "name": "Lithium Ion Polymer Battery 3.7v 2000mAh",
+      "connected": [
+        "connector1",
+        "connector2"
+      ]
+    },
+    {
+      "identity": "adafruit_9f330ae1329f388f881a4190f18ee6b2_1",
+      "name": "Lithium Ion Polymer Battery 3.7v 100mAh",
+      "connected": [
+        "connector1",
+        "connector2"
+      ]
+    },
+    {
+      "identity": "adafruit_cb384e1c6b261660335a47c107b6094d_1",
+      "name": "Lithium Ion Polymer Battery 3.7v 150mAh",
+      "connected": [
+        "connector1",
+        "connector2"
+      ]
+    },
+    {
+      "identity": "adafruit_e2678fc2111242b0f08aed88410fda25_4",
+      "name": "Lithium Ion Battery Pack 3.7V 4400mAh",
+      "connected": [
+        "connector1",
+        "connector2"
+      ]
+    },
+    {
+      "identity": "adafruit_ebb16d8ee99edfe84d904adfa5bc42e8_1",
+      "name": "Lithium Ion Polymer Battery 3.7v 500mAh",
+      "connected": [
+        "connector1",
+        "connector2"
+      ]
+    }
+  ]
+}

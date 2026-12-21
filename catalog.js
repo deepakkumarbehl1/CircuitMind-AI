@@ -30,6 +30,7 @@
   // product identity before broader descriptions that mention its host board.
   const boardWords=/dev.?kit|development board|breakout|feather|shield|module|board|raspberry pi|arduino|pico|wemos|lolin/i
   if(/^raspberry pi\s*(?:\(\s*model\b|model\b|zero\b|pico\b|[1-9]\b)/i.test(identity))return 'controller'
+  if(/\b(?:led|dotstar|neopixel|addressable)\s+(?:led\s+)?strip\b/i.test(identity))return 'complete-module'
   if(!boardWords.test(identity)&&/^(?:atmega|attiny|stm32|esp32|rp2040|pic\d|picaxe|nrf\d)[a-z0-9-]*$/i.test(identity))return 'bare-ic'
   if(/breadboard|protoboard|power supply/i.test(identity)&&!/dev.?kit|development|microcontroller/i.test(identity))return 'complete-module'
   if(/\b(?:adc|sensor|driver|regulator|converter|timer|amplifier)\b/i.test(identity)&&!boardWords.test(identity)&&/^[a-z0-9-]+\s/i.test(identity))return 'physical-component'

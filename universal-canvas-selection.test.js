@@ -13,7 +13,7 @@ function setup() {
     querySelector(selector) { return panelElements[selector] }
     remove() {}
   }
-  const panelElements = Object.fromEntries(['#placeUniversal', '#universalPins', '#universalSelection'].map(key => [key, new Element()]))
+  const panelElements = Object.fromEntries(['#placeUniversal', '#universalPins', '#universalSelection', '.universal-reference-body'].map(key => [key, new Element()]))
   const library = new Element(), filter = new Element()
   const definitions = ['Alpha', 'Beta'].map(name => ({
     identity: { id: name, variant: name, category: 'board' },

@@ -469,3 +469,7 @@ The current owner request asks to see the modern design before implementation. S
 The [final review](../competition/verification/visual-usability/final-review/README.md) records 389 passing tests, fresh browser journeys and a correction to stale reference selections. The expanded design preview includes mobile spacing, pin cards, grouped instruments, Build headings and a finding breakdown. Full production styling awaits owner approval. Manufacturer verification remains incomplete for most component records.
 
 The [ADS1115 follow-up](../competition/verification/visual-usability/ads1115-followup/README.md) adds a fourth source-matched board and verifies all 52 matched header terminals with browser mouse wiring. Six port locations remain unverified. The regression suite passed 390 tests.
+
+## Physical library and search follow-up
+
+Twelve additional source illustrations and their source-defined terminals are integrated. Real mouse wiring passed for all 36 terminals. Search results and optional reference controls were clarified. The full manufacturer-verified module goal remains open; the design proposal awaits approval. See [session evidence](../competition/sessions/physical-library-and-search-polish.md).

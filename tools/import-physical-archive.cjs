@@ -131,7 +131,9 @@ async function importArchive(input,options={}){
  const checkpointDir=options.checkpointDir||path.resolve('.review','physical'),cache=create(cacheName,{directory:checkpointDir})
  const assetDir=options.assetsDir||path.resolve('assets','parts'),oldRows=Array.isArray(options.previousRows)?options.previousRows.slice():[]
  const rows=[...oldRows],rejected=[...preRejected],duplicates=[],existing=new Set(rows.map(r=>String(r[5]||r[1]||r[0]))),seen=new Set(existing)
- const candidates=entries.filter(([name])=>/\.kicad_mod$/i.test(name)||/\.fzp(?:z)?$/i.test(name))
+ // A reviewed subset still resolves artwork against the complete source archive.
+ const included=options.includeEntries?new Set(options.includeEntries):null
+ const candidates=entries.filter(([name])=>(/\.kicad_mod$/i.test(name)||/\.fzp(?:z)?$/i.test(name))&&(!included||included.has(name)))
  const worker=async([name,bytes])=>{
   const key=name+'@'+digest(bytes)
   if(cache.has(key)){

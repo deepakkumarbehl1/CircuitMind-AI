@@ -63,7 +63,16 @@ for(const asset of assets){
 }
 const defaultTemplates=library.page('',{limit:500}).items.filter(p=>p.profileKind==='footprint-template').length
 if(defaultTemplates||library.page('',{templatesOnly:true,limit:1}).items.some(p=>p.profileKind!=='footprint-template'))issues.push({reason:'template search separation failed'})
+const componentSources={},componentKinds={};let boardEvidenceDefinitions=0,documentedElectricalDefinitions=0
+for(const p of items.filter(p=>p.profileKind!=='footprint-template')){
+ const source=(String(p.source||'unknown').match(/^https:\/\/github\.com\/[^/]+\/[^/]+/i)?.[0]||p.source||'unknown').toLowerCase()
+ componentSources[source]=(componentSources[source]||0)+1
+ componentKinds[p.profileKind]=(componentKinds[p.profileKind]||0)+1
+ if(p.boardPinEvidence)boardEvidenceDefinitions++
+ if(p.documentedElectricalProfile?.source)documentedElectricalDefinitions++
+}
 const report={scope:'Production registry and search API; geometry and file checks do not verify manufacturer pinouts.',
+ componentSources,componentKinds,boardEvidenceDefinitions,documentedElectricalDefinitions,
  stats:{...library.stats},searchableItems:items.length,distinctIds:ids.size,searchVerified,terminalMappings,localArtwork,
  uniqueArtworkPaths:assets.size,hashVerified,legacySourceAddressed,statuses,kinds,pinEvidence,reviewCounts,qualityLimits:{quarantinedArtworkDefinitions:statuses['ambiguous-source-artwork']||0,manufacturerPinoutVerification:'Not established by this structural audit',coincidentPositions:'Review required; repeated physical pads can be legitimate'},elapsedMs:Date.now()-start,issues}
 const output=process.argv[2]

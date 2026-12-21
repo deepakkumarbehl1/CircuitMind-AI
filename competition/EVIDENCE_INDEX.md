@@ -73,3 +73,5 @@ The previous assistant response and the current thread’s prior prompts are par
 [Final visual review](verification/visual-usability/final-review/README.md) records fresh Studio, artwork, board, release and simulation evidence, the reference-selection correction, and remaining verification limits. The design proposal remains preview-only.
 
 [ADS1115 board follow-up](verification/visual-usability/ads1115-followup/README.md) records the additional manufacturer PCB comparison and real mouse verification of all 52 matched header terminals across four boards.
+
+[Physical library and search polish](sessions/physical-library-and-search-polish.md) records the reviewed Adafruit additions, actual browser interactions, UI corrections and remaining limits.

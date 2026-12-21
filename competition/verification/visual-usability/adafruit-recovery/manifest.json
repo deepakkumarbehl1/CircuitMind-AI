@@ -1,0 +1,152 @@
+{
+  "schemaVersion": 1,
+  "source": "Adafruit Fritzing Library",
+  "repository": "https://github.com/adafruit/Fritzing-Library",
+  "revision": "177b43989c4e827ac2f1cb4581ed4ea3efc07ac6",
+  "archiveSha256": "82e9cc450944b40a0a202f44c30d6fdcaacfb48ac0c62a9049d3af19a6f6e829",
+  "license": "CC BY-SA 3.0",
+  "selected": [
+    {
+      "entry": "Fritzing-Library-177b43989c4e827ac2f1cb4581ed4ea3efc07ac6/AdaFruit.fzbz/part.adafruit_3245edf4a1189534586d42708e7b6d33_1.fzp",
+      "identity": "adafruit_3245edf4a1189534586d42708e7b6d33_1",
+      "name": "DotStar Strip -- White (60/m)",
+      "artworkSha256": "3949bfd7f2f4fc261bad64706405830153034c0d68c9edbeffd6e23ef8a0fca0",
+      "terminalCount": 8
+    },
+    {
+      "entry": "Fritzing-Library-177b43989c4e827ac2f1cb4581ed4ea3efc07ac6/AdaFruit.fzbz/part.adafruit_4c5ec83d93285fe31834a14eb6fc3930_1.fzp",
+      "identity": "adafruit_4c5ec83d93285fe31834a14eb6fc3930_1",
+      "name": "DotStar Strip -- Black (60/m)",
+      "artworkSha256": "168236600aac721aa755ca11958c49090750c3ce7224309f608701be068b0dcf",
+      "terminalCount": 8
+    },
+    {
+      "entry": "Fritzing-Library-177b43989c4e827ac2f1cb4581ed4ea3efc07ac6/Adafruit Batteries.fzbz/part.adafruit_09283c2612963e0eb1be99ddb886cbb7_4.fzp",
+      "identity": "adafruit_09283c2612963e0eb1be99ddb886cbb7_4",
+      "name": "Lithium Ion Battery Pack 3.7V 6600mAh",
+      "artworkSha256": "cb5b3f231c40f92c10e4d7ab7c4f7803389b3463e463b9eb678962df99bf288f",
+      "terminalCount": 2
+    },
+    {
+      "entry": "Fritzing-Library-177b43989c4e827ac2f1cb4581ed4ea3efc07ac6/Adafruit Batteries.fzbz/part.adafruit_3c690712a61964ce15564fa095f31177_4.fzp",
+      "identity": "adafruit_3c690712a61964ce15564fa095f31177_4",
+      "name": "Lithium Ion Polymer Battery 3.7v 1200mAh",
+      "artworkSha256": "6dd0662496e0266e626348d23565ac3a9da8581fe8fae37527dbdf80074a09df",
+      "terminalCount": 2
+    },
+    {
+      "entry": "Fritzing-Library-177b43989c4e827ac2f1cb4581ed4ea3efc07ac6/Adafruit Batteries.fzbz/part.adafruit_5428d3df520ffe116f4c840cc6527430_4.fzp",
+      "identity": "adafruit_5428d3df520ffe116f4c840cc6527430_4",
+      "name": "Lithium Ion Polymer Battery 3.7v 2500mAh",
+      "artworkSha256": "a4d0ae76620fe57c4d93a9e9e184811c6f5def1cd0ee8bf1cb01ec897ab9460f",
+      "terminalCount": 2
+    },
+    {
+      "entry": "Fritzing-Library-177b43989c4e827ac2f1cb4581ed4ea3efc07ac6/Adafruit Batteries.fzbz/part.adafruit_6ad2e227ba1623bbcd120b924e6f56a3_6.fzp",
+      "identity": "adafruit_6ad2e227ba1623bbcd120b924e6f56a3_6",
+      "name": "Lithium Ion Cylindrical Battery 3.7v 2200mAh",
+      "artworkSha256": "5294d252a9b38cd82059523a85d4e971659ab657f0208e4b96c8b28bfd6ac128",
+      "terminalCount": 2
+    },
+    {
+      "entry": "Fritzing-Library-177b43989c4e827ac2f1cb4581ed4ea3efc07ac6/Adafruit Batteries.fzbz/part.adafruit_9941dcffc7dc876d4d94af6d90d00e5d_1.fzp",
+      "identity": "adafruit_9941dcffc7dc876d4d94af6d90d00e5d_1",
+      "name": "Lithium Ion Polymer Battery 3.7v 350mAh",
+      "artworkSha256": "c91efadb2dc6efd7dea31d6c2d4ababe678379d58ab6cc4878d266b39e16c5c5",
+      "terminalCount": 2
+    },
+    {
+      "entry": "Fritzing-Library-177b43989c4e827ac2f1cb4581ed4ea3efc07ac6/Adafruit Batteries.fzbz/part.adafruit_9e2319995736c0d3fac9afe467a14306_4.fzp",
+      "identity": "adafruit_9e2319995736c0d3fac9afe467a14306_4",
+      "name": "Lithium Ion Polymer Battery 3.7v 2000mAh",
+      "artworkSha256": "e16b1d7d572dcd6f7fadc4b9b58cefd5edfae963e71a782fc7e24090ae08c880",
+      "terminalCount": 2
+    },
+    {
+      "entry": "Fritzing-Library-177b43989c4e827ac2f1cb4581ed4ea3efc07ac6/Adafruit Batteries.fzbz/part.adafruit_9f330ae1329f388f881a4190f18ee6b2_1.fzp",
+      "identity": "adafruit_9f330ae1329f388f881a4190f18ee6b2_1",
+      "name": "Lithium Ion Polymer Battery 3.7v 100mAh",
+      "artworkSha256": "ae8a0c0b5c2d73e770ac7ded083a79f054af714f92a535efe7fd66cfc762df65",
+      "terminalCount": 2
+    },
+    {
+      "entry": "Fritzing-Library-177b43989c4e827ac2f1cb4581ed4ea3efc07ac6/Adafruit Batteries.fzbz/part.adafruit_cb384e1c6b261660335a47c107b6094d_1.fzp",
+      "identity": "adafruit_cb384e1c6b261660335a47c107b6094d_1",
+      "name": "Lithium Ion Polymer Battery 3.7v 150mAh",
+      "artworkSha256": "1f0d5f3d22856bd92bbd4b2006e605de7b25cf5884c22b4084e54bd88facd4f8",
+      "terminalCount": 2
+    },
+    {
+      "entry": "Fritzing-Library-177b43989c4e827ac2f1cb4581ed4ea3efc07ac6/Adafruit Batteries.fzbz/part.adafruit_e2678fc2111242b0f08aed88410fda25_4.fzp",
+      "identity": "adafruit_e2678fc2111242b0f08aed88410fda25_4",
+      "name": "Lithium Ion Battery Pack 3.7V 4400mAh",
+      "artworkSha256": "ee9ddb831f789626b924a12435309b1726c7b91cf51def6fd9b40129acbefbda",
+      "terminalCount": 2
+    },
+    {
+      "entry": "Fritzing-Library-177b43989c4e827ac2f1cb4581ed4ea3efc07ac6/Adafruit Batteries.fzbz/part.adafruit_ebb16d8ee99edfe84d904adfa5bc42e8_1.fzp",
+      "identity": "adafruit_ebb16d8ee99edfe84d904adfa5bc42e8_1",
+      "name": "Lithium Ion Polymer Battery 3.7v 500mAh",
+      "artworkSha256": "4398c1dd3f73c953f25c970dfc6bbd964a9760c6c3a0c7df6b164bf75dd1c249",
+      "terminalCount": 2
+    }
+  ],
+  "excluded": [
+    {
+      "name": "Neopixel Strip -- Black (30/m)",
+      "identity": "adafruit_22f4e7edba5c76214a0db49ba689dc54_3",
+      "reason": "Same normalized name as an existing library entry; retained existing entry pending variant comparison"
+    },
+    {
+      "name": "Neopixel Strip -- White (60/m)",
+      "identity": "adafruit_35fe8c9146837d470d8ba87263462b45_3",
+      "reason": "Same normalized name as an existing library entry; retained existing entry pending variant comparison"
+    },
+    {
+      "name": "Neopixel Strip -- White (30/m)",
+      "identity": "adafruit_d90998037c1bf3fab72471c72fed35ec_3",
+      "reason": "Same normalized name as an existing library entry; retained existing entry pending variant comparison"
+    },
+    {
+      "name": "Neopixel Strip -- Black (60/m)",
+      "identity": "adafruit_f46f4e79c71d13578951c8378698341a_3",
+      "reason": "Same normalized name as an existing library entry; retained existing entry pending variant comparison"
+    },
+    {
+      "name": "Adafruit 7 Segment FeatherWing - Red",
+      "identity": "adafruit_bb48bf3fafd62a7a578df220918ea79e_7",
+      "reason": "Same normalized name as an existing library entry; retained existing entry pending variant comparison"
+    },
+    {
+      "name": "Adafruit PiTFT 2.4 inch HAT",
+      "identity": "adafruit_09c451a305fca95f0d70a234e66de2de_1",
+      "reason": "Same normalized name as an existing library entry; retained existing entry pending variant comparison"
+    },
+    {
+      "name": "Adafruit Perma-Proto HAT",
+      "identity": "adafruit_e5fc1e5bc08fa729845c9b23012e9b81_1",
+      "reason": "Same normalized name as an existing library entry; retained existing entry pending variant comparison"
+    },
+    {
+      "name": "Billie the Blue LED",
+      "identity": "d130c15f7f2c36a5a21e749e298a7892",
+      "reason": "Decorative character artwork; no documented product variant"
+    },
+    {
+      "name": "Cappy the Capacitor",
+      "identity": "44d66a6de21fb27a070e52870e1f24a2",
+      "reason": "Decorative character artwork; no documented product variant"
+    },
+    {
+      "name": "Gus the Green LED",
+      "identity": "fbb7ef1de17712c82987a834b66d14b7",
+      "reason": "Decorative character artwork; no documented product variant"
+    },
+    {
+      "name": "Ruby the Red LED",
+      "identity": "6d5d0dbfc7d0ed36c54a2fbffab8b043",
+      "reason": "Decorative character artwork; no documented product variant"
+    }
+  ],
+  "artworkKind": "illustrative-visual"
+}

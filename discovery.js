@@ -155,9 +155,11 @@ else{
    const key=q.toLowerCase()
    if(autoDiscoveryKey!==key){autoDiscoveryKey=key;status.textContent='No local physical match. Starting source discovery…';setTimeout(()=>lookup.click(),0)}
   }else if(localCount>0)autoDiscoveryKey=''
- const label=document.createElement('p')
- label.textContent=hits.length?hits.length+' offline supplier links · Names inferred from URLs. Pinouts and stock unverified.':'No matches in the offline supplier index.'
- out.append(label)
+ if(hits.length||!localCount){
+  const label=document.createElement('p')
+  label.textContent=hits.length?hits.length+' supplier references · Pinouts and stock unverified.':'No offline supplier references found.'
+  out.append(label)
+ }
  let pos=0
  function more(){
  for(const item of hits.slice(pos,pos+8))row(item.name,item.host,link('View ↗',item.url),action('Save',()=>openPart(item.name,item.url)))
@@ -167,7 +169,8 @@ else{
  more()
  if(q){
  const term=encodeURIComponent(q)
- links.append('Search online',link('Datasheets ↗','https://www.google.com/search?q='+term+'+manufacturer+datasheet'),link('Robu ↗','https://robu.in/?s='+term+'&post_type=product'),link('RoboCraze ↗','https://robocraze.com/search?q='+term),link('Quartz ↗','https://quartzcomponents.com/search?q='+term),link('Evelta ↗','https://evelta.com/search.php?search_query='+term))
+ const heading=document.createElement('strong');heading.textContent='Search online'
+ links.append(heading,link('Datasheets ↗','https://www.google.com/search?q='+term+'+manufacturer+datasheet'),link('Robu ↗','https://robu.in/?s='+term+'&post_type=product'),link('RoboCraze ↗','https://robocraze.com/search?q='+term),link('Quartz ↗','https://quartzcomponents.com/search?q='+term),link('Evelta ↗','https://evelta.com/search.php?search_query='+term))
  }
  }
 }

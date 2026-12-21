@@ -329,3 +329,26 @@ body[data-wire-motion="off"] #map .wire-flow{display:none}
 .pin-map-entry{cursor:pointer;outline:none}
 .pin-map-entry:hover text,.pin-map-entry:focus text{fill:var(--accent);font-weight:700}
 #studioFullPinMap{margin:4px 0 8px}
+
+/* Optional legacy reference definitions stay secondary to the physical library. */
+#universalCanvasPanel[hidden]{display:none!important}
+.universal-reference{margin-top:12px;border:1px solid var(--line);border-radius:10px;background:var(--surface-2);overflow:hidden}
+.universal-reference>summary{padding:10px 12px;color:var(--muted);font-size:12px;font-weight:650;cursor:pointer}
+.universal-reference-body{display:grid;gap:10px;padding:0 12px 12px}
+.universal-toolbar{display:grid;gap:4px;font-size:12px}
+.universal-toolbar span{color:var(--muted)}
+#universalVariantList,#universalPins{display:grid;gap:5px}
+.universal-result,.universal-pin-row{display:block;padding:7px 9px;border:1px solid var(--line);border-radius:6px;text-align:left;font-size:12px}
+.universal-result small{display:block;color:var(--muted);margin-top:3px}
+#library #online section{display:grid;gap:6px;justify-items:start}
+#library #online small,#library #matches p{color:var(--muted);font-size:12px;line-height:1.5}
+#library #links{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-start;gap:6px;margin-top:10px}
+#library #links strong{flex-basis:100%;font-size:12px;color:var(--muted)}
+#library #links a{display:inline-flex;padding:5px 9px;border:1px solid var(--line);border-radius:20px;background:var(--surface-2);color:var(--text);font-size:12px;text-decoration:none}
+#library #links a:hover{border-color:var(--accent);color:var(--accent)}
+/* Keep exact variant names readable and give artwork room in search results. */
+.component-rail #parts .physical-card{grid-template-columns:60px minmax(0,1fr);gap:10px;min-height:74px;padding:8px 27px 8px 8px}
+.component-rail #parts .physical-card img{width:60px;height:54px;object-fit:contain}
+.component-rail #parts .physical-card b,.component-rail #parts .physical-card small{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere}
+.component-rail #parts .physical-card b{font-size:13px;line-height:1.3}
+.component-rail #parts .physical-card small{line-height:1.35}

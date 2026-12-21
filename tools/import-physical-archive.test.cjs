@@ -8,6 +8,16 @@ const footprint=(name,pads)=>'(footprint "'+name+'" (version 20240108) (generato
 function fritzingPart(){return '<module moduleId="fixture-resistor"><version>1</version><title>Fixture resistor</title><author>Open hardware</author><views><breadboardView image="breadboard/fixture.svg"><p/></breadboardView></views><connector id="connector0" name="1"><breadboardView><p svgId="connector0pin"/></breadboardView></connector><connector id="connector1" name="2"><breadboardView><p svgId="connector1pin"/></breadboardView></connector></module>'}
 function fritzingSvg(){return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 40"><rect id="body" x="20" y="10" width="60" height="20"/><rect id="connector0pin" x="4" y="19" width="3" height="3"/><rect id="connector1pin" x="93" y="19" width="3" height="3"/></svg>'}
 
+test('reviewed selection resolves artwork from the complete archive',async()=>{
+ const root=fs.mkdtempSync(path.join(os.tmpdir(),'circuitmind-selection-'))
+ try{
+  const zip=zipSync({'selected.fzp':strToU8(fritzingPart()),'excluded.fzp':strToU8('<invalid/>'),'svg.breadboard.fixture.svg':strToU8(fritzingSvg())})
+  const report=await importArchive(Buffer.from(zip),{includeEntries:['selected.fzp'],assetsDir:path.join(root,'assets'),checkpointDir:path.join(root,'cache')})
+  assert.equal(report.entries,1);assert.equal(report.imported,1);assert.deepEqual(report.rejected,[])
+  assert.equal(report.rows[0][9].length,2)
+ }finally{fs.rmSync(root,{recursive:true,force:true})}
+})
+
 test('imports KiCad packages and Fritzing parts through one bounded adapter',async()=>{
  const root=fs.mkdtempSync(path.join(os.tmpdir(),'circuitmind-archive-'))
  try{

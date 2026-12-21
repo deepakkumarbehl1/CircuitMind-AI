@@ -5,7 +5,7 @@
     const library = document.getElementById('library')
     const panel = document.createElement('div')
     panel.id = 'universalCanvasPanel'
-    panel.innerHTML = '<div class="universal-toolbar"><b>Exact component variant</b><span id="universalSelection">Choose an exact variant</span></div><button type="button" id="placeUniversal">Place on circuit canvas</button><div id="universalPins"></div>'
+    panel.innerHTML = '<details class="universal-reference"><summary>Reference pin definitions</summary><div class="universal-reference-body"><div class="universal-toolbar"><b>Exact component variant</b><span id="universalSelection">Choose an exact variant</span></div><button type="button" id="placeUniversal">Place on circuit canvas</button><div id="universalPins"></div></div></details>'
     library.append(panel)
     const pins = panel.querySelector('#universalPins'), selection = panel.querySelector('#universalSelection')
     let selected = null
@@ -32,7 +32,8 @@
       const old = panel.querySelector('#universalVariantList'); if (old) old.remove()
       const list = document.createElement('div'); list.id = 'universalVariantList'
       matches.forEach(def => { const button = document.createElement('button'); button.type = 'button'; button.className = 'universal-result'; button.innerHTML = '<b>' + escape(def.identity.variant) + '</b><small>' + escape(def.identity.manufacturer || 'Unknown manufacturer') + ' · ' + escape(def.identity.category) + ' · ' + def.pins.length + ' pins</small>'; button.onclick = () => draw(def); list.append(button) })
-      panel.prepend(list)
+      panel.querySelector('.universal-reference-body').prepend(list)
+      panel.hidden = matches.length === 0
       if (!matches.some(def => def.identity.id === selected?.identity.id)) {
         selected = null
         if (matches[0]) draw(matches[0])
