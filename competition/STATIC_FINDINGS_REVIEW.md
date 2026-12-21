@@ -14,3 +14,10 @@ The focused triage script can be run with the original report path as its first 
 
 The full regression suite passed 343 tests on the working tree after artwork and embedded-definition validation. Existing uncommitted changes were present during verification.
 The startup browser smoke passed after updating its navigation to the current Review and Studio controls. Earlier attempts exposed stale locators and an open component drawer intercepting Undo. The final run includes startup degradation, migration, saved electrical evidence, safety/BOM and correction undo/redo scenarios.
+## Other reported signals
+
+- Local URLs in test files are fixtures. Production loopback checks in account, discovery, firmware and cloud controls intentionally restrict local-only services. The optional Ollama endpoint uses its local service address. The server CSP and origin checks constrain these connections.
+- The two command-line logging signals are progress/output messages in utility scripts. The PDF library TODO is third-party code and was not modified.
+- Contact sheet image elements now include alternative text.
+- Browser startup smoke passed all eight scenarios after the geometry and artwork changes. It exercises startup, optional failures, saved evidence, safety/BOM and divider undo. It does not establish exhaustive canvas or security coverage.
+- The original scan was not rerun with its original scanner. Line numbers in the triage file refer to the supplied report. Remaining HTML signals should be reviewed as code changes introduce new data sources.
