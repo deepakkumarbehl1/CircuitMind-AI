@@ -90,7 +90,7 @@ async function main(){
   const groups={}
   for(const r of results){const g=groups[r.category]??={total:0,passed:0,failed:0,unverified:0,connected:0};g.total++;g[r.status]++;g.connected+=r.connected.length}
   const report={scope:'Default-search named passive/transistor records, heuristic categories. Actual mouse clicks for each unlocked terminal; physical mapping accuracy requires independent evidence.',groups,results,errors}
-  const dir='competition/verification/visual-usability/production-followup'
+  const dir=process.env.CIRCUITMIND_EVIDENCE_DIR||'competition/verification/visual-usability/production-followup'
   fs.writeFileSync(dir+'/passive-transistor-pointer.json',JSON.stringify(report,null,2)+'\n')
   console.log(JSON.stringify({groups,errors,failures:results.filter(r=>r.status==='failed').slice(0,5)}))
   assert.equal(results.filter(r=>r.status==='failed').length,0);assert.deepEqual(errors,[])

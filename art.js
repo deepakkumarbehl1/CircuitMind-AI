@@ -81,7 +81,7 @@ const HardwareArt=(()=>{
   const x=a.x,y=a.y,color=a.locked?'#746b70':a.kind==='power'?'#ff747c':a.kind==='ground'?'#c2c8d4':a.label==='SCL'?'#ffd06c':'#58ead2'
   const formatted=globalThis.CircuitMindPinLabel?.format(a.label)
   const label=labelInfo.text||(board&&a.kind==='gpio'&&/^\d+$/.test(String(a.label))?'IO'+a.label:formatted?.text||a.label)
-  const desc=esc(a.id+' · '+label+(formatted?.activeLow?' · active low':'')+' · '+(a.detail||a.kind))
+  const desc=esc((label||'Name unknown')+(formatted?.activeLow?' · active low':'')+' · source ID '+a.id+' · '+(a.detail||a.kind))
   const radius=terminalSize(p,a)
   const icon=p.assetStatus==='source-package-adapter'?'<circle cx="'+x+'" cy="'+y+'" r="'+(radius*.62)+'" fill="none" stroke="'+(connected?color:'#e5b774')+'" stroke-width="'+Math.max(.35,radius*.15)+'"/>':top?circle(x,y,radius,metal)+box(x-radius*.8,y-radius*.16,radius*1.6,radius*.32,'#383940'):circle(x,y,radius,'#e5b774')+circle(x,y,radius*.62,connected?color:'#121723')
   const lx=labelInfo.x??(p.art==='p4'?(x===15?-13:67):rtc||top?x:x+(x<p.w/2?1:-1)*(p.art==='symbol'?54:24)),ly=labelInfo.y??(y+(rtc?-15:top?24:4)),anchor=labelInfo.anchor||'middle'

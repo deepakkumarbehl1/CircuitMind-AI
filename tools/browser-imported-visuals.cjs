@@ -10,7 +10,7 @@ async function main(){
  const server=require('../server')('')
  await new Promise((ok,fail)=>server.once('error',fail).listen(port,'127.0.0.1',ok))
  let browser
- const out=path.resolve('.review/imported-visuals'),results=[]
+ const out=path.resolve(process.env.CIRCUITMIND_EVIDENCE_DIR || '.review/imported-visuals'),results=[]
  fs.mkdirSync(out,{recursive:true})
  try{
   browser=await chromium.launch(process.env.CHROME_PATH?{executablePath:process.env.CHROME_PATH}:{channel:'chrome'})

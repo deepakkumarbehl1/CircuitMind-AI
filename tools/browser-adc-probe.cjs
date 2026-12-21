@@ -20,7 +20,7 @@ async function main(){
   await page.locator('#filter').fill(p.name)
   await page.locator('[data-profile-id="'+p.id+'"]:visible').first().click()
   await page.locator('#studioComponentPreview image[data-artwork-loaded="true"]').waitFor()
-  const out='competition/verification/visual-usability/production-followup/adc-probe'
+  const out=process.env.CIRCUITMIND_EVIDENCE_DIR||'competition/verification/visual-usability/production-followup/adc-probe'
   fs.mkdirSync(out,{recursive:true})
   await page.screenshot({path:out+'/adc-preview.png'})
   await page.locator('#nav [data-go="Simulate"]').click()

@@ -24,7 +24,10 @@ async function main(){
     for(const p of page.items){
      const evidence=window.CircuitMindPinAgreement.match(index,p),matched=!!evidence,kind=coverage.byKind[p.profileKind]||{total:0,matched:0}
      const boardPositions=p.pads.filter(a=>a.positionEvidence?.status==='board-position-matched').length
+     const unknownNames=p.pads.filter(pin=>!pin.label||/^(?:connector\d+|N\$\d+|unknown|unnamed|n\/a)$/i.test(String(pin.label).trim())).map(pin=>pin.id)
      records.push({id:p.id,variant:p.variant,name:p.name,kind:p.profileKind,terminals:p.pads.length,
+      unknownNameIds:unknownNames,manufacturerPositionIds:p.pads.filter(a=>a.positionEvidence?.status==='board-position-matched').map(a=>a.id),
+      netOnlyIds:p.pads.filter(a=>a.positionEvidence?.status==='net-matched').map(a=>a.id),
       ...(p.boardPinEvidence?{manufacturerBoardPositions:boardPositions,boardSource:p.boardPinEvidence.source}:{}),
       ...(evidence?{status:'source-agreement',scope:evidence.scope||'fritzing',source:evidence.source,sha256:evidence.sha256}:
        {status:'no-indexed-agreement',reason:window.CircuitMindPinAgreement.unmatchedReason(index,p)})})
@@ -53,7 +56,8 @@ async function main(){
    const expected=part.scope==='kicad-symbol-footprint'?'match the pinned KiCad':'match the pinned Fritzing'
    await page.waitForFunction(text=>document.getElementById('studioPinAgreement')?.textContent.includes(text),expected)
   }
-  const out='competition/verification/visual-usability/production-followup'
+  const out=process.env.CIRCUITMIND_EVIDENCE_DIR||'competition/verification/visual-usability/production-followup'
+  fs.mkdirSync(out,{recursive:true})
   await page.screenshot({path:out+'/source-pin-agreement.png'})
   await page.locator('#studioFullPinMap').click()
   const dialog=page.locator('dialog.physical-pin-map')

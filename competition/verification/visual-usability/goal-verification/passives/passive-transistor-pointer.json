@@ -1,0 +1,4248 @@
+{
+  "scope": "Default-search named passive/transistor records, heuristic categories. Actual mouse clicks for each unlocked terminal; physical mapping accuracy requires independent evidence.",
+  "groups": {
+    "Resistors": {
+      "total": 33,
+      "passed": 33,
+      "failed": 0,
+      "unverified": 0,
+      "connected": 145
+    },
+    "Transistors": {
+      "total": 42,
+      "passed": 42,
+      "failed": 0,
+      "unverified": 0,
+      "connected": 220
+    },
+    "Capacitors": {
+      "total": 67,
+      "passed": 67,
+      "failed": 0,
+      "unverified": 0,
+      "connected": 138
+    }
+  },
+  "results": [
+    {
+      "id": "physical:c580b1e5404f777d5b15",
+      "name": "10k_Potentiometer_PTH_Horizontal_PD818",
+      "variant": "sparkfun-kicad:10k_Potentiometer_PTH_Horizontal_PD818:SparkFun-Resistor:Potentiometer_PTH_Horizontal_Bourns-PDB18",
+      "category": "Resistors",
+      "pads": [
+        {
+          "id": "1",
+          "locked": false
+        },
+        {
+          "id": "2",
+          "locked": false
+        },
+        {
+          "id": "3",
+          "locked": false
+        }
+      ],
+      "placed": true,
+      "connected": [
+        "1",
+        "2",
+        "3"
+      ],
+      "status": "passed"
+    },
+    {
+      "id": "physical:c1efb643c4afe9739529",
+      "name": "10k_Potentiometer_SMD_3.0x3.0mm",
+      "variant": "sparkfun-kicad:10k_Potentiometer_SMD_3.0x3.0mm:SparkFun-Resistor:Potentiometer_SMD_3.0x3.0mm",
+      "category": "Resistors",
+      "pads": [
+        {
+          "id": "1",
+          "locked": false
+        },
+        {
+          "id": "2",
+          "locked": false
+        },
+        {
+          "id": "3",
+          "locked": false
+        }
+      ],
+      "placed": true,
+      "connected": [
+        "1",
+        "2",
+        "3"
+      ],
+      "status": "passed"
+    },
+    {
+      "id": "physical:potentiometer_trimme:v03926bd43a662c22",
+      "name": "12mm Trimmer Potentiometer (Large)",
+      "variant": "potentiometer_trimmer_12mm_5_PotentiometerModuleID",
+      "category": "Resistors",
+      "pads": [
+        {
+          "id": "connector0",
+          "locked": false
+        },
+        {
+          "id": "connector1",
+          "locked": false
+        },
+        {
+          "id": "connector2",
+          "locked": false
+        }
+      ],
+      "placed": true,
+      "connected": [
+        "connector0",
+        "connector1",
+        "connector2"
+      ],
+      "status": "passed"
+    },
+    {
+      "id": "physical:10264_flexSensor_ea7",
+      "name": "2.2 inch Basic Flex Resistor",
+      "variant": "10264_flexSensor_ea7ce46660526fc8d7157f2ef211f63e_4",
+      "category": "Resistors",
+      "pads": [
+        {
+          "id": "connector0",
+          "locked": false
+        },
+        {
+          "id": "connector1",
+          "locked": false
+        }
+      ],
+      "placed": true,
+      "connected": [
+        "connector0",
+        "connector1"
+      ],
+      "status": "passed"
+    },
+    {
+      "id": "physical:SparkFun-Passives-RE:va1586e6639120bd4",
+      "name": "220 Ω Resistor",
+      "variant": "SparkFun-Passives-RESISTOR-0402-ResistorModuleID",
+      "category": "Resistors",
+      "pads": [
+        {
+          "id": "connector0",
+          "locked": false
+        },
+        {
+          "id": "connector1",
+          "locked": false
+        }
+      ],
+      "placed": true,
+      "connected": [
+        "connector0",
+        "connector1"
+      ],
+      "status": "passed"
+    },
+    {
+      "id": "physical:lijaenargnn-Resistor",
+      "name": "220 Ω Resistor",
+      "variant": "lijaenargnn-ResistorModuleID",
+      "category": "Resistors",
+      "pads": [
+        {
+          "id": "connector0",
+          "locked": false
+        },
+        {
+          "id": "connector1",
+          "locked": false
+        }
+      ],
+      "placed": true,
+      "connected": [
+        "connector0",
+        "connector1"
+      ],
+      "status": "passed"
+    },
+    {
+      "id": "physical:lijae56546nar346gnn-",
+      "name": "220 Ω Resistor",
+      "variant": "lijae56546nar346gnn-ResistorModuleID",
+      "category": "Resistors",
+      "pads": [
+        {
+          "id": "connector0",
+          "locked": false
+        },
+        {
+          "id": "connector1",
+          "locked": false
+        }
+      ],
+      "placed": true,
+      "connected": [
+        "connector0",
+        "connector1"
+      ],
+      "status": "passed"
+    },
+    {
+      "id": "physical:lijaeag5654yx6narfd3",
+      "name": "220 Ω Resistor",
+      "variant": "lijaeag5654yx6narfd346gnn-ResistorModuleID",
+      "category": "Resistors",
+      "pads": [
+        {
+          "id": "connector0",
+          "locked": false
+        },
+        {
+          "id": "connector1",
+          "locked": false
+        }
+      ],
+      "placed": true,
+      "connected": [
+        "connector0",
+        "connector1"
+      ],
+      "status": "passed"
+    },
+    {
+      "id": "physical:ResistorModuleID",
+      "name": "220 Ω Resistor",
+      "variant": "ResistorModuleID",
+      "category": "Resistors",
+      "pads": [
+        {
+          "id": "connector0",
+          "locked": false
+        },
+        {
+          "id": "connector1",
+          "locked": false
+        }
+      ],
+      "placed": true,
+      "connected": [
+        "connector0",
+        "connector1"
+      ],
+      "status": "passed"
+    },
+    {
+      "id": "physical:potentiometer_dial_s",
+      "name": "25mm Dial Potentiometer with switch",
+      "variant": "potentiometer_dial_switch_5_PotentiometerModuleID",
+      "category": "Resistors",
+      "pads": [
+        {
+          "id": "connector0",
+          "locked": false
+        },
+        {
+          "id": "connector1",
+          "locked": false
+        },
+        {
+          "id": "connector2",
+          "locked": false
+        },
+        {
+          "id": "connector3",
+          "locked": false
+        },
+        {
+          "id": "connector4",
+          "locked": false
+        }
+      ],
+      "placed": true,
+      "connected": [
+        "connector0",
+        "connector1",
+        "connector2",
+        "connector3",
+        "connector4"
+      ],
+      "status": "passed"
+    },
+    {
+      "id": "physical:dc959898bf9cf4698a37",
+      "name": "4609X-101-103LF",
+      "variant": "digikey-kicad:Bourns Inc.:4609X-101-103LF:digikey-footprints:SIP-9_P2.54mm",
+      "category": "Resistors",
+      "pads": [
+        {
+          "id": "1",
+          "locked": false
+        },
+        {
+          "id": "2",
+          "locked": false
+        },
+        {
+          "id": "3",
+          "locked": false
+        },
+        {
+          "id": "4",
+          "locked": false
+        },
+        {
+          "id": "5",
+          "locked": false
+        },
+        {
+          "id": "6",
+          "locked": false
+        },
+        {
+          "id": "7",
+          "locked": false
+        },
+        {
+          "id": "8",
+          "locked": false
+        },
+        {
+          "id": "9",
+          "locked": false
+        }
+      ],
+      "placed": true,
+      "connected": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9"
+      ],
+      "status": "passed"
+    },
+    {
+      "id": "physical:potentiometer_trimme:v687921993059d55f",
+      "name": "6mm Trimmer Potentiometer",
+      "variant": "potentiometer_trimmer_6mm_5_PotentiometerModuleID",
+      "category": "Resistors",
+      "pads": [
+        {
+          "id": "connector0",
+          "locked": false
+        },
+        {
+          "id": "connector1",
+          "locked": false
+        },
+        {
+          "id": "connector2",
+          "locked": false
+        }
+      ],
+      "placed": true,
+      "connected": [
+        "connector0",
+        "connector1",
+        "connector2"
+      ],
+      "status": "passed"
+    },
+    {
+      "id": "physical:915886bac9936db76151",
+      "name": "AD5206 Digital Potentiometer",
+      "variant": "c7acdd26c5e6355cb2e7e05c0aa975c0PotentiometerModuleID",
+      "category": "Resistors",
+      "pads": [
+        {
+          "id": "connector15",
+          "locked": false
+        },
+        {
+          "id": "connector7",
+          "locked": false
+        },
+        {
+          "id": "connector16",
+          "locked": false
+        },
+        {
+          "id": "connector8",
+          "locked": false
+        },
+        {
+          "id": "connector17",
+          "locked": false
+        },
+        {
+          "id": "connector9",
+          "locked": false
+        },
+        {
+          "id": "connector18",
+          "locked": false
+        },
+        {
+          "id": "connector19",
+          "locked": false
+        },
+        {
+          "id": "connector20",
+          "locked": false
+        },
+        {
+          "id": "connector21",
+          "locked": false
+        },
+        {
+          "id": "connector22",
+          "locked": false
+        },
+        {
+          "id": "connector23",
+          "locked": false
+        },
+        {
+          "id": "connector0",
+          "locked": false
+        },
+        {
+          "id": "connector1",
+          "locked": false
+        },
+        {
+          "id": "connector10",
+          "locked": false
+        },
+        {
+          "id": "connector2",
+          "locked": false
+        },
+        {
+          "id": "connector11",
+          "locked": false
+        },
+        {
+          "id": "connector3",
+          "locked": false
+        },
+        {
+          "id": "connector12",
+          "locked": false
+        },
+        {
+          "id": "connector4",
+          "locked": false
+        },
+        {
+          "id": "connector13",
+          "locked": false
+        },
+        {
+          "id": "connector5",
+          "locked": false
+        },
+        {
+          "id": "connector14",
+          "locked": false
+        },
+        {
+          "id": "connector6",
+          "locked": false
+        }
+      ],
+      "placed": true,
+      "connected": [
+        "connector15",
+        "connector7",
+        "connector16",
+        "connector8",
+        "connector17",
+        "connector9",
+        "connector18",
+        "connector19",
+        "connector20",
+        "connector21",
+        "connector22",
+        "connector23",
+        "connector0",
+        "connector1",
+        "connector10",
+        "connector2",
+        "connector11",
+        "connector3",
+        "connector12",
+        "connector4",
+        "connector13",
+        "connector5",
+        "connector14",
+        "connector6"
+      ],
+      "status": "passed"
+    },
+    {
+      "id": "physical:6d2b2bc7a0229f8e14f9",
+      "name": "AD5206 Digital Potentiometer",
+      "variant": "c7acdd26ccb2e7e05c0ayxcva975c0afdsaPotentiometerModuleID",
+      "category": "Resistors",
+      "pads": [
+        {
+          "id": "connector15",
+          "locked": false
+        },
+        {
+          "id": "connector7",
+          "locked": false
+        },
+        {
+          "id": "connector16",
+          "locked": false
+        },
+        {
+          "id": "connector8",
+          "locked": false
+        },
+        {
+          "id": "connector17",
+          "locked": false
+        },
+        {
+          "id": "connector9",
+          "locked": false
+        },
+        {
+          "id": "connector18",
+          "locked": false
+        },
+        {
+          "id": "connector19",
+          "locked": false
+        },
+        {
+          "id": "connector20",
+          "locked": false
+        },
+        {
+          "id": "connector21",
+          "locked": false
+        },
+        {
+          "id": "connector22",
+          "locked": false
+        },
+        {
+          "id": "connector23",
+          "locked": false
+        },
+        {
+          "id": "connector0",
+          "locked": false
+        },
+        {
+          "id": "connector1",
+          "locked": false
+        },
+        {
+          "id": "connector10",
+          "locked": false
+        },
+        {
+          "id": "connector2",
+          "locked": false
+        },
+        {
+          "id": "connector11",
+          "locked": false
+        },
+        {
+          "id": "connector3",
+          "locked": false
+        },
+        {
+          "id": "connector12",
+          "locked": false
+        },
+        {
+          "id": "connector4",
+          "locked": false
+        },
+        {
+          "id": "connector13",
+          "locked": false
+        },
+        {
+          "id": "connector5",
+          "locked": false
+        },
+        {
+          "id": "connector14",
+          "locked": false
+        },
+        {
+          "id": "connector6",
+          "locked": false
+        }
+      ],
+      "placed": true,
+      "connected": [
+        "connector15",
+        "connector7",
+        "connector16",
+        "connector8",
+        "connector17",
+        "connector9",
+        "connector18",
+        "connector19",
+        "connector20",
+        "connector21",
+        "connector22",
+        "connector23",
+        "connector0",
+        "connector1",
+        "connector10",
+        "connector2",
+        "connector11",
+        "connector3",
+        "connector12",
+        "connector4",
+        "connector13",
+        "connector5",
+        "connector14",
+        "connector6"
+      ],
+      "status": "passed"
+    },
+    {
+      "id": "physical:Adafruit-_aea40e77a3:v635db3536b724b71",
+      "name": "Adafruit MOSFET Driver STEMMA Breakout",
+      "variant": "Adafruit-_aea40e77a33212757db2b2d068d1ea4d_1",
+      "category": "Transistors",
+      "pads": [
+        {
+          "id": "connector19",
+          "locked": false
+        },
+        {
+          "id": "connector38",
+          "locked": false
+        },
+        {
+          "id": "connector35",
+          "locked": false
+        },
+        {
+          "id": "connector21",
+          "locked": false
+        },
+        {
+          "id": "connector33",
+          "locked": false
+        },
+        {
+          "id": "connector20",
+          "locked": false
+        },
+        {
+          "id": "connector39",
+          "locked": false
+        },
+        {
+          "id": "connector18",
+          "locked": false
+        },
+        {
+          "id": "connector37",
+          "locked": false
+        }
+      ],
+      "placed": true,
+      "connected": [
+        "connector19",
+        "connector38",
+        "connector35",
+        "connector21",
+        "connector33",
+        "connector20",
+        "connector39",
+        "connector18",
+        "connector37"
+      ],
+      "status": "passed"
+    },
+    {
+      "id": "physical:Adafruit-_aea40e77a3:vefd2ccc30ca96283",
+      "name": "Adafruit MOSFET Driver STEMMA Breakout",
+      "variant": "Adafruit-_aea40e77a33212757db2b2d068d1ea4d_1_BC",
+      "category": "Transistors",
+      "pads": [
+        {
+          "id": "connector19",
+          "locked": false
+        },
+        {
+          "id": "connector38",
+          "locked": false
+        },
+        {
+          "id": "connector35",
+          "locked": false
+        },
+        {
+          "id": "connector21",
+          "locked": false
+        },
+        {
+          "id": "connector33",
+          "locked": false
+        },
+        {
+          "id": "connector20",
+          "locked": false
+        },
+        {
+          "id": "connector39",
+          "locked": false
+        },
+        {
+          "id": "connector18",
+          "locked": false
+        },
+        {
+          "id": "connector37",
+          "locked": false
+        }
+      ],
+      "placed": true,
+      "connected": [
+        "connector19",
+        "connector38",
+        "connector35",
+        "connector21",
+        "connector33",
+        "connector20",
+        "connector39",
+        "connector18",
+        "connector37"
+      ],
+      "status": "passed"
+    },
+    {
+      "id": "physical:SparkFun-Passives-RE:v1f0dbbba7e5a678a",
+      "name": "Array Chip Resistor",
+      "variant": "SparkFun-Passives-RESISTOR-ARRAY-0603-ARV",
+      "category": "Resistors",
+      "pads": [
+        {
+          "id": "connector0",
+          "locked": false
+        },
+        {
+          "id": "connector7",
+          "locked": false
+        },
+        {
+          "id": "connector1",
+          "locked": false
+        },
+        {
+          "id": "connector6",
+          "locked": false
+        },
+        {
+          "id": "connector2",
+          "locked": false
+        },
+        {
+          "id": "connector5",
+          "locked": false
+        },
+        {
+          "id": "connector3",
+          "locked": false
+        },
+        {
+          "id": "connector4",
+          "locked": false
+        }
+      ],
+      "placed": true,
+      "connected": [
+        "connector0",
+        "connector7",
+        "connector1",
+        "connector6",
+        "connector2",
+        "connector5",
+        "connector3",
+        "connector4"
+      ],
+      "status": "passed"
+    },
+    {
+      "id": "physical:9ef368ca4f907c222008",
+      "name": "Basic Flex Resistor",
+      "variant": "force_sensor_resistor_025in_6in_5_FsrModuleID",
+      "category": "Resistors",
+      "pads": [
+        {
+          "id": "connector0",
+          "locked": false
+        },
+        {
+          "id": "connector1",
+          "locked": false
+        }
+      ],
+      "placed": true,
+      "connected": [
+        "connector0",
+        "connector1"
+      ],
+      "status": "passed"
+    },
+    {
+      "id": "physical:78156115052f5ddd79bc",
+      "name": "Basic Force Sensing Resistor (FSR)",
+      "variant": "force_sensor_resistor_circular_05in_5_FsrModuleID",
+      "category": "Resistors",
+      "pads": [
+        {
+          "id": "connector0",
+          "locked": false
+        },
+        {
+          "id": "connector1",
+          "locked": false
+        }
+      ],
+      "placed": true,
+      "connected": [
+        "connector0",
+        "connector1"
+      ],
+      "status": "passed"
+    },
+    {
+      "id": "physical:2adda29800199612b11f",
+      "name": "C_Small",
+      "variant": "sparkfun-kicad:C_Small:SparkFun-Capacitor:C_0603_1608Metric",
+      "category": "Capacitors",
+      "pads": [
+        {
+          "id": "1",
+          "locked": false
+        },
+        {
+          "id": "2",
+          "locked": false
+        }
+      ],
+      "placed": true,
+      "connected": [
+        "1",
+        "2"
+      ],
+      "status": "passed"
+    },
+    {
+      "id": "physical:SparkFun-Passives-CA:vd2b0b7230c11b8b7",
+      "name": "Capacitor",
+      "variant": "SparkFun-Passives-CAP-0402-CAP",
+      "category": "Capacitors",
+      "pads": [
+        {
+          "id": "connector0",
+          "locked": false
+        },
+        {
+          "id": "connector1",
+          "locked": false
+        }
+      ],
+      "placed": true,
+      "connected": [
+        "connector0",
+        "connector1"
+      ],
+      "status": "passed"
+    },
+    {
+      "id": "physical:SparkFun-Passives-CA:v58bd97ae6b8b7810",
+      "name": "Capacitor",
+      "variant": "SparkFun-Passives-CAP-0603-CAP",
+      "category": "Capacitors",
+      "pads": [
+        {
+          "id": "connector0",
+          "locked": false
+        },
+        {
+          "id": "connector1",
+          "locked": false
+        }
+      ],
+      "placed": true,
+      "connected": [
+        "connector0",
+        "connector1"
+      ],
+      "status": "passed"
+    },
+    {
+      "id": "physical:SparkFun-Passives-CA:vb748fbe73a9755f3",
+      "name": "Capacitor",
+      "variant": "SparkFun-Passives-CAP-0805",
+      "category": "Capacitors",
+      "pads": [
+        {
+          "id": "connector0",
+          "locked": false
+        },
+        {
+          "id": "connector1",
+          "locked": false
+        }
+      ],
+      "placed": true,
+      "connected": [
+        "connector0",
+        "connector1"
+      ],
+      "status": "passed"
+    },
+    {
+      "id": "physical:SparkFun-Passives-CA:v164cb77dc4d6badf",
+      "name": "Capacitor",
+      "variant": "SparkFun-Passives-CAP-1206",
+      "category": "Capacitors",
+      "pads": [
+        {
+          "id": "connector0",
+          "locked": false
+        },
+        {
+          "id": "connector1",
+          "locked": false
+        }
+      ],
+      "placed": true,
+      "connected": [
+        "connector0",
+        "connector1"
+      ],
+      "status": "passed"
+    },
+    {
+      "id": "physical:SparkFun-Passives-CA:v0a4a660240fd5430",
+      "name": "Capacitor",
+      "variant": "SparkFun-Passives-CAP-1210",
+      "category": "Capacitors",
+      "pads": [
+        {
+          "id": "connector0",
+          "locked": false
+        },
+        {
+          "id": "connector1",
+          "locked": false
+        }
+      ],
+      "placed": true,
+      "connected": [
+        "connector0",
+        "connector1"
+      ],
+      "status": "passed"
+    },
+    {
+      "id": "physical:SparkFun-Passives-CA:vdfda501def7b9731",
+      "name": "Capacitor",
+      "variant": "SparkFun-Passives-CAP-_",
+      "category": "Capacitors",
+      "pads": [
+        {
+          "id": "connector0",
+          "locked": false
+        },
+        {
+          "id": "connector1",
+          "locked": false
+        }
+      ],
+      "placed": true,
+      "connected": [
+        "connector0",
+        "connector1"
+      ],
+      "status": "passed"
+    },
+    {
+      "id": "physical:SparkFun-Passives-CA:v7e28ec39f894a005",
+      "name": "Capacitor",
+      "variant": "SparkFun-Passives-CAP-ASMD",
+      "category": "Capacitors",
+      "pads": [
+        {
+          "id": "connector0",
+          "locked": false
+        },
+        {
+          "id": "connector1",
+          "locked": false
+        }
+      ],
+      "placed": true,
+      "connected": [
+        "connector0",
+        "connector1"
+      ],
+      "status": "passed"
+    },
+    {
+      "id": "physical:SparkFun-Passives-CA:vd4b4db08092978cc",
+      "name": "Capacitor",
+      "variant": "SparkFun-Passives-CAP-SMD",
+      "category": "Capacitors",
+      "pads": [
+        {
+          "id": "connector0",
+          "locked": false
+        },
+        {
+          "id": "connector1",
+          "locked": false
+        }
+      ],
+      "placed": true,
+      "connected": [
+        "connector0",
+        "connector1"
+      ],
+      "status": "passed"
+    },
+    {
+      "id": "physical:SparkFun-Passives-CA:vfa7290e4ef1f1fe0",
+      "name": "Capacitor",
+      "variant": "SparkFun-Passives-CAP-KIT",
+      "category": "Capacitors",
+      "pads": [
+        {
+          "id": "connector0",
+          "locked": false
+        },
+        {
+          "id": "connector1",
+          "locked": false
+        }
+      ],
+      "placed": true,
+      "connected": [
+        "connector0",
+        "connector1"
+      ],
+      "status": "passed"
+    },
+    {
+      "id": "physical:SparkFun-Passives-CA:vca3eaf1c882e3b36",
+      "name": "Capacitor",
+      "variant": "SparkFun-Passives-CAP-PTH",
+      "category": "Capacitors",
+      "pads": [
+        {
+          "id": "connector0",
+          "locked": false
+        },
+        {
+          "id": "connector1",
+          "locked": false
+        }
+      ],
+      "placed": true,
+      "connected": [
+        "connector0",
+        "connector1"
+      ],
+      "status": "passed"
+    },
+    {
+      "id": "physical:SparkFun-Passives-CA:v8dadc3d7f68efa73",
+      "name": "Capacitor",
+      "variant": "SparkFun-Passives-CAP-PTH1",
+      "category": "Capacitors",
+      "pads": [
+        {
+          "id": "connector0",
+          "locked": false
+        },
+        {
+          "id": "connector1",
+          "locked": false
+        }
+      ],
+      "placed": true,
+      "connected": [
+        "connector0",
+        "connector1"
+      ],
+      "status": "passed"
+    },
+    {
+      "id": "physical:SparkFun-Passives-CA:v8eadc56aae76efd4",
+      "name": "Capacitor",
+      "variant": "SparkFun-Passives-CAP-PTH2",
+      "category": "Capacitors",
+      "pads": [
+        {
+          "id": "connector0",
+          "locked": false
+        },
+        {
+          "id": "connector1",
+          "locked": false
+        }
+      ],
+      "placed": true,
+      "connected": [
+        "connector0",
+        "connector1"
+      ],
+      "status": "passed"
+    },
+    {
+      "id": "physical:SparkFun-Passives-CA:v8fadc6fd71299e09",
+      "name": "Capacitor",
+      "variant": "SparkFun-Passives-CAP-PTH3",
+      "category": "Capacitors",
+      "pads": [
+        {
+          "id": "connector0",
+          "locked": false
+        },
+        {
+          "id": "connector1",
+          "locked": false
+        }
+      ],
+      "placed": true,
+      "connected": [
+        "connector0",
+        "connector1"
+      ],
+      "status": "passed"
+    },
+    {
+      "id": "physical:SparkFun-Passives-CA:v6b876c20ccc56a4c",
+      "name": "Capacitor Polarized",
+      "variant": "SparkFun-Passives-CAP_POL-1206-KIT",
+      "category": "Capacitors",
+      "pads": [
+        {
+          "id": "connector0",
+          "locked": false
+        },
+        {
+          "id": "connector1",
+          "locked": false
+        }
+      ],
+      "placed": true,
+      "connected": [
+        "connector0",
+        "connector1"
+      ],
+      "status": "passed"
+    },
+    {
+      "id": "physical:SparkFun-Passives-CA:v08243f995d127f33",
+      "name": "Capacitor Polarized",
+      "variant": "SparkFun-Passives-CAP_POL-1206",
+      "category": "Capacitors",
+      "pads": [
+        {
+          "id": "connector0",
+          "locked": false
+        },
+        {
+          "id": "connector1",
+          "locked": false
+        }
+      ],
+      "placed": true,
+      "connected": [
+        "connector0",
+        "connector1"
+      ],
+      "status": "passed"
+    },
+    {
+      "id": "physical:SparkFun-Passives-CA:vfe4074b76c49c319",
+      "name": "Capacitor Polarized",
+      "variant": "SparkFun-Passives-CAP_POL-3528-KIT",
+      "category": "Capacitors",
+      "pads": [
+        {
+          "id": "connector0",
+          "locked": false
+        },
+        {
+          "id": "connector1",
+          "locked": false
+        }
+      ],
+      "placed": true,
+      "connected": [
+        "connector0",
+        "connector1"
+      ],
+      "status": "passed"
+    },
+    {
+      "id": "physical:SparkFun-Passives-CA:v6b4a078ab2730fde",
+      "name": "Capacitor Polarized",
+      "variant": "SparkFun-Passives-CAP_POL-3528",
+      "category": "Capacitors",
+      "pads": [
+        {
+          "id": "connector0",
+          "locked": false
+        },
+        {
+          "id": "connector1",
+          "locked": false
+        }
+      ],
+      "placed": true,
+      "connected": [
+        "connector0",
+        "connector1"
+      ],
+      "status": "passed"
+    },
+    {
+      "id": "physical:SparkFun-Passives-CA:v9244535398d88079",
+      "name": "Capacitor Polarized",
+      "variant": "SparkFun-Passives-CAP_POL-6032",
+      "category": "Capacitors",
+      "pads": [
+        {
+          "id": "connector0",
+          "locked": false
+        },
+        {
+          "id": "connector1",
+          "locked": false
+        }
+      ],
+      "placed": true,
+      "connected": [
+        "connector0",
+        "connector1"
+      ],
+      "status": "passed"
+    },
+    {
+      "id": "physical:SparkFun-Passives-CA:v332a53e7629113fd",
+      "name": "Capacitor Polarized",
+      "variant": "SparkFun-Passives-CAP_POL-7343",
+      "category": "Capacitors",
+      "pads": [
+        {
+          "id": "connector0",
+          "locked": false
+        },
+        {
+          "id": "connector1",
+          "locked": false
+        }
+      ],
+      "placed": true,
+      "connected": [
+        "connector0",
+        "connector1"
+      ],
+      "status": "passed"
+    },
+    {
+      "id": "physical:SparkFun-Passives-CA:vd192d825de0c63e1",
+      "name": "Capacitor Polarized",
+      "variant": "SparkFun-Passives-CAP_POL-C",
+      "category": "Capacitors",
+      "pads": [
+        {
+          "id": "connector0",
+          "locked": false
+        },
+        {
+          "id": "connector1",
+          "locked": false
+        }
+      ],
+      "placed": true,
+      "connected": [
+        "connector0",
+        "connector1"
+      ],
+      "status": "passed"
+    },
+    {
+      "id": "physical:SparkFun-Passives-CA:vca92cd2095f45942",
+      "name": "Capacitor Polarized",
+      "variant": "SparkFun-Passives-CAP_POL-D",
+      "category": "Capacitors",
+      "pads": [
+        {
+          "id": "connector0",
+          "locked": false
+        },
+        {
+          "id": "connector1",
+          "locked": false
+        }
+      ],
+      "placed": true,
+      "connected": [
+        "connector0",
+        "connector1"
+      ],
+      "status": "passed"
+    },
+    {
+      "id": "physical:SparkFun-Passives-CA:vcb92ceb358a70777",
+      "name": "Capacitor Polarized",
+      "variant": "SparkFun-Passives-CAP_POL-E",
+      "category": "Capacitors",
+      "pads": [
+        {
+          "id": "connector0",
+          "locked": false
+        },
+        {
+          "id": "connector1",
+          "locked": false
+        }
+      ],
+      "placed": true,
+      "connected": [
+        "connector0",
+        "connector1"
+      ],
+      "status": "passed"
+    },
+    {
+      "id": "physical:SparkFun-Passives-CA:v462381fc0aa9556a",
+      "name": "Capacitor Polarized",
+      "variant": "SparkFun-Passives-CAP_POL-EN_J2",
+      "category": "Capacitors",
+      "pads": [
+        {
+          "id": "connector0",
+          "locked": false
+        },
+        {
+          "id": "connector1",
+          "locked": false
+        }
+      ],
+      "placed": true,
+      "connected": [
+        "connector0",
+        "connector1"
+      ],
+      "status": "passed"
+    },
+    {
+      "id": "physical:SparkFun-Passives-CA:v448fa8def1a45290",
+      "name": "Capacitor Polarized",
+      "variant": "SparkFun-Passives-CAP_POL-F80",
+      "category": "Capacitors",
+      "pads": [
+        {
+          "id": "connector0",
+          "locked": false
+        },
+        {
+          "id": "connector1",
+          "locked": false
+        }
+      ],
+      "placed": true,
+      "connected": [
+        "connector0",
+        "connector1"
+      ],
+      "status": "passed"
+    },
+    {
+      "id": "physical:SparkFun-Passives-CA:vcd92d1d9d341ab0d",
+      "name": "Capacitor Polarized",
+      "variant": "SparkFun-Passives-CAP_POL-G",
+      "category": "Capacitors",
+      "pads": [
+        {
+          "id": "connector0",
+          "locked": false
+        },
+        {
+          "id": "connector1",
+          "locked": false
+        }
+      ],
+      "placed": true,
+      "connected": [
+        "connector0",
+        "connector1"
+      ],
+      "status": "passed"
+    },
+    {
+      "id": "physical:SparkFun-Passives-CA:v8c8119d407c23878",
+      "name": "Capacitor Polarized",
+      "variant": "SparkFun-Passives-CAP_POL-H13",
+      "category": "Capacitors",
+      "pads": [
+        {
+          "id": "connector0",
+          "locked": false
+        },
+        {
+          "id": "connector1",
+          "locked": false
+        }
+      ],
+      "placed": true,
+      "connected": [
+        "connector0",
+        "connector1"
+      ],
+      "status": "passed"
+    },
+    {
+      "id": "physical:SparkFun-Passives-CA:v3c987f134c99ac67",
+      "name": "Capacitor Polarized",
+      "variant": "SparkFun-Passives-CAP_POL-PTH1",
+      "category": "Capacitors",
+      "pads": [
+        {
+          "id": "connector0",
+          "locked": false
+        },
+        {
+          "id": "connector1",
+          "locked": false
+        }
+      ],
+      "placed": true,
+      "connected": [
+        "connector0",
+        "connector1"
+      ],
+      "status": "passed"
+    },
+    {
+      "id": "physical:SparkFun-Passives-CA:v3d9880a60481a1c8",
+      "name": "Capacitor Polarized",
+      "variant": "SparkFun-Passives-CAP_POL-PTH2",
+      "category": "Capacitors",
+      "pads": [
+        {
+          "id": "connector0",
+          "locked": false
+        },
+        {
+          "id": "connector1",
+          "locked": false
+        }
+      ],
+      "placed": true,
+      "connected": [
+        "connector0",
+        "connector1"
+      ],
+      "status": "passed"
+    },
+    {
+      "id": "physical:SparkFun-Passives-CA:v3e988239c7344ffd",
+      "name": "Capacitor Polarized",
+      "variant": "SparkFun-Passives-CAP_POL-PTH3",
+      "category": "Capacitors",
+      "pads": [
+        {
+          "id": "connector0",
+          "locked": false
+        },
+        {
+          "id": "connector1",
+          "locked": false
+        }
+      ],
+      "placed": true,
+      "connected": [
+        "connector0",
+        "connector1"
+      ],
+      "status": "passed"
+    },
+    {
+      "id": "physical:SparkFun-Passives-CA:v3f9883cc94b1b706",
+      "name": "Capacitor Polarized",
+      "variant": "SparkFun-Passives-CAP_POL-PTH4",
+      "category": "Capacitors",
+      "pads": [
+        {
+          "id": "connector0",
+          "locked": false
+        },
+        {
+          "id": "connector1",
+          "locked": false
+        }
+      ],
+      "placed": true,
+      "connected": [
+        "connector0",
+        "connector1"
+      ],
+      "status": "passed"
+    },
+    {
+      "id": "physical:SparkFun-Passives-CA:vc259f464874a1268",
+      "name": "Capacitor Polarized",
+      "variant": "SparkFun-Passives-CAP_POL-SMD",
+      "category": "Capacitors",
+      "pads": [
+        {
+          "id": "connector0",
+          "locked": false
+        },
+        {
+          "id": "connector1",
+          "locked": false
+        }
+      ],
+      "placed": true,
+      "connected": [
+        "connector0",
+        "connector1"
+      ],
+      "status": "passed"
+    },
+    {
+      "id": "physical:a9b4194c-7731-4413-b",
+      "name": "Ceramic Capacitor",
+      "variant": "a9b4194c-7731-4413-b04e-5c544638ef28CapacitorModuleID",
+      "category": "Capacitors",
+      "pads": [
+        {
+          "id": "connector0",
+          "locked": false
+        },
+        {
+          "id": "connector1",
+          "locked": false
+        }
+      ],
+      "placed": true,
+      "connected": [
+        "connector0",
+        "connector1"
+      ],
+      "status": "passed"
+    },
+    {
+      "id": "physical:75f728f5-a5d6-435d-8",
+      "name": "Ceramic Capacitor",
+      "variant": "75f728f5-a5d6-435d-8790-d57fd4f5cafeCapacitorModuleID",
+      "category": "Capacitors",
+      "pads": [
+        {
+          "id": "connector0",
+          "locked": false
+        },
+        {
+          "id": "connector1",
+          "locked": false
+        }
+      ],
+      "placed": true,
+      "connected": [
+        "connector0",
+        "connector1"
+      ],
+      "status": "passed"
+    },
+    {
+      "id": "physical:1e1cbd15-a784-4e41-a",
+      "name": "Ceramic Capacitor",
+      "variant": "1e1cbd15-a784-4e41-a3e7-fd0ce4380a2cCapacitorModuleID",
+      "category": "Capacitors",
+      "pads": [
+        {
+          "id": "connector0",
+          "locked": false
+        },
+        {
+          "id": "connector1",
+          "locked": false
+        }
+      ],
+      "placed": true,
+      "connected": [
+        "connector0",
+        "connector1"
+      ],
+      "status": "passed"
+    },
+    {
+      "id": "physical:100milCeramicCapacit",
+      "name": "Ceramic Capacitor",
+      "variant": "100milCeramicCapacitorModuleID",
+      "category": "Capacitors",
+      "pads": [
+        {
+          "id": "connector0",
+          "locked": false
+        },
+        {
+          "id": "connector1",
+          "locked": false
+        }
+      ],
+      "placed": true,
+      "connected": [
+        "connector0",
+        "connector1"
+      ],
+      "status": "passed"
+    },
+    {
+      "id": "physical:200milCeramicCapacit",
+      "name": "Ceramic Capacitor",
+      "variant": "200milCeramicCapacitorModuleID",
+      "category": "Capacitors",
+      "pads": [
+        {
+          "id": "connector0",
+          "locked": false
+        },
+        {
+          "id": "connector1",
+          "locked": false
+        }
+      ],
+      "placed": true,
+      "connected": [
+        "connector0",
+        "connector1"
+      ],
+      "status": "passed"
+    },
+    {
+      "id": "physical:9cb1a483-254b-4e1b-8",
+      "name": "Electrolytic Capacitor",
+      "variant": "9cb1a483-254b-4e1b-840c-fa7afc0ed5f8CapacitorModuleID",
+      "category": "Capacitors",
+      "pads": [
+        {
+          "id": "connector0",
+          "locked": false
+        },
+        {
+          "id": "connector1",
+          "locked": false
+        }
+      ],
+      "placed": true,
+      "connected": [
+        "connector0",
+        "connector1"
+      ],
+      "status": "passed"
+    },
+    {
+      "id": "physical:f80c6938-71e1-44a1-8",
+      "name": "Electrolytic Capacitor",
+      "variant": "f80c6938-71e1-44a1-867e-442332a78ca8CapacitorModuleID",
+      "category": "Capacitors",
+      "pads": [
+        {
+          "id": "connector0",
+          "locked": false
+        },
+        {
+          "id": "connector1",
+          "locked": false
+        }
+      ],
+      "placed": true,
+      "connected": [
+        "connector0",
+        "connector1"
+      ],
+      "status": "passed"
+    },
+    {
+      "id": "physical:e593865a-8a0f-4519-9",
+      "name": "Electrolytic Capacitor",
+      "variant": "e593865a-8a0f-4519-9b63-41a9c67e3b51CapacitorModuleID",
+      "category": "Capacitors",
+      "pads": [
+        {
+          "id": "connector0",
+          "locked": false
+        },
+        {
+          "id": "connector1",
+          "locked": false
+        }
+      ],
+      "placed": true,
+      "connected": [
+        "connector0",
+        "connector1"
+      ],
+      "status": "passed"
+    },
+    {
+      "id": "physical:fb258071-7a2a-49cf-b",
+      "name": "Electrolytic Capacitor",
+      "variant": "fb258071-7a2a-49cf-ba81-3dd52526a3aaCapacitorModuleID",
+      "category": "Capacitors",
+      "pads": [
+        {
+          "id": "connector0",
+          "locked": false
+        },
+        {
+          "id": "connector1",
+          "locked": false
+        }
+      ],
+      "placed": true,
+      "connected": [
+        "connector0",
+        "connector1"
+      ],
+      "status": "passed"
+    },
+    {
+      "id": "physical:LargeElectrolyticCap",
+      "name": "Electrolytic Capacitor",
+      "variant": "LargeElectrolyticCapacitorModuleID",
+      "category": "Capacitors",
+      "pads": [
+        {
+          "id": "connector0",
+          "locked": false
+        },
+        {
+          "id": "connector1",
+          "locked": false
+        }
+      ],
+      "placed": true,
+      "connected": [
+        "connector0",
+        "connector1"
+      ],
+      "status": "passed"
+    },
+    {
+      "id": "physical:MediumElectrolyticCa",
+      "name": "Electrolytic Capacitor",
+      "variant": "MediumElectrolyticCapacitorModuleID",
+      "category": "Capacitors",
+      "pads": [
+        {
+          "id": "connector0",
+          "locked": false
+        },
+        {
+          "id": "connector1",
+          "locked": false
+        }
+      ],
+      "placed": true,
+      "connected": [
+        "connector0",
+        "connector1"
+      ],
+      "status": "passed"
+    },
+    {
+      "id": "physical:SmallElectrolyticCap",
+      "name": "Electrolytic Capacitor",
+      "variant": "SmallElectrolyticCapacitorModuleID",
+      "category": "Capacitors",
+      "pads": [
+        {
+          "id": "connector0",
+          "locked": false
+        },
+        {
+          "id": "connector1",
+          "locked": false
+        }
+      ],
+      "placed": true,
+      "connected": [
+        "connector0",
+        "connector1"
+      ],
+      "status": "passed"
+    },
+    {
+      "id": "physical:capacitor_elko_goldc",
+      "name": "Electrolytic Capacitor",
+      "variant": "capacitor_elko_goldcap_4.0F_92eef0d1d2f548b9db9918a1769107d3_2",
+      "category": "Capacitors",
+      "pads": [
+        {
+          "id": "connector0",
+          "locked": false
+        },
+        {
+          "id": "connector1",
+          "locked": false
+        }
+      ],
+      "placed": true,
+      "connected": [
+        "connector0",
+        "connector1"
+      ],
+      "status": "passed"
+    },
+    {
+      "id": "physical:10mmPPCapacitor_Capa",
+      "name": "Film/Foil Capacitor",
+      "variant": "10mmPPCapacitor_CapacitorModuleID",
+      "category": "Capacitors",
+      "pads": [
+        {
+          "id": "connector0",
+          "locked": false
+        },
+        {
+          "id": "connector1",
+          "locked": false
+        }
+      ],
+      "placed": true,
+      "connected": [
+        "connector0",
+        "connector1"
+      ],
+      "status": "passed"
+    },
+    {
+      "id": "physical:15mmPPCapacitor_Capa",
+      "name": "Film/Foil Capacitor",
+      "variant": "15mmPPCapacitor_CapacitorModuleID",
+      "category": "Capacitors",
+      "pads": [
+        {
+          "id": "connector0",
+          "locked": false
+        },
+        {
+          "id": "connector1",
+          "locked": false
+        }
+      ],
+      "placed": true,
+      "connected": [
+        "connector0",
+        "connector1"
+      ],
+      "status": "passed"
+    },
+    {
+      "id": "physical:22.5mmPPCapacitor_Ca",
+      "name": "Film/Foil Capacitor",
+      "variant": "22.5mmPPCapacitor_CapacitorModuleID",
+      "category": "Capacitors",
+      "pads": [
+        {
+          "id": "connector0",
+          "locked": false
+        },
+        {
+          "id": "connector1",
+          "locked": false
+        }
+      ],
+      "placed": true,
+      "connected": [
+        "connector0",
+        "connector1"
+      ],
+      "status": "passed"
+    },
+    {
+      "id": "physical:27.5mmPPCapacitor_Ca",
+      "name": "Film/Foil Capacitor",
+      "variant": "27.5mmPPCapacitor_CapacitorModuleID",
+      "category": "Capacitors",
+      "pads": [
+        {
+          "id": "connector0",
+          "locked": false
+        },
+        {
+          "id": "connector1",
+          "locked": false
+        }
+      ],
+      "placed": true,
+      "connected": [
+        "connector0",
+        "connector1"
+      ],
+      "status": "passed"
+    },
+    {
+      "id": "physical:37.5mmPPCapacitor_Ca",
+      "name": "Film/Foil Capacitor",
+      "variant": "37.5mmPPCapacitor_CapacitorModuleID",
+      "category": "Capacitors",
+      "pads": [
+        {
+          "id": "connector0",
+          "locked": false
+        },
+        {
+          "id": "connector1",
+          "locked": false
+        }
+      ],
+      "placed": true,
+      "connected": [
+        "connector0",
+        "connector1"
+      ],
+      "status": "passed"
+    },
+    {
+      "id": "physical:5mmPPCapacitor_Capac",
+      "name": "Film/Foil Capacitor",
+      "variant": "5mmPPCapacitor_CapacitorModuleID",
+      "category": "Capacitors",
+      "pads": [
+        {
+          "id": "connector0",
+          "locked": false
+        },
+        {
+          "id": "connector1",
+          "locked": false
+        }
+      ],
+      "placed": true,
+      "connected": [
+        "connector0",
+        "connector1"
+      ],
+      "status": "passed"
+    },
+    {
+      "id": "physical:7.5mmPPCapacitor_Cap",
+      "name": "Film/Foil Capacitor",
+      "variant": "7.5mmPPCapacitor_CapacitorModuleID",
+      "category": "Capacitors",
+      "pads": [
+        {
+          "id": "connector0",
+          "locked": false
+        },
+        {
+          "id": "connector1",
+          "locked": false
+        }
+      ],
+      "placed": true,
+      "connected": [
+        "connector0",
+        "connector1"
+      ],
+      "status": "passed"
+    },
+    {
+      "id": "physical:7603bfef6e6122e0c5b4",
+      "name": "IFR520 MOS module",
+      "variant": "IRF520_mos_module_7115327c8b8b62b1ba195a98bd66e077_5",
+      "category": "Transistors",
+      "pads": [
+        {
+          "id": "connector0",
+          "locked": false
+        },
+        {
+          "id": "connector1",
+          "locked": false
+        },
+        {
+          "id": "connector2",
+          "locked": false
+        },
+        {
+          "id": "connector3",
+          "locked": false
+        },
+        {
+          "id": "connector4",
+          "locked": false
+        },
+        {
+          "id": "connector5",
+          "locked": false
+        },
+        {
+          "id": "connector6",
+          "locked": false
+        }
+      ],
+      "placed": true,
+      "connected": [
+        "connector0",
+        "connector1",
+        "connector2",
+        "connector3",
+        "connector4",
+        "connector5",
+        "connector6"
+      ],
+      "status": "passed"
+    },
+    {
+      "id": "physical:97bd634c3abede6075ac",
+      "name": "LTR-301",
+      "variant": "SparkFun-Sensors-LTR-301-",
+      "category": "Transistors",
+      "pads": [
+        {
+          "id": "connector0",
+          "locked": false
+        },
+        {
+          "id": "connector1",
+          "locked": false
+        }
+      ],
+      "placed": true,
+      "connected": [
+        "connector0",
+        "connector1"
+      ],
+      "status": "passed"
+    },
+    {
+      "id": "physical:SparkFun-DiscreteSem:v35bc34a411c2a530",
+      "name": "MOSFET-NCHANNEL",
+      "variant": "SparkFun-DiscreteSemi-MOSFET-NCHANNEL-FDD8580",
+      "category": "Transistors",
+      "pads": [
+        {
+          "id": "connector2",
+          "locked": false
+        },
+        {
+          "id": "connector0",
+          "locked": false
+        },
+        {
+          "id": "connector1",
+          "locked": false
+        }
+      ],
+      "placed": true,
+      "connected": [
+        "connector2",
+        "connector0",
+        "connector1"
+      ],
+      "status": "passed"
+    },
+    {
+      "id": "physical:SparkFun-DiscreteSem:va84833b1184fa003",
+      "name": "MOSFET-NCHANNEL",
+      "variant": "SparkFun-DiscreteSemi-MOSFET-NCHANNEL-PTH",
+      "category": "Transistors",
+      "pads": [
+        {
+          "id": "connector0",
+          "locked": false
+        },
+        {
+          "id": "connector2",
+          "locked": false
+        },
+        {
+          "id": "connector1",
+          "locked": false
+        }
+      ],
+      "placed": true,
+      "connected": [
+        "connector0",
+        "connector2",
+        "connector1"
+      ],
+      "status": "passed"
+    },
+    {
+      "id": "physical:SparkFun-DiscreteSem:v6ca91739ab6f7825",
+      "name": "MOSFET-NCHANNEL",
+      "variant": "SparkFun-DiscreteSemi-MOSFET-NCHANNEL-PTH2",
+      "category": "Transistors",
+      "pads": [
+        {
+          "id": "connector1",
+          "locked": false
+        },
+        {
+          "id": "connector0",
+          "locked": false
+        },
+        {
+          "id": "connector2",
+          "locked": false
+        }
+      ],
+      "placed": true,
+      "connected": [
+        "connector1",
+        "connector0",
+        "connector2"
+      ],
+      "status": "passed"
+    },
+    {
+      "id": "physical:SparkFun-DiscreteSem:v7c1ddf95dcf0cee1",
+      "name": "MOSFET-NCHANNEL",
+      "variant": "SparkFun-DiscreteSemi-MOSFET-NCHANNEL-SMD",
+      "category": "Transistors",
+      "pads": [
+        {
+          "id": "connector2",
+          "locked": false
+        },
+        {
+          "id": "connector0",
+          "locked": false
+        },
+        {
+          "id": "connector1",
+          "locked": false
+        }
+      ],
+      "placed": true,
+      "connected": [
+        "connector2",
+        "connector0",
+        "connector1"
+      ],
+      "status": "passed"
+    },
+    {
+      "id": "physical:SparkFun-DiscreteSem:vca241ecbb589f20d",
+      "name": "MOSFET-NCHANNEL",
+      "variant": "SparkFun-DiscreteSemi-MOSFET-NCHANNEL-SOT323",
+      "category": "Transistors",
+      "pads": [
+        {
+          "id": "connector2",
+          "locked": false
+        },
+        {
+          "id": "connector0",
+          "locked": false
+        },
+        {
+          "id": "connector1",
+          "locked": false
+        }
+      ],
+      "placed": true,
+      "connected": [
+        "connector2",
+        "connector0",
+        "connector1"
+      ],
+      "status": "passed"
+    },
+    {
+      "id": "physical:SparkFun-DiscreteSem:va58cda4a4e38501c",
+      "name": "MOSFET-NCHANNEL-SOIC8",
+      "variant": "SparkFun-DiscreteSemi-MOSFET-NCHANNEL-SOIC8-",
+      "category": "Transistors",
+      "pads": [
+        {
+          "id": "connector7",
+          "locked": false
+        },
+        {
+          "id": "connector6",
+          "locked": false
+        },
+        {
+          "id": "connector5",
+          "locked": false
+        },
+        {
+          "id": "connector4",
+          "locked": false
+        },
+        {
+          "id": "connector3",
+          "locked": false
+        },
+        {
+          "id": "connector0",
+          "locked": false
+        },
+        {
+          "id": "connector1",
+          "locked": false
+        },
+        {
+          "id": "connector2",
+          "locked": false
+        }
+      ],
+      "placed": true,
+      "connected": [
+        "connector7",
+        "connector6",
+        "connector5",
+        "connector4",
+        "connector3",
+        "connector0",
+        "connector1",
+        "connector2"
+      ],
+      "status": "passed"
+    },
+    {
+      "id": "physical:SparkFun-DiscreteSem:v8c0c2aef89ffdc47",
+      "name": "MOSFET-PCHANNEL",
+      "variant": "SparkFun-DiscreteSemi-MOSFET-PCHANNEL-SMD",
+      "category": "Transistors",
+      "pads": [
+        {
+          "id": "connector2",
+          "locked": false
+        },
+        {
+          "id": "connector0",
+          "locked": false
+        },
+        {
+          "id": "connector1",
+          "locked": false
+        }
+      ],
+      "placed": true,
+      "connected": [
+        "connector2",
+        "connector0",
+        "connector1"
+      ],
+      "status": "passed"
+    },
+    {
+      "id": "physical:SparkFun-DiscreteSem:v19dab212b3e6f0e4",
+      "name": "MOSFET-PCHANNEL-SOIC8",
+      "variant": "SparkFun-DiscreteSemi-MOSFET-PCHANNEL-SOIC8-SOIC8",
+      "category": "Transistors",
+      "pads": [
+        {
+          "id": "connector4",
+          "locked": false
+        },
+        {
+          "id": "connector5",
+          "locked": false
+        },
+        {
+          "id": "connector6",
+          "locked": false
+        },
+        {
+          "id": "connector7",
+          "locked": false
+        },
+        {
+          "id": "connector3",
+          "locked": false
+        },
+        {
+          "id": "connector0",
+          "locked": false
+        },
+        {
+          "id": "connector1",
+          "locked": false
+        },
+        {
+          "id": "connector2",
+          "locked": false
+        }
+      ],
+      "placed": true,
+      "connected": [
+        "connector4",
+        "connector5",
+        "connector6",
+        "connector7",
+        "connector3",
+        "connector0",
+        "connector1",
+        "connector2"
+      ],
+      "status": "passed"
+    },
+    {
+      "id": "physical:ba3c4ec88c284c2b5565",
+      "name": "NPN_PNP Transistor Array",
+      "variant": "SparkFun-DiscreteSemi-XN04312-SOT",
+      "category": "Transistors",
+      "pads": [
+        {
+          "id": "connector4",
+          "locked": false
+        },
+        {
+          "id": "connector1",
+          "locked": false
+        },
+        {
+          "id": "connector0",
+          "locked": false
+        },
+        {
+          "id": "connector3",
+          "locked": false
+        },
+        {
+          "id": "connector5",
+          "locked": false
+        },
+        {
+          "id": "connector2",
+          "locked": false
+        }
+      ],
+      "placed": true,
+      "connected": [
+        "connector4",
+        "connector1",
+        "connector0",
+        "connector3",
+        "connector5",
+        "connector2"
+      ],
+      "status": "passed"
+    },
+    {
+      "id": "physical:e7cb46d7ea34cfb2c3e1",
+      "name": "npn-Powertransistor",
+      "variant": "1238DBDC00",
+      "category": "Transistors",
+      "pads": [
+        {
+          "id": "connector0",
+          "locked": false
+        },
+        {
+          "id": "connector1",
+          "locked": false
+        },
+        {
+          "id": "connector2",
+          "locked": false
+        }
+      ],
+      "placed": true,
+      "connected": [
+        "connector0",
+        "connector1",
+        "connector2"
+      ],
+      "status": "passed"
+    },
+    {
+      "id": "physical:d91235e0-47e7-407c-a",
+      "name": "NPN-Transistor",
+      "variant": "d91235e0-47e7-407c-ae93-15b2e2c482c8",
+      "category": "Transistors",
+      "pads": [
+        {
+          "id": "connector0",
+          "locked": false
+        },
+        {
+          "id": "connector1",
+          "locked": false
+        },
+        {
+          "id": "connector2",
+          "locked": false
+        }
+      ],
+      "placed": true,
+      "connected": [
+        "connector0",
+        "connector1",
+        "connector2"
+      ],
+      "status": "passed"
+    },
+    {
+      "id": "physical:24919777cf7245b1c1f5",
+      "name": "NPN-Transistor",
+      "variant": "2244EBEC10e",
+      "category": "Transistors",
+      "pads": [
+        {
+          "id": "connector0",
+          "locked": false
+        },
+        {
+          "id": "connector1",
+          "locked": false
+        },
+        {
+          "id": "connector2",
+          "locked": false
+        }
+      ],
+      "placed": true,
+      "connected": [
+        "connector0",
+        "connector1",
+        "connector2"
+      ],
+      "status": "passed"
+    },
+    {
+      "id": "physical:ad3b0daf81b1ccf8e47a",
+      "name": "NPN-Transistor",
+      "variant": "NPN-to92-ebc",
+      "category": "Transistors",
+      "pads": [
+        {
+          "id": "connector0",
+          "locked": false
+        },
+        {
+          "id": "connector1",
+          "locked": false
+        },
+        {
+          "id": "connector2",
+          "locked": false
+        }
+      ],
+      "placed": true,
+      "connected": [
+        "connector0",
+        "connector1",
+        "connector2"
+      ],
+      "status": "passed"
+    },
+    {
+      "id": "physical:2e7bead4dc9f3a586b47",
+      "name": "NPN-Transistor",
+      "variant": "NPN_92_ECB",
+      "category": "Transistors",
+      "pads": [
+        {
+          "id": "connector0",
+          "locked": false
+        },
+        {
+          "id": "connector1",
+          "locked": false
+        },
+        {
+          "id": "connector2",
+          "locked": false
+        }
+      ],
+      "placed": true,
+      "connected": [
+        "connector0",
+        "connector1",
+        "connector2"
+      ],
+      "status": "passed"
+    },
+    {
+      "id": "physical:BCA_13a5244592690a7b",
+      "name": "NPN-Transistor",
+      "variant": "BCA_13a5244592690a7ba3e29c116ee5ca91_3",
+      "category": "Transistors",
+      "pads": [
+        {
+          "id": "connector0",
+          "locked": false
+        },
+        {
+          "id": "connector1",
+          "locked": false
+        },
+        {
+          "id": "connector2",
+          "locked": false
+        }
+      ],
+      "placed": true,
+      "connected": [
+        "connector0",
+        "connector1",
+        "connector2"
+      ],
+      "status": "passed"
+    },
+    {
+      "id": "physical:8ef233d04556fe380f16",
+      "name": "P120PK-Y25BR10K",
+      "variant": "digikey-kicad:TT Electronics/BI:P120PK-Y25BR10K:digikey-footprints:Potentiometer_P120PK-Y25BR10K",
+      "category": "Resistors",
+      "pads": [
+        {
+          "id": "1",
+          "locked": false
+        },
+        {
+          "id": "2",
+          "locked": false
+        },
+        {
+          "id": "3",
+          "locked": false
+        },
+        {
+          "id": "4",
+          "locked": false
+        },
+        {
+          "id": "4#2",
+          "locked": false
+        }
+      ],
+      "placed": true,
+      "connected": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "4#2"
+      ],
+      "status": "passed"
+    },
+    {
+      "id": "physical:bda6bd75ae6f19212d62",
+      "name": "PHOTORESISTOR-SENSOR · Wokwi illustration",
+      "variant": "wokwi-photoresistor-sensor@34a216f66ec3b862c57e52d2232a9e39b108a4c7",
+      "category": "Resistors",
+      "pads": [
+        {
+          "id": "VCC",
+          "locked": false
+        },
+        {
+          "id": "GND",
+          "locked": false
+        },
+        {
+          "id": "DO",
+          "locked": false
+        },
+        {
+          "id": "AO",
+          "locked": false
+        }
+      ],
+      "placed": true,
+      "connected": [
+        "VCC",
+        "GND",
+        "DO",
+        "AO"
+      ],
+      "status": "passed"
+    },
+    {
+      "id": "physical:603d58080f5b214caf1d",
+      "name": "PHOTOTRANSISTOR REFLECTIVE OBJECT SENSOR",
+      "variant": "SparkFun-Sensors-QRB1114-2",
+      "category": "Transistors",
+      "pads": [
+        {
+          "id": "connector0",
+          "locked": false
+        },
+        {
+          "id": "connector1",
+          "locked": false
+        },
+        {
+          "id": "connector2",
+          "locked": false
+        },
+        {
+          "id": "connector3",
+          "locked": false
+        }
+      ],
+      "placed": true,
+      "connected": [
+        "connector0",
+        "connector1",
+        "connector2",
+        "connector3"
+      ],
+      "status": "passed"
+    },
+    {
+      "id": "physical:e493f028a80df3940c72",
+      "name": "pnp-Powertransistor",
+      "variant": "1237DBDC00",
+      "category": "Transistors",
+      "pads": [
+        {
+          "id": "connector0",
+          "locked": false
+        },
+        {
+          "id": "connector1",
+          "locked": false
+        },
+        {
+          "id": "connector2",
+          "locked": false
+        }
+      ],
+      "placed": true,
+      "connected": [
+        "connector0",
+        "connector1",
+        "connector2"
+      ],
+      "status": "passed"
+    },
+    {
+      "id": "physical:d3c0d44a-0983-4dc2-8",
+      "name": "PNP-Transistor",
+      "variant": "d3c0d44a-0983-4dc2-8ac1-95b91148f82a",
+      "category": "Transistors",
+      "pads": [
+        {
+          "id": "connector0",
+          "locked": false
+        },
+        {
+          "id": "connector1",
+          "locked": false
+        },
+        {
+          "id": "connector2",
+          "locked": false
+        }
+      ],
+      "placed": true,
+      "connected": [
+        "connector0",
+        "connector1",
+        "connector2"
+      ],
+      "status": "passed"
+    },
+    {
+      "id": "physical:f9c7a1ba92ebec426674",
+      "name": "PNP-Transistor",
+      "variant": "PNP-CBE",
+      "category": "Transistors",
+      "pads": [
+        {
+          "id": "connector0",
+          "locked": false
+        },
+        {
+          "id": "connector1",
+          "locked": false
+        },
+        {
+          "id": "connector2",
+          "locked": false
+        }
+      ],
+      "placed": true,
+      "connected": [
+        "connector0",
+        "connector1",
+        "connector2"
+      ],
+      "status": "passed"
+    },
+    {
+      "id": "physical:ab7d6f1171ba292f737b",
+      "name": "PNP-Transistor",
+      "variant": "2244EBEC21e",
+      "category": "Transistors",
+      "pads": [
+        {
+          "id": "connector0",
+          "locked": false
+        },
+        {
+          "id": "connector1",
+          "locked": false
+        },
+        {
+          "id": "connector2",
+          "locked": false
+        }
+      ],
+      "placed": true,
+      "connected": [
+        "connector0",
+        "connector1",
+        "connector2"
+      ],
+      "status": "passed"
+    },
+    {
+      "id": "physical:40df9a89cb82a15d1e73",
+      "name": "PNP-Transistor",
+      "variant": "PNP_92_ECB",
+      "category": "Transistors",
+      "pads": [
+        {
+          "id": "connector0",
+          "locked": false
+        },
+        {
+          "id": "connector1",
+          "locked": false
+        },
+        {
+          "id": "connector2",
+          "locked": false
+        }
+      ],
+      "placed": true,
+      "connected": [
+        "connector0",
+        "connector1",
+        "connector2"
+      ],
+      "status": "passed"
+    },
+    {
+      "id": "physical:2de793b1898055d5931d",
+      "name": "POTENTIOMETER · Wokwi illustration",
+      "variant": "wokwi-potentiometer@34a216f66ec3b862c57e52d2232a9e39b108a4c7",
+      "category": "Resistors",
+      "pads": [
+        {
+          "id": "GND",
+          "locked": false
+        },
+        {
+          "id": "SIG",
+          "locked": false
+        },
+        {
+          "id": "VCC",
+          "locked": false
+        }
+      ],
+      "placed": true,
+      "connected": [
+        "GND",
+        "SIG",
+        "VCC"
+      ],
+      "status": "passed"
+    },
+    {
+      "id": "physical:5BandResistorModuleI",
+      "name": "Resistor",
+      "variant": "5BandResistorModuleID",
+      "category": "Resistors",
+      "pads": [
+        {
+          "id": "connector0",
+          "locked": false
+        },
+        {
+          "id": "connector1",
+          "locked": false
+        }
+      ],
+      "placed": true,
+      "connected": [
+        "connector0",
+        "connector1"
+      ],
+      "status": "passed"
+    },
+    {
+      "id": "physical:SparkFun-Passives-RE:v1ee92cf9560109ad",
+      "name": "Resistor",
+      "variant": "SparkFun-Passives-RESISTOR-2010-ResistorModuleID",
+      "category": "Resistors",
+      "pads": [
+        {
+          "id": "connector0",
+          "locked": false
+        },
+        {
+          "id": "connector1",
+          "locked": false
+        }
+      ],
+      "placed": true,
+      "connected": [
+        "connector0",
+        "connector1"
+      ],
+      "status": "passed"
+    },
+    {
+      "id": "physical:SparkFun-Passives-RE:v5e4235d297a3a132",
+      "name": "Resistor",
+      "variant": "SparkFun-Passives-RESISTOR-2512-ResistorModuleID",
+      "category": "Resistors",
+      "pads": [
+        {
+          "id": "connector0",
+          "locked": false
+        },
+        {
+          "id": "connector1",
+          "locked": false
+        }
+      ],
+      "placed": true,
+      "connected": [
+        "connector0",
+        "connector1"
+      ],
+      "status": "passed"
+    },
+    {
+      "id": "physical:857050e985cfa890908e",
+      "name": "RESISTOR · Wokwi illustration",
+      "variant": "wokwi-resistor@34a216f66ec3b862c57e52d2232a9e39b108a4c7",
+      "category": "Resistors",
+      "pads": [
+        {
+          "id": "1",
+          "locked": false
+        },
+        {
+          "id": "2",
+          "locked": false
+        }
+      ],
+      "placed": true,
+      "connected": [
+        "1",
+        "2"
+      ],
+      "status": "passed"
+    },
+    {
+      "id": "physical:potentiometer_rotary:v009129515b5624b9",
+      "name": "Rotary Potentiometer (Large)",
+      "variant": "potentiometer_rotary_16mm_5_PotentiometerModuleID",
+      "category": "Resistors",
+      "pads": [
+        {
+          "id": "connector0",
+          "locked": false
+        },
+        {
+          "id": "connector1",
+          "locked": false
+        },
+        {
+          "id": "connector2",
+          "locked": false
+        }
+      ],
+      "placed": true,
+      "connected": [
+        "connector0",
+        "connector1",
+        "connector2"
+      ],
+      "status": "passed"
+    },
+    {
+      "id": "physical:potentiometer_rotary:vfb66866ac258ee20",
+      "name": "Rotary Potentiometer (Small)",
+      "variant": "potentiometer_rotary_9mm_6_PotentiometerModuleID",
+      "category": "Resistors",
+      "pads": [
+        {
+          "id": "connector0",
+          "locked": false
+        },
+        {
+          "id": "connector1",
+          "locked": false
+        },
+        {
+          "id": "connector2",
+          "locked": false
+        }
+      ],
+      "placed": true,
+      "connected": [
+        "connector0",
+        "connector1",
+        "connector2"
+      ],
+      "status": "passed"
+    },
+    {
+      "id": "physical:Shunt_Resistor_1",
+      "name": "Shunt_Resistor",
+      "variant": "Shunt_Resistor_1",
+      "category": "Resistors",
+      "pads": [
+        {
+          "id": "connector0",
+          "locked": false
+        },
+        {
+          "id": "connector1",
+          "locked": false
+        }
+      ],
+      "placed": true,
+      "connected": [
+        "connector0",
+        "connector1"
+      ],
+      "status": "passed"
+    },
+    {
+      "id": "physical:potentiometer_slider",
+      "name": "Slide Potentiometer",
+      "variant": "potentiometer_slider_5_PotentiometerModuleID",
+      "category": "Resistors",
+      "pads": [
+        {
+          "id": "connector0",
+          "locked": false
+        },
+        {
+          "id": "connector1",
+          "locked": false
+        },
+        {
+          "id": "connector2",
+          "locked": false
+        },
+        {
+          "id": "connector3",
+          "locked": false
+        }
+      ],
+      "placed": true,
+      "connected": [
+        "connector0",
+        "connector1",
+        "connector2",
+        "connector3"
+      ],
+      "status": "passed"
+    },
+    {
+      "id": "physical:f266e7e724391ac9a1a5",
+      "name": "SLIDE-POTENTIOMETER · Wokwi illustration",
+      "variant": "wokwi-slide-potentiometer@34a216f66ec3b862c57e52d2232a9e39b108a4c7",
+      "category": "Resistors",
+      "pads": [
+        {
+          "id": "VCC",
+          "locked": false
+        },
+        {
+          "id": "SIG",
+          "locked": false
+        },
+        {
+          "id": "GND",
+          "locked": false
+        }
+      ],
+      "placed": true,
+      "connected": [
+        "VCC",
+        "SIG",
+        "GND"
+      ],
+      "status": "passed"
+    },
+    {
+      "id": "physical:Sen-08680 Soft Poten",
+      "name": "SoftPot Membrane Potentiometer - 50mm",
+      "variant": "Sen-08680 Soft Potentiometer - 50mm_41c603f84450237f3438ca6bcd1d98d9_3",
+      "category": "Resistors",
+      "pads": [
+        {
+          "id": "connector0",
+          "locked": false
+        },
+        {
+          "id": "connector1",
+          "locked": false
+        },
+        {
+          "id": "connector2",
+          "locked": false
+        }
+      ],
+      "placed": true,
+      "connected": [
+        "connector0",
+        "connector1",
+        "connector2"
+      ],
+      "status": "passed"
+    },
+    {
+      "id": "physical:11214_sfe_mosfet_pow",
+      "name": "SparkFun MOSFET Power Controller",
+      "variant": "11214_sfe_mosfet_power_controller_0c67df3e0c4e27ff67a6cc9c479082a3_1",
+      "category": "Transistors",
+      "pads": [
+        {
+          "id": "connector0",
+          "locked": false
+        },
+        {
+          "id": "connector2",
+          "locked": false
+        },
+        {
+          "id": "connector4",
+          "locked": false
+        },
+        {
+          "id": "connector6",
+          "locked": false
+        },
+        {
+          "id": "connector8",
+          "locked": false
+        },
+        {
+          "id": "connector10",
+          "locked": false
+        },
+        {
+          "id": "connector12",
+          "locked": false
+        },
+        {
+          "id": "connector14",
+          "locked": false
+        },
+        {
+          "id": "connector20",
+          "locked": false
+        },
+        {
+          "id": "connector21",
+          "locked": false
+        },
+        {
+          "id": "connector22",
+          "locked": false
+        },
+        {
+          "id": "connector23",
+          "locked": false
+        },
+        {
+          "id": "connector24",
+          "locked": false
+        },
+        {
+          "id": "connector25",
+          "locked": false
+        },
+        {
+          "id": "connector26",
+          "locked": false
+        },
+        {
+          "id": "connector27",
+          "locked": false
+        }
+      ],
+      "placed": true,
+      "connected": [
+        "connector0",
+        "connector2",
+        "connector4",
+        "connector6",
+        "connector8",
+        "connector10",
+        "connector12",
+        "connector14",
+        "connector20",
+        "connector21",
+        "connector22",
+        "connector23",
+        "connector24",
+        "connector25",
+        "connector26",
+        "connector27"
+      ],
+      "status": "passed"
+    },
+    {
+      "id": "physical:23979_sfe_n-channel_",
+      "name": "SparkFun MOSFET Power Switch and Buck Regulator (Low-Side)",
+      "variant": "23979_sfe_n-channel_mosfet_power_switch_buck_regulator_low-side_transistor_2216205dcc79e92af07cb32410991ee9_29",
+      "category": "Transistors",
+      "pads": [
+        {
+          "id": "connector18",
+          "locked": false
+        },
+        {
+          "id": "connector19",
+          "locked": false
+        },
+        {
+          "id": "connector20",
+          "locked": false
+        },
+        {
+          "id": "connector21",
+          "locked": false
+        },
+        {
+          "id": "connector22",
+          "locked": false
+        },
+        {
+          "id": "connector23",
+          "locked": false
+        },
+        {
+          "id": "connector36",
+          "locked": false
+        },
+        {
+          "id": "connector37",
+          "locked": false
+        },
+        {
+          "id": "connector38",
+          "locked": false
+        },
+        {
+          "id": "connector39",
+          "locked": false
+        },
+        {
+          "id": "connector40",
+          "locked": false
+        },
+        {
+          "id": "connector41",
+          "locked": false
+        },
+        {
+          "id": "connector42",
+          "locked": false
+        },
+        {
+          "id": "connector43",
+          "locked": false
+        }
+      ],
+      "placed": true,
+      "connected": [
+        "connector18",
+        "connector19",
+        "connector20",
+        "connector21",
+        "connector22",
+        "connector23",
+        "connector36",
+        "connector37",
+        "connector38",
+        "connector39",
+        "connector40",
+        "connector41",
+        "connector42",
+        "connector43"
+      ],
+      "status": "passed"
+    },
+    {
+      "id": "physical:94042fba23ae8662860e",
+      "name": "STP16NF06 N-Channel Power MOSFET",
+      "variant": "94042fba23ae8662860e0368a4500ad6",
+      "category": "Transistors",
+      "pads": [
+        {
+          "id": "connector3",
+          "locked": false
+        },
+        {
+          "id": "connector1",
+          "locked": false
+        },
+        {
+          "id": "connector2",
+          "locked": false
+        }
+      ],
+      "placed": true,
+      "connected": [
+        "connector3",
+        "connector1",
+        "connector2"
+      ],
+      "status": "passed"
+    },
+    {
+      "id": "physical:fd80c64b-5cb0-4ae6-8",
+      "name": "Tantalum Capacitor",
+      "variant": "fd80c64b-5cb0-4ae6-8254-6db49f6504ebCapacitorModuleID",
+      "category": "Capacitors",
+      "pads": [
+        {
+          "id": "connector0",
+          "locked": false
+        },
+        {
+          "id": "connector1",
+          "locked": false
+        }
+      ],
+      "placed": true,
+      "connected": [
+        "connector0",
+        "connector1"
+      ],
+      "status": "passed"
+    },
+    {
+      "id": "physical:6c575724-27cc-446c-a",
+      "name": "Tantalum Capacitor",
+      "variant": "6c575724-27cc-446c-a1f0-febb6321a5c9CapacitorModuleID",
+      "category": "Capacitors",
+      "pads": [
+        {
+          "id": "connector0",
+          "locked": false
+        },
+        {
+          "id": "connector1",
+          "locked": false
+        }
+      ],
+      "placed": true,
+      "connected": [
+        "connector0",
+        "connector1"
+      ],
+      "status": "passed"
+    },
+    {
+      "id": "physical:89068509-60af-45bf-a",
+      "name": "Tantalum Capacitor",
+      "variant": "89068509-60af-45bf-a80d-a6a3b79f787fCapacitorModuleID",
+      "category": "Capacitors",
+      "pads": [
+        {
+          "id": "connector0",
+          "locked": false
+        },
+        {
+          "id": "connector1",
+          "locked": false
+        }
+      ],
+      "placed": true,
+      "connected": [
+        "connector0",
+        "connector1"
+      ],
+      "status": "passed"
+    },
+    {
+      "id": "physical:788a4e21-da42-4423-b",
+      "name": "Tantalum Capacitor",
+      "variant": "788a4e21-da42-4423-b1af-fcd61c29b057CapacitorModuleID",
+      "category": "Capacitors",
+      "pads": [
+        {
+          "id": "connector0",
+          "locked": false
+        },
+        {
+          "id": "connector1",
+          "locked": false
+        }
+      ],
+      "placed": true,
+      "connected": [
+        "connector0",
+        "connector1"
+      ],
+      "status": "passed"
+    },
+    {
+      "id": "physical:100milTantalumCapaci",
+      "name": "Tantalum Capacitor",
+      "variant": "100milTantalumCapacitorModuleID",
+      "category": "Capacitors",
+      "pads": [
+        {
+          "id": "connector0",
+          "locked": false
+        },
+        {
+          "id": "connector1",
+          "locked": false
+        }
+      ],
+      "placed": true,
+      "connected": [
+        "connector0",
+        "connector1"
+      ],
+      "status": "passed"
+    },
+    {
+      "id": "physical:200milTantalumCapaci",
+      "name": "Tantalum Capacitor",
+      "variant": "200milTantalumCapacitorModuleID",
+      "category": "Capacitors",
+      "pads": [
+        {
+          "id": "connector0",
+          "locked": false
+        },
+        {
+          "id": "connector1",
+          "locked": false
+        }
+      ],
+      "placed": true,
+      "connected": [
+        "connector0",
+        "connector1"
+      ],
+      "status": "passed"
+    },
+    {
+      "id": "physical:8e0a0f88d0be8b6b1db3",
+      "name": "TC33X-2-103E",
+      "variant": "digikey-kicad:Bourns Inc.:TC33X-2-103E:digikey-footprints:Trimpot_3.8mmx3.6mm_TC33X-2-103E",
+      "category": "Resistors",
+      "pads": [
+        {
+          "id": "2",
+          "locked": false
+        },
+        {
+          "id": "1",
+          "locked": false
+        },
+        {
+          "id": "3",
+          "locked": false
+        }
+      ],
+      "placed": true,
+      "connected": [
+        "2",
+        "1",
+        "3"
+      ],
+      "status": "passed"
+    },
+    {
+      "id": "physical:120c86f3d97a3196d6a3",
+      "name": "Textile Potentiometer",
+      "variant": "textile_potentiometer_005_068y7dc_PotentiometerModuleID",
+      "category": "Resistors",
+      "pads": [
+        {
+          "id": "connector0",
+          "locked": false
+        },
+        {
+          "id": "connector1",
+          "locked": false
+        },
+        {
+          "id": "connector2",
+          "locked": false
+        }
+      ],
+      "placed": true,
+      "connected": [
+        "connector0",
+        "connector1",
+        "connector2"
+      ],
+      "status": "passed"
+    },
+    {
+      "id": "physical:253333ec52fec9a0dc26",
+      "name": "TIP120 Hi-Current Darlington Transistor",
+      "variant": "253333ec52fec9a0dc263ce1ac1808a7",
+      "category": "Transistors",
+      "pads": [
+        {
+          "id": "connector3",
+          "locked": false
+        },
+        {
+          "id": "connector1",
+          "locked": false
+        },
+        {
+          "id": "connector2",
+          "locked": false
+        }
+      ],
+      "placed": true,
+      "connected": [
+        "connector3",
+        "connector1",
+        "connector2"
+      ],
+      "status": "passed"
+    },
+    {
+      "id": "physical:SparkFun-DiscreteSem:v87fee34e572ad7a0",
+      "name": "TRANSISTOR_NPN",
+      "variant": "SparkFun-DiscreteSemi-TRANSISTOR_NPN-_",
+      "category": "Transistors",
+      "pads": [
+        {
+          "id": "connector0",
+          "locked": false
+        },
+        {
+          "id": "connector1",
+          "locked": false
+        },
+        {
+          "id": "connector2",
+          "locked": false
+        }
+      ],
+      "placed": true,
+      "connected": [
+        "connector0",
+        "connector1",
+        "connector2"
+      ],
+      "status": "passed"
+    },
+    {
+      "id": "physical:SparkFun-DiscreteSem:vdb3a96862feede68",
+      "name": "TRANSISTOR_NPN",
+      "variant": "SparkFun-DiscreteSemi-TRANSISTOR_NPN-SOT23-3",
+      "category": "Transistors",
+      "pads": [
+        {
+          "id": "connector0",
+          "locked": false
+        },
+        {
+          "id": "connector2",
+          "locked": false
+        },
+        {
+          "id": "connector1",
+          "locked": false
+        }
+      ],
+      "placed": true,
+      "connected": [
+        "connector0",
+        "connector2",
+        "connector1"
+      ],
+      "status": "passed"
+    },
+    {
+      "id": "physical:SparkFun-DiscreteSem:ve271c766cc90c542",
+      "name": "TRANSISTOR_NPN",
+      "variant": "SparkFun-DiscreteSemi-TRANSISTOR_NPN-SOT23",
+      "category": "Transistors",
+      "pads": [
+        {
+          "id": "connector0",
+          "locked": false
+        },
+        {
+          "id": "connector2",
+          "locked": false
+        },
+        {
+          "id": "connector1",
+          "locked": false
+        }
+      ],
+      "placed": true,
+      "connected": [
+        "connector0",
+        "connector2",
+        "connector1"
+      ],
+      "status": "passed"
+    },
+    {
+      "id": "physical:SparkFun-DiscreteSem:v6c5908be55c1164a",
+      "name": "TRANSISTOR_NPN",
+      "variant": "SparkFun-DiscreteSemi-TRANSISTOR_NPN-SOT89",
+      "category": "Transistors",
+      "pads": [
+        {
+          "id": "connector0",
+          "locked": false
+        },
+        {
+          "id": "connector1",
+          "locked": false
+        },
+        {
+          "id": "connector2",
+          "locked": false
+        }
+      ],
+      "placed": true,
+      "connected": [
+        "connector0",
+        "connector1",
+        "connector2"
+      ],
+      "status": "passed"
+    },
+    {
+      "id": "physical:SparkFun-DiscreteSem:vbd8c755136a57f9d",
+      "name": "TRANSISTOR_NPN",
+      "variant": "SparkFun-DiscreteSemi-TRANSISTOR_NPN-TO-92-AMMO",
+      "category": "Transistors",
+      "pads": [
+        {
+          "id": "connector1",
+          "locked": false
+        },
+        {
+          "id": "connector2",
+          "locked": false
+        },
+        {
+          "id": "connector0",
+          "locked": false
+        }
+      ],
+      "placed": true,
+      "connected": [
+        "connector1",
+        "connector2",
+        "connector0"
+      ],
+      "status": "passed"
+    },
+    {
+      "id": "physical:SparkFun-DiscreteSem:vef78946f01f09283",
+      "name": "TRANSISTOR_NPN",
+      "variant": "SparkFun-DiscreteSemi-TRANSISTOR_NPN-TO92",
+      "category": "Transistors",
+      "pads": [
+        {
+          "id": "connector1",
+          "locked": false
+        },
+        {
+          "id": "connector2",
+          "locked": false
+        },
+        {
+          "id": "connector0",
+          "locked": false
+        }
+      ],
+      "placed": true,
+      "connected": [
+        "connector1",
+        "connector2",
+        "connector0"
+      ],
+      "status": "passed"
+    },
+    {
+      "id": "physical:SparkFun-DiscreteSem:v99a41cb66e78b2d2",
+      "name": "TRANSISTOR_NPN_2",
+      "variant": "SparkFun-DiscreteSemi-TRANSISTOR_NPN_2-PTH",
+      "category": "Transistors",
+      "pads": [
+        {
+          "id": "connector1",
+          "locked": false
+        },
+        {
+          "id": "connector0",
+          "locked": false
+        },
+        {
+          "id": "connector2",
+          "locked": false
+        }
+      ],
+      "placed": true,
+      "connected": [
+        "connector1",
+        "connector0",
+        "connector2"
+      ],
+      "status": "passed"
+    },
+    {
+      "id": "physical:SparkFun-DiscreteSem:v2bcf06dba9bd5421",
+      "name": "TRANSISTOR_PNP",
+      "variant": "SparkFun-DiscreteSemi-TRANSISTOR_PNP-",
+      "category": "Transistors",
+      "pads": [
+        {
+          "id": "connector0",
+          "locked": false
+        },
+        {
+          "id": "connector1",
+          "locked": false
+        },
+        {
+          "id": "connector2",
+          "locked": false
+        }
+      ],
+      "placed": true,
+      "connected": [
+        "connector0",
+        "connector1",
+        "connector2"
+      ],
+      "status": "passed"
+    },
+    {
+      "id": "physical:SparkFun-DiscreteSem:v2ffec1d1fc76d033",
+      "name": "TRANSISTOR_PNP",
+      "variant": "SparkFun-DiscreteSemi-TRANSISTOR_PNP-SMD",
+      "category": "Transistors",
+      "pads": [
+        {
+          "id": "connector0",
+          "locked": false
+        },
+        {
+          "id": "connector2",
+          "locked": false
+        },
+        {
+          "id": "connector1",
+          "locked": false
+        }
+      ],
+      "placed": true,
+      "connected": [
+        "connector0",
+        "connector2",
+        "connector1"
+      ],
+      "status": "passed"
+    },
+    {
+      "id": "physical:SparkFun-DiscreteSem:v39f16add94942225",
+      "name": "TRANSISTOR_PNP",
+      "variant": "SparkFun-DiscreteSemi-TRANSISTOR_PNP-TO92",
+      "category": "Transistors",
+      "pads": [
+        {
+          "id": "connector1",
+          "locked": false
+        },
+        {
+          "id": "connector2",
+          "locked": false
+        },
+        {
+          "id": "connector0",
+          "locked": false
+        }
+      ],
+      "placed": true,
+      "connected": [
+        "connector1",
+        "connector2",
+        "connector0"
+      ],
+      "status": "passed"
+    },
+    {
+      "id": "physical:TSR-3386UT",
+      "name": "TSR-3386UT Square Trimming Potentiometer",
+      "variant": "TSR-3386UT",
+      "category": "Resistors",
+      "pads": [
+        {
+          "id": "connector0",
+          "locked": false
+        },
+        {
+          "id": "connector1",
+          "locked": false
+        },
+        {
+          "id": "connector2",
+          "locked": false
+        }
+      ],
+      "placed": true,
+      "connected": [
+        "connector0",
+        "connector1",
+        "connector2"
+      ],
+      "status": "passed"
+    },
+    {
+      "id": "physical:238543690b875861c9db",
+      "name": "ULN2003A",
+      "variant": "adsfRevEd_ULN2003A",
+      "category": "Transistors",
+      "pads": [
+        {
+          "id": "connector0",
+          "locked": false
+        },
+        {
+          "id": "connector1",
+          "locked": false
+        },
+        {
+          "id": "connector2",
+          "locked": false
+        },
+        {
+          "id": "connector3",
+          "locked": false
+        },
+        {
+          "id": "connector4",
+          "locked": false
+        },
+        {
+          "id": "connector5",
+          "locked": false
+        },
+        {
+          "id": "connector6",
+          "locked": false
+        },
+        {
+          "id": "connector7",
+          "locked": false
+        },
+        {
+          "id": "connector8",
+          "locked": false
+        },
+        {
+          "id": "connector9",
+          "locked": false
+        },
+        {
+          "id": "connector10",
+          "locked": false
+        },
+        {
+          "id": "connector11",
+          "locked": false
+        },
+        {
+          "id": "connector12",
+          "locked": false
+        },
+        {
+          "id": "connector13",
+          "locked": false
+        },
+        {
+          "id": "connector14",
+          "locked": false
+        },
+        {
+          "id": "connector15",
+          "locked": false
+        }
+      ],
+      "placed": true,
+      "connected": [
+        "connector0",
+        "connector1",
+        "connector2",
+        "connector3",
+        "connector4",
+        "connector5",
+        "connector6",
+        "connector7",
+        "connector8",
+        "connector9",
+        "connector10",
+        "connector11",
+        "connector12",
+        "connector13",
+        "connector14",
+        "connector15"
+      ],
+      "status": "passed"
+    },
+    {
+      "id": "physical:648e9aa696a20f2d88d5",
+      "name": "ULN2003A",
+      "variant": "RevEd_ULN2003A",
+      "category": "Transistors",
+      "pads": [
+        {
+          "id": "connector0",
+          "locked": false
+        },
+        {
+          "id": "connector1",
+          "locked": false
+        },
+        {
+          "id": "connector2",
+          "locked": false
+        },
+        {
+          "id": "connector3",
+          "locked": false
+        },
+        {
+          "id": "connector4",
+          "locked": false
+        },
+        {
+          "id": "connector5",
+          "locked": false
+        },
+        {
+          "id": "connector6",
+          "locked": false
+        },
+        {
+          "id": "connector7",
+          "locked": false
+        },
+        {
+          "id": "connector8",
+          "locked": false
+        },
+        {
+          "id": "connector9",
+          "locked": false
+        },
+        {
+          "id": "connector10",
+          "locked": false
+        },
+        {
+          "id": "connector11",
+          "locked": false
+        },
+        {
+          "id": "connector12",
+          "locked": false
+        },
+        {
+          "id": "connector13",
+          "locked": false
+        },
+        {
+          "id": "connector14",
+          "locked": false
+        },
+        {
+          "id": "connector15",
+          "locked": false
+        }
+      ],
+      "placed": true,
+      "connected": [
+        "connector0",
+        "connector1",
+        "connector2",
+        "connector3",
+        "connector4",
+        "connector5",
+        "connector6",
+        "connector7",
+        "connector8",
+        "connector9",
+        "connector10",
+        "connector11",
+        "connector12",
+        "connector13",
+        "connector14",
+        "connector15"
+      ],
+      "status": "passed"
+    },
+    {
+      "id": "physical:3dff36c17e85d26af8e2",
+      "name": "ULN2803A",
+      "variant": "RevEd_ULN2803A",
+      "category": "Transistors",
+      "pads": [
+        {
+          "id": "connector0",
+          "locked": false
+        },
+        {
+          "id": "connector1",
+          "locked": false
+        },
+        {
+          "id": "connector2",
+          "locked": false
+        },
+        {
+          "id": "connector3",
+          "locked": false
+        },
+        {
+          "id": "connector4",
+          "locked": false
+        },
+        {
+          "id": "connector5",
+          "locked": false
+        },
+        {
+          "id": "connector6",
+          "locked": false
+        },
+        {
+          "id": "connector7",
+          "locked": false
+        },
+        {
+          "id": "connector8",
+          "locked": false
+        },
+        {
+          "id": "connector9",
+          "locked": false
+        },
+        {
+          "id": "connector10",
+          "locked": false
+        },
+        {
+          "id": "connector11",
+          "locked": false
+        },
+        {
+          "id": "connector12",
+          "locked": false
+        },
+        {
+          "id": "connector13",
+          "locked": false
+        },
+        {
+          "id": "connector14",
+          "locked": false
+        },
+        {
+          "id": "connector15",
+          "locked": false
+        },
+        {
+          "id": "connector16",
+          "locked": false
+        },
+        {
+          "id": "connector17",
+          "locked": false
+        }
+      ],
+      "placed": true,
+      "connected": [
+        "connector0",
+        "connector1",
+        "connector2",
+        "connector3",
+        "connector4",
+        "connector5",
+        "connector6",
+        "connector7",
+        "connector8",
+        "connector9",
+        "connector10",
+        "connector11",
+        "connector12",
+        "connector13",
+        "connector14",
+        "connector15",
+        "connector16",
+        "connector17"
+      ],
+      "status": "passed"
+    },
+    {
+      "id": "physical:5bdc998f54397aeafe0a",
+      "name": "Variable Capacitor",
+      "variant": "trimmer_2_1VariableCapacitorModuleID",
+      "category": "Capacitors",
+      "pads": [
+        {
+          "id": "connector0",
+          "locked": false
+        },
+        {
+          "id": "connector1",
+          "locked": false
+        }
+      ],
+      "placed": true,
+      "connected": [
+        "connector0",
+        "connector1"
+      ],
+      "status": "passed"
+    },
+    {
+      "id": "physical:c6149edf28fc8f99cb7d",
+      "name": "Variable Capacitor",
+      "variant": "trimmer_2_2VariableCapacitorModuleID",
+      "category": "Capacitors",
+      "pads": [
+        {
+          "id": "connector0",
+          "locked": false
+        },
+        {
+          "id": "connector1",
+          "locked": false
+        }
+      ],
+      "placed": true,
+      "connected": [
+        "connector0",
+        "connector1"
+      ],
+      "status": "passed"
+    },
+    {
+      "id": "physical:f445e3a161f9f84786b3",
+      "name": "Variable Capacitor",
+      "variant": "trimmer_2_2_holeVariableCapacitorModuleID",
+      "category": "Capacitors",
+      "pads": [
+        {
+          "id": "connector0",
+          "locked": false
+        },
+        {
+          "id": "connector1",
+          "locked": false
+        }
+      ],
+      "placed": true,
+      "connected": [
+        "connector0",
+        "connector1"
+      ],
+      "status": "passed"
+    },
+    {
+      "id": "physical:504bdd32dfb85963a330",
+      "name": "Variable Capacitor",
+      "variant": "trimmer_3_1_vVariableCapacitorModuleID",
+      "category": "Capacitors",
+      "pads": [
+        {
+          "id": "connector0",
+          "locked": false
+        },
+        {
+          "id": "connector1",
+          "locked": false
+        },
+        {
+          "id": "connector2",
+          "locked": false
+        }
+      ],
+      "placed": true,
+      "connected": [
+        "connector0",
+        "connector1",
+        "connector2"
+      ],
+      "status": "passed"
+    },
+    {
+      "id": "physical:658c8b82498a8d5da8db",
+      "name": "Variable Capacitor",
+      "variant": "trimmer_3_2_v_holeVariableCapacitorModuleID",
+      "category": "Capacitors",
+      "pads": [
+        {
+          "id": "connector0",
+          "locked": false
+        },
+        {
+          "id": "connector1",
+          "locked": false
+        },
+        {
+          "id": "connector2",
+          "locked": false
+        }
+      ],
+      "placed": true,
+      "connected": [
+        "connector0",
+        "connector1",
+        "connector2"
+      ],
+      "status": "passed"
+    },
+    {
+      "id": "physical:adc8d0089aa2433f14b8",
+      "name": "Variable Capacitor",
+      "variant": "trimmer_3_3_pVariableCapacitorModuleID",
+      "category": "Capacitors",
+      "pads": [
+        {
+          "id": "connector0",
+          "locked": false
+        },
+        {
+          "id": "connector1",
+          "locked": false
+        },
+        {
+          "id": "connector2",
+          "locked": false
+        }
+      ],
+      "placed": true,
+      "connected": [
+        "connector0",
+        "connector1",
+        "connector2"
+      ],
+      "status": "passed"
+    },
+    {
+      "id": "physical:0674c2b0a2cd07a701a4",
+      "name": "Variable Capacitor",
+      "variant": "trimmer_3_4_pVariableCapacitorModuleID",
+      "category": "Capacitors",
+      "pads": [
+        {
+          "id": "connector0",
+          "locked": false
+        },
+        {
+          "id": "connector1",
+          "locked": false
+        },
+        {
+          "id": "connector2",
+          "locked": false
+        }
+      ],
+      "placed": true,
+      "connected": [
+        "connector0",
+        "connector1",
+        "connector2"
+      ],
+      "status": "passed"
+    },
+    {
+      "id": "physical:3053baa90c5e9524f211",
+      "name": "Variable Capacitor",
+      "variant": "trimmer_smd1VariableCapacitorModuleID",
+      "category": "Capacitors",
+      "pads": [
+        {
+          "id": "connector0",
+          "locked": false
+        },
+        {
+          "id": "connector1",
+          "locked": false
+        }
+      ],
+      "placed": true,
+      "connected": [
+        "connector0",
+        "connector1"
+      ],
+      "status": "passed"
+    },
+    {
+      "id": "physical:74d74c6c66af55f1c450",
+      "name": "Variable Capacitor",
+      "variant": "trimmer_smd2VariableCapacitorModuleID",
+      "category": "Capacitors",
+      "pads": [
+        {
+          "id": "connector0",
+          "locked": false
+        },
+        {
+          "id": "connector1",
+          "locked": false
+        }
+      ],
+      "placed": true,
+      "connected": [
+        "connector0",
+        "connector1"
+      ],
+      "status": "passed"
+    }
+  ],
+  "errors": []
+}

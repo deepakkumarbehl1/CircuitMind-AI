@@ -310,7 +310,7 @@ async function main(){
  const lazyReloaded=await page.locator('#map [data-part]').count()
  await page.locator('#filter').fill('XL6009')
  await page.waitForFunction(()=>[...document.querySelectorAll('#parts .physical-card')].some(card=>card.getClientRects().length&&/XL6009/i.test(card.querySelector('b')?.textContent||'')))
- const visualDir=path.join(process.cwd(),'.review','visual')
+ const visualDir=process.env.CIRCUITMIND_EVIDENCE_DIR || path.join(process.cwd(),'.review','visual')
  fs.mkdirSync(visualDir,{recursive:true})
  await page.screenshot({path:path.join(visualDir,'ide-1366.png'),fullPage:false})
  await page.setViewportSize({width:1920,height:1080})
@@ -318,7 +318,7 @@ async function main(){
  const persistedAppearance=await page.evaluate(()=>({theme:document.body.dataset.theme,pattern:document.body.dataset.canvasPattern,visible:document.body.dataset.gridVisible,spacing:getComputedStyle(document.documentElement).getPropertyValue('--grid-size').trim()}))
  assert.equal(persistedAppearance.theme,'Engineering Blueprint');assert.equal(persistedAppearance.pattern,'dots');assert.equal(persistedAppearance.visible,'false');assert.equal(persistedAppearance.spacing,'32px')
  const evidence={viewports:[{width:1366,height:768},{width:1920,height:1080}],shell:true,appearance, persistedAppearance,libraryVisible:true,selected,visualLabelMetrics,editing,placement:{before,after,afterRemoval:removedCount,afterUndo:restoredCount,afterRedo:await page.locator('#map [data-part]').count()},lazyReload:{query:'XL6009',placedAfterReload:lazyPlaced,lazyReloadedParts:lazyReloaded,searchableAfterReload:true},visibleParts:visible.length,reopenedVisible,terminals:await page.locator('#map [data-node]').count(),wires:reopened.wires.length,persistedLoads:reopened.loads.length,rotation:reopened.loads[5].angle,zoomPan:true,undoRedo:true,reloaded:true,pageErrors:errors}
- fs.writeFileSync(path.join(process.cwd(),'browser-ide-acceptance.json'),JSON.stringify(evidence,null,2)+'\n')
+ fs.writeFileSync(path.join(process.env.CIRCUITMIND_EVIDENCE_DIR || process.cwd(),'browser-ide-acceptance.json'),JSON.stringify(evidence,null,2)+'\n')
  console.log(JSON.stringify(evidence))
  } finally { await browser.close() }
 }

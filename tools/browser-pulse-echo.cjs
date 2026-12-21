@@ -6,7 +6,7 @@ async function main(){
  const port=reserve.address().port;await new Promise(ok=>reserve.close(ok))
  process.env.CIRCUITMIND_HOST='127.0.0.1:'+port
  const server=require('../server')('');await new Promise((ok,fail)=>server.once('error',fail).listen(port,'127.0.0.1',ok))
- const out='competition/verification/visual-usability/production-followup/pulse-echo'
+ const out=process.env.CIRCUITMIND_EVIDENCE_DIR||'competition/verification/visual-usability/production-followup/pulse-echo'
  fs.mkdirSync(out,{recursive:true});let browser
  try{
   browser=await chromium.launch(process.env.CHROME_PATH?{executablePath:process.env.CHROME_PATH}:{channel:'chrome'})

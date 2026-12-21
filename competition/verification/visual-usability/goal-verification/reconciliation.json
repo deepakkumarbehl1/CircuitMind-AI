@@ -1,0 +1,148 @@
+{
+  "static": {
+    "classified": 176,
+    "htmlScopedReviews": 33,
+    "scope": "File-level review with explicit limitations"
+  },
+  "registry": {
+    "total": 11656,
+    "byCategory": {
+      "sensors": {
+        "records": 362,
+        "passed": 362,
+        "failed": 0,
+        "unverified": 0
+      },
+      "other components": {
+        "records": 4487,
+        "passed": 4446,
+        "failed": 0,
+        "unverified": 41
+      },
+      "other modules": {
+        "records": 613,
+        "passed": 611,
+        "failed": 0,
+        "unverified": 2
+      },
+      "LEDs": {
+        "records": 140,
+        "passed": 140,
+        "failed": 0,
+        "unverified": 0
+      },
+      "displays and matrices": {
+        "records": 214,
+        "passed": 214,
+        "failed": 0,
+        "unverified": 0
+      },
+      "resistors": {
+        "records": 33,
+        "passed": 33,
+        "failed": 0,
+        "unverified": 0
+      },
+      "controllers": {
+        "records": 118,
+        "passed": 118,
+        "failed": 0,
+        "unverified": 0
+      },
+      "diodes": {
+        "records": 28,
+        "passed": 28,
+        "failed": 0,
+        "unverified": 0
+      },
+      "transistors": {
+        "records": 42,
+        "passed": 42,
+        "failed": 0,
+        "unverified": 0
+      },
+      "footprint templates": {
+        "records": 5552,
+        "passed": 0,
+        "failed": 0,
+        "unverified": 5552
+      },
+      "capacitors": {
+        "records": 67,
+        "passed": 67,
+        "failed": 0,
+        "unverified": 0
+      }
+    },
+    "scope": "Production SVG placement, screen hit testing and shared canvas connection/render logic; image requests disabled. Coincident and locked pins recorded separately. Actual mouse journeys are separate."
+  },
+  "pinAgreement": {
+    "records": 6104,
+    "sourceMatched": 5579,
+    "unknownNameIdentifiers": 5555,
+    "manufacturerPositionRecords": 4,
+    "manufacturerPositions": 52
+  },
+  "pointer": {
+    "Resistors": {
+      "total": 33,
+      "passed": 33,
+      "failed": 0,
+      "unverified": 0,
+      "connected": 145
+    },
+    "Transistors": {
+      "total": 42,
+      "passed": 42,
+      "failed": 0,
+      "unverified": 0,
+      "connected": 220
+    },
+    "Capacitors": {
+      "total": 67,
+      "passed": 67,
+      "failed": 0,
+      "unverified": 0,
+      "connected": 138
+    }
+  },
+  "simulations": {
+    "pulseEcho": true,
+    "boardPassiveCases": 4,
+    "adc": true
+  },
+  "visual": {
+    "calloutsAvoidOtherComponents": true,
+    "fit": true,
+    "fitLabelsInView": true,
+    "pinLocate": true,
+    "zoom": true,
+    "wiring": true,
+    "deletion": true,
+    "undo": true,
+    "redo": true,
+    "identityConflictWarning": true
+  },
+  "releaseViewports": [
+    {
+      "width": 1920,
+      "height": 1080
+    },
+    {
+      "width": 1366,
+      "height": 768
+    },
+    {
+      "width": 1024,
+      "height": 768
+    },
+    {
+      "width": 768,
+      "height": 1024
+    },
+    {
+      "width": 390,
+      "height": 844
+    }
+  ]
+}

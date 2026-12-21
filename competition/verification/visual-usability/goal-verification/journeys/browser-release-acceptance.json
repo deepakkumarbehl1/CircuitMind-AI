@@ -1,0 +1,2300 @@
+{
+  "transport": "server-handler",
+  "viewports": [
+    {
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "workspaces": [
+        {
+          "name": "Learn",
+          "title": "Home",
+          "nextStep": "Current project and workspace shortcuts.",
+          "visibleAnchor": true,
+          "visibleContent": true,
+          "boxes": {
+            "frame": {
+              "left": 210,
+              "top": 72,
+              "right": 1920,
+              "bottom": 1080,
+              "width": 1710,
+              "height": 1008
+            },
+            "rail": {
+              "left": 0,
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "width": 0,
+              "height": 0
+            },
+            "workspace": {
+              "left": 210,
+              "top": 72,
+              "right": 1920,
+              "bottom": 1046,
+              "width": 1710,
+              "height": 974
+            },
+            "inspector": {
+              "left": 0,
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "width": 0,
+              "height": 0
+            },
+            "anchor": {
+              "left": 697.328125,
+              "top": 90,
+              "right": 1432.65625,
+              "bottom": 1030,
+              "width": 735.328125,
+              "height": 940
+            },
+            "content": {
+              "left": 814.328125,
+              "top": 545.5,
+              "right": 957,
+              "bottom": 595.5,
+              "width": 142.671875,
+              "height": 50
+            }
+          },
+          "horizontalOverflow": false,
+          "panelOverlap": false,
+          "libraryAccessible": true
+        },
+        {
+          "name": "Academy",
+          "title": "Academy · Guided learning",
+          "nextStep": "Practice engineering on the shared project.",
+          "visibleAnchor": true,
+          "visibleContent": true,
+          "boxes": {
+            "frame": {
+              "left": 210,
+              "top": 72,
+              "right": 1920,
+              "bottom": 1080,
+              "width": 1710,
+              "height": 1008
+            },
+            "rail": {
+              "left": 0,
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "width": 0,
+              "height": 0
+            },
+            "workspace": {
+              "left": 210,
+              "top": 72,
+              "right": 1920,
+              "bottom": 1046,
+              "width": 1710,
+              "height": 974
+            },
+            "inspector": {
+              "left": 0,
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "width": 0,
+              "height": 0
+            },
+            "anchor": {
+              "left": 569,
+              "top": 361.96875,
+              "right": 1502.3125,
+              "bottom": 604.484375,
+              "width": 933.3125,
+              "height": 242.515625
+            },
+            "content": {
+              "left": 602,
+              "top": 452.109375,
+              "right": 1469.3125,
+              "bottom": 497.796875,
+              "width": 867.3125,
+              "height": 45.6875
+            }
+          },
+          "horizontalOverflow": false,
+          "panelOverlap": false,
+          "libraryAccessible": true
+        },
+        {
+          "name": "Architect",
+          "title": "Architect · Circuit Studio",
+          "nextStep": "Choose physical variants and build topology on the shared canvas.",
+          "visibleAnchor": true,
+          "visibleContent": true,
+          "boxes": {
+            "frame": {
+              "left": 210,
+              "top": 72,
+              "right": 1920,
+              "bottom": 1080,
+              "width": 1710,
+              "height": 1008
+            },
+            "rail": {
+              "left": 228,
+              "top": 86,
+              "right": 572,
+              "bottom": 1066,
+              "width": 344,
+              "height": 980
+            },
+            "workspace": {
+              "left": 210,
+              "top": 72,
+              "right": 1920,
+              "bottom": 1046,
+              "width": 1710,
+              "height": 974
+            },
+            "inspector": {
+              "left": 0,
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "width": 0,
+              "height": 0
+            },
+            "anchor": {
+              "left": 211,
+              "top": 83,
+              "right": 1919,
+              "bottom": 1057,
+              "width": 1708,
+              "height": 974
+            },
+            "content": {
+              "left": 246,
+              "top": 326.8125,
+              "right": 539,
+              "bottom": 1151.8125,
+              "width": 293,
+              "height": 825
+            }
+          },
+          "horizontalOverflow": false,
+          "panelOverlap": false,
+          "libraryAccessible": true
+        },
+        {
+          "name": "Build",
+          "title": "Build · Circuit construction",
+          "nextStep": "Construct the circuit on the shared canvas; power analysis stays in the inspector.",
+          "visibleAnchor": true,
+          "visibleContent": true,
+          "boxes": {
+            "frame": {
+              "left": 210,
+              "top": 72,
+              "right": 1920,
+              "bottom": 1080,
+              "width": 1710,
+              "height": 1008
+            },
+            "rail": {
+              "left": 0,
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "width": 0,
+              "height": 0
+            },
+            "workspace": {
+              "left": 210,
+              "top": 72,
+              "right": 1560,
+              "bottom": 1046,
+              "width": 1350,
+              "height": 974
+            },
+            "inspector": {
+              "left": 1560,
+              "top": 72,
+              "right": 1920,
+              "bottom": 1046,
+              "width": 360,
+              "height": 974
+            },
+            "anchor": {
+              "left": 621,
+              "top": 72,
+              "right": 1149,
+              "bottom": 908.109375,
+              "width": 528,
+              "height": 836.109375
+            },
+            "content": {
+              "left": 663,
+              "top": 219.84375,
+              "right": 1107,
+              "bottom": 282.6875,
+              "width": 444,
+              "height": 62.84375
+            }
+          },
+          "horizontalOverflow": false,
+          "panelOverlap": false,
+          "libraryAccessible": true
+        },
+        {
+          "name": "Simulate",
+          "title": "Simulate · Numerical instruments",
+          "nextStep": "Start the numerical engine and connect virtual instruments to nodes or branches.",
+          "visibleAnchor": true,
+          "visibleContent": true,
+          "boxes": {
+            "frame": {
+              "left": 210,
+              "top": 72,
+              "right": 1920,
+              "bottom": 1080,
+              "width": 1710,
+              "height": 1008
+            },
+            "rail": {
+              "left": 0,
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "width": 0,
+              "height": 0
+            },
+            "workspace": {
+              "left": 210,
+              "top": 72,
+              "right": 1510,
+              "bottom": 1046,
+              "width": 1300,
+              "height": 974
+            },
+            "inspector": {
+              "left": 0,
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "width": 0,
+              "height": 0
+            },
+            "anchor": {
+              "left": 1519,
+              "top": 90,
+              "right": 1911,
+              "bottom": 1047.234375,
+              "width": 392,
+              "height": 957.234375
+            },
+            "content": {
+              "left": 1532,
+              "top": 243.125,
+              "right": 1710.5,
+              "bottom": 277.125,
+              "width": 178.5,
+              "height": 34
+            }
+          },
+          "horizontalOverflow": false,
+          "panelOverlap": false,
+          "libraryAccessible": true
+        },
+        {
+          "name": "Code",
+          "title": "Code · Firmware Studio",
+          "nextStep": "Generate, review and export firmware from the current topology.",
+          "visibleAnchor": true,
+          "visibleContent": true,
+          "boxes": {
+            "frame": {
+              "left": 210,
+              "top": 72,
+              "right": 1920,
+              "bottom": 1080,
+              "width": 1710,
+              "height": 1008
+            },
+            "rail": {
+              "left": 0,
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "width": 0,
+              "height": 0
+            },
+            "workspace": {
+              "left": 210,
+              "top": 72,
+              "right": 1920,
+              "bottom": 1046,
+              "width": 1710,
+              "height": 974
+            },
+            "inspector": {
+              "left": 0,
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "width": 0,
+              "height": 0
+            },
+            "anchor": {
+              "left": 365,
+              "top": 85,
+              "right": 1765,
+              "bottom": 1033,
+              "width": 1400,
+              "height": 948
+            },
+            "content": {
+              "left": 451.15625,
+              "top": 213.6875,
+              "right": 1320,
+              "bottom": 667.28125,
+              "width": 868.84375,
+              "height": 453.59375
+            }
+          },
+          "horizontalOverflow": false,
+          "panelOverlap": false,
+          "libraryAccessible": true
+        },
+        {
+          "name": "Review",
+          "title": "Review · Engineering checks",
+          "nextStep": "Inspect deterministic findings, evidence and unresolved requirements.",
+          "visibleAnchor": true,
+          "visibleContent": true,
+          "boxes": {
+            "frame": {
+              "left": 210,
+              "top": 72,
+              "right": 1920,
+              "bottom": 1080,
+              "width": 1710,
+              "height": 1008
+            },
+            "rail": {
+              "left": 0,
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "width": 0,
+              "height": 0
+            },
+            "workspace": {
+              "left": 210,
+              "top": 72,
+              "right": 1920,
+              "bottom": 1046,
+              "width": 1710,
+              "height": 974
+            },
+            "inspector": {
+              "left": 0,
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "width": 0,
+              "height": 0
+            },
+            "anchor": {
+              "left": 1749.6875,
+              "top": 985.15625,
+              "right": 1902,
+              "bottom": 1030,
+              "width": 152.3125,
+              "height": 44.84375
+            },
+            "content": {
+              "left": 739.65625,
+              "top": 579.9375,
+              "right": 1390.34375,
+              "bottom": 638.78125,
+              "width": 650.6875,
+              "height": 58.84375
+            }
+          },
+          "horizontalOverflow": false,
+          "panelOverlap": false,
+          "libraryAccessible": true
+        }
+      ],
+      "visualLabels": {
+        "visible": 2,
+        "artwork": 0,
+        "terminals": 0,
+        "componentNames": 0,
+        "componentNameObstructions": 0
+      },
+      "placement": {
+        "parts": 2,
+        "terminals": 6,
+        "saved": true,
+        "terminalInteraction": true,
+        "rotated": true,
+        "wires": 1
+      }
+    },
+    {
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "workspaces": [
+        {
+          "name": "Learn",
+          "title": "Home",
+          "nextStep": "Current project and workspace shortcuts.",
+          "visibleAnchor": true,
+          "visibleContent": true,
+          "boxes": {
+            "frame": {
+              "left": 210,
+              "top": 72,
+              "right": 1366,
+              "bottom": 768,
+              "width": 1156,
+              "height": 696
+            },
+            "rail": {
+              "left": 0,
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "width": 0,
+              "height": 0
+            },
+            "workspace": {
+              "left": 210,
+              "top": 72,
+              "right": 1366,
+              "bottom": 734,
+              "width": 1156,
+              "height": 662
+            },
+            "inspector": {
+              "left": 0,
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "width": 0,
+              "height": 0
+            },
+            "anchor": {
+              "left": 443.1875,
+              "top": 90,
+              "right": 1132.796875,
+              "bottom": 789.6875,
+              "width": 689.609375,
+              "height": 699.6875
+            },
+            "content": {
+              "left": 539.78125,
+              "top": 521.09375,
+              "right": 682.453125,
+              "bottom": 571.09375,
+              "width": 142.671875,
+              "height": 50
+            }
+          },
+          "horizontalOverflow": false,
+          "panelOverlap": false,
+          "libraryAccessible": true
+        },
+        {
+          "name": "Academy",
+          "title": "Academy · Guided learning",
+          "nextStep": "Practice engineering on the shared project.",
+          "visibleAnchor": true,
+          "visibleContent": true,
+          "boxes": {
+            "frame": {
+              "left": 210,
+              "top": 72,
+              "right": 1366,
+              "bottom": 768,
+              "width": 1156,
+              "height": 696
+            },
+            "rail": {
+              "left": 0,
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "width": 0,
+              "height": 0
+            },
+            "workspace": {
+              "left": 210,
+              "top": 72,
+              "right": 1366,
+              "bottom": 734,
+              "width": 1156,
+              "height": 662
+            },
+            "inspector": {
+              "left": 0,
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "width": 0,
+              "height": 0
+            },
+            "anchor": {
+              "left": 282.625,
+              "top": 352.59375,
+              "right": 1215.9375,
+              "bottom": 595.109375,
+              "width": 933.3125,
+              "height": 242.515625
+            },
+            "content": {
+              "left": 315.625,
+              "top": 442.734375,
+              "right": 1182.9375,
+              "bottom": 488.421875,
+              "width": 867.3125,
+              "height": 45.6875
+            }
+          },
+          "horizontalOverflow": false,
+          "panelOverlap": false,
+          "libraryAccessible": true
+        },
+        {
+          "name": "Architect",
+          "title": "Architect · Circuit Studio",
+          "nextStep": "Choose physical variants and build topology on the shared canvas.",
+          "visibleAnchor": true,
+          "visibleContent": true,
+          "boxes": {
+            "frame": {
+              "left": 210,
+              "top": 72,
+              "right": 1366,
+              "bottom": 768,
+              "width": 1156,
+              "height": 696
+            },
+            "rail": {
+              "left": 228,
+              "top": 86,
+              "right": 572,
+              "bottom": 754,
+              "width": 344,
+              "height": 668
+            },
+            "workspace": {
+              "left": 210,
+              "top": 72,
+              "right": 1366,
+              "bottom": 734,
+              "width": 1156,
+              "height": 662
+            },
+            "inspector": {
+              "left": 0,
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "width": 0,
+              "height": 0
+            },
+            "anchor": {
+              "left": 211,
+              "top": 83,
+              "right": 1365,
+              "bottom": 745,
+              "width": 1154,
+              "height": 662
+            },
+            "content": {
+              "left": 246,
+              "top": 326.8125,
+              "right": 539,
+              "bottom": 839.8125,
+              "width": 293,
+              "height": 513
+            }
+          },
+          "horizontalOverflow": false,
+          "panelOverlap": false,
+          "libraryAccessible": true
+        },
+        {
+          "name": "Build",
+          "title": "Build · Circuit construction",
+          "nextStep": "Construct the circuit on the shared canvas; power analysis stays in the inspector.",
+          "visibleAnchor": true,
+          "visibleContent": true,
+          "boxes": {
+            "frame": {
+              "left": 210,
+              "top": 72,
+              "right": 1366,
+              "bottom": 768,
+              "width": 1156,
+              "height": 696
+            },
+            "rail": {
+              "left": 0,
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "width": 0,
+              "height": 0
+            },
+            "workspace": {
+              "left": 210,
+              "top": 72,
+              "right": 1006,
+              "bottom": 734,
+              "width": 796,
+              "height": 662
+            },
+            "inspector": {
+              "left": 1006,
+              "top": 72,
+              "right": 1366,
+              "bottom": 734,
+              "width": 360,
+              "height": 662
+            },
+            "anchor": {
+              "left": 345.03125,
+              "top": 72,
+              "right": 870.96875,
+              "bottom": 906.046875,
+              "width": 525.9375,
+              "height": 834.046875
+            },
+            "content": {
+              "left": 386,
+              "top": 218.8125,
+              "right": 830,
+              "bottom": 281.65625,
+              "width": 444,
+              "height": 62.84375
+            }
+          },
+          "horizontalOverflow": false,
+          "panelOverlap": false,
+          "libraryAccessible": true
+        },
+        {
+          "name": "Simulate",
+          "title": "Simulate · Numerical instruments",
+          "nextStep": "Start the numerical engine and connect virtual instruments to nodes or branches.",
+          "visibleAnchor": true,
+          "visibleContent": true,
+          "boxes": {
+            "frame": {
+              "left": 210,
+              "top": 72,
+              "right": 1366,
+              "bottom": 768,
+              "width": 1156,
+              "height": 696
+            },
+            "rail": {
+              "left": 0,
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "width": 0,
+              "height": 0
+            },
+            "workspace": {
+              "left": 210,
+              "top": 72,
+              "right": 956,
+              "bottom": 734,
+              "width": 746,
+              "height": 662
+            },
+            "inspector": {
+              "left": 0,
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "width": 0,
+              "height": 0
+            },
+            "anchor": {
+              "left": 965,
+              "top": 90,
+              "right": 1357,
+              "bottom": 1047.234375,
+              "width": 392,
+              "height": 957.234375
+            },
+            "content": {
+              "left": 978,
+              "top": 243.125,
+              "right": 1156.5,
+              "bottom": 277.125,
+              "width": 178.5,
+              "height": 34
+            }
+          },
+          "horizontalOverflow": false,
+          "panelOverlap": false,
+          "libraryAccessible": true
+        },
+        {
+          "name": "Code",
+          "title": "Code · Firmware Studio",
+          "nextStep": "Generate, review and export firmware from the current topology.",
+          "visibleAnchor": true,
+          "visibleContent": true,
+          "boxes": {
+            "frame": {
+              "left": 210,
+              "top": 72,
+              "right": 1366,
+              "bottom": 768,
+              "width": 1156,
+              "height": 696
+            },
+            "rail": {
+              "left": 0,
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "width": 0,
+              "height": 0
+            },
+            "workspace": {
+              "left": 210,
+              "top": 72,
+              "right": 1366,
+              "bottom": 734,
+              "width": 1156,
+              "height": 662
+            },
+            "inspector": {
+              "left": 0,
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "width": 0,
+              "height": 0
+            },
+            "anchor": {
+              "left": 223,
+              "top": 85,
+              "right": 1353,
+              "bottom": 721,
+              "width": 1130,
+              "height": 636
+            },
+            "content": {
+              "left": 309.15625,
+              "top": 258.53125,
+              "right": 985.140625,
+              "bottom": 581.078125,
+              "width": 675.984375,
+              "height": 322.546875
+            }
+          },
+          "horizontalOverflow": false,
+          "panelOverlap": false,
+          "libraryAccessible": true
+        },
+        {
+          "name": "Review",
+          "title": "Review · Engineering checks",
+          "nextStep": "Inspect deterministic findings, evidence and unresolved requirements.",
+          "visibleAnchor": true,
+          "visibleContent": true,
+          "boxes": {
+            "frame": {
+              "left": 210,
+              "top": 72,
+              "right": 1366,
+              "bottom": 768,
+              "width": 1156,
+              "height": 696
+            },
+            "rail": {
+              "left": 0,
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "width": 0,
+              "height": 0
+            },
+            "workspace": {
+              "left": 210,
+              "top": 72,
+              "right": 1366,
+              "bottom": 734,
+              "width": 1156,
+              "height": 662
+            },
+            "inspector": {
+              "left": 0,
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "width": 0,
+              "height": 0
+            },
+            "anchor": {
+              "left": 1195.6875,
+              "top": 673.15625,
+              "right": 1348,
+              "bottom": 718,
+              "width": 152.3125,
+              "height": 44.84375
+            },
+            "content": {
+              "left": 462.65625,
+              "top": 577.875,
+              "right": 1113.34375,
+              "bottom": 636.71875,
+              "width": 650.6875,
+              "height": 58.84375
+            }
+          },
+          "horizontalOverflow": false,
+          "panelOverlap": false,
+          "libraryAccessible": true
+        }
+      ],
+      "visualLabels": {
+        "visible": 4,
+        "artwork": 0,
+        "terminals": 0,
+        "componentNames": 0,
+        "componentNameObstructions": 0
+      },
+      "placement": {
+        "parts": 2,
+        "terminals": 6,
+        "saved": true,
+        "terminalInteraction": true,
+        "rotated": true,
+        "wires": 1
+      }
+    },
+    {
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "workspaces": [
+        {
+          "name": "Learn",
+          "title": "Home",
+          "nextStep": "Current project and workspace shortcuts.",
+          "visibleAnchor": true,
+          "visibleContent": true,
+          "boxes": {
+            "frame": {
+              "left": 210,
+              "top": 72,
+              "right": 1024,
+              "bottom": 768,
+              "width": 814,
+              "height": 696
+            },
+            "rail": {
+              "left": 0,
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "width": 0,
+              "height": 0
+            },
+            "workspace": {
+              "left": 210,
+              "top": 72,
+              "right": 1024,
+              "bottom": 734,
+              "width": 814,
+              "height": 662
+            },
+            "inspector": {
+              "left": 0,
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "width": 0,
+              "height": 0
+            },
+            "anchor": {
+              "left": 285.859375,
+              "top": 90,
+              "right": 948.125,
+              "bottom": 728.828125,
+              "width": 662.265625,
+              "height": 638.828125
+            },
+            "content": {
+              "left": 358.53125,
+              "top": 484.15625,
+              "right": 501.203125,
+              "bottom": 534.15625,
+              "width": 142.671875,
+              "height": 50
+            }
+          },
+          "horizontalOverflow": false,
+          "panelOverlap": false,
+          "libraryAccessible": true
+        },
+        {
+          "name": "Academy",
+          "title": "Academy · Guided learning",
+          "nextStep": "Practice engineering on the shared project.",
+          "visibleAnchor": true,
+          "visibleContent": true,
+          "boxes": {
+            "frame": {
+              "left": 210,
+              "top": 72,
+              "right": 1024,
+              "bottom": 768,
+              "width": 814,
+              "height": 696
+            },
+            "rail": {
+              "left": 0,
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "width": 0,
+              "height": 0
+            },
+            "workspace": {
+              "left": 210,
+              "top": 72,
+              "right": 1024,
+              "bottom": 734,
+              "width": 814,
+              "height": 662
+            },
+            "inspector": {
+              "left": 0,
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "width": 0,
+              "height": 0
+            },
+            "anchor": {
+              "left": 250.953125,
+              "top": 328.96875,
+              "right": 983.046875,
+              "bottom": 613.921875,
+              "width": 732.09375,
+              "height": 284.953125
+            },
+            "content": {
+              "left": 282.671875,
+              "top": 462.828125,
+              "right": 951.328125,
+              "bottom": 508.515625,
+              "width": 668.65625,
+              "height": 45.6875
+            }
+          },
+          "horizontalOverflow": false,
+          "panelOverlap": false,
+          "libraryAccessible": true
+        },
+        {
+          "name": "Architect",
+          "title": "Architect · Circuit Studio",
+          "nextStep": "Choose physical variants and build topology on the shared canvas.",
+          "visibleAnchor": true,
+          "visibleContent": true,
+          "boxes": {
+            "frame": {
+              "left": 210,
+              "top": 72,
+              "right": 1024,
+              "bottom": 768,
+              "width": 814,
+              "height": 696
+            },
+            "rail": {
+              "left": 228,
+              "top": 86,
+              "right": 572,
+              "bottom": 754,
+              "width": 344,
+              "height": 668
+            },
+            "workspace": {
+              "left": 210,
+              "top": 72,
+              "right": 1024,
+              "bottom": 734,
+              "width": 814,
+              "height": 662
+            },
+            "inspector": {
+              "left": 0,
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "width": 0,
+              "height": 0
+            },
+            "anchor": {
+              "left": 211,
+              "top": 83,
+              "right": 1023,
+              "bottom": 745,
+              "width": 812,
+              "height": 662
+            },
+            "content": {
+              "left": 246,
+              "top": 326.8125,
+              "right": 539,
+              "bottom": 839.8125,
+              "width": 293,
+              "height": 513
+            }
+          },
+          "horizontalOverflow": false,
+          "panelOverlap": false,
+          "libraryAccessible": true
+        },
+        {
+          "name": "Build",
+          "title": "Build · Circuit construction",
+          "nextStep": "Construct the circuit on the shared canvas; power analysis stays in the inspector.",
+          "visibleAnchor": true,
+          "visibleContent": true,
+          "boxes": {
+            "frame": {
+              "left": 210,
+              "top": 72,
+              "right": 1024,
+              "bottom": 768,
+              "width": 814,
+              "height": 696
+            },
+            "rail": {
+              "left": 0,
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "width": 0,
+              "height": 0
+            },
+            "workspace": {
+              "left": 210,
+              "top": 72,
+              "right": 664,
+              "bottom": 734,
+              "width": 454,
+              "height": 662
+            },
+            "inspector": {
+              "left": 664,
+              "top": 72,
+              "right": 1024,
+              "bottom": 734,
+              "width": 360,
+              "height": 662
+            },
+            "anchor": {
+              "left": 210,
+              "top": 72,
+              "right": 664,
+              "bottom": 902.9375,
+              "width": 454,
+              "height": 830.9375
+            },
+            "content": {
+              "left": 240.71875,
+              "top": 208.5625,
+              "right": 633.28125,
+              "bottom": 271.40625,
+              "width": 392.5625,
+              "height": 62.84375
+            }
+          },
+          "horizontalOverflow": false,
+          "panelOverlap": false,
+          "libraryAccessible": true
+        },
+        {
+          "name": "Simulate",
+          "title": "Simulate · Numerical instruments",
+          "nextStep": "Start the numerical engine and connect virtual instruments to nodes or branches.",
+          "visibleAnchor": true,
+          "visibleContent": true,
+          "boxes": {
+            "frame": {
+              "left": 210,
+              "top": 72,
+              "right": 1024,
+              "bottom": 768,
+              "width": 814,
+              "height": 696
+            },
+            "rail": {
+              "left": 0,
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "width": 0,
+              "height": 0
+            },
+            "workspace": {
+              "left": 210,
+              "top": 72,
+              "right": 614,
+              "bottom": 734,
+              "width": 404,
+              "height": 662
+            },
+            "inspector": {
+              "left": 0,
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "width": 0,
+              "height": 0
+            },
+            "anchor": {
+              "left": 623,
+              "top": 90,
+              "right": 1015,
+              "bottom": 1047.234375,
+              "width": 392,
+              "height": 957.234375
+            },
+            "content": {
+              "left": 636,
+              "top": 243.125,
+              "right": 814.5,
+              "bottom": 277.125,
+              "width": 178.5,
+              "height": 34
+            }
+          },
+          "horizontalOverflow": false,
+          "panelOverlap": false,
+          "libraryAccessible": true
+        },
+        {
+          "name": "Code",
+          "title": "Code · Firmware Studio",
+          "nextStep": "Generate, review and export firmware from the current topology.",
+          "visibleAnchor": true,
+          "visibleContent": true,
+          "boxes": {
+            "frame": {
+              "left": 210,
+              "top": 72,
+              "right": 1024,
+              "bottom": 768,
+              "width": 814,
+              "height": 696
+            },
+            "rail": {
+              "left": 0,
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "width": 0,
+              "height": 0
+            },
+            "workspace": {
+              "left": 210,
+              "top": 72,
+              "right": 1024,
+              "bottom": 734,
+              "width": 814,
+              "height": 662
+            },
+            "inspector": {
+              "left": 0,
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "width": 0,
+              "height": 0
+            },
+            "anchor": {
+              "left": 223,
+              "top": 85,
+              "right": 1011,
+              "bottom": 721,
+              "width": 788,
+              "height": 636
+            },
+            "content": {
+              "left": 309.15625,
+              "top": 303.375,
+              "right": 698,
+              "bottom": 625.921875,
+              "width": 388.84375,
+              "height": 322.546875
+            }
+          },
+          "horizontalOverflow": false,
+          "panelOverlap": false,
+          "libraryAccessible": true
+        },
+        {
+          "name": "Review",
+          "title": "Review · Engineering checks",
+          "nextStep": "Inspect deterministic findings, evidence and unresolved requirements.",
+          "visibleAnchor": true,
+          "visibleContent": true,
+          "boxes": {
+            "frame": {
+              "left": 210,
+              "top": 72,
+              "right": 1024,
+              "bottom": 768,
+              "width": 814,
+              "height": 696
+            },
+            "rail": {
+              "left": 0,
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "width": 0,
+              "height": 0
+            },
+            "workspace": {
+              "left": 210,
+              "top": 72,
+              "right": 1024,
+              "bottom": 734,
+              "width": 814,
+              "height": 662
+            },
+            "inspector": {
+              "left": 0,
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "width": 0,
+              "height": 0
+            },
+            "anchor": {
+              "left": 853.6875,
+              "top": 673.15625,
+              "right": 1006,
+              "bottom": 718,
+              "width": 152.3125,
+              "height": 44.84375
+            },
+            "content": {
+              "left": 291.65625,
+              "top": 546.96875,
+              "right": 942.34375,
+              "bottom": 605.8125,
+              "width": 650.6875,
+              "height": 58.84375
+            }
+          },
+          "horizontalOverflow": false,
+          "panelOverlap": false,
+          "libraryAccessible": true
+        }
+      ],
+      "visualLabels": {
+        "visible": 4,
+        "artwork": 0,
+        "terminals": 0,
+        "componentNames": 0,
+        "componentNameObstructions": 0
+      },
+      "placement": {
+        "parts": 2,
+        "terminals": 6,
+        "saved": true,
+        "terminalInteraction": true,
+        "rotated": true,
+        "wires": 1
+      }
+    },
+    {
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "workspaces": [
+        {
+          "name": "Learn",
+          "title": "Home",
+          "nextStep": "Current project and workspace shortcuts.",
+          "visibleAnchor": true,
+          "visibleContent": true,
+          "boxes": {
+            "frame": {
+              "left": 60,
+              "top": 72,
+              "right": 768,
+              "bottom": 1024,
+              "width": 708,
+              "height": 952
+            },
+            "rail": {
+              "left": 0,
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "width": 0,
+              "height": 0
+            },
+            "workspace": {
+              "left": 60,
+              "top": 72,
+              "right": 768,
+              "bottom": 990,
+              "width": 708,
+              "height": 918
+            },
+            "inspector": {
+              "left": 0,
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "width": 0,
+              "height": 0
+            },
+            "anchor": {
+              "left": 93.09375,
+              "top": 90,
+              "right": 734.890625,
+              "bottom": 689.828125,
+              "width": 641.796875,
+              "height": 599.828125
+            },
+            "content": {
+              "left": 147.84375,
+              "top": 463.078125,
+              "right": 290.515625,
+              "bottom": 513.078125,
+              "width": 142.671875,
+              "height": 50
+            }
+          },
+          "horizontalOverflow": false,
+          "panelOverlap": false,
+          "libraryAccessible": true
+        },
+        {
+          "name": "Academy",
+          "title": "Academy · Guided learning",
+          "nextStep": "Practice engineering on the shared project.",
+          "visibleAnchor": true,
+          "visibleContent": true,
+          "boxes": {
+            "frame": {
+              "left": 60,
+              "top": 72,
+              "right": 768,
+              "bottom": 1024,
+              "width": 708,
+              "height": 952
+            },
+            "rail": {
+              "left": 0,
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "width": 0,
+              "height": 0
+            },
+            "workspace": {
+              "left": 60,
+              "top": 72,
+              "right": 768,
+              "bottom": 990,
+              "width": 708,
+              "height": 918
+            },
+            "inspector": {
+              "left": 0,
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "width": 0,
+              "height": 0
+            },
+            "anchor": {
+              "left": 90.71875,
+              "top": 307.46875,
+              "right": 737.28125,
+              "bottom": 577.046875,
+              "width": 646.5625,
+              "height": 269.578125
+            },
+            "content": {
+              "left": 114.75,
+              "top": 433.640625,
+              "right": 713.25,
+              "bottom": 479.328125,
+              "width": 598.5,
+              "height": 45.6875
+            }
+          },
+          "horizontalOverflow": false,
+          "panelOverlap": false,
+          "libraryAccessible": true
+        },
+        {
+          "name": "Architect",
+          "title": "Architect · Circuit Studio",
+          "nextStep": "Choose physical variants and build topology on the shared canvas.",
+          "visibleAnchor": true,
+          "visibleContent": true,
+          "boxes": {
+            "frame": {
+              "left": 60,
+              "top": 72,
+              "right": 768,
+              "bottom": 1024,
+              "width": 708,
+              "height": 952
+            },
+            "rail": {
+              "left": 78,
+              "top": 86,
+              "right": 422,
+              "bottom": 1010,
+              "width": 344,
+              "height": 924
+            },
+            "workspace": {
+              "left": 60,
+              "top": 72,
+              "right": 768,
+              "bottom": 990,
+              "width": 708,
+              "height": 918
+            },
+            "inspector": {
+              "left": 0,
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "width": 0,
+              "height": 0
+            },
+            "anchor": {
+              "left": 61,
+              "top": 83,
+              "right": 767,
+              "bottom": 1001,
+              "width": 706,
+              "height": 918
+            },
+            "content": {
+              "left": 96,
+              "top": 326.8125,
+              "right": 389,
+              "bottom": 1095.8125,
+              "width": 293,
+              "height": 769
+            }
+          },
+          "horizontalOverflow": false,
+          "panelOverlap": false,
+          "libraryAccessible": true
+        },
+        {
+          "name": "Build",
+          "title": "Build · Circuit construction",
+          "nextStep": "Construct the circuit on the shared canvas; power analysis stays in the inspector.",
+          "visibleAnchor": true,
+          "visibleContent": true,
+          "boxes": {
+            "frame": {
+              "left": 60,
+              "top": 72,
+              "right": 768,
+              "bottom": 1024,
+              "width": 708,
+              "height": 952
+            },
+            "rail": {
+              "left": 0,
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "width": 0,
+              "height": 0
+            },
+            "workspace": {
+              "left": 60,
+              "top": 72,
+              "right": 408,
+              "bottom": 990,
+              "width": 348,
+              "height": 918
+            },
+            "inspector": {
+              "left": 408,
+              "top": 72,
+              "right": 768,
+              "bottom": 990,
+              "width": 360,
+              "height": 918
+            },
+            "anchor": {
+              "left": 60,
+              "top": 72,
+              "right": 408,
+              "bottom": 958.578125,
+              "width": 348,
+              "height": 886.578125
+            },
+            "content": {
+              "left": 83.03125,
+              "top": 200.875,
+              "right": 384.96875,
+              "bottom": 263.71875,
+              "width": 301.9375,
+              "height": 62.84375
+            }
+          },
+          "horizontalOverflow": false,
+          "panelOverlap": false,
+          "libraryAccessible": true
+        },
+        {
+          "name": "Simulate",
+          "title": "Simulate · Numerical instruments",
+          "nextStep": "Start the numerical engine and connect virtual instruments to nodes or branches.",
+          "visibleAnchor": true,
+          "visibleContent": true,
+          "boxes": {
+            "frame": {
+              "left": 60,
+              "top": 72,
+              "right": 768,
+              "bottom": 1024,
+              "width": 708,
+              "height": 952
+            },
+            "rail": {
+              "left": 0,
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "width": 0,
+              "height": 0
+            },
+            "workspace": {
+              "left": 60,
+              "top": 72,
+              "right": 768,
+              "bottom": 481.59375,
+              "width": 708,
+              "height": 409.59375
+            },
+            "inspector": {
+              "left": 0,
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "width": 0,
+              "height": 0
+            },
+            "anchor": {
+              "left": 87,
+              "top": 626.890625,
+              "right": 741,
+              "bottom": 1565.28125,
+              "width": 654,
+              "height": 938.390625
+            },
+            "content": {
+              "left": 100,
+              "top": 761.171875,
+              "right": 409.5,
+              "bottom": 795.171875,
+              "width": 309.5,
+              "height": 34
+            }
+          },
+          "horizontalOverflow": false,
+          "panelOverlap": false,
+          "libraryAccessible": true
+        },
+        {
+          "name": "Code",
+          "title": "Code · Firmware Studio",
+          "nextStep": "Generate, review and export firmware from the current topology.",
+          "visibleAnchor": true,
+          "visibleContent": true,
+          "boxes": {
+            "frame": {
+              "left": 60,
+              "top": 72,
+              "right": 768,
+              "bottom": 1024,
+              "width": 708,
+              "height": 952
+            },
+            "rail": {
+              "left": 0,
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "width": 0,
+              "height": 0
+            },
+            "workspace": {
+              "left": 60,
+              "top": 72,
+              "right": 768,
+              "bottom": 990,
+              "width": 708,
+              "height": 918
+            },
+            "inspector": {
+              "left": 0,
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "width": 0,
+              "height": 0
+            },
+            "anchor": {
+              "left": 73,
+              "top": 85,
+              "right": 755,
+              "bottom": 977,
+              "width": 682,
+              "height": 892
+            },
+            "content": {
+              "left": 159.15625,
+              "top": 587.328125,
+              "right": 696,
+              "bottom": 1017.40625,
+              "width": 536.84375,
+              "height": 430.078125
+            }
+          },
+          "horizontalOverflow": false,
+          "panelOverlap": false,
+          "libraryAccessible": true
+        },
+        {
+          "name": "Review",
+          "title": "Review · Engineering checks",
+          "nextStep": "Inspect deterministic findings, evidence and unresolved requirements.",
+          "visibleAnchor": true,
+          "visibleContent": true,
+          "boxes": {
+            "frame": {
+              "left": 60,
+              "top": 72,
+              "right": 768,
+              "bottom": 1024,
+              "width": 708,
+              "height": 952
+            },
+            "rail": {
+              "left": 0,
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "width": 0,
+              "height": 0
+            },
+            "workspace": {
+              "left": 60,
+              "top": 72,
+              "right": 768,
+              "bottom": 990,
+              "width": 708,
+              "height": 918
+            },
+            "inspector": {
+              "left": 0,
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "width": 0,
+              "height": 0
+            },
+            "anchor": {
+              "left": 597.6875,
+              "top": 929.15625,
+              "right": 750,
+              "bottom": 974,
+              "width": 152.3125,
+              "height": 44.84375
+            },
+            "content": {
+              "left": 118.03125,
+              "top": 524.078125,
+              "right": 709.96875,
+              "bottom": 582.921875,
+              "width": 591.9375,
+              "height": 58.84375
+            }
+          },
+          "horizontalOverflow": false,
+          "panelOverlap": false,
+          "libraryAccessible": true
+        }
+      ],
+      "visualLabels": {
+        "visible": 4,
+        "artwork": 0,
+        "terminals": 0,
+        "componentNames": 0,
+        "componentNameObstructions": 0
+      },
+      "placement": {
+        "parts": 2,
+        "terminals": 6,
+        "saved": true,
+        "terminalInteraction": true,
+        "rotated": true,
+        "wires": 1
+      }
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "workspaces": [
+        {
+          "name": "Learn",
+          "title": "Home",
+          "nextStep": "Current project and workspace shortcuts.",
+          "visibleAnchor": true,
+          "visibleContent": true,
+          "boxes": {
+            "frame": {
+              "left": 0,
+              "top": 62,
+              "right": 390,
+              "bottom": 844,
+              "width": 390,
+              "height": 782
+            },
+            "rail": {
+              "left": 0,
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "width": 0,
+              "height": 0
+            },
+            "workspace": {
+              "left": 0,
+              "top": 62,
+              "right": 390,
+              "bottom": 844,
+              "width": 390,
+              "height": 782
+            },
+            "inspector": {
+              "left": 0,
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "width": 0,
+              "height": 0
+            },
+            "anchor": {
+              "left": 18,
+              "top": 80,
+              "right": 372,
+              "bottom": 825.09375,
+              "width": 354,
+              "height": 745.09375
+            },
+            "content": {
+              "left": 61,
+              "top": 492.09375,
+              "right": 203.671875,
+              "bottom": 542.09375,
+              "width": 142.671875,
+              "height": 50
+            }
+          },
+          "horizontalOverflow": false,
+          "panelOverlap": false,
+          "libraryAccessible": true
+        },
+        {
+          "name": "Academy",
+          "title": "Academy · Guided learning",
+          "nextStep": "Practice engineering on the shared project.",
+          "visibleAnchor": true,
+          "visibleContent": true,
+          "boxes": {
+            "frame": {
+              "left": 0,
+              "top": 62,
+              "right": 390,
+              "bottom": 844,
+              "width": 390,
+              "height": 782
+            },
+            "rail": {
+              "left": 0,
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "width": 0,
+              "height": 0
+            },
+            "workspace": {
+              "left": 0,
+              "top": 62,
+              "right": 390,
+              "bottom": 584.328125,
+              "width": 390,
+              "height": 522.328125
+            },
+            "inspector": {
+              "left": 0,
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "width": 0,
+              "height": 0
+            },
+            "anchor": {
+              "left": 20,
+              "top": 285.96875,
+              "right": 392,
+              "bottom": 564.328125,
+              "width": 372,
+              "height": 278.359375
+            },
+            "content": {
+              "left": 39,
+              "top": 425.953125,
+              "right": 373,
+              "bottom": 471.640625,
+              "width": 334,
+              "height": 45.6875
+            }
+          },
+          "horizontalOverflow": false,
+          "panelOverlap": false,
+          "libraryAccessible": true
+        },
+        {
+          "name": "Architect",
+          "title": "Architect · Circuit Studio",
+          "nextStep": "Choose physical variants and build topology on the shared canvas.",
+          "visibleAnchor": true,
+          "visibleContent": true,
+          "boxes": {
+            "frame": {
+              "left": 0,
+              "top": 62,
+              "right": 390,
+              "bottom": 844,
+              "width": 390,
+              "height": 782
+            },
+            "rail": {
+              "left": 8,
+              "top": 70,
+              "right": 382,
+              "bottom": 836,
+              "width": 374,
+              "height": 766
+            },
+            "workspace": {
+              "left": 0,
+              "top": 62,
+              "right": 390,
+              "bottom": 844,
+              "width": 390,
+              "height": 782
+            },
+            "inspector": {
+              "left": 0,
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "width": 0,
+              "height": 0
+            },
+            "anchor": {
+              "left": 1,
+              "top": 73,
+              "right": 389,
+              "bottom": 811,
+              "width": 388,
+              "height": 738
+            },
+            "content": {
+              "left": 26,
+              "top": 310.8125,
+              "right": 349,
+              "bottom": 775,
+              "width": 323,
+              "height": 464.1875
+            }
+          },
+          "horizontalOverflow": false,
+          "panelOverlap": false,
+          "libraryAccessible": true
+        },
+        {
+          "name": "Build",
+          "title": "Build · Circuit construction",
+          "nextStep": "Construct the circuit on the shared canvas; power analysis stays in the inspector.",
+          "visibleAnchor": true,
+          "visibleContent": true,
+          "boxes": {
+            "frame": {
+              "left": 0,
+              "top": 62,
+              "right": 390,
+              "bottom": 844,
+              "width": 390,
+              "height": 782
+            },
+            "rail": {
+              "left": 0,
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "width": 0,
+              "height": 0
+            },
+            "workspace": {
+              "left": 0,
+              "top": 62,
+              "right": 390,
+              "bottom": 778.96875,
+              "width": 390,
+              "height": 716.96875
+            },
+            "inspector": {
+              "left": 0,
+              "top": 778.96875,
+              "right": 390,
+              "bottom": 844,
+              "width": 390,
+              "height": 65.03125
+            },
+            "anchor": {
+              "left": 0,
+              "top": 62,
+              "right": 390,
+              "bottom": 1085.125,
+              "width": 390,
+              "height": 1023.125
+            },
+            "content": {
+              "left": 18,
+              "top": 185.84375,
+              "right": 372,
+              "bottom": 248.6875,
+              "width": 354,
+              "height": 62.84375
+            }
+          },
+          "horizontalOverflow": false,
+          "panelOverlap": false,
+          "libraryAccessible": true
+        },
+        {
+          "name": "Simulate",
+          "title": "Simulate · Numerical instruments",
+          "nextStep": "Start the numerical engine and connect virtual instruments to nodes or branches.",
+          "visibleAnchor": true,
+          "visibleContent": true,
+          "boxes": {
+            "frame": {
+              "left": 0,
+              "top": 62,
+              "right": 390,
+              "bottom": 844,
+              "width": 390,
+              "height": 782
+            },
+            "rail": {
+              "left": 0,
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "width": 0,
+              "height": 0
+            },
+            "workspace": {
+              "left": 0,
+              "top": 62,
+              "right": 390,
+              "bottom": 399.59375,
+              "width": 390,
+              "height": 337.59375
+            },
+            "inspector": {
+              "left": 0,
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "width": 0,
+              "height": 0
+            },
+            "anchor": {
+              "left": 81,
+              "top": 509.28125,
+              "right": 369,
+              "bottom": 1466.515625,
+              "width": 288,
+              "height": 957.234375
+            },
+            "content": {
+              "left": 94,
+              "top": 662.40625,
+              "right": 220.5,
+              "bottom": 696.40625,
+              "width": 126.5,
+              "height": 34
+            }
+          },
+          "horizontalOverflow": false,
+          "panelOverlap": false,
+          "libraryAccessible": true
+        },
+        {
+          "name": "Code",
+          "title": "Code · Firmware Studio",
+          "nextStep": "Generate, review and export firmware from the current topology.",
+          "visibleAnchor": true,
+          "visibleContent": true,
+          "boxes": {
+            "frame": {
+              "left": 0,
+              "top": 62,
+              "right": 390,
+              "bottom": 844,
+              "width": 390,
+              "height": 782
+            },
+            "rail": {
+              "left": 0,
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "width": 0,
+              "height": 0
+            },
+            "workspace": {
+              "left": 0,
+              "top": 62,
+              "right": 390,
+              "bottom": 844,
+              "width": 390,
+              "height": 782
+            },
+            "inspector": {
+              "left": 0,
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "width": 0,
+              "height": 0
+            },
+            "anchor": {
+              "left": 9,
+              "top": 71,
+              "right": 381,
+              "bottom": 835,
+              "width": 372,
+              "height": 764
+            },
+            "content": {
+              "left": 83.15625,
+              "top": 688.703125,
+              "right": 334,
+              "bottom": 1043.171875,
+              "width": 250.84375,
+              "height": 354.46875
+            }
+          },
+          "horizontalOverflow": false,
+          "panelOverlap": false,
+          "libraryAccessible": true
+        },
+        {
+          "name": "Review",
+          "title": "Review · Engineering checks",
+          "nextStep": "Inspect deterministic findings, evidence and unresolved requirements.",
+          "visibleAnchor": true,
+          "visibleContent": true,
+          "boxes": {
+            "frame": {
+              "left": 0,
+              "top": 62,
+              "right": 390,
+              "bottom": 844,
+              "width": 390,
+              "height": 782
+            },
+            "rail": {
+              "left": 0,
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "width": 0,
+              "height": 0
+            },
+            "workspace": {
+              "left": 0,
+              "top": 62,
+              "right": 390,
+              "bottom": 829.171875,
+              "width": 390,
+              "height": 767.171875
+            },
+            "inspector": {
+              "left": 0,
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "width": 0,
+              "height": 0
+            },
+            "anchor": {
+              "left": 219.6875,
+              "top": 749.15625,
+              "right": 372,
+              "bottom": 794,
+              "width": 152.3125,
+              "height": 44.84375
+            },
+            "content": {
+              "left": 47,
+              "top": 511.953125,
+              "right": 343,
+              "bottom": 570.796875,
+              "width": 296,
+              "height": 58.84375
+            }
+          },
+          "horizontalOverflow": false,
+          "panelOverlap": false,
+          "libraryAccessible": true
+        }
+      ],
+      "visualLabels": {
+        "visible": 2,
+        "artwork": 0,
+        "terminals": 0,
+        "componentNames": 0,
+        "componentNameObstructions": 0
+      },
+      "placement": {
+        "parts": 2,
+        "terminals": 6,
+        "saved": true,
+        "terminalInteraction": true,
+        "rotated": true,
+        "wires": 1
+      }
+    }
+  ],
+  "workspaces": [],
+  "placement": null,
+  "journey": {
+    "order": [
+      "Architect",
+      "Build",
+      "Review",
+      "Simulate",
+      "Code",
+      "Export",
+      "Reload"
+    ],
+    "parts": 2,
+    "reviewSummary": "1 circuits reviewed · 5 dependency checks. Ratings and return paths are user inputs. Battery protection, transients and actual wiring remain unverified.",
+    "simulationStatus": "No explicit reference node. Connect a modeled ground terminal.",
+    "codeVisible": true,
+    "exported": true,
+    "reloaded": true
+  },
+  "mentor": {
+    "state": "connected · contextual",
+    "tabs": {
+      "recommendations": {
+        "length": 1294,
+        "preview": "I understood this brief as: ESP32-S3, HC-SR04. ESP32-S3 is the current controller context. Critical: A supply and a load expect different voltage ranges. Continuing can overstress the input or prevent reliable operation. Critical: CircuitGu"
+      },
+      "architecture": {
+        "length": 165,
+        "preview": "{\"controller\":\"ESP32-S3\",\"subsystems\":{\"controller\":[\"ESP32-S3\"],\"sensors\":[\"HC-SR04\"],\"actuators\":[],\"power\":[],\"interfaces\":[]},\"communication\":[],\"unresolved\":[]}"
+      },
+      "compatibility": {
+        "length": 177,
+        "preview": "HC-SR04 Echo is 5 V logic and the receiving ESP32 input is limited to 3.3 V.\nUnspecified finding Open verified source\nThe available evidence is incomplete or needs confirmation."
+      },
+      "bom": {
+        "length": 752,
+        "preview": "{\"kind\":\"voltage-divider\",\"quantity\":1,\"reasons\":[\"Reduce the documented 5 V Echo signal before the 3.3 V GPIO.\"],\"severity\":\"Critical\",\"specification\":\"10 kΩ / 20 kΩ, source-backed calculation\",\"classification\":\"mandatory\",\"source\":\"https:"
+      },
+      "troubleshooting": {
+        "length": 286,
+        "preview": "HC-SR04 Echo is 5 V logic and the receiving ESP32 input is limited to 3.3 V.\nUnspecified finding Open verified source\nThe available evidence is incomplete or needs confirmation.\nNo simulation or virtual-instrument reading has been run yet. "
+      },
+      "corrections": {
+        "length": 336,
+        "preview": "{\"id\":\"advisory-voltage divider\",\"kind\":\"supporting-component\",\"status\":\"advisory\",\"requiresApproval\":true,\"reversible\":true,\"component\":\"voltage divider\",\"action\":\"Select a documented variant, preview its placement and approve through Circ"
+      }
+    }
+  },
+  "pageErrors": [],
+  "failedRequests": [],
+  "legacyRoutes": {
+    "passed": true,
+    "checked": [
+      "#studio",
+      "#firmware",
+      "#overview",
+      "#power"
+    ]
+  },
+  "accessibility": {
+    "reducedMotion": true,
+    "dialogFocusRestored": true,
+    "dialogTabLoop": true
+  },
+  "engineeringFinding": {
+    "rule": "CM-VOLT-002",
+    "classification": "deterministic-incompatibility",
+    "affected": [
+      "ESP32-S3"
+    ],
+    "terminals": [
+      {
+        "component": "instance:0",
+        "pin": "GPIO4",
+        "role": "power"
+      }
+    ],
+    "consequence": "Continuing with this condition may damage hardware or create an unsafe operating state.",
+    "recommendation": null
+  }
+}

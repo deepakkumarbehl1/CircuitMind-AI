@@ -12,7 +12,7 @@ async function main() {
   process.env.CIRCUITMIND_HOST = '127.0.0.1:' + port
   const server = require('../server')('')
   await new Promise((resolve, reject) => server.once('error', reject).listen(port, '127.0.0.1', resolve))
-  const out = path.join(process.cwd(), '.review', 'final-artwork')
+  const out = process.env.CIRCUITMIND_EVIDENCE_DIR || path.join(process.cwd(), '.review', 'final-artwork')
   fs.mkdirSync(out, { recursive: true })
   const report = { transport: 'real loopback HTTP', results: [] }
   let browser

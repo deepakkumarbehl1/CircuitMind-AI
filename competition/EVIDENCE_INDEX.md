@@ -87,3 +87,5 @@ The previous assistant response and the current thread’s prior prompts are par
 [Cross-folder Fritzing source recovery](sessions/fritzing-cross-folder-source-recovery.md) records the updated source agreement audit and browser results.
 
 [Board simulation expansion](sessions/board-simulation-expansion.md) documents four source-backed partial board models and browser measurements.
+
+[Production verification follow-up](verification/visual-usability/goal-verification/README.md) records fresh Studio and release journeys, registry-wide geometry checks, real passive wiring, label fixes and supported ideal simulation tests.

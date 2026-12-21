@@ -7,7 +7,7 @@ async function main(){
  const port=reserve.address().port;await new Promise(ok=>reserve.close(ok))
  process.env.CIRCUITMIND_HOST='127.0.0.1:'+port
  const server=require('../server')('');await new Promise((ok,fail)=>server.once('error',fail).listen(port,'127.0.0.1',ok))
- const models=require('../board-passive-models'),out='competition/verification/visual-usability/production-followup/board-passives'
+ const models=require('../board-passive-models'),out=process.env.CIRCUITMIND_EVIDENCE_DIR||'competition/verification/visual-usability/production-followup/board-passives'
  const cases={
   'Adafruit BME280':{targets:['5.0V','GND','SCK/SCL_5V'],element:'R7',current:0.0005,voltage:5},
   'Adafruit VL53L0X Time of Flight Distance Sensor':{targets:['VIN','GND','SDA'],element:'R3',current:0.0005,voltage:5},

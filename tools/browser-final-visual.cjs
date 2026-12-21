@@ -14,7 +14,7 @@ async function main() {
   const server = createServer('')
   await new Promise((resolve, reject) => server.once('error', reject).listen(port, '127.0.0.1', resolve))
   let browser
-  const out = path.join(process.cwd(), '.review', 'final-visual')
+  const out = process.env.CIRCUITMIND_EVIDENCE_DIR || path.join(process.cwd(), '.review', 'final-visual')
   fs.mkdirSync(out, { recursive: true })
   const errors = [], evidence = { transport: 'real loopback HTTP', screenshots: [], placements: [], checks: {}, errors }
   try {

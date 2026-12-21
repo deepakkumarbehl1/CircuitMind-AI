@@ -150,9 +150,15 @@ function physicalFields(l){
  sourceLink($('source'),p)
  for(const [j,a] of p.pads.entries()){
   const label=document.createElement('label'),select=document.createElement('select')
-  label.textContent=(a.number||a.id)+' · '+a.label
+  label.textContent=globalThis.CircuitMindPinLabel?.format(a.label).text||'Name unknown'
+  label.title='Source ID '+a.id+(a.number?' · physical pin '+a.number:'')
   select.add(new Option('Unwired',''))
-  for(const h of b.pads.filter(h=>h.kind===a.kind&&!h.locked))select.add(new Option(h.id+' · '+(h.kind==='gpio'?'IO':'')+h.label,h.id))
+  for(const h of b.pads.filter(h=>h.kind===a.kind&&!h.locked)){
+   const name=globalThis.CircuitMindPinLabel?.format(h.label).text||'Name unknown'
+   const option=new Option((h.kind==='gpio'&&/^\d+$/.test(name)?'IO':'')+name,h.id)
+   option.title='Source ID '+h.id
+   select.add(option)
+  }
   const node={i:idx,pad:a.id}
   const current=Parts.edges(d).find(([x,y])=>x.i===-1&&y.i===idx&&y.pad===a.id)?.[0]
   select.value=current?.pad||''
@@ -252,7 +258,7 @@ function labelPlan(p,zoomScale){
   if(edge.length>=3&&Math.max(...edge.map(a=>a.x))-Math.min(...edge.map(a=>a.x))>=p.w*.35)
    for(const pin of edge)sides.set(pin.id,side)
  }
- const result=new Map(),scale=Math.max(.18,zoomScale),fontSize=Math.max(3,Math.min(70,13/scale)),step=fontSize*1.45,gap=8/scale
+ const result=new Map(),scale=Math.max(.01,zoomScale),fontSize=Math.max(3,Math.min(1300,13/scale)),step=fontSize*1.45,gap=8/scale
  // Lay out every terminal name on two rails. Leader lines retain the
  // documented attachment coordinates even for tightly spaced headers.
  for(const side of ['left','right']){
@@ -335,7 +341,8 @@ function canvasLabelPlans(all,scale,showLegacy,highlighted=new Set()){
    // Dense socket arrays retain every physical hit target and inspector entry.
    // Only connected or selected terminals need leaders at overview scale.
    const inline=dense&&!highlighted.has(o.i+':'+pin.id)&&!autoFrame&&separated(pin)
-   if(!detail||(dense&&!inline&&!highlighted.has(o.i+':'+pin.id))){label.visible=false;continue}
+   const focused=o.i===idx||selectedParts.has(o.i)
+   if((!detail&&!focused)||(dense&&!inline&&!highlighted.has(o.i+':'+pin.id))){label.visible=false;continue}
    if(inline){label.x=pin.x+8/scale;label.y=pin.y+label.fontSize*.3;label.anchor='start';label.leader=false}
    const width=text.length*label.fontSize*.68
    label.angle=o.angle||0
@@ -644,7 +651,7 @@ for(const event of ['pointerout','focusout'])map.addEventListener(event,e=>{
 })
 function describe(n){
  const r=Parts.ref(d,n)
- return r.item.name+' · '+r.pad.id+' · '+r.pad.label+' · '+(r.pad.detail||r.pad.kind)
+ return r.item.name+' · '+(globalThis.CircuitMindPinLabel?.format(r.pad.label).text||'Name unknown')+' · '+(r.pad.detail||r.pad.kind)
 }
 function keyForNode(n){return n.i+':'+n.pad}
 function wireNet(seed,connections){
