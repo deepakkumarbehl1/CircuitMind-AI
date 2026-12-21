@@ -93,3 +93,5 @@ The previous assistant response and the current thread’s prior prompts are par
 [Supply-rail follow-up](verification/visual-usability/rail-evidence/README.md) records the additional A4988 and 24LC32 profiles, actual Studio wiring, CircuitGuard findings and verification limits.
 
 [Shared source illustrations](verification/visual-usability/shared-illustrations/README.md) and [wire reveal](verification/visual-usability/wire-animation/README.md) document production rendering, real-pointer checks and limitations.
+
+[Current Studio verification](verification/visual-usability/current-goal/README.md) records the browser journeys, per-record audit, screenshots, simulation scope and limitations.

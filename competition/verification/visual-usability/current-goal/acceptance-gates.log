@@ -1,0 +1,50 @@
+acceptance gates valid: 47 gates, 47 unique IDs
+✔ datasheet support pad binding requires exact part, component value and unambiguous pin identities (9.0876ms)
+✔ dependency audit preserves per-instance requirements and verifies wired supporting terminals (19.1648ms)
+✔ MOSFET conduction loss requires the documented on-state drive when declared (22.4741ms)
+✔ MOSFET VGS uses its physical source potential and independent positive and negative limits (2.0407ms)
+✔ transient thermal check uses matching impedance point and initial junction temperature (1.813ms)
+✔ diode checks reverse peaks and matches documented forward surge pulse conditions (1.6472ms)
+✔ resistor current-driven heating uses maximum resistance and documented rating conditions (1.6691ms)
+✔ charging traces only documented closed protection switches and detects an alternate bypass (8.0982ms)
+✔ charging audit follows a documented series fuse without assuming unknown or ambiguous paths (6.1918ms)
+✔ PWM timer audit finds conflicting rates only within the same controller timer (3.0575ms)
+✔ SPI clock and PWM frequency checks require documented limits and match boundary rates (1.5811ms)
+✔ declared wired UART and SPI roles catch TX contention and missing or crossed chip-select (1.5717ms)
+✔ wired pin assignments check unsupported functions, simultaneous mux use and boot sensitivity (1.3784ms)
+✔ unpowered receiver uses only the documented power-off limit on its wired net (2.6456ms)
+✔ wired ADC and logic limits distinguish equality, incompatible levels and unknown states (2.2932ms)
+✔ missing-component BOM includes confirmed pack-specific protection gaps only (1.0854ms)
+✔ document stress binding requires exact part identity, explicit units and consistent page evidence (0.8724ms)
+✔ Studio physical wire chains propagate operating evidence and quarantine conflicting potentials (2.7253ms)
+✔ fuse checks continuous load, opening voltage and interrupt capacity independently (0.8107ms)
+✔ fuse interrupt check uses the conservative documented fault-loop bound (1.2305ms)
+✔ fuse clearing time requires a matching fault point and documented downstream withstand (1.1675ms)
+✔ Studio fuse checks distinguish a physical bypass, parallel paths and an unmapped terminal (2.6665ms)
+✔ MOSFET SOA comparison requires matching voltage, pulse duration and conditions (0.9574ms)
+✔ motor compares startup and stall against the wired driver and its pulse duration (3.7195ms)
+✔ charging compares verified pack and connected charger fields and retains conflicts (1.6553ms)
+✔ charging checks lower regulation bound and only lists confirmed missing balancing (2.6725ms)
+✔ balancing audit detects swapped ordered taps, bridged cell taps and incomplete wiring (3.0318ms)
+✔ correctly wired balancing compares individual cell voltages, threshold and current evidence (2.6452ms)
+✔ resistor stress uses minimum resistance, accepts equality and retains unknown conflicts (0.8168ms)
+✔ capacitor and diode check voltage across their own physical terminals (0.9893ms)
+✔ capacitor excursion catches a peak above rating or reverse bias despite an in-range DC point (1.0334ms)
+✔ decoupling capacitor sizing uses explicit transient evidence (0.9453ms)
+✔ MOSFET conduction and thermal checks require matching documented conditions (0.9725ms)
+✔ removing one short preserves an independent driven-output finding and wire (1.0274ms)
+✔ calculates safe nominal divider values (3.5907ms)
+✔ calculates an evidence-backed pull-up or pull-down resistance interval (0.7521ms)
+✔ rejects incomplete topology (0.5685ms)
+✔ approved correction connects the target to the midpoint and preserves an unrelated wire (9.8898ms)
+✔ qualifies tolerances, logic thresholds, loading, drive, timing and sequencing (0.8136ms)
+✔ real Studio wires preserve an unrelated fault across correction and project reload (79.995ms)
+✔ the localhost server serves every startup script and keeps the static allowlist closed (121.7763ms)
+ℹ tests 41
+ℹ suites 0
+ℹ pass 41
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 571.4245

@@ -51,5 +51,11 @@ test('horizontal headers preserve pin order and use aligned label lanes', () => 
   const pads=['VIN','GND','SCL','SDA'].map((label,i)=>({id:String(i),label,x:15+i*25,y:8}))
   const labels=pads.map(p=>plan({w:110,h:140,pads},1).get(p.id))
   assert.ok(labels.every(l=>l.anchor==='middle'&&l.y<0))
-  assert.deepEqual(labels.map(l=>l.x),pads.map(p=>p.x))
+  assert.ok(labels.every((l,i)=>i===0||l.x>labels[i-1].x),'labels preserve physical pin order')
+  for(let i=1;i<labels.length;i++){
+    const a=labels[i-1],b=labels[i]
+    const widthA=pads[i-1].label.length*a.fontSize*.72,widthB=pads[i].label.length*b.fontSize*.72
+    assert.ok(b.x-a.x>=(widthA+widthB)/2,'labels must not overlap')
+  }
+  assert.ok(labels.some((l,i)=>l.x!==pads[i].x),'crowded labels should spread while leaders retain physical endpoints')
 })

@@ -200,6 +200,7 @@ async function main() {
     await page.locator('#scanProject').click()
     await page.getByRole('button', { name: 'Close', exact: true }).click()
     await page.locator('#workspaceSurface').evaluate(el=>el.scrollTop=0)
+    assert.equal(await page.locator('#reviewCircuitGraphic .contact-hit,#reviewCircuitGraphic .wire-hit').count(),0,'Read-only preview must not show canvas hit targets')
     await capture('07-circuitguard-findings')
     const group = page.locator('#findings details').first()
     await group.waitFor()

@@ -504,3 +504,7 @@ The live Studio and CircuitGuard now support source-bound A4988 logic and motor 
 ## Shared artwork and wire reveal follow-up
 
 [Shared source illustrations](../competition/verification/visual-usability/shared-illustrations/README.md) recover 195 provisional drawings with source-bound terminals. [Wire reveal](../competition/verification/visual-usability/wire-animation/README.md) adds a routed draw-along animation verified with mouse input. Broad manufacturer verification remains open.
+
+## Current Studio verification
+
+[The current report](../competition/verification/visual-usability/current-goal/README.md) records fresh browser journeys, selected pin-label and preview fixes, the full registry wiring audit, supported simulations and remaining manufacturer-verification limits. The broad goal remains active.

@@ -1,0 +1,13 @@
+{
+  "transport": "real loopback HTTP and mouse wiring",
+  "sensor": "hc-sr0489a24442a28f4051a3a8757dd4825d87",
+  "controller": "arduino_Uno_Rev3(fix)",
+  "wires": 4,
+  "echoUs": 5800,
+  "saved": {
+    "distanceCm": 100,
+    "triggerUs": 10
+  },
+  "errors": [],
+  "limitation": "Ideal single-pulse calculation with assumed power; no MCU execution or electrical safety validation."
+}

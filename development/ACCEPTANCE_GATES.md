@@ -71,3 +71,7 @@ The product requirement registry remains the source for approved requirements; `
 | APP-SOURCE-SIGNAL-SIM | Source-backed partial board passives and ideal pulse echo | `simulation.js`, `pulse-echo.js`; focused and browser tests | Verified for documented partial models; active circuitry remains unmodeled |
 | APP-FRITZING-CROSS-FOLDER | Resolve unambiguous cross-folder source artwork and exact pin identity | `node --test tools/fritzing-source-path.test.cjs pin-agreement.test.js`; browser pin agreement | Verified: 5,579 source agreements; 525 unmatched |
 | APP-BOARD-GEOMETRY-SIM | Exact geometry-bound partial board simulations | `node --test board-passives.test.js`; browser board passives | Verified: four boards, active circuitry unmodeled |
+
+| APP-STUDIO-SELECTED-LABELS | Selected module pin labels and physical leaders | canvas.js, art.js | node tools/browser-goal-modules.cjs | Five source-bound modules, mouse wiring and reload | Verified | Browser passed | Dense overview remains limited |
+| APP-REVIEW-CLEAN-PREVIEW | Read-only preview omits hit targets | studio.js clonePhysicalCircuit | node tools/browser-final-visual.cjs | Screenshot and DOM assertion | Verified | Browser passed | Hardware accuracy separate |
+| APP-CURRENT-VISUAL-RECONCILIATION | Reconcile registry and triage counts | tools/summarize-current-visual-goal.cjs | node tools/summarize-current-visual-goal.cjs | All per-record totals match | Verified | 11656 records reconciled | Source review is scoped |

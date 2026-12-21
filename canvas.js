@@ -255,10 +255,10 @@ function labelPlan(p,zoomScale){
  // prevents crossing leaders when several pins share the same edge.
  for(const side of ['top','bottom']){
   const edge=p.pads.filter(a=>side==='top'?a.y<=p.h*.18:a.y>=p.h*.82)
-  if(edge.length>=3&&Math.max(...edge.map(a=>a.x))-Math.min(...edge.map(a=>a.x))>=p.w*.35)
+  if(edge.length>=2&&Math.max(...edge.map(a=>a.x))-Math.min(...edge.map(a=>a.x))>=p.w*.08)
    for(const pin of edge)sides.set(pin.id,side)
  }
- const result=new Map(),scale=Math.max(.01,zoomScale),fontSize=Math.max(3,Math.min(1300,13/scale)),step=fontSize*1.45,gap=8/scale
+ const result=new Map(),scale=Math.max(.01,zoomScale),fontSize=Math.max(3,Math.min(1300,13/scale)),step=fontSize*1.65,gap=16/scale+5
  // Lay out every terminal name on two rails. Leader lines retain the
  // documented attachment coordinates even for tightly spaced headers.
  for(const side of ['left','right']){
@@ -285,16 +285,18 @@ function labelPlan(p,zoomScale){
  }
  for(const side of ['top','bottom']){
   const pins=p.pads.filter(a=>sides.get(a.id)===side).sort((a,b)=>a.x-b.x)
-  const lanes=[]
-  for(const pin of pins){
-   const text=displayName(pin)
-   const width=String(text||pin.label||pin.id).length*fontSize*.72
-   const left=pin.x-width/2,right=pin.x+width/2
-   let lane=lanes.findIndex(end=>end+gap<=left)
-   if(lane<0){lane=lanes.length;lanes.push(-Infinity)}
-   lanes[lane]=right
-   result.set(pin.id,{visible:true,x:pin.x,y:side==='top'?-gap-lane*step:p.h+gap+fontSize*.75+lane*step,
-    anchor:'middle',fontSize,leader:true,text})
+  // Spread short, crowded headers into a readable rail. Leaders still end at
+  // the original physical coordinates, in the same order as the pins.
+  const perLane=8
+  for(let start=0;start<pins.length;start+=perLane){
+   const group=pins.slice(start,start+perLane)
+   const widths=group.map(pin=>String(displayName(pin)||pin.label||pin.id).length*fontSize*.72)
+   const xs=group.map(pin=>pin.x)
+   for(let i=1;i<xs.length;i++)xs[i]=Math.max(xs[i],xs[i-1]+(widths[i-1]+widths[i])/2+gap)
+   const shift=(xs[0]+xs.at(-1)-group[0].x-group.at(-1).x)/2,lane=start/perLane
+   group.forEach((pin,i)=>result.set(pin.id,{visible:true,x:xs[i]-shift,
+    y:side==='top'?-gap-lane*step:p.h+gap+fontSize*.75+lane*step,
+    anchor:'middle',fontSize,leader:true,text:displayName(pin)}))
   }
  }
  return result
@@ -342,6 +344,9 @@ function canvasLabelPlans(all,scale,showLegacy,highlighted=new Set()){
    // Only connected or selected terminals need leaders at overview scale.
    const inline=dense&&!highlighted.has(o.i+':'+pin.id)&&!autoFrame&&separated(pin)
    const focused=o.i===idx||selectedParts.has(o.i)
+   // A single selected component has no neighbours to obscure. Keep its
+   // planned rails intact so every documented pin can be read at once.
+   if(focused&&parts.length===1&&!dense){label.angle=o.angle||0;continue}
    if((!detail&&!focused)||(dense&&!inline&&!highlighted.has(o.i+':'+pin.id))){label.visible=false;continue}
    if(inline){label.x=pin.x+8/scale;label.y=pin.y+label.fontSize*.3;label.anchor='start';label.leader=false}
    const width=text.length*label.fontSize*.68
@@ -537,7 +542,7 @@ function renderCanvas(){
   const revealAttrs=revealing?' style="--draw-length:'+Math.max(.01,drawLength)+'px;--draw-width:'+(1.7/zoomScale)+'px;--draw-delay:-'+Math.max(0,elapsed)/1000+'s"':''
   const flowStyle='--flow-color:'+HardwareArt.esc(color)+(revealing?';--reveal-remaining:'+Math.max(0,wireRevealDuration-elapsed)/1000+'s':'')
   if(route.points)wirePaths.set(Parts.edgeKey([a,z]),route.points)
-  wires+='<g data-route="'+(route.resolved?'resolved':'unresolved')+'" data-wire="'+i+'" data-revealing="'+revealing+'" tabindex="0" role="button" aria-label="Wire '+HardwareArt.esc(h.id+' '+h.label+' to '+t.label)+'. Shift-click to highlight this net."><title>'+HardwareArt.esc(h.id+' '+h.label+' → '+t.label)+' · Click to disconnect · Shift-click to highlight net</title><path class="wire-hit" d="'+path+'" stroke="transparent" stroke-width="16" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path class="wire-visible'+revealClass+(highlighted.has(i)?' wire-selected':'')+'"'+revealAttrs+' d="'+path+'" stroke="'+color+'" stroke-dasharray="'+(route.resolved?'none':'5 5')+'" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'+(route.resolved?'<path class="wire-flow'+(revealing?' wire-flow-wait':'')+'" style="'+flowStyle+'" d="'+path+'" fill="none" stroke-linecap="round" stroke-linejoin="round"/>':'')+'</g>'
+  wires+='<g data-route="'+(route.resolved?'resolved':'unresolved')+'" data-wire="'+i+'" data-selected="'+highlighted.has(i)+'" data-revealing="'+revealing+'" tabindex="0" role="button" aria-label="Wire '+HardwareArt.esc(h.id+' '+h.label+' to '+t.label)+'. Shift-click to highlight this net."><title>'+HardwareArt.esc(h.id+' '+h.label+' → '+t.label)+' · Click to disconnect · Shift-click to highlight net</title><path class="wire-hit" d="'+path+'" stroke="transparent" stroke-width="16" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path class="wire-visible'+revealClass+(highlighted.has(i)?' wire-selected':'')+'"'+revealAttrs+' d="'+path+'" stroke="'+color+'" stroke-dasharray="'+(route.resolved?'none':'5 5')+'" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'+(route.resolved?'<path class="wire-flow'+(revealing?' wire-flow-wait':'')+'" style="'+flowStyle+'" d="'+path+'" fill="none" stroke-linecap="round" stroke-linejoin="round"/>':'')+'</g>'
  })
  const crossings=detectRoutedCrossings(d.wires||[],wirePaths),crossingMarkup=crossings.map(crossing=>{
   const connected=crossingIsConnected(crossing),id=HardwareArt.esc(crossing.a+'~'+crossing.b)

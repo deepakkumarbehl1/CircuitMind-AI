@@ -1304,6 +1304,9 @@ function clonePhysicalCircuit(host){
  const source=$('map')?.querySelector('svg'),partCount=$('map')?.querySelectorAll('[data-part]')?.length||0
  if(!host||!source||partCount===0){host?.replaceChildren();return 0}
  const copy=source.cloneNode(true)
+ // The miniature is read-only. Canvas hit areas depend on #map styles
+ // and would otherwise render as large black circles outside the editor.
+ copy.querySelectorAll('.contact-hit,.wire-hit,.terminal-label,.terminal-leader,.wire-preview,.wire-crosshair,.selection-box').forEach(node=>node.remove())
  copy.removeAttribute('id')
  copy.setAttribute('aria-hidden','true')
  copy.style.pointerEvents='none'

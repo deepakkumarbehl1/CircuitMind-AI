@@ -1,0 +1,119 @@
+{
+  "scope": "Production SVG placement, screen hit testing and shared canvas connection/render logic; image requests disabled. Coincident and locked pins recorded separately. Actual mouse journeys are separate.",
+  "total": 11656,
+  "audited": 11656,
+  "elapsedMs": 575599,
+  "totals": {
+    "sensors": {
+      "records": 362,
+      "passed": 362,
+      "failed": 0,
+      "unverified": 0,
+      "terminals": 3757,
+      "connected": 3757,
+      "locked": 179,
+      "duplicateVariantRecords": 0
+    },
+    "other components": {
+      "records": 4487,
+      "passed": 4446,
+      "failed": 0,
+      "unverified": 41,
+      "terminals": 61129,
+      "connected": 60916,
+      "locked": 1251,
+      "duplicateVariantRecords": 0
+    },
+    "other modules": {
+      "records": 613,
+      "passed": 611,
+      "failed": 0,
+      "unverified": 2,
+      "terminals": 21287,
+      "connected": 21279,
+      "locked": 12,
+      "duplicateVariantRecords": 0
+    },
+    "LEDs": {
+      "records": 140,
+      "passed": 140,
+      "failed": 0,
+      "unverified": 0,
+      "terminals": 1182,
+      "connected": 1182,
+      "locked": 0,
+      "duplicateVariantRecords": 0
+    },
+    "displays and matrices": {
+      "records": 214,
+      "passed": 214,
+      "failed": 0,
+      "unverified": 0,
+      "terminals": 3560,
+      "connected": 3560,
+      "locked": 1,
+      "duplicateVariantRecords": 0
+    },
+    "resistors": {
+      "records": 33,
+      "passed": 33,
+      "failed": 0,
+      "unverified": 0,
+      "terminals": 145,
+      "connected": 145,
+      "locked": 0,
+      "duplicateVariantRecords": 0
+    },
+    "controllers": {
+      "records": 118,
+      "passed": 118,
+      "failed": 0,
+      "unverified": 0,
+      "terminals": 4332,
+      "connected": 4332,
+      "locked": 9,
+      "duplicateVariantRecords": 0
+    },
+    "diodes": {
+      "records": 28,
+      "passed": 28,
+      "failed": 0,
+      "unverified": 0,
+      "terminals": 78,
+      "connected": 78,
+      "locked": 0,
+      "duplicateVariantRecords": 0
+    },
+    "transistors": {
+      "records": 42,
+      "passed": 42,
+      "failed": 0,
+      "unverified": 0,
+      "terminals": 220,
+      "connected": 220,
+      "locked": 0,
+      "duplicateVariantRecords": 0
+    },
+    "footprint templates": {
+      "records": 5552,
+      "passed": 0,
+      "failed": 0,
+      "unverified": 5552,
+      "terminals": 0,
+      "connected": 0,
+      "locked": 0,
+      "duplicateVariantRecords": 0
+    },
+    "capacitors": {
+      "records": 67,
+      "passed": 67,
+      "failed": 0,
+      "unverified": 0,
+      "terminals": 167,
+      "connected": 167,
+      "locked": 0,
+      "duplicateVariantRecords": 0
+    }
+  },
+  "errors": []
+}

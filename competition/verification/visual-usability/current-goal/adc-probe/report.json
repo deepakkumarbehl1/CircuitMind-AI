@@ -1,0 +1,9 @@
+{
+  "transport": "production loopback HTTP",
+  "wiredConnections": 8,
+  "result": "0x6720 · 26400 counts\n\nAIN0 = 1.6500 V · quantized 1.6500 V · I²C 0x48. Ideal high-impedance, single-shot conversion. Unmodeled loads, noise, input settling, I²C timing and comparator behavior are excluded.\n\nTI ADS1115 datasheet",
+  "changedGainSaturation": true,
+  "persistenceVerified": true,
+  "fixture": "Virtual supply, two physical library resistors with user-declared ideal values, and C3 board",
+  "errors": []
+}

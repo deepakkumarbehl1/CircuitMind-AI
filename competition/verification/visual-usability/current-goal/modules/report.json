@@ -1,0 +1,126 @@
+{
+  "results": [
+    {
+      "query": "XL6009",
+      "id": "reference:xl6009-flying-fish",
+      "name": "XL6009 Flying Fish boost module",
+      "variant": "Flying Fish XL6009E1 illustrated variant",
+      "artwork": "illustrated-provisional",
+      "terminalCount": 4,
+      "renderedLabels": [
+        "IN+",
+        "IN-",
+        "OUT+",
+        "OUT-"
+      ],
+      "physicalCoordinatesMatch": true,
+      "mouseWireAndReload": true
+    },
+    {
+      "query": "OLED",
+      "id": "physical:adafruit_60542663bce:v7ea843a8994bbad4",
+      "name": "OLED Monochrome 128x32 I2C",
+      "variant": "adafruit_60542663bce230ec7006806d5c50bc86_1",
+      "artwork": "source-backed-physical-artwork",
+      "terminalCount": 6,
+      "renderedLabels": [
+        "VIN",
+        "3.3V",
+        "RESET",
+        "SDA",
+        "SCL",
+        "GND"
+      ],
+      "physicalCoordinatesMatch": true,
+      "mouseWireAndReload": true
+    },
+    {
+      "query": "LED matrix",
+      "id": "physical:73187e572e0b6021f47a",
+      "name": "LED Matrix - Serial Interface - Red/Green/Blue",
+      "variant": "RGB_matrix_v25",
+      "artwork": "source-backed-physical-artwork",
+      "terminalCount": 12,
+      "renderedLabels": [
+        "VCC",
+        "VCC",
+        "SCK",
+        "CS",
+        "MISO",
+        "GND",
+        "GND",
+        "MOSI",
+        "CS",
+        "SCK",
+        "VCC",
+        "VCC"
+      ],
+      "physicalCoordinatesMatch": true,
+      "mouseWireAndReload": true
+    },
+    {
+      "query": "ESP32",
+      "id": "physical:adafruit_b2adbcfe96d",
+      "name": "Adafruit ESP32-S3 Reverse TFT Feather",
+      "variant": "adafruit_b2adbcfe96d0f97ca6979475a8838735_1",
+      "artwork": "source-backed-physical-artwork",
+      "terminalCount": 34,
+      "renderedLabels": [
+        "3.3V",
+        "3.3V",
+        "VBAT",
+        "VBAT",
+        "VBUS",
+        "VSENSOR",
+        "TXD0",
+        "TX",
+        "RX",
+        "MISO",
+        "MOSI",
+        "SCK",
+        "A5",
+        "A4",
+        "A3",
+        "A2",
+        "A1",
+        "A0",
+        "RESET",
+        "SDA",
+        "SDA",
+        "SCL",
+        "SCL",
+        "D5",
+        "D6",
+        "D9",
+        "D10",
+        "D11",
+        "D12",
+        "D13",
+        "EN",
+        "GND",
+        "GND",
+        "GND"
+      ],
+      "physicalCoordinatesMatch": true,
+      "mouseWireAndReload": true
+    },
+    {
+      "query": "HC-SR04",
+      "id": "physical:d8f1f3a1ef3d990af2c8",
+      "name": "HC-SR04 Ultrasonic Distance Sensor",
+      "variant": "hc-sr0489a24442a28f4051a3a8757dd4825d87",
+      "artwork": "source-backed-physical-artwork",
+      "terminalCount": 4,
+      "renderedLabels": [
+        "VCC",
+        "TRIG",
+        "ECHO",
+        "GND"
+      ],
+      "physicalCoordinatesMatch": true,
+      "mouseWireAndReload": true
+    }
+  ],
+  "errors": [],
+  "scope": "Source coordinates and actual mouse wiring; not independent manufacturer certification"
+}
