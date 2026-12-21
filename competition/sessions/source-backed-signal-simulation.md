@@ -38,3 +38,7 @@ physical hardware safety or 10,000 manufacturer-verified modules.
 ## Wiring validation follow-up
 
 Pulse tests reject dangling and reserved wire endpoints and invalid sensor indices. Focused browser verification passed; the full suite passed 417 tests.
+
+## I²C address probe
+
+Simulation Lab now compares documented default addresses for supported devices sharing actual SDA and SCL nets. The probe requires an explicit powered/default-strap assumption and reports conflicts. It does not simulate electrical signaling or controller firmware. Two physically wired ADS1115 boards produced a 0x48 conflict in the browser test. Run `node tools/browser-i2c-probe.cjs`. Full regression passed 420 tests.
