@@ -23,6 +23,14 @@ and reduced-motion preferences disable it. The highlight indicates connection
 flow visually and does not measure electrical current. Run
 `node tools/browser-resistor-wiring.cjs` to repeat the pointer and motion checks.
 
+The [passive and transistor pointer run](../passive-transistor-pointer.json)
+also placed and wired all 33 resistor, 67 capacitor and 42 transistor records
+selected by the registry category heuristics. All 503 unlocked terminals
+connected through actual mouse clicks. This checks interaction with the
+documented canvas coordinates, including multiple terminals on a component.
+It does not certify that each source coordinate matches a manufactured part.
+Run `node tools/browser-passive-transistor-pointer.cjs` to repeat it.
+
 ## Static review
 
 [Individual classifications](../../../../STATIC_FINDINGS_TRIAGE.json) cover
