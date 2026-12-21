@@ -55,7 +55,7 @@ All 109 coincident terminal groups across 43 definitions passed real mouse
 selection and wiring checks. The separate passive test passed 84 records.
 [Simulation results](../latest-simulation/) cover partial source-derived board
 passives and an ideal HC-SR04 pulse. Active circuitry and complete module
-simulation remain unverified. [Artwork browser evidence](../artwork/) covers
+simulation remain unverified. [Fresh artwork browser evidence](artwork/) covers
 XL6009, OLED, LED matrix, ESP32 and HC-SR04. The source and browser checks
 cannot establish every physical pin position or electrical rating.
 
