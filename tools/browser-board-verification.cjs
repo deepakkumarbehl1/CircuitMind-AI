@@ -28,13 +28,26 @@ async function main(){
     const info=await page.evaluate(b=>{
      const lib=window.CircuitMindPhysicalLibrary,p=lib.profiles.find(p=>p.variant===b.variant&&p.boardPinEvidence)
      const anchor=lib.search('Resistor').find(p=>p.pads.length===2&&p.pads.every(a=>!a.locked))
-     return {id:p.id,name:p.name,anchor:{id:anchor.id,name:anchor.name,pin:anchor.pads[0].id},pins:p.pads}
+     return {id:p.id,name:p.name,assetStatus:p.assetStatus,layout:!!p.boardLayoutEvidence,anchor:{id:anchor.id,name:anchor.name,pin:anchor.pads[0].id},pins:p.pads}
     },board)
+    const complete=board.pins.every(p=>p.status==='board-position-matched')
+    assert.equal(info.layout,complete,'Only fully position-matched boards may use the PCB layout')
     await place(info.anchor.name,info.anchor.id);await place(info.name,info.id)
     await page.locator('#fit').click()
+    await page.waitForFunction(()=>[...document.querySelectorAll('#map image[data-artwork-image]')].every(i=>i.dataset.artworkLoaded==='true'))
+    const canvasScreenshot=board.name.replace(/[^a-z0-9]+/gi,'-')+'-canvas.png'
+    await page.screenshot({path:out+'/'+canvasScreenshot})
     const details=page.getByText('Pin names and mapping',{exact:true})
     await details.click();await page.locator('#studioFullPinMap').click()
     const dialog=page.locator('dialog.physical-pin-map');await dialog.waitFor()
+    if(complete){
+     await dialog.getByRole('button',{name:'View manufacturer PCB layout'}).click()
+     await dialog.getByRole('button',{name:'View assembled module'}).waitFor()
+     await page.waitForFunction(()=>[...document.querySelectorAll('dialog.physical-pin-map image[data-artwork-image]')].every(i=>i.dataset.artworkLoaded==='true'))
+     await page.screenshot({path:out+'/'+board.name.replace(/[^a-z0-9]+/gi,'-')+'-pcb-layout.png'})
+     await dialog.getByRole('button',{name:'View assembled module'}).click()
+     await dialog.getByRole('button',{name:'View manufacturer PCB layout'}).waitFor()
+    }
     assert.equal(await dialog.locator('.pin-map-entry').count(),info.pins.length)
     assert.equal(await dialog.locator('a').getAttribute('href'),board.source)
     const labels=await dialog.locator('.pin-map-entry').evaluateAll(nodes=>nodes.map(n=>({id:n.dataset.pinId,label:n.querySelector('text').textContent,detail:n.querySelector('title').textContent})))
@@ -61,7 +74,7 @@ async function main(){
      connected.push(pin.boardPad)
     }
     assert.deepEqual(errors,[])
-    results.push({variant:board.variant,headerPositions:board.pins.filter(p=>p.status==='board-position-matched').length,portNets:board.pins.filter(p=>p.status.includes('unverified')).length,connected,screenshot})
+    results.push({variant:board.variant,artwork:info.assetStatus,sourcePcbLayout:info.layout,headerPositions:board.pins.filter(p=>p.status==='board-position-matched').length,portNets:board.pins.filter(p=>p.status.includes('unverified')).length,connected,screenshot,canvasScreenshot})
    }finally{await page.close()}
   }
   fs.writeFileSync(out+'/report.json',JSON.stringify({transport:'real loopback HTTP and mouse',results},null,2)+'\n')

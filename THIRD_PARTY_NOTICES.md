@@ -38,3 +38,14 @@ The ESP32-P4-Function-EV-Board v1.5.2 J1 labels were checked against the [Espres
 - [Digi-Key KiCad Library](https://github.com/Digi-Key/digikey-kicad-library) and [Digi-Key Partner KiCad Library](https://github.com/Digi-Key/digikey-partner-kicad-library) are CC BY-SA 4.0 with the KiCad exception. Original notices and attribution are retained in `third_party/digikey-kicad/` and `third_party/digikey-partner-kicad/`. Generated physical projections retain source pin numbers and functions. Archive hashes and rejected mappings are recorded in `competition/REQUESTED_LIBRARY_INTEGRATION.md`.
 
 - [Adafruit Fritzing Library](https://github.com/adafruit/Fritzing-Library/tree/177b43989c4e827ac2f1cb4581ed4ea3efc07ac6) is distributed under CC BY-SA 3.0. The original license is in `third_party/adafruit-fritzing/LICENSE`. Individual creator names are retained in the component records. SVGs are sanitized and normalized, and terminal coordinates are extracted from the source drawings. These adaptations retain CC BY-SA 3.0 terms. The drawings do not independently establish manufacturer pinout accuracy.
+# Manufacturer PCB layout views
+
+The generated `assets/components/pcb-*.svg` views are adaptations of the
+Adafruit BME280, VL53L0X and ADS1115 Eagle board layouts. The original files,
+revision identifiers, attribution and license texts are retained in
+`competition/verification/visual-usability/board-sources/`. The per-board
+map files identify the original source and license. The BME280 and VL53L0X
+views are distributed under CC BY-SA 3.0. The ADS1115 source states that it is
+in the public domain and supplies a disclaimer. The generated views omit some
+layers and replace source pin captions with interactive terminal labels.
+They are layout views, not photographs or fabrication files.

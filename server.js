@@ -39,6 +39,10 @@ files.set('/enrichment.js','enrichment.js')
 files.set('/enrichment-dashboard.js','enrichment-dashboard.js')
 files.set('/catalog.js','catalog.js')
 files.set('/board-pin-evidence.js','board-pin-evidence.js')
+files.set('/board-layouts.js','board-layouts.js')
+for(const layout of require('./board-layouts.js')){
+ if(/^assets\/components\/pcb-[a-z0-9_]+\.svg$/.test(layout.asset))files.set('/'+layout.asset,layout.asset)
+}
 files.set('/source-pin-repairs.js','source-pin-repairs.js')
 files.set('/workspace-polish.css','workspace-polish.css')
 files.set('/workspace-polish.js','workspace-polish.js')

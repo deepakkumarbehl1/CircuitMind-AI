@@ -41,8 +41,13 @@
   }
   return {width,height,left,top,scale,entries}
  }
- function open(part,{art,locate}){
-  const ns='http://www.w3.org/2000/svg',plan=layout(part)
+ function open(part,{art,locate,layoutView=false}){
+  const pcb=part.boardLayoutEvidence
+  const displayPart=layoutView&&pcb?{
+   ...part,w:pcb.width*10,h:pcb.height*10,asset:pcb.asset,assetStatus:'source-pcb-layout',
+   pads:part.pads.map(pin=>{const pos=pcb.pins.find(p=>p.id===pin.id);return {...pin,x:pos.x*pcb.width*10,y:pos.y*pcb.height*10}})
+  }:part
+  const ns='http://www.w3.org/2000/svg',plan=layout(displayPart)
   const el=(tag,attrs={})=>{const n=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(attrs))n.setAttribute(k,String(v));return n}
   const dialog=document.createElement('dialog');dialog.className='physical-pin-map'
   const header=document.createElement('header'),title=document.createElement('h2'),close=document.createElement('button')
@@ -52,7 +57,7 @@
   const scroll=document.createElement('div');scroll.className='physical-pin-map-scroll'
   const svg=el('svg',{viewBox:'0 0 '+plan.width+' '+plan.height,width:plan.width,height:plan.height,'aria-label':'Physical terminal map'})
   const body=el('g',{transform:'translate('+plan.left+' '+plan.top+') scale('+plan.scale+')'})
-  body.innerHTML=art(part);svg.append(body)
+  body.innerHTML=art(displayPart);svg.append(body)
   for(const entry of plan.entries){
    const {x,y,label,side,labelX,labelY,pin,anchor}=entry
    const g=el('g',{tabindex:0,role:'button','aria-label':'Locate '+label+', source ID '+pin.id,'data-pin-id':pin.id,class:'pin-map-entry'})
@@ -71,6 +76,13 @@
    svg.append(g)
   }
   scroll.append(svg);dialog.append(header,help)
+  if(pcb){
+   const toggle=document.createElement('button');toggle.type='button'
+   toggle.textContent=layoutView?'View assembled module':'View manufacturer PCB layout'
+   toggle.onclick=()=>{dialog.close();open(part,{art,locate,layoutView:!layoutView})}
+   dialog.append(toggle)
+   if(layoutView){const note=document.createElement('p');note.textContent='Source-derived top PCB layout. Canvas artwork remains the assembled module view.';dialog.append(note)}
+  }
   if(part.boardPinEvidence?.source?.startsWith('https://')){
    const credit=document.createElement('p'),link=document.createElement('a')
    link.href=part.boardPinEvidence.source;link.target='_blank';link.rel='noopener noreferrer'

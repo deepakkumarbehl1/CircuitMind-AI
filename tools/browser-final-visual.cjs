@@ -162,7 +162,22 @@ async function main() {
     evidence.checks = { fit: true, fitLabelsInView:true, pinLocate:true, zoom: true, wiring: true, deletion: true, undo: true, redo: true }
     await page.locator('#nav [data-go="Code"]').click()
     await page.locator('#sketch').waitFor()
-    await capture('06-firmware-studio')
+    // The seven-part visual study includes a controller without a verified
+    // firmware target. Capture a separate supported board through the UI.
+    const firmwarePage=await browser.newPage({viewport:{width:1366,height:768},reducedMotion:'reduce'})
+    try{
+      await firmwarePage.goto('http://'+process.env.CIRCUITMIND_HOST+'/')
+      await firmwarePage.waitForFunction(()=>document.documentElement.dataset.startup==='ready')
+      await firmwarePage.locator('#nav [data-go="Architect"]').click()
+      if(!(await firmwarePage.locator('#filter').isVisible()))await firmwarePage.locator('#studioAdd').click()
+      await firmwarePage.locator('#filter').fill('ESP32-S3-DevKitC-1-N8')
+      await firmwarePage.locator('#parts .physical-card:visible').filter({hasText:'ESP32-S3-DevKitC-1-N8 v1.1'}).first().click()
+      await firmwarePage.locator('#nav [data-go="Code"]').click()
+      await firmwarePage.waitForFunction(()=>document.getElementById('sketch')?.value.includes('void setup'))
+      await firmwarePage.screenshot({path:path.join(out,'06-firmware-studio.png')})
+      evidence.screenshots.push('06-firmware-studio.png')
+      evidence.firmware={supportedController:'ESP32-S3-DevKitC-1-N8 v1.1',generated:true}
+    }finally{await firmwarePage.close()}
     await page.locator('#nav [data-go="Review"]').click()
     await page.locator('#scanProject').click()
     await page.getByRole('button', { name: 'Close', exact: true }).click()

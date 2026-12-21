@@ -255,3 +255,12 @@ The UI/audit descendant chain is now integrated with the unified Evidence Pack i
 | Corrected audit archive | external final package | `CircuitMind-component-library-audit-final-8bcdb49.zip`, SHA-256 `a314a077b4aa7b0881cb071488f0a6a549773555fb350a023e2463ec6ee7e623` |
 
 The final ZIP is intentionally external to Git because it contains 254 raster contact sheets. Its separate checksum and manifest are retained in Downloads. The evidence validator and release checklist continue to disclose unresolved licensing, direct-browser, hardware and competition-submission limitations.
+
+## Production visual follow-up
+
+The [production follow-up](verification/visual-usability/production-followup/README.md)
+records fresh browser screenshots, 52 source-matched header connections,
+three optional manufacturer PCB views, and remaining verification limits.
+The final local regression run passed 399 tests and the acceptance validator
+passed 38 gates with 41 focused checks. The mixed simulation remains partial.
+No remote publication was performed.
