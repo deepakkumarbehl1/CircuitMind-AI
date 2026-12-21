@@ -55,3 +55,7 @@ All 176 static findings have individual dispositions and all 33 HTML signals hav
 Run `node tools/browser-registry-wiring-audit.cjs` and `node tools/summarize-registry-wiring.cjs` for the full canvas geometry check. Image requests are disabled in that audit; real mouse and image loading are tested separately. Run `node tools/browser-passive-wiring.cjs`, `node tools/browser-source-label-repairs.cjs`, `node tools/browser-source-buses.cjs`, `node tools/browser-board-reference.cjs`, `node tools/browser-module-simulation.cjs`, `node tools/browser-final-visual.cjs` and `node tools/browser-artwork-final.cjs` for interaction and visual checks. Chrome and Playwright are required.
 
 Run `node --test` and `node tools/verify-acceptance-gates.cjs` for regression and acceptance checks. The source replay requires the hash-pinned archives listed in `tools/audit-source-artwork.cjs` and runs with `node tools/audit-source-artwork.cjs <archive-folder> <report-path>`. The archives are not required for normal website use.
+
+## Coincident terminal follow-up
+
+The [pointer report](coincident-wiring.json) verifies explicit inspector selection for all 45 coincident-terminal records: 221 independent connections and four reserved terminals disabled. Run `node tools/browser-coincident-wiring.cjs`. This verifies software connections, not hardware pinouts. Full regression passed 416 tests and 41 acceptance gates.

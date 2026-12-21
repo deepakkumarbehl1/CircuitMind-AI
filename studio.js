@@ -932,6 +932,7 @@ function edit(){
    }
    $('studioPinList').replaceChildren(...(physical?.pads||[]).map(pin=>{
     const item=document.createElement('li')
+    item.dataset.pinId=pin.id
     const label=document.createElement('span'),select=document.createElement('button'),locate=document.createElement('button'),componentIndex=idx
     const name=document.createElement('strong'),note=document.createElement('small')
     const formatted=globalThis.CircuitMindPinLabel?.format(pin.label)
@@ -939,6 +940,8 @@ function edit(){
     note.textContent='source ID '+pin.id+(pin.label?.includes('~{')?' · active low (source '+pin.label+')':'')+' · '+(pin.electricalType||'electrical role unverified')+(pin.positionEvidence?' · '+(pin.positionEvidence.status==='board-position-matched'?'Position matches manufacturer PCB':'Net matches PCB; position unverified')+' · '+pin.positionEvidence.boardPad:' · manufacturer position unverified')+(pin.positionEvidence?.seriesPath?' · via '+pin.positionEvidence.seriesPath.element+' to '+pin.positionEvidence.seriesPath.toNet:'')
     label.append(name,note)
     select.type='button';select.textContent='Wire from pin'
+    select.disabled=Boolean(pin.locked)
+    if(pin.locked){select.title='Reserved or unavailable terminal';note.textContent+=' · reserved / unavailable'}
     select.onclick=()=>window.CircuitMindSelectTerminal?.(componentIndex,pin.id)
     locate.type='button';locate.textContent='Locate'
     locate.setAttribute('aria-label','Locate '+(pin.label||'unknown pin')+', source ID '+pin.id)

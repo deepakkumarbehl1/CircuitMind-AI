@@ -440,7 +440,7 @@ function renderCanvas(){
    const id=key({i,pad:a.id})
    const point=world(o,p,a,o.angle)
    spots.set(id,point)
-   terminalHits.push({point,node:{i,pad:a.id}})
+   terminalHits.push({point,node:{i,pad:a.id},locked:Boolean(a.locked)})
    contacts+=HardwareArt.socket(p,a,'data-node="'+i+'" data-pad="'+j+'"',linked.has(id)||selectedPad&&key(selectedPad)===id,targetRadius(p,a),labels.get(a.id))
   })
   contacts+='</g>'
@@ -493,7 +493,8 @@ function padAtPoint(x,y){
  // Outside bodies, allow a larger screen-space target for small passives.
  const body=document.elementsFromPoint(x,y).some(el=>el.classList?.contains('part-hit'))
  let nearest=null,best=(body?7:18)**2
- for(const {point,node} of terminalHits){
+ for(const {point,node,locked} of terminalHits){
+  if(locked)continue
   const sx=matrix.a*point.x+matrix.c*point.y+matrix.e,sy=matrix.b*point.x+matrix.d*point.y+matrix.f
   const distance=(sx-x)**2+(sy-y)**2
   if(distance<=best){best=distance;nearest=node}
@@ -629,6 +630,9 @@ function duplicateSelection(){
 }
 function connectCanvasTerminals(first,last,remove=false){return Parts.connect(d,first,last,remove)}
 function wire(first,last){
+ if((first&&Parts.ref(d,first)?.pad?.locked)||(last&&Parts.ref(d,last)?.pad?.locked)){
+  selectedPad=null;renderCanvas();$('hint').textContent='This terminal is reserved or unavailable for wiring.';return
+ }
  if(!first||!last||first.i===last.i&&first.pad===last.pad){
   selectedPad=last||first;renderCanvas()
   $('hint').textContent=describe(selectedPad)+' — select another pad or press Escape.'
@@ -646,7 +650,8 @@ function wire(first,last){
 // coordinates. Coincident terminals remain distinct until explicitly wired.
 window.CircuitMindSelectTerminal=(i,pad)=>{
  const node={i,pad}
- if(!Parts.ref(d,node)?.pad)return false
+ const pin=Parts.ref(d,node)?.pad
+ if(!pin||pin.locked)return false
  if(selectedPad)wire(selectedPad,node)
  else wire(null,node)
  return true
