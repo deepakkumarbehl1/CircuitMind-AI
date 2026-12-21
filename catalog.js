@@ -136,7 +136,7 @@
  }
  // Attach evidence after artwork quarantine so ambiguous visuals cannot acquire ratings.
  for(const p of profiles){
-  const evidence=window.CircuitMindModuleEvidence?.evidenceFor(p)
+  const evidence=window.CircuitMindModuleEvidence?.evidenceFor(p)||window.CircuitMindDeviceEvidence?.evidenceFor(p)
   if(!evidence)continue
   p.libraryElectricalEvidence=evidence;p.electricalProfileKey=p.variant;p.documentedElectricalProfile=evidence
   const pullups=window.CircuitMindBoardPullups?.find(b=>b.variant===p.variant&&b.name===p.name&&

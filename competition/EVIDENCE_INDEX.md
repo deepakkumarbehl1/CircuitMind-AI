@@ -137,3 +137,5 @@ The previous assistant response and the current thread’s prior prompts are par
 [Pull-up compatibility](verification/visual-usability/pullup-input-compatibility/README.md) records the ESP32-S3 input guidance, physical wiring, rail correction and browser evidence.
 
 [Controller module rails](verification/visual-usability/controller-module-rails/README.md) records source-bound C3, C6 and S3 reference-board supply checks and browser evidence.
+
+[ATmega328P package pinouts](verification/visual-usability/atmega328p-pinout/README.md) records exact package matches, physical wiring and source-backed supply checks.

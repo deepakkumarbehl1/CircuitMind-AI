@@ -551,3 +551,7 @@ The [production verification](../competition/verification/visual-usability/final
 ## Controller module rail evidence
 
 [The controller rail follow-up](../competition/verification/visual-usability/controller-module-rails/README.md) adds five reference-board supply checks separately from the physical-library profile count. The per-record verification queue identifies missing manufacturer evidence for all 6,104 searchable records. Full manufacturer verification remains open.
+
+## ATmega328P package pinouts
+
+[The package follow-up](../competition/verification/visual-usability/atmega328p-pinout/README.md) matches four exact records to manufacturer pinouts and connects supply checks to CircuitGuard. The audit now reports 39 partial profiles, 6,065 unverified and zero fully verified. Land-pattern and complete operating-condition verification remain open.

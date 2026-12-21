@@ -1,0 +1,66 @@
+// Manufacturer pinout and limits for exact package projections. Never infer
+// device ratings from a package name or a similar symbol.
+(function(root){
+ const source='https://ww1.microchip.com/downloads/en/DeviceDoc/ATmega48A-PA-88A-PA-168A-PA-328-P-DS-DS40002061B.pdf'
+ const bindings={
+  'physical:8506ddf8c265148b3267':{variant:'sparkfun-kicad:ATmega328P-AU:SparkFun-Semiconductor-Standard:TQFP-32_7x7mm_P0.8mm',
+   asset:'/assets/parts/a3446bff39e98d89aeddadf7cfcf1c2983d605e42a391693e2fbd9f953266934.svg',signature:'10e5ae52acd94cda'},
+  'physical:00dfd09769e40a47ad8e':{variant:'digikey-kicad:Microchip Technology:ATMEGA328P-AU:digikey-footprints:TQFP-32_7x7mm',
+   asset:'/assets/parts/2d4a2ba2b01c72397c83a9ea07311cbacc078bed05392aa93def52af98dac56f.svg',signature:'3bb3c64d02d8ce5f'},
+  'physical:9f41d7fb6bcd6710b7c3':{name:'ATMEGA328P-AUR',variant:'digikey-kicad:Microchip Technology:ATMEGA328P-AUR:digikey-footprints:TQFP-32_7x7mm',
+   asset:'/assets/parts/2d4a2ba2b01c72397c83a9ea07311cbacc078bed05392aa93def52af98dac56f.svg',signature:'3bb3c64d02d8ce5f'},
+  'physical:d4830455fe537033ec91':{name:'ATMEGA328P-PU',package:'DIP',variant:'digikey-kicad:Microchip Technology:ATMEGA328P-PU:digikey-footprints:DIP-28_W7.62mm',
+   asset:'/assets/parts/ec5b662efd8a984d68d8be7d31a378d31837515ea159c30e0e234d0c7b91385b.svg',signature:'e65af7cc3eb41066'}
+ }
+ // TQFP top-view pin numbers, from Microchip DS40002061B, pinout figure.
+ const tqfp=['PD3','PD4','GND','VCC','GND','VCC','PB6','PB7','PD5','PD6','PD7','PB0','PB1','PB2','PB3','PB4',
+  'PB5','AVCC','ADC6','AREF','GND','ADC7','PC0','PC1','PC2','PC3','PC4','PC5','PC6','PD0','PD1','PD2']
+ const dip=['PC6','PD0','PD1','PD2','PD3','PD4','VCC','GND','PB6','PB7','PD5','PD6','PD7','PB0','PB1','PB2',
+  'PB3','PB4','PB5','AVCC','AREF','GND','PC0','PC1','PC2','PC3','PC4','PC5']
+ const alternate={1:'INT1 / OC2B',2:'XCK / T0',7:'XTAL1 / TOSC1',8:'XTAL2 / TOSC2',9:'OC0B / T1',
+  10:'OC0A / AIN0',11:'AIN1',12:'ICP1 / CLKO',13:'OC1A',14:'SS / OC1B',15:'MOSI / OC2A',16:'MISO',17:'SCK',
+  23:'ADC1',24:'ADC0',25:'ADC2',26:'ADC3',27:'ADC4 / SDA',28:'ADC5 / SCL',29:'RESET',30:'RXD',31:'TXD',32:'INT0'}
+ function evidenceFor(p){
+  const binding=bindings[p?.id]
+  const names=binding?.package==='DIP'?dip:tqfp
+  if(!binding||String(p.name).toUpperCase()!==(binding.name||'ATMEGA328P-AU')||p.variant!==binding.variant||
+   p.assetStatus!=='generated-package'||p.asset!==binding.asset||p.pads?.length!==names.length)return null
+  const signature=root.CircuitMindPinSignature||(typeof require==='function'?require('./pin-agreement-signature'):null)
+  if(!signature||signature(p.pads.map(q=>[q.id,q.label,q.x,q.y]))!==binding.signature)return null
+  const byNumber=new Map(p.pads.map(q=>[String(q.number),q]))
+  if(byNumber.size!==names.length||names.some((name,i)=>!String(byNumber.get(String(i+1))?.label||'').split(/[^A-Z0-9]+/i).includes(name)))return null
+  const ids=numbers=>numbers.map(n=>byNumber.get(String(n)).id)
+  const pinFunctions=Object.fromEntries(names.map((name,i)=>{
+   const functionName=alternate[tqfp.indexOf(name)+1]
+   return [byNumber.get(String(i+1)).id,name+(functionName?' · '+functionName:'')]
+  }))
+  const numbers=label=>names.flatMap((name,i)=>name===label?[i+1]:[])
+  const vcc=numbers('VCC'),grounds=numbers('GND'),avcc=numbers('AVCC')[0]
+  const adc=names.flatMap((name,i)=>/^(PC[0-5]|ADC[67])$/.test(name)?[i+1]:[])
+  const pinSource=source+'#page=12',powerSource=source+'#page=2',adcSource=source+'#page=246'
+  return {identity:p.name,variant:p.variant,source:pinSource,sources:[pinSource,powerSource,source+'#page=308',adcSource],status:'partial',conflicts:[],
+   fields:{packagePinout:{value:names.length+' of '+names.length+' '+(binding.package||'TQFP')+' pin numbers and names match the manufacturer pinout',source:pinSource},
+    pinFunctions:{value:pinFunctions,source:pinSource},
+    supplyGuidance:{value:'1.8–5.5 V, subject to clock frequency',source:powerSource,ratingType:'recommended-operating'},
+    speedGrades:{value:'Up to 4 MHz at 1.8 V; 10 MHz at 2.7 V; 20 MHz at 4.5 V',source:powerSource,condition:'Each voltage is the lower bound of its speed grade.'},
+    supplyAbsolute:{value:'6.0 V maximum',source:source+'#page=308',ratingType:'absolute-maximum',condition:'Stress limit only; recommended operation ends at 5.5 V.'},
+    ambientRange:{value:'−40 to 85 °C',source:source+'#page=635',ratingType:'recommended-operating'},
+    interfaces:{value:['USART','SPI','I²C-compatible TWI','ADC','PWM'],source:powerSource},
+    supportingCircuitry:{value:'Connect AVCC to VCC through a suitable filter when using the ADC; decouple AREF when appropriate.',source:adcSource,
+     condition:'External AREF voltage and internal reference selection must not be shorted together.'},
+    ioCurrentAbsolute:{value:'40 mA per I/O; 200 mA at VCC/GND pins',source:source+'#page=308',ratingType:'absolute-maximum',condition:'Stress limits only. Port-group and output voltage conditions also apply.'},
+    adcReference:{value:'ADC conversion range depends on the selected reference',source:adcSource}},
+   supplyRails:[{pinIds:ids(vcc),groundIds:ids(grounds),minimum:1.8,maximum:5.5,source:powerSource},
+    {pinIds:ids([avcc]),groundIds:ids(grounds),minimum:1.8,maximum:5.5,source:adcSource}],
+   requiredConnections:{pinIds:ids([...vcc,...grounds,avcc]),source:adcSource},
+   railRelations:[{leftIds:ids(vcc),rightIds:ids([avcc]),maximumDifferenceV:0.3,source:adcSource}],
+   adcInputs:{pinIds:ids(adc),supplyId:ids([avcc])[0],absoluteSupplyId:ids(vcc)[0],groundId:ids(grounds)[0],
+    operatingMinOffset:0,operatingMaxOffset:0,absoluteMinOffset:-0.5,absoluteMaxOffset:0.5,source:adcSource},
+   packagePinout:{scope:'manufacturer-package-pinout',source:pinSource,matchedPins:names.length,totalPins:names.length,signature:binding.signature},
+   unknownFields:['land-pattern manufacturing validation','complete thermal model','actual clock configuration','total application current'],
+   conditions:['Generated KiCad package projection. Verify land pattern and board wiring separately.']}
+ }
+ const api={evidenceFor}
+ if(typeof module!=='undefined')module.exports=api
+ else root.CircuitMindDeviceEvidence=api
+})(typeof window!=='undefined'?window:globalThis)

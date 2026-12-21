@@ -316,6 +316,27 @@ function inspectElectricalSafety(circuit={}){
   const evidence=l.electricalEvidence
   if(evidence?.conflicts?.length)continue
   const findNet=pin=>nets.find(n=>(n.terminals||[]).some(t=>t.component===l.id&&t.pin===pin))
+  const required=evidence?.requiredConnections
+  if(/^https:\/\//i.test(required?.source||'')&&Array.isArray(required.pinIds)){
+   const touched=nets.some(n=>(n.terminals||[]).some(t=>t.component===l.id))
+   const missing=required.pinIds.filter(pin=>!findNet(pin))
+   if(touched&&missing.length)add('CM-PIN-SUPPLY-001','Review','Documented supply or ground pins are not wired.',{
+    affected:[l.name||l.id],terminals:missing.map(pin=>({component:l.id,pin})),source:required.source,
+    correction:'Connect each required supply and ground pin according to the device datasheet.'})
+  }
+  for(const relation of evidence?.railRelations||[]){
+   if(!/^https:\/\//i.test(relation.source||'')||!Number.isFinite(relation.maximumDifferenceV)||relation.maximumDifferenceV<0)continue
+   const read=ids=>{
+    const group=[...new Set((ids||[]).map(findNet).filter(Boolean))],first=group[0]
+    return first&&group.every(n=>Number.isFinite(n.actualVoltage)&&n.reference&&n.reference===first.reference&&n.actualVoltage===first.actualVoltage)?first:null
+   }
+   const left=read(relation.leftIds),right=read(relation.rightIds)
+   if(!left||!right||left.reference!==right.reference)continue
+   if(Math.abs(left.actualVoltage-right.actualVoltage)>relation.maximumDifferenceV+1e-9)
+    add('CM-RAIL-DIFF-001','Review','Documented supply rails differ by more than '+relation.maximumDifferenceV+' V.',{
+     affected:[l.name||l.id],terminals:[...(left.terminals||[]),...(right.terminals||[])],source:relation.source,
+     correction:'Check the analog supply connection and filtering against the device datasheet.'})
+  }
   for(const pair of evidence?.separateRails||[]){
    if(!pair.source)continue
    const logic=(pair.logicIds||[]).map(findNet).filter(Boolean)
@@ -383,19 +404,19 @@ function inspectElectricalSafety(circuit={}){
   const offsets=[bounds.operatingMinOffset,bounds.operatingMaxOffset,bounds.absoluteMinOffset,bounds.absoluteMaxOffset]
   if(!offsets.every(Number.isFinite))continue
   const find=pin=>nets.find(n=>(n.terminals||[]).some(t=>t.component===l.id&&t.pin===pin))
-  const supply=find(bounds.supplyId),ground=find(bounds.groundId)
+  const supply=find(bounds.supplyId),ground=find(bounds.groundId),absoluteSupply=bounds.absoluteSupplyId?find(bounds.absoluteSupplyId):supply
   for(const pin of bounds.pinIds){
    const signal=find(pin)
    if(!signal)continue
    const extra={affected:[l.name||l.id],terminals:signal.terminals,source:bounds.source}
-   const values=[signal,supply,ground]
+   const values=[signal,supply,ground,absoluteSupply]
    if(!values.every(n=>n&&Number.isFinite(n.actualVoltage)&&typeof n.reference==='string'&&n.reference)||
       !values.every(n=>n.reference===signal.reference)||supply.actualVoltage<=ground.actualVoltage){
     add('CM-ADC-003','Unknown','ADC input limits require consistent operating voltages for the signal, supply and ground.',{...extra,verification:'unknown'})
     continue
    }
    const input=signal.actualVoltage-ground.actualVoltage,rail=supply.actualVoltage-ground.actualVoltage,epsilon=1e-9
-   const min=bounds.absoluteMinOffset,max=rail+bounds.absoluteMaxOffset
+   const min=bounds.absoluteMinOffset,max=absoluteSupply.actualVoltage-ground.actualVoltage+bounds.absoluteMaxOffset
    if(input<min-epsilon||input>max+epsilon)
     add('CM-ADC-004','Critical','ADC input exceeds the documented absolute voltage limits.',{
      ...extra,correction:'Limit the input voltage and current before powering the circuit.'})

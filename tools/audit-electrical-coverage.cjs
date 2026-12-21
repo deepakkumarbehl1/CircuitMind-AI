@@ -1,6 +1,7 @@
 // Report current runtime evidence without overwriting historical audit records.
 const fs=require('node:fs'),vm=require('node:vm'),path=require('node:path')
 const boardProofs=require('../board-pin-evidence')
+const pinSignature=require('../pin-agreement-signature')
 const root=path.resolve(__dirname,'..')
 function publicSource(value){
  try{return new URL(value).protocol==='https:'}catch{return false}
@@ -14,6 +15,12 @@ function summarize(profile,proofs=boardProofs){
  const proof=proofs.find(p=>p.variant===profile.variant&&p.name===profile.name)
  const pins=new Map((profile.pads||[]).map(p=>[p.id,p.label]))
  const matching=proof&&publicSource(proof.source)?proof.pins.filter(p=>pins.get(p.id)===p.label):[]
+ const packageProof=e.packagePinout
+ const packageMatched=profile.profileKind==='bare-ic'&&packageProof?.scope==='manufacturer-package-pinout'&&
+  publicSource(packageProof.source)&&packageProof.matchedPins===pins.size&&packageProof.totalPins===pins.size&&pins.size>0&&
+  pinSignature((profile.pads||[]).map(p=>[p.id,p.label,p.x,p.y]))===packageProof.signature
+ const pcbMatched=matching.length===pins.size&&new Set(matching.map(p=>p.id)).size===pins.size&&pins.size>0&&
+  matching.every(p=>p.status==='board-position-matched')
  const fields=Object.entries(e.fields||{}).filter(([,v])=>publicSource(v.source))
  // A partial profile, even with a PCB match, cannot certify the full device.
  const checks=e.verification?.checks||{}
@@ -22,11 +29,10 @@ function summarize(profile,proofs=boardProofs){
    const c=checks[key]
    return c&&publicSource(c.source)&&(c.result==='verified'||
     (!mandatory.has(key)&&c.result==='not-applicable'&&typeof c.reason==='string'&&c.reason.trim()))
-  })&&matching.length===pins.size&&new Set(matching.map(p=>p.id)).size===pins.size&&pins.size>0&&
-  matching.every(p=>p.status==='board-position-matched')
+  })&&(pcbMatched||packageMatched)
  return {id:profile.id,variant:profile.variant,name:profile.name,status:complete?'verified':'partial',
   source:e.source,fieldSources:Object.fromEntries(fields.map(([k,v])=>[k,v.source])),
-  terminalCount:pins.size,pcbPositionMatches:matching.filter(p=>p.status==='board-position-matched').length,
+  terminalCount:pins.size,packagePinoutMatches:packageMatched?pins.size:0,pcbPositionMatches:matching.filter(p=>p.status==='board-position-matched').length,
   completePcbPositionCoverage:pins.size>0&&matching.length===pins.size&&new Set(matching.map(p=>p.id)).size===pins.size&&matching.every(p=>p.status==='board-position-matched'),
   pcbLayoutView:profile.boardLayoutEvidence?(profile.boardLayoutEvidence.partial?'partial':'complete'):null,
   documentedOnboardPullups:e.onboardPullups?.connections?.length||0,
@@ -41,10 +47,11 @@ function verificationWorkItem(profile,summary=summarize(profile)){
  if(!e)blockers.push('no-source-backed-electrical-profile')
  else if(summary?.status!=='verified')blockers.push('electrical-review-incomplete')
  if(e?.conflicts?.length)blockers.push('conflicting-evidence')
- if(!proof)blockers.push(profile.profileKind==='footprint-template'?'no-component-identity':
+ if(!proof&&summary?.packagePinoutMatches>0&&summary.status!=='verified')blockers.push('package-land-pattern-review')
+ else if(!proof&&!summary?.packagePinoutMatches)blockers.push(profile.profileKind==='footprint-template'?'no-component-identity':
   ['bare-ic','discrete-component'].includes(profile.profileKind)?'no-exact-manufacturer-package-proof':
   ['complete-module','controller'].includes(profile.profileKind)?'no-exact-manufacturer-pcb-proof':'no-exact-manufacturer-physical-proof')
- else if(!summary?.completePcbPositionCoverage)blockers.push('pcb-terminal-coverage-incomplete')
+ else if(proof&&!summary?.completePcbPositionCoverage)blockers.push('pcb-terminal-coverage-incomplete')
  if(profile.sourceReview||profile.assetStatus==='ambiguous-source-artwork')blockers.push('artwork-identity-review')
  return {id:profile.id,variant:profile.variant,name:profile.name,
   status:summary?.status==='verified'?'verified':e?'partial':'unverified',
@@ -55,7 +62,7 @@ function run(){
  const c={window:{addEventListener(){}},document:{getElementById(){return null}}}
  vm.createContext(c)
  for(const f of ['pin-agreement-signature.js','coreLibrary.js','adafruitLibrary.js','kicadPackageLibrary.js',
-  'imported-library.js','electrical-profiles.js','module-electrical-evidence.js','board-pin-evidence.js','board-layouts.js','board-pullups.js',
+  'imported-library.js','electrical-profiles.js','module-electrical-evidence.js','device-electrical-evidence.js','board-pin-evidence.js','board-layouts.js','board-pullups.js',
   'source-pin-repairs.js','source-internal-buses.js','source-label-repairs.js','package-art-evidence.js',
   'package-art-manifest.js','shared-module-art-manifest.js','reference-modules.js','catalog.js'])
   vm.runInContext(fs.readFileSync(path.join(root,f),'utf8'),c,{filename:f})
@@ -76,6 +83,7 @@ function run(){
   fullyVerifiedProfiles:profiles.filter(p=>p.status==='verified').length,
   profilesWithPcbPositionEvidence:profiles.filter(p=>p.pcbPositionMatches>0).length,
   profilesWithCompletePcbPositionCoverage:profiles.filter(p=>p.completePcbPositionCoverage).length,
+  profilesWithManufacturerPackagePinout:profiles.filter(p=>p.packagePinoutMatches===p.terminalCount&&p.terminalCount>0).length,
   completePcbLayoutViews:profiles.filter(p=>p.pcbLayoutView==='complete').length,
   partialPcbLayoutViews:profiles.filter(p=>p.pcbLayoutView==='partial').length,
   profilesWithDocumentedOnboardPullups:profiles.filter(p=>p.documentedOnboardPullups>0).length,
