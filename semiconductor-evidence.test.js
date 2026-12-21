@@ -116,3 +116,22 @@ test('additional TI logic and amplifier packages retain exact pin functions and 
  const findings=inspectElectricalSafety(studioSafetyTopology({loads:[load,other]},wires,resolve)).findings
  assert.ok(findings.some(f=>f.rule==='CM-AMP-003'&&f.source.includes('lm324')))
 })
+test('TI example land patterns are compared without certifying alternate footprints',()=>{
+ const {verify,measure}=require('./tools/verify-package-land-patterns.cjs')
+ const {compareLandPattern}=require('./device-electrical-evidence')
+ const results=verify()
+ assert.equal(results.length,2)
+ assert.equal(results[0].comparison.deltasMm.rowSpacing,-.5)
+ assert.equal(results[1].comparison.deltasMm.padAlongRow,-.05)
+ assert.equal(compareLandPattern({reference:{}}),null)
+ assert.throws(()=>measure('<svg/>',8))
+ const lib=registry()
+ for(const name of ['LM358DR','NE555DR','LM324ADR']){
+  const p=lib.search(name).find(p=>p.libraryElectricalEvidence?.landPatternComparison)
+  assert.ok(p,name)
+  assert.equal(p.libraryElectricalEvidence.landPatternComparison.matchesExample,false)
+  assert.match(p.libraryElectricalEvidence.fields.landPatternComparison.source,/^https:\/\/www\.ti\.com\//)
+  assert.equal(summarize(p).status,'partial')
+  assert.equal(evidenceFor({...p,asset:'/assets/parts/other.svg'}),null)
+ }
+})

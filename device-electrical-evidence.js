@@ -232,7 +232,47 @@
    unknownFields:['land-pattern manufacturing validation','complete thermal model','actual clock configuration','total application current'],
    conditions:['Generated KiCad package projection. Verify land pattern and board wiring separately.']}
  }
- const api={evidenceFor}
+ // TI example land patterns are reference layouts, not mandatory dimensions.
+ // Measurements of these exact assets are replayed by the audit tool.
+ const landPatterns={
+  'e984a5cf214ce58e3a6d5c8b7a1dba43979946c2790a46586f557d694650b5de':{
+   package:'D0008A',count:8,pitch:1.27,rowSpacing:4.9,padAlongRow:.6,padAcrossRow:2,
+   reference:{pitch:1.27,rowSpacing:5.4,padAlongRow:.6,padAcrossRow:1.55}},
+  '25f440447634a6f2bc6a595a49ce136f5ca546e058daec823ba68b62d01df1bd':{
+   package:'D0014A',count:14,pitch:1.27,rowSpacing:5.4,padAlongRow:.55,padAcrossRow:1.5,
+   reference:{pitch:1.27,rowSpacing:5.4,padAlongRow:.6,padAcrossRow:1.55}}
+ }
+ const landSources={
+  LM358DR:'https://www.ti.com/lit/ds/symlink/lm358.pdf#page=55',
+  NE555DR:'https://www.ti.com/lit/ds/symlink/ne555.pdf#page=29',
+  LM324ADR:'https://www.ti.com/lit/ds/symlink/lm324.pdf#page=50'
+ }
+ function compareLandPattern(pattern){
+  const keys=['pitch','rowSpacing','padAlongRow','padAcrossRow']
+  if(!pattern?.reference||keys.some(k=>!Number.isFinite(pattern[k])||!Number.isFinite(pattern.reference[k])))return null
+  const deltas=Object.fromEntries(keys.map(k=>[k,+(pattern[k]-pattern.reference[k]).toFixed(4)]))
+  return {scope:'manufacturer-example-land-pattern-comparison',package:pattern.package,deltasMm:deltas,
+   matchesExample:keys.every(k=>Math.abs(deltas[k])<1e-4)}
+ }
+ const deviceEvidenceFor=evidenceFor
+ function reviewedEvidenceFor(p){
+  const e=deviceEvidenceFor(p)
+  if(!e)return null
+  const hash=p.asset?.match(/\/([a-f0-9]{64})\.svg$/)?.[1],pattern=landPatterns[hash],source=landSources[p.name]
+  if(pattern&&source&&p.pads.length===pattern.count){
+   const comparison=compareLandPattern(pattern)
+   e.landPatternComparison={...comparison,source,artworkHash:hash}
+   const labels={pitch:'pin pitch',rowSpacing:'row spacing',padAlongRow:'pad width along row',padAcrossRow:'pad length across row'}
+   e.fields.landPatternComparison={source,ratingType:'manufacturer-example-comparison',
+    value:comparison.matchesExample?'Matches TI example pad dimensions':
+     'Differs from TI example by '+Object.entries(comparison.deltasMm).filter(([,v])=>v!==0)
+      .map(([k,v])=>labels[k]+' '+(v>0?'+':'')+v+' mm').join(', '),
+    condition:'Example land pattern only. Alternate land patterns may be valid; assembly suitability remains unverified.'}
+   e.sources.push(source)
+  }
+  return e
+ }
+ const api={evidenceFor:reviewedEvidenceFor,landPatterns,compareLandPattern}
  if(typeof module!=='undefined')module.exports=api
  else root.CircuitMindDeviceEvidence=api
 })(typeof window!=='undefined'?window:globalThis)

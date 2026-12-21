@@ -571,3 +571,5 @@ The [production verification](../competition/verification/visual-usability/final
 [The latest follow-up](../competition/sessions/logic-regulator-manufacturer-evidence.md) adds exact SN74HC00N and L7805CV package evidence and wired LM358 input checks. The registry now has 45 partial source-backed profiles, 10 manufacturer package pinout matches and zero fully verified profiles. Continue exact-variant manufacturer and physical evidence review; full verification remains open.
 
 [Logic and quad-amplifier follow-up](../competition/sessions/quad-logic-manufacturer-evidence.md) records 50 partial profiles, 15 manufacturer package pinout matches and zero fully verified profiles. Full manufacturer verification remains open.
+
+[Land-pattern comparison](../competition/sessions/land-pattern-comparison.md) records three manufacturer example comparisons. Full verification remains open.
