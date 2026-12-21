@@ -101,7 +101,7 @@
     }
   ],
   "visualLabelMetrics": {
-    "visibleLabels": 24,
+    "visibleLabels": 31,
     "artworkObstructions": 0,
     "terminalObstructions": 0,
     "visibleComponentNames": 0,
@@ -138,7 +138,7 @@
   "visibleParts": 8,
   "reopenedVisible": true,
   "terminals": 40,
-  "wires": 2,
+  "wires": 1,
   "persistedLoads": 7,
   "rotation": 90,
   "zoomPan": true,

@@ -67,6 +67,7 @@ async function main(){
   results.push({state:'simulation-layout',...(await page.evaluate(()=>({drawer:document.querySelector('#instrumentDrawer')?.getBoundingClientRect(),panel:document.querySelector('#simulationPanel')?.getBoundingClientRect(),surface:document.querySelector('#workspaceSurface')?.getBoundingClientRect()})))})
   await page.getByRole('button',{name:'Code',exact:true}).click();await page.waitForTimeout(80);await shot(page,'visual-firmware-studio');
   if(!(await page.locator('#Firmware').isVisible())||!(await page.locator('#sketch').isVisible()))throw Error('Firmware Studio did not open its editor');
+  if(await page.locator('#targetName').innerText()!=='No controller selected'||await page.locator('#compileCode').isEnabled())throw Error('Empty project presents an invalid build target')
   if(await page.locator('#instrumentDrawer').isVisible())throw Error('Simulation instruments cover Firmware Studio');
   await page.getByRole('button',{name:'Architect',exact:true}).click();await page.waitForTimeout(120)
   const base=await page.evaluate(()=>({nav:document.querySelector('main>nav')?.getBoundingClientRect().width,canvas:document.querySelector('#map')?.getBoundingClientRect(),drawer:document.querySelector('#componentRail')?.getBoundingClientRect(),inspector:document.querySelector('#inspectorRail')?.getBoundingClientRect(),instrumentHidden:document.querySelector('#instrumentDrawer')?.hidden,empty:document.querySelector('main')?.dataset.emptyCircuit,library:document.querySelector('#ideFrame')?.dataset.library,overflow:document.documentElement.scrollWidth>innerWidth}))
@@ -100,6 +101,7 @@ async function main(){
   const wireControl=page.locator('#wireColor');if(!(await wireControl.count()))throw Error('Studio toolbar is missing direct wire colour control')
   await wireControl.evaluate((el,value)=>{el.value=value;el.dispatchEvent(new Event('input',{bubbles:true}))},'#276f67');await page.waitForTimeout(40)
   if((await page.evaluate(()=>getComputedStyle(document.documentElement).getPropertyValue('--wire-color').trim()))!=='#276f67')throw Error('Wire colour control did not update the shared canvas palette')
+  await page.locator('.canvas-more > summary').click();await page.locator('#fit').click()
   await shot(page,'visual-populated-studio');results.push({state:'populated-studio',...populated,categoryResults})
   const firstPart=page.locator('#map [data-part]').first();if(await firstPart.count())await firstPart.click();await page.waitForTimeout(80);await shot(page,'visual-selected-controller')
   await page.locator('#studioSelectedCard').waitFor({state:'visible'})
@@ -119,12 +121,63 @@ async function main(){
   await page.getByRole('button',{name:'Simulate',exact:true}).click();await page.waitForTimeout(100);await page.locator('#simulationPanel').evaluate(el=>{el.open=true});await page.waitForTimeout(80);await shot(page,'visual-instrument-expanded');if(!(await page.locator('#simulationPanel').isVisible()))throw Error('Simulation instruments did not remain available from the dedicated workspace');await page.getByRole('button',{name:'Architect',exact:true}).click();await page.waitForTimeout(100)
   for(const [label,name] of [['Light','visual-light'],['Dark','visual-dark'],['Nature','visual-nature']]){await page.locator('#studioQuickActions').getByRole('button',{name:label,exact:true}).click();await page.waitForTimeout(50);await shot(page,name)}
   const viewportChecks=await page.evaluate(()=>({canvas:document.querySelector('#map')?.getBoundingClientRect(),bodyWidth:document.body.scrollWidth,viewport:innerWidth,header:document.querySelector('main>header')?.getBoundingClientRect(),nav:document.querySelector('main>nav')?.getBoundingClientRect()}));results.push({state:'desktop-layout',...viewportChecks})
+  const scaleResults=await page.evaluate(()=>{
+   const saved=d.loads,board=d.board,fixture=saved.find(load=>/resistor/i.test(load.name)),result=[]
+   if(!fixture)throw Error('Missing physical resistor fixture for overview checks')
+   try{
+    delete d.board;d.loads=[]
+    const profile=Parts.model(fixture)
+    for(let n=1;n<=100;n++){
+     d.loads.push({...fixture,...gridPlacement(profile),angle:0,instanceId:'scale-'+n})
+     if(![1,2,5,10,25,50,100].includes(n))continue
+     fit()
+     const box=map.getBoundingClientRect(),parts=[...map.querySelectorAll('.part-hit')].map(el=>el.getBoundingClientRect())
+     if(parts.length!==n||parts.some(b=>b.width<=0||b.left<box.left-1||b.right>box.right+1||b.top<box.top-1||b.bottom>box.bottom+1))throw Error('Fit all clipped physical geometry at '+n)
+     result.push({count:n,minWidth:Math.min(...parts.map(b=>b.width)),maxWidth:Math.max(...parts.map(b=>b.width))})
+    }
+   }finally{d.loads=saved;if(board!==undefined)d.board=board;fit()}
+   return result
+  })
+  results.push({state:'overview-size-checks',sizes:scaleResults})
   if(recording){
    clearInterval(capture);await pending
    fs.writeFileSync(path.join(out,'studio-demo.webm'),Buffer.from(await recording.evaluate(()=>window.finish()),'base64'))
    await recording.close()
   }
   await page.close()
+  const controllerJourney=await open({width:1366,height:768}), cp=controllerJourney.page
+  await cp.locator('#nav [data-go="Architect"]').click()
+  async function addDocumentedBoard(){
+   if(!(await cp.locator('#filter').isVisible()))await cp.locator('#studioAdd').click()
+   await cp.locator('#filter').fill('ESP32-S3-DevKitC-1-N8')
+   await cp.locator('#parts button').filter({hasText:/ESP32-S3-DevKitC-1-N8 v1\.1/}).first().click()
+  }
+  await addDocumentedBoard()
+  await cp.locator('#nav [data-go="Code"]').click()
+  const singleTarget=await cp.locator('#targetName').innerText()
+  if(!singleTarget.includes('esp32:esp32:esp32s3')||!(await cp.locator('#compileCode').isEnabled()))throw Error('Documented controller was not build-ready: '+singleTarget)
+  await cp.locator('#nav [data-go="Architect"]').click()
+  await addDocumentedBoard()
+  await cp.locator('#nav [data-go="Code"]').click()
+  const multiTarget=await cp.locator('#targetName').innerText()
+  if(!multiTarget.includes('2 controllers')||await cp.locator('#compileCode').isEnabled())throw Error('Multiple-controller ambiguity not reported')
+  await cp.locator('#nav [data-go="Architect"]').click()
+  await cp.locator('.canvas-more>summary').click()
+  await cp.locator('#pick').selectOption('1')
+  await cp.locator('#remove').click()
+  if(await cp.locator('#map [data-part]').count()!==1)throw Error('Selected controller removal failed')
+  await cp.locator('#undo').click()
+  await cp.reload();await cp.waitForFunction(()=>document.documentElement.dataset.startup==='ready')
+  await cp.locator('#nav [data-go="Architect"]').click()
+  if(await cp.locator('#map [data-part]').count()!==2)throw Error('Controller restore did not survive reopening')
+  const gpios=await cp.evaluate(()=>CircuitMindStudio.getCircuit().loads.map(load=>load.ports.length))
+  if(gpios.some(n=>!n))throw Error('Documented GPIO map missing after reload')
+  await cp.evaluate(()=>{const c=CircuitMindStudio.getCircuit();c.loads=[{controller:true,name:'Unmapped revision',board:'Unmapped revision',definition:{}}];c.board='Unmapped revision'})
+  await cp.locator('#nav [data-go="Code"]').click()
+  if(!(await cp.locator('#targetName').innerText()).includes('Unsupported build target')||await cp.locator('#compileCode').isEnabled())throw Error('Unmapped target offered compilation')
+  results.push({state:'firmware-controller-journey',singleTarget,multiTarget,gpios,unsupportedTarget:await cp.locator('#targetName').innerText()})
+  if(controllerJourney.errors.length)throw Error(controllerJourney.errors.join('\n'))
+  await cp.close()
   const compactDesktop=await open({width:1280,height:720});await compactDesktop.page.getByRole('button',{name:'Architect',exact:true}).click();await compactDesktop.page.waitForTimeout(100);await shot(compactDesktop.page,'visual-1280x720');results.push({state:'compact-desktop',...(await compactDesktop.page.evaluate(()=>({width:innerWidth,height:innerHeight,overflow:document.documentElement.scrollWidth>innerWidth,canvas:document.querySelector('#map')?.getBoundingClientRect()})))});await compactDesktop.page.close()
   const tablet=await open({width:1024,height:768});await tablet.page.getByRole('button',{name:'Architect',exact:true}).click();await tablet.page.waitForTimeout(100);await shot(tablet.page,'visual-tablet');results.push({state:'tablet',...(await tablet.page.evaluate(()=>({width:innerWidth,overflow:document.documentElement.scrollWidth>innerWidth,canvas:document.querySelector('#map')?.getBoundingClientRect()}))) });await tablet.page.close()
   const mobile=await open({width:390,height:844});await mobile.page.getByRole('button',{name:'Architect',exact:true}).click();await mobile.page.waitForTimeout(100);await shot(mobile.page,'visual-mobile');results.push({state:'mobile',...(await mobile.page.evaluate(()=>({width:innerWidth,overflow:document.documentElement.scrollWidth>innerWidth,canvas:document.querySelector('#map')?.getBoundingClientRect()}))) });await mobile.page.close()

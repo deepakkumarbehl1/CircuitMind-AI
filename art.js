@@ -2,14 +2,14 @@
 const HardwareArt=(()=>{
  const box=(x,y,w,h,color,r=2)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'" fill="'+color+'"/>'
  const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
- const txt=(x,y,s,size=10,color='#f8fcff')=>'<text x="'+x+'" y="'+y+'" font-size="'+size+'" text-anchor="middle" fill="'+color+'">'+s+'</text>'
+ const txt=(x,y,s,size=10,color='#f8fcff')=>'<text x="'+x+'" y="'+y+'" font-size="'+size+'" text-anchor="middle" fill="'+color+'">'+esc(s)+'</text>'
  const circle=(x,y,r,c)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>'
  const repeat=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('')
  const chip=(x,y,w,h,n)=>repeat(n,i=>box(x-5,y+3+i*(h-6)/n,w+10,3,'#cfb89a',0))+box(x,y,w,h,'#191d28')+box(x+2,y+2,w-4,h-4,'#303441')+circle(x+6,y+6,2,'#111521')
  const defs='<defs><linearGradient id="steel" x2="1" y2=".3"><stop stop-color="#839399"/><stop offset=".33" stop-color="#f2f3eb"/><stop offset=".7" stop-color="#b1bdc3"/><stop offset="1" stop-color="#78848a"/></linearGradient></defs>'
  const metal='url(#steel)'
  function art(p){
-  const placeholder=()=>'<g class="asset-fallback" data-artwork-status="'+esc(p.assetStatus||'missing-artwork')+'" pointer-events="none" opacity=".95">'+box(0,0,p.w,p.h,'#263746',8)+box(12,12,Math.max(20,p.w-24),Math.max(20,p.h-40),'#17232f',5)+txt(p.w/2,Math.max(24,p.h-28),'ARTWORK UNAVAILABLE',Math.min(12,Math.max(8,p.w/18)),'#f0c674')+txt(p.w/2,Math.max(38,p.h-10),String(p.name||'physical component').slice(0,30),Math.min(12,Math.max(8,p.w/18)),'#d9e3ea')+'</g>'
+  const placeholder=()=>'<g class="asset-fallback" data-artwork-status="'+esc(p.assetStatus||'missing-artwork')+'" pointer-events="none">'+box(0,0,p.w,p.h,'#263746',3)+txt(p.w/2,p.h*.48,'ARTWORK UNAVAILABLE',Math.min(12,p.w/13,p.h/4),'#f0c674')+txt(p.w/2,p.h*.75,String(p.name||'Component').slice(0,28),Math.min(11,p.w/20,p.h/4))+'</g>'
   if(p.art==='physical'&&(!p.asset||p.assetStatus==='ambiguous-source-artwork'))return placeholder()
   // Imported physical artwork already contains the documented body and
   // markings. Keep it on its own visual layer so the generic renderer does

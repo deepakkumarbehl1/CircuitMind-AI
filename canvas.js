@@ -44,15 +44,20 @@ function placementAvailable(p,x,y,angle=0,ignore=-1){
  return !occupiedPlacementBoxes(ignore).some(box=>boxesOverlap(candidate,box))
 }
 function gridPlacement(p,ignore=-1){
- const widthStep=Math.max(160,p.w+placementMargin*2),heightStep=Math.max(140,p.h+placementMargin*2)
- // Reserve the board's left-hand region and scan a bounded, deterministic
- // grid. Each candidate is checked against actual rotated bounds, so a tall
- // board or dense package cannot collide with an earlier placement.
- for(let row=0;row<80;row++)for(let column=0;column<8;column++){
-  const x=440+column*widthStep,y=40+row*heightStep
-  if(placementAvailable(p,x,y,0,ignore))return {x,y}
+ const occupied=occupiedPlacementBoxes(ignore), gap=placementMargin+24
+ const origin={x:448,y:48}
+ const candidates=[origin]
+ for(const box of occupied){
+  candidates.push({x:Math.ceil((box.right+gap)/16)*16,y:box.top+placementMargin},{x:box.left+placementMargin,y:Math.ceil((box.bottom+gap)/16)*16})
  }
- return {x:440,y:40+80*heightStep}
+ const aspect=Math.max(.75,Math.min(2,(map.clientWidth||760)/(map.clientHeight||430)))
+ const score=point=>Math.max((point.x-origin.x+p.w)/aspect,point.y-origin.y+p.h)
+ candidates.sort((a,b)=>score(a)-score(b)||a.y-b.y||a.x-b.x)
+ for(const point of candidates){
+  const area=placementBox(p,point.x,point.y)
+  if(!occupied.some(box=>boxesOverlap(area,box)))return point
+ }
+ return {x:origin.x,y:occupied.reduce((bottom,box)=>Math.max(bottom,box.bottom+gap),origin.y)}
 }
 // Compatibility name retained for existing canvas consumers; the old fixed
 // two-column implementation is gone, and this delegates to collision-aware
@@ -172,7 +177,9 @@ function transformPart(origin,p,angle=0){
  return 'translate('+origin.x+' '+origin.y+') rotate('+angle+' '+p.w/2+' '+p.h/2+')'
 }
 
-function fit(items=layout()){
+let autoFrame=true
+function fit(items=layout(),maximumScale=1.35){
+ autoFrame=true
  const all=items.length?items:layout(),bounds=[]
  const showLegacy=Boolean(d.board)&&!d.loads?.some(l=>Parts.isController?.(l)||l.controller)
  for(const o of all){
@@ -187,20 +194,29 @@ function fit(items=layout()){
    bounds.push({left:point.x-radius,top:point.y-radius,right:point.x+radius,bottom:point.y+radius})
   }
  }
- if(!bounds.length){Object.assign(view,{x:0,y:0,w:760,h:430});renderCanvas();return}
+ if(!bounds.length){Object.assign(view,{x:0,y:0,w:map.clientWidth||760,h:map.clientHeight||430});renderCanvas();return}
  const x=Math.min(...bounds.map(o=>o.left))-45,y=Math.min(...bounds.map(o=>o.top))-36
  const w=Math.max(...bounds.map(o=>o.right))-x+48,h=Math.max(...bounds.map(o=>o.bottom))-y+42
- const scale=Math.max(w/760,h/490,.68)
- Object.assign(view,{x:x-(760*scale-w)/2,y:y-(490*scale-h)/2,w:760*scale,h:490*scale})
+ const width=map.clientWidth||760,height=map.clientHeight||430
+ const toolbarSpace=Math.min(64,height*.14)
+ const scale=Math.max(w/width,h/(height-toolbarSpace),1/maximumScale)
+ Object.assign(view,{x:x-(width*scale-w)/2,y:y-((height+toolbarSpace)*scale-h)/2,w:width*scale,h:height*scale})
  renderCanvas()
 }
-$('fit').onclick=fit
-function resetView(){Object.assign(view,{x:0,y:0,w:760,h:430});renderCanvas()}
-function zoomSelection(){fit(idx>=0&&d.loads[idx]?[layout()[idx+1]]:layout())}
+$('fit').onclick=()=>fit()
+new ResizeObserver(()=>{if(map.clientWidth && map.clientHeight && autoFrame && !gesture)fit()}).observe(map)
+function resetView(){autoFrame=false;Object.assign(view,{x:0,y:0,w:map.clientWidth||760,h:map.clientHeight||430});renderCanvas()}
+function zoomSelection(){const selected=selectedLayout();fit(selected.length?selected:idx>=0&&d.loads[idx]?[layout()[idx+1]]:layout(),3);autoFrame=false}
 function zoom(f,clientX,clientY){
  if(view.w*f<160||view.w*f>40000)return
- const rect=map.getBoundingClientRect(),rx=Math.max(0,Math.min(rect.width,(clientX??rect.left+rect.width/2)-rect.left)),ry=Math.max(0,Math.min(rect.height,(clientY??rect.top+rect.height/2)-rect.top)),anchor={x:view.x+rx/rect.width*view.w,y:view.y+ry/rect.height*view.h}
- view.w*=f;view.h*=f;view.x=anchor.x-rx/rect.width*view.w;view.y=anchor.y-ry/rect.height*view.h;renderCanvas()
+ const svg=map.querySelector('svg'),matrix=svg?.getScreenCTM()
+ if(!matrix)return
+ const rect=svg.getBoundingClientRect()
+ const anchor=new DOMPoint(clientX??rect.left+rect.width/2,clientY??rect.top+rect.height/2).matrixTransform(matrix.inverse())
+ autoFrame=false
+ view.x=anchor.x+(view.x-anchor.x)*f
+ view.y=anchor.y+(view.y-anchor.y)*f
+ view.w*=f;view.h*=f;renderCanvas()
 }
 $('minus').onclick=()=>zoom(1.25)
 $('plus').onclick=()=>zoom(.8)
@@ -210,11 +226,11 @@ map.addEventListener('wheel',e=>{e.preventDefault();zoom(e.deltaY>0?1.12:.89255,
 function labelPlan(p,zoomScale,connections,componentIndex){
  const linked=new Set(connections.flat().map(n=>n.i+':'+n.pad)),occupied=[],result=new Map()
  const threshold=p.pads.length>64?1.25:p.pads.length>32?.92:p.pads.length>16?.68:.42
- const size=zoomScale>=1.15?10:zoomScale>=.72?9:8
+ const size=zoomScale>=.72?11:10
  for(const a of p.pads){
   const key=a.id,force=linked.has(componentIndex+':'+key)||a.kind==='power'||a.kind==='ground',visible=force||zoomScale>=threshold
   if(!visible){result.set(key,{visible:false});continue}
-  const side=a.x<p.w/2?'left':'right',offset=5/Math.max(zoomScale,.1),width=Math.max(18,String(a.label||a.id).length*size*.58)/Math.max(zoomScale,.1),height=(size+4)/Math.max(zoomScale,.1),outside=side==='left'?-width-4:p.w+width+4,candidates=side==='left' ? [
+  const side=a.x<p.w/2?'left':'right',offset=5/Math.max(zoomScale,.1),width=Math.max(18,String(a.label||a.id).length*size*.58)/Math.max(zoomScale,.1),height=(size+4)/Math.max(zoomScale,.1),outside=side==='left'?-offset-6:p.w+offset+6,candidates=side==='left' ? [
    {x:outside,y:a.y,anchor:'end'},
    {x:outside,y:a.y-9/Math.max(zoomScale,.1),anchor:'end'},
    {x:outside,y:a.y+12/Math.max(zoomScale,.1),anchor:'end'}
@@ -224,7 +240,7 @@ function labelPlan(p,zoomScale,connections,componentIndex){
    {x:outside,y:a.y+12/Math.max(zoomScale,.1),anchor:'start'}
   ]
   let chosen=null
-  for(const candidate of candidates){const left=candidate.anchor==='end'?candidate.x-width:candidate.x,right=candidate.anchor==='end'?candidate.x:candidate.x+width,box={left,right,top:candidate.y-height,bottom:candidate.y+2/Math.max(zoomScale,.1)};if(!occupied.some(other=>other.left<box.right&&box.left<other.right&&other.top<box.bottom&&box.top<other.bottom)){occupied.push(box);chosen={...candidate,fontSize:size};break}}
+  for(const candidate of candidates){const left=candidate.anchor==='end'?candidate.x-width:candidate.x,right=candidate.anchor==='end'?candidate.x:candidate.x+width,box={left,right,top:candidate.y-height,bottom:candidate.y+2/Math.max(zoomScale,.1)};if(!occupied.some(other=>other.left<box.right&&box.left<other.right&&other.top<box.bottom&&box.top<other.bottom)){occupied.push(box);chosen={...candidate,fontSize:Math.min(22,size/zoomScale)};break}}
   result.set(key,chosen||{visible:false})
  }
  return result
@@ -272,7 +288,7 @@ function renderCanvas(){
  const key=n=>n.i+':'+n.pad
  // Keep a generous screen-space target without changing the documented terminal.
  // The radius is expressed in world units and adapts to the current view scale.
- const zoomScale=Math.max(.1,map.clientWidth/Math.max(view.w,1)),hitRadius=Math.max(12,Math.min(34,view.w/760*17))
+ const zoomScale=Math.max(.1,map.clientWidth/Math.max(view.w,1)),hitRadius=Math.max(12,Math.min(34,17/zoomScale))
  const targetRadius=(p,a)=>{
   const gaps=p.pads.filter(other=>other!==a).map(other=>Math.hypot(Number(other.x)-Number(a.x),Number(other.y)-Number(a.y))).filter(Number.isFinite)
   const nearest=gaps.length?Math.min(...gaps):Infinity
@@ -359,7 +375,8 @@ function disconnectWire(index){
 }
 function selectedLayout(){return layout().filter(o=>selectedParts.has(o.i))}
 function groupPlacementAvailable(group,positions){
- const ignored=new Set(group),occupied=layout().filter(o=>!ignored.has(o.i)).map(o=>placementBox(o.p,o.left,o.top,o.angle))
+ const legacyVisible=Boolean(d.board)&&!d.loads.some(l=>Parts.isController?.(l)||l.controller)
+ const ignored=new Set(group),occupied=layout().filter(o=>(o.i>=0||legacyVisible)&&!ignored.has(o.i)).map(o=>placementBox(o.p,o.left,o.top,o.angle))
  const candidates=positions.map(item=>placementBox(item.p,item.x,item.y,item.angle))
  for(let i=0;i<candidates.length;i++){
   if(occupied.some(box=>boxesOverlap(candidates[i],box)))return false
@@ -513,7 +530,7 @@ map.onpointermove=e=>{
    else Object.assign(d.loads[g.i],{x,y})
    g.moved=true
   }else $('hint').textContent='Placement blocked: keep the physical bounds clear of another component.'
- }else{view.x+=g.p.x-p.x;view.y+=g.p.y-p.y}
+ }else{autoFrame=false;view.x+=g.p.x-p.x;view.y+=g.p.y-p.y}
  renderCanvas()
 }
 map.onpointerup=e=>{
@@ -529,6 +546,7 @@ map.onpointerup=e=>{
   return
  }
  if(g.moved)remember(g.state)
+ else if(g.i>=0){selectedParts.clear();selectedParts.add(g.i)}
  edit()
 }
 map.onpointercancel=()=>{

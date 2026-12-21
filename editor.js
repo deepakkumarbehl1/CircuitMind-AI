@@ -20,7 +20,7 @@ function highlightCode(code){
  const escape=value=>String(value).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')
  const token=/(\/\/.*|"(?:\\.|[^"])*"|\b(?:void|const|unsigned|long|int|bool|if|else|return|true|false|include|Serial|Wire)\b)/g
  target.innerHTML=String(code||'').split('\n').map(line=>escape(line).replace(token,match=>{const kind=match.startsWith('//')?'com':match.startsWith('&quot;')?'str':'kw';return '<span class="'+kind+'">'+match+'</span>'})).join('\n')||' '
- target.scrollTop=codeBox.scrollTop
+ target.scrollTop=codeBox.scrollTop;target.scrollLeft=codeBox.scrollLeft
 }
 function drawCode(){
  const code=codeBox.value
@@ -30,8 +30,9 @@ function drawCode(){
  cursorInfo()
  const stale=original!==generated.code
  buildButton.disabled=building||code!==original||!generated.target||!code.trim()||stale||!!generated.errors.length
+ $('compileProject').disabled=building||!firmwareProject?.ready||code!==original
  $('downloadCode').disabled=!code.trim()
- $('codeState').textContent=stale?'Circuit changed. Download your edits before regenerating.':generated.errors.length?'Generation blocked. Review the assignments.':code===original?'Generated from the active circuit.':'Edited draft · Changes stay in this browser.'
+ $('codeState').textContent=!generated.target&&!d.board?'Place a supported controller in Circuit Studio to generate a sketch.':stale?'Circuit changed. Download your edits before regenerating.':generated.errors.length?'Generation blocked. Review the assignments.':code===original?'Generated from the active circuit.':'Edited draft · Changes stay in this browser.'
 }
 function renderCompilerCorrections(proposals=[]){
  const host=$('codeWarnings');if(!host)return
@@ -51,24 +52,28 @@ function openEditor(){
  try{draft??=JSON.parse(localStorage.getItem(editorKey))}catch{}
  original=draft?.base??generated.code
  codeBox.value=draft?.code??generated.code
- $('targetName').textContent=d.board+' · '+(generated.target||'Export only')
- $('dependencies').textContent=generated.libraries.join('\n')||'Arduino core'
+ const controllers=d.loads.filter(load=>Parts.isController?.(load)||load.controller)
+ const boardName=d.board||controllers[0]?.board||controllers[0]?.name
+ $('targetName').textContent=generated.target?((boardName||'Controller')+' · '+generated.target):boardName?('Unsupported build target · '+boardName):'No controller selected'
+ if(controllers.length>1)$('targetName').append(' · '+controllers.length+' controllers in this circuit')
+ $('dependencies').textContent=boardName?(generated.libraries.join('\n')||'Arduino core'):'Choose a controller first.'
  const box=$('codeWarnings')
  box.replaceChildren()
  const findings=currentAudit().issues
  const contractNotes=(firmwareProject?.contracts||[]).map(contract=>contract.id+' · '+contract.protocol+' '+contract.tx+' → '+contract.rx+' · '+contract.status)
- for(const msg of [...generated.errors,...generated.warnings,...contractNotes,...findings.map(([kind,text])=>kind+' · '+text)]){
+ for(const msg of [...generated.errors,...generated.warnings,...contractNotes]){
  const p=document.createElement('p');p.textContent=msg;box.append(p)
  }
+ if(findings.length){const details=document.createElement('details'),summary=document.createElement('summary');summary.textContent='CircuitGuard findings ('+findings.length+')';details.append(summary);for(const [kind,text] of findings){const row=document.createElement('p');row.textContent=kind+' · '+text;details.append(row)}box.append(details)}
  if(!box.children.length)box.textContent='No modeled conflicts.'
- $('buildOutput').textContent=building?'Build in progress…':'Ready for a local build. Save your sketch before changing assignments.'
+ $('buildOutput').textContent=building?'Build in progress…':!generated.target?'Select a supported controller to enable local compilation.':generated.errors.length?'Resolve generation checks before compiling.':'Local build available with the installed board toolchain.'
  const serial=$('connectSerial')
  if(serial){serial.hidden=!('serial' in navigator);serial.onclick=connectSerial}
  drawCode()
 }
 let serialPort,serialReader
 async function connectSerial(){
- const state=$('serialState'),output=$('serialOutput')
+ const state=$('serialState'),output=$('serialOutput');$('firmwareSerial').open=true
  try{
   if(serialReader){await serialReader.cancel();serialReader=null;state.textContent='Serial monitor stopped.';return}
   serialPort=await navigator.serial.requestPort();await serialPort.open({baudRate:115200});state.textContent='Connected at 115200 baud. Hardware results are observational only.'
@@ -150,5 +155,5 @@ if(projectBuildButton)projectBuildButton.onclick=async()=>{
  projectBuildButton.disabled=true;output.textContent='Compiling all controller sketches…'
  try{const response=await fetch('/compile-project',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({project})});const result=await response.json();output.textContent=result.error||result.results.map(item=>item.name+' · '+(item.ok?'Build passed · No upload':'Build failed')+'\n'+(item.log||item.diagnostics?.map(d=>d.message).join('\n')||'')).join('\n\n')}
  catch{output.textContent='Local project compiler unavailable. Check that the CircuitMind server is running.'}
- finally{projectBuildButton.disabled=false}
+ finally{drawCode()}
 }

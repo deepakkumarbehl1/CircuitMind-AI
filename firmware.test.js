@@ -23,3 +23,14 @@ test('automatic compiler correction is limited to semantics-preserving whitespac
 test('compiler deadlines are configurable but always bounded to one second through fifteen minutes',()=>{assert.equal(boundedDeadline(0),1000);assert.equal(boundedDeadline(120000),120000);assert.equal(boundedDeadline(9999999),900000);assert.equal(boundedDeadline('invalid'),900000)})
 test('failed compiler results are never reused from the persistent cache',()=>{const dir=fs.mkdtempSync(path.join(os.tmpdir(),'cm-build-failed-cache-')),cachePath=path.join(dir,'compile.json'),target='arduino:avr:uno',code='void setup(){}',identity=toolchainStatus(),key=cacheKey(target,code,{toolchain:identity,dependencies:[]});writeCache(cachePath,[{key,createdAt:Date.now(),result:{ok:false,status:'compiler-error',target,log:'failed',diagnostics:[]}}]);assert.equal(cachedEntry(cachePath,key),undefined);fs.rmSync(dir,{recursive:true,force:true})})
 test('firmware configuration and drafts survive the workspace serializer',()=>{const workspace={active:0,projects:[{name:'Robot',current:0,circuits:[{name:'Main',board:'ESP32-S3',ports:[4],loads:[]}],links:[],firmware:{schemaVersion:1,controllers:[{name:'Main',target:'esp32:esp32:esp32s3'}],contracts:[],drafts:{'cmSketch.0.0':{code:'void setup(){}',base:'void setup(){}'}}}}]};const restored=decodeWorkspace(encodeWorkspace(workspace));assert.equal(restored.projects[0].firmware.controllers[0].target,'esp32:esp32:esp32s3');assert.equal(restored.projects[0].firmware.drafts['cmSketch.0.0'].code,'void setup(){}')})
+test('placed board uses its documented target and ambiguous controller ownership blocks generation',()=>{
+ const load={controller:true,name:'Board revision 1',definition:{target:'ESP32-S3'}}
+ const project={name:'Telemetry',board:load.name,ports:[4],loads:[load]}
+ assert.deepEqual(generateSketch(project).errors,[])
+ assert.equal(generateSketch(project).target,'esp32:esp32:esp32s3')
+ assert.ok(generateSketch({...project,loads:[load,{...load}]}).errors.some(message=>message.includes('ownership')))
+ assert.equal(generateSketch({...project,board:'Unknown',loads:[{...load,definition:{}}]}).target,'')
+ const empty=generateSketch({loads:[{name:'Sensor',bus:true,pin:4,clock:5}]})
+ assert.ok(empty.errors.length)
+ assert.equal(empty.code,'')
+})

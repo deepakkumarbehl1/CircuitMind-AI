@@ -233,17 +233,18 @@ window.addEventListener('load', () => {
  const summary = document.createElement('summary')
  summary.textContent = 'Edit tools'
  more.append(summary)
- const essential=['pick','rotatePart','detach','remove','zoomSelection','resetView']
+ const menu=document.createElement('div');menu.className='canvas-menu-panel';more.append(menu)
+ const essential=['zoomSelection']
  for (const id of essential) { const button=document.getElementById(id);if(button)toolbar.append(button) }
- for (const id of ['snapToggle','duplicatePart','multiSelectToggle','lockPart','alignLeft','alignTop','distributeX','distributeY','highlightNet','clearNetHighlight']) {
+ for (const id of ['pick','rotatePart','detach','remove','resetView','undo','redo','snapToggle','duplicatePart','multiSelectToggle','lockPart','alignLeft','alignTop','distributeX','distributeY','highlightNet','clearNetHighlight']) {
   const button = document.getElementById(id)
-  if (button) more.append(button)
+  if (button) menu.append(button)
  }
  const colorLabel=document.createElement('label');colorLabel.className='wire-color-control';colorLabel.title='Signal wire colour';colorLabel.textContent='Wire '
  const color=document.createElement('input');color.type='color';color.id='wireColor';color.setAttribute('aria-label','Signal wire colour')
  try{color.value=localStorage.cmWireColor||getComputedStyle(document.documentElement).getPropertyValue('--wire-color').trim()||'#2f8f86'}catch{color.value='#2f8f86'}
  color.addEventListener('input',()=>{document.documentElement.style.setProperty('--wire-color',color.value);try{localStorage.cmWireColor=color.value}catch{};window.renderCanvas?.()})
- colorLabel.append(color);more.append(colorLabel)
+ colorLabel.append(color);menu.append(colorLabel)
  toolbar.append(more)
 })
 function initializeFloatingInstrument(){
@@ -945,7 +946,8 @@ function draw(){
  if($('ideConnectionCount'))$('ideConnectionCount').textContent=String(typeof Parts!=='undefined'?Parts.edges(d).length:(d.wires||[]).length)
  refreshWorkspace()
  try{persistWorkspace('edit');$('status').textContent='● Saved locally'}catch(error){$('status').textContent=error.message==='Local storage unavailable'?'Session only':error.message}
- const {issues,total,checks,safety,supporting:dependencyFindings}=currentAudit()
+ const {issues:baseIssues,total,checks,safety,supporting:dependencyFindings}=currentAudit()
+ const issues=[...baseIssues]
  const findingRecords=[...(safety?.findings||[]),...dependencyFindings]
  for(const finding of dependencyFindings)issues.push([finding.severity||'Review',(finding.component||'Component')+': '+finding.reason+' Add or verify '+finding.kind+'.',finding])
  $('reviewNote').textContent=''
@@ -960,9 +962,19 @@ function draw(){
  if($('missingBom')&&typeof engineeringBom==='function'){$('missingBom').replaceChildren();for(const item of engineeringBom([...dependencyFindings.filter(f=>f.missing!==false),...safetyBomRequirements(safety?.findings)])){const line=document.createElement('p');line.textContent=item.quantity+'× '+item.kind+' · '+item.severity+' · '+item.reasons.join('; ');$('missingBom').append(line)}if(!$('missingBom').children.length)$('missingBom').textContent='No additional BOM items identified by the current evidence.'}
  $('findings').replaceChildren()
  const locateFinding=finding=>{const terminal=finding?.terminals?.[0];const match=String(terminal?.component||'').match(/instance:(\d+)/);if(match){idx=Number(match[1]);edit()}if(terminal?.pin){const node=$('map')?.querySelector('[data-node="'+(match?Number(match[1]):0)+'"][data-pad="'+terminal.pin+'"]');node?.focus();node?.scrollIntoView?.({block:'center',inline:'center'})}else $('map')?.scrollIntoView({block:'center'})}
- const seenIssues=new Set()
- for(const [type,msg,entry] of issues){const el=document.createElement('div'),p=document.createElement('p');const record=entry||findingRecords.find(f=>f.severity===type&&((f.message||'').includes(msg.split(': ').pop())||String(f.reason||'').includes(msg.split(': ').pop())));const key=record?.id||JSON.stringify([type,msg,record?.rule,record?.affected,record?.terminals]);if(seenIssues.has(key))continue;seenIssues.add(key)
-  el.className='issue '+type;el.innerHTML='<strong>'+type+'</strong>';p.textContent=msg;el.append(p);if(record){const meta=document.createElement('small');meta.textContent=(record.rule||record.kind||'CircuitGuard')+' · '+(record.classification||record.verification||'deterministic')+(record.source?' · '+record.source:'');el.append(meta);const detail=(label,value)=>{if(value==null||value==='')return;const line=document.createElement('small');line.textContent=label+': '+(typeof value==='object'?JSON.stringify(value):value);el.append(line)};detail('Affected components',record.affected?.join?.(', '));detail('Terminals',record.terminals?.map?.(t=>[t.component||t.id,t.pin||t.pad].filter(Boolean).join(':')).filter(Boolean).join(', '));detail('Consequence',record.consequence);detail('Recommended solution',record.recommendation||record.correction);detail('Calculation',record.calculation);if(record.terminals?.length||record.affected?.length){const locate=document.createElement('button');locate.type='button';locate.className='finding-locate';locate.textContent='Locate on canvas';locate.onclick=()=>locateFinding(record);el.append(locate)}}$('findings').append(el)
+ const seenIssues=new Set(), evidenceGroups=new Map()
+ for(const [type,msg,entry] of issues){const el=document.createElement('div'),p=document.createElement('p');const record=entry||findingRecords.find(f=>f.severity===type&&((f.message||'').includes(msg.split(': ').pop())||String(f.reason||'').includes(msg.split(': ').pop())));const key=JSON.stringify([type,msg,record]);if((type==='Unknown'||type==='Unverified')&&seenIssues.has(key))continue;seenIssues.add(key)
+  el.className='issue '+type;const badge=document.createElement('strong');badge.textContent=type;el.append(badge);p.textContent=msg;el.append(p);if(record){const meta=document.createElement('small');meta.textContent=(record.rule||record.kind||'CircuitGuard')+' · '+(record.classification||record.verification||'deterministic')+(record.source?' · '+record.source:'');el.append(meta);const detail=(label,value)=>{if(value==null||value==='')return;const line=document.createElement('small');line.textContent=label+': '+(typeof value==='object'?JSON.stringify(value):value);el.append(line)};detail('Affected components',record.affected?.join?.(', '));detail('Terminals',record.terminals?.map?.(t=>[t.component||t.id,t.pin||t.pad].filter(Boolean).join(':')).filter(Boolean).join(', '));detail('Consequence',record.consequence);detail('Recommended solution',record.recommendation||record.correction);detail('Calculation',record.calculation);if(record.terminals?.length||record.affected?.length){const locate=document.createElement('button');locate.type='button';locate.className='finding-locate';locate.textContent='Locate on canvas';locate.onclick=()=>locateFinding(record);el.append(locate)}}
+  if(type==='Unknown'||type==='Unverified'){
+   const category=record?.rule||record?.kind||'Component specifications'
+   if(!evidenceGroups.has(category))evidenceGroups.set(category,[])
+   evidenceGroups.get(category).push(el)
+  }else $('findings').append(el)
+ }
+ if(evidenceGroups.size){
+  const group=document.createElement('details'),heading=document.createElement('summary');heading.textContent='Missing evidence · '+[...evidenceGroups.values()].reduce((n,rows)=>n+rows.length,0)+' findings';group.append(heading)
+  for(const [rule,rows] of evidenceGroups){const section=document.createElement('details'),title=document.createElement('summary');title.textContent=rule+' ('+rows.length+')';section.append(title,...rows);group.append(section)}
+  $('findings').append(group)
  }
  if(!issues.length)$('findings').textContent='No conflicts found in modeled signals.'
  $('power').textContent=(Number.isFinite(total)?+total.toFixed(3):'?')+' mA listed / '+(Number.isFinite(d.budget)?d.budget:'?')+' mA available'
@@ -1065,6 +1077,8 @@ const routeKey=value=>{
 const navLabels={Learn:'Home',Architect:'Circuit Studio',Build:'Build Planner',Simulate:'Simulation Lab',Code:'Firmware Studio',Review:'Engineering Review',Academy:'Academy'}
 $('nav').innerHTML='<strong aria-label="CircuitMind AI">⌘</strong>'+pages.map(k=>'<button aria-label="'+k+'" data-go="'+k+'" title="'+navLabels[k]+'">'+icon(k)+'<span>'+navLabels[k]+'</span></button>').join('')
 function go(k){
+ if($('projectMenu'))$('projectMenu').open=false
+ if(document.querySelector('.canvas-more'))document.querySelector('.canvas-more').open=false
  k=routeKey(k)
  const route=workspaceRoutes[k]
  for(const page of ['Overview','Studio','Firmware','Power','Tutor','Academy'])$(page).hidden=page!==route

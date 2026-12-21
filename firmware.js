@@ -13,6 +13,9 @@ const platformIdentities=Object.freeze(Object.fromEntries(Object.entries(platfor
 function platformFor(board){
  if(typeof board==='string')return platformAdapters[board]||platformIdentities[board]||null
  if(!board||typeof board!=='object')return null
+ const placed=Array.isArray(board.loads)?board.loads.find(load=>load.controller===true||load.componentKind==='controller'):null
+ const documented=placed?.definition?.target
+ if(documented&&(platformAdapters[documented]||platformIdentities[documented]))return platformAdapters[documented]||platformIdentities[documented]
  const identity=board.platformId||board.platform||board.target||board.controllerId||board.boardId||board.board||board.id
  return platformIdentities[identity]||platformAdapters[identity]||null
 }
@@ -30,11 +33,13 @@ function firmwarePreflight(c,links=[]){
  const controller=c?.controller||c
  const adapter=platformFor(controller?.board==='ESP32-P4 Function EV v1.5.2'?{target:'esp32:esp32:esp32p4'}:controller)
  const errors=[],warnings=[],libraries=new Set(['Arduino']),headers=new Set(['Arduino']),protocols=new Set(),assignments=[]
- if(!adapter)errors.push('Unsupported controller platform: '+String(c?.board||'unknown')+'.')
+ if(!adapter)errors.push(c?.board||controller?.target?'Unsupported controller platform: '+String(c.board||controller.target)+'.':'Select a controller to generate firmware.')
+ if(c?.loads?.filter(load=>load.controller===true||load.componentKind==='controller').length>1)errors.push('Assign each controller its own circuit before generating a sketch. Pin ownership in this circuit is ambiguous.')
  const ports=Array.isArray(c?.ports)?c.ports:[]
  const validPin=n=>Number.isInteger(n)&&ports.includes(n)
  const used=new Set((Array.isArray(links)?links:[]))
  for(const [i,load] of (Array.isArray(c?.loads)?c.loads:[]).entries()){
+  if(load?.controller===true||load?.componentKind==='controller')continue
   if(load?.requiresElectrical===true&&!load.electricalProfile)errors.push('Unresolved electrical requirements on '+String(load.name||'component')+' #'+(i+1)+'.')
   if(Array.isArray(load?.firmware?.libraries))for(const library of load.firmware.libraries){if(typeof library==='string'&&/^[A-Za-z0-9_.+ -]{1,100}$/.test(library))libraries.add(library);else errors.push('Invalid declared firmware library on '+String(load.name||'component')+'.')}
   if(Array.isArray(load?.firmware?.headers))for(const header of load.firmware.headers){if(typeof header==='string'&&/^[A-Za-z0-9_.-]{1,100}$/.test(header))headers.add(header);else errors.push('Invalid declared firmware header on '+String(load.name||'component')+'.')}
@@ -66,7 +71,7 @@ function firmwarePreflight(c,links=[]){
  return {adapter,errors:[...new Set(errors)],warnings:[...new Set(warnings)],libraries:[...libraries],headers:[...headers],protocols:[...protocols],assignments}
 }
 function generateSketch(c,links=[]){
- const identity=c.controller||c,adapter=platformFor(identity),board=adapter?.name||(c.board==='ESP32-P4 Function EV v1.5.2'?'ESP32-P4':c.board),target=adapter?.target||''
+ const identity=c.controller||c,adapter=platformFor(identity),board=adapter?.name||(c.board==='ESP32-P4 Function EV v1.5.2'?'ESP32-P4':c.board||''),target=adapter?.target||''
  const preflight=firmwarePreflight({...c,board,controller:identity},links)
  const warnings=[...preflight.warnings],errors=[...preflight.errors],libs=new Set(preflight.libraries),headers=new Set(preflight.headers||['Arduino'])
  const declarations=[],setup=[],loop=[]
@@ -75,9 +80,9 @@ function generateSketch(c,links=[]){
  if(!Number.isInteger(loopInterval)||loopInterval<10||loopInterval>3600000)warnings.push('Loop interval must be an integer from 10 to 3,600,000 ms; using 1000 ms.')
  const interval=Number.isInteger(loopInterval)&&loopInterval>=10&&loopInterval<=3600000?loopInterval:1000
  const sensors=c.loads.filter(l=>l.bus),used=new Set(links),pairs=new Set(),addresses=new Set()
- const valid=n=>Number.isInteger(n)&&n>=0&&n<=9999&&c.ports.includes(n)
+ const valid=n=>Number.isInteger(n)&&n>=0&&n<=9999&&Array.isArray(c.ports)&&c.ports.includes(n)
  const label=s=>String(s).replace(/[^a-zA-Z0-9 _.+-]/g,'_').slice(0,60)
- if(!target)warnings.push('No board package mapping. Review the portable sketch in your IDE.')
+ if(!target&&c.board)warnings.push('No local board package mapping is available for this variant.')
  if(links.length)warnings.push('UART pins reserved. The inter-controller protocol is not generated.')
  if(sensors.length){
  headers.add('Wire');libs.add('Wire (board core)')
@@ -114,7 +119,7 @@ function generateSketch(c,links=[]){
  }
  }
  c.loads.forEach((l,i)=>{
- if(l.bus)return
+ if(l.bus||l.controller===true||l.componentKind==='controller')return
  if(l.signals||l.custom||l.volts===null){
  warnings.push(label(l.name)+' · no driver, pins recorded only.')
  }

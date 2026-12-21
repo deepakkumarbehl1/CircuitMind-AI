@@ -6,6 +6,7 @@ const createServer=require('../server')
 
 async function main(){
  const browser=await chromium.launch(process.env.CHROME_PATH?{executablePath:process.env.CHROME_PATH}:{channel:'chrome'})
+ try {
  const page=await browser.newPage({viewport:{width:1366,height:768}})
  // The production registry contains several megabytes of definitions. Keep
  // the harness bounded, but allow Chromium enough time to parse the real
@@ -31,7 +32,8 @@ async function main(){
  assert.equal(await page.locator('#componentRail').count(),1)
  assert.equal(await page.locator('#inspectorRail').count(),1)
  assert.equal(await page.locator('#instrumentDrawer').count(),1)
- await page.getByRole('button',{name:'Appearance'}).click()
+ await page.locator('#projectMenu>summary').click()
+ await page.locator('#themeToggle').click()
  assert.equal(await page.locator('#appearanceDialog').evaluate(el=>el.open),true)
  assert.ok(await page.locator('#appearanceTheme option').count()>=14)
  assert.ok(await page.locator('#appearanceTheme option').filter({hasText:'Soft Ivory'}).count())
@@ -46,8 +48,8 @@ async function main(){
  const appearance=await page.evaluate(()=>({theme:document.body.dataset.theme,pattern:document.body.dataset.canvasPattern,visible:document.body.dataset.gridVisible,spacing:getComputedStyle(document.documentElement).getPropertyValue('--grid-size').trim(),stored:JSON.parse(localStorage.cmAppearance)}))
  assert.equal(appearance.theme,'Engineering Blueprint');assert.equal(appearance.pattern,'dots');assert.equal(appearance.visible,'false');assert.equal(appearance.spacing,'32px');assert.equal(appearance.stored.pattern,'dots')
  await page.locator('#appearanceDialog button[value=cancel]').click()
- await page.getByRole('button',{name:'Architect'}).click()
- await page.getByRole('button',{name:'Components'}).click()
+ await page.locator('#nav [data-go="Architect"]').click()
+ if(!(await page.locator('#filter').isVisible()))await page.locator('#studioAdd').click()
  await page.waitForFunction(()=>document.getElementById('library')?.open&&document.getElementById('filter')?.getClientRects().length>0)
  const queries=['resistor','resistor','capacitor','HC-SR04','XL6009','battery','DRV8833','ESP32-S3']
  const selected=[]
@@ -55,7 +57,7 @@ async function main(){
   const profile=await page.evaluate(q=>window.CircuitMindPhysicalLibrary.search(q,{limit:1})[0]||null,query)
   assert.ok(profile,`registry returned no physical match for ${query}`)
   selected.push({query,name:profile.name,id:profile.id,source:profile.sourceName,terminals:profile.pads.length})
-  await page.locator('#library').evaluate(el=>{el.open=true;el.dispatchEvent(new Event('toggle'))})
+  if(!(await page.locator('#filter').isVisible()))await page.locator('#studioAdd').click()
   await page.locator('#filter').fill(profile.name)
   await page.waitForFunction(name=>[...document.querySelectorAll('#parts .physical-card')].some(card=>card.getClientRects().length&&card.querySelector('b')?.textContent===name),profile.name)
   const card=page.locator('#parts .physical-card:visible').filter({hasText:profile.name}).first()
@@ -102,47 +104,78 @@ async function main(){
   return {visibleLabels,artworkObstructions,terminalObstructions,visibleComponentNames,componentNameObstructions,artworkDetails,terminalDetails}
  })
  assert.ok(visualLabelMetrics.visibleLabels>0,'placed components must expose inspectable terminal labels')
- assert.equal(visualLabelMetrics.artworkObstructions,0,'terminal labels must not obscure component artwork')
+ assert.equal(visualLabelMetrics.artworkObstructions,0,'terminal labels must not obscure component artwork '+JSON.stringify(visualLabelMetrics.artworkDetails))
  assert.equal(visualLabelMetrics.terminalObstructions,0,'terminal labels must not obscure terminal indicators')
  assert.equal(visualLabelMetrics.componentNameObstructions,0,'component names must not obscure artwork or terminals')
  const terminalGeometry=await page.evaluate(()=>({visibleRadii:[...document.querySelectorAll('#map .terminal-indicator>circle')].map(node=>Number(node.getAttribute('r'))),hitRadii:[...document.querySelectorAll('#map .contact-hit')].map(node=>Number(node.getAttribute('r')))}))
  assert.ok(terminalGeometry.visibleRadii.every(radius=>radius<=6),'visible terminal indicators must stay compact')
  assert.ok(terminalGeometry.hitRadii.every((radius,index)=>radius>=terminalGeometry.visibleRadii[index*2]||radius>=4),'interaction targets must remain independently hittable')
+ // Arrange the imported parts as an editing fixture after testing automatic placement.
+ // Three separate columns provide room for alignment, distribution and nudging.
+ await page.evaluate(()=>{
+  const circuit=CircuitMindStudio.getCircuit()
+  let x=64
+  circuit.loads.forEach((part,i)=>{
+   if(i===3)x=64
+   part.x=x;part.y=i<3?64+32*i:448
+   x+=Math.ceil((Parts.model(part).w+96)/16)*16
+  })
+  edit();fit()
+ })
+ async function editTool(id,operation='click',value){
+  const menu=page.locator('.canvas-more')
+  if(!(await menu.evaluate(el=>el.open)))await menu.locator('summary').click()
+  await page.locator('#'+id)[operation](value)
+  if(await menu.evaluate(el=>el.open))await menu.locator('summary').click()
+ }
+ async function selectBody(index,extend=false){
+  const point=await page.evaluate(i=>{
+   const hit=document.querySelector('#map [data-part="'+i+'"] .part-hit'),box=hit.getBoundingClientRect()
+   for(const yf of [.5,.35,.7,.12,.9])for(const xf of [.5,.35,.7,.12,.9]){
+    const x=box.left+box.width*xf,y=box.top+box.height*yf
+    if(document.elementFromPoint(x,y)===hit&&!padAtPoint(x,y))return {x,y}
+   }
+   throw Error('No exposed artwork for part '+i)
+  },index)
+  if(extend)await page.keyboard.down('Shift')
+  try{await page.mouse.click(point.x,point.y)}finally{if(extend)await page.keyboard.up('Shift')}
+ }
  const editing={}
- await page.locator('#map [data-part="0"] .part-hit').click({force:true})
- await page.locator('#map [data-part="1"] .part-hit').click({force:true,modifiers:['Shift']})
+ await selectBody(0)
+ await selectBody(1,true)
  editing.multiSelected=await page.locator('#map [data-part][data-selected="true"]').count()
  assert.ok(editing.multiSelected>=2,'shift-click must select multiple physical components')
  const duplicateBefore=await page.evaluate(()=>window.CircuitMindStudio.getCircuit().loads.length)
- await page.locator('#duplicatePart').click()
+ await editTool('duplicatePart')
  await page.waitForFunction(count=>window.CircuitMindStudio.getCircuit().loads.length===count+2,duplicateBefore)
  editing.duplicated=await page.evaluate(()=>window.CircuitMindStudio.getCircuit().loads.length)
  assert.equal(editing.duplicated,duplicateBefore+2,'duplicate must create independent copies for the selected group')
- await page.locator('#undo').click()
+ await editTool('undo')
  await page.waitForFunction(count=>window.CircuitMindStudio.getCircuit().loads.length===count,duplicateBefore)
  editing.duplicateUndo=true
- await page.locator('#map [data-part="0"] .part-hit').click({force:true})
- await page.locator('#map [data-part="1"] .part-hit').click({force:true,modifiers:['Shift']})
+ await selectBody(0)
+ await selectBody(1,true)
  const nudgeBefore=await page.evaluate(()=>window.CircuitMindStudio.getCircuit().loads.slice(0,2).map(load=>({x:load.x,y:load.y})))
  await page.locator('#map').focus();await page.keyboard.press('ArrowRight')
  await page.waitForFunction(before=>window.CircuitMindStudio.getCircuit().loads.slice(0,2).every((load,index)=>load.x>=before[index].x+16),nudgeBefore)
  editing.groupNudge=true
- await page.locator('#map [data-part="1"] .part-hit').click({force:true});await page.locator('#map').focus();await page.keyboard.press('ArrowDown')
- await page.locator('#map [data-part="0"] .part-hit').click({force:true});await page.locator('#map [data-part="1"] .part-hit').click({force:true,modifiers:['Shift']})
- await page.locator('#alignTop').click()
+ await selectBody(1);await page.locator('#map').focus();await page.keyboard.press('ArrowDown')
+ await selectBody(0);await selectBody(1,true)
+ await editTool('alignTop')
+ const arrangement=await page.evaluate(()=>({hint:document.querySelector('#hint').textContent,selected:[...selectedParts],parts:d.loads.slice(0,3).map(l=>[l.x,l.y])}))
  const aligned=await page.evaluate(()=>window.CircuitMindStudio.getCircuit().loads.slice(0,2).map(load=>load.y))
- assert.equal(new Set(aligned).size,1,'alignment control must align selected physical components')
+ assert.equal(new Set(aligned).size,1,'alignment control must align selected physical components '+JSON.stringify(arrangement))
  editing.alignment=true
-  await page.locator('#map [data-part="0"] .part-hit').click({force:true})
-  await page.locator('#map [data-part="1"] .part-hit').click({force:true,modifiers:['Shift']})
-  await page.locator('#map [data-part="2"] .part-hit').click({force:true,modifiers:['Shift']})
-  await page.locator('#distributeX').click()
+  await selectBody(0)
+  await selectBody(1,true)
+  await selectBody(2,true)
+  await editTool('distributeX')
   const distributed=await page.evaluate(()=>window.CircuitMindStudio.getCircuit().loads.slice(0,3).map(load=>load.x).sort((a,b)=>a-b))
   assert.equal(new Set(distributed).size,3,'distribution must keep three selected components distinct')
   assert.ok(Math.abs((distributed[1]-distributed[0])-(distributed[2]-distributed[1]))<=16,'distribution must space the selected components evenly')
   editing.distribution=true
- await page.locator('#map [data-part="0"] .part-hit').click({force:true})
- await page.locator('#lockPart').click()
+ await selectBody(0)
+ await editTool('lockPart')
  await page.waitForFunction(()=>document.querySelector('#map [data-part="0"]')?.dataset.locked==='true')
  const lockedPosition=await page.evaluate(()=>{const l=window.CircuitMindStudio.getCircuit().loads[0];return {x:l.x,y:l.y}})
  const lockedBox=await page.locator('#map [data-part="0"]').boundingBox();assert.ok(lockedBox)
@@ -150,8 +183,8 @@ async function main(){
  const lockedAfter=await page.evaluate(()=>{const l=window.CircuitMindStudio.getCircuit().loads[0];return {x:l.x,y:l.y}})
  assert.deepEqual(lockedAfter,lockedPosition,'locked component must not move during a pointer drag')
  editing.locked=true;editing.lockedPositionPreserved=true
- await page.locator('#lockPart').click();await page.waitForFunction(()=>document.querySelector('#map [data-part="0"]')?.dataset.locked==='false')
- const snap=page.locator('#snapToggle');assert.equal(await snap.getAttribute('aria-pressed'),'true');await snap.click();assert.equal(await snap.getAttribute('aria-pressed'),'false');assert.equal(await page.evaluate(()=>localStorage.cmCanvasSnap),'off');await snap.click();assert.equal(await snap.getAttribute('aria-pressed'),'true');editing.snapPersistence=true
+ await editTool('lockPart');await page.waitForFunction(()=>document.querySelector('#map [data-part="0"]')?.dataset.locked==='false')
+ const snap=page.locator('#snapToggle');assert.equal(await snap.getAttribute('aria-pressed'),'true');await editTool('snapToggle');assert.equal(await snap.getAttribute('aria-pressed'),'false');assert.equal(await page.evaluate(()=>localStorage.cmCanvasSnap),'off');await editTool('snapToggle');assert.equal(await snap.getAttribute('aria-pressed'),'true');editing.snapPersistence=true
  const lastIndex=queries.length-1
  const movedPart=page.locator(`#map [data-part="${lastIndex}"]`)
  const box=await movedPart.boundingBox();assert.ok(box)
@@ -171,8 +204,8 @@ async function main(){
   assert.equal(Math.round(snapAfter.x/16)*16,snapAfter.x,'pointer movement must land on the 16-unit snap grid')
   assert.equal(Math.round(snapAfter.y/16)*16,snapAfter.y,'pointer movement must land on the 16-unit snap grid')
   editing.pointerSnap=true
- await page.locator('#pick').selectOption('5')
- await page.locator('#rotatePart').click()
+ await editTool('pick','selectOption','5')
+ await editTool('rotatePart')
  const nodes=page.locator('#map [data-node]')
  assert.ok(await nodes.count()>=selected.reduce((n,p)=>n+p.terminals,0),'placed terminals are not all rendered')
  await page.locator('#map').scrollIntoViewIfNeeded()
@@ -194,7 +227,7 @@ async function main(){
  const viewAfterZoom=await page.locator('#map svg').getAttribute('viewBox')
  assert.notEqual(viewAfterZoom,viewBeforeZoom,'zoom control must change the canvas view')
  await page.locator('#zoomSelection').click();const viewAfterSelection=await page.locator('#map svg').getAttribute('viewBox');assert.notEqual(viewAfterSelection,viewAfterZoom,'selection zoom must focus the active component')
- await page.locator('#resetView').click();assert.equal(await page.locator('#map svg').getAttribute('viewBox'),'0 0 760 430','reset view must restore the canonical view')
+ await editTool('resetView');assert.equal(await page.locator('#map svg').getAttribute('viewBox'),await page.locator('#map').evaluate(el=>'0 0 '+el.clientWidth+' '+el.clientHeight),'reset view must restore the canonical view')
  const viewBeforeWheel=await page.locator('#map svg').getAttribute('viewBox');const mapBox=await page.locator('#map').boundingBox();assert.ok(mapBox);await page.mouse.move(mapBox.x+mapBox.width*.7,mapBox.y+mapBox.height*.35);await page.mouse.wheel(0,-240);const viewAfterWheel=await page.locator('#map svg').getAttribute('viewBox');assert.notEqual(viewAfterWheel,viewBeforeWheel,'cursor-centered wheel zoom must change the canvas view')
  const emptyPoint=await page.evaluate(()=>{
   const rect=document.getElementById('map').getBoundingClientRect()
@@ -205,7 +238,7 @@ async function main(){
   return null
  })
  assert.ok(emptyPoint,'canvas must expose an empty pan surface')
- const viewBeforePan=viewAfterZoom
+ const viewBeforePan=viewAfterWheel
  await page.mouse.move(emptyPoint.x,emptyPoint.y);await page.mouse.down();await page.mouse.move(emptyPoint.x-30,emptyPoint.y-20);await page.mouse.up()
  const viewAfterPan=await page.locator('#map svg').getAttribute('viewBox')
  assert.notEqual(viewAfterPan,viewBeforePan,'dragging empty canvas must pan the view')
@@ -214,19 +247,19 @@ async function main(){
  assert.ok(wired.wires.length>=1)
  assert.equal(wired.loads[5].angle,90,'rotation must persist in project state')
  const removedBefore=await page.locator('#map [data-part]').count()
- await page.locator('#pick').selectOption(String(lastIndex));await page.locator('#remove').click()
+ await editTool('pick','selectOption',String(lastIndex));await editTool('remove')
  await page.waitForFunction(count=>document.querySelectorAll('#map [data-part]').length===count-1,removedBefore)
  const removedCount=await page.locator('#map [data-part]').count()
- await page.locator('#undo').click();await page.waitForFunction(count=>document.querySelectorAll('#map [data-part]').length===count+1,removedCount)
+ await editTool('undo');await page.waitForFunction(count=>document.querySelectorAll('#map [data-part]').length===count+1,removedCount)
  const restoredCount=await page.locator('#map [data-part]').count()
- await page.locator('#redo').click();await page.waitForFunction(count=>document.querySelectorAll('#map [data-part]').length===count-1,restoredCount)
+ await editTool('redo');await page.waitForFunction(count=>document.querySelectorAll('#map [data-part]').length===count-1,restoredCount)
  const afterRedo=await page.evaluate(()=>JSON.parse(localStorage.cmWorkspace).projects[0].circuits[0])
  assert.equal(afterRedo.loads.length,queries.length-1)
  assert.equal(afterRedo.loads[5].angle,90)
  await page.reload({waitUntil:'domcontentloaded'})
  await page.waitForFunction(()=>document.documentElement.dataset.startup==='ready')
- await page.getByRole('button',{name:'Architect'}).click()
- await page.getByRole('button',{name:'Components'}).click()
+ await page.locator('#nav [data-go="Architect"]').click()
+ if(!(await page.locator('#filter').isVisible()))await page.locator('#studioAdd').click()
  await page.waitForFunction(()=>document.getElementById('library')?.open&&document.getElementById('filter')?.getClientRects().length>0)
  await page.waitForFunction(count=>document.querySelectorAll('#map [data-part]').length===count,afterRedo.loads.length)
  const reopened=await page.evaluate(()=>JSON.parse(localStorage.cmWorkspace).projects[0].circuits[0])
@@ -249,8 +282,8 @@ async function main(){
  assert.equal(lazyPlaced,lazyBefore+1,'lazy-loaded component must be placeable after reload')
  await page.reload({waitUntil:'domcontentloaded'})
  await page.waitForFunction(()=>document.documentElement.dataset.startup==='ready')
- await page.getByRole('button',{name:'Architect'}).click()
- await page.getByRole('button',{name:'Components'}).click()
+ await page.locator('#nav [data-go="Architect"]').click()
+ if(!(await page.locator('#filter').isVisible()))await page.locator('#studioAdd').click()
  await page.waitForFunction(()=>document.getElementById('library')?.open&&document.getElementById('filter')?.getClientRects().length>0)
  await page.waitForFunction(count=>document.querySelectorAll('#map [data-part]').length===count,lazyPlaced+0)
  const lazyReloaded=await page.locator('#map [data-part]').count()
@@ -265,7 +298,7 @@ async function main(){
  assert.equal(persistedAppearance.theme,'Engineering Blueprint');assert.equal(persistedAppearance.pattern,'dots');assert.equal(persistedAppearance.visible,'false');assert.equal(persistedAppearance.spacing,'32px')
  const evidence={viewports:[{width:1366,height:768},{width:1920,height:1080}],shell:true,appearance, persistedAppearance,libraryVisible:true,selected,visualLabelMetrics,editing,placement:{before,after,afterRemoval:removedCount,afterUndo:restoredCount,afterRedo:await page.locator('#map [data-part]').count()},lazyReload:{query:'XL6009',placedAfterReload:lazyPlaced,lazyReloadedParts:lazyReloaded,searchableAfterReload:true},visibleParts:visible.length,reopenedVisible,terminals:await page.locator('#map [data-node]').count(),wires:reopened.wires.length,persistedLoads:reopened.loads.length,rotation:reopened.loads[5].angle,zoomPan:true,undoRedo:true,reloaded:true,pageErrors:errors}
  fs.writeFileSync(path.join(process.cwd(),'browser-ide-acceptance.json'),JSON.stringify(evidence,null,2)+'\n')
- await browser.close()
  console.log(JSON.stringify(evidence))
+ } finally { await browser.close() }
 }
 main().catch(error=>{console.error(error.stack||error);process.exitCode=1})

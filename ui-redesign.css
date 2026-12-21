@@ -75,6 +75,20 @@ main[data-route=Academy] #inspectorRail{display:none}
  main[data-route=Review]>nav#nav button{justify-content:flex-start;padding-inline:12px}
  main[data-route=Review]>nav#nav button span{display:inline}
 }
+
+.asset-fallback:has(+ image) { display:none }
+#Studio #tools { align-items:flex-start }
+#Studio #tools .canvas-more[open] { display:block; overflow:visible; max-height:none }
+#Studio #tools .canvas-more .canvas-menu-panel { position:absolute; top:100%; right:0; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); align-items:center; gap:4px; padding:8px; width:min(264px,70vw); max-height:50vh; overflow:auto; border:1px solid var(--line); background:var(--surface); border-radius:8px }
+.canvas-menu-panel select { grid-column:span 2; width:100% }
+#Firmware #editor { display:grid; grid-template-columns:auto minmax(0,1fr); background:#101316 }
+#Firmware #lineNumbers { grid-area:1/1 }
+#Firmware #sketch, #Firmware #syntaxHighlight { grid-area:1/2; width:100%; height:clamp(230px,42vh,600px); margin:0; padding:14px 10px; border:0; box-sizing:border-box; font:13px/21px Consolas,monospace; white-space:pre; tab-size:4 }
+#Firmware #syntaxHighlight { overflow:hidden; color:#e8edf3; pointer-events:none; background:transparent }
+#Firmware #sketch { position:relative; color:transparent; caret-color:white; background:transparent }
+#Firmware #sketch::placeholder { color:#a6b4c4 }
+#Firmware #lineNumbers { height:auto }
+#Firmware button:disabled { opacity:.52 }
 .studio-selection{display:none}
 main[data-route=Architect] .studio-selection:not([hidden]){display:block;padding:18px;margin:0 0 12px;border-radius:17px;box-shadow:0 5px 0 #8291a21a}
 .studio-selection header,.studio-selection>div{display:flex;align-items:center;justify-content:space-between;gap:10px}
@@ -208,7 +222,7 @@ main[data-route=Architect] #componentRail #parts{max-height:calc(100vh - 255px);
 .component-rail #parts .physical-card small{font-size:10px;color:var(--muted)}
 .physical-evidence-badge{display:block;margin-top:3px;font-style:normal;font-size:9px;color:#14786d}
 .physical-evidence-badge[data-status="incomplete"]{color:#a35c32}
-main[data-route=Architect] #Studio>div.card>section:has(#pick),main[data-route=Architect] #Studio>div.card>#fields,main[data-route=Architect] #Studio>div.card>#source,main[data-route=Architect] #Studio>div.card>[data-go=Power]{display:none}
+main[data-route=Architect] #Studio>div.card>section:not(#tools):has(#pick),main[data-route=Architect] #Studio>div.card>#fields,main[data-route=Architect] #Studio>div.card>#source,main[data-route=Architect] #Studio>div.card>[data-go=Power]{display:none}
 main[data-route=Architect] #instrumentDrawer{max-height:46vh}
 .instrument-drawer[hidden]{display:none!important}
 main[data-route=Architect] #architect{display:none!important}
@@ -255,4 +269,22 @@ main[data-route=Code] #workspaceContext .context-actions{display:none}
  main[data-route=Learn]>nav#nav button span,main[data-route=Review]>nav#nav button span{display:inline;font-size:11px}
  main[data-route=Learn]>nav#nav strong,main[data-route=Review]>nav#nav strong{margin-left:auto;margin-right:auto}
 }
-@media(max-width:900px){main[data-route=Simulate] #workspaceSurface{width:100%;min-height:500px}main[data-route=Simulate] #instrumentDrawer:not([hidden]){position:relative!important;top:auto!important;right:auto!important;bottom:auto!important;left:auto!important;width:100%;max-height:none;border-radius:0}}
+@media(max-width:900px){
+ main[data-route=Simulate] #ideFrame { display:flex; flex-direction:column; overflow:auto }
+ main[data-route=Simulate] #workspaceSurface { width:100%; min-height:0; height:40dvh!important; max-height:40dvh; flex:0 0 40dvh; overflow:auto }
+ main[data-route=Simulate] #map { height:28vh; min-height:150px }
+ main[data-route=Simulate] #instrumentDrawer:not([hidden]) { position:fixed!important; inset:auto 0 34px var(--nav-w,60px)!important; width:auto; height:38dvh; max-height:38dvh; overflow:auto; border-radius:0 }
+ main[data-route=Simulate] #instrumentDrawer #simulationPanel { position:relative; inset:auto; margin:8px }
+}
+#Firmware article { display:grid; grid-template-columns:minmax(0, 2fr) minmax(210px, 1fr); gap:14px; align-items:start }
+#Firmware article > .card:first-child { grid-column:1; grid-row:1 / span 2; min-width:0 }
+#Firmware article > aside { grid-column:2; grid-row:1; min-width:0; overflow-wrap:anywhere }
+#firmwareSerial { grid-column:2; grid-row:2; min-width:0 }
+#Firmware #editor { min-width:0; width:100% }
+#Firmware #buildOutput { white-space:pre-wrap }
+#Firmware section { flex-wrap:wrap }
+@media(max-width:800px){
+ #Firmware article { display:flex; flex-direction:column }
+ #Firmware article > .card { width:100%; box-sizing:border-box }
+ #Firmware article > aside { order:-1 }
+}

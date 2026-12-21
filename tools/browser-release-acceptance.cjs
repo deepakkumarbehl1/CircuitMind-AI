@@ -8,9 +8,10 @@ const { chromium } = require('playwright')
 const createServer = require('../server')
 
 const workspaceChecks = [
-  { name: 'Learn', anchor: '#academy', content: '#lessonBody' },
+  { name: 'Learn', anchor: '#homeDashboard', content: '#homeOpenProject' },
+  { name: 'Academy', anchor: '#academy', content: '#lessonBody' },
   { name: 'Architect', anchor: '#map', content: '#parts' },
-  { name: 'Build', anchor: '#map', content: '#parts' },
+  { name: 'Build', anchor: '#Power', content: '#architecturePanel' },
   { name: 'Simulate', anchor: '#simulationPanel', content: '#simulationStart' },
   { name: 'Code', anchor: '#Firmware', content: '#sketch' },
   { name: 'Review', anchor: '#scanProject', content: '#findings' }
@@ -65,7 +66,7 @@ async function main() {
         assert.equal(legacyRoutes.studio.hash, '#architect')
         assert.match(legacyRoutes.firmware.title, /Code/)
         assert.equal(legacyRoutes.firmware.hash, '#code')
-        assert.match(legacyRoutes.overview.title, /Learn/)
+        assert.match(legacyRoutes.overview.title, /Home/)
         assert.equal(legacyRoutes.overview.hash, '#learn')
         assert.match(legacyRoutes.power.title, /Build/)
         assert.equal(legacyRoutes.power.hash, '#build')
@@ -84,7 +85,8 @@ async function main() {
         })
         assert.deepEqual(dirtyGuard, { supported: true, dirty: true, prevented: true, restored: true }, 'unsaved changes must warn before leaving without affecting the saved workspace')
         assert.equal(await page.locator('#splash').evaluate(element => getComputedStyle(element).display), 'none', 'reduced-motion mode must remove the splash animation')
-        await page.getByRole('button', { name: 'Appearance', exact: true }).click()
+        await page.locator('#projectMenu>summary').click()
+        await page.locator('#themeToggle').click()
         await page.waitForFunction(() => document.getElementById('appearanceDialog')?.open && document.activeElement?.closest?.('#appearanceDialog'))
         const focusLoop = await page.locator('#appearanceDialog').evaluate(dialog => {
           const focusables = [...dialog.querySelectorAll('button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),a[href],[tabindex]:not([tabindex="-1"])')].filter(node => node.getClientRects().length)
@@ -100,12 +102,13 @@ async function main() {
       }
       const seen = []
       for (const check of workspaceChecks) {
-        await page.getByRole('button', { name: check.name, exact: true }).click()
+        console.log('Workspace',viewport.width,check.name)
+        await page.locator('#nav [data-go="'+check.name+'"]').click()
         await page.waitForFunction(({ name, anchor, content }) => {
           const title = document.getElementById('title')?.textContent || ''
           const first = document.querySelector(anchor), second = document.querySelector(content)
           const visible = element => Boolean(element && !element.hidden && element.getClientRects().length)
-          return title.includes(name) && visible(first) && visible(second)
+          return title.includes(name==='Learn'?'Home':name) && visible(first) && visible(second)
         }, check)
         const state = await page.evaluate(({ name, anchor, content }) => {
           const frame = document.getElementById('ideFrame'), rail = document.getElementById('componentRail'), workspace = document.getElementById('workspaceSurface'), inspector = document.getElementById('inspectorRail')
@@ -113,19 +116,20 @@ async function main() {
           const visible = element => Boolean(element && !element.hidden && element.getClientRects().length)
           const overlaps = (a, b) => a && b && a.right > b.left + 1 && b.right > a.left + 1 && a.bottom > b.top + 1 && b.bottom > a.top + 1
           const boxes = { frame: box(frame), rail: box(rail), workspace: box(workspace), inspector: box(inspector), anchor: box(document.querySelector(anchor)), content: box(document.querySelector(content)) }
-          return { name, title: document.getElementById('title')?.textContent || '', nextStep: document.getElementById('workspaceHint')?.textContent || '', visibleAnchor: visible(document.querySelector(anchor)), visibleContent: visible(document.querySelector(content)), boxes, horizontalOverflow: document.documentElement.scrollWidth > window.innerWidth + 1, panelOverlap: overlaps(boxes.rail, boxes.workspace) || overlaps(boxes.workspace, boxes.inspector) }
+          return { name, title: document.getElementById('title')?.textContent || '', nextStep: document.getElementById('workspaceHint')?.textContent || '', visibleAnchor: visible(document.querySelector(anchor)), visibleContent: visible(document.querySelector(content)), boxes, horizontalOverflow: document.documentElement.scrollWidth > window.innerWidth + 1, panelOverlap: overlaps(boxes.rail, boxes.inspector) || (name!=='Architect' && (overlaps(boxes.rail, boxes.workspace) || overlaps(boxes.workspace, boxes.inspector))), libraryAccessible: name!=='Architect'||(()=>{const field=document.querySelector('#filter'),r=box(field);return r&&document.elementFromPoint(r.left+r.width/2,r.top+r.height/2)===field})() }
         }, check)
         assert.equal(state.visibleAnchor, true)
         assert.equal(state.visibleContent, true)
         assert.ok(state.nextStep.trim(), `${check.name} must expose contextual next-step guidance`)
-        if (check.name === 'Architect') {
+        if (check.name === 'Build') {
           assert.ok(await page.locator('#architecturePanel').evaluate(element => !element.hidden && element.getClientRects().length), `Architect architecture map is not integrated at ${viewport.width}px`)
           assert.ok(await page.locator('#architectureMap').count())
         }
         assert.equal(state.horizontalOverflow, false, `${check.name} overflows horizontally at ${viewport.width}px`)
+        assert.ok(state.libraryAccessible, 'Studio drawer search is covered');
         assert.equal(state.panelOverlap, false, `${check.name} panels overlap at ${viewport.width}px`)
         assert.ok(state.boxes.anchor.top < state.boxes.frame.bottom && state.boxes.anchor.bottom > state.boxes.frame.top, `${check.name} anchor is outside the viewport at ${viewport.width}px`)
-        assert.ok(state.boxes.content.top < state.boxes.frame.bottom && state.boxes.content.bottom > state.boxes.frame.top, `${check.name} content is outside the viewport at ${viewport.width}px`)
+        assert.ok(state.boxes.content.top < state.boxes.frame.bottom && state.boxes.content.bottom > state.boxes.frame.top, `${check.name} content is outside the viewport at ${viewport.width}px: ${JSON.stringify(state.boxes)}`)
         seen.push(state)
       }
       const library = page.locator('#library')
@@ -137,22 +141,24 @@ async function main() {
       const card = page.locator('#parts .physical-card:visible').filter({ hasText: 'HC-SR04' }).first()
       assert.equal(await card.count(), 1)
       await card.click()
+      if(!(await filter.isVisible()))await page.locator('#studioAdd').click()
       await filter.fill('resistor')
       await page.waitForFunction(() => Array.from(document.querySelectorAll('#parts .physical-card')).some(card => /resistor/i.test(card.textContent)))
       const resistor = page.locator('#parts .physical-card:visible').first()
       assert.ok(await resistor.count())
       await resistor.click()
       const placement = await page.evaluate(() => ({ parts: document.querySelectorAll('#map [data-part]').length, terminals: document.querySelectorAll('#map [data-node]').length, saved: Boolean(localStorage.cmWorkspace) }))
-      assert.equal(placement.parts, 3)
+      assert.equal(placement.parts, 2)
       assert.ok(placement.terminals >= 2)
       assert.equal(placement.saved, true)
       const terminalNodes = page.locator('#map [data-node]')
-      const boardTerminal = page.locator('#map [data-node="-1"]')
+      const boardTerminal = page.locator('#map [data-node="1"]')
       const loadTerminal = page.locator('#map [data-node="0"]')
       assert.ok(await terminalNodes.count() >= 2 && await boardTerminal.count() >= 1 && await loadTerminal.count() >= 1, `terminal controls missing at ${viewport.width}px`)
       await boardTerminal.first().click()
       await loadTerminal.first().click()
       await page.waitForFunction(() => document.querySelectorAll('#map [data-wire]').length >= 1)
+      await page.locator('.canvas-more>summary').click()
       await page.locator('#pick').selectOption('1')
       await page.locator('#rotatePart').click()
       if (viewport.width === 1920) {
@@ -175,6 +181,8 @@ async function main() {
         await page.getByRole('button', { name: 'Architect', exact: true }).click()
         await page.waitForFunction(count => document.querySelectorAll('#map [data-part]').length === count, journeyParts)
         const downloadWait = page.waitForEvent('download')
+        await page.locator('#nav [data-go="Learn"]').click()
+        if(!(await page.locator('#exportBtn').isVisible()))await page.locator('#projectMenu>summary').click()
         await page.locator('#exportBtn').click()
         const download = await downloadWait
         assert.match(download.suggestedFilename(), /\.json$/i)
@@ -238,6 +246,8 @@ async function main() {
     assert.ok(engineeringFinding.consequence)
     evidence.engineeringFinding = engineeringFinding
     await page.getByRole('button', { name: 'Architect', exact: true }).click()
+    await page.locator('#nav [data-go="Review"]').click()
+    await page.locator('#reviewExtras>summary').click()
     await page.waitForFunction(() => document.getElementById('mentorDock')?.getClientRects().length)
     await page.evaluate(() => {
       const finding = { rule: 'CM-POWER-TREE-006', severity: 'Critical', message: 'HC-SR04 Echo is 5 V logic and the receiving ESP32 input is limited to 3.3 V.', recommendation: 'Add a documented unidirectional voltage divider or level translator.' }
@@ -270,9 +280,11 @@ async function main() {
     evidence.mentor = { state: await page.locator('#mentorState').innerText(), tabs: mentor }
     const projectCount = () => page.locator('#projectPick option').count()
     const beforeProjectCopies = await projectCount()
+    await page.locator('#projectMenu>summary').click()
     await page.locator('#duplicateProject').click()
     await page.waitForFunction(count => document.querySelectorAll('#projectPick option').length === count + 1, beforeProjectCopies)
     assert.match(await page.locator('#status').innerText(), /Duplicated/)
+    if(!(await page.locator('#projectSearch').isVisible()))await page.locator('#projectMenu>summary').click()
     await page.locator('#projectSearch').fill('copy')
     await page.waitForFunction(() => document.querySelectorAll('#projectPick option').length === 1)
     assert.match(await page.locator('#projectPick option').first().innerText(), /copy/i)
@@ -309,4 +321,4 @@ async function main() {
   }
 }
 
-main().catch(error => { console.error(JSON.stringify({ error: error.message }, null, 2)); process.exitCode = 1 })
+main().catch(error => { console.error(JSON.stringify({ error: error.stack||error.message }, null, 2)); process.exitCode = 1 })
