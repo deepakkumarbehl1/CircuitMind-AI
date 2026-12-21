@@ -79,3 +79,5 @@ The product requirement registry remains the source for approved requirements; `
 | APP-BME280-REGISTER-PROBE | Ideal wired BME280 register conversion and persistence | bme280-probe.js; bme280-probe-ui.js | node --test bme280-probe.test.js; node tools/browser-bme280-probe.cjs | Verified | Chrome mouse wiring and reload passed; 437 regression tests passed | Synthetic calibration; no timing or firmware emulation |
 
 | APP-WIRE-SEQUENTIAL-REPLAY | Replay existing routed wires in connection order | canvas.js; studio.js; ui-redesign.css | node tools/browser-wire-replay.cjs | Verified | Chrome sampled sequential draw offsets, stop and completion | Unresolved routes remain dashed; motion preferences respected |
+
+| APP-WIRE-LIVE-ROUTE | Preview snapped routed paths before click or drag completion | canvas.js renderCanvas and pointer handler | node tools/browser-wire-replay.cjs | Verified | Browser compared preview and committed path for both gestures | Unsnapped previews use an elbow |

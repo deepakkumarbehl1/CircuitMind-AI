@@ -99,3 +99,5 @@ The previous assistant response and the current thread’s prior prompts are par
 [BME280 register probe](verification/visual-usability/bme280-probe/README.md) records the production Studio browser journey, source references and model limitations.
 
 [Sequential wire replay](verification/visual-usability/wire-replay/README.md) records actual pointer wiring and animation verification.
+
+[Live wire preview](verification/visual-usability/live-wire-preview/README.md) records click and drag path agreement with the committed wire.

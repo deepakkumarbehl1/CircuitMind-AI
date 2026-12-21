@@ -1,0 +1,33 @@
+{
+  "states": {
+    "first": [
+      {
+        "offset": 75.1601,
+        "length": 142.89
+      },
+      {
+        "offset": 189.36,
+        "length": 189.35999999999996
+      }
+    ],
+    "second": [
+      {
+        "offset": 0,
+        "length": 142.89
+      },
+      {
+        "offset": 110.72,
+        "length": 189.35999999999996
+      }
+    ]
+  },
+  "previewPath": "M453.445 56.256 L438 56.256 L438 168.256 L453.445 168.256",
+  "dragPath": "M533.576 56.256 L533.576 38 L554 38 L554 150 L533.576 150 L533.576 168.256",
+  "previewMotion": "wire-preview-flow",
+  "previewMatchesCommitted": true,
+  "mouseWires": 2,
+  "unchanged": true,
+  "automaticFinish": true,
+  "motionOffRespected": true,
+  "errors": []
+}

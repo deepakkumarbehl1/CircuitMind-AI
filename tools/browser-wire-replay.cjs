@@ -25,8 +25,24 @@ async function main(){
    const g=document.querySelector('#map [data-terminal-group="'+i+'"]'),v=new DOMPoint(p.x,p.y).matrixTransform(g.getScreenCTM())
    return {x:v.x,y:v.y}
   })))
-  for(let j=0;j<2;j++)for(let i=0;i<2;i++)await page.mouse.click(points[i][j].x,points[i][j].y)
+  const out=process.env.CIRCUITMIND_EVIDENCE_DIR||'competition/verification/visual-usability/live-wire-preview'
+  fs.mkdirSync(out,{recursive:true})
+  await page.mouse.click(points[0][0].x,points[0][0].y)
+  await page.mouse.move(points[1][0].x,points[1][0].y)
+  const ghost=page.locator('#ghost.wire-preview-snapped')
+  await ghost.waitFor()
+  const previewPath=await ghost.getAttribute('d')
+  const previewMotion=await ghost.evaluate(el=>getComputedStyle(el).animationName)
+  assert.equal(previewMotion,'wire-preview-flow')
+  await page.screenshot({path:out+'/live-preview.png'})
+  await page.mouse.click(points[1][0].x,points[1][0].y)
+  assert.equal(await page.locator('#map .wire-visible').first().getAttribute('d'),previewPath)
+  await page.mouse.move(points[0][1].x,points[0][1].y);await page.mouse.down()
+  await page.mouse.move(points[1][1].x,points[1][1].y,{steps:4})
+  await ghost.waitFor();const dragPath=await ghost.getAttribute('d')
+  await page.mouse.up()
   await page.waitForFunction(()=>window.CircuitMindStudio.getCircuit().wires.length===2)
+  assert.equal(await page.locator('#map .wire-visible').last().getAttribute('d'),dragPath)
   const before=await page.evaluate(()=>JSON.stringify(window.CircuitMindStudio.getCircuit().wires))
   await page.getByText('Edit tools',{exact:true}).click();await page.locator('#replayWires').click()
   const states=await page.locator('#map .wire-replaying').evaluateAll(els=>{
@@ -40,7 +56,6 @@ async function main(){
   assert.ok(states.first[0].offset>0&&states.first[0].offset<states.first[0].length)
   assert.ok(Math.abs(states.first[1].offset-states.first[1].length)<.1,'second route waits')
   assert.ok(states.second[0].offset<.1&&states.second[1].offset>0&&states.second[1].offset<states.second[1].length)
-  const out=process.env.CIRCUITMIND_EVIDENCE_DIR||'competition/verification/visual-usability/wire-replay'
   await page.getByText('Edit tools',{exact:true}).click()
   fs.mkdirSync(out,{recursive:true});await page.screenshot({path:out+'/sequential.png'})
   await page.getByText('Edit tools',{exact:true}).click()
@@ -51,7 +66,7 @@ async function main(){
   await page.waitForFunction(()=>!document.querySelector('#map .wire-replaying'),null,{timeout:5000})
   await page.locator('#wireMotion').uncheck();await page.locator('#replayWires').click()
   assert.equal(await page.locator('#map .wire-replaying').count(),0);assert.deepEqual(errors,[])
-  fs.writeFileSync(out+'/report.json',JSON.stringify({states,mouseWires:2,unchanged:true,automaticFinish:true,motionOffRespected:true,errors},null,2)+'\n')
+  fs.writeFileSync(out+'/report.json',JSON.stringify({states,previewPath,dragPath,previewMotion,previewMatchesCommitted:true,mouseWires:2,unchanged:true,automaticFinish:true,motionOffRespected:true,errors},null,2)+'\n')
   console.log('Sequential wire replay, stop, finish and motion settings passed')
  }finally{await browser?.close();await new Promise(ok=>server.close(ok))}
 }

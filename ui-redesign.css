@@ -328,6 +328,12 @@ body[data-wire-motion="off"] #map .wire-appearing{animation:none;stroke-dasharra
 /* Replay existing wires in connection order, keeping each physical route intact. */
 #map .wire-replaying{vector-effect:none;stroke-width:var(--draw-width,1.7px);stroke-dasharray:var(--draw-length) var(--draw-length);stroke-dashoffset:var(--draw-length);animation:wire-draw var(--replay-duration) linear var(--replay-delay) both}
 #map .wire-flow-replay{opacity:0;animation:wire-flow 1.4s linear infinite,wire-flow-visible .01s step-end var(--replay-flow-delay) forwards}
+/* The live preview follows the routed path when a terminal is in reach. */
+#map .wire-preview{pointer-events:none;stroke-width:1.7px;animation:wire-preview-flow .7s linear infinite}
+#map .wire-preview-snapped{stroke-dasharray:4 4;opacity:1}
+@keyframes wire-preview-flow{to{stroke-dashoffset:-24}}
+body[data-wire-motion="off"] #map .wire-preview{animation:none}
+@media(prefers-reduced-motion:reduce){#map .wire-preview{animation:none}}
 @media(prefers-reduced-motion:reduce){#map .wire-replaying{animation:none;stroke-dasharray:none;stroke-dashoffset:0}#map .wire-flow-replay{display:none}}
 /* Expanded physical pin maps keep every available label readable. */
 .physical-pin-map{width:min(960px,94vw);max-width:94vw;max-height:96vh;padding:20px;border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--text)}

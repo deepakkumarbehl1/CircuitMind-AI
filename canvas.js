@@ -1,5 +1,5 @@
 // One canvas for documented boards, imported symbols and legacy projects.
-let gesture=null,selectedPad=null,previewPoint=null,selectionBox=null,selectedWire=null,multiSelectMode=false
+let gesture=null,selectedPad=null,previewPoint=null,previewTarget=null,selectionBox=null,selectedWire=null,multiSelectMode=false
 const selectedParts=new Set()
 if(typeof window!=='undefined')window.CircuitMindCanvasSelection=selectedParts
 if($('map')){$('map').tabIndex=0;$('map').setAttribute('role','application');$('map').setAttribute('aria-label','Circuit canvas. Use arrow keys to nudge selected components.')}
@@ -572,7 +572,15 @@ function renderCanvas(){
  let junctionMarkup=''
  for(const [id,count] of junctions){if(count<2)continue;const point=spots.get(id);if(!point)continue;junctionMarkup+='<circle class="junction-indicator" data-junction="'+id+'" cx="'+point.x+'" cy="'+point.y+'" r="5"><title>Connected junction · '+count+' wires</title></circle>'}
  const startNode=selectedPad||gesture?.node,start=startNode&&spots.get(key(startNode)),end=previewPoint
- const preview=start&&end?'<path id="ghost" class="wire-preview" d="M'+start.x+' '+start.y+' C'+(start.x+45)+' '+start.y+' '+(end.x-45)+' '+end.y+' '+end.x+' '+end.y+'" fill="none"/>'+('<g class="wire-crosshair"><path d="M'+(end.x-9)+' '+end.y+'H'+(end.x+9)+'M'+end.x+' '+(end.y-9)+'V'+(end.y+9)+'"/></g>'):'<path id="ghost" class="wire-preview" fill="none"/>'
+ let preview='<path id="ghost" class="wire-preview" fill="none"/>'
+ if(start&&end){
+  // Snap previews use the same obstacle-aware path as a committed wire.
+  const snapped=previewTarget&&spots.get(key(previewTarget))
+  const route=snapped?routedPath(start,snapped,startNode,previewTarget):null
+  const points=route?.points||[start,{x:end.x,y:start.y},end]
+  const path=points.map((p,i)=>(i?'L':'M')+p.x+' '+p.y).join(' ')
+  preview='<path id="ghost" class="wire-preview'+(snapped&&route?.resolved?' wire-preview-snapped':'')+'" d="'+path+'" fill="none"/><g class="wire-crosshair"><path d="M'+(end.x-9)+' '+end.y+'H'+(end.x+9)+'M'+end.x+' '+(end.y-9)+'V'+(end.y+9)+'"/></g>'
+ }
  const selection=selectionBox?'<rect class="selection-box" x="'+Math.min(selectionBox.x,selectionBox.x2)+'" y="'+Math.min(selectionBox.y,selectionBox.y2)+'" width="'+Math.abs(selectionBox.x2-selectionBox.x)+'" height="'+Math.abs(selectionBox.y2-selectionBox.y)+'" fill="rgba(119,230,210,.12)" stroke="#77e6d2" stroke-dasharray="6 4" pointer-events="none"/>':''
  map.innerHTML='<svg viewBox="'+[view.x,view.y,view.w,view.h].join(' ')+'" font-family="monospace">'+HardwareArt.defs+wires+bodies+crossingMarkup+junctionMarkup+contacts+preview+selection+'</svg>'
  HardwareArt.bind(map)
@@ -839,7 +847,7 @@ map.onpointerdown=e=>{
  }
  if(e.isPrimary&&e.pointerId)map.setPointerCapture(e.pointerId)
  const g=gesture={id:e.pointerId,p,state:snapshot(),node}
- previewPoint=node?point(e):null
+ previewPoint=node?point(e):null;previewTarget=null
  if(part){
   g.i=Number(part.dataset.part);g.origin=layout()[g.i+1]
   if(e.shiftKey){const previous=idx;if(!selectedParts.size&&previous>=0&&previous!==g.i)selectedParts.add(previous);if(selectedParts.has(g.i))selectedParts.delete(g.i);else selectedParts.add(g.i);idx=g.i;gesture=null;renderCanvas();return}
@@ -849,9 +857,22 @@ map.onpointerdown=e=>{
   g.group=[...selectedParts];g.origins=new Map(selectedLayout().map(item=>[item.i,item]));g.locked=g.group.some(i=>i>=0&&d.loads[i]?.locked)
  }
 }
+let wireHoverFrame=0,wireHoverPoint=null
 map.onpointermove=e=>{
  const g=gesture
- if(!g||g.id!==e.pointerId)return
+ if(!g){
+  if(selectedPad){
+   wireHoverPoint={clientX:e.clientX,clientY:e.clientY}
+   if(!wireHoverFrame)wireHoverFrame=requestAnimationFrame(()=>{
+    wireHoverFrame=0
+    if(!selectedPad||gesture||!wireHoverPoint)return
+    previewTarget=padAtPoint(wireHoverPoint.clientX,wireHoverPoint.clientY)
+    previewPoint=terminalWorld(previewTarget)||point(wireHoverPoint);renderCanvas()
+   })
+  }
+  return
+ }
+ if(g.id!==e.pointerId)return
  // A browser can deliver a final hover move after a captured pointer has
  // already been released. Never treat that stale, buttonless event as a pan
  // or component drag; clear the gesture so the next real pointer-down can
@@ -859,7 +880,7 @@ map.onpointermove=e=>{
  if(e.buttons===0){gesture=null;previewPoint=null;selectionBox=null;return}
  const p=point(e)
  if(g.selecting){selectionBox.x2=p.x;selectionBox.y2=p.y;renderCanvas();return}
- if(g.node){const end=padAtPoint(e.clientX,e.clientY);previewPoint=terminalWorld(end)||p;renderCanvas();return}
+ if(g.node){previewTarget=padAtPoint(e.clientX,e.clientY);previewPoint=terminalWorld(previewTarget)||p;renderCanvas();return}
  if(g.origin){
   if(g.locked){$('hint').textContent='Placement blocked: unlock the selected component first.';return}
   const dx=p.x-g.p.x,dy=p.y-g.p.y,group=g.group||[g.i],positions=[]
@@ -889,7 +910,7 @@ map.onpointerup=e=>{
  gesture=null
  if(g.selecting){const box={left:Math.min(selectionBox.x,selectionBox.x2),right:Math.max(selectionBox.x,selectionBox.x2),top:Math.min(selectionBox.y,selectionBox.y2),bottom:Math.max(selectionBox.y,selectionBox.y2)};selectedParts.clear();layout().forEach(item=>{const candidate=placementBox(item.p,item.left,item.top,item.angle,0);if(boxesOverlap(box,candidate))selectedParts.add(item.i)});selectionBox=null;idx=[...selectedParts].find(i=>i>=0)??idx;renderCanvas();return}
  const end=padAtPoint(e.clientX,e.clientY)
- previewPoint=null
+ previewPoint=null;previewTarget=null
  if(g.node){
   const candidates=terminalCandidatesAtPoint(e.clientX,e.clientY)||[]
   if(candidates.length>1){
@@ -904,9 +925,14 @@ map.onpointerup=e=>{
  edit()
 }
 map.onpointercancel=()=>{
- previewPoint=null
+ previewPoint=null;previewTarget=null
  selectionBox=null
  if(gesture){d=gesture.state.d;idx=gesture.state.idx;gesture=null;edit()}
+}
+map.onpointerleave=()=>{
+ if(wireHoverFrame)cancelAnimationFrame(wireHoverFrame)
+ wireHoverFrame=0;wireHoverPoint=null
+ if(!gesture&&previewPoint){previewPoint=null;previewTarget=null;renderCanvas()}
 }
 if($('rotateBoard'))$('rotateBoard').onclick=()=>{
  const p=Parts.model(d,true),next=((d.angle||0)+90)%360,o=layout()[0]
