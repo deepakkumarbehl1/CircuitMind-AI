@@ -94,7 +94,7 @@
    const {x,y,label,side,labelX,labelY,pin,anchor}=entry
    const g=el('g',{tabindex:0,role:'button','aria-label':'Locate '+label+', source ID '+pin.id,'data-pin-id':pin.id,class:'pin-map-entry'})
    const title=el('title')
-   title.textContent=label+' · source label '+pin.label+' · source ID '+pin.id+' · '+(pin.positionEvidence?.status||(pin.illustrationPosition?'Manufacturer illustration center matched; PCB position unverified':'manufacturer position unverified'))+(pin.positionEvidence?' · '+pin.positionEvidence.boardPad:'')+(pin.positionEvidence?.seriesPath?' · Via '+pin.positionEvidence.seriesPath.element+' to '+pin.positionEvidence.seriesPath.toNet:'')
+   title.textContent=label+' · source label '+pin.label+' · source ID '+pin.id+' · '+(layoutView?'Manufacturer PCB pad center':pin.positionEvidence?.status||(pin.illustrationPosition?'Manufacturer illustration center matched; PCB position unverified':'manufacturer position unverified'))+(pin.positionEvidence?' · '+pin.positionEvidence.boardPad:'')+(pin.positionEvidence?.seriesPath?' · Via '+pin.positionEvidence.seriesPath.element+' to '+pin.positionEvidence.seriesPath.toNet:'')
    g.append(title)
    const endX=side<2?(side?labelX-8:labelX+8):labelX,endY=side===2?labelY+7:side===3?labelY-9:labelY
    const leader=el('path',{d:'M'+x+' '+y+' L'+endX+' '+endY,fill:'none',stroke:'#829ba9','stroke-width':1})
@@ -116,15 +116,16 @@
    const link=document.createElement('a');link.href=headerDoc.source;link.target='_blank';link.rel='noopener noreferrer'
    link.textContent='Manufacturer header guide · '+headerDoc.revision;dialog.append(link)
   }
-  if(!headerDoc)root.CircuitMindPinAgreement?.load().then(index=>{
-   agreement.textContent=(layoutView?'PCB positions are matched to the manufacturer board source. ':'Assembled view. ')+root.CircuitMindPinAgreement.describe(root.CircuitMindPinAgreement.match(index,part))
+  if(layoutView)agreement.textContent=displayPart.pads.length+' PCB solder-pad centers are matched to the pinned manufacturer board source. This does not verify connector mating positions.'
+  else if(!headerDoc)root.CircuitMindPinAgreement?.load().then(index=>{
+   agreement.textContent='Assembled view. '+root.CircuitMindPinAgreement.describe(root.CircuitMindPinAgreement.match(index,part))
   }).catch(()=>{agreement.textContent='Source comparison unavailable. Verify the physical pinout before wiring.'})
   if(pcb){
    const toggle=document.createElement('button');toggle.type='button'
    toggle.textContent=layoutView?'View assembled module':'View manufacturer PCB layout'
    toggle.onclick=()=>{dialog.close();open(part,{art,locate,layoutView:!layoutView})}
    dialog.append(toggle)
-   if(layoutView){const note=document.createElement('p');note.textContent='Source-derived top PCB layout. Canvas artwork remains the assembled module view.'+(pcb.partial?' '+pcb.omittedPinIds.length+' port locations are unverified and omitted from this view. View the assembled module for those terminals.':'');dialog.append(note)}
+   if(layoutView){const note=document.createElement('p');note.textContent='Source-derived top PCB layout. Markers indicate solder-pad centers, which can differ from connector mating positions. Canvas artwork remains the assembled module view.'+(pcb.assembledUnverifiedPinIds?.length?' '+pcb.assembledUnverifiedPinIds.length+' assembled-view port positions remain unverified.':'');dialog.append(note)}
   }
   const illustration=root.CircuitMindPinAgreement?.illustrationMatch(part)
   if(illustration){

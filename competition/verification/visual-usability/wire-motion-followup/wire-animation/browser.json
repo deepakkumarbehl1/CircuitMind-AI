@@ -1,0 +1,17 @@
+{
+  "animation": {
+    "name": "wire-draw",
+    "length": 142.89,
+    "offset": "118.237px"
+  },
+  "hover": {
+    "fill": "rgba(0, 0, 0, 0)",
+    "stroke": "rgba(0, 0, 0, 0)"
+  },
+  "disabled": {
+    "animation": "none",
+    "dash": "none"
+  },
+  "mouseWires": 2,
+  "errors": []
+}

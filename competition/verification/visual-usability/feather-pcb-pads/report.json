@@ -1,0 +1,49 @@
+{
+  "board": {
+    "controller": true,
+    "ports": [
+      39,
+      38,
+      37,
+      35,
+      36,
+      8,
+      14,
+      15,
+      16,
+      17,
+      18,
+      3,
+      4
+    ],
+    "evidence": {
+      "value": {
+        "SDA": 3,
+        "SCL": 4,
+        "MOSI": 35,
+        "SCK": 36,
+        "MISO": 37,
+        "A0": 18,
+        "A1": 17,
+        "A2": 16,
+        "A3": 15,
+        "A4": 14,
+        "A5": 8,
+        "TX": 39,
+        "RX": 38
+      },
+      "source": "https://github.com/espressif/arduino-esp32/blob/master/variants/adafruit_feather_esp32s3_reversetft/pins_arduino.h",
+      "condition": "Arduino board aliases; other pin numbers are unverified."
+    }
+  },
+  "physicalWire": true,
+  "persisted": true,
+  "groundLabels": [
+    "GND [5]",
+    "GND [71]"
+  ],
+  "pcbHeaderPositions": 28,
+  "pcbPadPositions": 34,
+  "assembledUnverifiedPortLocations": 6,
+  "errors": []
+}

@@ -215,7 +215,11 @@
    const proof=window.CircuitMindBoardPinEvidence?.find(b=>b.variant===p.variant&&b.libraryRow===layout.libraryRow&&b.source===layout.source&&b.revision===layout.revision)
    if(!proof||pins.size+omitted.size!==p.pads.length||!p.pads.every(pin=>pins.has(pin.id)!==omitted.has(pin.id))||
     !layout.pins.every(pin=>proof.pins.some(p=>p.id===pin.id&&p.label===pin.label&&p.status==='board-position-matched')))continue
-  }else if(!p.pads.every(pin=>pins.get(pin.id)?.label===pin.label))continue
+  }else{
+   const proof=window.CircuitMindBoardPinEvidence?.find(b=>b.variant===p.variant&&b.libraryRow===layout.libraryRow&&b.source===layout.source&&b.revision===layout.revision)
+   if(!proof||!p.pads.every(pin=>pins.get(pin.id)?.label===pin.label&&pins.get(pin.id)?.positionBasis==='pcb-pad'&&
+    proof.pins.some(q=>q.id===pin.id&&q.label===pin.label&&['board-position-matched','port-net-matched-location-unverified'].includes(q.status))))continue
+  }
   p.boardLayoutEvidence={...layout,asset:'/'+layout.asset}
  }
  // Keep every source row for provenance and audit, but expose one deterministic

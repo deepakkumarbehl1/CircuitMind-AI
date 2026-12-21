@@ -36,6 +36,7 @@ function summarize(profile,proofs=boardProofs){
   terminalCount:pins.size,packagePinoutMatches:packageMatched?pins.size:0,pcbPositionMatches:matching.filter(p=>p.status==='board-position-matched').length,
   completePcbPositionCoverage:pins.size>0&&matching.length===pins.size&&new Set(matching.map(p=>p.id)).size===pins.size&&matching.every(p=>p.status==='board-position-matched'),
   pcbLayoutView:profile.boardLayoutEvidence?(profile.boardLayoutEvidence.partial?'partial':'complete'):null,
+  assembledUnverifiedPcbPositions:profile.boardLayoutEvidence?.assembledUnverifiedPinIds?.length||0,
   documentedOnboardPullups:e.onboardPullups?.connections?.length||0,
   pcbNetOnlyMatches:matching.filter(p=>p.status==='port-net-matched-location-unverified').length,
   pcbSource:proof?.source||null,unknownFields:e.unknownFields||[],conflicts:e.conflicts||[]}
@@ -88,6 +89,7 @@ function run(){
   profilesWithDocumentedBoardPowerPaths:profiles.filter(p=>p.documentedBoardPowerPath).length,
   completePcbLayoutViews:profiles.filter(p=>p.pcbLayoutView==='complete').length,
   partialPcbLayoutViews:profiles.filter(p=>p.pcbLayoutView==='partial').length,
+  pcbViewsWithUnverifiedAssembledPositions:profiles.filter(p=>p.assembledUnverifiedPcbPositions>0).length,
   profilesWithDocumentedOnboardPullups:profiles.filter(p=>p.documentedOnboardPullups>0).length,
   scope:'Runtime manufacturer-guide fields and separately matched PCB terminal evidence. Partial evidence does not certify complete electrical safety.',
   verificationQueueCounts:verificationQueue.reduce((a,r)=>(a[r.status]=(a[r.status]||0)+1,a),{}),

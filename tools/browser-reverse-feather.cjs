@@ -39,6 +39,8 @@ async function main(){
   assert.equal(board.controller,true);assert.ok(board.ports.includes(3));assert.match(board.evidence.source,/arduino-esp32/)
   if(!(await page.locator('#pick').isVisible()))await page.getByText('Edit tools',{exact:true}).click()
   await page.locator('#pick').selectOption('0')
+  const groundLabels=await page.locator('#map [data-terminal-group="0"] .terminal-label').allTextContents()
+  assert.ok(groundLabels.some(s=>/GND\s*\[\d+\]/i.test(s)),'Repeated ground labels identify their physical pin numbers')
   const evidence=page.locator('#studioSelectedEvidence')
   if(!(await evidence.evaluate(el=>el.open)))await evidence.locator(':scope > summary').click()
   assert.ok(await evidence.getByRole('link',{name:/source ↗/i}).count())
@@ -51,8 +53,9 @@ async function main(){
   await page.locator('#studioFullPinMap').click()
   const dialog=page.locator('.physical-pin-map')
   await dialog.getByRole('button',{name:'View manufacturer PCB layout'}).click()
-  assert.ok(await dialog.getByText(/6 port locations are unverified/).isVisible())
-  assert.equal(await dialog.locator('[data-pin-id]').count(),28)
+  assert.ok(await dialog.getByText(/6 assembled-view port positions remain unverified/).isVisible())
+  assert.ok(await dialog.getByText(/Markers indicate solder-pad centers/).isVisible())
+  assert.equal(await dialog.locator('[data-pin-id]').count(),34)
   const out=process.env.CIRCUITMIND_EVIDENCE_DIR||'.review/reverse-feather'
   fs.mkdirSync(out,{recursive:true});await page.screenshot({path:out+'/pcb-pin-map.png'})
   await dialog.getByRole('button',{name:'Close',exact:true}).click()
@@ -68,7 +71,7 @@ async function main(){
   if(!(await evidence.evaluate(el=>el.open)))await evidence.locator(':scope > summary').click()
   await evidence.locator('details').filter({hasText:'Controller GPIOs'}).locator('summary').click()
   await page.screenshot({path:out+'/studio.png'})
-  fs.writeFileSync(out+'/report.json',JSON.stringify({board,physicalWire:true,persisted:true,pcbHeaderPositions:28,unverifiedPortLocations:6,errors},null,2)+'\n')
+  fs.writeFileSync(out+'/report.json',JSON.stringify({board,physicalWire:true,persisted:true,groundLabels:groundLabels.filter(s=>/GND/i.test(s)),pcbHeaderPositions:28,pcbPadPositions:34,assembledUnverifiedPortLocations:6,errors},null,2)+'\n')
   console.log('Reverse Feather placement, GPIO mapping, wiring and reload passed')
  }finally{await browser?.close();await new Promise(ok=>server.close(ok))}
 }

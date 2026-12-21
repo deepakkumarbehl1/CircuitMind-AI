@@ -318,7 +318,7 @@ main[data-route=Code] #workspaceContext .context-actions{display:none}
 body[data-wire-motion="off"] #map .wire-flow{display:none}
 @keyframes wire-flow{to{stroke-dashoffset:-24}}
 /* Trace each newly connected wire along its routed path, then show flow. */
-#map .wire-appearing{vector-effect:none;stroke-width:var(--draw-width,1.7px);stroke-dasharray:var(--draw-length) var(--draw-length);stroke-dashoffset:var(--draw-length);animation:wire-draw .85s linear var(--draw-delay,0s) both}
+#map .wire-appearing{vector-effect:none;stroke-width:var(--draw-width,1.7px);stroke-dasharray:var(--draw-length) var(--draw-length);stroke-dashoffset:var(--draw-length);animation:wire-draw var(--draw-duration,1.5s) linear var(--draw-delay,0s) both}
 @keyframes wire-draw{to{stroke-dashoffset:0}}
 #map .wire-flow-wait{opacity:0;animation:wire-flow 1.4s linear infinite,wire-flow-visible .01s step-end var(--reveal-remaining,.85s) forwards}
 @keyframes wire-flow-visible{to{opacity:1}}

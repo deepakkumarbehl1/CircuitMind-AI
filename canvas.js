@@ -269,7 +269,6 @@ function labelPlan(p,zoomScale){
  const displayName=pin=>{
   const raw=String(pin.label||pin.id),name=globalThis.CircuitMindPinLabel?.format(raw).text||raw,number=String(pin.number||pin.id).replace(/^connector(\d+)$/i,'$1')
   if(counts.get(raw)<2)return null
-  if(/^connector\d+$/i.test(pin.id)&&(!pin.number||pin.number===pin.id))return name
   return name+' ['+number+(numberCounts.get(raw+'|'+number)>1?' · '+pin.id:'')+']'
  }
  const sides=new Map(p.pads.map(pin=>[pin.id,pin.x<p.w/2?'left':'right']))
@@ -486,7 +485,7 @@ function detectRoutedCrossings(wires,paths){
 function crossingIsConnected(crossing){return Boolean((d.crossings||[]).some(item=>(item.a===crossing.a&&item.b===crossing.b)||(item.a===crossing.b&&item.b===crossing.a))) }
 let terminalHits=[]
 // Keep the reveal clock across canvas redraws while a new wire is drawn.
-const wireRevealStarts=new Map(),wireRevealDuration=850
+const wireRevealStarts=new Map(),wireRevealDuration=1500
 const wireRouteCache=new Map()
 // Replay is presentation only. Its clock survives SVG redraws during zoom/pan.
 let wireReplay=null,wireReplayTimer=null
@@ -501,7 +500,7 @@ window.CircuitMindReplayWires=()=>{
  if(!edges.length)return false
  const reduced=window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
  if(document.body.dataset.wireMotion==='off'||reduced)return false
- const keys=edges.map(pair=>Parts.edgeKey(pair)),step=Math.min(850,12000/keys.length)
+ const keys=edges.map(pair=>Parts.edgeKey(pair)),step=Math.min(1500,30000/keys.length)
  wireReplay={start:performance.now(),keys,step}
  wireReplayTimer=setTimeout(()=>{stopWireReplay();renderCanvas()},step*keys.length+50)
  renderCanvas();return true
@@ -582,7 +581,7 @@ function renderCanvas(){
   if(!revealing)wireRevealStarts.delete(edge)
   const revealClass=replaying?' wire-replaying':revealing?' wire-appearing':''
   const drawLength=(route.points||[]).slice(1).reduce((sum,p,i)=>sum+Math.hypot(p.x-route.points[i].x,p.y-route.points[i].y),0)
-  const revealAttrs=replaying?' style="--draw-length:'+Math.max(.01,drawLength)+'px;--draw-width:'+(1.7/zoomScale)+'px;--replay-delay:'+replayDelay/1000+'s;--replay-duration:'+wireReplay.step/1000+'s"':revealing?' style="--draw-length:'+Math.max(.01,drawLength)+'px;--draw-width:'+(1.7/zoomScale)+'px;--draw-delay:-'+Math.max(0,elapsed)/1000+'s"':''
+  const revealAttrs=replaying?' style="--draw-length:'+Math.max(.01,drawLength)+'px;--draw-width:'+(1.7/zoomScale)+'px;--replay-delay:'+replayDelay/1000+'s;--replay-duration:'+wireReplay.step/1000+'s"':revealing?' style="--draw-length:'+Math.max(.01,drawLength)+'px;--draw-width:'+(1.7/zoomScale)+'px;--draw-duration:'+wireRevealDuration/1000+'s;--draw-delay:-'+Math.max(0,elapsed)/1000+'s"':''
   const flowStyle='--flow-color:'+HardwareArt.esc(color)+(replaying?';--replay-flow-delay:'+Math.max(0,replayDelay+wireReplay.step)/1000+'s':revealing?';--reveal-remaining:'+Math.max(0,wireRevealDuration-elapsed)/1000+'s':'')
   if(route.points)wirePaths.set(Parts.edgeKey([a,z]),route.points)
   wires+='<g data-route="'+(route.resolved?'resolved':'unresolved')+'" data-wire="'+i+'" data-selected="'+highlighted.has(i)+'" data-revealing="'+(revealing||replaying)+'" tabindex="0" role="button" aria-label="Wire '+HardwareArt.esc(h.id+' '+h.label+' to '+t.label)+'. Shift-click to highlight this net."><title>'+HardwareArt.esc(h.id+' '+h.label+' → '+t.label)+' · Click to disconnect · Shift-click to highlight net</title><path class="wire-hit" d="'+path+'" stroke="transparent" stroke-width="16" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path class="wire-visible'+revealClass+(highlighted.has(i)?' wire-selected':'')+'"'+revealAttrs+' d="'+path+'" stroke="'+color+'" stroke-dasharray="'+(route.resolved?'none':'5 5')+'" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'+(route.resolved?'<path class="wire-flow'+(replaying?' wire-flow-replay':revealing?' wire-flow-wait':'')+'" style="'+flowStyle+'" d="'+path+'" fill="none" stroke-linecap="round" stroke-linejoin="round"/>':'')+'</g>'

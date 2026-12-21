@@ -50,7 +50,7 @@ async function main(){
    if(animations.some(a=>!a))return null
    animations.forEach(a=>{a.pause();a.currentTime=400})
    const read=()=>els.map(el=>({offset:parseFloat(getComputedStyle(el).strokeDashoffset),length:parseFloat(getComputedStyle(el).getPropertyValue('--draw-length'))}))
-   const first=read();animations.forEach(a=>a.currentTime=1200);return {first,second:read()}
+   const first=read();animations.forEach(a=>a.currentTime=1800);return {first,second:read()}
   })
   assert.ok(states);assert.equal(states.first.length,2)
   assert.ok(states.first[0].offset>0&&states.first[0].offset<states.first[0].length)
@@ -61,7 +61,7 @@ async function main(){
   assert.equal(await page.locator('#map .wire-replaying').count(),0)
   assert.equal(await page.evaluate(()=>JSON.stringify(window.CircuitMindStudio.getCircuit().wires)),before)
   await page.locator('#replayWires').click()
-  await page.waitForFunction(()=>!document.querySelector('#map .wire-replaying'),null,{timeout:5000})
+  await page.waitForFunction(()=>!document.querySelector('#map .wire-replaying'),null,{timeout:7000})
   await page.getByText('Edit tools',{exact:true}).click()
   await page.locator('#wireMotion').uncheck();await page.locator('#replayWires').click()
   assert.equal(await page.locator('#map .wire-replaying').count(),0);assert.deepEqual(errors,[])

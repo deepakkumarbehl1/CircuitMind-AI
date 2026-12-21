@@ -2,6 +2,7 @@
 // This is a layout view, not a photograph or a fabrication model.
 const {DOMParser}=require('@xmldom/xmldom')
 const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto')
+const {readBoard}=require('./eagle-board-pins.cjs')
 const dir=path.join(__dirname,'../competition/verification/visual-usability/board-sources')
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'}[c]))
 const children=n=>Array.from(n.childNodes||[]).filter(x=>x.nodeType===1)
@@ -111,18 +112,24 @@ function generate(){
  for(const board of evidence){
   const config=fs.readdirSync(dir).filter(f=>f.endsWith('-map.json')).map(f=>JSON.parse(fs.readFileSync(path.join(dir,f),'utf8'))).find(c=>c.variant===board.variant)
   if(!config)continue
-  const positioned=board.pins.filter(p=>p.status==='board-position-matched')
-  if(!positioned.length||board.pins.some(p=>!['board-position-matched','port-net-matched-location-unverified'].includes(p.status)))continue
+  if(board.pins.some(p=>!['board-position-matched','port-net-matched-location-unverified'].includes(p.status)))continue
   const bytes=fs.readFileSync(path.join(dir,config.boardFile))
   if(crypto.createHash('sha256').update(bytes).digest('hex')!==config.boardSha256)throw Error('Board hash mismatch')
+  const physical=readBoard(bytes),positioned=board.pins.map(pin=>{
+   const [element,pad]=pin.boardPad.split(':'),actual=physical.elements.find(e=>e.name===element)?.pads.find(p=>p.id===pad)
+   if(!actual||actual.net!==pin.net||Math.hypot(actual.x-pin.boardMm.x,actual.y-pin.boardMm.y)>.001)
+    throw Error('PCB pad evidence mismatch '+pin.boardPad)
+   return {...pin,boardMm:{x:actual.x,y:actual.y},positionBasis:'pcb-pad'}
+  })
+  if(!positioned.length)continue
   const {svg,bounds:b}=render(bytes,config)
   const asset='assets/components/pcb-'+config.variant+'.svg'
   const pins=positioned.map(p=>({...p,x:(p.boardMm.x-b.left)/b.width,y:(b.top-p.boardMm.y)/b.height}))
   if(pins.some(p=>p.x<0||p.x>1||p.y<0||p.y>1))throw Error('Pin outside board')
   fs.writeFileSync(path.join(__dirname,'..',asset),svg)
-  const omittedPinIds=board.pins.filter(p=>p.status!=='board-position-matched').map(p=>p.id)
-  layouts.push({variant:board.variant,libraryRow:board.libraryRow,asset,width:b.width,height:b.height,pins:pins.map(({id,label,x,y})=>({id,label,x,y})),
-   ...(omittedPinIds.length?{partial:true,omittedPinIds}:{}),source:config.source,revision:config.revision,license:config.license,sha256:config.boardSha256})
+  const assembledUnverifiedPinIds=board.pins.filter(p=>p.status!=='board-position-matched').map(p=>p.id)
+  layouts.push({variant:board.variant,libraryRow:board.libraryRow,asset,width:b.width,height:b.height,pins:pins.map(({id,label,x,y,positionBasis})=>({id,label,x,y,positionBasis})),
+   ...(assembledUnverifiedPinIds.length?{assembledUnverifiedPinIds}:{}),source:config.source,revision:config.revision,license:config.license,sha256:config.boardSha256})
  }
  fs.writeFileSync(path.join(__dirname,'../board-layouts.js'),"// Generated from pinned manufacturer PCB sources; see tools/render-eagle-layout.cjs.\n(function(){const layouts="+JSON.stringify(layouts,null,1)+";if(typeof module!=='undefined')module.exports=layouts;else window.CircuitMindBoardLayouts=layouts})()\n")
  return layouts

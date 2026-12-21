@@ -42,9 +42,9 @@ async function main(){
    const a=el.getAnimations().find(a=>a.animationName==='wire-draw')
    if(!a)return null
    a.pause();a.currentTime=250
-   return {name:a.animationName,length:parseFloat(getComputedStyle(el).getPropertyValue('--draw-length')),offset:getComputedStyle(el).strokeDashoffset}
+   return {name:a.animationName,duration:a.effect.getTiming().duration,length:parseFloat(getComputedStyle(el).getPropertyValue('--draw-length')),offset:getComputedStyle(el).strokeDashoffset}
   })
-  assert.equal(animation?.name,'wire-draw');assert.ok(animation.length>0);assert.ok(parseFloat(animation.offset)>0&&parseFloat(animation.offset)<animation.length)
+  assert.equal(animation?.name,'wire-draw');assert.equal(animation.duration,1500);assert.ok(animation.length>0);assert.ok(parseFloat(animation.offset)>0&&parseFloat(animation.offset)<animation.length)
   const out=process.env.CIRCUITMIND_EVIDENCE_DIR||'competition/verification/visual-usability/wire-animation'
   fs.mkdirSync(out,{recursive:true});await page.screenshot({path:out+'/wire-drawing.png'})
   await wire.evaluate(el=>el.getAnimations().forEach(a=>a.play()))

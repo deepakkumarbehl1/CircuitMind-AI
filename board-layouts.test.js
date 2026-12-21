@@ -1,6 +1,7 @@
 const test=require('node:test'),assert=require('node:assert/strict')
 const fs=require('node:fs'),path=require('node:path')
 const {render}=require('./tools/render-eagle-layout.cjs')
+const {readBoard}=require('./tools/eagle-board-pins.cjs')
 const layouts=require('./board-layouts'),evidence=require('./board-pin-evidence')
 const dir=path.join(__dirname,'competition/verification/visual-usability/board-sources')
 test('source PCB artwork and every displayed terminal reproduce pinned board geometry',()=>{
@@ -11,13 +12,15 @@ test('source PCB artwork and every displayed terminal reproduce pinned board geo
   const {svg,bounds}=render(fs.readFileSync(path.join(dir,config.boardFile)),config)
   assert.equal(fs.readFileSync(path.join(__dirname,layout.asset),'utf8'),svg)
   assert.doesNotMatch(svg,/<(?:script|foreignObject|image)\b|\bon\w+=/i)
-  const positioned=board.pins.filter(p=>p.status==='board-position-matched')
+  const physical=readBoard(fs.readFileSync(path.join(dir,config.boardFile)))
+  const positioned=board.pins
   assert.equal(layout.pins.length,positioned.length)
-  assert.deepEqual(layout.omittedPinIds||[],board.pins.filter(p=>p.status!=='board-position-matched').map(p=>p.id))
-  assert.equal(Boolean(layout.partial),positioned.length!==board.pins.length)
+  assert.deepEqual(layout.assembledUnverifiedPinIds||[],board.pins.filter(p=>p.status!=='board-position-matched').map(p=>p.id))
   for(const pin of layout.pins){
    const original=board.pins.find(p=>p.id===pin.id)
-   assert.equal(original.status,'board-position-matched')
+   const [element,pad]=original.boardPad.split(':'),actual=physical.elements.find(e=>e.name===element).pads.find(p=>p.id===pad)
+   assert.equal(actual.net,original.net);assert.equal(pin.positionBasis,'pcb-pad')
+   assert.ok(Math.abs(actual.x-original.boardMm.x)<.001&&Math.abs(actual.y-original.boardMm.y)<.001)
    assert.equal(pin.label,original.label)
    assert.ok(Math.abs(pin.x-(original.boardMm.x-bounds.left)/bounds.width)<1e-8)
    assert.ok(Math.abs(pin.y-(bounds.top-original.boardMm.y)/bounds.height)<1e-8)
