@@ -18,3 +18,16 @@
   sourceName:'ANE XL6009 manual reference',license:'Local illustrative artwork; verify physical revision before wiring',
   assetStatus:'illustrated-provisional',artworkIssue:'Illustrated pad locations are provisional. Verify the actual board and its documentation before wiring.'
  }]
+
+// Exact imported identities whose source describes an assembled module.
+// Classification does not certify the board revision or its electrical ratings.
+window.CircuitMindModuleClassifications={
+ 'adafruit_b1b54e5f6895d87deb7c46483fddee77_7':'https://learn.adafruit.com/adafruit-drv8833-dc-stepper-motor-driver-breakout-board/pinouts',
+ 'hc-sr0489a24442a28f4051a3a8757dd4825d87':'https://www.sparkfun.com/ultrasonic-distance-sensor-hc-sr04.html',
+ 'HC-SR04 ultrasonic distance sensor_833917b6a1ab6dc57ad08a1d6458c0_3':'https://www.sparkfun.com/ultrasonic-distance-sensor-hc-sr04.html',
+ '13959_HC-SR04_TopView_9267501b49355ea243ab03c892e650bf_3':'https://www.sparkfun.com/ultrasonic-distance-sensor-hc-sr04.html'
+}
+ // Visual review of the available source drawings favors this top view.
+ window.CircuitMindPreferredModuleArtwork={
+  'hc-sr0489a24442a28f4051a3a8757dd4825d87':true
+ }

@@ -176,9 +176,9 @@
             },
             "content": {
               "left": 113,
-              "top": 242.625,
+              "top": 261.46875,
               "right": 423,
-              "bottom": 1067.625,
+              "bottom": 1086.46875,
               "width": 310,
               "height": 825
             }
@@ -619,9 +619,9 @@
             },
             "content": {
               "left": 113,
-              "top": 242.625,
+              "top": 261.46875,
               "right": 423,
-              "bottom": 755.625,
+              "bottom": 774.46875,
               "width": 310,
               "height": 513
             }
@@ -872,7 +872,7 @@
         }
       ],
       "visualLabels": {
-        "visible": 6,
+        "visible": 4,
         "artwork": 0,
         "terminals": 0,
         "componentNames": 0,
@@ -1062,9 +1062,9 @@
             },
             "content": {
               "left": 95,
-              "top": 242.625,
+              "top": 261.46875,
               "right": 405,
-              "bottom": 755.625,
+              "bottom": 774.46875,
               "width": 310,
               "height": 513
             }
@@ -1315,7 +1315,7 @@
         }
       ],
       "visualLabels": {
-        "visible": 6,
+        "visible": 4,
         "artwork": 0,
         "terminals": 0,
         "componentNames": 0,
@@ -1505,9 +1505,9 @@
             },
             "content": {
               "left": 95,
-              "top": 242.625,
+              "top": 261.46875,
               "right": 405,
-              "bottom": 1011.625,
+              "bottom": 1030.46875,
               "width": 310,
               "height": 769
             }
@@ -1758,7 +1758,7 @@
         }
       ],
       "visualLabels": {
-        "visible": 6,
+        "visible": 4,
         "artwork": 0,
         "terminals": 0,
         "componentNames": 0,
@@ -1948,9 +1948,9 @@
             },
             "content": {
               "left": 35,
-              "top": 329.796875,
+              "top": 348.640625,
               "right": 345,
-              "bottom": 918.796875,
+              "bottom": 937.640625,
               "width": 310,
               "height": 589
             }
@@ -2201,7 +2201,7 @@
         }
       ],
       "visualLabels": {
-        "visible": 6,
+        "visible": 4,
         "artwork": 0,
         "terminals": 0,
         "componentNames": 0,

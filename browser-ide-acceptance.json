@@ -66,9 +66,9 @@
     },
     {
       "query": "HC-SR04",
-      "name": "HC-SR04 · Wokwi illustration",
-      "id": "physical:bfd6977eab37d007b523",
-      "source": "Wokwi",
+      "name": "HC-SR04 Ultrasonic Distance Sensor",
+      "id": "physical:d8f1f3a1ef3d990af2c8",
+      "source": "Fritzing core",
       "terminals": 4
     },
     {
@@ -87,10 +87,10 @@
     },
     {
       "query": "DRV8833",
-      "name": "DRV8833PWPR",
-      "id": "physical:1251a85c67ef09e4e056",
-      "source": "Texas Instruments",
-      "terminals": 25
+      "name": "Adafruit DRV8833 DC/Stepper Motor Driver",
+      "id": "physical:adafruit_b1b54e5f689",
+      "source": "Adafruit Fritzing Library",
+      "terminals": 16
     },
     {
       "query": "ESP32-S3",
@@ -101,7 +101,7 @@
     }
   ],
   "visualLabelMetrics": {
-    "visibleLabels": 40,
+    "visibleLabels": 45,
     "artworkObstructions": 0,
     "terminalObstructions": 0,
     "visibleComponentNames": 0,
@@ -137,7 +137,7 @@
   },
   "visibleParts": 8,
   "reopenedVisible": true,
-  "terminals": 45,
+  "terminals": 36,
   "wires": 1,
   "persistedLoads": 7,
   "rotation": 90,

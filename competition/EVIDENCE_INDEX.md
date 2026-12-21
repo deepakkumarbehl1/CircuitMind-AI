@@ -65,3 +65,5 @@ The previous assistant response and the current thread’s prior prompts are par
 [Module electrical evidence follow-up](sessions/module-electrical-evidence-followup.md) records source-backed partial profiles and real browser verification.
 [Shared adapter artwork follow-up](sessions/shared-adapter-art-followup.md) records source matching and browser evidence.
 [Internal topology follow-up](sessions/internal-topology-followup.md) records source-declared bus integration and real canvas verification.
+
+[Visual and wiring follow-up](verification/visual-usability/wiring-followup/README.md) records the exhaustive geometry audit, real browser journeys, full pin-map verification, source coverage and remaining electrical limitations.

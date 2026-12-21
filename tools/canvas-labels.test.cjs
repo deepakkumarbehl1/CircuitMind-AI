@@ -21,6 +21,16 @@ test('all terminals receive distinct readable label positions at fit scales', ()
     }
   }
 })
+test('repeated logical pin numbers retain distinct physical terminal labels',()=>{
+ const source=fs.readFileSync('canvas.js','utf8'),context={}
+ vm.createContext(context)
+ vm.runInContext(source.slice(source.indexOf('function labelPlan('),source.indexOf('function canvasLabelPlans(')),context)
+ const plan=vm.runInContext('labelPlan',context)
+ const pads=[{id:'P1',number:'17',label:'GND',x:0,y:10},{id:'P2',number:'17',label:'GND',x:0,y:30}]
+ const labels=plan({w:100,h:100,pads},1)
+ assert.notEqual(labels.get('P1').text,labels.get('P2').text)
+ assert.match(labels.get('P1').text,/P1/)
+})
 test('dense headers keep labels on the physical connector side', () => {
   const source = fs.readFileSync('canvas.js', 'utf8'), context = {}
   vm.createContext(context)

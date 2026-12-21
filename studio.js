@@ -107,7 +107,7 @@ function constructIdeShell(){
  selectedCard.id='studioSelectedCard'
  selectedCard.className='card studio-selection'
  selectedCard.hidden=true
- selectedCard.innerHTML='<header><h2 id="studioSelectedName"></h2><button type="button" id="studioInspectorClose" aria-label="Close component inspector">×</button></header><p id="studioSelectedPins"></p><details><summary>Pin names and mapping</summary><p>Point to a pin or focus its wire button to locate it on the canvas.</p><ul id="studioPinList"></ul></details><details id="studioSelectedEvidence" hidden><summary>Electrical intelligence</summary><div id="studioSelectedEvidenceBody"></div></details><div><button type="button" id="studioSelectedRemove">Delete component</button><button type="button" id="studioSelectedReview">Engineering Review</button></div>'
+ selectedCard.innerHTML='<header><h2 id="studioSelectedName"></h2><button type="button" id="studioInspectorClose" aria-label="Close component inspector">×</button></header><p id="studioSelectedPins"></p><details><summary>Pin names and mapping</summary><p>Point to a pin or focus its wire button to locate it on the canvas.</p><button type="button" id="studioFullPinMap">View full pin map</button><ul id="studioPinList"></ul></details><details id="studioSelectedEvidence" hidden><summary>Electrical intelligence</summary><div id="studioSelectedEvidenceBody"></div></details><div><button type="button" id="studioSelectedRemove">Delete component</button><button type="button" id="studioSelectedReview">Engineering Review</button></div>'
  inspector.prepend(selectedCard)
  selectedCard.querySelector('#studioInspectorClose').onclick=()=>{main.dataset.inspector='collapsed'}
  selectedCard.querySelector('#studioSelectedRemove').onclick=()=>document.getElementById('remove').click()
@@ -245,6 +245,12 @@ window.addEventListener('load', () => {
  try{color.value=localStorage.cmWireColor||getComputedStyle(document.documentElement).getPropertyValue('--wire-color').trim()||'#2f8f86'}catch{color.value='#2f8f86'}
  color.addEventListener('input',()=>{document.documentElement.style.setProperty('--wire-color',color.value);try{localStorage.cmWireColor=color.value}catch{};window.renderCanvas?.()})
  colorLabel.append(color);menu.append(colorLabel)
+ const motionLabel=document.createElement('label'),motion=document.createElement('input')
+ motion.type='checkbox';motion.id='wireMotion'
+ try{motion.checked=localStorage.cmWireMotion!=='off'}catch{motion.checked=true}
+ const applyWireMotion=()=>{document.body.dataset.wireMotion=motion.checked?'on':'off';try{localStorage.cmWireMotion=document.body.dataset.wireMotion}catch{}}
+ applyWireMotion();motion.addEventListener('change',applyWireMotion)
+ motionLabel.append(motion,document.createTextNode(' Animate wires'));menu.append(motionLabel)
  toolbar.append(more)
 })
 function initializeFloatingInstrument(){
@@ -864,6 +870,9 @@ function edit(){
   selection.hidden=!l
   if(l){
    const physical=Parts.model(l),terminals=physical?.pads?.length||0
+   const pinMapIndex=idx
+   $('studioFullPinMap').onclick=()=>window.CircuitMindPinMap?.open(physical,{art:p=>HardwareArt.art(p),locate:pad=>window.CircuitMindLocateTerminal?.(pinMapIndex,pad)})
+   $('studioFullPinMap').disabled=!physical?.pads?.length
    $('studioSelectedName').textContent=l.name
    $('studioSelectedPins').textContent=(Parts.isController(l)?'Controller':'Component')+' · '+(terminals?terminals+' physical terminals':'Terminal mapping unavailable')+(physical?.assetStatus==='source-shared-module-artwork'?' · Shared source board artwork — verify revision':'')+(physical?.assetStatus==='source-package-adapter'?' · Shared '+physical.packageArtwork.package+' adapter drawing — verify pinout':'')+(physical?.sourceReview?' · Source mapping requires review: '+physical.sourceReview:'')+(physical?.identityConflict?' · Conflicting source pin counts — verify exact variant':'')+(physical?.profileKind==='module-package'?' · Module footprint — generated view, verify board':physical?.profileKind==='footprint-template'?' · Footprint template — pad numbers only; no device functions':physical?.assetStatus==='illustrated-provisional'?' · Provisional illustration — verify pin locations':!physical?.asset&&physical?.art!=='physical'?' · Illustrated artwork':'')
    $('studioPinList').replaceChildren(...(physical?.pads||[]).map(pin=>{

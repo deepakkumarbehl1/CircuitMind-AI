@@ -455,3 +455,9 @@ The handler-routed browser acceptance is verified. Direct localhost sockets and
 physical hardware remain in `EXTERNAL_BLOCKERS.md`; no direct-socket pass is
 claimed. Promotion to `main` or publication to GitHub remains authorization-
 gated.
+
+## Visual and wiring verification follow-up
+
+The production canvas now uses thin animated wires with separate hit targets, obstacle-aware routing and an expanded physical pin map. The browser geometry audit covered 11,644 searchable records, including 5,552 generic templates excluded from device wiring. Of 6,092 component records, 6,049 passed eligible terminal geometry and 43 require explicit inspector selection for coincident pads. Real-pointer resistor tests passed 12/12. Full reports and screenshots are in [the follow-up evidence](../competition/verification/visual-usability/wiring-followup/README.md).
+
+The goal remains open for broad manufacturer pinout verification, source licensing and complete module simulation. Six records have source-backed electrical fields, which do not establish complete electrical verification.

@@ -58,6 +58,19 @@ test('legacy source records normalize into one searchable, placeable registry', 
   const can=library.search('SparkFun_CAN-Bus_Shield');assert.equal(can.length,2);assert.notEqual(can[0].pads.length,can[1].pads.length);assert.ok(can.every(p=>p.identityConflict))
 })
 
+test('source-identified assembled modules stay distinct from bare ICs',()=>{
+ const context={window:{addEventListener(){}},document:{getElementById(){return null}}}
+ vm.createContext(context)
+ for(const file of ['coreLibrary.js','adafruitLibrary.js','kicadPackageLibrary.js','imported-library.js','reference-modules.js','catalog.js'])
+  vm.runInContext(fs.readFileSync(file,'utf8'),context)
+ const lib=context.window.CircuitMindPhysicalLibrary
+ const module=lib.search('Adafruit DRV8833',{modulesOnly:true})[0]
+ assert.equal(module?.profileKind,'complete-module')
+ assert.match(module.moduleClassificationSource,/learn\.adafruit\.com/)
+ assert.ok(lib.search('HC-SR04',{modulesOnly:true}).some(p=>p.moduleClassificationSource))
+ assert.ok(lib.search('DRV8833').some(p=>p.profileKind==='bare-ic'))
+})
+
 test('shared artwork hashes are quarantined without losing physical placement', () => {
  const hash='b'.repeat(64),context={window:{addEventListener(){}},document:{getElementById(){return null}},coreLibrary:[['a','Component A','a.fzp','source','Author','a',hash,40,20,[['1','1',4,10]],[],null,null,[],null,'CC']],adafruitLibrary:[],kicadPackageLibrary:[],importedLibrary:[['b','Component B','b.fzp','source','Author','b',hash,40,20,[['1','1',4,10]],[],null,null,[],null,'CC']]}
  vm.createContext(context);vm.runInContext(fs.readFileSync('catalog.js','utf8'),context)

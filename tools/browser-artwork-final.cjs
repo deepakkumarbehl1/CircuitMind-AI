@@ -31,7 +31,7 @@ async function main() {
       const matches = await page.evaluate(q => window.CircuitMindPhysicalLibrary.search(q, { limit: 20 }).map(p => ({
         id: p.id, name: p.name, variant: p.variant, kind: p.profileKind, artwork: p.assetStatus, terminals: p.pads.length
       })), query)
-      const preferred = matches.find(p => p.kind === 'complete-module' && p.artwork !== 'ambiguous-source-artwork') || matches[0]
+      const preferred = query==='resistor' ? matches.find(p=>p.kind==='discrete-component'&&/^resistor$/i.test(p.name)&&p.terminals===2) : matches.find(p => p.kind === 'complete-module' && p.artwork !== 'ambiguous-source-artwork') || matches[0]
       assert.ok(preferred, 'No matching component for '+query)
       await page.locator('#filter').fill(preferred.name)
       const card = page.locator('[data-profile-id="'+preferred.id+'"]:visible')

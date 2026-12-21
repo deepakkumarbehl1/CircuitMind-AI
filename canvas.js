@@ -228,8 +228,16 @@ if($('zoomSelection'))$('zoomSelection').onclick=zoomSelection
 if($('resetView'))$('resetView').onclick=resetView
 map.addEventListener('wheel',e=>{e.preventDefault();zoom(e.deltaY>0?1.12:.89255,e.clientX,e.clientY)},{passive:false})
 function labelPlan(p,zoomScale){
- const counts=new Map()
- for(const pin of p.pads)counts.set(String(pin.label||pin.id),(counts.get(String(pin.label||pin.id))||0)+1)
+ const counts=new Map(),numberCounts=new Map()
+ for(const pin of p.pads){
+  const name=String(pin.label||pin.id),number=String(pin.number||pin.id).replace(/^connector(\d+)$/i,'$1'),key=name+'|'+number
+  counts.set(name,(counts.get(name)||0)+1);numberCounts.set(key,(numberCounts.get(key)||0)+1)
+ }
+ const displayName=pin=>{
+  const name=String(pin.label||pin.id),number=String(pin.number||pin.id).replace(/^connector(\d+)$/i,'$1')
+  if(counts.get(name)<2)return null
+  return name+' ['+number+(numberCounts.get(name+'|'+number)>1?' · '+pin.id:'')+']'
+ }
  const sides=new Map(p.pads.map(pin=>[pin.id,pin.x<p.w/2?'left':'right']))
  // Headers along a horizontal edge keep their left-to-right order. This
  // prevents crossing leaders when several pins share the same edge.
@@ -256,7 +264,7 @@ function labelPlan(p,zoomScale){
    const shift=(positions[0]+positions.at(-1)-group[0].y-group.at(-1).y)/2
    let widest=0
    group.forEach((a,i)=>{
-    const text=counts.get(String(a.label||a.id))>1?String(a.label||a.id)+' ['+String(a.number||a.id).replace(/^connector(\d+)$/i,'$1')+']':null
+    const text=displayName(a)
     widest=Math.max(widest,String(text||a.label||a.id).length*fontSize*.7)
     result.set(a.id,{visible:true,x:side==='left'?-offset:p.w+offset,y:positions[i]-shift+fontSize*.3,anchor:side==='left'?'end':'start',fontSize,leader:true,text})
    })
@@ -267,7 +275,7 @@ function labelPlan(p,zoomScale){
   const pins=p.pads.filter(a=>sides.get(a.id)===side).sort((a,b)=>a.x-b.x)
   const lanes=[]
   for(const pin of pins){
-   const text=counts.get(String(pin.label||pin.id))>1?String(pin.label||pin.id)+' ['+String(pin.number||pin.id).replace(/^connector(\d+)$/i,'$1')+']':null
+   const text=displayName(pin)
    const width=String(text||pin.label||pin.id).length*fontSize*.72
    const left=pin.x-width/2,right=pin.x+width/2
    let lane=lanes.findIndex(end=>end+gap<=left)
@@ -282,6 +290,14 @@ function labelPlan(p,zoomScale){
 function canvasLabelPlans(all,scale,showLegacy){
  const parts=all.filter(o=>showLegacy||o.i>=0),plans=new Map()
  const occupied=parts.map(o=>({left:o.left-3,right:o.left+o.w+3,top:o.top-3,bottom:o.top+o.h+3}))
+ // Floating controls cover the canvas. Reserve their screen area when
+ // positioning labels so a pin name cannot disappear under the toolbar.
+ const toolbar=document.getElementById('tools'),bounds=map.getBoundingClientRect(),bar=toolbar?.getBoundingClientRect()
+ if(bar&&bounds.width&&bounds.height&&bar.width&&bar.height&&bar.bottom>bounds.top&&bar.top<bounds.bottom){
+  const sx=view.w/bounds.width,sy=view.h/bounds.height
+  occupied.push({left:view.x+(bar.left-bounds.left)*sx-3,right:view.x+(bar.right-bounds.left)*sx+3,
+   top:view.y+(bar.top-bounds.top)*sy-3,bottom:view.y+(bar.bottom-bounds.top)*sy+3})
+ }
  const overlaps=(a,b)=>a.left<b.right&&b.left<a.right&&a.top<b.bottom&&b.top<a.bottom
  for(const o of parts){
   const labels=labelPlan(o.p,scale)
@@ -348,7 +364,25 @@ function detectWireCrossings(connections,spots){
  }
  return result
 }
+function detectRoutedCrossings(wires,paths){
+ const result=[]
+ for(let i=0;i<wires.length;i++)for(let j=i+1;j<wires.length;j++){
+  const a=Parts.edgeKey(wires[i]),b=Parts.edgeKey(wires[j]),first=paths.get(a),second=paths.get(b)
+  if(!first||!second)continue
+  const found=new Set()
+  for(let u=1;u<first.length;u++)for(let v=1;v<second.length;v++){
+   const hit=segmentIntersection(first[u-1],first[u],second[v-1],second[v])
+   if(!hit||[first[u-1],first[u],second[v-1],second[v]].some(p=>Math.hypot(p.x-hit.x,p.y-hit.y)<.01)||
+      [first[0],first.at(-1),second[0],second.at(-1)].some(p=>Math.hypot(p.x-hit.x,p.y-hit.y)<8))continue
+   const key=hit.x.toFixed(2)+','+hit.y.toFixed(2)
+   if(!found.has(key)){found.add(key);result.push({a,b,...hit})}
+  }
+ }
+ return result
+}
 function crossingIsConnected(crossing){return Boolean((d.crossings||[]).some(item=>(item.a===crossing.a&&item.b===crossing.b)||(item.a===crossing.b&&item.b===crossing.a))) }
+let terminalHits=[]
+const wireRouteCache=new Map()
 function renderCanvas(){
  const all=layout(),b=all[0].p,allConnections=Parts.edges(d),connections=allConnections.filter(pair=>!pair.virtual)
  if(selectedWire!==null&&!connections[selectedWire])selectedWire=null
@@ -370,7 +404,9 @@ function renderCanvas(){
   return nearest===Infinity?hitRadius:Math.max(4,Math.min(hitRadius,nearest/2-1))
  }
  const linked=new Set(connections.flat().map(key)),spots=new Map()
+ terminalHits=[]
  let bodies='',contacts='',wires=''
+ const wirePaths=new Map()
  const showLegacy=Boolean(d.board)&&!d.loads?.some(l=>Parts.isController?.(l)||l.controller)
  const plans=canvasLabelPlans(all,zoomScale,showLegacy)
  for(const o of all){
@@ -386,18 +422,26 @@ function renderCanvas(){
   const labels=plans.get(i)
   p.pads.forEach((a,j)=>{
    const id=key({i,pad:a.id})
-   spots.set(id,world(o,p,a,o.angle))
+   const point=world(o,p,a,o.angle)
+   spots.set(id,point)
+   terminalHits.push({point,node:{i,pad:a.id}})
    contacts+=HardwareArt.socket(p,a,'data-node="'+i+'" data-pad="'+j+'"',linked.has(id)||selectedPad&&key(selectedPad)===id,targetRadius(p,a),labels.get(a.id))
   })
   contacts+='</g>'
  }
- const routedPath=(from,to)=>{
-  const dx=to.x-from.x,dy=to.y-from.y
-  // Keep short nets direct; longer nets use a restrained orthogonal route so
-  // connections remain legible and stable while components move or zoom.
-  if(Math.hypot(dx,dy)<90)return 'M'+from.x+' '+from.y+' L'+to.x+' '+to.y
-  const midX=Math.round((from.x+to.x)/2)
-  return 'M'+from.x+' '+from.y+' L'+midX+' '+from.y+' L'+midX+' '+to.y+' L'+to.x+' '+to.y
+ const boxes=all.filter(o=>showLegacy||o.i>=0).map(o=>({id:o.i,left:o.left,top:o.top,right:o.left+o.w,bottom:o.top+o.h}))
+ const boxKey=JSON.stringify(boxes)
+ const routedPath=(from,to,a,z)=>{
+  const occupied=[...wirePaths.values()],cacheKey=boxKey+'|'+JSON.stringify([from,to,a.i,z.i,occupied])
+  let points=wireRouteCache.get(cacheKey)
+  if(!points){
+   points=window.CircuitMindWireRouter.route(from,to,boxes,a.i,z.i,10,occupied)
+   if(wireRouteCache.size>1000)wireRouteCache.clear()
+   if(points)wireRouteCache.set(cacheKey,points)
+  }
+  // A crowded canvas may have no unobstructed route. Keep the electrical
+  // connection visible as a dashed line until components are moved apart.
+  return {path:(points||[from,to]).map((p,i)=>(i?'L':'M')+p.x+' '+p.y).join(' '),resolved:Boolean(points),points}
  }
  connections.forEach(([a,z],i)=>{
   const from=spots.get(key(a)),to=spots.get(key(z))
@@ -405,19 +449,20 @@ function renderCanvas(){
   const h=Parts.ref(d,a).pad,t=Parts.ref(d,z).pad
   const configured=getComputedStyle(map).getPropertyValue('--wire-color').trim()||'#53e5c1'
   const color=({ground:'#a3b6ce',power:'#ff6c78'})[h.kind]||(t.label==='SCL'?'#fac85d':configured)
-  const path=routedPath(from,to)
-  wires+='<g data-wire="'+i+'" data-selected="'+(highlighted.has(i)?'true':'false')+'" tabindex="0" role="button" aria-label="Wire '+HardwareArt.esc(h.id+' '+h.label+' to '+t.label)+'. Shift-click to highlight this net."><title>'+HardwareArt.esc(h.id+' '+h.label+' → '+t.label)+' · Click to disconnect · Shift-click to highlight net</title><path class="wire-hit" d="'+path+'" stroke="transparent" stroke-width="16" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path class="wire-visible'+(highlighted.has(i)?' wire-selected':'')+'" d="'+path+'" stroke="'+color+'" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>'
+  const route=routedPath(from,to,a,z),path=route.path
+  if(route.points)wirePaths.set(Parts.edgeKey([a,z]),route.points)
+  wires+='<g data-route="'+(route.resolved?'resolved':'unresolved')+'" data-wire="'+i+'" data-selected="'+(highlighted.has(i)?'true':'false')+'" tabindex="0" role="button" aria-label="Wire '+HardwareArt.esc(h.id+' '+h.label+' to '+t.label)+'. Shift-click to highlight this net."><title>'+HardwareArt.esc(h.id+' '+h.label+' → '+t.label)+' · Click to disconnect · Shift-click to highlight net</title><path class="wire-hit" d="'+path+'" stroke="transparent" stroke-width="16" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path class="wire-visible'+(highlighted.has(i)?' wire-selected':'')+'" d="'+path+'" stroke="'+color+'" stroke-dasharray="'+(route.resolved?'none':'5 5')+'" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'+(route.resolved?'<path class="wire-flow" d="'+path+'" fill="none" stroke-linecap="round"/>':'')+'</g>'
  })
- const crossings=detectWireCrossings((d.wires||[]),spots),crossingMarkup=crossings.map(crossing=>{
+ const crossings=detectRoutedCrossings(d.wires||[],wirePaths),crossingMarkup=crossings.map(crossing=>{
   const connected=crossingIsConnected(crossing),id=HardwareArt.esc(crossing.a+'~'+crossing.b)
-  return '<g class="wire-crossing" data-crossing="'+id+'" data-connected="'+connected+'" tabindex="0" role="button" aria-label="'+(connected?'Connected junction':'Separate wire crossing')+'. Activate to '+(connected?'separate':'connect')+' these wires."><circle class="wire-crossing-indicator" cx="'+crossing.x+'" cy="'+crossing.y+'" r="'+(connected?7:5)+'"><title>'+(connected?'Connected junction at wire crossing. Click to separate.':'Separate wire crossing. Click to connect explicitly.')+'</title></circle></g>'
+  return '<g class="wire-crossing" data-crossing="'+id+'" data-connected="'+connected+'" tabindex="0" role="button" aria-label="'+(connected?'Connected junction':'Separate wire crossing')+'. Activate to '+(connected?'separate':'connect')+' these wires."><circle class="wire-crossing-indicator" cx="'+crossing.x+'" cy="'+crossing.y+'" r="'+(connected?4:3)+'"><title>'+(connected?'Connected junction at wire crossing. Click to separate.':'Separate wire crossing. Click to connect explicitly.')+'</title></circle></g>'
  }).join('')
  let junctionMarkup=''
  for(const [id,count] of junctions){if(count<2)continue;const point=spots.get(id);if(!point)continue;junctionMarkup+='<circle class="junction-indicator" data-junction="'+id+'" cx="'+point.x+'" cy="'+point.y+'" r="5"><title>Connected junction · '+count+' wires</title></circle>'}
  const startNode=selectedPad||gesture?.node,start=startNode&&spots.get(key(startNode)),end=previewPoint
  const preview=start&&end?'<path id="ghost" class="wire-preview" d="M'+start.x+' '+start.y+' C'+(start.x+45)+' '+start.y+' '+(end.x-45)+' '+end.y+' '+end.x+' '+end.y+'" fill="none"/>'+('<g class="wire-crosshair"><path d="M'+(end.x-9)+' '+end.y+'H'+(end.x+9)+'M'+end.x+' '+(end.y-9)+'V'+(end.y+9)+'"/></g>'):'<path id="ghost" class="wire-preview" fill="none"/>'
  const selection=selectionBox?'<rect class="selection-box" x="'+Math.min(selectionBox.x,selectionBox.x2)+'" y="'+Math.min(selectionBox.y,selectionBox.y2)+'" width="'+Math.abs(selectionBox.x2-selectionBox.x)+'" height="'+Math.abs(selectionBox.y2-selectionBox.y)+'" fill="rgba(119,230,210,.12)" stroke="#77e6d2" stroke-dasharray="6 4" pointer-events="none"/>':''
- map.innerHTML='<svg viewBox="'+[view.x,view.y,view.w,view.h].join(' ')+'" font-family="monospace">'+HardwareArt.defs+bodies+wires+crossingMarkup+junctionMarkup+contacts+preview+selection+'</svg>'
+ map.innerHTML='<svg viewBox="'+[view.x,view.y,view.w,view.h].join(' ')+'" font-family="monospace">'+HardwareArt.defs+wires+bodies+crossingMarkup+junctionMarkup+contacts+preview+selection+'</svg>'
  HardwareArt.bind(map)
 }
 function padNode(t){
@@ -426,9 +471,18 @@ function padNode(t){
  return {i,pad:p.pads[Number(t.dataset.pad)].id}
 }
 function padAtPoint(x,y){
- const nodes=document.elementsFromPoint(x,y)
- for(const node of nodes){const hit=node.closest?.('[data-node]');if(hit){const n=padNode(hit);if(n)return n}}
- return null
+ const svg=map.querySelector('svg'),matrix=svg?.getScreenCTM()
+ if(!matrix)return null
+ // A component body must remain draggable even when its pins are close.
+ // Outside bodies, allow a larger screen-space target for small passives.
+ const body=document.elementsFromPoint(x,y).some(el=>el.classList?.contains('part-hit'))
+ let nearest=null,best=(body?7:18)**2
+ for(const {point,node} of terminalHits){
+  const sx=matrix.a*point.x+matrix.c*point.y+matrix.e,sy=matrix.b*point.x+matrix.d*point.y+matrix.f
+  const distance=(sx-x)**2+(sy-y)**2
+  if(distance<=best){best=distance;nearest=node}
+ }
+ return nearest
 }
 function terminalWorld(n){
  if(!n)return null
@@ -554,6 +608,7 @@ function duplicateSelection(){
  for(const i of targets){const source=d.loads[i],copy=structuredClone(source);copy.instanceId='instance-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,7);copy.x=(source.x??515)+offset;copy.y=(source.y??35)+offset;if(copy.signals)copy.signals.forEach(signal=>{signal.pin=NaN});if(copy.bus){copy.pin=NaN;copy.clock=NaN}delete copy.wires;d.loads.push(copy);added.push(d.loads.length-1)}
  idx=added[added.length-1];selectedParts.clear();added.forEach(i=>selectedParts.add(i));edit();fit();$('hint').textContent=added.length+' independent component'+(added.length===1?'':'s')+' duplicated.'
 }
+function connectCanvasTerminals(first,last,remove=false){return Parts.connect(d,first,last,remove)}
 function wire(first,last){
  if(!first||!last||first.i===last.i&&first.pad===last.pad){
   selectedPad=last||first;renderCanvas()
@@ -563,7 +618,7 @@ function wire(first,last){
  selectedPad=null
  try{
   const state=snapshot()
-  Parts.connect(d,first,last)
+  connectCanvasTerminals(first,last)
   remember(state);idx=Math.max(first.i,last.i,0);edit()
   $('hint').textContent=describe(first)+' → '+describe(last)
  }catch(e){renderCanvas();$('hint').textContent=e.message}
@@ -573,7 +628,8 @@ function wire(first,last){
 window.CircuitMindSelectTerminal=(i,pad)=>{
  const node={i,pad}
  if(!Parts.ref(d,node)?.pad)return false
- wire(null,node)
+ if(selectedPad)wire(selectedPad,node)
+ else wire(null,node)
  return true
 }
 map.onkeydown=e=>{
@@ -597,18 +653,18 @@ map.onmouseover=map.onfocusin=e=>{
 }
 map.onpointerdown=e=>{
  if(gesture||e.button!==0)return
- const p=point(e),t=e.target,node=padNode(t)||padAtPoint(e.clientX,e.clientY)
+ const p=point(e),t=e.target,node=t?.closest?.('[data-part]')?null:padAtPoint(e.clientX,e.clientY)
  const screenElements=document.elementsFromPoint(e.clientX,e.clientY)
  const crossing=t?.closest?.('[data-crossing]')||screenElements.map(el=>el.closest?.('[data-crossing]')).find(Boolean)
  if(crossing){toggleCrossingAt(crossing);return}
+ const part=t?.closest?.('[data-part]')||screenElements.map(el=>el.closest?.('[data-part]')).find(Boolean)
  const wire=t?.closest?.('[data-wire]')||screenElements.map(el=>el.closest?.('[data-wire]')).find(Boolean)
- if(wire&&!node){
+ if(wire&&!node&&!part){
   const wireIndex=Number(wire.dataset.wire)
   if(e.shiftKey||e.altKey){selectedWire=wireIndex;selectedPad=null;renderCanvas();$('hint').textContent='Net highlighted. Click a wire to disconnect it, or press Escape to clear.';return}
   disconnectWire(wireIndex);return
  }
  if(selectedWire!==null){selectedWire=null;renderCanvas()}
- const part=t?.closest?.('[data-part]')||screenElements.map(el=>el.closest?.('[data-part]')).find(Boolean)
  if(!node&&selectedPad){selectedPad=null;renderCanvas()}
  if(e.shiftKey&&!node&&!part){if(e.isPrimary&&e.pointerId)map.setPointerCapture(e.pointerId);selectionBox={x:p.x,y:p.y,x2:p.x,y2:p.y};gesture={id:e.pointerId,p,selecting:true};renderCanvas();return}
  if(!part&&!node){selectedParts.clear();renderCanvas()}
@@ -670,7 +726,7 @@ map.onpointerup=e=>{
  if(!g||g.id!==e.pointerId)return
  gesture=null
  if(g.selecting){const box={left:Math.min(selectionBox.x,selectionBox.x2),right:Math.max(selectionBox.x,selectionBox.x2),top:Math.min(selectionBox.y,selectionBox.y2),bottom:Math.max(selectionBox.y,selectionBox.y2)};selectedParts.clear();layout().forEach(item=>{const candidate=placementBox(item.p,item.left,item.top,item.angle,0);if(boxesOverlap(box,candidate))selectedParts.add(item.i)});selectionBox=null;idx=[...selectedParts].find(i=>i>=0)??idx;renderCanvas();return}
- const end=padNode(e.target)||padAtPoint(e.clientX,e.clientY)||padNode(document.elementFromPoint(e.clientX,e.clientY))
+ const end=padAtPoint(e.clientX,e.clientY)
  previewPoint=null
  if(g.node){
   if(end&&(end.i!==g.node.i||end.pad!==g.node.pad))wire(g.node,end)

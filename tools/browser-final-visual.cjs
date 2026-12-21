@@ -35,7 +35,8 @@ async function main() {
       await openLibrary()
       await page.waitForFunction(()=>!!window.CircuitMindPhysicalLibrary)
       const profile=await page.evaluate(q=>{
-        const p=window.CircuitMindPhysicalLibrary.search(q,{limit:1})[0]
+        const matches=window.CircuitMindPhysicalLibrary.search(q,{limit:20})
+        const p=matches.find(p=>p.profileKind==='complete-module'&&p.assetStatus==='source-backed-physical-artwork')||matches[0]
         return p?{id:p.id,name:p.name,artwork:p.assetStatus,terminals:p.pads.length}:null
       },query)
       assert.ok(profile,'No matching component for '+query)
@@ -57,7 +58,7 @@ async function main() {
     await capture('02-xl6009-search')
     await page.locator('#parts .physical-card:visible').filter({ hasText: 'XL6009' }).first().click()
     await capture('03-xl6009-placed')
-    for (const query of ['Resistor', 'Capacitor', 'HC-SR04', 'Battery', 'DRV8833', 'ESP32-S3']) await place(query)
+    for (const query of ['Resistor', 'Electrolytic Capacitor', 'HC-SR04', 'Battery', 'Adafruit DRV8833', 'ESP32-S3']) await place(query)
     assert.equal(await page.locator('#map [data-part]').count(), 7)
     await page.locator('#fit').click()
     const clippedLabels=await page.evaluate(()=>{
@@ -68,6 +69,14 @@ async function main() {
       }).map(el=>el.textContent)
     })
     assert.deepEqual(clippedLabels,[],'Fit All must keep terminal labels within the canvas')
+    const coveredLabels=await page.evaluate(()=>{
+      const bar=document.getElementById('tools').getBoundingClientRect()
+      return [...document.querySelectorAll('#map .terminal-label')].filter(el=>{
+        const r=el.getBoundingClientRect()
+        return r.left<bar.right&&r.right>bar.left&&r.top<bar.bottom&&r.bottom>bar.top
+      }).map(el=>el.textContent)
+    })
+    assert.deepEqual(coveredLabels,[],'Pin names must remain clear of floating controls')
     const artworkFrame=await page.evaluate(()=>{
       const canvas=document.getElementById('map').getBoundingClientRect()
       const parts=[...document.querySelectorAll('#map [data-part] .part-hit')].map(el=>el.getBoundingClientRect())
@@ -82,6 +91,28 @@ async function main() {
     await page.locator('#pick').selectOption('6')
     if (await menu.evaluate(el => el.open)) await menu.locator('summary').click()
     await capture('05-selected-controller')
+    await page.getByText('Pin names and mapping',{exact:true}).click()
+    await page.locator('#studioFullPinMap').click()
+    const pinMap=page.locator('dialog.physical-pin-map')
+    await pinMap.waitFor()
+    const pinCoverage=await page.evaluate(()=>{
+      const load=window.CircuitMindStudio.getCircuit().loads[6],p=window.CircuitMindParts.model(load)
+      const entries=[...document.querySelectorAll('.pin-map-entry')]
+      return {expected:p.pads.length,displayed:entries.length,correct:entries.every(e=>{
+        const pin=p.pads.find(p=>p.id===e.dataset.pinId)
+        return pin&&e.querySelector('text').textContent===pin.id+' · '+(pin.label||'Name unknown')
+      })}
+    })
+    assert.equal(pinCoverage.displayed,pinCoverage.expected)
+    assert.equal(pinCoverage.correct,true)
+    evidence.pinMap=pinCoverage
+    await capture('09-full-pin-map')
+    const mappedPin=await pinMap.locator('[data-pin-id]').first().getAttribute('data-pin-id')
+    await pinMap.locator('[data-pin-id]').first().locator('text').click()
+    await pinMap.waitFor({state:'detached'})
+    assert.equal(await page.locator('#map [data-pin-spotlight]').count(),1)
+    evidence.pinMap.locatedPin=mappedPin
+    await page.getByText('Pin names and mapping',{exact:true}).click()
     await page.getByText('Pin names and mapping',{exact:true}).click()
     const pinRow=page.locator('#studioPinList li').first()
     await pinRow.getByRole('button',{name:/^Locate /}).click()

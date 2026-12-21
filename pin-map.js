@@ -1,0 +1,78 @@
+// Read-only, expanded physical pin map. Coordinates come from the same
+// component definition used by the canvas and electrical netlist.
+(function(root){
+ 'use strict'
+ function layout(part){
+  const pins=part.pads||[],scale=Math.min(440/Math.max(part.w,1),300/Math.max(part.h,1))
+  const sides=[[],[],[],[]],label=p=>String(p.id)+' · '+String(p.label||'Name unknown')
+  for(const pin of pins){
+   const edge=pin.y<=part.h*.18?2:pin.y>=part.h*.82?3:pin.x<part.w/2?0:1
+   sides[edge].push(pin)
+  }
+  for(let i=0;i<4;i++)sides[i].sort((a,b)=>i<2?a.y-b.y||a.x-b.x:a.x-b.x||a.y-b.y)
+  const bw=part.w*scale,bh=part.h*scale
+  const margin=Math.max(100,...pins.map(p=>label(p).length*8+22))
+  const lanes=[[],[],[],[]]
+  for(const side of [2,3])for(const pin of sides[side]){
+   const x=pin.x*scale,half=label(pin).length*3.8+5
+   let lane=lanes[side].findIndex(end=>end<=x-half)
+   if(lane<0)lane=lanes[side].length
+   lanes[side][lane]=x+half
+  }
+  const upper=lanes[2].length*22+18,lower=lanes[3].length*22+18
+  const middle=Math.max(80,bh,Math.max(sides[0].length,sides[1].length)*22+12)
+  const left=margin+24,top=upper+(middle-bh)/2,width=left+bw+margin+24,height=upper+middle+lower
+  const entries=[]
+  for(const side of [0,1]){
+   const list=sides[side]
+   list.forEach((pin,i)=>entries.push({pin,label:label(pin),side,x:left+pin.x*scale,y:top+pin.y*scale,
+    labelX:side?left+bw+18:left-18,labelY:upper+(middle-(list.length-1)*22)/2+i*22,anchor:side?'start':'end'}))
+  }
+  for(const side of [2,3]){
+   const ends=[]
+   for(const pin of sides[side]){
+    const x=left+pin.x*scale,half=label(pin).length*3.8+5
+    let lane=ends.findIndex(end=>end<=x-half)
+    if(lane<0)lane=ends.length
+    ends[lane]=x+half
+    entries.push({pin,label:label(pin),side,x,y:top+pin.y*scale,labelX:x,
+     labelY:side===2?upper-10-lane*22:upper+middle+10+lane*22,anchor:'middle'})
+   }
+  }
+  return {width,height,left,top,scale,entries}
+ }
+ function open(part,{art,locate}){
+  const ns='http://www.w3.org/2000/svg',plan=layout(part)
+  const el=(tag,attrs={})=>{const n=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(attrs))n.setAttribute(k,String(v));return n}
+  const dialog=document.createElement('dialog');dialog.className='physical-pin-map'
+  const header=document.createElement('header'),title=document.createElement('h2'),close=document.createElement('button')
+  title.textContent=part.name+' · physical pin map';close.type='button';close.textContent='Close'
+  close.onclick=()=>dialog.close();header.append(title,close)
+  const help=document.createElement('p');help.textContent='Labels follow the documented terminal coordinates. Select a label to locate its pin on the canvas. Unknown names remain unverified.'
+  const scroll=document.createElement('div');scroll.className='physical-pin-map-scroll'
+  const svg=el('svg',{viewBox:'0 0 '+plan.width+' '+plan.height,width:plan.width,height:plan.height,'aria-label':'Physical terminal map'})
+  const body=el('g',{transform:'translate('+plan.left+' '+plan.top+') scale('+plan.scale+')'})
+  body.innerHTML=art(part);svg.append(body)
+  for(const entry of plan.entries){
+   const {x,y,label,side,labelX,labelY,pin,anchor}=entry
+   const g=el('g',{tabindex:0,role:'button','aria-label':'Locate '+label,'data-pin-id':pin.id,class:'pin-map-entry'})
+   const endX=side<2?(side?labelX-8:labelX+8):labelX,endY=side===2?labelY+7:side===3?labelY-9:labelY
+   const leader=el('path',{d:'M'+x+' '+y+' L'+endX+' '+endY,fill:'none',stroke:'#829ba9','stroke-width':1})
+   const dot=el('circle',{cx:x,cy:y,r:3,fill:'#e5b774',stroke:'#263a48','stroke-width':1})
+   const text=el('text',{x:labelX,y:labelY+4,'text-anchor':anchor,'font-size':13,fill:'currentColor'})
+   text.textContent=label
+   const hit=el('rect',{x:side===2||side===3?labelX-label.length*4-5:side?labelX-5:labelX-label.length*8-5,y:labelY-10,width:label.length*8+10,height:20,fill:'transparent'})
+   g.append(leader,dot,text,hit)
+   const select=()=>{dialog.close();locate(pin.id)}
+   g.addEventListener('click',select);g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();select()}})
+   svg.append(g)
+  }
+  scroll.append(svg);dialog.append(header,help,scroll);document.body.append(dialog)
+  dialog.addEventListener('close',()=>dialog.remove(),{once:true})
+  dialog.showModal();if(typeof HardwareArt!=='undefined')HardwareArt.bind(svg)
+  return dialog
+ }
+ const api={layout,open}
+ if(typeof module!=='undefined')module.exports=api
+ else root.CircuitMindPinMap=api
+})(typeof window!=='undefined'?window:globalThis)
