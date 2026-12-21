@@ -37,9 +37,17 @@
    result.replaceChildren()
   }
   select.addEventListener('change',restore)
-  box.addEventListener('toggle',()=>{if(box.open){refresh();restore()}})
+  // A result belongs to the exact stimulus and power assumption used to run it.
+  // Clear it immediately when those inputs change.
+  for(const id of ['pulseEchoDistance','pulseEchoTrigger','pulseEchoPowered']){
+   get(id).addEventListener('input',()=>result.replaceChildren())
+  }
+  box.addEventListener('toggle',()=>{
+   if(box.open){const previous=select.value;refresh();if(select.value!==previous)restore()}
+  })
   root.addEventListener('circuitmind:project-changed',()=>{if(box.open){refresh();restore()}})
   get('pulseEchoRun').onclick=()=>{
+   if(select.value===''){result.textContent='Place a supported sensor first.';return}
    const {c,parts}=context(),index=Number(select.value),distanceCm=Number(get('pulseEchoDistance').value),triggerUs=Number(get('pulseEchoTrigger').value)
    const r=api.evaluate(c,parts,{index,distanceCm,triggerUs,assumePowered:get('pulseEchoPowered').checked})
    result.replaceChildren()
