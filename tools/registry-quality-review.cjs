@@ -18,6 +18,8 @@ function reviewDefinition(p) {
  const coincident=[...positions].filter(([,group])=>group.length>1).map(([position,pinIds])=>({position,pinIds}))
  if(coincident.length)flags.coincidentPositions=coincident
  if(p.assetStatus==='ambiguous-source-artwork'||!p.asset)flags.artworkNeedsReview=true
+ if(p.assetStatus==='source-shared-module-artwork')flags.sharedModuleArtwork=true
+ if(p.assetStatus==='source-package-adapter')flags.sharedPackageGeometry=p.packageArtwork?.package||true
  if(p.assetStatus==='generated-package')flags.generatedPackageView=true
  if(p.identityConflict)flags.identityConflict=true
  if(p.sourceReview)flags.sourceReview=p.sourceReview

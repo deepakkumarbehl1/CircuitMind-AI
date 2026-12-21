@@ -8,45 +8,49 @@
     "allIndexedDefinitions": 11644,
     "footprintTemplateDefinitions": 5552,
     "searchablePhysicalDefinitions": 6092,
-    "validPhysicalGraphics": 5606,
-    "allValidPhysicalGraphics": 11158,
+    "validPhysicalGraphics": 5645,
+    "allValidPhysicalGraphics": 11197,
     "validTerminalMappings": 6092,
     "allValidTerminalMappings": 11644,
     "placementEligibleDefinitions": 6092,
     "allPlacementEligibleDefinitions": 11644,
-    "electricallyDocumentedDefinitions": 3,
-    "distinctDocumentedElectricalProfiles": 3,
+    "electricallyDocumentedDefinitions": 6,
+    "distinctDocumentedElectricalProfiles": 6,
     "sourceIllustrationDefinitions": 46,
     "generatedPackageDefinitions": 2840,
+    "sharedModuleArtworkDefinitions": 4,
+    "sharedPackageArtworkDefinitions": 35,
     "sourceArtworkDefinitions": 2719,
     "uniqueComponentVariants": 6092,
-    "uniquePhysicalArtwork": 3516,
-    "allUniqueArtwork": 8749,
-    "ambiguousArtworkDefinitions": 416
+    "uniquePhysicalArtwork": 3519,
+    "allUniqueArtwork": 8752,
+    "ambiguousArtworkDefinitions": 377
   },
   "searchableItems": 11644,
   "distinctIds": 11644,
   "searchVerified": 11644,
   "terminalMappings": 11644,
-  "localArtwork": 11158,
-  "uniqueArtworkPaths": 8749,
-  "hashVerified": 8746,
+  "localArtwork": 11197,
+  "uniqueArtworkPaths": 8752,
+  "hashVerified": 8749,
   "legacySourceAddressed": 2,
   "statuses": {
-    "ambiguous-source-artwork": 416,
+    "ambiguous-source-artwork": 377,
     "source-backed-physical-artwork": 2719,
     "generated-package": 8392,
     "source-review-required": 70,
     "source-backed-illustration": 46,
+    "source-package-adapter": 35,
+    "source-shared-module-artwork": 4,
     "illustrated-provisional": 1
   },
   "kinds": {
     "complete-module": 867,
-    "discrete-component": 2383,
+    "discrete-component": 2380,
     "physical-component": 1179,
     "bare-ic": 1448,
     "module-package": 100,
-    "controller": 115,
+    "controller": 118,
     "footprint-template": 5552
   },
   "pinEvidence": {
@@ -69,8 +73,8 @@
       "components": 3252
     },
     "artworkNeedsReview": {
-      "all": 486,
-      "components": 486
+      "all": 447,
+      "components": 447
     },
     "numberOnlyPins": {
       "all": 7000,
@@ -88,9 +92,17 @@
       "all": 549,
       "components": 45
     },
+    "sharedPackageGeometry": {
+      "all": 35,
+      "components": 35
+    },
     "footprintTemplate": {
       "all": 5552,
       "components": 0
+    },
+    "sharedModuleArtwork": {
+      "all": 4,
+      "components": 4
     },
     "identityConflict": {
       "all": 2,
@@ -98,10 +110,10 @@
     }
   },
   "qualityLimits": {
-    "quarantinedArtworkDefinitions": 416,
+    "quarantinedArtworkDefinitions": 377,
     "manufacturerPinoutVerification": "Not established by this structural audit",
     "coincidentPositions": "Review required; repeated physical pads can be legitimate"
   },
-  "elapsedMs": 56014,
+  "elapsedMs": 56971,
   "issues": []
 }

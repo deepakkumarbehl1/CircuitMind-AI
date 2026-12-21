@@ -1,0 +1,8 @@
+{
+  "id": "physical:SparkFun-AnalogIC-AC",
+  "package": "SO08",
+  "loaded": true,
+  "electricalEvidence": false,
+  "sharedBoard": "physical:6b995b65d0d5e3fbde54",
+  "errors": []
+}

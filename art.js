@@ -82,7 +82,7 @@ const HardwareArt=(()=>{
   const label=labelInfo.text||(board&&a.kind==='gpio'?'IO'+a.label:a.label)
   const desc=esc(a.id+' · '+label+' · '+(a.detail||a.kind))
   const radius=terminalSize(p,a)
-  const icon=top?circle(x,y,radius,metal)+box(x-radius*.8,y-radius*.16,radius*1.6,radius*.32,'#383940'):circle(x,y,radius,'#e5b774')+circle(x,y,radius*.62,connected?color:'#121723')
+  const icon=p.assetStatus==='source-package-adapter'?'<circle cx="'+x+'" cy="'+y+'" r="'+(radius*.62)+'" fill="none" stroke="'+(connected?color:'#e5b774')+'" stroke-width="'+Math.max(.35,radius*.15)+'"/>':top?circle(x,y,radius,metal)+box(x-radius*.8,y-radius*.16,radius*1.6,radius*.32,'#383940'):circle(x,y,radius,'#e5b774')+circle(x,y,radius*.62,connected?color:'#121723')
   const lx=labelInfo.x??(p.art==='p4'?(x===15?-13:67):rtc||top?x:x+(x<p.w/2?1:-1)*(p.art==='symbol'?54:24)),ly=labelInfo.y??(y+(rtc?-15:top?24:4)),anchor=labelInfo.anchor||'middle'
   const leader=labelInfo.leader?'<path class="terminal-leader" d="M'+x+' '+y+' L'+lx+' '+(ly-(labelInfo.fontSize||10)*.3)+'" fill="none" stroke="#879cad" stroke-width="0.8" opacity=".7"/>':''
   const labelMarkup=labelInfo.visible===false?'':leader+'<text class="terminal-label" x="'+lx+'" y="'+ly+'" font-size="'+(labelInfo.fontSize||10)+'" text-anchor="'+anchor+'" fill="'+(a.locked?'#bd9e9f':'#fff')+'">'+esc(p.art==='symbol'?(a.number+' '+label):label)+'</text>'

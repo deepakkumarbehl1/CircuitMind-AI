@@ -1,5 +1,10 @@
 # Active Goal
 
+## Shared adapter artwork follow-up
+
+Thirty-five source-matched SO08 adapter views and four shared Arduino board views are now labelled separately from exact artwork; 377 ambiguous records remain quarantined. See [the follow-up](../competition/sessions/shared-adapter-art-followup.md). The full verified-module objective remains open.
+
+
 ## Module electrical evidence follow-up
 
 Three exact Adafruit Fritzing variants now have partial manufacturer-guide evidence connected to the Studio inspector and electrical bridge. Physical I2C wiring can trigger a default-address review. The full visual and manufacturer-verification goal remains active. See [the follow-up](../competition/sessions/module-electrical-evidence-followup.md) for actual results and limits.
