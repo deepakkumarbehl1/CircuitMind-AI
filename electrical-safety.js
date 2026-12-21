@@ -72,9 +72,12 @@ function studioSafetyTopology(circuit, edges, resolvePad) {
  const i2cDevices=[]
  for(const [i,load] of circuit.loads.entries()){
   const evidence=load.electricalEvidence,interfaces=evidence?.fields?.interfaces?.value
-  if(!Array.isArray(interfaces)||interfaces.length!==1||interfaces[0]!=='I2C'||
+  if(!Array.isArray(interfaces)||!interfaces.includes('I2C')||
      !Number.isInteger(evidence.i2cDefaultAddress)||evidence.conflicts?.length)continue
-  const pads=load.definition?.pads||[],sda=pads.find(p=>p.label==='SDA'),scl=pads.find(p=>p.label==='SCL')
+  const pads=load.definition?.pads||[]
+  // A wired chip-select on a dual-interface device may select SPI.
+  if(interfaces.includes('SPI')&&pads.some(p=>p.label==='CS'&&endpoints.has(key({i,pad:p.id}))))continue
+  const sda=pads.find(p=>['SDA','SDI/SDA'].includes(p.label)),scl=pads.find(p=>['SCL','SCK/SCL'].includes(p.label))
   if(!sda||!scl)continue
   const pinFunctions=evidence.fields?.pinFunctions?.value||{}
   const pin=label=>pads.find(p=>String(p.label).toUpperCase()===label)

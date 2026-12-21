@@ -23,6 +23,7 @@
    const pin=label=>p.pads.find(a=>String(a.label).toUpperCase()===label)?.id
    const sda=pin('SDA')||pin('SDI/SDA'),scl=pin('SCL')||pin('SCK/SCL')
    return sda&&scl?{i,name:p.name,sda,scl,address:e.i2cDefaultAddress,source:e.source,
+    chipSelect: e.fields.interfaces.value.includes('SPI')?pin('CS'):null,
     addressPin:pin('ADDR')||pin('SDO/ADR'),ground:pin('GND'),supply:pin('VDD')||pin('VIN'),
     family:p.variant.startsWith('adafruit_b5f995')?'ads1115':p.variant.startsWith('adafruit_136a07')?'bme280':null}:null
   }
@@ -38,9 +39,11 @@
   const endpoint=(i,pad)=>i+':'+pad
   const sda=find(endpoint(index,target.sda)),scl=find(endpoint(index,target.scl))
   const touched=new Set(Parts.electricalEdges(c).flatMap(p=>p.map(key)))
+  if(target.chipSelect&&touched.has(endpoint(index,target.chipSelect)))
+   return {ok:false,error:'SPI chip select is wired; I²C mode is unverified.'}
   if(sda===scl||![endpoint(index,target.sda),endpoint(index,target.scl)].every(k=>touched.has(k)))
    return {ok:false,error:'Connect separate SDA and SCL nets first.'}
-  const devices=c.loads.flatMap((_,i)=>{const d=device(i);return d&&find(endpoint(i,d.sda))===sda&&find(endpoint(i,d.scl))===scl?[d]:[]})
+  const devices=c.loads.flatMap((_,i)=>{const d=device(i);return d&&!(d.chipSelect&&touched.has(endpoint(i,d.chipSelect)))&&find(endpoint(i,d.sda))===sda&&find(endpoint(i,d.scl))===scl?[d]:[]})
   for(const d of devices){
    if(!d.addressPin||!d.family)continue
    const strap=endpoint(d.i,d.addressPin)

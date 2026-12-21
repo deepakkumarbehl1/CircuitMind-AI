@@ -51,3 +51,15 @@ test('default address warnings require shared physical I2C nets and unstrapped a
  assert.ok(findings([wire('SDA'),wire('SCL'),strap(0),strap(1)]).some(f=>f.rule==='CM-I2C-002'))
  assert.ok(!findings([wire('SDA'),wire('SCL'),strap(1)]).some(f=>f.rule==='CM-I2C-002'))
 })
+
+test('dual-interface BME280 boards participate only when SPI selection is unwired',()=>{
+ const w=registry(),p=w.CircuitMindPhysicalLibrary.search('BME280').find(p=>p.libraryElectricalEvidence)
+ const loads=[w.CircuitMindParts.peripheral(p),w.CircuitMindParts.peripheral(p)]
+ const pin=label=>p.pads.find(a=>a.label===label).id
+ const wire=label=>[{i:0,pad:pin(label)},{i:1,pad:pin(label)}]
+ const resolve=e=>{const pad=loads[e.i]?.definition.pads.find(p=>p.id===e.pad);return pad?{pad}:null}
+ const findings=wires=>inspectElectricalSafety(studioSafetyTopology({loads},wires,resolve)).findings
+ const bus=[wire('SDI/SDA'),wire('SCK/SCL')]
+ assert.ok(findings(bus).some(f=>f.rule==='CM-I2C-002'))
+ assert.ok(!findings([...bus,wire('CS')]).some(f=>f.rule==='CM-I2C-002'))
+})
