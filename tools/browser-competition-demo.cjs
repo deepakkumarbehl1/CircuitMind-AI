@@ -65,7 +65,6 @@ async function main(){
    parts.push({id:sht.id,name:sht.name})
   }
   await capture('02-wired-studio')
-  await page.getByText('Edit tools',{exact:true}).click()
   await page.locator('#replayWires').click()
   await page.waitForFunction(n=>document.querySelectorAll('#map .wire-replaying').length===n,withSht?8:4)
   const animation=await page.locator('#map .wire-replaying').first().evaluate(el=>getComputedStyle(el).animationName)

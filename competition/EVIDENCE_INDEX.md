@@ -113,3 +113,7 @@ The previous assistant response and the current thread’s prior prompts are par
 [Updated production Studio verification](verification/visual-usability/updated-goal-250899e/README.md) records fresh screenshots, mouse wiring, the hover fix, regression results and manufacturer-verification limits.
 
 [ADS1115 manufacturer limits](verification/visual-usability/ads1115-manufacturer-limits/README.md) records source-backed ADC bounds and Studio verification.
+
+[Visible wire replay](verification/visual-usability/visible-wire-replay/README.md) records the toolbar control and sequential pointer-wiring verification.
+
+[C3 header functions](verification/visual-usability/c3-header-functions/README.md) records the manufacturer comparison and its geometry limitations.
