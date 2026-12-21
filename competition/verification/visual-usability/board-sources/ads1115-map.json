@@ -1,0 +1,30 @@
+{
+  "name": "Adafruit ADS1115 16Bit I2C ADC",
+  "variant": "adafruit_b5f9951570be0e9678775cd7193acf99_1",
+  "libraryRow": "adafruit_b5f9951570b",
+  "libraryFile": "imported-library.js",
+  "libraryVariable": "importedLibrary",
+  "boardFile": "ads1115.brd",
+  "boardSha256": "e19603443535fb9a989f4caa97034500353cf259599081b7bb3c008128a8e6fa",
+  "revision": "5aa7dbfdd92692a7751740b0f622606c2ff9ca55",
+  "source": "https://github.com/adafruit/ADS1X15-Breakout-Board-PCBs/blob/5aa7dbfdd92692a7751740b0f622606c2ff9ca55/Adafruit_ADS1115_16Bit_I2C_ADC.brd",
+  "license": "Public domain as stated in board description; disclaimer retained",
+  "attribution": "Adafruit Industries, ADS1115 16-bit I2C ADC PCB. Original board and license text retained in board-sources.",
+  "anchors": ["JP1:1", "JP1:10"],
+  "mappings": [
+    ["JP1:1", "connector10", "header", "AIN3"],
+    ["JP1:2", "connector11", "header", "AIN2"],
+    ["JP1:3", "connector12", "header", "AIN1"],
+    ["JP1:4", "connector13", "header", "AIN0"],
+    ["JP1:5", "connector14", "header", "ALERT"],
+    ["JP1:6", "connector15", "header", "ADDR"],
+    ["JP1:7", "connector16", "header", "SDA"],
+    ["JP1:8", "connector17", "header", "SCL"],
+    ["JP1:9", "connector18", "header", "N$2"],
+    ["JP1:10", "connector19", "header", "N$1"]
+  ],
+  "indirectNets": {
+    "JP1:9": {"element": "FB2", "net": "GND"},
+    "JP1:10": {"element": "FB1", "net": "VDD"}
+  }
+}

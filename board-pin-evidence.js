@@ -1,4 +1,4 @@
-// Derived from Adafruit PCB design, CC BY-SA 3.0. See board-sources for attribution.
+// Derived from manufacturer PCB designs. See board-sources for per-board licenses and attribution.
 (function(){const evidence=[
  {
   "name": "Adafruit BME280",
@@ -609,6 +609,146 @@
     },
     "status": "port-net-matched-location-unverified",
     "positionErrorMm": null
+   }
+  ]
+ },
+ {
+  "name": "Adafruit ADS1115 16Bit I2C ADC",
+  "variant": "adafruit_b5f9951570be0e9678775cd7193acf99_1",
+  "libraryRow": "adafruit_b5f9951570b",
+  "source": "https://github.com/adafruit/ADS1X15-Breakout-Board-PCBs/blob/5aa7dbfdd92692a7751740b0f622606c2ff9ca55/Adafruit_ADS1115_16Bit_I2C_ADC.brd",
+  "revision": "5aa7dbfdd92692a7751740b0f622606c2ff9ca55",
+  "sha256": "e19603443535fb9a989f4caa97034500353cf259599081b7bb3c008128a8e6fa",
+  "license": "Public domain as stated in board description; disclaimer retained",
+  "attribution": "Adafruit Industries, ADS1115 16-bit I2C ADC PCB. Original board and license text retained in board-sources.",
+  "pins": [
+   {
+    "id": "connector10",
+    "label": "AIN3",
+    "boardPad": "JP1:1",
+    "net": "AIN3",
+    "boardMm": {
+     "x": 25.4,
+     "y": 1.778
+    },
+    "status": "board-position-matched",
+    "positionErrorMm": 0
+   },
+   {
+    "id": "connector11",
+    "label": "AIN2",
+    "boardPad": "JP1:2",
+    "net": "AIN2",
+    "boardMm": {
+     "x": 22.86,
+     "y": 1.778
+    },
+    "status": "board-position-matched",
+    "positionErrorMm": 0
+   },
+   {
+    "id": "connector12",
+    "label": "AIN1",
+    "boardPad": "JP1:3",
+    "net": "AIN1",
+    "boardMm": {
+     "x": 20.32,
+     "y": 1.778
+    },
+    "status": "board-position-matched",
+    "positionErrorMm": 0
+   },
+   {
+    "id": "connector13",
+    "label": "AIN0",
+    "boardPad": "JP1:4",
+    "net": "AIN0",
+    "boardMm": {
+     "x": 17.78,
+     "y": 1.778
+    },
+    "status": "board-position-matched",
+    "positionErrorMm": 0
+   },
+   {
+    "id": "connector14",
+    "label": "ALERT",
+    "boardPad": "JP1:5",
+    "net": "ALERT",
+    "boardMm": {
+     "x": 15.24,
+     "y": 1.778
+    },
+    "status": "board-position-matched",
+    "positionErrorMm": 0
+   },
+   {
+    "id": "connector15",
+    "label": "ADDR",
+    "boardPad": "JP1:6",
+    "net": "ADDR",
+    "boardMm": {
+     "x": 12.7,
+     "y": 1.778
+    },
+    "status": "board-position-matched",
+    "positionErrorMm": 0
+   },
+   {
+    "id": "connector16",
+    "label": "SDA",
+    "boardPad": "JP1:7",
+    "net": "SDA",
+    "boardMm": {
+     "x": 10.16,
+     "y": 1.778
+    },
+    "status": "board-position-matched",
+    "positionErrorMm": 0
+   },
+   {
+    "id": "connector17",
+    "label": "SCL",
+    "boardPad": "JP1:8",
+    "net": "SCL",
+    "boardMm": {
+     "x": 7.62,
+     "y": 1.778
+    },
+    "status": "board-position-matched",
+    "positionErrorMm": 0
+   },
+   {
+    "id": "connector18",
+    "label": "GND",
+    "boardPad": "JP1:9",
+    "net": "N$2",
+    "boardMm": {
+     "x": 5.08,
+     "y": 1.778
+    },
+    "status": "board-position-matched",
+    "positionErrorMm": 0,
+    "seriesPath": {
+     "element": "FB2",
+     "toNet": "GND"
+    }
+   },
+   {
+    "id": "connector19",
+    "label": "VDD",
+    "boardPad": "JP1:10",
+    "net": "N$1",
+    "boardMm": {
+     "x": 2.54,
+     "y": 1.778
+    },
+    "status": "board-position-matched",
+    "positionErrorMm": 0,
+    "seriesPath": {
+     "element": "FB1",
+     "toNet": "VDD"
+    }
    }
   ]
  }

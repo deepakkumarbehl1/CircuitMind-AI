@@ -57,7 +57,7 @@
    const {x,y,label,side,labelX,labelY,pin,anchor}=entry
    const g=el('g',{tabindex:0,role:'button','aria-label':'Locate '+label+', source ID '+pin.id,'data-pin-id':pin.id,class:'pin-map-entry'})
    const title=el('title')
-   title.textContent=label+' · source ID '+pin.id+' · '+(pin.positionEvidence?.status||'manufacturer position unverified')+(pin.positionEvidence?' · '+pin.positionEvidence.boardPad:'')
+   title.textContent=label+' · source ID '+pin.id+' · '+(pin.positionEvidence?.status||'manufacturer position unverified')+(pin.positionEvidence?' · '+pin.positionEvidence.boardPad:'')+(pin.positionEvidence?.seriesPath?' · Via '+pin.positionEvidence.seriesPath.element+' to '+pin.positionEvidence.seriesPath.toNet:'')
    g.append(title)
    const endX=side<2?(side?labelX-8:labelX+8):labelX,endY=side===2?labelY+7:side===3?labelY-9:labelY
    const leader=el('path',{d:'M'+x+' '+y+' L'+endX+' '+endY,fill:'none',stroke:'#829ba9','stroke-width':1})

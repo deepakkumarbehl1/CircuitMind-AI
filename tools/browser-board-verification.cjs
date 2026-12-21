@@ -41,12 +41,13 @@ async function main(){
     for(const p of board.pins){
      const label=labels.find(l=>l.id===p.id)
      assert.equal(label.label,p.label);assert.ok(label.detail.includes(p.boardPad))
+     if(p.seriesPath)assert.ok(label.detail.includes('Via '+p.seriesPath.element+' to '+p.seriesPath.toNet))
     }
     const screenshot=board.name.replace(/[^a-z0-9]+/gi,'-')+'.png'
     await page.screenshot({path:out+'/'+screenshot})
     await dialog.getByRole('button',{name:'Close'}).click()
     const connected=[]
-    const candidates=board.pins.filter(p=>p.status==='board-position-matched'&&(p.label==='GND'||p.label==='D11'))
+    const candidates=board.pins.filter(p=>p.status==='board-position-matched')
     for(const pin of candidates){
      const index=info.pins.findIndex(p=>p.id===pin.id)
      const click=async(i,j)=>{
