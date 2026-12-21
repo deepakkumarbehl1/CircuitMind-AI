@@ -1,0 +1,1423 @@
+{
+  "total": 176,
+  "counts": {
+    "reference-material": 37,
+    "test-or-documentation": 61,
+    "runtime-url-review": 18,
+    "html-flow-review": 33,
+    "logging-review": 2,
+    "maintenance-review": 1,
+    "tool-output": 23,
+    "accessibility-review": 1
+  },
+  "results": [
+    {
+      "file": ".agents/skills/impeccable/reference/adapt.md",
+      "line": 271,
+      "kind": "accessibility • warning",
+      "message": "Image tag missing alt attribute for screen readers.",
+      "disposition": "reference-material",
+      "sourceMatchesSignal": false
+    },
+    {
+      "file": ".agents/skills/impeccable/reference/critique.md",
+      "line": 75,
+      "kind": "bug • critical",
+      "message": "Hardcoded local development URL detected in code.",
+      "disposition": "reference-material",
+      "sourceMatchesSignal": false
+    },
+    {
+      "file": ".agents/skills/impeccable/reference/document.md",
+      "line": 169,
+      "kind": "accessibility • warning",
+      "message": "Image tag missing alt attribute for screen readers.",
+      "disposition": "reference-material",
+      "sourceMatchesSignal": false
+    },
+    {
+      "file": ".agents/skills/impeccable/reference/generate.md",
+      "line": 45,
+      "kind": "bug • critical",
+      "message": "Hardcoded local development URL detected in code.",
+      "disposition": "reference-material",
+      "sourceMatchesSignal": false
+    },
+    {
+      "file": ".agents/skills/impeccable/reference/live-setup.md",
+      "line": 51,
+      "kind": "bug • critical",
+      "message": "Hardcoded local development URL detected in code.",
+      "disposition": "reference-material",
+      "sourceMatchesSignal": false
+    },
+    {
+      "file": ".agents/skills/impeccable/reference/live-setup.md",
+      "line": 55,
+      "kind": "bug • critical",
+      "message": "Hardcoded local development URL detected in code.",
+      "disposition": "reference-material",
+      "sourceMatchesSignal": false
+    },
+    {
+      "file": ".agents/skills/impeccable/reference/live-setup.md",
+      "line": 73,
+      "kind": "bug • critical",
+      "message": "Hardcoded local development URL detected in code.",
+      "disposition": "reference-material",
+      "sourceMatchesSignal": false
+    },
+    {
+      "file": ".agents/skills/impeccable/reference/live-setup.md",
+      "line": 85,
+      "kind": "bug • critical",
+      "message": "Hardcoded local development URL detected in code.",
+      "disposition": "reference-material",
+      "sourceMatchesSignal": false
+    },
+    {
+      "file": ".agents/skills/impeccable/reference/new-work-comp.md",
+      "line": 21,
+      "kind": "accessibility • warning",
+      "message": "Image tag missing alt attribute for screen readers.",
+      "disposition": "reference-material",
+      "sourceMatchesSignal": false
+    },
+    {
+      "file": ".agents/skills/impeccable/reference/optimize.md",
+      "line": 37,
+      "kind": "accessibility • warning",
+      "message": "Image tag missing alt attribute for screen readers.",
+      "disposition": "reference-material",
+      "sourceMatchesSignal": false
+    },
+    {
+      "file": ".agents/skills/scrapling-official/references/fetching/stealthy.md",
+      "line": 45,
+      "kind": "bug • critical",
+      "message": "Hardcoded local development URL detected in code.",
+      "disposition": "reference-material",
+      "sourceMatchesSignal": false
+    },
+    {
+      "file": ".agents/skills/scrapling-official/references/fetching/stealthy.md",
+      "line": 52,
+      "kind": "bug • critical",
+      "message": "Hardcoded local development URL detected in code.",
+      "disposition": "reference-material",
+      "sourceMatchesSignal": false
+    },
+    {
+      "file": ".agents/skills/scrapling-official/references/fetching/stealthy.md",
+      "line": 72,
+      "kind": "bug • critical",
+      "message": "Hardcoded local development URL detected in code.",
+      "disposition": "reference-material",
+      "sourceMatchesSignal": false
+    },
+    {
+      "file": ".agents/skills/scrapling-official/references/mcp-server.md",
+      "line": 234,
+      "kind": "bug • critical",
+      "message": "Hardcoded local development URL detected in code.",
+      "disposition": "reference-material",
+      "sourceMatchesSignal": false
+    },
+    {
+      "file": ".agents/skills/scrapling-official/upstream.md",
+      "line": 249,
+      "kind": "bug • critical",
+      "message": "Hardcoded local development URL detected in code.",
+      "disposition": "reference-material",
+      "sourceMatchesSignal": false
+    },
+    {
+      "file": ".agents/skills/scrapling-official/upstream.md",
+      "line": 254,
+      "kind": "bug • critical",
+      "message": "Hardcoded local development URL detected in code.",
+      "disposition": "reference-material",
+      "sourceMatchesSignal": false
+    },
+    {
+      "file": ".agents/skills/ui-ux-pro-max/data/app-interface.csv",
+      "line": 22,
+      "kind": "accessibility • warning",
+      "message": "Image tag missing alt attribute for screen readers.",
+      "disposition": "reference-material",
+      "sourceMatchesSignal": false
+    },
+    {
+      "file": ".agents/skills/ui-ux-pro-max/data/icons.csv",
+      "line": 40,
+      "kind": "accessibility • warning",
+      "message": "Image tag missing alt attribute for screen readers.",
+      "disposition": "reference-material",
+      "sourceMatchesSignal": false
+    },
+    {
+      "file": ".agents/skills/ui-ux-pro-max/data/react-performance.csv",
+      "line": 29,
+      "kind": "bug • warning",
+      "message": "Direct HTML injection detected (innerHTML / dangerouslySetInnerHTML).",
+      "disposition": "reference-material",
+      "sourceMatchesSignal": false
+    },
+    {
+      "file": ".agents/skills/ui-ux-pro-max/data/stacks/angular.csv",
+      "line": 9,
+      "kind": "bug • warning",
+      "message": "Direct HTML injection detected (innerHTML / dangerouslySetInnerHTML).",
+      "disposition": "reference-material",
+      "sourceMatchesSignal": true
+    },
+    {
+      "file": ".agents/skills/ui-ux-pro-max/data/stacks/angular.csv",
+      "line": 31,
+      "kind": "accessibility • warning",
+      "message": "Image tag missing alt attribute for screen readers.",
+      "disposition": "reference-material",
+      "sourceMatchesSignal": false
+    },
+    {
+      "file": ".agents/skills/ui-ux-pro-max/data/stacks/astro.csv",
+      "line": 25,
+      "kind": "accessibility • warning",
+      "message": "Image tag missing alt attribute for screen readers.",
+      "disposition": "reference-material",
+      "sourceMatchesSignal": false
+    },
+    {
+      "file": ".agents/skills/ui-ux-pro-max/data/stacks/astro.csv",
+      "line": 26,
+      "kind": "accessibility • warning",
+      "message": "Image tag missing alt attribute for screen readers.",
+      "disposition": "reference-material",
+      "sourceMatchesSignal": false
+    },
+    {
+      "file": ".agents/skills/ui-ux-pro-max/data/stacks/astro.csv",
+      "line": 27,
+      "kind": "accessibility • warning",
+      "message": "Image tag missing alt attribute for screen readers.",
+      "disposition": "reference-material",
+      "sourceMatchesSignal": false
+    },
+    {
+      "file": ".agents/skills/ui-ux-pro-max/data/stacks/avalonia.csv",
+      "line": 22,
+      "kind": "accessibility • warning",
+      "message": "Image tag missing alt attribute for screen readers.",
+      "disposition": "reference-material",
+      "sourceMatchesSignal": false
+    },
+    {
+      "file": ".agents/skills/ui-ux-pro-max/data/stacks/javafx.csv",
+      "line": 72,
+      "kind": "bug • critical",
+      "message": "Hardcoded local development URL detected in code.",
+      "disposition": "reference-material",
+      "sourceMatchesSignal": false
+    },
+    {
+      "file": ".agents/skills/ui-ux-pro-max/data/stacks/nextjs.csv",
+      "line": 19,
+      "kind": "accessibility • warning",
+      "message": "Image tag missing alt attribute for screen readers.",
+      "disposition": "reference-material",
+      "sourceMatchesSignal": false
+    },
+    {
+      "file": ".agents/skills/ui-ux-pro-max/data/stacks/nextjs.csv",
+      "line": 20,
+      "kind": "accessibility • warning",
+      "message": "Image tag missing alt attribute for screen readers.",
+      "disposition": "reference-material",
+      "sourceMatchesSignal": false
+    },
+    {
+      "file": ".agents/skills/ui-ux-pro-max/data/stacks/nextjs.csv",
+      "line": 22,
+      "kind": "accessibility • warning",
+      "message": "Image tag missing alt attribute for screen readers.",
+      "disposition": "reference-material",
+      "sourceMatchesSignal": false
+    },
+    {
+      "file": ".agents/skills/ui-ux-pro-max/data/stacks/nextjs.csv",
+      "line": 51,
+      "kind": "bug • warning",
+      "message": "Direct HTML injection detected (innerHTML / dangerouslySetInnerHTML).",
+      "disposition": "reference-material",
+      "sourceMatchesSignal": false
+    },
+    {
+      "file": ".agents/skills/ui-ux-pro-max/data/stacks/react-native.csv",
+      "line": 29,
+      "kind": "accessibility • warning",
+      "message": "Image tag missing alt attribute for screen readers.",
+      "disposition": "reference-material",
+      "sourceMatchesSignal": false
+    },
+    {
+      "file": ".agents/skills/ui-ux-pro-max/data/stacks/react-native.csv",
+      "line": 30,
+      "kind": "accessibility • warning",
+      "message": "Image tag missing alt attribute for screen readers.",
+      "disposition": "reference-material",
+      "sourceMatchesSignal": false
+    },
+    {
+      "file": ".agents/skills/ui-ux-pro-max/data/stacks/uwp.csv",
+      "line": 12,
+      "kind": "accessibility • warning",
+      "message": "Image tag missing alt attribute for screen readers.",
+      "disposition": "reference-material",
+      "sourceMatchesSignal": false
+    },
+    {
+      "file": ".agents/skills/ui-ux-pro-max/data/stacks/wpf.csv",
+      "line": 20,
+      "kind": "accessibility • warning",
+      "message": "Image tag missing alt attribute for screen readers.",
+      "disposition": "reference-material",
+      "sourceMatchesSignal": false
+    },
+    {
+      "file": ".agents/skills/ui-ux-pro-max/data/stacks/wpf.csv",
+      "line": 43,
+      "kind": "accessibility • warning",
+      "message": "Image tag missing alt attribute for screen readers.",
+      "disposition": "reference-material",
+      "sourceMatchesSignal": false
+    },
+    {
+      "file": ".agents/skills/ui-ux-pro-max/data/stacks/wpf.csv",
+      "line": 47,
+      "kind": "accessibility • warning",
+      "message": "Image tag missing alt attribute for screen readers.",
+      "disposition": "reference-material",
+      "sourceMatchesSignal": false
+    },
+    {
+      "file": ".agents/skills/ui-ux-pro-max/data/ux-guidelines.csv",
+      "line": 128,
+      "kind": "bug • warning",
+      "message": "Direct HTML injection detected (innerHTML / dangerouslySetInnerHTML).",
+      "disposition": "reference-material",
+      "sourceMatchesSignal": true
+    },
+    {
+      "file": "INSTALLATION.md",
+      "line": 3,
+      "kind": "bug • critical",
+      "message": "Hardcoded local development URL detected in code.",
+      "disposition": "test-or-documentation",
+      "sourceMatchesSignal": false
+    },
+    {
+      "file": "README.md",
+      "line": 8,
+      "kind": "bug • critical",
+      "message": "Hardcoded local development URL detected in code.",
+      "disposition": "test-or-documentation",
+      "sourceMatchesSignal": false
+    },
+    {
+      "file": "README.md",
+      "line": 25,
+      "kind": "bug • critical",
+      "message": "Hardcoded local development URL detected in code.",
+      "disposition": "test-or-documentation",
+      "sourceMatchesSignal": false
+    },
+    {
+      "file": "README.md",
+      "line": 29,
+      "kind": "bug • critical",
+      "message": "Hardcoded local development URL detected in code.",
+      "disposition": "test-or-documentation",
+      "sourceMatchesSignal": false
+    },
+    {
+      "file": "README.md",
+      "line": 32,
+      "kind": "bug • critical",
+      "message": "Hardcoded local development URL detected in code.",
+      "disposition": "test-or-documentation",
+      "sourceMatchesSignal": false
+    },
+    {
+      "file": "README.md",
+      "line": 50,
+      "kind": "bug • critical",
+      "message": "Hardcoded local development URL detected in code.",
+      "disposition": "test-or-documentation",
+      "sourceMatchesSignal": false
+    },
+    {
+      "file": "access.test.js",
+      "line": 9,
+      "kind": "bug • critical",
+      "message": "Hardcoded local development URL detected in code.",
+      "disposition": "runtime-url-review",
+      "sourceMatchesSignal": false
+    },
+    {
+      "file": "account.js",
+      "line": 9,
+      "kind": "bug • critical",
+      "message": "Hardcoded local development URL detected in code.",
+      "disposition": "runtime-url-review",
+      "sourceMatchesSignal": false
+    },
+    {
+      "file": "architect.js",
+      "line": 40,
+      "kind": "bug • warning",
+      "message": "Direct HTML injection detected (innerHTML / dangerouslySetInnerHTML).",
+      "disposition": "html-flow-review",
+      "sourceMatchesSignal": false
+    },
+    {
+      "file": "architect.js",
+      "line": 42,
+      "kind": "bug • warning",
+      "message": "Direct HTML injection detected (innerHTML / dangerouslySetInnerHTML).",
+      "disposition": "html-flow-review",
+      "sourceMatchesSignal": false
+    },
+    {
+      "file": "canvas.js",
+      "line": 105,
+      "kind": "bug • warning",
+      "message": "Direct HTML injection detected (innerHTML / dangerouslySetInnerHTML).",
+      "disposition": "html-flow-review",
+      "sourceMatchesSignal": false
+    },
+    {
+      "file": "canvas.js",
+      "line": 328,
+      "kind": "bug • warning",
+      "message": "Direct HTML injection detected (innerHTML / dangerouslySetInnerHTML).",
+      "disposition": "html-flow-review",
+      "sourceMatchesSignal": false
+    },
+    {
+      "file": "development/EXTERNAL_BLOCKERS.md",
+      "line": 9,
+      "kind": "bug • critical",
+      "message": "Hardcoded local development URL detected in code.",
+      "disposition": "test-or-documentation",
+      "sourceMatchesSignal": false
+    },
+    {
+      "file": "development/IMPLEMENTATION_STATUS.md",
+      "line": 19,
+      "kind": "bug • critical",
+      "message": "Hardcoded local development URL detected in code.",
+      "disposition": "test-or-documentation",
+      "sourceMatchesSignal": false
+    },
+    {
+      "file": "development/MANUAL_BROWSER_ACCEPTANCE.md",
+      "line": 10,
+      "kind": "bug • critical",
+      "message": "Hardcoded local development URL detected in code.",
+      "disposition": "test-or-documentation",
+      "sourceMatchesSignal": false
+    },
+    {
+      "file": "development/MANUAL_BROWSER_ACCEPTANCE.md",
+      "line": 30,
+      "kind": "bug • critical",
+      "message": "Hardcoded local development URL detected in code.",
+      "disposition": "test-or-documentation",
+      "sourceMatchesSignal": false
+    },
+    {
+      "file": "development/PROJECT_EXPORT_ACCEPTANCE.md",
+      "line": 25,
+      "kind": "bug • critical",
+      "message": "Hardcoded local development URL detected in code.",
+      "disposition": "test-or-documentation",
+      "sourceMatchesSignal": false
+    },
+    {
+      "file": "discovery.js",
+      "line": 85,
+      "kind": "bug • critical",
+      "message": "Hardcoded local development URL detected in code.",
+      "disposition": "runtime-url-review",
+      "sourceMatchesSignal": false
+    },
+    {
+      "file": "discovery.js",
+      "line": 86,
+      "kind": "bug • critical",
+      "message": "Hardcoded local development URL detected in code.",
+      "disposition": "runtime-url-review",
+      "sourceMatchesSignal": false
+    },
+    {
+      "file": "editor.js",
+      "line": 22,
+      "kind": "bug • warning",
+      "message": "Direct HTML injection detected (innerHTML / dangerouslySetInnerHTML).",
+      "disposition": "html-flow-review",
+      "sourceMatchesSignal": true
+    },
+    {
+      "file": "editor.js",
+      "line": 121,
+      "kind": "bug • critical",
+      "message": "Hardcoded local development URL detected in code.",
+      "disposition": "runtime-url-review",
+      "sourceMatchesSignal": false
+    },
+    {
+      "file": "editor.js",
+      "line": 149,
+      "kind": "bug • critical",
+      "message": "Hardcoded local development URL detected in code.",
+      "disposition": "runtime-url-review",
+      "sourceMatchesSignal": false
+    },
+    {
+      "file": "enrichment.js",
+      "line": 28,
+      "kind": "bug • warning",
+      "message": "Direct HTML injection detected (innerHTML / dangerouslySetInnerHTML).",
+      "disposition": "html-flow-review",
+      "sourceMatchesSignal": true
+    },
+    {
+      "file": "enrichment.js",
+      "line": 49,
+      "kind": "bug • warning",
+      "message": "Direct HTML injection detected (innerHTML / dangerouslySetInnerHTML).",
+      "disposition": "html-flow-review",
+      "sourceMatchesSignal": true
+    },
+    {
+      "file": "evelta.mjs",
+      "line": 16,
+      "kind": "bug • info",
+      "message": "Leftover console.log statement found.",
+      "disposition": "logging-review",
+      "sourceMatchesSignal": false
+    },
+    {
+      "file": "index.html",
+      "line": 83,
+      "kind": "bug • critical",
+      "message": "Hardcoded local development URL detected in code.",
+      "disposition": "runtime-url-review",
+      "sourceMatchesSignal": false
+    },
+    {
+      "file": "lookup.test.js",
+      "line": 55,
+      "kind": "bug • critical",
+      "message": "Hardcoded local development URL detected in code.",
+      "disposition": "runtime-url-review",
+      "sourceMatchesSignal": false
+    },
+    {
+      "file": "pdf.min.mjs",
+      "line": 25,
+      "kind": "logic • info",
+      "message": "Unresolved TODO / FIXME comment found in code.",
+      "disposition": "maintenance-review",
+      "sourceMatchesSignal": false
+    },
+    {
+      "file": "refresh.mjs",
+      "line": 18,
+      "kind": "bug • info",
+      "message": "Leftover console.log statement found.",
+      "disposition": "logging-review",
+      "sourceMatchesSignal": false
+    },
+    {
+      "file": "server.js",
+      "line": 58,
+      "kind": "bug • critical",
+      "message": "Hardcoded local development URL detected in code.",
+      "disposition": "runtime-url-review",
+      "sourceMatchesSignal": false
+    },
+    {
+      "file": "server.test.js",
+      "line": 3,
+      "kind": "bug • critical",
+      "message": "Hardcoded local development URL detected in code.",
+      "disposition": "runtime-url-review",
+      "sourceMatchesSignal": false
+    },
+    {
+      "file": "server.test.js",
+      "line": 32,
+      "kind": "bug • critical",
+      "message": "Hardcoded local development URL detected in code.",
+      "disposition": "runtime-url-review",
+      "sourceMatchesSignal": false
+    },
+    {
+      "file": "server.test.js",
+      "line": 37,
+      "kind": "bug • critical",
+      "message": "Hardcoded local development URL detected in code.",
+      "disposition": "runtime-url-review",
+      "sourceMatchesSignal": false
+    },
+    {
+      "file": "server.test.js",
+      "line": 42,
+      "kind": "bug • critical",
+      "message": "Hardcoded local development URL detected in code.",
+      "disposition": "runtime-url-review",
+      "sourceMatchesSignal": false
+    },
+    {
+      "file": "server.test.js",
+      "line": 47,
+      "kind": "bug • critical",
+      "message": "Hardcoded local development URL detected in code.",
+      "disposition": "runtime-url-review",
+      "sourceMatchesSignal": false
+    },
+    {
+      "file": "sheets.js",
+      "line": 112,
+      "kind": "bug • critical",
+      "message": "Hardcoded local development URL detected in code.",
+      "disposition": "runtime-url-review",
+      "sourceMatchesSignal": false
+    },
+    {
+      "file": "sheets.test.js",
+      "line": 35,
+      "kind": "bug • critical",
+      "message": "Hardcoded local development URL detected in code.",
+      "disposition": "runtime-url-review",
+      "sourceMatchesSignal": false
+    },
+    {
+      "file": "studio.js",
+      "line": 30,
+      "kind": "bug • warning",
+      "message": "Direct HTML injection detected (innerHTML / dangerouslySetInnerHTML).",
+      "disposition": "html-flow-review",
+      "sourceMatchesSignal": true
+    },
+    {
+      "file": "studio.js",
+      "line": 31,
+      "kind": "bug • warning",
+      "message": "Direct HTML injection detected (innerHTML / dangerouslySetInnerHTML).",
+      "disposition": "html-flow-review",
+      "sourceMatchesSignal": true
+    },
+    {
+      "file": "studio.js",
+      "line": 43,
+      "kind": "bug • warning",
+      "message": "Direct HTML injection detected (innerHTML / dangerouslySetInnerHTML).",
+      "disposition": "html-flow-review",
+      "sourceMatchesSignal": false
+    },
+    {
+      "file": "studio.js",
+      "line": 48,
+      "kind": "bug • warning",
+      "message": "Direct HTML injection detected (innerHTML / dangerouslySetInnerHTML).",
+      "disposition": "html-flow-review",
+      "sourceMatchesSignal": false
+    },
+    {
+      "file": "studio.js",
+      "line": 59,
+      "kind": "bug • warning",
+      "message": "Direct HTML injection detected (innerHTML / dangerouslySetInnerHTML).",
+      "disposition": "html-flow-review",
+      "sourceMatchesSignal": false
+    },
+    {
+      "file": "studio.js",
+      "line": 66,
+      "kind": "bug • warning",
+      "message": "Direct HTML injection detected (innerHTML / dangerouslySetInnerHTML).",
+      "disposition": "html-flow-review",
+      "sourceMatchesSignal": false
+    },
+    {
+      "file": "studio.js",
+      "line": 71,
+      "kind": "bug • warning",
+      "message": "Direct HTML injection detected (innerHTML / dangerouslySetInnerHTML).",
+      "disposition": "html-flow-review",
+      "sourceMatchesSignal": false
+    },
+    {
+      "file": "studio.js",
+      "line": 76,
+      "kind": "bug • warning",
+      "message": "Direct HTML injection detected (innerHTML / dangerouslySetInnerHTML).",
+      "disposition": "html-flow-review",
+      "sourceMatchesSignal": false
+    },
+    {
+      "file": "studio.js",
+      "line": 83,
+      "kind": "bug • warning",
+      "message": "Direct HTML injection detected (innerHTML / dangerouslySetInnerHTML).",
+      "disposition": "html-flow-review",
+      "sourceMatchesSignal": false
+    },
+    {
+      "file": "studio.js",
+      "line": 94,
+      "kind": "bug • warning",
+      "message": "Direct HTML injection detected (innerHTML / dangerouslySetInnerHTML).",
+      "disposition": "html-flow-review",
+      "sourceMatchesSignal": false
+    },
+    {
+      "file": "studio.js",
+      "line": 109,
+      "kind": "bug • warning",
+      "message": "Direct HTML injection detected (innerHTML / dangerouslySetInnerHTML).",
+      "disposition": "html-flow-review",
+      "sourceMatchesSignal": false
+    },
+    {
+      "file": "studio.js",
+      "line": 123,
+      "kind": "bug • warning",
+      "message": "Direct HTML injection detected (innerHTML / dangerouslySetInnerHTML).",
+      "disposition": "html-flow-review",
+      "sourceMatchesSignal": false
+    },
+    {
+      "file": "studio.js",
+      "line": 146,
+      "kind": "bug • warning",
+      "message": "Direct HTML injection detected (innerHTML / dangerouslySetInnerHTML).",
+      "disposition": "html-flow-review",
+      "sourceMatchesSignal": false
+    },
+    {
+      "file": "studio.js",
+      "line": 162,
+      "kind": "bug • warning",
+      "message": "Direct HTML injection detected (innerHTML / dangerouslySetInnerHTML).",
+      "disposition": "html-flow-review",
+      "sourceMatchesSignal": false
+    },
+    {
+      "file": "studio.js",
+      "line": 175,
+      "kind": "bug • warning",
+      "message": "Direct HTML injection detected (innerHTML / dangerouslySetInnerHTML).",
+      "disposition": "html-flow-review",
+      "sourceMatchesSignal": false
+    },
+    {
+      "file": "studio.js",
+      "line": 213,
+      "kind": "bug • warning",
+      "message": "Direct HTML injection detected (innerHTML / dangerouslySetInnerHTML).",
+      "disposition": "html-flow-review",
+      "sourceMatchesSignal": false
+    },
+    {
+      "file": "studio.js",
+      "line": 251,
+      "kind": "bug • warning",
+      "message": "Direct HTML injection detected (innerHTML / dangerouslySetInnerHTML).",
+      "disposition": "html-flow-review",
+      "sourceMatchesSignal": false
+    },
+    {
+      "file": "studio.js",
+      "line": 964,
+      "kind": "bug • warning",
+      "message": "Direct HTML injection detected (innerHTML / dangerouslySetInnerHTML).",
+      "disposition": "html-flow-review",
+      "sourceMatchesSignal": false
+    },
+    {
+      "file": "studio.js",
+      "line": 1027,
+      "kind": "bug • critical",
+      "message": "Hardcoded local development URL detected in code.",
+      "disposition": "runtime-url-review",
+      "sourceMatchesSignal": false
+    },
+    {
+      "file": "studio.js",
+      "line": 1065,
+      "kind": "bug • warning",
+      "message": "Direct HTML injection detected (innerHTML / dangerouslySetInnerHTML).",
+      "disposition": "html-flow-review",
+      "sourceMatchesSignal": false
+    },
+    {
+      "file": "studio.js",
+      "line": 1160,
+      "kind": "bug • warning",
+      "message": "Direct HTML injection detected (innerHTML / dangerouslySetInnerHTML).",
+      "disposition": "html-flow-review",
+      "sourceMatchesSignal": false
+    },
+    {
+      "file": "studio.js",
+      "line": 1185,
+      "kind": "bug • warning",
+      "message": "Direct HTML injection detected (innerHTML / dangerouslySetInnerHTML).",
+      "disposition": "html-flow-review",
+      "sourceMatchesSignal": false
+    },
+    {
+      "file": "studio.js",
+      "line": 1186,
+      "kind": "bug • warning",
+      "message": "Direct HTML injection detected (innerHTML / dangerouslySetInnerHTML).",
+      "disposition": "html-flow-review",
+      "sourceMatchesSignal": false
+    },
+    {
+      "file": "studio.js",
+      "line": 1194,
+      "kind": "bug • critical",
+      "message": "Hardcoded local development URL detected in code.",
+      "disposition": "runtime-url-review",
+      "sourceMatchesSignal": false
+    },
+    {
+      "file": "studio.js",
+      "line": 1279,
+      "kind": "bug • warning",
+      "message": "Direct HTML injection detected (innerHTML / dangerouslySetInnerHTML).",
+      "disposition": "html-flow-review",
+      "sourceMatchesSignal": false
+    },
+    {
+      "file": "studio.js",
+      "line": 1574,
+      "kind": "bug • warning",
+      "message": "Direct HTML injection detected (innerHTML / dangerouslySetInnerHTML).",
+      "disposition": "html-flow-review",
+      "sourceMatchesSignal": false
+    },
+    {
+      "file": "tools/architect-browser-acceptance.cjs",
+      "line": 13,
+      "kind": "bug • info",
+      "message": "Leftover console.log statement found.",
+      "disposition": "tool-output",
+      "sourceMatchesSignal": false
+    },
+    {
+      "file": "tools/architect-transfer-acceptance.cjs",
+      "line": 6,
+      "kind": "bug • critical",
+      "message": "Hardcoded local development URL detected in code.",
+      "disposition": "test-or-documentation",
+      "sourceMatchesSignal": false
+    },
+    {
+      "file": "tools/architect-transfer-acceptance.cjs",
+      "line": 7,
+      "kind": "bug • critical",
+      "message": "Hardcoded local development URL detected in code.",
+      "disposition": "test-or-documentation",
+      "sourceMatchesSignal": false
+    },
+    {
+      "file": "tools/browser-academy-universe.cjs",
+      "line": 12,
+      "kind": "bug • critical",
+      "message": "Hardcoded local development URL detected in code.",
+      "disposition": "test-or-documentation",
+      "sourceMatchesSignal": false
+    },
+    {
+      "file": "tools/browser-academy-universe.cjs",
+      "line": 31,
+      "kind": "bug • critical",
+      "message": "Hardcoded local development URL detected in code.",
+      "disposition": "test-or-documentation",
+      "sourceMatchesSignal": false
+    },
+    {
+      "file": "tools/browser-academy-universe.cjs",
+      "line": 54,
+      "kind": "bug • info",
+      "message": "Leftover console.log statement found.",
+      "disposition": "tool-output",
+      "sourceMatchesSignal": false
+    },
+    {
+      "file": "tools/browser-appearance-acceptance.cjs",
+      "line": 7,
+      "kind": "bug • critical",
+      "message": "Hardcoded local development URL detected in code.",
+      "disposition": "test-or-documentation",
+      "sourceMatchesSignal": false
+    },
+    {
+      "file": "tools/browser-appearance-acceptance.cjs",
+      "line": 8,
+      "kind": "bug • critical",
+      "message": "Hardcoded local development URL detected in code.",
+      "disposition": "test-or-documentation",
+      "sourceMatchesSignal": false
+    },
+    {
+      "file": "tools/browser-artwork-triage.cjs",
+      "line": 4,
+      "kind": "bug • critical",
+      "message": "Hardcoded local development URL detected in code.",
+      "disposition": "test-or-documentation",
+      "sourceMatchesSignal": false
+    },
+    {
+      "file": "tools/browser-control-inventory.cjs",
+      "line": 4,
+      "kind": "bug • critical",
+      "message": "Hardcoded local development URL detected in code.",
+      "disposition": "test-or-documentation",
+      "sourceMatchesSignal": false
+    },
+    {
+      "file": "tools/browser-control-inventory.cjs",
+      "line": 5,
+      "kind": "bug • critical",
+      "message": "Hardcoded local development URL detected in code.",
+      "disposition": "test-or-documentation",
+      "sourceMatchesSignal": false
+    },
+    {
+      "file": "tools/browser-control-inventory.cjs",
+      "line": 8,
+      "kind": "bug • info",
+      "message": "Leftover console.log statement found.",
+      "disposition": "tool-output",
+      "sourceMatchesSignal": false
+    },
+    {
+      "file": "tools/browser-controller-lifecycle.cjs",
+      "line": 11,
+      "kind": "bug • critical",
+      "message": "Hardcoded local development URL detected in code.",
+      "disposition": "test-or-documentation",
+      "sourceMatchesSignal": false
+    },
+    {
+      "file": "tools/browser-controller-lifecycle.cjs",
+      "line": 21,
+      "kind": "bug • critical",
+      "message": "Hardcoded local development URL detected in code.",
+      "disposition": "test-or-documentation",
+      "sourceMatchesSignal": false
+    },
+    {
+      "file": "tools/browser-controller-lifecycle.cjs",
+      "line": 70,
+      "kind": "bug • info",
+      "message": "Leftover console.log statement found.",
+      "disposition": "tool-output",
+      "sourceMatchesSignal": false
+    },
+    {
+      "file": "tools/browser-crossing-acceptance.cjs",
+      "line": 7,
+      "kind": "bug • critical",
+      "message": "Hardcoded local development URL detected in code.",
+      "disposition": "test-or-documentation",
+      "sourceMatchesSignal": false
+    },
+    {
+      "file": "tools/browser-crossing-acceptance.cjs",
+      "line": 26,
+      "kind": "bug • critical",
+      "message": "Hardcoded local development URL detected in code.",
+      "disposition": "test-or-documentation",
+      "sourceMatchesSignal": false
+    },
+    {
+      "file": "tools/browser-datasheet-local.cjs",
+      "line": 19,
+      "kind": "bug • critical",
+      "message": "Hardcoded local development URL detected in code.",
+      "disposition": "test-or-documentation",
+      "sourceMatchesSignal": false
+    },
+    {
+      "file": "tools/browser-datasheet-local.cjs",
+      "line": 24,
+      "kind": "bug • critical",
+      "message": "Hardcoded local development URL detected in code.",
+      "disposition": "test-or-documentation",
+      "sourceMatchesSignal": false
+    },
+    {
+      "file": "tools/browser-datasheet-smoke.cjs",
+      "line": 4,
+      "kind": "bug • critical",
+      "message": "Hardcoded local development URL detected in code.",
+      "disposition": "test-or-documentation",
+      "sourceMatchesSignal": false
+    },
+    {
+      "file": "tools/browser-datasheet-smoke.cjs",
+      "line": 19,
+      "kind": "bug • info",
+      "message": "Leftover console.log statement found.",
+      "disposition": "tool-output",
+      "sourceMatchesSignal": false
+    },
+    {
+      "file": "tools/browser-ide-acceptance.cjs",
+      "line": 17,
+      "kind": "bug • critical",
+      "message": "Hardcoded local development URL detected in code.",
+      "disposition": "test-or-documentation",
+      "sourceMatchesSignal": false
+    },
+    {
+      "file": "tools/browser-ide-acceptance.cjs",
+      "line": 27,
+      "kind": "bug • critical",
+      "message": "Hardcoded local development URL detected in code.",
+      "disposition": "test-or-documentation",
+      "sourceMatchesSignal": false
+    },
+    {
+      "file": "tools/browser-ide-acceptance.cjs",
+      "line": 269,
+      "kind": "bug • info",
+      "message": "Leftover console.log statement found.",
+      "disposition": "tool-output",
+      "sourceMatchesSignal": false
+    },
+    {
+      "file": "tools/browser-instrument-acceptance.cjs",
+      "line": 8,
+      "kind": "bug • critical",
+      "message": "Hardcoded local development URL detected in code.",
+      "disposition": "test-or-documentation",
+      "sourceMatchesSignal": false
+    },
+    {
+      "file": "tools/browser-instrument-acceptance.cjs",
+      "line": 9,
+      "kind": "bug • critical",
+      "message": "Hardcoded local development URL detected in code.",
+      "disposition": "test-or-documentation",
+      "sourceMatchesSignal": false
+    },
+    {
+      "file": "tools/browser-junction-acceptance.cjs",
+      "line": 3,
+      "kind": "bug • critical",
+      "message": "Hardcoded local development URL detected in code.",
+      "disposition": "test-or-documentation",
+      "sourceMatchesSignal": false
+    },
+    {
+      "file": "tools/browser-junction-acceptance.cjs",
+      "line": 5,
+      "kind": "bug • critical",
+      "message": "Hardcoded local development URL detected in code.",
+      "disposition": "test-or-documentation",
+      "sourceMatchesSignal": false
+    },
+    {
+      "file": "tools/browser-keyboard-acceptance.cjs",
+      "line": 3,
+      "kind": "bug • critical",
+      "message": "Hardcoded local development URL detected in code.",
+      "disposition": "test-or-documentation",
+      "sourceMatchesSignal": false
+    },
+    {
+      "file": "tools/browser-keyboard-acceptance.cjs",
+      "line": 6,
+      "kind": "bug • critical",
+      "message": "Hardcoded local development URL detected in code.",
+      "disposition": "test-or-documentation",
+      "sourceMatchesSignal": false
+    },
+    {
+      "file": "tools/browser-offline-smoke.cjs",
+      "line": 52,
+      "kind": "bug • info",
+      "message": "Leftover console.log statement found.",
+      "disposition": "tool-output",
+      "sourceMatchesSignal": false
+    },
+    {
+      "file": "tools/browser-performance-acceptance.cjs",
+      "line": 6,
+      "kind": "bug • critical",
+      "message": "Hardcoded local development URL detected in code.",
+      "disposition": "test-or-documentation",
+      "sourceMatchesSignal": false
+    },
+    {
+      "file": "tools/browser-performance-acceptance.cjs",
+      "line": 10,
+      "kind": "bug • critical",
+      "message": "Hardcoded local development URL detected in code.",
+      "disposition": "test-or-documentation",
+      "sourceMatchesSignal": false
+    },
+    {
+      "file": "tools/browser-prepurchase-acceptance.cjs",
+      "line": 11,
+      "kind": "bug • critical",
+      "message": "Hardcoded local development URL detected in code.",
+      "disposition": "test-or-documentation",
+      "sourceMatchesSignal": false
+    },
+    {
+      "file": "tools/browser-prepurchase-acceptance.cjs",
+      "line": 29,
+      "kind": "bug • critical",
+      "message": "Hardcoded local development URL detected in code.",
+      "disposition": "test-or-documentation",
+      "sourceMatchesSignal": false
+    },
+    {
+      "file": "tools/browser-prepurchase-acceptance.cjs",
+      "line": 59,
+      "kind": "bug • info",
+      "message": "Leftover console.log statement found.",
+      "disposition": "tool-output",
+      "sourceMatchesSignal": false
+    },
+    {
+      "file": "tools/browser-registry-smoke.cjs",
+      "line": 31,
+      "kind": "bug • critical",
+      "message": "Hardcoded local development URL detected in code.",
+      "disposition": "test-or-documentation",
+      "sourceMatchesSignal": false
+    },
+    {
+      "file": "tools/browser-registry-smoke.cjs",
+      "line": 44,
+      "kind": "bug • critical",
+      "message": "Hardcoded local development URL detected in code.",
+      "disposition": "test-or-documentation",
+      "sourceMatchesSignal": false
+    },
+    {
+      "file": "tools/browser-registry-smoke.cjs",
+      "line": 130,
+      "kind": "bug • info",
+      "message": "Leftover console.log statement found.",
+      "disposition": "tool-output",
+      "sourceMatchesSignal": false
+    },
+    {
+      "file": "tools/browser-release-acceptance.cjs",
+      "line": 21,
+      "kind": "bug • critical",
+      "message": "Hardcoded local development URL detected in code.",
+      "disposition": "test-or-documentation",
+      "sourceMatchesSignal": false
+    },
+    {
+      "file": "tools/browser-release-acceptance.cjs",
+      "line": 48,
+      "kind": "bug • critical",
+      "message": "Hardcoded local development URL detected in code.",
+      "disposition": "test-or-documentation",
+      "sourceMatchesSignal": false
+    },
+    {
+      "file": "tools/browser-release-acceptance.cjs",
+      "line": 222,
+      "kind": "bug • critical",
+      "message": "Hardcoded local development URL detected in code.",
+      "disposition": "test-or-documentation",
+      "sourceMatchesSignal": false
+    },
+    {
+      "file": "tools/browser-release-acceptance.cjs",
+      "line": 306,
+      "kind": "bug • info",
+      "message": "Leftover console.log statement found.",
+      "disposition": "tool-output",
+      "sourceMatchesSignal": false
+    },
+    {
+      "file": "tools/browser-scale-acceptance.cjs",
+      "line": 7,
+      "kind": "bug • critical",
+      "message": "Hardcoded local development URL detected in code.",
+      "disposition": "test-or-documentation",
+      "sourceMatchesSignal": false
+    },
+    {
+      "file": "tools/browser-scale-acceptance.cjs",
+      "line": 8,
+      "kind": "bug • critical",
+      "message": "Hardcoded local development URL detected in code.",
+      "disposition": "test-or-documentation",
+      "sourceMatchesSignal": false
+    },
+    {
+      "file": "tools/browser-startup-smoke.cjs",
+      "line": 9,
+      "kind": "bug • critical",
+      "message": "Hardcoded local development URL detected in code.",
+      "disposition": "test-or-documentation",
+      "sourceMatchesSignal": false
+    },
+    {
+      "file": "tools/browser-startup-smoke.cjs",
+      "line": 176,
+      "kind": "bug • info",
+      "message": "Leftover console.log statement found.",
+      "disposition": "tool-output",
+      "sourceMatchesSignal": false
+    },
+    {
+      "file": "tools/browser-touch-acceptance.cjs",
+      "line": 9,
+      "kind": "bug • critical",
+      "message": "Hardcoded local development URL detected in code.",
+      "disposition": "test-or-documentation",
+      "sourceMatchesSignal": false
+    },
+    {
+      "file": "tools/browser-touch-acceptance.cjs",
+      "line": 27,
+      "kind": "bug • critical",
+      "message": "Hardcoded local development URL detected in code.",
+      "disposition": "test-or-documentation",
+      "sourceMatchesSignal": false
+    },
+    {
+      "file": "tools/browser-touch-acceptance.cjs",
+      "line": 73,
+      "kind": "bug • info",
+      "message": "Leftover console.log statement found.",
+      "disposition": "tool-output",
+      "sourceMatchesSignal": false
+    },
+    {
+      "file": "tools/browser-ui-screenshots.cjs",
+      "line": 5,
+      "kind": "bug • critical",
+      "message": "Hardcoded local development URL detected in code.",
+      "disposition": "test-or-documentation",
+      "sourceMatchesSignal": false
+    },
+    {
+      "file": "tools/browser-ui-screenshots.cjs",
+      "line": 7,
+      "kind": "bug • critical",
+      "message": "Hardcoded local development URL detected in code.",
+      "disposition": "test-or-documentation",
+      "sourceMatchesSignal": false
+    },
+    {
+      "file": "tools/browser-virtual-lab.cjs",
+      "line": 6,
+      "kind": "bug • critical",
+      "message": "Hardcoded local development URL detected in code.",
+      "disposition": "test-or-documentation",
+      "sourceMatchesSignal": false
+    },
+    {
+      "file": "tools/browser-virtual-lab.cjs",
+      "line": 7,
+      "kind": "bug • critical",
+      "message": "Hardcoded local development URL detected in code.",
+      "disposition": "test-or-documentation",
+      "sourceMatchesSignal": false
+    },
+    {
+      "file": "tools/browser-visual-acceptance.cjs",
+      "line": 13,
+      "kind": "bug • critical",
+      "message": "Hardcoded local development URL detected in code.",
+      "disposition": "test-or-documentation",
+      "sourceMatchesSignal": false
+    },
+    {
+      "file": "tools/browser-visual-acceptance.cjs",
+      "line": 18,
+      "kind": "bug • critical",
+      "message": "Hardcoded local development URL detected in code.",
+      "disposition": "test-or-documentation",
+      "sourceMatchesSignal": false
+    },
+    {
+      "file": "tools/browser-visual-acceptance.cjs",
+      "line": 133,
+      "kind": "bug • info",
+      "message": "Leftover console.log statement found.",
+      "disposition": "tool-output",
+      "sourceMatchesSignal": false
+    },
+    {
+      "file": "tools/browser-warning-acceptance.cjs",
+      "line": 12,
+      "kind": "bug • critical",
+      "message": "Hardcoded local development URL detected in code.",
+      "disposition": "test-or-documentation",
+      "sourceMatchesSignal": false
+    },
+    {
+      "file": "tools/browser-warning-acceptance.cjs",
+      "line": 39,
+      "kind": "bug • critical",
+      "message": "Hardcoded local development URL detected in code.",
+      "disposition": "test-or-documentation",
+      "sourceMatchesSignal": false
+    },
+    {
+      "file": "tools/browser-warning-acceptance.cjs",
+      "line": 149,
+      "kind": "bug • info",
+      "message": "Leftover console.log statement found.",
+      "disposition": "tool-output",
+      "sourceMatchesSignal": false
+    },
+    {
+      "file": "tools/browser-wiring-smoke.cjs",
+      "line": 5,
+      "kind": "bug • critical",
+      "message": "Hardcoded local development URL detected in code.",
+      "disposition": "test-or-documentation",
+      "sourceMatchesSignal": false
+    },
+    {
+      "file": "tools/compare-design-video.cjs",
+      "line": 36,
+      "kind": "bug • info",
+      "message": "Leftover console.log statement found.",
+      "disposition": "tool-output",
+      "sourceMatchesSignal": false
+    },
+    {
+      "file": "tools/convert-symbols.js",
+      "line": 7,
+      "kind": "bug • info",
+      "message": "Leftover console.log statement found.",
+      "disposition": "tool-output",
+      "sourceMatchesSignal": false
+    },
+    {
+      "file": "tools/firmware-compiler-acceptance.cjs",
+      "line": 46,
+      "kind": "bug • info",
+      "message": "Leftover console.log statement found.",
+      "disposition": "tool-output",
+      "sourceMatchesSignal": false
+    },
+    {
+      "file": "tools/import-adafruit.cjs",
+      "line": 25,
+      "kind": "bug • info",
+      "message": "Leftover console.log statement found.",
+      "disposition": "tool-output",
+      "sourceMatchesSignal": false
+    },
+    {
+      "file": "tools/import-core.js",
+      "line": 60,
+      "kind": "bug • info",
+      "message": "Leftover console.log statement found.",
+      "disposition": "tool-output",
+      "sourceMatchesSignal": false
+    },
+    {
+      "file": "tools/library-stats.cjs",
+      "line": 10,
+      "kind": "bug • info",
+      "message": "Leftover console.log statement found.",
+      "disposition": "tool-output",
+      "sourceMatchesSignal": false
+    },
+    {
+      "file": "tools/render-audit-contact-sheets.cjs",
+      "line": 5,
+      "kind": "accessibility • warning",
+      "message": "Image tag missing alt attribute for screen readers.",
+      "disposition": "accessibility-review",
+      "sourceMatchesSignal": false
+    },
+    {
+      "file": "tools/render-production-contact-sheets.cjs",
+      "line": 7,
+      "kind": "bug • critical",
+      "message": "Hardcoded local development URL detected in code.",
+      "disposition": "test-or-documentation",
+      "sourceMatchesSignal": false
+    },
+    {
+      "file": "tools/render-production-contact-sheets.cjs",
+      "line": 9,
+      "kind": "bug • critical",
+      "message": "Hardcoded local development URL detected in code.",
+      "disposition": "test-or-documentation",
+      "sourceMatchesSignal": false
+    },
+    {
+      "file": "tools/render-production-contact-sheets.cjs",
+      "line": 14,
+      "kind": "bug • critical",
+      "message": "Hardcoded local development URL detected in code.",
+      "disposition": "test-or-documentation",
+      "sourceMatchesSignal": false
+    },
+    {
+      "file": "tools/sources.js",
+      "line": 80,
+      "kind": "bug • info",
+      "message": "Leftover console.log statement found.",
+      "disposition": "tool-output",
+      "sourceMatchesSignal": false
+    },
+    {
+      "file": "tools/validate-evidence.cjs",
+      "line": 88,
+      "kind": "bug • info",
+      "message": "Leftover console.log statement found.",
+      "disposition": "tool-output",
+      "sourceMatchesSignal": false
+    },
+    {
+      "file": "tools/verify-acceptance-gates.cjs",
+      "line": 18,
+      "kind": "bug • info",
+      "message": "Leftover console.log statement found.",
+      "disposition": "tool-output",
+      "sourceMatchesSignal": false
+    },
+    {
+      "file": "universal-canvas.js",
+      "line": 8,
+      "kind": "bug • warning",
+      "message": "Direct HTML injection detected (innerHTML / dangerouslySetInnerHTML).",
+      "disposition": "html-flow-review",
+      "sourceMatchesSignal": true
+    },
+    {
+      "file": "universal-canvas.js",
+      "line": 44,
+      "kind": "bug • warning",
+      "message": "Direct HTML injection detected (innerHTML / dangerouslySetInnerHTML).",
+      "disposition": "html-flow-review",
+      "sourceMatchesSignal": true
+    }
+  ]
+}
