@@ -1,0 +1,128 @@
+{
+  "scope": "All default-search two-terminal names containing resistor; real pointer clicks to a source-defined ESP32-C6 board",
+  "total": 12,
+  "passed": 12,
+  "results": [
+    {
+      "id": "physical:10264_flexSensor_ea7",
+      "name": "2.2 inch Basic Flex Resistor",
+      "variant": "10264_flexSensor_ea7ce46660526fc8d7157f2ef211f63e_4",
+      "locked": false,
+      "coincident": false,
+      "placed": true,
+      "wired": true,
+      "routesResolved": 2
+    },
+    {
+      "id": "physical:SparkFun-Passives-RE:va1586e6639120bd4",
+      "name": "220 Ω Resistor",
+      "variant": "SparkFun-Passives-RESISTOR-0402-ResistorModuleID",
+      "locked": false,
+      "coincident": false,
+      "placed": true,
+      "wired": true,
+      "routesResolved": 2
+    },
+    {
+      "id": "physical:lijaenargnn-Resistor",
+      "name": "220 Ω Resistor",
+      "variant": "lijaenargnn-ResistorModuleID",
+      "locked": false,
+      "coincident": false,
+      "placed": true,
+      "wired": true,
+      "routesResolved": 2
+    },
+    {
+      "id": "physical:lijae56546nar346gnn-",
+      "name": "220 Ω Resistor",
+      "variant": "lijae56546nar346gnn-ResistorModuleID",
+      "locked": false,
+      "coincident": false,
+      "placed": true,
+      "wired": true,
+      "routesResolved": 2
+    },
+    {
+      "id": "physical:lijaeag5654yx6narfd3",
+      "name": "220 Ω Resistor",
+      "variant": "lijaeag5654yx6narfd346gnn-ResistorModuleID",
+      "locked": false,
+      "coincident": false,
+      "placed": true,
+      "wired": true,
+      "routesResolved": 2
+    },
+    {
+      "id": "physical:ResistorModuleID",
+      "name": "220 Ω Resistor",
+      "variant": "ResistorModuleID",
+      "locked": false,
+      "coincident": false,
+      "placed": true,
+      "wired": true,
+      "routesResolved": 2
+    },
+    {
+      "id": "physical:9ef368ca4f907c222008",
+      "name": "Basic Flex Resistor",
+      "variant": "force_sensor_resistor_025in_6in_5_FsrModuleID",
+      "locked": false,
+      "coincident": false,
+      "placed": true,
+      "wired": true,
+      "routesResolved": 2
+    },
+    {
+      "id": "physical:78156115052f5ddd79bc",
+      "name": "Basic Force Sensing Resistor (FSR)",
+      "variant": "force_sensor_resistor_circular_05in_5_FsrModuleID",
+      "locked": false,
+      "coincident": false,
+      "placed": true,
+      "wired": true,
+      "routesResolved": 2
+    },
+    {
+      "id": "physical:5BandResistorModuleI",
+      "name": "Resistor",
+      "variant": "5BandResistorModuleID",
+      "locked": false,
+      "coincident": false,
+      "placed": true,
+      "wired": true,
+      "routesResolved": 2
+    },
+    {
+      "id": "physical:SparkFun-Passives-RE:v1ee92cf9560109ad",
+      "name": "Resistor",
+      "variant": "SparkFun-Passives-RESISTOR-2010-ResistorModuleID",
+      "locked": false,
+      "coincident": false,
+      "placed": true,
+      "wired": true,
+      "routesResolved": 2
+    },
+    {
+      "id": "physical:SparkFun-Passives-RE:v5e4235d297a3a132",
+      "name": "Resistor",
+      "variant": "SparkFun-Passives-RESISTOR-2512-ResistorModuleID",
+      "locked": false,
+      "coincident": false,
+      "placed": true,
+      "wired": true,
+      "routesResolved": 2
+    },
+    {
+      "id": "physical:857050e985cfa890908e",
+      "name": "RESISTOR · Wokwi illustration",
+      "variant": "wokwi-resistor@34a216f66ec3b862c57e52d2232a9e39b108a4c7",
+      "locked": false,
+      "coincident": false,
+      "placed": true,
+      "wired": true,
+      "routesResolved": 2
+    }
+  ],
+  "errors": []
+}

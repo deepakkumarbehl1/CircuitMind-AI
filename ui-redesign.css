@@ -314,9 +314,9 @@ main[data-route=Code] #workspaceContext .context-actions{display:none}
 }
 /* Keep the interaction target generous while drawing a fine wire. */
 #map .wire-hit{stroke:transparent!important}
-#map .wire-flow{pointer-events:none;stroke:var(--canvas-bg,#f4efe6);stroke-width:1px;stroke-dasharray:3 13;vector-effect:non-scaling-stroke;opacity:.65;animation:wire-flow 1.5s linear infinite}
+#map .wire-flow{pointer-events:none;stroke:#b7fff1;stroke:color-mix(in srgb,var(--flow-color,#53e5c1) 48%,white);stroke-width:1.15px;stroke-dasharray:5 19;vector-effect:non-scaling-stroke;opacity:1;animation:wire-flow 1.4s linear infinite}
 body[data-wire-motion="off"] #map .wire-flow{display:none}
-@keyframes wire-flow{to{stroke-dashoffset:-16}}
+@keyframes wire-flow{to{stroke-dashoffset:-24}}
 @media(prefers-reduced-motion:reduce){#map .wire-flow{display:none;animation:none}}
 /* Expanded physical pin maps keep every available label readable. */
 .physical-pin-map{width:min(960px,94vw);max-width:94vw;max-height:96vh;padding:20px;border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--text)}

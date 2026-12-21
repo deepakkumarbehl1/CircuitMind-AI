@@ -1,5 +1,9 @@
 # Production visual and wiring verification
 
+## Updated visual usability goal
+
+See the [updated verification report](updated-goal/REPORT.md) and [fresh screenshots](updated-goal/).
+
 ## Latest source-pin follow-up
 
 See [source pin agreement](SOURCE_PIN_AGREEMENT.md) for the current 6,104-record

@@ -77,6 +77,24 @@ async function main() {
       }).map(el=>el.textContent)
     })
     assert.deepEqual(coveredLabels,[],'Pin names must remain clear of floating controls')
+    const crossingCallouts=await page.evaluate(()=>{
+      const parts=[...document.querySelectorAll('#map [data-part] .part-hit')].map(el=>({
+        owner:el.closest('[data-part]').dataset.part,rect:el.getBoundingClientRect()
+      }))
+      return [...document.querySelectorAll('#map .terminal-leader')].flatMap(el=>{
+        const owner=el.closest('[data-terminal-group]')?.dataset.terminalGroup
+        const length=el.getTotalLength(),matrix=el.getScreenCTM()
+        if(!matrix||owner===undefined)return ['Missing leader owner']
+        for(let n=0;n<=40;n++){
+          const p=el.getPointAtLength(length*n/40).matrixTransform(matrix)
+          if(parts.some(({owner:other,rect:r})=>other!==owner&&p.x>r.left+1&&p.x<r.right-1&&p.y>r.top+1&&p.y<r.bottom-1))
+            return ['Leader from component '+owner+' crosses another component']
+        }
+        return []
+      })
+    })
+    assert.deepEqual(crossingCallouts,[],'Pin callouts must not cross other components')
+    evidence.checks={...evidence.checks,calloutsAvoidOtherComponents:true}
     const artworkFrame=await page.evaluate(()=>{
       const canvas=document.getElementById('map').getBoundingClientRect()
       const parts=[...document.querySelectorAll('#map [data-part] .part-hit')].map(el=>el.getBoundingClientRect())
@@ -159,7 +177,7 @@ async function main() {
     await tool('redo')
     assert.equal(await page.locator('#map [data-part]').count(), 6)
     await tool('undo')
-    evidence.checks = { fit: true, fitLabelsInView:true, pinLocate:true, zoom: true, wiring: true, deletion: true, undo: true, redo: true }
+    evidence.checks = { ...evidence.checks, fit: true, fitLabelsInView:true, pinLocate:true, zoom: true, wiring: true, deletion: true, undo: true, redo: true }
     await page.locator('#nav [data-go="Code"]').click()
     await page.locator('#sketch').waitFor()
     // The seven-part visual study includes a controller without a verified

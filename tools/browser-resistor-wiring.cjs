@@ -59,6 +59,12 @@ async function main(){
     if(resistor.variant==='5BandResistorModuleID'){
      const flow=page.locator('#map .wire-flow').first()
      assert.equal(await flow.evaluate(el=>getComputedStyle(el).animationName),'wire-flow')
+     const initialOffset=await flow.evaluate(el=>getComputedStyle(el).strokeDashoffset)
+     await page.waitForFunction(({initialOffset})=>{
+      const el=document.querySelector('#map .wire-flow')
+      return el&&getComputedStyle(el).strokeDashoffset!==initialOffset
+     },{initialOffset})
+     assert.notEqual(await flow.evaluate(el=>getComputedStyle(el).stroke),await page.locator('#map .wire-visible').first().evaluate(el=>getComputedStyle(el).stroke),'Flow highlight must be distinguishable from the base wire')
      const menu=page.locator('.canvas-more');await menu.locator('summary').click()
      const motion=page.locator('#wireMotion');await motion.uncheck()
      assert.equal(await flow.evaluate(el=>getComputedStyle(el).display),'none')

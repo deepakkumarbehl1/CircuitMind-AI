@@ -300,6 +300,16 @@ function canvasLabelPlans(all,scale,showLegacy,highlighted=new Set()){
    top:view.y+(bar.top-bounds.top)*sy-3,bottom:view.y+(bar.bottom-bounds.top)*sy+3})
  }
  const overlaps=(a,b)=>a.left<b.right&&b.left<a.right&&a.top<b.bottom&&b.top<a.bottom
+ const crossesBox=(a,b,box)=>{
+  let lo=0,hi=1
+  for(const [start,delta,min,max] of [[a.x,b.x-a.x,box.left,box.right],[a.y,b.y-a.y,box.top,box.bottom]]){
+   if(Math.abs(delta)<1e-9){if(start<min||start>max)return false;continue}
+   const u=(min-start)/delta,v=(max-start)/delta
+   lo=Math.max(lo,Math.min(u,v));hi=Math.min(hi,Math.max(u,v))
+   if(lo>hi)return false
+  }
+  return true
+ }
  for(const o of parts){
   const labels=labelPlan(o.p,scale)
   // Dense headers remain quiet at fit scale. When zoomed in, expose individual
@@ -345,15 +355,45 @@ function canvasLabelPlans(all,scale,showLegacy,highlighted=new Set()){
     label.y=origin+(attempt%2?-1:1)*distance*step
     box=boxAt(label.y)
    }
+   const terminal=world(o,o.p,pin,o.angle)
+   const distanceTo=box=>Math.hypot(Math.max(box.left-terminal.x,0,terminal.x-box.right),
+    Math.max(box.top-terminal.y,0,terminal.y-box.bottom))
+   const outside=box=>box.left<view.x||box.right>view.x+view.w||box.top<view.y||box.bottom>view.y+view.h
+   // A crowded rail can push every label far from its own pin. Try local
+   // callouts first in that case, keeping the physical terminal unchanged.
+   if(!inline&&(collides(box)||outside(box)||distanceTo(box)*scale>65)){
+    const original={x:label.x,y:label.y,anchor:label.anchor}
+    const gap=12/scale,font=label.fontSize
+    const candidates=[
+     {x:-gap,y:pin.y+font*.3,anchor:'end',distance:pin.x},
+     {x:o.p.w+gap,y:pin.y+font*.3,anchor:'start',distance:o.p.w-pin.x},
+     {x:pin.x,y:-gap,anchor:'middle',distance:pin.y},
+     {x:pin.x,y:o.p.h+gap+font,anchor:'middle',distance:o.p.h-pin.y}
+    ].sort((a,b)=>a.distance-b.distance)
+    let found=false
+    for(const candidate of candidates){
+     Object.assign(label,candidate)
+     const next=boxAt(label.y)
+     if(!collides(next)&&!outside(next)&&distanceTo(next)*scale<=65){box=next;found=true;break}
+    }
+    if(!found)Object.assign(label,original)
+   }
    if(collides(box)||
       box.left<view.x||box.right>view.x+view.w||
       box.top<view.y||box.bottom>view.y+view.h){label.visible=false;continue}
-   const terminal=world(o,o.p,pin,o.angle)
    const distance=Math.hypot(Math.max(box.left-terminal.x,0,terminal.x-box.right),
     Math.max(box.top-terminal.y,0,terminal.y-box.bottom))
    // Avoid leaders that visually associate a pin with a neighboring board.
    // Selected pins still have the dedicated Locate callout and full pin map.
    if(!inline&&distance*scale>65){label.visible=false;continue}
+   if(label.leader){
+    const end=world(o,o.p,{x:label.x,y:label.y-label.fontSize*.3},o.angle)
+    const padding=3/Math.max(scale,.01)
+    if(parts.some(other=>other.i!==o.i&&crossesBox(terminal,end,{
+     left:other.left-padding,right:other.left+other.w+padding,
+     top:other.top-padding,bottom:other.top+other.h+padding
+    }))){label.visible=false;continue}
+   }
    occupied.push(box)
   }
   plans.set(o.i,labels)
@@ -471,11 +511,12 @@ function renderCanvas(){
   const from=spots.get(key(a)),to=spots.get(key(z))
   if(!from||!to)return
   const h=Parts.ref(d,a).pad,t=Parts.ref(d,z).pad
-  const configured=getComputedStyle(map).getPropertyValue('--wire-color').trim()||'#53e5c1'
+  const requested=getComputedStyle(map).getPropertyValue('--wire-color').trim()
+  const configured=/^#[0-9a-f]{6}$/i.test(requested)?requested:'#53e5c1'
   const color=({ground:'#a3b6ce',power:'#ff6c78'})[h.kind]||(t.label==='SCL'?'#fac85d':configured)
   const route=routedPath(from,to,a,z),path=route.path
   if(route.points)wirePaths.set(Parts.edgeKey([a,z]),route.points)
-  wires+='<g data-route="'+(route.resolved?'resolved':'unresolved')+'" data-wire="'+i+'" data-selected="'+(highlighted.has(i)?'true':'false')+'" tabindex="0" role="button" aria-label="Wire '+HardwareArt.esc(h.id+' '+h.label+' to '+t.label)+'. Shift-click to highlight this net."><title>'+HardwareArt.esc(h.id+' '+h.label+' → '+t.label)+' · Click to disconnect · Shift-click to highlight net</title><path class="wire-hit" d="'+path+'" stroke="transparent" stroke-width="16" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path class="wire-visible'+(highlighted.has(i)?' wire-selected':'')+'" d="'+path+'" stroke="'+color+'" stroke-dasharray="'+(route.resolved?'none':'5 5')+'" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'+(route.resolved?'<path class="wire-flow" d="'+path+'" fill="none" stroke-linecap="round"/>':'')+'</g>'
+  wires+='<g data-route="'+(route.resolved?'resolved':'unresolved')+'" data-wire="'+i+'" data-selected="'+(highlighted.has(i)?'true':'false')+'" tabindex="0" role="button" aria-label="Wire '+HardwareArt.esc(h.id+' '+h.label+' to '+t.label)+'. Shift-click to highlight this net."><title>'+HardwareArt.esc(h.id+' '+h.label+' → '+t.label)+' · Click to disconnect · Shift-click to highlight net</title><path class="wire-hit" d="'+path+'" stroke="transparent" stroke-width="16" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path class="wire-visible'+(highlighted.has(i)?' wire-selected':'')+'" d="'+path+'" stroke="'+color+'" stroke-dasharray="'+(route.resolved?'none':'5 5')+'" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'+(route.resolved?'<path class="wire-flow" style="--flow-color:'+HardwareArt.esc(color)+'" d="'+path+'" fill="none" stroke-linecap="round" stroke-linejoin="round"/>':'')+'</g>'
  })
  const crossings=detectRoutedCrossings(d.wires||[],wirePaths),crossingMarkup=crossings.map(crossing=>{
   const connected=crossingIsConnected(crossing),id=HardwareArt.esc(crossing.a+'~'+crossing.b)
