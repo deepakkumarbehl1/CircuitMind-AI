@@ -1,0 +1,60 @@
+{
+  "name": "Adafruit VL53L0X Time of Flight Distance Sensor",
+  "variant": "adafruit_f744bdce577b81d3e9eea180f60030cf_7",
+  "libraryRow": "adafruit_f744bdce577",
+  "libraryFile": "imported-library.js",
+  "boardFile": "vl53l0x.brd",
+  "boardSha256": "1e1f41d7ce8e7c7cf1ce9f71684186378fff93980b69399ed1486062f2738f14",
+  "revision": "1ef873512150740edc9798f90028facfa35fd81f",
+  "source": "https://github.com/adafruit/Adafruit-VL53L0X-ToF-Distance-Sensor-PCB/blob/1ef873512150740edc9798f90028facfa35fd81f/Adafruit%20VL53L0X.brd",
+  "license": "CC BY-SA 3.0",
+  "attribution": "Adafruit Industries, Adafruit VL53L0X Time of Flight Distance Sensor PCB. Extracted pad coordinates and net names.",
+  "anchors": [
+    "JP1:1",
+    "JP1:7"
+  ],
+  "mappings": [
+    [
+      "JP1:1",
+      "connector10",
+      "header",
+      null
+    ],
+    [
+      "JP1:2",
+      "connector11",
+      "header",
+      null
+    ],
+    [
+      "JP1:3",
+      "connector12",
+      "header",
+      null
+    ],
+    [
+      "JP1:4",
+      "connector13",
+      "header",
+      null
+    ],
+    [
+      "JP1:5",
+      "connector14",
+      "header",
+      null
+    ],
+    [
+      "JP1:6",
+      "connector15",
+      "header",
+      null
+    ],
+    [
+      "JP1:7",
+      "connector16",
+      "header",
+      null
+    ]
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "name": "Adafruit ESP32-S3 Reverse TFT Feather",
+  "variant": "adafruit_b2adbcfe96d0f97ca6979475a8838735_1",
+  "libraryRow": "adafruit_b2adbcfe96d",
+  "libraryFile": "imported-library.js",
+  "boardFile": "adafruit-esp32-s3-reverse-tft-feather.brd",
+  "boardSha256": "af760d002fb4a645a7e40f48b2b1b82fc0b280c41e40fdbfc90ce77b189775ef",
+  "revision": "633459d74623227a18f7c4b1594db0840ba5592d",
+  "source": "https://github.com/adafruit/Adafruit-ESP32-S3-Reverse-TFT-Feather-PCB/blob/633459d74623227a18f7c4b1594db0840ba5592d/Adafruit%20ESP32-S3%20Reverse%20TFT%20Feather.brd",
+  "license": "CC BY-SA 3.0",
+  "attribution": "Adafruit Industries, ESP32-S3 Reverse TFT Feather PCB. Extracted pad coordinates and net names.",
+  "anchors": ["JP1:1", "JP1:12", "JP3:6"],
+  "mappings": [
+    ["JP1:1","connector24","header"],["JP1:2","connector25","header"],
+    ["JP1:3","connector26","header"],["JP1:4","connector27","header"],
+    ["JP1:5","connector28","header"],["JP1:6","connector29","header"],
+    ["JP1:7","connector30","header"],["JP1:8","connector31","header"],
+    ["JP1:9","connector32","header"],["JP1:10","connector33","header"],
+    ["JP1:11","connector34","header"],["JP1:12","connector35","header"],
+    ["JP1:13","connector36","header"],["JP1:14","connector37","header"],
+    ["JP1:15","connector38","header"],["JP1:16","connector39","header"],
+    ["JP3:1","connector40","header"],["JP3:2","connector41","header"],
+    ["JP3:3","connector42","header"],["JP3:4","connector43","header"],
+    ["JP3:5","connector44","header"],["JP3:6","connector45","header"],
+    ["JP3:7","connector46","header"],["JP3:8","connector47","header"],
+    ["JP3:9","connector48","header"],["JP3:10","connector49","header"],
+    ["JP3:11","connector50","header"],["JP3:12","connector51","header"],
+    ["CONN1:1","connector5","port"],["CONN1:2","connector6","port"],
+    ["CONN1:3","connector7","port"],["CONN1:4","connector8","port"],
+    ["X1:1","connector71","port"],["X1:2","connector72","port"]
+  ]
+}

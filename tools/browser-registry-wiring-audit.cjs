@@ -9,7 +9,7 @@ async function main(){
  process.env.CIRCUITMIND_HOST='127.0.0.1:'+port
  const server=require('../server')('')
  await new Promise((ok,fail)=>server.once('error',fail).listen(port,'127.0.0.1',ok))
- const out=path.resolve('.review/registry-wiring');fs.mkdirSync(out,{recursive:true})
+ const out=path.resolve(process.env.AUDIT_OUTPUT||'.review/registry-wiring');fs.mkdirSync(out,{recursive:true})
  const detail=path.join(out,'records.jsonl');fs.writeFileSync(detail,'')
  let browser
  try{

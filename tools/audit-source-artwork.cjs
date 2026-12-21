@@ -1,0 +1,89 @@
+// Compare the exact served artwork and physical terminals with pinned Fritzing
+// source archives. A matching drawing is source agreement, not hardware proof.
+const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto')
+const {unzipSync,strFromU8}=require('fflate'),{fritzing}=require('../physical-assets')
+const {loadRows}=require('./import-collections.cjs')
+const hash=b=>crypto.createHash('sha256').update(b).digest('hex')
+const base=path.resolve(process.argv[2]||'.review/physical')
+const output=path.resolve(process.argv[3]||'.review/source-artwork-audit.json')
+const sources=[
+ {file:'core.zip',sha:'7e556f4b8efb3c2210e39c7d5061e84a39673bbb5814ddc81f812da43f9da13b',library:'coreLibrary.js',variable:'coreLibrary',kind:'core'},
+ {file:'adafruit.zip',sha:'82e9cc450944b40a0a202f44c30d6fdcaacfb48ac0c62a9049d3af19a6f6e829',library:'adafruitLibrary.js',variable:'adafruitLibrary',kind:'adafruit'},
+ ...[
+  ['Fritzing_Parts-main.zip','ada9888bb0914ac099547a36204875f0cc2ae731f12dd0cfbb4166b095690165'],
+  ['Fritzing-master.zip','1ce649ca55956410f2587ea24524d528de5973c00ee748b4300488efc6391508'],
+  ['fritzing-parts-main.zip','0ddb2722b946b7e591cb0594f045f80842ee3dd9d999aa1537e60741dc240544'],
+  ['fritzing_parts-master.zip','28009341d78bd5f3851bb42accb265381bf77e16015a5793283c9c2050da8300'],
+  ['requested-sources/GreenShoeGarage--Fritzing-Parts-Modern-Arduino-Boards-65e4695c74728fb2cd41ecfc7ce55f5aea28b849.zip','50fb714c98e5f823b37381c211ad9e48ccee5181714e20fa7a3df98dbecc489e'],
+  ['requested-sources/OgreTransporter--fritzing-parts-extra-d2b6cd12f8b231a97ab975f715358e4212efd0df.zip','462f8664aca4530c86a5861c5d1953ec11231b7c7477c3c83aebd6616e1f9b7f'],
+  ['requested-sources/MatsRobot--Fritzing_Part_Catalogue-9e02881669420e177a9a0958e5f01fc75f609154.zip','abbd6690c09bc5ff2d90ffeec31308f5a8586a4223f60800b70ffa173b56efa2']
+ ].map(([file,sha])=>({file,sha,kind:'imported',library:'imported-library.js'}))
+]
+const imported=loadRows('imported-library.js').filter(r=>!r[16]?.kind&&/\.fzp(?:z)?$/i.test(String(r[2])))
+const repairs=new Map(require('../source-pin-repairs.js').map(r=>[r.id+'|'+r.variant+'|'+r.previousArtwork,r]))
+function effective(row){const r=repairs.get(row[0]+'|'+row[5]+'|'+row[6]);if(!r)return row;const copy=row.slice();copy[6]=r.artwork;copy[7]=r.w;copy[8]=r.h;copy[9]=r.pads;copy[10]=r.internal;return copy}
+const seen=new Set(),results=[],exceptions=[]
+function parseSource(entry,entries,kind,root){
+ if(kind==='core'&&!/\.fzpz$/i.test(entry)){
+  const fzp=strFromU8(entries[entry]),image=fzp.match(/<breadboardView[^>]*>[\s\S]*?image=["']([^"']+)["']/i)?.[1]
+  const svg=entries[root+'svg/core/'+image]
+  if(!image||!svg)throw Error('Missing breadboard source')
+  return fritzing(fzp,strFromU8(svg))
+ }
+ if(/\.fzpz$/i.test(entry)){
+  const nested=unzipSync(entries[entry],{filter:f=>f.originalSize<2500000&&/\.(fzp|svg)$/i.test(f.name)})
+  const keys=Object.keys(nested),part=keys.find(k=>/\.fzp$/i.test(k)),art=keys.find(k=>/breadboard.*\.svg$/i.test(k))
+  if(!part||!art)throw Error('Missing nested breadboard')
+  return fritzing(strFromU8(nested[part]),strFromU8(nested[art]))
+ }
+ const fzp=strFromU8(entries[entry]),image=fzp.match(/<breadboardView[^>]*>[\s\S]*?image=["']([^"']+)["']/i)?.[1]
+ const flat='svg.'+String(image).replaceAll('/','.')
+ const candidates=Object.keys(entries).filter(n=>n.endsWith('/'+image)||path.posix.basename(n)===flat)
+ const local=candidates.filter(n=>path.posix.dirname(n)===path.posix.dirname(entry))
+ const art=local.length===1?local[0]:candidates.length===1?candidates[0]:null
+ if(!image||!art)throw Error('Ambiguous or missing breadboard source')
+ return fritzing(fzp,strFromU8(entries[art]))
+}
+for(const source of sources){
+ const file=path.join(base,source.file)
+ if(!fs.existsSync(file)){results.push({source:source.file,available:false});continue}
+ const bytes=fs.readFileSync(file)
+ if(hash(bytes)!==source.sha)throw Error('Archive hash mismatch: '+source.file)
+ const entries=unzipSync(bytes,{filter:f=>f.originalSize<2500000&&/\.(fzp|fzpz|svg)$/i.test(f.name)})
+ const names=Object.keys(entries),root=names[0]?.split('/')[0]+'/'
+ const rows=source.kind==='imported'?imported.map(row=>({row,library:'imported-library.js'})):
+  [...loadRows(source.library,source.variable).map(row=>({row,library:source.library})),
+   ...imported.map(row=>({row,library:'imported-library.js'}))]
+ const byBase=new Map()
+ for(const n of names){const b=path.posix.basename(n);if(!byBase.has(b))byBase.set(b,[]);byBase.get(b).push(n)}
+ const count={source:source.file,available:true,sha256:source.sha,matched:0,exactArtwork:0,matchingPins:0,servedHashValid:0,review:0}
+ for(const {row:original,library} of rows){
+  const row=effective(original)
+  const key=library+':'+row[0]+':'+row[5]
+  if(seen.has(key))continue
+  const candidates=library==='coreLibrary.js'?[root+'core/'+row[2]]:library==='adafruitLibrary.js'?[row[2]]:(byBase.get(path.posix.basename(row[2]))||[]).filter(n=>n===row[2]||n.endsWith('/'+row[2]))
+  if(candidates.length!==1||!entries[candidates[0]])continue
+  try{
+   const parsed=parseSource(candidates[0],entries,source.kind,root)
+   if(parsed.moduleId!==row[5])continue
+   seen.add(key);count.matched++
+   const asset=path.join('assets','parts',String(row[6])+'.svg')
+   const served=fs.existsSync(asset)&&hash(fs.readFileSync(asset))===row[6]
+   if(served)count.servedHashValid++
+   const sameArt=served&&parsed.asset.hash===row[6]
+   if(sameArt)count.exactArtwork++
+   const pins=new Map(parsed.pads.map(p=>[p.id,p]))
+   const samePins=pins.size===row[9].length&&row[9].every(([id,label,x,y])=>{
+    const p=pins.get(id),tolerance=source.kind==='core'?.04:1.1
+    return p&&p.label===label&&Math.abs(p.x*row[7]/parsed.w-x)<=tolerance&&Math.abs(p.y*row[7]/parsed.w-y)<=tolerance
+   })
+   if(samePins)count.matchingPins++
+   if(!sameArt||!samePins){count.review++;exceptions.push({id:row[0],variant:row[5],library,name:row[1],source:source.file,servedHashValid:served,exactArtwork:sameArt,matchingPins:samePins,sourceArtwork:parsed.asset.hash,servedArtwork:row[6]})}
+  }catch(error){exceptions.push({id:row[0],name:row[1],source:source.file,error:error.message,stage:'candidate-source-parse'})}
+ }
+ results.push(count)
+}
+const unmatched=imported.filter(r=>!seen.has('imported-library.js:'+r[0]+':'+r[5])).map(r=>({id:r[0],name:r[1],file:r[2]}))
+const report={scope:'Pinned Fritzing source SVG sanitization hash and terminal ID/name/coordinate agreement. Shared or generated artwork and hardware electrical certification require separate review.',results,unmatched,exceptions}
+fs.mkdirSync(path.dirname(output),{recursive:true});fs.writeFileSync(output,JSON.stringify(report,null,2)+'\n')
+console.log(JSON.stringify({results,unmatched:unmatched.length,exceptions:exceptions.length}))

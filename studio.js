@@ -878,11 +878,11 @@ function edit(){
    $('studioPinList').replaceChildren(...(physical?.pads||[]).map(pin=>{
     const item=document.createElement('li')
     const label=document.createElement('span'),select=document.createElement('button'),locate=document.createElement('button'),componentIndex=idx
-    label.textContent=pin.id+' · '+(pin.label||'Name unknown')+' · '+(pin.electricalType||'electrical role unverified')+' '
+    label.textContent=(pin.label||'Name unknown')+' · source ID '+pin.id+' · '+(pin.electricalType||'electrical role unverified')+(pin.positionEvidence?' · '+(pin.positionEvidence.status==='board-position-matched'?'Position matches manufacturer PCB':'Net matches PCB; position unverified')+' · '+pin.positionEvidence.boardPad:' · manufacturer position unverified')+' '
     select.type='button';select.textContent='Wire from pin'
     select.onclick=()=>window.CircuitMindSelectTerminal?.(componentIndex,pin.id)
     locate.type='button';locate.textContent='Locate'
-    locate.setAttribute('aria-label','Locate '+pin.id+' '+(pin.label||'unknown pin'))
+    locate.setAttribute('aria-label','Locate '+(pin.label||'unknown pin')+', source ID '+pin.id)
     locate.onclick=()=>window.CircuitMindLocateTerminal?.(componentIndex,pin.id)
     for(const event of ['pointerenter','focusin'])item.addEventListener(event,()=>window.CircuitMindSpotlightTerminal?.(componentIndex,pin.id))
     for(const event of ['pointerleave','focusout'])item.addEventListener(event,()=>window.CircuitMindSpotlightTerminal?.(componentIndex,null))

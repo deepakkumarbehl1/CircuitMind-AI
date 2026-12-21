@@ -67,3 +67,5 @@ The previous assistant response and the current thread’s prior prompts are par
 [Internal topology follow-up](sessions/internal-topology-followup.md) records source-declared bus integration and real canvas verification.
 
 [Visual and wiring follow-up](verification/visual-usability/wiring-followup/README.md) records the exhaustive geometry audit, real browser journeys, full pin-map verification, source coverage and remaining electrical limitations.
+
+[Visual and source verification follow-up](verification/visual-usability/source-and-browser-followup/README.md) records the latest browser, registry and manufacturer-board checks. [Design proposal](verification/visual-usability/design-proposal/README.md) awaits owner approval.

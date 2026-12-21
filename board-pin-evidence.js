@@ -1,0 +1,615 @@
+// Derived from Adafruit PCB design, CC BY-SA 3.0. See board-sources for attribution.
+(function(){const evidence=[
+ {
+  "name": "Adafruit BME280",
+  "variant": "adafruit_136a07ae8aaf30250653a8807cd44496_1",
+  "libraryRow": "adafruit_136a07ae8aa",
+  "source": "https://github.com/adafruit/Adafruit-BME280-Breakout-PCB/blob/93e2b97928ba906ba19b265e9f2d0024d29472f0/Adafruit%20BME280.brd",
+  "revision": "93e2b97928ba906ba19b265e9f2d0024d29472f0",
+  "sha256": "63b1e8a9b0b54b5bc9d352977e5ebe291e6f45c6409181c8db318636447edf64",
+  "license": "CC BY-SA 3.0",
+  "attribution": "Adafruit Industries, Adafruit BME280 PCB. Extracted pad coordinates and net names.",
+  "pins": [
+   {
+    "id": "connector6",
+    "label": "VIN",
+    "boardPad": "JP2:1",
+    "net": "5.0V",
+    "boardMm": {
+     "x": 1.27,
+     "y": 2.54
+    },
+    "status": "board-position-matched",
+    "positionErrorMm": 0
+   },
+   {
+    "id": "connector7",
+    "label": "3.3V",
+    "boardPad": "JP2:2",
+    "net": "3.3V",
+    "boardMm": {
+     "x": 3.81,
+     "y": 2.54
+    },
+    "status": "board-position-matched",
+    "positionErrorMm": 0
+   },
+   {
+    "id": "connector8",
+    "label": "GND",
+    "boardPad": "JP2:3",
+    "net": "GND",
+    "boardMm": {
+     "x": 6.35,
+     "y": 2.54
+    },
+    "status": "board-position-matched",
+    "positionErrorMm": 0
+   },
+   {
+    "id": "connector9",
+    "label": "SCK/SCL",
+    "boardPad": "JP2:4",
+    "net": "SCK/SCL_5V",
+    "boardMm": {
+     "x": 8.89,
+     "y": 2.54
+    },
+    "status": "board-position-matched",
+    "positionErrorMm": 0
+   },
+   {
+    "id": "connector10",
+    "label": "SDO/ADR",
+    "boardPad": "JP2:5",
+    "net": "SDO/ADR_3V",
+    "boardMm": {
+     "x": 11.43,
+     "y": 2.54
+    },
+    "status": "board-position-matched",
+    "positionErrorMm": 0
+   },
+   {
+    "id": "connector11",
+    "label": "SDI/SDA",
+    "boardPad": "JP2:6",
+    "net": "SDI/SDA_5V",
+    "boardMm": {
+     "x": 13.97,
+     "y": 2.54
+    },
+    "status": "board-position-matched",
+    "positionErrorMm": 0
+   },
+   {
+    "id": "connector12",
+    "label": "CS",
+    "boardPad": "JP2:7",
+    "net": "CS_5V",
+    "boardMm": {
+     "x": 16.51,
+     "y": 2.54
+    },
+    "status": "board-position-matched",
+    "positionErrorMm": 0
+   }
+  ]
+ },
+ {
+  "name": "Adafruit VL53L0X Time of Flight Distance Sensor",
+  "variant": "adafruit_f744bdce577b81d3e9eea180f60030cf_7",
+  "libraryRow": "adafruit_f744bdce577",
+  "source": "https://github.com/adafruit/Adafruit-VL53L0X-ToF-Distance-Sensor-PCB/blob/1ef873512150740edc9798f90028facfa35fd81f/Adafruit%20VL53L0X.brd",
+  "revision": "1ef873512150740edc9798f90028facfa35fd81f",
+  "sha256": "1e1f41d7ce8e7c7cf1ce9f71684186378fff93980b69399ed1486062f2738f14",
+  "license": "CC BY-SA 3.0",
+  "attribution": "Adafruit Industries, Adafruit VL53L0X Time of Flight Distance Sensor PCB. Extracted pad coordinates and net names.",
+  "pins": [
+   {
+    "id": "connector10",
+    "label": "VIN",
+    "boardPad": "JP1:1",
+    "net": "VIN",
+    "boardMm": {
+     "x": 2.54,
+     "y": 2.54
+    },
+    "status": "board-position-matched",
+    "positionErrorMm": 0
+   },
+   {
+    "id": "connector11",
+    "label": "2.8V",
+    "boardPad": "JP1:2",
+    "net": "2.8V",
+    "boardMm": {
+     "x": 5.08,
+     "y": 2.54
+    },
+    "status": "board-position-matched",
+    "positionErrorMm": 0
+   },
+   {
+    "id": "connector12",
+    "label": "GND",
+    "boardPad": "JP1:3",
+    "net": "GND",
+    "boardMm": {
+     "x": 7.62,
+     "y": 2.54
+    },
+    "status": "board-position-matched",
+    "positionErrorMm": 0
+   },
+   {
+    "id": "connector13",
+    "label": "GPIO",
+    "boardPad": "JP1:4",
+    "net": "GPIO",
+    "boardMm": {
+     "x": 10.16,
+     "y": 2.54
+    },
+    "status": "board-position-matched",
+    "positionErrorMm": 0
+   },
+   {
+    "id": "connector14",
+    "label": "XSHUT",
+    "boardPad": "JP1:5",
+    "net": "XSHUT",
+    "boardMm": {
+     "x": 12.7,
+     "y": 2.54
+    },
+    "status": "board-position-matched",
+    "positionErrorMm": 0
+   },
+   {
+    "id": "connector15",
+    "label": "SCL",
+    "boardPad": "JP1:6",
+    "net": "SCL",
+    "boardMm": {
+     "x": 15.24,
+     "y": 2.54
+    },
+    "status": "board-position-matched",
+    "positionErrorMm": 0
+   },
+   {
+    "id": "connector16",
+    "label": "SDA",
+    "boardPad": "JP1:7",
+    "net": "SDA",
+    "boardMm": {
+     "x": 17.78,
+     "y": 2.54
+    },
+    "status": "board-position-matched",
+    "positionErrorMm": 0
+   }
+  ]
+ },
+ {
+  "name": "Adafruit ESP32-S3 Reverse TFT Feather",
+  "variant": "adafruit_b2adbcfe96d0f97ca6979475a8838735_1",
+  "libraryRow": "adafruit_b2adbcfe96d",
+  "source": "https://github.com/adafruit/Adafruit-ESP32-S3-Reverse-TFT-Feather-PCB/blob/633459d74623227a18f7c4b1594db0840ba5592d/Adafruit%20ESP32-S3%20Reverse%20TFT%20Feather.brd",
+  "revision": "633459d74623227a18f7c4b1594db0840ba5592d",
+  "sha256": "af760d002fb4a645a7e40f48b2b1b82fc0b280c41e40fdbfc90ce77b189775ef",
+  "license": "CC BY-SA 3.0",
+  "attribution": "Adafruit Industries, ESP32-S3 Reverse TFT Feather PCB. Extracted pad coordinates and net names.",
+  "pins": [
+   {
+    "id": "connector24",
+    "label": "TXD0",
+    "boardPad": "JP1:1",
+    "net": "TXD0",
+    "boardMm": {
+     "x": 44.45,
+     "y": 1.27
+    },
+    "status": "board-position-matched",
+    "positionErrorMm": 0
+   },
+   {
+    "id": "connector25",
+    "label": "TX",
+    "boardPad": "JP1:2",
+    "net": "TX",
+    "boardMm": {
+     "x": 41.91,
+     "y": 1.27
+    },
+    "status": "board-position-matched",
+    "positionErrorMm": 0
+   },
+   {
+    "id": "connector26",
+    "label": "RX",
+    "boardPad": "JP1:3",
+    "net": "RX",
+    "boardMm": {
+     "x": 39.37,
+     "y": 1.27
+    },
+    "status": "board-position-matched",
+    "positionErrorMm": 0
+   },
+   {
+    "id": "connector27",
+    "label": "MISO",
+    "boardPad": "JP1:4",
+    "net": "MISO",
+    "boardMm": {
+     "x": 36.83,
+     "y": 1.27
+    },
+    "status": "board-position-matched",
+    "positionErrorMm": 0
+   },
+   {
+    "id": "connector28",
+    "label": "MOSI",
+    "boardPad": "JP1:5",
+    "net": "MOSI",
+    "boardMm": {
+     "x": 34.29,
+     "y": 1.27
+    },
+    "status": "board-position-matched",
+    "positionErrorMm": 0
+   },
+   {
+    "id": "connector29",
+    "label": "SCK",
+    "boardPad": "JP1:6",
+    "net": "SCK",
+    "boardMm": {
+     "x": 31.75,
+     "y": 1.27
+    },
+    "status": "board-position-matched",
+    "positionErrorMm": 0
+   },
+   {
+    "id": "connector30",
+    "label": "A5",
+    "boardPad": "JP1:7",
+    "net": "A5",
+    "boardMm": {
+     "x": 29.21,
+     "y": 1.27
+    },
+    "status": "board-position-matched",
+    "positionErrorMm": 0
+   },
+   {
+    "id": "connector31",
+    "label": "A4",
+    "boardPad": "JP1:8",
+    "net": "A4",
+    "boardMm": {
+     "x": 26.67,
+     "y": 1.27
+    },
+    "status": "board-position-matched",
+    "positionErrorMm": 0
+   },
+   {
+    "id": "connector32",
+    "label": "A3",
+    "boardPad": "JP1:9",
+    "net": "A3",
+    "boardMm": {
+     "x": 24.13,
+     "y": 1.27
+    },
+    "status": "board-position-matched",
+    "positionErrorMm": 0
+   },
+   {
+    "id": "connector33",
+    "label": "A2",
+    "boardPad": "JP1:10",
+    "net": "A2",
+    "boardMm": {
+     "x": 21.59,
+     "y": 1.27
+    },
+    "status": "board-position-matched",
+    "positionErrorMm": 0
+   },
+   {
+    "id": "connector34",
+    "label": "A1",
+    "boardPad": "JP1:11",
+    "net": "A1",
+    "boardMm": {
+     "x": 19.05,
+     "y": 1.27
+    },
+    "status": "board-position-matched",
+    "positionErrorMm": 0
+   },
+   {
+    "id": "connector35",
+    "label": "A0",
+    "boardPad": "JP1:12",
+    "net": "A0",
+    "boardMm": {
+     "x": 16.51,
+     "y": 1.27
+    },
+    "status": "board-position-matched",
+    "positionErrorMm": 0
+   },
+   {
+    "id": "connector36",
+    "label": "GND",
+    "boardPad": "JP1:13",
+    "net": "GND",
+    "boardMm": {
+     "x": 13.97,
+     "y": 1.27
+    },
+    "status": "board-position-matched",
+    "positionErrorMm": 0
+   },
+   {
+    "id": "connector37",
+    "label": "3.3V",
+    "boardPad": "JP1:14",
+    "net": "3.3V",
+    "boardMm": {
+     "x": 11.43,
+     "y": 1.27
+    },
+    "status": "board-position-matched",
+    "positionErrorMm": 0
+   },
+   {
+    "id": "connector38",
+    "label": "3.3V",
+    "boardPad": "JP1:15",
+    "net": "3.3V",
+    "boardMm": {
+     "x": 8.89,
+     "y": 1.27
+    },
+    "status": "board-position-matched",
+    "positionErrorMm": 0
+   },
+   {
+    "id": "connector39",
+    "label": "RESET",
+    "boardPad": "JP1:16",
+    "net": "RESET",
+    "boardMm": {
+     "x": 6.35,
+     "y": 1.27
+    },
+    "status": "board-position-matched",
+    "positionErrorMm": 0
+   },
+   {
+    "id": "connector40",
+    "label": "VBAT",
+    "boardPad": "JP3:1",
+    "net": "VBAT",
+    "boardMm": {
+     "x": 16.51,
+     "y": 21.59
+    },
+    "status": "board-position-matched",
+    "positionErrorMm": 0
+   },
+   {
+    "id": "connector41",
+    "label": "EN",
+    "boardPad": "JP3:2",
+    "net": "EN",
+    "boardMm": {
+     "x": 19.05,
+     "y": 21.59
+    },
+    "status": "board-position-matched",
+    "positionErrorMm": 0
+   },
+   {
+    "id": "connector42",
+    "label": "VBUS",
+    "boardPad": "JP3:3",
+    "net": "VBUS",
+    "boardMm": {
+     "x": 21.59,
+     "y": 21.59
+    },
+    "status": "board-position-matched",
+    "positionErrorMm": 0
+   },
+   {
+    "id": "connector43",
+    "label": "D13",
+    "boardPad": "JP3:4",
+    "net": "D13",
+    "boardMm": {
+     "x": 24.13,
+     "y": 21.59
+    },
+    "status": "board-position-matched",
+    "positionErrorMm": 0
+   },
+   {
+    "id": "connector44",
+    "label": "D12",
+    "boardPad": "JP3:5",
+    "net": "D12",
+    "boardMm": {
+     "x": 26.67,
+     "y": 21.59
+    },
+    "status": "board-position-matched",
+    "positionErrorMm": 0
+   },
+   {
+    "id": "connector45",
+    "label": "D11",
+    "boardPad": "JP3:6",
+    "net": "D11",
+    "boardMm": {
+     "x": 29.21,
+     "y": 21.59
+    },
+    "status": "board-position-matched",
+    "positionErrorMm": 0
+   },
+   {
+    "id": "connector46",
+    "label": "D10",
+    "boardPad": "JP3:7",
+    "net": "D10",
+    "boardMm": {
+     "x": 31.75,
+     "y": 21.59
+    },
+    "status": "board-position-matched",
+    "positionErrorMm": 0
+   },
+   {
+    "id": "connector47",
+    "label": "D9",
+    "boardPad": "JP3:8",
+    "net": "D9",
+    "boardMm": {
+     "x": 34.29,
+     "y": 21.59
+    },
+    "status": "board-position-matched",
+    "positionErrorMm": 0
+   },
+   {
+    "id": "connector48",
+    "label": "D6",
+    "boardPad": "JP3:9",
+    "net": "D6",
+    "boardMm": {
+     "x": 36.83,
+     "y": 21.59
+    },
+    "status": "board-position-matched",
+    "positionErrorMm": 0
+   },
+   {
+    "id": "connector49",
+    "label": "D5",
+    "boardPad": "JP3:10",
+    "net": "D5",
+    "boardMm": {
+     "x": 39.37,
+     "y": 21.59
+    },
+    "status": "board-position-matched",
+    "positionErrorMm": 0
+   },
+   {
+    "id": "connector50",
+    "label": "SCL",
+    "boardPad": "JP3:11",
+    "net": "SCL",
+    "boardMm": {
+     "x": 41.91,
+     "y": 21.59
+    },
+    "status": "board-position-matched",
+    "positionErrorMm": 0
+   },
+   {
+    "id": "connector51",
+    "label": "SDA",
+    "boardPad": "JP3:12",
+    "net": "SDA",
+    "boardMm": {
+     "x": 44.45,
+     "y": 21.59
+    },
+    "status": "board-position-matched",
+    "positionErrorMm": 0
+   },
+   {
+    "id": "connector5",
+    "label": "GND",
+    "boardPad": "CONN1:1",
+    "net": "GND",
+    "boardMm": {
+     "x": 24.546,
+     "y": 9.93
+    },
+    "status": "port-net-matched-location-unverified",
+    "positionErrorMm": null
+   },
+   {
+    "id": "connector6",
+    "label": "VSENSOR",
+    "boardPad": "CONN1:2",
+    "net": "VSENSOR",
+    "boardMm": {
+     "x": 24.546,
+     "y": 10.93
+    },
+    "status": "port-net-matched-location-unverified",
+    "positionErrorMm": null
+   },
+   {
+    "id": "connector7",
+    "label": "SDA",
+    "boardPad": "CONN1:3",
+    "net": "SDA",
+    "boardMm": {
+     "x": 24.546,
+     "y": 11.93
+    },
+    "status": "port-net-matched-location-unverified",
+    "positionErrorMm": null
+   },
+   {
+    "id": "connector8",
+    "label": "SCL",
+    "boardPad": "CONN1:4",
+    "net": "SCL",
+    "boardMm": {
+     "x": 24.546,
+     "y": 12.93
+    },
+    "status": "port-net-matched-location-unverified",
+    "positionErrorMm": null
+   },
+   {
+    "id": "connector71",
+    "label": "GND",
+    "boardPad": "X1:1",
+    "net": "GND",
+    "boardMm": {
+     "x": 9.795,
+     "y": 15.604
+    },
+    "status": "port-net-matched-location-unverified",
+    "positionErrorMm": null
+   },
+   {
+    "id": "connector72",
+    "label": "VBAT",
+    "boardPad": "X1:2",
+    "net": "VBAT",
+    "boardMm": {
+     "x": 11.795,
+     "y": 15.604
+    },
+    "status": "port-net-matched-location-unverified",
+    "positionErrorMm": null
+   }
+  ]
+ }
+];if(typeof module!=='undefined')module.exports=evidence;else window.CircuitMindBoardPinEvidence=evidence})()

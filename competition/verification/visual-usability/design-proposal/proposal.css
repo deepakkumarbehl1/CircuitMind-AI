@@ -1,0 +1,76 @@
+/* Design proposal only. Applied to the running app for preview captures. */
+body[data-theme],body{
+ --bg:#edf2f6!important;--surface:#ffffff!important;--surface-2:#f4f7fa!important;
+ --text:#172b3a!important;--muted:#607486!important;--line:#d8e2ea!important;
+ --accent:#087e83!important;--canvas-bg:#f4f8fa!important;--grid-color:#c8d8e0!important;
+ font-family:Inter,"Segoe UI",system-ui,sans-serif!important;color:var(--text)!important
+}
+main{grid-template-columns:210px minmax(0,1fr)!important;background:var(--bg)!important}
+main>nav#nav{position:relative!important;grid-column:1!important;width:auto!important;padding:26px 14px!important;background:#142936!important;color:#cfdee6!important;gap:7px!important;box-shadow:none!important}
+main>nav#nav strong{display:grid!important;place-items:center!important;width:39px!important;height:39px!important;margin:0 0 25px 3px!important;background:#1b9c9b!important;color:white!important;border-radius:12px!important;box-shadow:none!important}
+.preview-brand{position:absolute;top:28px;left:66px;line-height:1.2;color:#fff;font-weight:750;font-size:16px;letter-spacing:-.04em}
+.preview-brand small{display:block;color:#9bb2bf;font-size:10px;font-weight:500;letter-spacing:.04em;margin-top:3px}
+.preview-nav-label{font-size:10px;letter-spacing:.13em;font-weight:750;color:#8fa8b7;margin:7px 12px 6px}
+main>nav#nav button{display:flex!important;justify-content:flex-start!important;gap:12px!important;height:43px!important;border-radius:10px!important;padding:0 12px!important;color:#bdced8!important;font-size:13px!important;font-weight:550!important;box-shadow:none!important;border:0!important;background:transparent!important}
+main>nav#nav button span{display:inline!important;color:inherit!important}
+main>nav#nav button.active{background:#234552!important;color:#e6ffff!important;box-shadow:inset 3px 0 #4bd0c3!important}
+main>nav#nav button svg{width:19px;height:19px;opacity:.92}
+.preview-nav-foot{position:absolute;bottom:20px;left:25px;right:20px;border-top:1px solid #344b58;padding-top:14px;font-size:11px;color:#9bb2bf}
+main>header{height:76px!important;min-height:76px!important;padding:12px 26px!important;background:#fff!important;border-bottom:1px solid #d8e2ea!important;box-shadow:none!important;gap:12px!important}
+main>header #navigationToggle,main>header .shell-control,main>header .studio-themes,main>header [data-studio-route]{display:none!important}
+main>header strong{position:relative;margin-right:auto!important;margin-top:13px!important;font-size:19px!important;font-weight:720!important;letter-spacing:-.045em!important}
+main>header strong:before{content:attr(data-preview-crumb);position:absolute;left:0;top:-15px;color:#63798a;font-size:9px;letter-spacing:.11em;font-weight:750;white-space:nowrap}
+main>header #status{font-size:11px!important;color:#39726e!important;background:#e8f5f2!important;border:1px solid #d2e8e3!important;border-radius:20px!important;padding:5px 10px!important}
+main>header #projectMenu>summary,main>header button{border-radius:9px!important;font-size:12px!important;font-weight:650!important}
+main>header #studioAdd{background:#087e83!important;color:white!important;border:1px solid #087e83!important;box-shadow:0 3px 8px #087e8326!important}
+main>header #studioUndo{background:#f4f7fa!important;color:#344d5e!important}
+#ideFrame{background:var(--bg)!important}
+main[data-route=Architect] #map,main[data-route=Simulate] #map{background-color:#f4f8fa!important;background-image:radial-gradient(#c8d8e0 1px,transparent 1px)!important;background-size:20px 20px!important}
+main[data-route=Architect] #inspectorRail,main[data-route=Architect] .inspector-rail{background:#f9fbfc!important;border-left:1px solid #d8e2ea!important}
+.card,.inspector-rail>details,.inspector-rail>aside,#studioSelectedCard{background:#fff!important;border:1px solid #d8e2ea!important;border-radius:15px!important;box-shadow:0 2px 5px #1b34400a!important}
+#tools{background:#fff!important;border:1px solid #d8e2ea!important;border-radius:12px!important;box-shadow:0 6px 18px #18374a14!important}
+button.primary,.primary{background:#087e83!important;color:#fff!important;border-color:#087e83!important}
+.workspace-context strong,.review-intro h1{letter-spacing:-.045em!important}
+main[data-route=Learn] #workspaceSurface,main[data-route=Review] #workspaceSurface,main[data-route=Build] #workspaceSurface,main[data-route=Code] #workspaceSurface{background:#edf2f6!important}
+main[data-route=Learn] #Home,main[data-route=Learn] #Learn{max-width:1260px!important;margin:auto!important}
+@media(max-width:900px){main{grid-template-columns:60px minmax(0,1fr)!important}.preview-brand,.preview-nav-label,.preview-nav-foot,main>nav#nav button span{display:none!important}main>nav#nav button{justify-content:center!important;padding:0!important}main>nav#nav{padding:14px 8px!important}}
+
+
+main[data-route]{grid-template-columns:210px minmax(0,1fr)!important}
+main[data-route]>nav#nav button{white-space:nowrap!important;gap:10px!important}
+main[data-route]>nav#nav button span{font-size:12px!important;display:inline!important}
+main[data-route]>nav#nav strong{margin-left:3px!important;margin-right:0!important}
+main[data-route=Learn] #Home,main[data-route=Learn] #Learn{max-width:1100px!important;width:100%!important}
+main[data-route=Learn] #workspaceSurface{background:#edf2f6!important}
+main[data-route=Architect] #map{overflow:hidden!important}
+@media(max-width:900px){main[data-route]{grid-template-columns:60px minmax(0,1fr)!important}main[data-route]>nav#nav button span{display:none!important}}
+
+main>header strong{ text-transform:none!important }
+.ide-statusbar{background:#142936!important;color:#c0d4de!important;border:0!important}
+.home-kicker{font-size:0!important}.home-kicker::after{content:'YOUR WORKSPACE';font-size:11px;letter-spacing:.12em;color:#087e83;font-weight:750}
+main[data-route=Review] .review-hero{background:#fff!important;border:1px solid #d8e2ea!important;box-shadow:0 3px 12px #1429360d!important}
+main[data-route=Review] .review-hero-copy small{color:#087e83!important}
+main[data-route=Review] .review-circuit-graphic{background-color:#f4f8fa!important}
+main[data-route=Learn] .home-recent{background:#e4f2f0!important;border:1px solid #c8e3df!important}
+
+main>header strong{margin-right:0!important}
+main>header #status{margin-right:auto!important}
+main[data-route=Code] #ideFrame{grid-template-columns:minmax(0,1fr)!important}
+main[data-route=Code] #inspectorRail{display:none!important}
+main[data-route=Code] #workspaceSurface{width:100%!important}
+main[data-route=Code] #workspaceContext{display:none!important}
+main[data-route=Code] #Firmware{max-width:1400px!important;margin:auto!important;padding:24px!important}
+main[data-route=Code] #Firmware article{grid-template-columns:minmax(0,2fr) minmax(240px, .8fr)!important}
+main[data-route=Code] #buildOutput{color:#d7e6eb!important}
+
+/* Workspace form hierarchy and comfortable controls. */
+main[data-route=Build] #Power #rail{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px!important;align-items:start}
+main[data-route=Build] #Power #rail label{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:6px!important;color:#516779!important;font-size:12px!important;font-weight:600!important}
+main[data-route=Build] #Power #rail input,main[data-route=Build] #Power #rail select{width:100%!important;min-height:36px!important;background:#f4f7fa!important;border:1px solid #d8e2ea!important;border-radius:8px!important}
+main[data-route=Build] #breakdown{display:flex;flex-wrap:wrap;gap:8px}
+main[data-route=Simulate] #instrumentDrawer{padding:18px!important;background:#fff!important;border-left:1px solid #d8e2ea!important}
+main[data-route=Simulate] #simulationPanel{padding:12px!important}
+main[data-route=Simulate] #simulationPanel label{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:5px!important;font-size:12px!important;color:#516779!important}
+main[data-route=Simulate] #simulationPanel section{display:flex!important;flex-wrap:wrap!important;gap:10px!important;align-items:end!important}
+main[data-route=Simulate] #simulationPanel button,main[data-route=Simulate] #simulationPanel select{min-height:34px!important;border-radius:8px!important}
+main[data-route=Simulate] #workspaceContext{display:none!important}

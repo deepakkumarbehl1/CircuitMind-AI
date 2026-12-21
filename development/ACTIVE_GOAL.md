@@ -461,3 +461,7 @@ gated.
 The production canvas now uses thin animated wires with separate hit targets, obstacle-aware routing and an expanded physical pin map. The browser geometry audit covered 11,644 searchable records, including 5,552 generic templates excluded from device wiring. Of 6,092 component records, 6,049 passed eligible terminal geometry and 43 require explicit inspector selection for coincident pads. Real-pointer resistor tests passed 12/12. Full reports and screenshots are in [the follow-up evidence](../competition/verification/visual-usability/wiring-followup/README.md).
 
 The goal remains open for broad manufacturer pinout verification, source licensing and complete module simulation. Six records have source-backed electrical fields, which do not establish complete electrical verification.
+
+## Design proposal awaiting approval
+
+The current owner request asks to see the modern design before implementation. Seven workspace previews are in [design-proposal](../competition/verification/visual-usability/design-proposal/README.md). Production styling remains unchanged. The [latest verification](../competition/verification/visual-usability/source-and-browser-followup/README.md) records the preceding pin, artwork and browser checks and their limitations.

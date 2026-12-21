@@ -100,7 +100,7 @@ async function main() {
       const entries=[...document.querySelectorAll('.pin-map-entry')]
       return {expected:p.pads.length,displayed:entries.length,correct:entries.every(e=>{
         const pin=p.pads.find(p=>p.id===e.dataset.pinId)
-        return pin&&e.querySelector('text').textContent===pin.id+' · '+(pin.label||'Name unknown')
+        return pin&&e.querySelector('text').textContent===(pin.label||'Name unknown')
       })}
     })
     assert.equal(pinCoverage.displayed,pinCoverage.expected)
@@ -124,7 +124,7 @@ async function main() {
       const pin=part.pads[0],o=document.querySelector('#map [data-terminal-group="6"] [data-pad="0"]')
       const screen=(el)=>new DOMPoint(Number(el.getAttribute('cx')),Number(el.getAttribute('cy'))).matrixTransform(el.getScreenCTM())
       const a=screen(circle),b=screen(o)
-      return {text:callout.querySelector('text').textContent,expected:pin.id+' · '+pin.label,distance:Math.hypot(a.x-b.x,a.y-b.y)}
+      return {text:callout.querySelector('text').textContent,expected:pin.label||'Name unknown',distance:Math.hypot(a.x-b.x,a.y-b.y)}
     })
     assert.equal(located.text,located.expected)
     assert.ok(located.distance<1,'Pin callout must point to the physical terminal')

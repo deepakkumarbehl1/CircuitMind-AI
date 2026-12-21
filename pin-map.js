@@ -4,7 +4,7 @@
  'use strict'
  function layout(part){
   const pins=part.pads||[],scale=Math.min(440/Math.max(part.w,1),300/Math.max(part.h,1))
-  const sides=[[],[],[],[]],label=p=>String(p.id)+' · '+String(p.label||'Name unknown')
+  const sides=[[],[],[],[]],label=p=>String(p.label||'Name unknown')
   for(const pin of pins){
    const edge=pin.y<=part.h*.18?2:pin.y>=part.h*.82?3:pin.x<part.w/2?0:1
    sides[edge].push(pin)
@@ -48,14 +48,17 @@
   const header=document.createElement('header'),title=document.createElement('h2'),close=document.createElement('button')
   title.textContent=part.name+' · physical pin map';close.type='button';close.textContent='Close'
   close.onclick=()=>dialog.close();header.append(title,close)
-  const help=document.createElement('p');help.textContent='Labels follow the documented terminal coordinates. Select a label to locate its pin on the canvas. Unknown names remain unverified.'
+  const help=document.createElement('p');help.textContent='Select a pin name to locate its terminal. Hover for the source identifier and position verification status. Positions remain unverified unless explicitly matched to a board source.'
   const scroll=document.createElement('div');scroll.className='physical-pin-map-scroll'
   const svg=el('svg',{viewBox:'0 0 '+plan.width+' '+plan.height,width:plan.width,height:plan.height,'aria-label':'Physical terminal map'})
   const body=el('g',{transform:'translate('+plan.left+' '+plan.top+') scale('+plan.scale+')'})
   body.innerHTML=art(part);svg.append(body)
   for(const entry of plan.entries){
    const {x,y,label,side,labelX,labelY,pin,anchor}=entry
-   const g=el('g',{tabindex:0,role:'button','aria-label':'Locate '+label,'data-pin-id':pin.id,class:'pin-map-entry'})
+   const g=el('g',{tabindex:0,role:'button','aria-label':'Locate '+label+', source ID '+pin.id,'data-pin-id':pin.id,class:'pin-map-entry'})
+   const title=el('title')
+   title.textContent=label+' · source ID '+pin.id+' · '+(pin.positionEvidence?.status||'manufacturer position unverified')+(pin.positionEvidence?' · '+pin.positionEvidence.boardPad:'')
+   g.append(title)
    const endX=side<2?(side?labelX-8:labelX+8):labelX,endY=side===2?labelY+7:side===3?labelY-9:labelY
    const leader=el('path',{d:'M'+x+' '+y+' L'+endX+' '+endY,fill:'none',stroke:'#829ba9','stroke-width':1})
    const dot=el('circle',{cx:x,cy:y,r:3,fill:'#e5b774',stroke:'#263a48','stroke-width':1})
@@ -67,7 +70,14 @@
    g.addEventListener('click',select);g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();select()}})
    svg.append(g)
   }
-  scroll.append(svg);dialog.append(header,help,scroll);document.body.append(dialog)
+  scroll.append(svg);dialog.append(header,help)
+  if(part.boardPinEvidence?.source?.startsWith('https://')){
+   const credit=document.createElement('p'),link=document.createElement('a')
+   link.href=part.boardPinEvidence.source;link.target='_blank';link.rel='noopener noreferrer'
+   link.textContent='Manufacturer board source · '+part.boardPinEvidence.revision.slice(0,12)
+   credit.append(link,' · '+part.boardPinEvidence.license+' · '+part.boardPinEvidence.attribution);dialog.append(credit)
+  }
+  dialog.append(scroll);document.body.append(dialog)
   dialog.addEventListener('close',()=>dialog.remove(),{once:true})
   dialog.showModal();if(typeof HardwareArt!=='undefined')HardwareArt.bind(svg)
   return dialog

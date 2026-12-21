@@ -236,6 +236,7 @@ function labelPlan(p,zoomScale){
  const displayName=pin=>{
   const name=String(pin.label||pin.id),number=String(pin.number||pin.id).replace(/^connector(\d+)$/i,'$1')
   if(counts.get(name)<2)return null
+  if(/^connector\d+$/i.test(pin.id)&&(!pin.number||pin.number===pin.id))return name
   return name+' ['+number+(numberCounts.get(name+'|'+number)>1?' · '+pin.id:'')+']'
  }
  const sides=new Map(p.pads.map(pin=>[pin.id,pin.x<p.w/2?'left':'right']))
@@ -506,7 +507,7 @@ window.CircuitMindSpotlightTerminal=(i,pad)=>{
   return el
  }
  const scale=Math.max(.1,map.clientWidth/view.w),font=13/scale
- const name=pin.id+' · '+(pin.label||'Name unknown'),width=Math.min(view.w-12/scale,(name.length*7.9+20)/scale),height=25/scale
+ const name=pin.label||'Name unknown',width=Math.min(view.w-12/scale,(name.length*7.9+20)/scale),height=25/scale
  let x=point.x+14/scale
  if(x+width>view.x+view.w-4/scale)x=point.x-width-14/scale
  x=Math.max(view.x+4/scale,Math.min(x,view.x+view.w-width-4/scale))
@@ -516,7 +517,7 @@ window.CircuitMindSpotlightTerminal=(i,pad)=>{
  group.append(make('path',{d:'M'+point.x+' '+point.y+' L'+Math.max(x,Math.min(point.x,x+width))+' '+(y+height/2),stroke:'#e75838','stroke-width':1.5/scale}))
  group.append(make('rect',{x,y,width,height,rx:4/scale,fill:'#183445',stroke:'#e75838','stroke-width':1/scale}))
  const label=make('text',{x:x+8/scale,y:y+17/scale,'font-size':font,fill:'#fff','font-family':'monospace'})
- label.textContent=name;group.append(label);svg.append(group)
+ const detail=make('title',{});detail.textContent=name+' · source ID '+pin.id;group.append(detail);label.textContent=name;group.append(label);svg.append(group)
 }
 window.CircuitMindLocateTerminal=(i,pad)=>{
  const point=terminalWorld({i,pad})

@@ -1,0 +1,60 @@
+{
+  "name": "Adafruit BME280",
+  "variant": "adafruit_136a07ae8aaf30250653a8807cd44496_1",
+  "libraryRow": "adafruit_136a07ae8aa",
+  "libraryFile": "imported-library.js",
+  "boardFile": "bme280.brd",
+  "boardSha256": "63b1e8a9b0b54b5bc9d352977e5ebe291e6f45c6409181c8db318636447edf64",
+  "revision": "93e2b97928ba906ba19b265e9f2d0024d29472f0",
+  "source": "https://github.com/adafruit/Adafruit-BME280-Breakout-PCB/blob/93e2b97928ba906ba19b265e9f2d0024d29472f0/Adafruit%20BME280.brd",
+  "license": "CC BY-SA 3.0",
+  "attribution": "Adafruit Industries, Adafruit BME280 PCB. Extracted pad coordinates and net names.",
+  "anchors": [
+    "JP2:1",
+    "JP2:7"
+  ],
+  "mappings": [
+    [
+      "JP2:1",
+      "connector6",
+      "header",
+      "5.0V"
+    ],
+    [
+      "JP2:2",
+      "connector7",
+      "header",
+      "3.3V"
+    ],
+    [
+      "JP2:3",
+      "connector8",
+      "header",
+      "GND"
+    ],
+    [
+      "JP2:4",
+      "connector9",
+      "header",
+      "SCK/SCL_5V"
+    ],
+    [
+      "JP2:5",
+      "connector10",
+      "header",
+      "SDO/ADR_3V"
+    ],
+    [
+      "JP2:6",
+      "connector11",
+      "header",
+      "SDI/SDA_5V"
+    ],
+    [
+      "JP2:7",
+      "connector12",
+      "header",
+      "CS_5V"
+    ]
+  ]
+}

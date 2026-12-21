@@ -1,0 +1,251 @@
+{
+  "renderer": "catalog.js + art.js HardwareArt.art with documented terminal markers",
+  "sourceDefinitions": 13036,
+  "sheets": 326,
+  "generatedSheets": 1,
+  "firstSheet": 97,
+  "lastSheet": 97,
+  "sheet97": [
+    {
+      "name": "12mm Trimmer Potentiometer (Large)",
+      "variant": "potentiometer_trimmer_12mm_5_PotentiometerModuleID",
+      "status": "source-backed-physical-artwork",
+      "terminals": 3
+    },
+    {
+      "name": "6mm Trimmer Potentiometer",
+      "variant": "potentiometer_trimmer_6mm_5_PotentiometerModuleID",
+      "status": "source-backed-physical-artwork",
+      "terminals": 3
+    },
+    {
+      "name": "Power Screwshield - Easy screw terminals and SMD prototyping",
+      "variant": "Power Screwshield 1.0a",
+      "status": "source-backed-physical-artwork",
+      "terminals": 446
+    },
+    {
+      "name": "LilyPad LiPower",
+      "variant": "PowerSupply-Lipo-v15",
+      "status": "source-backed-physical-artwork",
+      "terminals": 5
+    },
+    {
+      "name": "Pushbutton",
+      "variant": "20A9BBEE34_ST-2leadbutton-horizon",
+      "status": "source-backed-physical-artwork",
+      "terminals": 2
+    },
+    {
+      "name": "Pushbutton",
+      "variant": "20A9BBEE34_ST-2leadbutton-horizon_pressed",
+      "status": "source-backed-physical-artwork",
+      "terminals": 2
+    },
+    {
+      "name": "Pushbutton",
+      "variant": "20A9BBEE34_ST",
+      "status": "ambiguous-source-artwork",
+      "terminals": 4
+    },
+    {
+      "name": "Pushbutton",
+      "variant": "20A9BBEE34_ST_pressed",
+      "status": "source-backed-physical-artwork",
+      "terminals": 4
+    },
+    {
+      "name": "Rectifier Diode 10A",
+      "variant": "P1000K_laydown",
+      "status": "ambiguous-source-artwork",
+      "terminals": 2
+    },
+    {
+      "name": "P1000K",
+      "variant": "P1000K_standup",
+      "status": "ambiguous-source-artwork",
+      "terminals": 2
+    },
+    {
+      "name": "Reed switch",
+      "variant": "c0e65b2d0c9003507cf4a3222e995a45",
+      "status": "ambiguous-source-artwork",
+      "terminals": 2
+    },
+    {
+      "name": "220 Ω Resistor",
+      "variant": "ResistorModuleID",
+      "status": "ambiguous-source-artwork",
+      "terminals": 2
+    },
+    {
+      "name": "Resistor",
+      "variant": "5BandResistorModuleID",
+      "status": "source-backed-physical-artwork",
+      "terminals": 2
+    },
+    {
+      "name": "Resonator",
+      "variant": "37asdf3c843a342134a0e499f8a0b3ef6aCrystalModuleID",
+      "status": "source-backed-physical-artwork",
+      "terminals": 2
+    },
+    {
+      "name": "Resonator",
+      "variant": "37asdf3c843a2127a0e499f8a0b3ef6aCrystalModuleID",
+      "status": "source-backed-physical-artwork",
+      "terminals": 3
+    },
+    {
+      "name": "RFduino SMD",
+      "variant": "RFduinoSMD_fix",
+      "status": "source-backed-physical-artwork",
+      "terminals": 12
+    },
+    {
+      "name": "RioRand LM2596",
+      "variant": "RioRand_LM2596_94ce9810d0922bc731e2f315085d46ab_1",
+      "status": "source-backed-physical-artwork",
+      "terminals": 4
+    },
+    {
+      "name": "Rotary Encoder",
+      "variant": "alps_stec12e07_fix",
+      "status": "ambiguous-source-artwork",
+      "terminals": 3
+    },
+    {
+      "name": "Square Pushbutton",
+      "variant": "f75fce820d6290130b78084babcfe946",
+      "status": "source-backed-physical-artwork",
+      "terminals": 2
+    },
+    {
+      "name": "Rounter OpenMesh",
+      "variant": "router_1",
+      "status": "source-backed-physical-artwork",
+      "terminals": 4
+    },
+    {
+      "name": "ZS-042 RTC Module",
+      "variant": "rtc_ds3231_breakout",
+      "status": "source-backed-physical-artwork",
+      "terminals": 10
+    },
+    {
+      "name": "S1133 Si Photodiode",
+      "variant": "S1133",
+      "status": "source-backed-physical-artwork",
+      "terminals": 2
+    },
+    {
+      "name": "Screw terminal - 2 pins",
+      "variant": "screw_terminal_2_100mil",
+      "status": "source-backed-physical-artwork",
+      "terminals": 2
+    },
+    {
+      "name": "Screw terminal - 2 pins",
+      "variant": "screw_terminal_2_200mil",
+      "status": "source-backed-physical-artwork",
+      "terminals": 2
+    },
+    {
+      "name": "Screw terminal - 2 pins",
+      "variant": "screw_terminal_2_3.5mm",
+      "status": "source-backed-physical-artwork",
+      "terminals": 2
+    },
+    {
+      "name": "Screw terminal - 2 pins",
+      "variant": "screw_terminal_2_300mil",
+      "status": "source-backed-physical-artwork",
+      "terminals": 2
+    },
+    {
+      "name": "SCW05B-05",
+      "variant": "SCW05B05",
+      "status": "source-backed-physical-artwork",
+      "terminals": 8
+    },
+    {
+      "name": "Grove 3 Axis Digital Accelerometer 16g",
+      "variant": "grove_3axis_digital_accelerometer_16g",
+      "status": "source-backed-physical-artwork",
+      "terminals": 4
+    },
+    {
+      "name": "Grove 4 Digit Display",
+      "variant": "grove_4digit_display",
+      "status": "source-backed-physical-artwork",
+      "terminals": 4
+    },
+    {
+      "name": "Grove Button",
+      "variant": "grove_button",
+      "status": "source-backed-physical-artwork",
+      "terminals": 4
+    },
+    {
+      "name": "Grove Buzz",
+      "variant": "grove_buzz",
+      "status": "source-backed-physical-artwork",
+      "terminals": 3
+    },
+    {
+      "name": "Grove Infrared Emitter",
+      "variant": "grove_infrared_emitter",
+      "status": "source-backed-physical-artwork",
+      "terminals": 3
+    },
+    {
+      "name": "Grove Infrared Receiver",
+      "variant": "grove_infrared_receiver",
+      "status": "source-backed-physical-artwork",
+      "terminals": 3
+    },
+    {
+      "name": "Grove Light Sensor",
+      "variant": "grove_light_sensor",
+      "status": "source-backed-physical-artwork",
+      "terminals": 3
+    },
+    {
+      "name": "Grove OLED 128x96",
+      "variant": "grove_oled_128x96",
+      "status": "source-backed-physical-artwork",
+      "terminals": 4
+    },
+    {
+      "name": "Grove Temperature Sensor",
+      "variant": "grove_temperature_sensor",
+      "status": "source-backed-physical-artwork",
+      "terminals": 3
+    },
+    {
+      "name": "Basic Servo",
+      "variant": "3234DBDC80leg",
+      "status": "source-backed-physical-artwork",
+      "terminals": 3
+    },
+    {
+      "name": "shaft encoder",
+      "variant": "shaft-encoder_1",
+      "status": "source-backed-physical-artwork",
+      "terminals": 3
+    },
+    {
+      "name": "Sharp PC817",
+      "variant": "PC817_a466caa54dc5d95f2da2ae11f1fcef1b_3",
+      "status": "source-backed-physical-artwork",
+      "terminals": 4
+    },
+    {
+      "name": "SIM800L",
+      "variant": "SIM800L_ffc8b43381ee538161803713ee68337c_5",
+      "status": "source-backed-physical-artwork",
+      "terminals": 7
+    }
+  ],
+  "fallbacksOnSheet97": 6
+}

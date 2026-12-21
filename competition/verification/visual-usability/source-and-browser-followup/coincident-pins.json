@@ -1,0 +1,311 @@
+{
+  "scope": "All unlocked coincident source pads, selected through the live inspector and wired individually to a separate component.",
+  "records": 43,
+  "passed": 43,
+  "terminals": 221,
+  "connected": 221,
+  "results": [
+    {
+      "id": "physical:b175c1be81d34ca326c1",
+      "variant": "digikey-kicad:Cinch Connectivity Solutions Johnson:142-0701-801:digikey-footprints:RF_SMA_BoardEdge_142-0701-801",
+      "expected": 4,
+      "connected": 4,
+      "status": "passed"
+    },
+    {
+      "id": "physical:211d9b6ea634a0b3284a",
+      "variant": "digikey-kicad:unknown:1490-1026-ND:digikey-footprints:QFN-32-1EP_5x5mm",
+      "expected": 2,
+      "connected": 2,
+      "status": "passed"
+    },
+    {
+      "id": "physical:021fcce28a5057d8f964",
+      "variant": "digikey-kicad:unknown:296-24831-1-ND:digikey-footprints:MSOP-8-1EP_W3mm",
+      "expected": 2,
+      "connected": 2,
+      "status": "passed"
+    },
+    {
+      "id": "physical:515af9e5184904875c07",
+      "variant": "digikey-kicad:unknown:296-25430-1-ND:digikey-footprints:WQFN-20-1EP_4x4mm",
+      "expected": 2,
+      "connected": 2,
+      "status": "passed"
+    },
+    {
+      "id": "physical:1e06d60bd8e6a0b69f15",
+      "variant": "digikey-kicad:unknown:296-26978-1-ND:digikey-footprints:VSON-10-1EP_3x3mm",
+      "expected": 2,
+      "connected": 2,
+      "status": "passed"
+    },
+    {
+      "id": "physical:ff44b0601d315e96cdd0",
+      "variant": "digikey-kicad:unknown:296-29355-1-ND:digikey-footprints:QFN-32-1EP_5x5mm",
+      "expected": 2,
+      "connected": 2,
+      "status": "passed"
+    },
+    {
+      "id": "physical:f38cf6dbfec6b44a212d",
+      "variant": "digikey-kicad:unknown:296-29434-1-ND:digikey-footprints:TSSOP-16-1EP_W4.40mm",
+      "expected": 3,
+      "connected": 3,
+      "status": "passed"
+    },
+    {
+      "id": "physical:4567765afe195736e78e",
+      "variant": "digikey-kicad:unknown:296-29503-1-ND:digikey-footprints:TSSOP-28-1EP_W4.40mm",
+      "expected": 2,
+      "connected": 2,
+      "status": "passed"
+    },
+    {
+      "id": "physical:2ffac7c0e596063e29b4",
+      "variant": "digikey-kicad:unknown:296-35975-1-ND:digikey-footprints:TSSOP-28-1EP_W4.40mm",
+      "expected": 2,
+      "connected": 2,
+      "status": "passed"
+    },
+    {
+      "id": "physical:d56dd034ffdc1a30df56",
+      "variant": "digikey-kicad:unknown:296-36396-1-ND:digikey-footprints:QFN-32-1EP_5x5mm",
+      "expected": 2,
+      "connected": 2,
+      "status": "passed"
+    },
+    {
+      "id": "physical:aec1d43d44138d8bd2b2",
+      "variant": "digikey-kicad:unknown:296-36745-1-ND:digikey-footprints:TSSOP-20-1EP_W4.4mm",
+      "expected": 2,
+      "connected": 2,
+      "status": "passed"
+    },
+    {
+      "id": "physical:23d83e1bba57e83201c4",
+      "variant": "digikey-kicad:unknown:296-44509-5:digikey-footprints:PowerSOIC-8_W3.9mm",
+      "expected": 2,
+      "connected": 2,
+      "status": "passed"
+    },
+    {
+      "id": "physical:f0d98876ccbd6b2472fe",
+      "variant": "digikey-kicad:unknown:296-9991-ND:digikey-footprints:HTQFP-100_14x14mm",
+      "expected": 2,
+      "connected": 2,
+      "status": "passed"
+    },
+    {
+      "id": "physical:08d8154ee185b50025e2",
+      "variant": "digikey-kicad:unknown:670-2850-1-ND:digikey-footprints:USB-C_Male_EdgeMnt_DX07P024MJ1R1500",
+      "expected": 28,
+      "connected": 28,
+      "status": "passed"
+    },
+    {
+      "id": "physical:8dae538169f847327259",
+      "variant": "digikey-kicad:unknown:670-2868-1-ND:digikey-footprints:USB-C_Male_EdgeMnt_DX07P024AJ1R1500",
+      "expected": 24,
+      "connected": 24,
+      "status": "passed"
+    },
+    {
+      "id": "physical:81ab51a8e0fbf67a1a30",
+      "variant": "digikey-kicad:unknown:768-1008-1-ND:digikey-footprints:QFN-32-1EP_5x5mm",
+      "expected": 2,
+      "connected": 2,
+      "status": "passed"
+    },
+    {
+      "id": "physical:Battery_Earth_1",
+      "variant": "Battery_Earth_1",
+      "expected": 2,
+      "connected": 2,
+      "status": "passed"
+    },
+    {
+      "id": "physical:d683a0130eaf4a42819e",
+      "variant": "digikey-kicad:Microchip Technology:CAP1188-1-CP-TR:digikey-footprints:TFQFN-24-1EP_4x4mm",
+      "expected": 2,
+      "connected": 2,
+      "status": "passed"
+    },
+    {
+      "id": "physical:be8b0ab6eff638d72f0a",
+      "variant": "digikey-kicad:unknown:CAP1188-1-CP-TRCT-ND:digikey-footprints:TFQFN-24-1EP_4x4mm",
+      "expected": 2,
+      "connected": 2,
+      "status": "passed"
+    },
+    {
+      "id": "physical:Car_Fuse_1",
+      "variant": "Car_Fuse_1",
+      "expected": 4,
+      "connected": 4,
+      "status": "passed"
+    },
+    {
+      "id": "physical:cf8801175f538ef3ad4b",
+      "variant": "digikey-kicad:Texas Instruments:CC1200RHBT:digikey-footprints:QFN-32-1EP_5x5mm",
+      "expected": 2,
+      "connected": 2,
+      "status": "passed"
+    },
+    {
+      "id": "physical:53d97cfeef95e7477782",
+      "variant": "digikey-kicad:Hirose Electric Co Ltd:CX70M-24P1:digikey-footprints:USB-C_Female_CX70M-24P1",
+      "expected": 12,
+      "connected": 12,
+      "status": "passed"
+    },
+    {
+      "id": "physical:3f8e93fb9a477337b50d",
+      "variant": "digikey-kicad:Texas Instruments:DRV8825PWPR:digikey-footprints:TSSOP-28-1EP_W4.40mm",
+      "expected": 2,
+      "connected": 2,
+      "status": "passed"
+    },
+    {
+      "id": "physical:1251a85c67ef09e4e056",
+      "variant": "digikey-kicad:Texas Instruments:DRV8833PWPR:digikey-footprints:TSSOP-16-1EP_W4.40mm",
+      "expected": 3,
+      "connected": 3,
+      "status": "passed"
+    },
+    {
+      "id": "physical:ca8d3439944fb2f36da9",
+      "variant": "digikey-kicad:Texas Instruments:DRV8871DDA:digikey-footprints:PowerSOIC-8_W3.9mm",
+      "expected": 2,
+      "connected": 2,
+      "status": "passed"
+    },
+    {
+      "id": "physical:30e9a519691571c9b02a",
+      "variant": "digikey-kicad:JAE Electronics:DX07P024AJ1R1500:digikey-footprints:USB-C_Male_EdgeMnt_DX07P024AJ1R1500",
+      "expected": 24,
+      "connected": 24,
+      "status": "passed"
+    },
+    {
+      "id": "physical:489532d34f82dc73b915",
+      "variant": "digikey-kicad:JAE Electronics:DX07P024MJ1R1500:digikey-footprints:USB-C_Male_EdgeMnt_DX07P024MJ1R1500",
+      "expected": 28,
+      "connected": 28,
+      "status": "passed"
+    },
+    {
+      "id": "physical:6fe823053c04c62ef9ed",
+      "variant": "digikey-kicad:FTDI, Future Technology Devices International Ltd:FT232RQ-REEL:digikey-footprints:QFN-32-1EP_5x5mm",
+      "expected": 2,
+      "connected": 2,
+      "status": "passed"
+    },
+    {
+      "id": "physical:SparkFun-RF-LS20126-",
+      "variant": "SparkFun-RF-LS20126-",
+      "expected": 3,
+      "connected": 3,
+      "status": "passed"
+    },
+    {
+      "id": "physical:3da8b5d9eb18d4f55b85",
+      "variant": "digikey-kicad:unknown:H125292CT-ND:digikey-footprints:USB-C_Female_CX70M-24P1",
+      "expected": 12,
+      "connected": 12,
+      "status": "passed"
+    },
+    {
+      "id": "physical:f4d3828a4b0a7ca3b37d",
+      "variant": "digikey-kicad:unknown:J502-ND:digikey-footprints:RF_SMA_BoardEdge_142-0701-801",
+      "expected": 4,
+      "connected": 4,
+      "status": "passed"
+    },
+    {
+      "id": "physical:319a6d6db9671935a37c",
+      "variant": "digikey-kicad:Nordic Semiconductor ASA:NRF8001-R2Q32-T:digikey-footprints:QFN-32-1EP_5x5mm",
+      "expected": 2,
+      "connected": 2,
+      "status": "passed"
+    },
+    {
+      "id": "physical:Power Screwshield 1.",
+      "variant": "Power Screwshield 1.0a",
+      "expected": 6,
+      "connected": 6,
+      "status": "passed"
+    },
+    {
+      "id": "physical:65ffb15256f6efa9ecf5",
+      "variant": "sparkfun-kicad:RP-SMA_EdgeMount:SparkFun-Connector:RP-SMA_Edge",
+      "expected": 4,
+      "connected": 4,
+      "status": "passed"
+    },
+    {
+      "id": "physical:c79e93ba380a40294d36",
+      "variant": "sparkfun-kicad:SMA_EdgeMount_6.3mm:SparkFun-Connector:SMA_Edge_6.3mm",
+      "expected": 4,
+      "connected": 4,
+      "status": "passed"
+    },
+    {
+      "id": "physical:26a124141585200acbbb",
+      "variant": "sparkfun-kicad:SMA_EdgeMount_8mm:SparkFun-Connector:SMA_Edge_8mm",
+      "expected": 4,
+      "connected": 4,
+      "status": "passed"
+    },
+    {
+      "id": "physical:09c733e00dc1f4d33341",
+      "variant": "digikey-kicad:Texas Instruments:TFP401APZP:digikey-footprints:HTQFP-100_14x14mm",
+      "expected": 2,
+      "connected": 2,
+      "status": "passed"
+    },
+    {
+      "id": "physical:5fe63842f46ff4242402",
+      "variant": "digikey-kicad:Texas Instruments:TLC5940PWPR:digikey-footprints:TSSOP-28-1EP_W4.40mm",
+      "expected": 2,
+      "connected": 2,
+      "status": "passed"
+    },
+    {
+      "id": "physical:3f3c697cbeff97605619",
+      "variant": "digikey-kicad:Texas Instruments:TLC59711PWPR:digikey-footprints:TSSOP-20-1EP_W4.4mm",
+      "expected": 2,
+      "connected": 2,
+      "status": "passed"
+    },
+    {
+      "id": "physical:e40711657b72fd8d4e75",
+      "variant": "digikey-kicad:Texas Instruments:TPA2005D1DGNRQ1:digikey-footprints:MSOP-8-1EP_W3mm",
+      "expected": 2,
+      "connected": 2,
+      "status": "passed"
+    },
+    {
+      "id": "physical:9bc22fb9a039869e4c4f",
+      "variant": "digikey-kicad:Texas Instruments:TPA2016D2RTJR:digikey-footprints:WQFN-20-1EP_4x4mm",
+      "expected": 2,
+      "connected": 2,
+      "status": "passed"
+    },
+    {
+      "id": "physical:5c4174051139b1408f54",
+      "variant": "digikey-kicad:Texas Instruments:TPS51200DRCR:digikey-footprints:VSON-10-1EP_3x3mm",
+      "expected": 2,
+      "connected": 2,
+      "status": "passed"
+    },
+    {
+      "id": "physical:7f04e60b81441dac1ab5",
+      "variant": "digikey-kicad:Texas Instruments:TRF7970ARHBR:digikey-footprints:QFN-32-1EP_5x5mm",
+      "expected": 2,
+      "connected": 2,
+      "status": "passed"
+    }
+  ],
+  "errors": []
+}
