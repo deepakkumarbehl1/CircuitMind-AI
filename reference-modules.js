@@ -8,6 +8,16 @@
   asset:'/assets/components/xl6009-ane.svg',thumbnail:'/assets/components/xl6009-ane.svg',
   art:'physical',w:260,h:126,sourceW:260,sourceH:126,widthMM:null,heightMM:null,
   dimensionSource:'illustration-only',internal:[],
+  // The manual's annotated photograph shows the four labels at these corners.
+  // These coordinates belong to our drawing, not a measured PCB footprint.
+  illustrationEvidence:{
+   source:'https://www.aneindia.com/wp-content/uploads/2014/10/XL6009-Manual.pdf#page=1',
+   sourceSha256:'5e43cd6ccaa8c8126bef087273d13df2557f51cda29c7d40473b8c5cfde60877',
+   assetSha256:'bf0e1cca65c18d4664a0bd1dbfc54df0cf3b4df82bdce6ad5e5129f5424d1b72',
+   asset:'/assets/components/xl6009-ane.svg',
+   scope:'annotated-image-relative-position',
+   pins:[['IN+','IN+',10,10],['IN-','IN-',10,116],['OUT+','OUT+',251,10],['OUT-','OUT-',251,116]]
+  },
   pads:[
    {id:'IN+',label:'IN+',number:'IN+',x:10,y:10,kind:'power'},
    {id:'IN-',label:'IN-',number:'IN-',x:10,y:116,kind:'ground'},

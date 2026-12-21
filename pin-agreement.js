@@ -42,6 +42,16 @@
   return record?'All displayed pin names and positions match the pinned Fritzing drawing within source rounding ('+record.source+', SHA-256 '+record.sha256?.slice(0,12)+'). This does not certify the physical hardware.':
    'No matching source comparison is available for this displayed variant. Verify the physical pinout before wiring.'
  }
+ // Illustration reviews compare relative positions in an annotated source
+ // image. They never establish measured PCB geometry or electrical limits.
+ function illustrationMatch(part,registry=root.CircuitMindPhysicalLibrary){
+  const current=part&&registry?.get(part.id,part.variant),e=current?.illustrationEvidence
+  if(!e||e.scope!=='annotated-image-relative-position'||current.asset!==e.asset||
+     part.asset!==e.asset||part.w!==current.w||part.h!==current.h||
+     !Array.isArray(e.pins)||part.pads?.length!==e.pins.length||current.pads?.length!==e.pins.length)return null
+  const matches=pins=>e.pins.every(([id,label,x,y])=>pins.some(p=>p.id===id&&p.label===label&&p.x===x&&p.y===y))
+  return matches(part.pads)&&matches(current.pads)?e:null
+ }
  function unmatchedReason(index,part){
   if(part.sourceReview)return 'source-mapping-review-required'
   if(part.assetStatus==='ambiguous-source-artwork')return 'ambiguous-artwork-quarantined'
@@ -51,6 +61,6 @@
   if(!artwork||!index.records.has(id+'|'+part.variant+'|'+artwork))return 'no-pinned-comparison'
   return 'registry-identity-or-pin-geometry-differs'
  }
- root.CircuitMindPinAgreement={load,match,describe,unmatchedReason}
- if(typeof module!=='undefined')module.exports={match}
+ root.CircuitMindPinAgreement={load,match,describe,unmatchedReason,illustrationMatch}
+ if(typeof module!=='undefined')module.exports={match,illustrationMatch}
 })(typeof window!=='undefined'?window:globalThis)

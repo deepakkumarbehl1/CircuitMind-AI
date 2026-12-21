@@ -106,6 +106,14 @@
    dialog.append(toggle)
    if(layoutView){const note=document.createElement('p');note.textContent='Source-derived top PCB layout. Canvas artwork remains the assembled module view.';dialog.append(note)}
   }
+  const illustration=root.CircuitMindPinAgreement?.illustrationMatch(part)
+  if(illustration){
+   const credit=document.createElement('p'),link=document.createElement('a')
+   link.href=illustration.source;link.target='_blank';link.rel='noopener noreferrer'
+   link.textContent='Annotated source image'
+   credit.append(link,' · Relative pin corners reviewed. Physical PCB coordinates remain unverified.')
+   dialog.append(credit)
+  }
   if(part.boardPinEvidence?.source?.startsWith('https://')){
    const credit=document.createElement('p'),link=document.createElement('a')
    link.href=part.boardPinEvidence.source;link.target='_blank';link.rel='noopener noreferrer'

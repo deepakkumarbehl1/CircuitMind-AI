@@ -61,6 +61,18 @@ async function main() {
           imagePresent: !!document.querySelector('#map [data-part] image'), artworkLoaded: [...document.querySelectorAll('#map [data-part] image[data-artwork-image]')].every(image=>image.dataset.artworkLoaded==='true'), fallback: [...document.querySelectorAll('#map [data-part] .asset-fallback')].some(el=>getComputedStyle(el).display!=='none') }
       })
       await page.screenshot({ path: path.join(out, stem + '-placed.png') })
+      if(query==='XL6009'){
+        await page.getByText('Pin names and mapping',{exact:true}).click()
+        const note=page.locator('#studioPinAgreement')
+        await note.getByText('Pin labels and relative corners match the annotated image.',{exact:false}).waitFor()
+        assert.match(await note.getByRole('link',{name:'Annotated source image'}).getAttribute('href'),/XL6009-Manual\.pdf#page=1$/)
+        await page.screenshot({path:path.join(out,'01-xl6009-source-review.png')})
+        await page.locator('#studioFullPinMap').click()
+        const dialog=page.locator('dialog.physical-pin-map')
+        await dialog.getByRole('link',{name:'Annotated source image'}).waitFor()
+        await dialog.getByRole('button',{name:'Close'}).click()
+        placement.annotatedImageReview=true
+      }
       report.results.push({ query, matches, thumbnail, placement, errors, failed })
       assert.equal(placement.id,preferred.id,'placed variant must match the selected card')
       assert.equal(placement.renderedTerminals, placement.expectedTerminals)

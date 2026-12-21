@@ -122,6 +122,13 @@ function constructIdeShell(){
   const request=++agreementRequest,load=d.loads[idx]
   if(!load){agreementNote.textContent='';return}
   const part=Parts.model(load)
+  const illustration=window.CircuitMindPinAgreement.illustrationMatch(part)
+  if(illustration){
+   const link=document.createElement('a')
+   link.href=illustration.source;link.target='_blank';link.rel='noopener noreferrer';link.textContent='Annotated source image'
+   agreementNote.replaceChildren('Pin labels and relative corners match the annotated image. PCB coordinates and hardware ratings remain unverified. ',link)
+   return
+  }
   agreementNote.textContent='Checking source drawing…'
   window.CircuitMindPinAgreement.load().then(index=>{
    if(request!==agreementRequest||d.loads[idx]!==load)return

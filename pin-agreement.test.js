@@ -1,6 +1,25 @@
 const test=require('node:test'),assert=require('node:assert/strict')
 const fs=require('node:fs'),vm=require('node:vm')
 const signature=require('./pin-agreement-signature'),{match}=require('./pin-agreement')
+test('annotated illustration evidence is bound to its drawing and all displayed pins',()=>{
+ const crypto=require('node:crypto'),{illustrationMatch}=require('./pin-agreement')
+ const context={window:{}}
+ vm.runInNewContext(fs.readFileSync('reference-modules.js','utf8'),context)
+ const part=context.window.CircuitMindReferenceModules[0],registry={get:(id,variant)=>id===part.id&&variant===part.variant?part:null}
+ const evidence=illustrationMatch(part,registry)
+ assert.ok(evidence)
+ const svg=fs.readFileSync('.'+evidence.asset)
+ assert.equal(crypto.createHash('sha256').update(svg).digest('hex'),evidence.assetSha256)
+ assert.match(evidence.sourceSha256,/^[a-f0-9]{64}$/)
+ assert.ok(evidence.source.startsWith('https://'))
+ for(const [id,label,x,y] of evidence.pins){
+  assert.ok(part.pads.some(p=>p.id===id&&p.label===label&&p.x===x&&p.y===y))
+  assert.ok(svg.toString().includes('<use href="#pad" x="'+x+'" y="'+y+'"/>'))
+ }
+ assert.equal(illustrationMatch({...part,pads:part.pads.map((p,i)=>i?p:{...p,x:p.x+1})},registry),null)
+ assert.equal(illustrationMatch({...part,asset:'/other.svg'},registry),null)
+ assert.equal(illustrationMatch({...part,id:'unknown'},registry),null)
+})
 test('source pin signatures are stable and detect changed labels or positions',()=>{
  const pins=[['b','GND',2,3],['a','D11',1,4]]
  assert.equal(signature(pins),signature([...pins].reverse()))
