@@ -152,6 +152,17 @@
      (powerPath.regulator?powerPath.regulator+' regulator. ':'Ferrite beads separate the external and IC rails. ')+
      'Board current and thermal capacity remain unverified.'}
    evidence.sources.push(powerPath.source)
+   if(powerPath.regulatorLimits){
+    const r=powerPath.regulatorLimits
+    const boardRange=evidence.fields.operatingVoltage?.normalized
+    if(boardRange&&Number.isFinite(boardRange.minimum)&&Number.isFinite(boardRange.maximum))
+     evidence.supplyRails.push({pinIds:[r.inputId],groundIds:[r.groundId],minimum:boardRange.minimum,maximum:boardRange.maximum,source:evidence.fields.operatingVoltage.source})
+    evidence.fields.regulatorLimits={value:'MIC5225: 2.3–16 V input, 150 mA IC output rating, 125 °C maximum junction',
+     source:r.source,ratingType:'device-guidance',condition:'IC ratings only. Board input limits and thermal margins may be lower.'}
+    evidence.fields.regulatorThermal={value:'235 °C/W reference θJA',source:r.thermalSource,ratingType:'thermal-metric',
+     condition:'Reference footprint only. Actual board thermal resistance depends on layout and environment.'}
+    evidence.sources.push(r.source,r.thermalSource)
+   }
   }
   const pullups=window.CircuitMindBoardPullups?.find(b=>b.variant===p.variant&&b.name===p.name&&
    b.source===p.boardPinEvidence?.source&&b.revision===p.boardPinEvidence?.revision)

@@ -143,3 +143,5 @@ The previous assistant response and the current thread’s prior prompts are par
 [Manufacturer PCB power paths](verification/visual-usability/board-power-paths/README.md) records three traced boards and the Studio rail-short check.
 
 [Semiconductor source evidence](verification/visual-usability/semiconductor-evidence/README.md) records exact package pinouts, electrical checks and browser evidence.
+
+[Regulator evidence](verification/visual-usability/regulator-evidence/README.md) records source-bound breakout regulator checks and browser verification.

@@ -45,6 +45,20 @@
    ]
   ],
   "regulator": "MIC5225-3.3",
+  "regulatorLimits": {
+   "inputId": "connector6",
+   "outputId": "connector7",
+   "groundId": "connector8",
+   "nominalOutputV": 3.3,
+   "inputMinimumV": 2.3,
+   "inputMaximumV": 16,
+   "outputCurrentMaximumA": 0.15,
+   "dropoutMaximumAt150mAV": 0.45,
+   "junctionMaximumC": 125,
+   "referenceThetaCPerW": 235,
+   "source": "https://ww1.microchip.com/downloads/aemDocuments/documents/APID/ProductDocuments/DataSheets/MIC5225-Ultra-Low-Quiescent-Current-150mA-MicroCap-Low-Dropout-Regulator-DS20006683.pdf#page=4",
+   "thermalSource": "https://ww1.microchip.com/downloads/aemDocuments/documents/APID/ProductDocuments/DataSheets/MIC5225-Ultra-Low-Quiescent-Current-150mA-MicroCap-Low-Dropout-Regulator-DS20006683.pdf#page=9"
+  },
   "series": []
  },
  {
@@ -96,6 +110,20 @@
    ]
   ],
   "regulator": "MIC5225-2.8",
+  "regulatorLimits": {
+   "inputId": "connector10",
+   "outputId": "connector11",
+   "groundId": "connector12",
+   "nominalOutputV": 2.8,
+   "inputMinimumV": 2.3,
+   "inputMaximumV": 16,
+   "outputCurrentMaximumA": 0.15,
+   "dropoutMaximumAt150mAV": 0.45,
+   "junctionMaximumC": 125,
+   "referenceThetaCPerW": 235,
+   "source": "https://ww1.microchip.com/downloads/aemDocuments/documents/APID/ProductDocuments/DataSheets/MIC5225-Ultra-Low-Quiescent-Current-150mA-MicroCap-Low-Dropout-Regulator-DS20006683.pdf#page=4",
+   "thermalSource": "https://ww1.microchip.com/downloads/aemDocuments/documents/APID/ProductDocuments/DataSheets/MIC5225-Ultra-Low-Quiescent-Current-150mA-MicroCap-Low-Dropout-Regulator-DS20006683.pdf#page=9"
+  },
   "series": []
  },
  {
@@ -146,6 +174,7 @@
    ]
   ],
   "regulator": null,
+  "regulatorLimits": null,
   "series": [
    "FB1",
    "FB2"

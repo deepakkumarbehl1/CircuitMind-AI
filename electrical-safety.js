@@ -334,6 +334,37 @@ function inspectElectricalSafety(circuit={}){
      correction:'Check the voltage between the documented terminals before powering the device.'})
   }
   const boardPath=evidence?.boardPowerPath
+  const regulator=boardPath?.regulatorLimits
+  if(/^https:\/\//i.test(regulator?.source||'')){
+   const input=findNet(regulator.inputId),output=findNet(regulator.outputId),ground=findNet(regulator.groundId)
+   const potential=n=>n&&Number.isFinite(n.actualVoltage)&&typeof n.reference==='string'&&n.reference?n:null
+   const vin=potential(input),vout=potential(output),gnd=potential(ground)
+   const operating=l.stressOperating||{},current=operating.regulatorOutputCurrentA
+   const extra={affected:[l.name||l.id],source:regulator.source,terminals:[...(input?.terminals||[]),...(output?.terminals||[]),...(ground?.terminals||[])]}
+   if(Number.isFinite(current)&&current>=0&&current>regulator.outputCurrentMaximumA+1e-9)
+    add('CM-REGULATOR-001','Review','Declared regulator output current exceeds the IC rating.',{...extra,calculation:{current,maximum:regulator.outputCurrentMaximumA}})
+   if(vin&&gnd&&vin.reference===gnd.reference){
+    const volts=vin.actualVoltage-gnd.actualVoltage
+    if(volts<regulator.inputMinimumV||volts>regulator.inputMaximumV)
+     add('CM-REGULATOR-002','Review','Regulator input is outside the documented operating range.',{...extra,calculation:{volts}})
+    if(Number.isFinite(current)&&Math.abs(current-0.15)<1e-9&&volts<regulator.nominalOutputV+regulator.dropoutMaximumAt150mAV)
+     add('CM-REGULATOR-003','Review','Input headroom is below the datasheet maximum dropout at 150 mA.',{...extra,
+      calculation:{inputV:volts,nominalOutputV:regulator.nominalOutputV,dropoutV:regulator.dropoutMaximumAt150mAV},
+      correction:'Check the actual output and input margin under load. Dropout depends on current and temperature.'})
+   }
+   const groundCurrent=operating.regulatorGroundCurrentA,theta=operating.regulatorThermalResistanceCPerW,ambient=operating.ambientC
+   if(vin&&vout&&gnd&&vin.reference===vout.reference&&vin.reference===gnd.reference&&
+      Number.isFinite(current)&&current>=0&&Number.isFinite(groundCurrent)&&groundCurrent>=0&&
+      Number.isFinite(theta)&&theta>0&&Number.isFinite(ambient)&&typeof operating.regulatorThermalCondition==='string'&&operating.regulatorThermalCondition.trim()){
+    const inputV=vin.actualVoltage-gnd.actualVoltage,outputV=vout.actualVoltage-gnd.actualVoltage
+    if(inputV>=outputV&&outputV>=0){
+     const watts=current*(inputV-outputV)+inputV*groundCurrent,junctionC=ambient+watts*theta
+     if(junctionC>regulator.junctionMaximumC+1e-9)add('CM-REGULATOR-004','Review','Estimated regulator junction temperature exceeds its rating.',{
+      ...extra,source:regulator.thermalSource,calculation:{watts,junctionC,maximumC:regulator.junctionMaximumC},
+      correction:'Check the declared thermal resistance against the actual PCB and ambient conditions.'})
+    }
+   }
+  }
   if(/^https:\/\//i.test(boardPath?.source||''))for(const group of boardPath.isolated||[]){
    const connected=group.map(pin=>({pin,net:findNet(pin)})).filter(p=>p.net)
    if(new Set(connected.map(p=>p.net)).size<connected.length)

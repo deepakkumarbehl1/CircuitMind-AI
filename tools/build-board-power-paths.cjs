@@ -25,9 +25,17 @@ function build(){return recipes.map(r=>{
  for(const group of r.isolated){const nets=group.map(net);if(nets.some(n=>!n)||new Set(nets).size!==nets.length)throw Error('Rail isolation mismatch')}
  for(const part of r.series||[])if(new Set(elements.get(part).pads.map(p=>p.net)).size!==2)throw Error('Invalid series part')
  const isolated=r.isolated.map(group=>group.map(key=>{const pin=proof.pins.find(p=>p.boardPad===key);if(!pin||pin.status!=='board-position-matched')throw Error('Unmatched external pin '+key);return pin.id}))
+ const external=key=>{const pin=proof.pins.find(p=>p.boardPad===key&&p.status==='board-position-matched');if(!pin)throw Error('Unmatched regulator terminal '+key);return pin.id}
+ const regulatorLimits=r.regulator?{
+  inputId:external(r.paths[0][0]),outputId:external(r.paths[1].at(-1)),groundId:external(r.paths[2][0]),
+  nominalOutputV:r.regulator==='MIC5225-3.3'?3.3:2.8,inputMinimumV:2.3,inputMaximumV:16,
+  outputCurrentMaximumA:0.15,dropoutMaximumAt150mAV:0.45,junctionMaximumC:125,referenceThetaCPerW:235,
+  source:'https://ww1.microchip.com/downloads/aemDocuments/documents/APID/ProductDocuments/DataSheets/MIC5225-Ultra-Low-Quiescent-Current-150mA-MicroCap-Low-Dropout-Regulator-DS20006683.pdf#page=4',
+  thermalSource:'https://ww1.microchip.com/downloads/aemDocuments/documents/APID/ProductDocuments/DataSheets/MIC5225-Ultra-Low-Quiescent-Current-150mA-MicroCap-Low-Dropout-Regulator-DS20006683.pdf#page=9'
+ }:null
  return {name:proof.name,variant:r.variant,source:proof.source,revision:proof.revision,sha256:proof.sha256,
   parts:r.parts,paths:r.paths.map(group=>({pads:group,net:net(group[0])})),isolated,
-  regulator:r.regulator||null,series:r.series||[]}
+  regulator:r.regulator||null,regulatorLimits,series:r.series||[]}
 })}
 function render(){return '// Generated from pinned manufacturer PCB sources. Run node tools/build-board-power-paths.cjs --write\n'+
  '(function(root){const data='+JSON.stringify(build(),null,1)+';if(typeof module!==\'undefined\')module.exports=data;else root.CircuitMindBoardPowerPaths=data})(typeof window!==\'undefined\'?window:globalThis)\n'}

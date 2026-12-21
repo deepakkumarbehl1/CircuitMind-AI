@@ -789,11 +789,22 @@ function renderStressInspector(load){
     field(group,'Documented balancing tap index (0 = pack negative)','number',profile.balanceTaps?.byPad?.[pad.id])]
   })
   const conditions={}
+  const regulatorLabels={regulatorOutputCurrentA:'Total regulator output current (A)',regulatorGroundCurrentA:'Regulator ground current (A)',
+   regulatorThermalResistanceCPerW:'Effective regulator thermal resistance (°C/W)',regulatorThermalCondition:'Regulator thermal model conditions'}
+  let regulatorDetails=null
+  if(load.electricalEvidence?.boardPowerPath?.regulatorLimits){
+   regulatorDetails=document.createElement('details');const title=document.createElement('summary'),help=document.createElement('p')
+   title.textContent='Optional regulator operating estimates'
+   help.textContent='Use actual total regulator output and ground currents. Thermal estimates require an effective resistance and its mounting conditions.'
+   regulatorDetails.append(title,help);form.append(regulatorDetails)
+  }
   for(const key of [...(stressOperatingFields[kind.value]||[]),'ambientC','totalDissipationW','thermalCondition',
-   'onResistanceCondition','thermalPulsePowerW','thermalPulseDurationS','initialJunctionC','thermalPulseCondition']){
+   'onResistanceCondition','thermalPulsePowerW','thermalPulseDurationS','initialJunctionC','thermalPulseCondition',
+   ...(load.electricalEvidence?.boardPowerPath?.regulatorLimits?['regulatorOutputCurrentA','regulatorGroundCurrentA',
+    'regulatorThermalResistanceCPerW','regulatorThermalCondition']:[])]){
    if(key==='gateDrivePolarity')conditions[key]=option(form,'Documented on-state gate drive polarity',
     [['positive','Positive VGS'],['negative','Negative VGS']],operating[key])
-   else conditions[key]=field(form,labelFor(key)+' (operating input)',key.endsWith('Condition')||key.endsWith('Source')?'text':'number',operating[key])
+   else conditions[key]=field(regulatorLabels[key]?regulatorDetails:form,regulatorLabels[key]||labelFor(key)+' (operating input)',key.endsWith('Condition')||key.endsWith('Source')?'text':'number',operating[key])
   }
   const charging=option(form,'Charging scenario',[['yes','Charging']],operating.charging?'yes':'')
   const powerState=option(form,'Receiver power in this scenario',[['on','Powered'],['off','Unpowered']],operating.powerState)
