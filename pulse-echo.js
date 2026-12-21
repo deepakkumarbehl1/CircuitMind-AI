@@ -14,12 +14,16 @@
   return p.pins.every((id,i)=>labels.get(id)===p.roles[i])?p:null
  }
  function evaluate(circuit,Parts,{index,distanceCm,triggerUs,assumePowered=false}={}){
+  if(!Number.isInteger(index)||index<0)return {ok:false,error:'Select a valid sensor instance.'}
   const part=circuit?.loads?.[index]&&Parts.model(circuit.loads[index]),p=profile(part)
   if(!p)return {ok:false,error:'No documented pulse model for this exact variant.'}
   if(!Number.isFinite(distanceCm)||distanceCm<p.minCm||distanceCm>p.maxCm)return {ok:false,error:'Distance must be between 2 and 400 cm.'}
   if(!Number.isFinite(triggerUs)||triggerUs<p.minimumTriggerUs||triggerUs>60000)return {ok:false,error:'Trigger must be 10–60,000 µs.'}
   if(!assumePowered)return {ok:false,error:'Confirm the powered assumption for this ideal signal test.'}
   const edges=Parts.electricalEdges(circuit),key=n=>n.i+':'+n.pad,parent=new Map()
+  if(edges.some(pair=>!Array.isArray(pair)||pair.length!==2||pair.some(n=>
+   !n||!Number.isInteger(n.i)||n.i< -1||n.i>=circuit.loads.length||typeof n.pad!=='string'||!Parts.ref(circuit,n)?.pad||Parts.ref(circuit,n).pad.locked)))
+   return {ok:false,error:'The circuit contains an invalid or reserved wire terminal. Repair the wiring first.'}
   const find=k=>{if(!parent.has(k))parent.set(k,k);while(parent.get(k)!==k)k=parent.get(k);return k}
   for(const [a,b] of edges){const x=find(key(a)),y=find(key(b));if(x!==y)parent.set(x,y)}
   const terminals=p.pins.map(id=>index+':'+id)

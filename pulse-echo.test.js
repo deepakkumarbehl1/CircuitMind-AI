@@ -8,6 +8,13 @@ function fixture(){
  return {loads:[{definition:sensor},{definition:board}],wires:sensor.pads.map((p,i)=>[{i:0,pad:p.id},{i:1,pad:'p'+i}])}
 }
 const options={index:0,distanceCm:100,triggerUs:10,assumePowered:true}
+test('dangling or reserved endpoints cannot satisfy pulse wiring',()=>{
+ const dangling=fixture();dangling.wires[0][1].pad='missing'
+ assert.match(pulse.evaluate(dangling,Parts,options).error,/invalid or reserved/)
+ const reserved=fixture();reserved.loads[1].definition.pads[0].locked=true
+ assert.match(pulse.evaluate(reserved,Parts,options).error,/invalid or reserved/)
+ assert.match(pulse.evaluate(fixture(),Parts,{...options,index:'0'}).error,/valid sensor/)
+})
 test('ideal pulse timing uses documented width on exact wired variant',()=>{
  const r=pulse.evaluate(fixture(),Parts,options)
  assert.equal(r.ok,true);assert.equal(r.echoUs,5800);assert.equal(r.pins.ECHO,'connector2')

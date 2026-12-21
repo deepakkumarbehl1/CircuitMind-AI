@@ -34,3 +34,7 @@ Reproduce with `node tools/build-board-passives.cjs`,
 `node tools/browser-pulse-echo.cjs`. Browser tests require Chrome and
 Playwright. This evidence does not establish full active-module simulation,
 physical hardware safety or 10,000 manufacturer-verified modules.
+
+## Wiring validation follow-up
+
+Pulse tests reject dangling and reserved wire endpoints and invalid sensor indices. Focused browser verification passed; the full suite passed 417 tests.
