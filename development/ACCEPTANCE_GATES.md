@@ -75,3 +75,5 @@ The product requirement registry remains the source for approved requirements; `
 | APP-STUDIO-SELECTED-LABELS | Selected module pin labels and physical leaders | canvas.js, art.js | node tools/browser-goal-modules.cjs | Five source-bound modules, mouse wiring and reload | Verified | Browser passed | Dense overview remains limited |
 | APP-REVIEW-CLEAN-PREVIEW | Read-only preview omits hit targets | studio.js clonePhysicalCircuit | node tools/browser-final-visual.cjs | Screenshot and DOM assertion | Verified | Browser passed | Hardware accuracy separate |
 | APP-CURRENT-VISUAL-RECONCILIATION | Reconcile registry and triage counts | tools/summarize-current-visual-goal.cjs | node tools/summarize-current-visual-goal.cjs | All per-record totals match | Verified | 11656 records reconciled | Source review is scoped |
+
+| APP-BME280-REGISTER-PROBE | Ideal wired BME280 register conversion and persistence | bme280-probe.js; bme280-probe-ui.js | node --test bme280-probe.test.js; node tools/browser-bme280-probe.cjs | Verified | Chrome mouse wiring and reload passed; 437 regression tests passed | Synthetic calibration; no timing or firmware emulation |

@@ -95,3 +95,5 @@ The previous assistant response and the current thread’s prior prompts are par
 [Shared source illustrations](verification/visual-usability/shared-illustrations/README.md) and [wire reveal](verification/visual-usability/wire-animation/README.md) document production rendering, real-pointer checks and limitations.
 
 [Current Studio verification](verification/visual-usability/current-goal/README.md) records the browser journeys, per-record audit, screenshots, simulation scope and limitations.
+
+[BME280 register probe](verification/visual-usability/bme280-probe/README.md) records the production Studio browser journey, source references and model limitations.
