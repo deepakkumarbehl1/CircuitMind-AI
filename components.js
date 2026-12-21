@@ -130,7 +130,7 @@ const Parts=(()=>{
    const family=text.match(/esp32[- ]?(s3|c3|c6|p4)/)?.[1]
    if(family)p=definitions.find(def=>def.name.toLowerCase().includes('esp32-'+family))
   }
-  if(p)return p
+  if(p)return typeof window!=='undefined'?(window.CircuitMindPhysicalLibrary?.restoreSourceBuses?.(p)||p):p
   if(controller){
    const portsList=Array.isArray(item.ports)?item.ports:[]
    const pads=portsList.map((gpio,i)=>({id:'IO'+gpio,gpio,label:String(gpio),kind:'gpio',x:194,y:20+i*25}))

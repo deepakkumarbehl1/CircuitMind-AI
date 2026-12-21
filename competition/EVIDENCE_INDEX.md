@@ -75,3 +75,7 @@ The previous assistant response and the current thread’s prior prompts are par
 [ADS1115 board follow-up](verification/visual-usability/ads1115-followup/README.md) records the additional manufacturer PCB comparison and real mouse verification of all 52 matched header terminals across four boards.
 
 [Physical library and search polish](sessions/physical-library-and-search-polish.md) records the reviewed Adafruit additions, actual browser interactions, UI corrections and remaining limits.
+
+## Approved production design and physical topology follow-up
+
+[Production design, screenshots and verification](verification/visual-usability/approved-production/README.md) records the approved UI integration, registry audit, source-declared internal connection repair and browser journeys. Manufacturer-level verification remains incomplete.

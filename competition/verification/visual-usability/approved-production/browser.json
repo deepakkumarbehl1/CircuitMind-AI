@@ -1,0 +1,27 @@
+{
+  "transport": "real loopback HTTP",
+  "screenshots": [
+    "01-home.png",
+    "02-studio-empty.png",
+    "03-library-search.png",
+    "04-studio-circuit.png",
+    "05-review.png",
+    "06-build.png",
+    "07-simulation.png",
+    "08-firmware.png",
+    "09-academy.png",
+    "10-dark-studio.png",
+    "11-mobile-home.png",
+    "12-mobile-library.png"
+  ],
+  "checks": [
+    "Review",
+    "Build",
+    "Simulate",
+    "Code",
+    "Academy",
+    "mobile navigation and library",
+    "dark theme"
+  ],
+  "errors": []
+}

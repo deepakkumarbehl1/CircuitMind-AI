@@ -40,6 +40,9 @@ files.set('/enrichment-dashboard.js','enrichment-dashboard.js')
 files.set('/catalog.js','catalog.js')
 files.set('/board-pin-evidence.js','board-pin-evidence.js')
 files.set('/source-pin-repairs.js','source-pin-repairs.js')
+files.set('/workspace-polish.css','workspace-polish.css')
+files.set('/workspace-polish.js','workspace-polish.js')
+files.set('/source-internal-buses.js','source-internal-buses.js')
 files.set('/pin-map.js','pin-map.js')
 files.set('/reference-modules.js','reference-modules.js')
 files.set('/universal.js','universal.js')
@@ -185,5 +188,3 @@ if(!['/session','/login','/register','/logout','/compile','/compile-project','/q
 }
 if(require.main===module){const [bindHost,bindPort]=host.split(':');createServer().listen(Number(bindPort),bindHost,()=>console.log('http://'+host))}
 module.exports=createServer
-
-

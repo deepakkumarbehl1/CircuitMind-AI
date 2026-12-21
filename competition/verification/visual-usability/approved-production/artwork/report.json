@@ -1,0 +1,918 @@
+{
+  "transport": "real loopback HTTP",
+  "results": [
+    {
+      "query": "XL6009",
+      "matches": [
+        {
+          "id": "reference:xl6009-flying-fish",
+          "name": "XL6009 Flying Fish boost module",
+          "variant": "Flying Fish XL6009E1 illustrated variant",
+          "kind": "complete-module",
+          "artwork": "illustrated-provisional",
+          "terminals": 4
+        },
+        {
+          "id": "physical:501961896b2ef9186e4d",
+          "name": "XL6009",
+          "variant": "xl6009_8044d35aa5770759ef09c66c0795aa37_5",
+          "kind": "bare-ic",
+          "artwork": "source-backed-physical-artwork",
+          "terminals": 6
+        }
+      ],
+      "thumbnail": {
+        "name": "XL6009 Flying Fish boost module",
+        "src": "/assets/components/xl6009-ane.svg",
+        "loaded": true
+      },
+      "placement": {
+        "id": "reference:xl6009-flying-fish",
+        "name": "XL6009 Flying Fish boost module",
+        "kind": "complete-module",
+        "asset": "/assets/components/xl6009-ane.svg",
+        "expectedTerminals": 4,
+        "renderedTerminals": 4,
+        "coordinatesMatch": true,
+        "imagePresent": true,
+        "artworkLoaded": true,
+        "fallback": false
+      },
+      "errors": [],
+      "failed": []
+    },
+    {
+      "query": "SSD1306",
+      "matches": [
+        {
+          "id": "physical:90259e20abc91099a4d2",
+          "name": "SSD1306 · Wokwi illustration",
+          "variant": "wokwi-ssd1306@34a216f66ec3b862c57e52d2232a9e39b108a4c7",
+          "kind": "complete-module",
+          "artwork": "source-backed-illustration",
+          "terminals": 8
+        },
+        {
+          "id": "physical:OLED_SSD1306_I2C_GND:ve4f538cac2c8a8d6",
+          "name": "OLED 0.91\" 128x32 I2C SSD1306 (GND/VCC)",
+          "variant": "OLED_SSD1306_I2C_GND_VCC_128x32_878c92faf2a60e3a2a4624369ad26902_8",
+          "kind": "complete-module",
+          "artwork": "source-review-required",
+          "terminals": 4
+        },
+        {
+          "id": "physical:OLED_SSD1306_I2C_128",
+          "name": "OLED 0.96\" 128x64 I2C SSD1306",
+          "variant": "OLED_SSD1306_I2C_128x64_dade152380b6d1002d673a280599cee6_1",
+          "kind": "complete-module",
+          "artwork": "source-review-required",
+          "terminals": 4
+        },
+        {
+          "id": "physical:OLED_SSD1306_I2C_GND:va59427122c5badb6",
+          "name": "OLED 0.96\" 128x64 I2C SSD1306 (GND/VCC)",
+          "variant": "OLED_SSD1306_I2C_GND_VCC_128x64_878c92faf2a60e3a2a4624369ad26902_3",
+          "kind": "complete-module",
+          "artwork": "source-review-required",
+          "terminals": 4
+        }
+      ],
+      "thumbnail": {
+        "name": "SSD1306 · Wokwi illustration",
+        "src": "/assets/parts/90259e20abc91099a4d2c505ea6a623afcea5cca2d9b836935abbbc2da04f802.svg",
+        "loaded": true
+      },
+      "placement": {
+        "id": "physical:90259e20abc91099a4d2",
+        "name": "SSD1306 · Wokwi illustration",
+        "kind": "complete-module",
+        "asset": "/assets/parts/90259e20abc91099a4d2c505ea6a623afcea5cca2d9b836935abbbc2da04f802.svg",
+        "expectedTerminals": 8,
+        "renderedTerminals": 8,
+        "coordinatesMatch": true,
+        "imagePresent": true,
+        "artworkLoaded": true,
+        "fallback": false
+      },
+      "errors": [],
+      "failed": []
+    },
+    {
+      "query": "OLED",
+      "matches": [
+        {
+          "id": "physical:adafruit_60542663bce:v7ea843a8994bbad4",
+          "name": "OLED Monochrome 128x32 I2C",
+          "variant": "adafruit_60542663bce230ec7006806d5c50bc86_1",
+          "kind": "complete-module",
+          "artwork": "source-backed-physical-artwork",
+          "terminals": 6
+        },
+        {
+          "id": "physical:adafruit_60542663bce:v4b12b4262219f876",
+          "name": "OLED Monochrome 128x32 I2C",
+          "variant": "adafruit_60542663bce230ec7006806d5c50bc86_1_DA",
+          "kind": "complete-module",
+          "artwork": "source-backed-physical-artwork",
+          "terminals": 6
+        },
+        {
+          "id": "physical:adafruit_092dc166442",
+          "name": "OLED Monochrome 128x32 SPI",
+          "variant": "adafruit_092dc166442a918523135c3fec5e6ca4_1",
+          "kind": "complete-module",
+          "artwork": "source-backed-physical-artwork",
+          "terminals": 8
+        },
+        {
+          "id": "physical:46637c40601bc0443b93",
+          "name": "1.27\" 128x96 16-bit OLED Breakout",
+          "variant": "46637c40601bc0443b93e633500cbb9f",
+          "kind": "complete-module",
+          "artwork": "source-backed-physical-artwork",
+          "terminals": 11
+        },
+        {
+          "id": "physical:fbd893a6581052dc8dea",
+          "name": "128x32 I2C Monochrome OLED Display",
+          "variant": "fbd893a6581052dc8dea9f8c239c66e7",
+          "kind": "complete-module",
+          "artwork": "source-backed-physical-artwork",
+          "terminals": 6
+        },
+        {
+          "id": "physical:1c4ee17835ebddb33e06",
+          "name": "128x32 SPI Monochrome OLEDDisplay",
+          "variant": "1c4ee17835ebddb33e062982eb0725dc",
+          "kind": "complete-module",
+          "artwork": "source-backed-physical-artwork",
+          "terminals": 8
+        },
+        {
+          "id": "physical:d6949ad0a7ece438c0fb",
+          "name": "128x64 Monochrom OLED Display with SPI Control",
+          "variant": "d6949ad0a7ece438c0fb2310270725ed",
+          "kind": "complete-module",
+          "artwork": "source-backed-physical-artwork",
+          "terminals": 8
+        },
+        {
+          "id": "physical:adafruit_0a6db1a16ff",
+          "name": "Adafruit 128x64 OLED FeatherWing",
+          "variant": "adafruit_0a6db1a16ff99924e59323cfe135bf55_1",
+          "kind": "complete-module",
+          "artwork": "source-backed-physical-artwork",
+          "terminals": 32
+        },
+        {
+          "id": "physical:adafruit_53a89799aff",
+          "name": "Adafruit Grayscale 1.5\" 128x128 OLED Graphic Display - STEMMA QT / Qwiic",
+          "variant": "adafruit_53a89799affd1e18ea14201d43e73a5a_1",
+          "kind": "complete-module",
+          "artwork": "source-backed-physical-artwork",
+          "terminals": 16
+        },
+        {
+          "id": "physical:adafruit_5f21d161bc3",
+          "name": "Adafruit OLED FeatherWing",
+          "variant": "adafruit_5f21d161bc36abcf5fe88313bb68f12b_7",
+          "kind": "complete-module",
+          "artwork": "source-backed-physical-artwork",
+          "terminals": 56
+        },
+        {
+          "id": "physical:adafruit_752039637d8",
+          "name": "Adafruit OLED Monochrome 0.91in I2C with STEMMA QT",
+          "variant": "adafruit_752039637d88ee8189a02193d4ebc20d_1",
+          "kind": "complete-module",
+          "artwork": "source-backed-physical-artwork",
+          "terminals": 10
+        },
+        {
+          "id": "physical:14532_sfe_Qwiic_OLED",
+          "name": "Qwiic_OLED_Breakout",
+          "variant": "14532_sfe_Qwiic_OLED_Breakout_3f4ceb24ccefbe1e658c7a5081ba0502_1",
+          "kind": "complete-module",
+          "artwork": "source-backed-physical-artwork",
+          "terminals": 4
+        },
+        {
+          "id": "physical:SparkFun_Micro-OLED_",
+          "name": "SparkFun Micro OLED Breakout",
+          "variant": "SparkFun_Micro-OLED_Breakout",
+          "kind": "complete-module",
+          "artwork": "source-backed-physical-artwork",
+          "terminals": 16
+        },
+        {
+          "id": "physical:14532_sfe_qwiic_micr",
+          "name": "SparkFun Micro OLED Breakout (Qwiic)",
+          "variant": "14532_sfe_qwiic_micro_oled_breakout_1a_8efbdbfe72cf4a3e60125089fa0186e5_1",
+          "kind": "complete-module",
+          "artwork": "source-backed-physical-artwork",
+          "terminals": 4
+        },
+        {
+          "id": "physical:22495_sfe_qwiic_micr",
+          "name": "SparkFun Qwiic Micro OLED Breakout (Top View)",
+          "variant": "22495_sfe_qwiic_micro_oled_breakout_top_view_726fec5192555eeb5a37012ef0420357_7",
+          "kind": "complete-module",
+          "artwork": "source-backed-physical-artwork",
+          "terminals": 4
+        },
+        {
+          "id": "physical:798fb6e51731be274499",
+          "name": "WeMos D1 Mini OLED Shield",
+          "variant": "WeMos_D1_Mini_OLED_Shield_no_headers",
+          "kind": "complete-module",
+          "artwork": "source-backed-physical-artwork",
+          "terminals": 16
+        },
+        {
+          "id": "physical:OLED_SSD1306_I2C_GND:ve4f538cac2c8a8d6",
+          "name": "OLED 0.91\" 128x32 I2C SSD1306 (GND/VCC)",
+          "variant": "OLED_SSD1306_I2C_GND_VCC_128x32_878c92faf2a60e3a2a4624369ad26902_8",
+          "kind": "complete-module",
+          "artwork": "source-review-required",
+          "terminals": 4
+        },
+        {
+          "id": "physical:OLED_SSD1306_I2C_128",
+          "name": "OLED 0.96\" 128x64 I2C SSD1306",
+          "variant": "OLED_SSD1306_I2C_128x64_dade152380b6d1002d673a280599cee6_1",
+          "kind": "complete-module",
+          "artwork": "source-review-required",
+          "terminals": 4
+        },
+        {
+          "id": "physical:OLED_SSD1306_I2C_GND:va59427122c5badb6",
+          "name": "OLED 0.96\" 128x64 I2C SSD1306 (GND/VCC)",
+          "variant": "OLED_SSD1306_I2C_GND_VCC_128x64_878c92faf2a60e3a2a4624369ad26902_3",
+          "kind": "complete-module",
+          "artwork": "source-review-required",
+          "terminals": 4
+        },
+        {
+          "id": "physical:OLED_130_SSH1106_I2C",
+          "name": "OLED 1.3\" 128x64 I2C SSH1106 (GND/VCC)",
+          "variant": "OLED_130_SSH1106_I2C_GND_VCC_128x64_0eb4932d551feb09dc3fae834493e81d_5",
+          "kind": "complete-module",
+          "artwork": "source-review-required",
+          "terminals": 4
+        }
+      ],
+      "thumbnail": {
+        "name": "OLED Monochrome 128x32 I2C",
+        "src": "/assets/parts/0b8eda9e314d8a6c8155718ff220de5cc13ece4319e8637dfe2f20ca1ce76c0e.svg",
+        "loaded": true
+      },
+      "placement": {
+        "id": "physical:adafruit_60542663bce:v7ea843a8994bbad4",
+        "name": "OLED Monochrome 128x32 I2C",
+        "kind": "complete-module",
+        "asset": "/assets/parts/0b8eda9e314d8a6c8155718ff220de5cc13ece4319e8637dfe2f20ca1ce76c0e.svg",
+        "expectedTerminals": 6,
+        "renderedTerminals": 6,
+        "coordinatesMatch": true,
+        "imagePresent": true,
+        "artworkLoaded": true,
+        "fallback": false
+      },
+      "errors": [],
+      "failed": []
+    },
+    {
+      "query": "LED matrix",
+      "matches": [
+        {
+          "id": "physical:73187e572e0b6021f47a",
+          "name": "LED Matrix - Serial Interface - Red/Green/Blue",
+          "variant": "RGB_matrix_v25",
+          "kind": "complete-module",
+          "artwork": "source-backed-physical-artwork",
+          "terminals": 12
+        },
+        {
+          "id": "physical:adafruit_ad0bd3821a1:v20d91d7803fcfff0",
+          "name": "1.2 Inch 8x8 LED Matrix Backpack",
+          "variant": "adafruit_ad0bd3821a1c69080327ac892f9a1e35_3",
+          "kind": "complete-module",
+          "artwork": "source-backed-physical-artwork",
+          "terminals": 4
+        },
+        {
+          "id": "physical:adafruit_94fae75b7bb:v4d840e0bb1df9bef",
+          "name": "1.2 Inch 8x8 LED Matrix Backpack",
+          "variant": "adafruit_94fae75b7bbf8b106a254488cb2e45f6_2",
+          "kind": "complete-module",
+          "artwork": "source-backed-physical-artwork",
+          "terminals": 4
+        },
+        {
+          "id": "physical:adafruit_cb51d58d589:v6f815ce469596f80",
+          "name": "1.2 Inch 8x8 LED Matrix Backpack",
+          "variant": "adafruit_cb51d58d589f2382f9965e2f659a7951_3",
+          "kind": "complete-module",
+          "artwork": "source-backed-physical-artwork",
+          "terminals": 4
+        },
+        {
+          "id": "physical:adafruit_4126ff1bf9e",
+          "name": "1.2 Inch 8x8 LED Matrix Backpack",
+          "variant": "adafruit_4126ff1bf9ec5b5891ca743383bed56e_5",
+          "kind": "complete-module",
+          "artwork": "source-backed-physical-artwork",
+          "terminals": 4
+        },
+        {
+          "id": "physical:adafruit_8a92c281f47:vf9a89baf47234041",
+          "name": "1.2 Inch 8x8 LED Matrix Backpack",
+          "variant": "adafruit_8a92c281f47d73ac8b1ca5c3207a2bd0_3",
+          "kind": "complete-module",
+          "artwork": "source-backed-physical-artwork",
+          "terminals": 4
+        },
+        {
+          "id": "physical:adafruit_9ad7aedd1d7:v926f8a4b116b6301",
+          "name": "1.2 Inch 8x8 LED Matrix Backpack",
+          "variant": "adafruit_9ad7aedd1d7c75c40d8e8d61117ae86e_3",
+          "kind": "complete-module",
+          "artwork": "source-backed-physical-artwork",
+          "terminals": 4
+        },
+        {
+          "id": "physical:adafruit_8a92c281f47:vee47e512e9bbac6e",
+          "name": "1.2 Inch 8x8 LED Matrix Backpack",
+          "variant": "adafruit_8a92c281f47d73ac8b1ca5c3207a2bd0_3_7C",
+          "kind": "complete-module",
+          "artwork": "source-backed-physical-artwork",
+          "terminals": 4
+        },
+        {
+          "id": "physical:adafruit_94fae75b7bb:v14b167b412b8616c",
+          "name": "1.2 Inch 8x8 LED Matrix Backpack",
+          "variant": "adafruit_94fae75b7bbf8b106a254488cb2e45f6_2_6B",
+          "kind": "complete-module",
+          "artwork": "source-backed-physical-artwork",
+          "terminals": 4
+        },
+        {
+          "id": "physical:adafruit_9ad7aedd1d7:v1cb52107b822019f",
+          "name": "1.2 Inch 8x8 LED Matrix Backpack",
+          "variant": "adafruit_9ad7aedd1d7c75c40d8e8d61117ae86e_3_6C",
+          "kind": "complete-module",
+          "artwork": "source-backed-physical-artwork",
+          "terminals": 4
+        },
+        {
+          "id": "physical:adafruit_ad0bd3821a1:v7dd91b3cc90abbd6",
+          "name": "1.2 Inch 8x8 LED Matrix Backpack",
+          "variant": "adafruit_ad0bd3821a1c69080327ac892f9a1e35_3_7B",
+          "kind": "complete-module",
+          "artwork": "source-backed-physical-artwork",
+          "terminals": 4
+        },
+        {
+          "id": "physical:adafruit_e1078e5a38e:v7a9bfced3faf727f",
+          "name": "16x8 LED Matrix Backpack",
+          "variant": "adafruit_e1078e5a38e4f6e4da9adaa980bf189b_3",
+          "kind": "complete-module",
+          "artwork": "source-backed-physical-artwork",
+          "terminals": 4
+        },
+        {
+          "id": "physical:adafruit_5ee35b060de:v277f74a93a2b4735",
+          "name": "16x8 LED Matrix Backpack",
+          "variant": "adafruit_5ee35b060de3ea5b68d0a9a80ccde3bb_5",
+          "kind": "complete-module",
+          "artwork": "source-backed-physical-artwork",
+          "terminals": 4
+        },
+        {
+          "id": "physical:adafruit_8842142a0bb:vbe41937b8432cb83",
+          "name": "16x8 LED Matrix Backpack",
+          "variant": "adafruit_8842142a0bb2f4614ba4c8a54500b228_4",
+          "kind": "complete-module",
+          "artwork": "source-backed-physical-artwork",
+          "terminals": 4
+        },
+        {
+          "id": "physical:adafruit_fe5949d30e7:v3ca20001f6ab0951",
+          "name": "16x8 LED Matrix Backpack",
+          "variant": "adafruit_fe5949d30e7ed962a1afebdbd70e3cbd_3",
+          "kind": "complete-module",
+          "artwork": "source-backed-physical-artwork",
+          "terminals": 4
+        },
+        {
+          "id": "physical:adafruit_b4c060a3cb5:v8b79ecb87c7ff2de",
+          "name": "16x8 LED Matrix Backpack",
+          "variant": "adafruit_b4c060a3cb5092d85ad825ebe1cc2471_3",
+          "kind": "complete-module",
+          "artwork": "source-backed-physical-artwork",
+          "terminals": 4
+        },
+        {
+          "id": "physical:adafruit_dc2e1d9ac57:vf738fd7527652f41",
+          "name": "16x8 LED Matrix Backpack",
+          "variant": "adafruit_dc2e1d9ac57880af3c438490fac5df4c_3",
+          "kind": "complete-module",
+          "artwork": "source-backed-physical-artwork",
+          "terminals": 4
+        },
+        {
+          "id": "physical:adafruit_5ee35b060de:vd386e0f797273537",
+          "name": "16x8 LED Matrix Backpack",
+          "variant": "adafruit_5ee35b060de3ea5b68d0a9a80ccde3bb_5_A4",
+          "kind": "complete-module",
+          "artwork": "source-backed-physical-artwork",
+          "terminals": 4
+        },
+        {
+          "id": "physical:adafruit_8842142a0bb:vb316b434020633e2",
+          "name": "16x8 LED Matrix Backpack",
+          "variant": "adafruit_8842142a0bb2f4614ba4c8a54500b228_4_CA",
+          "kind": "complete-module",
+          "artwork": "source-backed-physical-artwork",
+          "terminals": 4
+        },
+        {
+          "id": "physical:adafruit_b4c060a3cb5:v22819d2041482a6e",
+          "name": "16x8 LED Matrix Backpack",
+          "variant": "adafruit_b4c060a3cb5092d85ad825ebe1cc2471_3_F9",
+          "kind": "complete-module",
+          "artwork": "source-backed-physical-artwork",
+          "terminals": 4
+        }
+      ],
+      "thumbnail": {
+        "name": "LED Matrix - Serial Interface - Red/Green/Blue",
+        "src": "/assets/parts/61bddf34af941d101eac3f08ba31f6c9b2c23b0f842ad6b92bdce249a6481a98.svg",
+        "loaded": true
+      },
+      "placement": {
+        "id": "physical:73187e572e0b6021f47a",
+        "name": "LED Matrix - Serial Interface - Red/Green/Blue",
+        "kind": "complete-module",
+        "asset": "/assets/parts/61bddf34af941d101eac3f08ba31f6c9b2c23b0f842ad6b92bdce249a6481a98.svg",
+        "expectedTerminals": 12,
+        "renderedTerminals": 12,
+        "coordinatesMatch": true,
+        "imagePresent": true,
+        "artworkLoaded": true,
+        "fallback": false
+      },
+      "errors": [],
+      "failed": []
+    },
+    {
+      "query": "MAX7219",
+      "matches": [
+        {
+          "id": "physical:Display LED de 8 díg",
+          "name": "Display LED de 8 dígitos basado en MAX7219",
+          "variant": "Display LED de 8 dígitos y 7 segmentos basado en MAX7219_191d6d4d757d6daf362256021463620f_4",
+          "kind": "complete-module",
+          "artwork": "source-backed-physical-artwork",
+          "terminals": 10
+        },
+        {
+          "id": "physical:SparkFun-DigitalIC-M:v5dafcd769149eafc",
+          "name": "MAX7219",
+          "variant": "SparkFun-DigitalIC-MAX7219-DIP",
+          "kind": "discrete-component",
+          "artwork": "source-review-required",
+          "terminals": 24
+        },
+        {
+          "id": "physical:Matriz LED de 8x8 ba",
+          "name": "Matrix LED de 8x8 basada en MAX7219",
+          "variant": "Matriz LED de 8x8 basado en MAX7219_dd3846d0dfd64d4ff1256f869cec1d66_3",
+          "kind": "discrete-component",
+          "artwork": "source-backed-physical-artwork",
+          "terminals": 10
+        }
+      ],
+      "thumbnail": {
+        "name": "Display LED de 8 dígitos basado en MAX7219",
+        "src": "/assets/parts/715278b03a892baabad1df4bffbd75998178848d7cfc1ce412fa5d841daf7783.svg",
+        "loaded": true
+      },
+      "placement": {
+        "id": "physical:Display LED de 8 díg",
+        "name": "Display LED de 8 dígitos basado en MAX7219",
+        "kind": "complete-module",
+        "asset": "/assets/parts/715278b03a892baabad1df4bffbd75998178848d7cfc1ce412fa5d841daf7783.svg",
+        "expectedTerminals": 10,
+        "renderedTerminals": 10,
+        "coordinatesMatch": true,
+        "imagePresent": true,
+        "artworkLoaded": true,
+        "fallback": false
+      },
+      "errors": [],
+      "failed": []
+    },
+    {
+      "query": "ESP32-S3",
+      "matches": [
+        {
+          "id": "physical:adafruit_b2adbcfe96d",
+          "name": "Adafruit ESP32-S3 Reverse TFT Feather",
+          "variant": "adafruit_b2adbcfe96d0f97ca6979475a8838735_1",
+          "kind": "complete-module",
+          "artwork": "source-backed-physical-artwork",
+          "terminals": 34
+        },
+        {
+          "id": "physical:adafruit_d99da72bd9a",
+          "name": "Adafruit ESP32-S3 TFT Feather",
+          "variant": "adafruit_d99da72bd9a49d4542222bd10090cd65_1",
+          "kind": "complete-module",
+          "artwork": "source-backed-physical-artwork",
+          "terminals": 34
+        },
+        {
+          "id": "physical:3bdf9c16736e8741e36a",
+          "name": "ESP32-S3-MINI",
+          "variant": "sparkfun-kicad:ESP32-S3-MINI:SparkFun-RF:ESP32-MINI",
+          "kind": "bare-ic",
+          "artwork": "generated-package",
+          "terminals": 73
+        },
+        {
+          "id": "physical:e05830e02fdff4b0303c",
+          "name": "ESP32-S3-WROOM-1U-N16R8",
+          "variant": "sparkfun-kicad:ESP32-S3-WROOM-1U-N16R8:SparkFun-RF:ESP32-S3-WROOM-1U",
+          "kind": "bare-ic",
+          "artwork": "generated-package",
+          "terminals": 49
+        },
+        {
+          "id": "physical:e53900eec100ebf38aa3",
+          "name": "ESP32-S3-WROOM-N16R8",
+          "variant": "sparkfun-kicad:ESP32-S3-WROOM-N16R8:SparkFun-RF:ESP32-S3-WROOM-1",
+          "kind": "bare-ic",
+          "artwork": "generated-package",
+          "terminals": 49
+        },
+        {
+          "id": "physical:8695a239112e8aea88a6",
+          "name": "ESP32-S3-WROOM-N16R8_Narrow",
+          "variant": "sparkfun-kicad:ESP32-S3-WROOM-N16R8_Narrow:SparkFun-RF:ESP32-S3-WROOM-1_Narrow",
+          "kind": "bare-ic",
+          "artwork": "generated-package",
+          "terminals": 49
+        },
+        {
+          "id": "physical:Adafruit-_c332bb9726",
+          "name": "Adafruit QT Py ESP32-S3",
+          "variant": "Adafruit-_c332bb9726d421f89048f073be33a93a_3",
+          "kind": "controller",
+          "artwork": "source-backed-physical-artwork",
+          "terminals": 18
+        },
+        {
+          "id": "physical:prefix0000D_4af5d6ad",
+          "name": "Seeed Studio XIAO ESP32S3 Plus",
+          "variant": "prefix0000D_4af5d6ad1dc08d83d3961393a595383e_11",
+          "kind": "controller",
+          "artwork": "source-backed-physical-artwork",
+          "terminals": 23
+        },
+        {
+          "id": "physical:prefix147852_6251fd1",
+          "name": "XIAO ESP32S3",
+          "variant": "prefix147852_6251fd1ad57b81ff23bca9ef2923ed6d_3",
+          "kind": "controller",
+          "artwork": "source-backed-physical-artwork",
+          "terminals": 14
+        }
+      ],
+      "thumbnail": {
+        "name": "Adafruit ESP32-S3 Reverse TFT Feather",
+        "src": "/assets/parts/91c12b0ba7cdbe565e321a959aa1b3f7d8a221b29886a41ef32850dab509ed98.svg",
+        "loaded": true
+      },
+      "placement": {
+        "id": "physical:adafruit_b2adbcfe96d",
+        "name": "Adafruit ESP32-S3 Reverse TFT Feather",
+        "kind": "complete-module",
+        "asset": "/assets/parts/91c12b0ba7cdbe565e321a959aa1b3f7d8a221b29886a41ef32850dab509ed98.svg",
+        "expectedTerminals": 34,
+        "renderedTerminals": 34,
+        "coordinatesMatch": true,
+        "imagePresent": true,
+        "artworkLoaded": true,
+        "fallback": false
+      },
+      "errors": [],
+      "failed": []
+    },
+    {
+      "query": "ESP32-P4",
+      "matches": [
+        {
+          "id": "physical:ceef0de3eccadf8110e4",
+          "name": "ESP32-P4",
+          "variant": "sparkfun-kicad:ESP32-P4:SparkFun-Semiconductor-Standard:QFN-104-1EP_10x10mm_P0.35mm_EP7.5x7.5mm",
+          "kind": "bare-ic",
+          "artwork": "generated-package",
+          "terminals": 105
+        }
+      ],
+      "thumbnail": {
+        "name": "ESP32-P4",
+        "src": "/assets/parts/6b353c06217e1da778947d60a0efc6049ef4802d17770222c33e53424bcb26cc.svg",
+        "loaded": true
+      },
+      "placement": {
+        "id": "physical:ceef0de3eccadf8110e4",
+        "name": "ESP32-P4",
+        "kind": "bare-ic",
+        "asset": "/assets/parts/6b353c06217e1da778947d60a0efc6049ef4802d17770222c33e53424bcb26cc.svg",
+        "expectedTerminals": 105,
+        "renderedTerminals": 105,
+        "coordinatesMatch": true,
+        "imagePresent": true,
+        "artworkLoaded": true,
+        "fallback": false
+      },
+      "errors": [],
+      "failed": []
+    },
+    {
+      "query": "ESP32-C3",
+      "matches": [
+        {
+          "id": "physical:adafruit_0135fcf8eae",
+          "name": "Adafruit QT Py ESP32-C3 rev A",
+          "variant": "adafruit_0135fcf8eae6e81677be3d004b069d50_1",
+          "kind": "controller",
+          "artwork": "source-backed-physical-artwork",
+          "terminals": 20
+        }
+      ],
+      "thumbnail": {
+        "name": "Adafruit QT Py ESP32-C3 rev A",
+        "src": "/assets/parts/fecc8c18de1c26486925d5e82617c68bb6b9a7be712cefb0665f6c29e93c7750.svg",
+        "loaded": true
+      },
+      "placement": {
+        "id": "physical:adafruit_0135fcf8eae",
+        "name": "Adafruit QT Py ESP32-C3 rev A",
+        "kind": "controller",
+        "asset": "/assets/parts/fecc8c18de1c26486925d5e82617c68bb6b9a7be712cefb0665f6c29e93c7750.svg",
+        "expectedTerminals": 20,
+        "renderedTerminals": 20,
+        "coordinatesMatch": true,
+        "imagePresent": true,
+        "artworkLoaded": true,
+        "fallback": false
+      },
+      "errors": [],
+      "failed": []
+    },
+    {
+      "query": "HC-SR04",
+      "matches": [
+        {
+          "id": "physical:d8f1f3a1ef3d990af2c8",
+          "name": "HC-SR04 Ultrasonic Distance Sensor",
+          "variant": "hc-sr0489a24442a28f4051a3a8757dd4825d87",
+          "kind": "complete-module",
+          "artwork": "source-backed-physical-artwork",
+          "terminals": 4
+        },
+        {
+          "id": "physical:13959_HC-SR04_TopVie",
+          "name": "HC-SR04",
+          "variant": "13959_HC-SR04_TopView_9267501b49355ea243ab03c892e650bf_3",
+          "kind": "complete-module",
+          "artwork": "source-backed-physical-artwork",
+          "terminals": 4
+        },
+        {
+          "id": "physical:bfd6977eab37d007b523",
+          "name": "HC-SR04 · Wokwi illustration",
+          "variant": "wokwi-hc-sr04@34a216f66ec3b862c57e52d2232a9e39b108a4c7",
+          "kind": "complete-module",
+          "artwork": "source-backed-illustration",
+          "terminals": 4
+        },
+        {
+          "id": "physical:HC-SR04 ultrasonic d",
+          "name": "HC-SR04",
+          "variant": "HC-SR04 ultrasonic distance sensor_833917b6a1ab6dc57ad08a1d6458c0c5_3",
+          "kind": "discrete-component",
+          "artwork": "source-backed-physical-artwork",
+          "terminals": 4
+        }
+      ],
+      "thumbnail": {
+        "name": "HC-SR04 Ultrasonic Distance Sensor",
+        "src": "/assets/parts/8ee8c20122c9008fc6a54f4d1d5e2a9c993347f6cb7b0c9cf8519e772a5ce719.svg",
+        "loaded": true
+      },
+      "placement": {
+        "id": "physical:d8f1f3a1ef3d990af2c8",
+        "name": "HC-SR04 Ultrasonic Distance Sensor",
+        "kind": "complete-module",
+        "asset": "/assets/parts/8ee8c20122c9008fc6a54f4d1d5e2a9c993347f6cb7b0c9cf8519e772a5ce719.svg",
+        "expectedTerminals": 4,
+        "renderedTerminals": 4,
+        "coordinatesMatch": true,
+        "imagePresent": true,
+        "artworkLoaded": true,
+        "fallback": false
+      },
+      "errors": [],
+      "failed": []
+    },
+    {
+      "query": "resistor",
+      "matches": [
+        {
+          "id": "physical:5BandResistorModuleI",
+          "name": "Resistor",
+          "variant": "5BandResistorModuleID",
+          "kind": "discrete-component",
+          "artwork": "source-backed-physical-artwork",
+          "terminals": 2
+        },
+        {
+          "id": "physical:SparkFun-Passives-RE:v1ee92cf9560109ad",
+          "name": "Resistor",
+          "variant": "SparkFun-Passives-RESISTOR-2010-ResistorModuleID",
+          "kind": "discrete-component",
+          "artwork": "ambiguous-source-artwork",
+          "terminals": 2
+        },
+        {
+          "id": "physical:SparkFun-Passives-RE:v5e4235d297a3a132",
+          "name": "Resistor",
+          "variant": "SparkFun-Passives-RESISTOR-2512-ResistorModuleID",
+          "kind": "discrete-component",
+          "artwork": "ambiguous-source-artwork",
+          "terminals": 2
+        },
+        {
+          "id": "physical:857050e985cfa890908e",
+          "name": "RESISTOR · Wokwi illustration",
+          "variant": "wokwi-resistor@34a216f66ec3b862c57e52d2232a9e39b108a4c7",
+          "kind": "discrete-component",
+          "artwork": "source-backed-illustration",
+          "terminals": 2
+        },
+        {
+          "id": "physical:10264_flexSensor_ea7",
+          "name": "2.2 inch Basic Flex Resistor",
+          "variant": "10264_flexSensor_ea7ce46660526fc8d7157f2ef211f63e_4",
+          "kind": "discrete-component",
+          "artwork": "source-backed-physical-artwork",
+          "terminals": 2
+        },
+        {
+          "id": "physical:SparkFun-Passives-RE:v1f0dbbba7e5a678a",
+          "name": "Array Chip Resistor",
+          "variant": "SparkFun-Passives-RESISTOR-ARRAY-0603-ARV",
+          "kind": "discrete-component",
+          "artwork": "source-backed-physical-artwork",
+          "terminals": 8
+        },
+        {
+          "id": "physical:9ef368ca4f907c222008",
+          "name": "Basic Flex Resistor",
+          "variant": "force_sensor_resistor_025in_6in_5_FsrModuleID",
+          "kind": "discrete-component",
+          "artwork": "source-backed-physical-artwork",
+          "terminals": 2
+        },
+        {
+          "id": "physical:78156115052f5ddd79bc",
+          "name": "Basic Force Sensing Resistor (FSR)",
+          "variant": "force_sensor_resistor_circular_05in_5_FsrModuleID",
+          "kind": "discrete-component",
+          "artwork": "source-backed-physical-artwork",
+          "terminals": 2
+        },
+        {
+          "id": "physical:bda6bd75ae6f19212d62",
+          "name": "PHOTORESISTOR-SENSOR · Wokwi illustration",
+          "variant": "wokwi-photoresistor-sensor@34a216f66ec3b862c57e52d2232a9e39b108a4c7",
+          "kind": "complete-module",
+          "artwork": "source-backed-illustration",
+          "terminals": 4
+        },
+        {
+          "id": "physical:fda3a06d011cd722f05b",
+          "name": "0_0402",
+          "variant": "sparkfun-kicad:0_0402:SparkFun-Resistor:R_0402_1005Metric",
+          "kind": "discrete-component",
+          "artwork": "generated-package",
+          "terminals": 2
+        },
+        {
+          "id": "physical:e1d9aaa085f214016536",
+          "name": "0_0603",
+          "variant": "sparkfun-kicad:0_0603:SparkFun-Resistor:R_0603_1608Metric",
+          "kind": "discrete-component",
+          "artwork": "generated-package",
+          "terminals": 2
+        },
+        {
+          "id": "physical:eb27352dc2e9331e4654",
+          "name": "0.47_0603",
+          "variant": "sparkfun-kicad:0.47_0603:SparkFun-Resistor:R_0603_1608Metric",
+          "kind": "discrete-component",
+          "artwork": "generated-package",
+          "terminals": 2
+        },
+        {
+          "id": "physical:0c6206f1c4cc1d3f4438",
+          "name": "1.24k_0603",
+          "variant": "sparkfun-kicad:1.24k_0603:SparkFun-Resistor:R_0603_1608Metric",
+          "kind": "discrete-component",
+          "artwork": "generated-package",
+          "terminals": 2
+        },
+        {
+          "id": "physical:2d82ff890aeca2accba7",
+          "name": "1.5k_0603",
+          "variant": "sparkfun-kicad:1.5k_0603:SparkFun-Resistor:R_0603_1608Metric",
+          "kind": "discrete-component",
+          "artwork": "generated-package",
+          "terminals": 2
+        },
+        {
+          "id": "physical:5a7baaf2e20ecadaf13d",
+          "name": "10_0402",
+          "variant": "sparkfun-kicad:10_0402:SparkFun-Resistor:R_0402_1005Metric",
+          "kind": "discrete-component",
+          "artwork": "generated-package",
+          "terminals": 2
+        },
+        {
+          "id": "physical:5589f9283f5ec3550d08",
+          "name": "10_0603",
+          "variant": "sparkfun-kicad:10_0603:SparkFun-Resistor:R_0603_1608Metric",
+          "kind": "discrete-component",
+          "artwork": "generated-package",
+          "terminals": 2
+        },
+        {
+          "id": "physical:743057fd6d8de11792e8",
+          "name": "10_1206",
+          "variant": "sparkfun-kicad:10_1206:SparkFun-Resistor:R_1206_3216Metric",
+          "kind": "discrete-component",
+          "artwork": "generated-package",
+          "terminals": 2
+        },
+        {
+          "id": "physical:edf3c92fa8d12394031b",
+          "name": "100_0402",
+          "variant": "sparkfun-kicad:100_0402:SparkFun-Resistor:R_0402_1005Metric",
+          "kind": "discrete-component",
+          "artwork": "generated-package",
+          "terminals": 2
+        },
+        {
+          "id": "physical:bc9bc8dae7e9cff516ac",
+          "name": "100_0603",
+          "variant": "sparkfun-kicad:100_0603:SparkFun-Resistor:R_0603_1608Metric",
+          "kind": "discrete-component",
+          "artwork": "generated-package",
+          "terminals": 2
+        },
+        {
+          "id": "physical:a8aa3a46d6cb9bf9427f",
+          "name": "100k_0402",
+          "variant": "sparkfun-kicad:100k_0402:SparkFun-Resistor:R_0402_1005Metric",
+          "kind": "discrete-component",
+          "artwork": "generated-package",
+          "terminals": 2
+        }
+      ],
+      "thumbnail": {
+        "name": "Resistor",
+        "src": "/assets/parts/c0de22a796e311a3e793f736f0ab6b259332fb1c97b992238533f261c764bcc5.svg",
+        "loaded": true
+      },
+      "placement": {
+        "id": "physical:5BandResistorModuleI",
+        "name": "Resistor",
+        "kind": "discrete-component",
+        "asset": "/assets/parts/c0de22a796e311a3e793f736f0ab6b259332fb1c97b992238533f261c764bcc5.svg",
+        "expectedTerminals": 2,
+        "renderedTerminals": 2,
+        "coordinatesMatch": true,
+        "imagePresent": true,
+        "artworkLoaded": true,
+        "fallback": false
+      },
+      "errors": [],
+      "failed": []
+    }
+  ],
+  "missingArtworkFallbackVerified": true
+}

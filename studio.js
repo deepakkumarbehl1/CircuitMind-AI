@@ -23,7 +23,7 @@ const AppearanceManager=(()=>{
  const setVar=(k,v)=>document.documentElement.style.setProperty('--'+k,v)
  const luminance=hex=>{const m=String(hex).match(/^#([0-9a-f]{6})$/i);if(!m)return .5;const c=[0,2,4].map(i=>parseInt(m[1].slice(i,i+2),16)/255).map(v=>v<=.03928?v/12.92:((v+.055)/1.055)**2.4);return .2126*c[0]+.7152*c[1]+.0722*c[2]}
  const contrast=()=>{const ratio=(Math.max(luminance(state.colors.text),luminance(state.colors.app))+.05)/(Math.min(luminance(state.colors.text),luminance(state.colors.app))+.05);const n=document.getElementById('contrastNotice');if(n)n.textContent=ratio<4.5?'Readability warning: text contrast is below WCAG AA for normal text.':'Contrast check: readable text and controls.';document.body.dataset.contrast=ratio<4.5?'warning':'ok'}
- const apply=()=>{const p=themes[state.theme]||themes['Graphite Dark'];const palette={"Soft Ivory":'#2f8f86',"Midnight Black":'#77e6d2',"Nature Green":'#328f68'};const c=Object.assign({app:p[0],sidebar:p[1],canvas:p[2],accent:p[3],text:p[4],line:p[5],grid:p[5],wire:palette[state.theme]||p[3],terminal:p[3]},state.colors);state.colors=c;setVar('bg',c.app);setVar('surface',c.sidebar);setVar('surface-2',c.canvas);setVar('surface-3',c.line);setVar('line',c.line);setVar('line-strong',c.accent);setVar('text',c.text);setVar('accent',c.accent);setVar('canvas-bg',c.canvas);setVar('grid-color',c.grid);setVar('grid-opacity',state.opacity);setVar('grid-size',state.spacing+'px');setVar('grid-thickness',state.thickness+'px');setVar('wire-color',c.wire);setVar('terminal-color',c.terminal);document.body.dataset.canvasPattern=state.pattern;document.body.dataset.gridVisible=state.visible?'true':'false';document.body.dataset.theme=state.theme;contrast();save();const preview=document.getElementById('appearancePreview');if(preview)preview.style.background=c.accent}
+ const apply=()=>{const p=themes[state.theme]||themes['Graphite Dark'];const palette={"Soft Ivory":'#2f8f86',"Midnight Black":'#77e6d2',"Nature Green":'#328f68'};const baseColors={app:p[0],sidebar:p[1],canvas:p[2],accent:p[3],text:p[4],line:p[5],grid:p[5],wire:palette[state.theme]||p[3],terminal:p[3]};const c=Object.assign({},baseColors,state.colors);document.body.dataset.customPalette=String(Object.keys(baseColors).some(k=>c[k]!==baseColors[k]));for(const [k,v] of Object.entries(c))document.body.style.setProperty('--cm-user-'+k,v);state.colors=c;setVar('bg',c.app);setVar('surface',c.sidebar);setVar('surface-2',c.canvas);setVar('surface-3',c.line);setVar('line',c.line);setVar('line-strong',c.accent);setVar('text',c.text);setVar('accent',c.accent);setVar('canvas-bg',c.canvas);setVar('grid-color',c.grid);setVar('grid-opacity',state.opacity);setVar('grid-size',state.spacing+'px');setVar('grid-thickness',state.thickness+'px');setVar('wire-color',c.wire);setVar('terminal-color',c.terminal);document.body.dataset.canvasPattern=state.pattern;document.body.dataset.gridVisible=state.visible?'true':'false';document.body.dataset.theme=state.theme;contrast();save();const preview=document.getElementById('appearancePreview');if(preview)preview.style.background=c.accent}
  const rgbToHex=s=>{const m=s.match(/rgba?\(([^)]+)\)/i);if(!m)return null;const a=m[1].split(',').slice(0,3).map(Number);return '#'+a.map(v=>Math.max(0,Math.min(255,v)).toString(16).padStart(2,'0')).join('')}
  const hslToHex=s=>{const m=s.match(/hsla?\(([-\d.]+)[, ]+([-\d.]+)%[, ]+([-\d.]+)%/i);if(!m)return null;let h=(Number(m[1])%360+360)%360/360,ss=Number(m[2])/100,l=Number(m[3])/100,c=(1-Math.abs(2*l-1))*ss,x=c*(1-Math.abs(h*6%2-1)),q=h<1/6?[c,x,0]:h<2/6?[x,c,0]:h<3/6?[0,c,x]:h<4/6?[0,x,c]:h<5/6?[x,0,c]:[c,0,x],m0=l-c/2;return '#'+q.map(v=>Math.round((v+m0)*255).toString(16).padStart(2,'0')).join('')}
  const normalize=v=>/^#[0-9a-f]{6}$/i.test(v)?v:(rgbToHex(v)||hslToHex(v)||null)
@@ -107,7 +107,7 @@ function constructIdeShell(){
  selectedCard.id='studioSelectedCard'
  selectedCard.className='card studio-selection'
  selectedCard.hidden=true
- selectedCard.innerHTML='<header><h2 id="studioSelectedName"></h2><button type="button" id="studioInspectorClose" aria-label="Close component inspector">×</button></header><p id="studioSelectedPins"></p><details><summary>Pin names and mapping</summary><p>Point to a pin or focus its wire button to locate it on the canvas.</p><button type="button" id="studioFullPinMap">View full pin map</button><ul id="studioPinList"></ul></details><details id="studioSelectedEvidence" hidden><summary>Electrical intelligence</summary><div id="studioSelectedEvidenceBody"></div></details><div><button type="button" id="studioSelectedRemove">Delete component</button><button type="button" id="studioSelectedReview">Engineering Review</button></div>'
+ selectedCard.innerHTML='<header><h2 id="studioSelectedName"></h2><button type="button" id="studioInspectorClose" aria-label="Close component inspector">×</button></header><p id="studioSelectedPins"></p><details><summary>Pin names and mapping</summary><p>Point to a pin or focus its wire button to locate it on the canvas.</p><p id="studioInternalBusInfo" hidden></p><button type="button" id="studioFullPinMap">View full pin map</button><ul id="studioPinList"></ul></details><details id="studioSelectedEvidence" hidden><summary>Electrical intelligence</summary><div id="studioSelectedEvidenceBody"></div></details><div><button type="button" id="studioSelectedRemove">Delete component</button><button type="button" id="studioSelectedReview">Engineering Review</button></div>'
  inspector.prepend(selectedCard)
  selectedCard.querySelector('#studioInspectorClose').onclick=()=>{main.dataset.inspector='collapsed'}
  selectedCard.querySelector('#studioSelectedRemove').onclick=()=>document.getElementById('remove').click()
@@ -174,6 +174,24 @@ function constructIdeShell(){
  if(overview&&!document.getElementById('homeDashboard')){
   const home=document.createElement('section');home.id='homeDashboard';home.className='home-dashboard'
   home.innerHTML='<div class="home-kicker">WORKSPACE <span>/</span> SIGMA</div><div class="home-heading"><div><h1>What will you build?</h1><p>Start with an empty canvas or pick up a recent project.</p></div><button id="homeNewProject" class="primary" type="button">＋ New project</button></div><section class="home-recent"><div class="home-recent-copy"><small>RECENT PROJECT</small><h2 id="homeProjectName">Untitled project</h2><p><span>Circuit Studio</span><b>/</b><span id="homeProjectCount">0 components</span></p><button id="homeOpenProject" class="home-open" type="button">Open project</button></div><div class="home-preview" id="homePreview" aria-label="Current project circuit preview"></div></section><div class="home-shortcuts"><button type="button" data-home-route="Architect"><span>✦</span><strong>AI Architect</strong></button><button type="button" data-home-route="Build"><span>✓</span><strong>Hardware Advisor</strong></button><button type="button" data-home-route="Academy"><span>▦</span><strong>Academy</strong></button></div></section>'
+  const guideButton=document.createElement('button')
+  guideButton.type='button';guideButton.id='homeGuide';guideButton.className='home-guide-link';guideButton.textContent='Explore the guided demo'
+  home.querySelector('.home-heading>div').append(guideButton)
+  const guide=document.createElement('dialog')
+  guide.id='workspaceGuide';guide.className='workspace-guide'
+  guide.innerHTML='<header><div><small>CIRCUITMIND WORKSPACE</small><h2>Guided engineering demo</h2></div><button type="button" data-guide-close aria-label="Close guide">×</button></header><p>Explore the real tools using an independent sample project. Check source evidence before using a design in hardware.</p><ol><li><button type="button" data-guide-action="sample"><strong>Create the V4 sample</strong><span>Choose a project name to keep your existing work.</span></button></li><li><button type="button" data-guide-action="Architect"><strong>Open Circuit Studio</strong><span>Search, place and wire physical components.</span></button></li><li><button type="button" data-guide-action="Review"><strong>Review engineering findings</strong><span>Inspect CircuitGuard and run a project scan.</span></button></li><li><button type="button" data-guide-action="Simulate"><strong>Explore simulation</strong><span>Use the supported models and virtual instruments.</span></button></li><li><button type="button" data-guide-action="Code"><strong>Open Firmware Studio</strong><span>Generate supported code and export your work.</span></button></li><li><button type="button" data-guide-action="Academy"><strong>Visit Academy</strong><span>Practice with guided lessons.</span></button></li></ol>'
+  document.body.append(guide)
+  guideButton.onclick=()=>guide.showModal()
+  guide.querySelector('[data-guide-close]').onclick=()=>guide.close()
+  guide.querySelectorAll('[data-guide-action]').forEach(button=>button.onclick=()=>{
+   const action=button.dataset.guideAction
+   guide.close()
+   if(action==='sample'){
+    document.getElementById('newProject').click()
+    const starter=document.getElementById('starter')
+    starter.value='demo';starter.dispatchEvent(new Event('change'))
+   }else go(action)
+  })
   overview.prepend(home)
   home.querySelector('#homeNewProject')?.addEventListener('click',()=>document.getElementById('newProject')?.click())
   home.querySelector('#homeOpenProject')?.addEventListener('click',()=>go('Architect'))
@@ -875,10 +893,19 @@ function edit(){
    $('studioFullPinMap').disabled=!physical?.pads?.length
    $('studioSelectedName').textContent=l.name
    $('studioSelectedPins').textContent=(Parts.isController(l)?'Controller':'Component')+' · '+(terminals?terminals+' physical terminals':'Terminal mapping unavailable')+(physical?.assetStatus==='source-shared-module-artwork'?' · Shared source board artwork — verify revision':'')+(physical?.assetStatus==='source-package-adapter'?' · Shared '+physical.packageArtwork.package+' adapter drawing — verify pinout':'')+(physical?.sourceReview?' · Source mapping requires review: '+physical.sourceReview:'')+(physical?.identityConflict?' · Conflicting source pin counts — verify exact variant':'')+(physical?.profileKind==='module-package'?' · Module footprint — generated view, verify board':physical?.profileKind==='footprint-template'?' · Footprint template — pad numbers only; no device functions':physical?.assetStatus==='illustrated-provisional'?' · Provisional illustration — verify pin locations':!physical?.asset&&physical?.art!=='physical'?' · Illustrated artwork':'')
+   const busInfo=$('studioInternalBusInfo')
+   if(busInfo){
+    const evidence=physical?.internalBusEvidence
+    busInfo.hidden=!evidence
+    busInfo.textContent=evidence?'Source declares '+(physical.internal||[]).length+' internal connection groups · '+evidence.source+' · verify against the exact board revision.':''
+   }
    $('studioPinList').replaceChildren(...(physical?.pads||[]).map(pin=>{
     const item=document.createElement('li')
     const label=document.createElement('span'),select=document.createElement('button'),locate=document.createElement('button'),componentIndex=idx
-    label.textContent=(pin.label||'Name unknown')+' · source ID '+pin.id+' · '+(pin.electricalType||'electrical role unverified')+(pin.positionEvidence?' · '+(pin.positionEvidence.status==='board-position-matched'?'Position matches manufacturer PCB':'Net matches PCB; position unverified')+' · '+pin.positionEvidence.boardPad:' · manufacturer position unverified')+(pin.positionEvidence?.seriesPath?' · via '+pin.positionEvidence.seriesPath.element+' to '+pin.positionEvidence.seriesPath.toNet:'')+' '
+    const name=document.createElement('strong'),note=document.createElement('small')
+    name.textContent=pin.label||'Name unknown'
+    note.textContent='source ID '+pin.id+' · '+(pin.electricalType||'electrical role unverified')+(pin.positionEvidence?' · '+(pin.positionEvidence.status==='board-position-matched'?'Position matches manufacturer PCB':'Net matches PCB; position unverified')+' · '+pin.positionEvidence.boardPad:' · manufacturer position unverified')+(pin.positionEvidence?.seriesPath?' · via '+pin.positionEvidence.seriesPath.element+' to '+pin.positionEvidence.seriesPath.toNet:'')
+    label.append(name,note)
     select.type='button';select.textContent='Wire from pin'
     select.onclick=()=>window.CircuitMindSelectTerminal?.(componentIndex,pin.id)
     locate.type='button';locate.textContent='Locate'
@@ -1142,7 +1169,7 @@ function go(k){
  if($('workspaceMode'))$('workspaceMode').textContent=labels[k]
  if($('workspaceModeHint'))$('workspaceModeHint').textContent=$('workspaceHint').textContent
  const headerTitle=document.querySelector('main>header>strong')
- if(headerTitle)headerTitle.textContent=k==='Learn'?'My projects':(project?.name||'Untitled project')
+ if(headerTitle)headerTitle.textContent=({Learn:'Home',Architect:'Circuit Studio',Build:'Build Planner',Simulate:'Simulation Lab',Code:'Firmware Studio',Review:'Engineering Review',Academy:'Academy'})[k]||k
  if($('ideComponentCount'))$('ideComponentCount').textContent=d.loads.length
  if($('ideConnectionCount'))$('ideConnectionCount').textContent=String(typeof Parts!=='undefined'?Parts.edges(d).length:(d.wires||[]).length)
  if($('ideStatus'))$('ideStatus').textContent='Ready · '+k
@@ -1232,7 +1259,7 @@ function rows(){
  $('list').replaceChildren();$('breakdown').replaceChildren()
  d.loads.forEach((l,i)=>{
  const pin=l.signals?l.signals.map(s=>s.name+' GPIO '+fmt(s.pin)).join(' / '):l.bus?'SDA '+fmt(l.pin)+' / SCL '+fmt(l.clock):'GPIO '+fmt(l.pin)
- const line=l.signals?l.name+' · excluded':l.name+' · '+fmt(l.count)+' × '+fmt(l.ma)+' mA'
+ const line=l.signals?l.name:l.name+' · '+fmt(l.count)+' × '+fmt(l.ma)+' mA'
  for(const id of ['list','breakdown']){
  if(id==='list'&&!(l.name+' '+pin).toLowerCase().includes($('search').value.trim().toLowerCase()))continue
  const btn=document.createElement('button')
@@ -1351,7 +1378,14 @@ function library(){
     img.alt=p.name+' physical artwork'
     const fallback='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 80"><text x="60" y="36" fill="#708597" font-size="12" text-anchor="middle">Artwork</text><text x="60" y="52" fill="#708597" font-size="12" text-anchor="middle">unavailable</text></svg>')
     img.onerror=()=>{img.onerror=null;img.removeAttribute('src');img.src=fallback}
-    img.src=image||fallback
+    // Reuse the same clearly illustrative artwork as the canvas for built-in
+    // boards without a source image. Quarantined physical assets stay unavailable.
+    let illustration=null
+    if(!image&&p.art!=='physical'&&Number.isFinite(p.w)&&p.w>0&&Number.isFinite(p.h)&&p.h>0&&typeof HardwareArt!=='undefined'){
+     const svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+p.w+' '+p.h+'">'+HardwareArt.defs+HardwareArt.art(p)+'</svg>'
+     illustration='data:image/svg+xml,'+encodeURIComponent(svg)
+    }
+    img.src=image||illustration||fallback
     btn.querySelector('b').textContent=p.name
     const kindLabels={'complete-module':'Complete module','bare-ic':'Bare IC/package','controller':'Controller','schematic-symbol':'Schematic symbol','supplier-reference':'Supplier reference','discrete-component':'Discrete component','footprint-template':'Footprint template','module-package':'Module footprint','physical-component':'Physical component'}
     const profileKind=p.profileKind||(p.type==='board'?'controller':'physical')

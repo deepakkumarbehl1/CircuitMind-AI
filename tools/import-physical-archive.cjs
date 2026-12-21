@@ -81,8 +81,8 @@ function packageSvg(p){
  const title=String(p.name).replace(/[<>&"']/g,'')
  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+p.w+' '+p.h+'"><title>'+title+'</title><rect x="2" y="2" width="'+Math.max(1,p.w-4)+'" height="'+Math.max(1,p.h-4)+'" rx="5" fill="#263746" stroke="#d0a86e"/>'+p.pads.map(a=>'<circle cx="'+a.x+'" cy="'+a.y+'" r="4" fill="#e6b86e"><title>Pad '+String(a.label).replace(/[<>&"']/g,'')+'</title></circle>').join('')+'</svg>'
 }
-function tuple({identity,name,file,author,hash,w,h,pads,props=[],revision,sourceName,sourceRef,license}){
- return [identity.slice(0,20),cleanText(name),file,sourceRef||sourceName,cleanText(author)||sourceName,identity,hash,w,h,pads.map(a=>[String(a.id),cleanText(a.label||a.id),Number(a.x),Number(a.y)]),[],null,null,props.map(cleanText),revision||null,license||null]
+function tuple({identity,name,file,author,hash,w,h,pads,internal=[],props=[],revision,sourceName,sourceRef,license}){
+ return [identity.slice(0,20),cleanText(name),file,sourceRef||sourceName,cleanText(author)||sourceName,identity,hash,w,h,pads.map(a=>[String(a.id),cleanText(a.label||a.id),Number(a.x),Number(a.y)]),internal,null,null,props.map(cleanText),revision||null,license||null]
 }
 function writeAsset(assetDir,hash,svg,makePng=true){
  fs.mkdirSync(assetDir,{recursive:true})
@@ -127,7 +127,7 @@ async function importArchive(input,options={}){
  if(typeof input==='string'&&fs.statSync(input).isDirectory()){const result=readDirectoryEntries(input);entries=result.entries;preRejected=result.rejected}
  else {const buffer=Buffer.isBuffer(input)?input:fs.readFileSync(input);const result=readArchiveEntries(buffer);const expanded=expandNestedCollections(result.entries);entries=expanded.entries;preRejected=[...result.rejected,...expanded.rejected]}
  const sourceName=options.sourceName||'Local physical archive',sourceRef=options.sourceUrl||sourceName,license=options.license||(/kicad/i.test(sourceName)?'CC BY-SA 4.0 with KiCad exception':'CC BY-SA 3.0'),revision=options.revision||null
- const archiveHash=digestEntries(entries),cacheName=(options.cacheName||'universal-physical-'+archiveHash.slice(0,12))+'-mapping-v3'
+ const archiveHash=digestEntries(entries),cacheName=(options.cacheName||'universal-physical-'+archiveHash.slice(0,12))+'-mapping-v4'
  const checkpointDir=options.checkpointDir||path.resolve('.review','physical'),cache=create(cacheName,{directory:checkpointDir})
  const assetDir=options.assetsDir||path.resolve('assets','parts'),oldRows=Array.isArray(options.previousRows)?options.previousRows.slice():[]
  const rows=[...oldRows],rejected=[...preRejected],duplicates=[],existing=new Set(rows.map(r=>String(r[5]||r[1]||r[0]))),seen=new Set(existing)
@@ -157,7 +157,7 @@ async function importArchive(input,options={}){
     const p=fritzing(context.fzp,svg),hash=p.asset.hash
     if(options.writeAssets!==false)writeAsset(assetDir,hash,p.asset.content,true)
     const identity=p.moduleId||name
-    result={row:tuple({identity,name:p.name,file:name,author:p.author,hash,w:p.w,h:p.h,pads:p.pads,props:[p.widthMM&&p.widthMM+' mm',p.heightMM&&p.heightMM+' mm'],revision:p.revision||revision,sourceName,sourceRef,license})}
+    result={row:tuple({identity,name:p.name,file:name,author:p.author,hash,w:p.w,h:p.h,pads:p.pads,internal:p.internal,props:[p.widthMM&&p.widthMM+' mm',p.heightMM&&p.heightMM+' mm'],revision:p.revision||revision,sourceName,sourceRef,license})}
    }
    const identity=String(result.row[5])
    if(seen.has(identity)){duplicates.push({entry:name,identity,reason:'duplicate component identity'});cache.mark(key,{status:'duplicate',identity});return null}

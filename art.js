@@ -79,7 +79,7 @@ const HardwareArt=(()=>{
  function socket(p,a,attr,connected=false,hitRadius=16,labelInfo={visible:true,fontSize:10}){
   const board=p.type==='board',rtc=p.art==='rtc',top=a.id.startsWith('J1.')&&!board
   const x=a.x,y=a.y,color=a.locked?'#746b70':a.kind==='power'?'#ff747c':a.kind==='ground'?'#c2c8d4':a.label==='SCL'?'#ffd06c':'#58ead2'
-  const label=labelInfo.text||(board&&a.kind==='gpio'?'IO'+a.label:a.label)
+  const label=labelInfo.text||(board&&a.kind==='gpio'&&/^\d+$/.test(String(a.label))?'IO'+a.label:a.label)
   const desc=esc(a.id+' · '+label+' · '+(a.detail||a.kind))
   const radius=terminalSize(p,a)
   const icon=p.assetStatus==='source-package-adapter'?'<circle cx="'+x+'" cy="'+y+'" r="'+(radius*.62)+'" fill="none" stroke="'+(connected?color:'#e5b774')+'" stroke-width="'+Math.max(.35,radius*.15)+'"/>':top?circle(x,y,radius,metal)+box(x-radius*.8,y-radius*.16,radius*1.6,radius*.32,'#383940'):circle(x,y,radius,'#e5b774')+circle(x,y,radius*.62,connected?color:'#121723')

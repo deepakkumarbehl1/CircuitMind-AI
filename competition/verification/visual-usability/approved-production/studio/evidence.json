@@ -1,0 +1,81 @@
+{
+  "transport": "real loopback HTTP",
+  "screenshots": [
+    "01-empty-studio.png",
+    "02-xl6009-search.png",
+    "03-xl6009-placed.png",
+    "04-seven-components.png",
+    "05-selected-controller.png",
+    "09-full-pin-map.png",
+    "08-pin-locate.png",
+    "06-firmware-studio.png",
+    "07-circuitguard-findings.png",
+    "10-grouped-findings.png"
+  ],
+  "placements": [
+    {
+      "query": "Resistor",
+      "id": "physical:5BandResistorModuleI",
+      "name": "Resistor",
+      "artwork": "source-backed-physical-artwork",
+      "terminals": 2
+    },
+    {
+      "query": "Electrolytic Capacitor",
+      "id": "physical:LargeElectrolyticCap",
+      "name": "Electrolytic Capacitor",
+      "artwork": "source-backed-physical-artwork",
+      "terminals": 2
+    },
+    {
+      "query": "HC-SR04",
+      "id": "physical:d8f1f3a1ef3d990af2c8",
+      "name": "HC-SR04 Ultrasonic Distance Sensor",
+      "artwork": "source-backed-physical-artwork",
+      "terminals": 4
+    },
+    {
+      "query": "Battery",
+      "id": "physical:1000AFDF10011leg",
+      "name": "Battery",
+      "artwork": "source-backed-physical-artwork",
+      "terminals": 2
+    },
+    {
+      "query": "Adafruit DRV8833",
+      "id": "physical:adafruit_b1b54e5f689",
+      "name": "Adafruit DRV8833 DC/Stepper Motor Driver",
+      "artwork": "source-backed-physical-artwork",
+      "terminals": 16
+    },
+    {
+      "query": "ESP32-S3",
+      "id": "physical:adafruit_b2adbcfe96d",
+      "name": "Adafruit ESP32-S3 Reverse TFT Feather",
+      "artwork": "source-backed-physical-artwork",
+      "terminals": 34
+    }
+  ],
+  "checks": {
+    "fit": true,
+    "fitLabelsInView": true,
+    "pinLocate": true,
+    "zoom": true,
+    "wiring": true,
+    "deletion": true,
+    "undo": true,
+    "redo": true,
+    "identityConflictWarning": true
+  },
+  "errors": [],
+  "artworkFrame": {
+    "width": 0.7418239026586114,
+    "height": 0.751068115234375
+  },
+  "pinMap": {
+    "expected": 34,
+    "displayed": 34,
+    "correct": true,
+    "locatedPin": "connector8"
+  }
+}

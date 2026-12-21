@@ -31,6 +31,10 @@ function routeThroughServer(page) {
   })
 }
 
+async function navigate(page,name){
+  if(!(await page.locator('#nav').isVisible()))await page.getByRole('button',{name:'Workspace navigation'}).click()
+  await page.locator('#nav [data-go="'+name+'"]').click()
+}
 async function main() {
   const browser = await chromium.launch({ headless: true, executablePath: process.env.CHROME_PATH || 'C:/Program Files/Google/Chrome/Application/chrome.exe', args: ['--no-sandbox'] })
   const errors = [], failed = [], viewports = [
@@ -103,7 +107,7 @@ async function main() {
       const seen = []
       for (const check of workspaceChecks) {
         console.log('Workspace',viewport.width,check.name)
-        await page.locator('#nav [data-go="'+check.name+'"]').click()
+        await navigate(page,check.name)
         await page.waitForFunction(({ name, anchor, content }) => {
           const title = document.getElementById('title')?.textContent || ''
           const first = document.querySelector(anchor), second = document.querySelector(content)
@@ -133,7 +137,7 @@ async function main() {
         seen.push(state)
       }
       const library = page.locator('#library')
-      await page.getByRole('button', { name: 'Architect', exact: true }).click()
+      await navigate(page,'Architect')
       await page.waitForFunction(() => document.getElementById('library')?.open)
       const filter = page.locator('#filter')
       await filter.fill('HC-SR04')
@@ -163,22 +167,22 @@ async function main() {
       await page.locator('#rotatePart').click()
       if (viewport.width === 1920) {
         const journeyParts = await page.locator('#map [data-part]').count()
-        await page.getByRole('button', { name: 'Build', exact: true }).click()
+        await navigate(page,'Build')
         assert.equal(await page.locator('#map [data-part]').count(), journeyParts, 'Build must reuse the Architect circuit')
-        await page.getByRole('button', { name: 'Review', exact: true }).click()
+        await navigate(page,'Review')
         await page.locator('#scanProject').click()
         await page.waitForSelector('#scanDialog[open]')
         const reviewSummary = await page.locator('#scanSummary').innerText()
         assert.match(reviewSummary, /circuits reviewed|dependency checks/i)
         await page.locator('#scanDialog form button').click()
-        await page.getByRole('button', { name: 'Simulate', exact: true }).click()
+        await navigate(page,'Simulate')
         await page.locator('#simulationStart').click()
         await page.waitForFunction(() => document.getElementById('simulationStatus')?.textContent !== 'Idle')
         const simulationStatus = await page.locator('#simulationStatus').innerText()
-        await page.getByRole('button', { name: 'Code', exact: true }).click()
+        await navigate(page,'Code')
         await page.waitForFunction(() => document.getElementById('title')?.textContent.includes('Code') && document.querySelector('#sketch')?.getClientRects().length > 0)
         const codeVisible = await page.locator('#sketch').isVisible()
-        await page.getByRole('button', { name: 'Architect', exact: true }).click()
+        await navigate(page,'Architect')
         await page.waitForFunction(count => document.querySelectorAll('#map [data-part]').length === count, journeyParts)
         const downloadWait = page.waitForEvent('download')
         await page.locator('#nav [data-go="Learn"]').click()
@@ -188,7 +192,7 @@ async function main() {
         assert.match(download.suggestedFilename(), /\.json$/i)
         await page.reload({ waitUntil: 'domcontentloaded' })
         await page.waitForFunction(() => document.documentElement.dataset.startup === 'ready')
-        await page.getByRole('button', { name: 'Architect', exact: true }).click()
+        await navigate(page,'Architect')
         await page.waitForFunction(count => document.querySelectorAll('#map [data-part]').length === count, journeyParts)
         evidence.journey = { order: ['Architect', 'Build', 'Review', 'Simulate', 'Code', 'Export', 'Reload'], parts: journeyParts, reviewSummary, simulationStatus, codeVisible, exported: true, reloaded: true }
       }
@@ -245,7 +249,7 @@ async function main() {
     assert.equal(engineeringFinding.terminals[0].pin, 'GPIO4')
     assert.ok(engineeringFinding.consequence)
     evidence.engineeringFinding = engineeringFinding
-    await page.getByRole('button', { name: 'Architect', exact: true }).click()
+    await navigate(page,'Architect')
     await page.locator('#nav [data-go="Review"]').click()
     await page.locator('#reviewExtras>summary').click()
     await page.waitForFunction(() => document.getElementById('mentorDock')?.getClientRects().length)
@@ -302,14 +306,14 @@ async function main() {
     assert.equal(await projectCount(), beforeInvalidImport, 'malformed project import must not mutate the workspace')
     await page.locator('#nav [data-go="Learn"]').click()
     await page.locator('#projectMenu').evaluate(menu=>{menu.open=true})
-    await page.getByRole('button', { name: 'Recover', exact: true }).click()
+    await page.getByRole('button',{name:'Recover',exact:true}).click()
     await page.waitForSelector('#recoveryDialog[open]')
     const snapshotOptions = await page.locator('#snapshotPick option').count()
     assert.ok(snapshotOptions >= 2, `snapshot browsing requires at least two entries, found ${snapshotOptions}`)
     await page.locator('#snapshotPick').selectOption('1')
     assert.equal(await page.locator('#snapshotPick').inputValue(), '1', 'a historical snapshot must be selectable before restore')
     assert.equal(await page.locator('#restoreSnapshot').isEnabled(), true, `snapshot recovery unavailable: ${snapshotOptions} options`)
-    await page.getByRole('button', { name: 'Restore copy', exact: true }).click()
+    await page.getByRole('button',{name:'Restore copy',exact:true}).click()
     await page.waitForFunction(count => document.querySelectorAll('#projectPick option').length === count + 1, beforeProjectCopies + 2)
     assert.match(await page.locator('#status').innerText(), /Restored snapshot/)
     await page.screenshot({ path: path.join(process.cwd(), '.review', 'visual', 'release-mentor.png'), fullPage: false })

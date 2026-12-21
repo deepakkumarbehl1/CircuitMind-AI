@@ -43,9 +43,12 @@
   return 'discrete-component'
  }
  const sourceRepairs=new Map((window.CircuitMindSourcePinRepairs||[]).map(r=>[r.id+'|'+r.variant+'|'+r.previousArtwork,r]))
+ const sourceBuses=new Map((window.CircuitMindSourceInternalBuses||[]).map(r=>[r.id+'|'+r.variant+'|'+r.artwork,r]))
  function profile(row){
   const repair=sourceRepairs.get(row[0]+'|'+row[5]+'|'+row[6])
   if(repair){row=row.slice();row[6]=repair.artwork;row[7]=repair.w;row[8]=repair.h;row[9]=repair.pads;row[10]=repair.internal;row[11]=repair.widthMM||row[11];row[12]=repair.heightMM||row[12]}
+  const busEvidence=sourceBuses.get(row[0]+'|'+row[5]+'|'+row[6])
+  if(busEvidence&&(!Array.isArray(row[10])||!row[10].length)){row=row.slice();row[10]=busEvidence.buses}
   const [key,name,,file,author,moduleId,hash,sourceW,sourceH,pads=[],internal=[],legacyWidthMM,legacyHeightMM,rawProps=[],revision,recordLicense,metadata={}]=row
   const props=Array.isArray(rawProps)?rawProps:[]
   // Archive imports store documented dimensions as the first two properties,
@@ -100,7 +103,7 @@
    return {...pad,x:+(pad.x*geometryScaleX).toFixed(3),y:+(pad.y*geometryScaleY).toFixed(3),
     ...(evidence?{positionEvidence:evidence}:{})}
   })
-  return {schema:1,id:'physical:'+key,electricalProfileKey,documentedElectricalProfile:electricalProfileKey?referenceProfiles[electricalProfileKey]:null,type:'module',name:name||variant,manufacturer:metadata?.manufacturer||(['generated-package','illustrative-visual'].includes(metadata?.kind)?null:author||null),variant,legacyVariant:template?moduleId:null,boardPinEvidence:boardEvidence?{source:boardEvidence.source,revision:boardEvidence.revision,license:boardEvidence.license,attribution:boardEvidence.attribution}:null,sourceReview:metadata?.sourceReview||null,moduleClassificationSource:moduleClassification,preferredModuleArtwork:!!window.CircuitMindPreferredModuleArtwork?.[variant],revision:revision||null,category,profileKind,aliases:[file,moduleId,name].filter(Boolean),asset:hash&&!metadata?.sourceReview?'/assets/parts/'+hash+'.svg':null,thumbnail:hash&&!metadata?.sourceReview?'/assets/parts/'+hash+'.svg':null,art:'physical',w,h,sourceW:rawWidth,sourceH:rawHeight,pads:scaledPads,internal,widthMM,heightMM,dimensionSource,displayScale,props:evidenceProps,source:source.url,sourceName:source.name,license:source.license,footprint:metadata?.footprint||null,datasheet:metadata?.datasheet||null,assetStatus:metadata?.sourceReview?'source-review-required':(metadata?.kind==='generated-package'||(String(moduleId).endsWith('.kicad_mod')&&/kicad/i.test(String(author))))?'generated-package':metadata?.kind==='illustrative-visual'?'source-backed-illustration':hash?'source-backed-physical-artwork':'missing-artwork'}
+  return {schema:1,id:'physical:'+key,electricalProfileKey,documentedElectricalProfile:electricalProfileKey?referenceProfiles[electricalProfileKey]:null,type:'module',name:name||variant,manufacturer:metadata?.manufacturer||(['generated-package','illustrative-visual'].includes(metadata?.kind)?null:author||null),variant,legacyVariant:template?moduleId:null,internalBusEvidence:busEvidence?{source:busEvidence.source,sha256:busEvidence.sourceSha256,status:"source-declared"}:null,boardPinEvidence:boardEvidence?{source:boardEvidence.source,revision:boardEvidence.revision,license:boardEvidence.license,attribution:boardEvidence.attribution}:null,sourceReview:metadata?.sourceReview||null,moduleClassificationSource:moduleClassification,preferredModuleArtwork:!!window.CircuitMindPreferredModuleArtwork?.[variant],revision:revision||null,category,profileKind,aliases:[file,moduleId,name].filter(Boolean),asset:hash&&!metadata?.sourceReview?'/assets/parts/'+hash+'.svg':null,thumbnail:hash&&!metadata?.sourceReview?'/assets/parts/'+hash+'.svg':null,art:'physical',w,h,sourceW:rawWidth,sourceH:rawHeight,pads:scaledPads,internal,widthMM,heightMM,dimensionSource,displayScale,props:evidenceProps,source:source.url,sourceName:source.name,license:source.license,footprint:metadata?.footprint||null,datasheet:metadata?.datasheet||null,assetStatus:metadata?.sourceReview?'source-review-required':(metadata?.kind==='generated-package'||(String(moduleId).endsWith('.kicad_mod')&&/kicad/i.test(String(author))))?'generated-package':metadata?.kind==='illustrative-visual'?'source-backed-illustration':hash?'source-backed-physical-artwork':'missing-artwork'}
  }
  const profiles=rows.map(profile)
  // A physical asset hash is only safe when every source definition using it
@@ -119,7 +122,7 @@
    profiles[i]={...p,assetStatus:'source-shared-module-artwork',artworkIssue:'The source drawing is shared by named variants; verify the exact board revision.'}
   }else if(packageEvidence&&hash&&ambiguousArtwork.has(hash)){
    profiles[i]={...p,assetStatus:'source-package-adapter',packageArtwork:packageEvidence,artworkIssue:'Shared source adapter drawing; component pin functions and exact package require verification.'}
-  }else if(hash&&p.assetStatus!=='generated-package'&&ambiguousArtwork.has(hash))profiles[i]={...p,asset:null,thumbnail:null,assetStatus:'ambiguous-source-artwork',artworkIssue:'The source hash is shared by unrelated component identities; artwork is quarantined.'}
+   }else if(hash&&p.assetStatus!=='generated-package'&&ambiguousArtwork.has(hash))profiles[i]={...p,asset:null,thumbnail:null,assetStatus:'ambiguous-source-artwork',artworkIssue:'The source hash is shared by unrelated component identities; artwork is quarantined.',...(p.internalBusEvidence?{internal:[],internalBusEvidence:null}:{})}
  }
  // Attach evidence after artwork quarantine so ambiguous visuals cannot acquire ratings.
  for(const p of profiles){const evidence=window.CircuitMindModuleEvidence?.evidenceFor(p);if(evidence){p.libraryElectricalEvidence=evidence;p.electricalProfileKey=p.variant;p.documentedElectricalProfile=evidence}}
@@ -129,7 +132,7 @@
  // not silently discard one revision: expose both with a stable disambiguator.
  const countConflicts=new Map(),conflictSeen=new Map()
  for(const p of profiles){const k=p.variant+'|'+normalize(p.name),set=countConflicts.get(k)||new Set();set.add(p.pads.length);countConflicts.set(k,set)}
- for(let i=0;i<profiles.length;i++){const p=profiles[i],k=p.variant+'|'+normalize(p.name),set=countConflicts.get(k);if(set?.size>1){const ordinal=(conflictSeen.get(k)||0)+1;conflictSeen.set(k,ordinal);profiles[i]={...p,variant:p.variant+' · '+p.sourceName+' · '+p.pads.length+' terminals',aliases:[...p.aliases,p.variant],identityConflict:'same identity has conflicting terminal counts',conflictOrdinal:ordinal}}}
+ for(let i=0;i<profiles.length;i++){const p=profiles[i],k=p.variant+'|'+normalize(p.name),set=countConflicts.get(k);if(set?.size>1){const ordinal=(conflictSeen.get(k)||0)+1;conflictSeen.set(k,ordinal);profiles[i]={...p,variant:p.variant+' · '+p.sourceName+' · '+p.pads.length+' terminals',aliases:[...p.aliases,p.variant],identityConflict:'same identity has conflicting terminal counts',conflictOrdinal:ordinal,...(p.internalBusEvidence?{internal:[],internalBusEvidence:null}:{})}}}
  profiles.push(...(window.CircuitMindReferenceModules||[]))
  // Older importers truncated source keys. Different variants can share that
  // prefix, so give colliding variants stable IDs while retaining legacy lookup.
@@ -209,7 +212,19 @@
   return results
  }
  const register=raw=>registerMany([raw])[0]
+ // Older saved projects can contain a snapshot predating source-declared buses.
+ // Restore only when the exact artwork, variant and every terminal still match.
+ const restoreSourceBuses=p=>{
+  if(!p?.id?.startsWith('physical:')||!p.asset||!Array.isArray(p.pads)||(Array.isArray(p.internal)&&p.internal.length))return p
+  const hash=p.asset.match(/\/([a-f0-9]{64})\.svg$/)?.[1],key=p.id.slice('physical:'.length)+'|'+p.variant+'|'+hash
+  if(!sourceBuses.has(key))return p
+  const current=getProfile(p.id,p.variant)
+  if(!current?.internalBusEvidence||current.variant!==p.variant||current.asset!==p.asset||current.pads.length!==p.pads.length)return p
+  const pins=new Map(current.pads.map(a=>[a.id,a]))
+  if(!p.pads.every(a=>{const b=pins.get(a.id);return b&&a.label===b.label&&Math.abs(a.x-b.x)<.01&&Math.abs(a.y-b.y)<.01}))return p
+  return {...p,internal:current.internal,internalBusEvidence:current.internalBusEvidence}
+ }
  window.CircuitMindCoreLibrary=rows
- window.CircuitMindPhysicalLibrary={rows,profiles,search,page,count:(query,options={})=>page(query,options).total,get:getProfile,toPart:profile,register,registerMany,validate:{terminals:validTerminals,graphics:validGraphics},sources:[...new Map(profiles.map(p=>[p.sourceName,{name:p.sourceName,url:p.source,license:p.license}])).values()],stats:counts}
+ window.CircuitMindPhysicalLibrary={rows,profiles,search,page,count:(query,options={})=>page(query,options).total,get:getProfile,toPart:profile,restoreSourceBuses,register,registerMany,validate:{terminals:validTerminals,graphics:validGraphics},sources:[...new Map(profiles.map(p=>[p.sourceName,{name:p.sourceName,url:p.source,license:p.license}])).values()],stats:counts}
  window.CircuitMindLibraryStats=counts
 })()

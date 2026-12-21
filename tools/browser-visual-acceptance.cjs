@@ -50,6 +50,7 @@ async function main(){
   }
   await page.evaluate(()=>{localStorage.clear();sessionStorage.clear()});await page.reload({waitUntil:'domcontentloaded'});await page.waitForFunction(()=>document.documentElement.dataset.startup==='ready')
   await shot(page,'visual-home');
+  if(!(await page.locator('#nav .preview-brand').isVisible())||!(await page.locator('#homeGuide').isVisible()))throw Error('Approved workspace navigation or guide missing');
   if(!(await page.locator('#homePreview .home-preview-empty').isVisible()))throw Error('Empty Home project shows invented component artwork')
   await page.getByRole('button',{name:'Academy',exact:true}).click();await page.waitForFunction(()=>document.querySelector('#lessonPick')?.options.length>0);await shot(page,'visual-academy');
   if(await page.locator('#Academy').isHidden()||await page.locator('#academy').isHidden())throw Error('Dedicated Academy route did not render: '+JSON.stringify(await page.evaluate(()=>({route:document.querySelector('main')?.dataset.route,viewHidden:document.querySelector('#Academy')?.hidden,academyHidden:document.querySelector('#academy')?.hidden,parents:[...document.querySelectorAll('#academy')].map(n=>n.parentElement?.id)}))));
@@ -114,12 +115,21 @@ async function main(){
   await page.locator('#nav button[data-go="Learn"]').click();
   await page.waitForFunction(()=>document.querySelector('#homePreview svg [data-part]'),null,{timeout:1500})
   await page.locator('#nav button[data-go="Review"]').click();
+  if(!(await page.locator('#reviewHero .preview-review-meter').isVisible()))throw Error('Finding breakdown missing');
   await page.locator('#reviewAdvanced>summary').click();
   if(!(await page.locator('#electricalInspector').isVisible()))throw Error('Electrical intelligence disclosure did not open');
   await page.locator('#reviewExtras>summary').click();
   if(!(await page.locator('#mentorDock').isVisible())||!(await page.locator('#sheets').isVisible()))throw Error('Engineering tools were lost from Review');
-  await page.getByRole('button',{name:'Simulate',exact:true}).click();await page.waitForTimeout(100);await page.locator('#simulationPanel').evaluate(el=>{el.open=true});await page.waitForTimeout(80);await shot(page,'visual-instrument-expanded');if(!(await page.locator('#simulationPanel').isVisible()))throw Error('Simulation instruments did not remain available from the dedicated workspace');await page.getByRole('button',{name:'Architect',exact:true}).click();await page.waitForTimeout(100)
-  for(const [label,name] of [['Light','visual-light'],['Dark','visual-dark'],['Nature','visual-nature']]){await page.locator('#studioQuickActions').getByRole('button',{name:label,exact:true}).click();await page.waitForTimeout(50);await shot(page,name)}
+  await page.getByRole('button',{name:'Simulate',exact:true}).click();await page.waitForTimeout(100);await page.locator('#simulationPanel').evaluate(el=>{el.open=true});if(!(await page.locator('#simulationPanel .preview-lab-advanced').count()))throw Error('Instrument settings were not grouped');await page.waitForTimeout(80);await shot(page,'visual-instrument-expanded');if(!(await page.locator('#simulationPanel').isVisible()))throw Error('Simulation instruments did not remain available from the dedicated workspace');await page.getByRole('button',{name:'Architect',exact:true}).click();await page.waitForTimeout(100)
+  if(await page.locator('#filter').isVisible())await page.locator('.component-drawer-heading button').click()
+  for(const [label,name] of [['Soft Ivory','visual-light'],['Midnight Black','visual-dark'],['Nature Green','visual-nature']]){await page.locator('#projectMenu>summary').click();await page.locator('#themeToggle').click();await page.locator('#appearanceTheme').selectOption({label});await page.locator('#appearanceDialog button[value=cancel]').click();if(await page.locator('#projectMenu').evaluate(el=>el.open))await page.locator('#projectMenu>summary').click();await shot(page,name)}
+  await page.locator('#projectMenu>summary').click();await page.locator('#themeToggle').click()
+  await page.locator('#appearanceAdvanced>summary').click()
+  await page.locator('#appearanceDialog [data-color="accent"]').fill('#227788')
+  await page.locator('#appearanceDialog button[value=cancel]').click()
+  const custom=await page.evaluate(()=>({active:document.body.dataset.customPalette,accent:getComputedStyle(document.querySelector('main')).getPropertyValue('--accent').trim()}))
+  if(custom.active!=='true'||custom.accent!=='#227788')throw Error('Custom theme colors not applied: '+JSON.stringify(custom))
+  if(await page.locator('#projectMenu').evaluate(el=>el.open))await page.locator('#projectMenu>summary').click()
   const viewportChecks=await page.evaluate(()=>({canvas:document.querySelector('#map')?.getBoundingClientRect(),bodyWidth:document.body.scrollWidth,viewport:innerWidth,header:document.querySelector('main>header')?.getBoundingClientRect(),nav:document.querySelector('main>nav')?.getBoundingClientRect()}));results.push({state:'desktop-layout',...viewportChecks})
   const scaleResults=await page.evaluate(()=>{
    const saved=d.loads,board=d.board,fixture=saved.find(load=>/resistor/i.test(load.name)),result=[]
@@ -180,7 +190,7 @@ async function main(){
   await cp.close()
   const compactDesktop=await open({width:1280,height:720});await compactDesktop.page.getByRole('button',{name:'Architect',exact:true}).click();await compactDesktop.page.waitForTimeout(100);await shot(compactDesktop.page,'visual-1280x720');results.push({state:'compact-desktop',...(await compactDesktop.page.evaluate(()=>({width:innerWidth,height:innerHeight,overflow:document.documentElement.scrollWidth>innerWidth,canvas:document.querySelector('#map')?.getBoundingClientRect()})))});await compactDesktop.page.close()
   const tablet=await open({width:1024,height:768});await tablet.page.getByRole('button',{name:'Architect',exact:true}).click();await tablet.page.waitForTimeout(100);await shot(tablet.page,'visual-tablet');results.push({state:'tablet',...(await tablet.page.evaluate(()=>({width:innerWidth,overflow:document.documentElement.scrollWidth>innerWidth,canvas:document.querySelector('#map')?.getBoundingClientRect()}))) });await tablet.page.close()
-  const mobile=await open({width:390,height:844});await mobile.page.getByRole('button',{name:'Architect',exact:true}).click();await mobile.page.waitForTimeout(100);await shot(mobile.page,'visual-mobile');results.push({state:'mobile',...(await mobile.page.evaluate(()=>({width:innerWidth,overflow:document.documentElement.scrollWidth>innerWidth,canvas:document.querySelector('#map')?.getBoundingClientRect()}))) });await mobile.page.close()
+  const mobile=await open({width:390,height:844});await mobile.page.getByRole('button',{name:'Workspace navigation'}).click();await mobile.page.locator('#nav [data-go="Architect"]').click();await mobile.page.waitForTimeout(100);await shot(mobile.page,'visual-mobile');results.push({state:'mobile',...(await mobile.page.evaluate(()=>({width:innerWidth,overflow:document.documentElement.scrollWidth>innerWidth,canvas:document.querySelector('#map')?.getBoundingClientRect()}))) });await mobile.page.close()
   const bad=desktop.responses.filter(r=>r.status>=400&&!['/session','/health'].includes(r.url));if(bad.length)throw Error('HTTP asset failures: '+JSON.stringify(bad.slice(0,10)))
   if(desktop.errors.length)throw Error('Frontend runtime errors: '+JSON.stringify(desktop.errors))
   console.log(JSON.stringify({screenshots:out,results},null,2))

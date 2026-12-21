@@ -288,7 +288,7 @@ function labelPlan(p,zoomScale){
  }
  return result
 }
-function canvasLabelPlans(all,scale,showLegacy){
+function canvasLabelPlans(all,scale,showLegacy,highlighted=new Set()){
  const parts=all.filter(o=>showLegacy||o.i>=0),plans=new Map()
  const occupied=parts.map(o=>({left:o.left-3,right:o.left+o.w+3,top:o.top-3,bottom:o.top+o.h+3}))
  // Floating controls cover the canvas. Reserve their screen area when
@@ -306,8 +306,10 @@ function canvasLabelPlans(all,scale,showLegacy){
   // available in the inspector and return automatically when zooming in.
   const detail=Math.min(o.w,o.h)*scale>=48&&Math.max(o.w,o.h)*scale>=95
   for(const pin of o.p.pads){
-   const label=labels.get(pin.id),text=String(label.text||(o.p.type==='board'&&pin.kind==='gpio'?'IO'+pin.label:pin.label||pin.id))
-   if(!detail){label.visible=false;continue}
+   const label=labels.get(pin.id),text=String(label.text||(o.p.type==='board'&&pin.kind==='gpio'&&/^\d+$/.test(String(pin.label))?'IO'+pin.label:pin.label||pin.id))
+   // Dense socket arrays retain every physical hit target and inspector entry.
+   // Only connected or selected terminals need leaders at overview scale.
+   if(!detail||(o.p.pads.length>64&&!highlighted.has(o.i+':'+pin.id))){label.visible=false;continue}
    const width=text.length*label.fontSize*.68
    label.angle=o.angle||0
    const boxAt=y=>{
@@ -409,7 +411,7 @@ function renderCanvas(){
  let bodies='',contacts='',wires=''
  const wirePaths=new Map()
  const showLegacy=Boolean(d.board)&&!d.loads?.some(l=>Parts.isController?.(l)||l.controller)
- const plans=canvasLabelPlans(all,zoomScale,showLegacy)
+ const plans=canvasLabelPlans(all,zoomScale,showLegacy,new Set([...linked,...(selectedPad?[key(selectedPad)]:[])]))
  for(const o of all){
   if(!showLegacy&&o.i<0)continue
   const {p,i}=o,transform=transformPart(o,p,o.angle)

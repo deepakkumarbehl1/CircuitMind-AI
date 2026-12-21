@@ -18,6 +18,19 @@ test('reviewed selection resolves artwork from the complete archive',async()=>{
  }finally{fs.rmSync(root,{recursive:true,force:true})}
 })
 
+test('Fritzing import preserves declared internal buses for electrical topology',async()=>{
+ const root=fs.mkdtempSync(path.join(os.tmpdir(),'circuitmind-bus-'))
+ try{
+  const part=fritzingPart().replace('</module>','<buses><bus id="rail"><nodeMember connectorId="connector0"/><nodeMember connectorId="connector1"/></bus></buses></module>')
+  const zip=zipSync({'fixture.fzp':strToU8(part),'svg.breadboard.fixture.svg':strToU8(fritzingSvg())})
+  const options={assetsDir:path.join(root,'assets'),checkpointDir:path.join(root,'cache')}
+  const report=await importArchive(Buffer.from(zip),options)
+  assert.deepEqual(report.rows[0][10],[['connector0','connector1']])
+  const resumed=await importArchive(Buffer.from(zip),options)
+  assert.deepEqual(resumed.rows[0][10],[['connector0','connector1']])
+ }finally{fs.rmSync(root,{recursive:true,force:true})}
+})
+
 test('imports KiCad packages and Fritzing parts through one bounded adapter',async()=>{
  const root=fs.mkdtempSync(path.join(os.tmpdir(),'circuitmind-archive-'))
  try{
