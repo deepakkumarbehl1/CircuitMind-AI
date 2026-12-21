@@ -55,6 +55,12 @@
   interfaces:['GPIO','I2C','SPI','UART'],controllerTarget:'ESP32-S3',
   controllerGpios:{SDA:3,SCL:4,MOSI:35,SCK:36,MISO:37,A0:18,A1:17,A2:16,A3:15,A4:14,A5:8,TX:39,RX:38},
   controllerGpioSource:'https://github.com/espressif/arduino-esp32/blob/master/variants/adafruit_feather_esp32s3_reversetft/pins_arduino.h',
+  // ESP32-S3 datasheet tables 2-1 and 5-4. Only the RTC-domain GPIOs
+  // identified by the board alias file are covered. SPI-domain pins are excluded.
+  digitalInputGuidance:{gpioRange:[0,21],supply:'3.3V',ground:'GND',supplyRange:[3,3.6],characterizationVoltage:3.3,
+   highMaximumOffset:0.3,highMinimumFactor:0.75,lowMaximumFactor:0.25,
+   source:'https://documentation.espressif.com/esp32-s3_datasheet_en.pdf#page=65',
+   condition:'ESP32-S3 DC characteristics at 3.3 V and 25 °C; VDD is the respective power domain. Board 3.3 V net supplies the module. Other GPIO domains remain unverified.'},
   extraFields:{regulator:{value:'3.3 V, 500 mA peak',ratingType:'board-guidance',
    condition:'Adafruit warns that continuous 500 mA from 5 V can overheat the regulator.'}},
   manufacturerSpecs:{powerManagement:{value:'USB 5 V or single-cell LiPo; 3.3 V regulator output',
@@ -1044,7 +1050,15 @@
    positiveIds:pinIds(d.differential.positive),negativeIds:pinIds(d.differential.negative),groundIds:pinIds(d.differential.ground),
    commonModeSource:'https://www.ti.com/product/INA219'}:null
   if(guide.controllerGpios)fields.controllerGpios={value:{...guide.controllerGpios},source:guide.controllerGpioSource,condition:'Arduino board aliases; other pin numbers are unverified.'}
-  return {identity:profile.name,variant:profile.variant,source,sources:[...new Set([source,...Object.values(guide.manufacturerSpecs||{}).map(s=>s.source),...(guide.controllerGpioSource?[guide.controllerGpioSource]:[]),...(guide.adcInputs?[guide.adcInputs.source]:[]),...(d?[d.source,'https://www.ti.com/product/INA219']:[])])],status:'partial',fields,supplyRails,separateRails,adcInputs,differentialInputs,spiSignals,requiredSpiSelects,signalGuidance,controllerTarget:guide.controllerTarget||null,
+  const digitalInputGuidance=guide.digitalInputGuidance&&guide.controllerGpios?{
+   ...guide.digitalInputGuidance,
+   pinIds:pads.filter(p=>{const gpio=guide.controllerGpios[String(p.label).toUpperCase()];return Number.isInteger(gpio)&&
+    gpio>=guide.digitalInputGuidance.gpioRange[0]&&gpio<=guide.digitalInputGuidance.gpioRange[1]}).map(p=>p.id),
+   supplyIds:pinIds(guide.digitalInputGuidance.supply),groundIds:pinIds(guide.digitalInputGuidance.ground)
+  }:null
+  if(digitalInputGuidance)fields.digitalInputGuidance={value:'RTC-domain digital inputs: VDD + 0.3 V high ceiling',
+   source:digitalInputGuidance.source,ratingType:'recommended-operating',condition:digitalInputGuidance.condition}
+  return {identity:profile.name,variant:profile.variant,source,sources:[...new Set([source,...Object.values(guide.manufacturerSpecs||{}).map(s=>s.source),...(guide.controllerGpioSource?[guide.controllerGpioSource]:[]),...(guide.adcInputs?[guide.adcInputs.source]:[]),...(digitalInputGuidance?[digitalInputGuidance.source]:[]),...(d?[d.source,'https://www.ti.com/product/INA219']:[])])],status:'partial',fields,supplyRails,separateRails,adcInputs,differentialInputs,spiSignals,requiredSpiSelects,signalGuidance,digitalInputGuidance,controllerTarget:guide.controllerTarget||null,
    i2cPins:guide.i2cPins||null,addressStraps:guide.addressStraps||null,
    conditions:guide.notes,conflicts:[],evidence:[],unknownFields:['complete board absolute limits','total board current','board thermal limits','physical revision'],
    document:{name:'Adafruit manufacturer pinout guide',variant:profile.variant},i2cDefaultAddress:guide.address??null}

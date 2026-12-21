@@ -345,3 +345,46 @@ test('VL53L0X board shutdown guidance is tied to the physical pin and common ret
  source.stressOperating.terminalVoltages.g.reference='isolated'
  assert.equal(findings()[0].severity,'Unknown')
 })
+test('documented breakout pull-ups are checked against the wired ESP32-S3 RTC-domain input',()=>{
+ const w=registry(),lib=w.CircuitMindPhysicalLibrary
+ const sensor=lib.search('BME280').find(p=>p.libraryElectricalEvidence?.onboardPullups)
+ const feather=lib.search('Adafruit ESP32-S3 Reverse TFT Feather').find(p=>p.libraryElectricalEvidence?.digitalInputGuidance)
+ assert.ok(sensor&&feather)
+ const loads=[sensor,feather].map(p=>w.CircuitMindParts.peripheral(p))
+ const pin=(p,label)=>p.pads.find(a=>a.label===label).id
+ const [vin,sg,sd]=['VIN','GND','SDI/SDA'].map(x=>pin(sensor,x))
+ const [vdd,cg,cd]=['3.3V','GND','SDA'].map(x=>pin(feather,x))
+ const guidance=loads[1].electricalEvidence.digitalInputGuidance
+ assert.ok(guidance.pinIds.includes(cd));assert.ok(!guidance.pinIds.includes(pin(feather,'SCK')))
+ loads[0].stressOperating={terminalVoltages:{[vin]:{volts:5,reference:'bench'},[sg]:{volts:0,reference:'bench'}}}
+ loads[1].stressOperating={terminalVoltages:{[vdd]:{volts:3.3,reference:'bench'}}}
+ const wires=[[{i:0,pad:sd},{i:1,pad:cd}],[{i:0,pad:sg},{i:1,pad:cg}]]
+ const resolve=e=>({pad:[sensor,feather][e.i].pads.find(p=>p.id===e.pad)})
+ const findings=()=>inspectElectricalSafety(studioSafetyTopology({loads},wires,resolve)).findings.filter(f=>f.rule==='CM-PULLUP-INPUT-001')
+ let f=findings();assert.equal(f.length,1);assert.equal(f[0].severity,'Review')
+ assert.equal(f[0].calculation.highVolts,5);assert.ok(Math.abs(f[0].calculation.maximumVolts-3.6)<1e-9)
+ assert.match(f[0].source,/espressif\.com/)
+ loads[0].stressOperating.terminalVoltages[vin].volts=3.6
+ assert.equal(findings().length,0)
+ loads[0].stressOperating.terminalVoltages[vin].volts=3.61
+ assert.equal(findings()[0].severity,'Review')
+ loads[1].stressOperating.terminalVoltages[vdd].volts=3.0
+ assert.equal(findings()[0].severity,'Unknown')
+ loads[1].stressOperating.terminalVoltages[vdd].volts=3.3
+ loads[1].stressOperating.powerState='off'
+ assert.equal(findings()[0].severity,'Unknown')
+ loads[1].stressOperating.powerState='on'
+ wires.pop();assert.equal(findings()[0].severity,'Unknown')
+})
+test('parallel documented pull-ups use conductance and reject missing or conflicting conditions',()=>{
+ const check={component:'instance:0',pins:['sda'],powered:true,commonReturn:true,
+  guidance:{source:'https://example.org/input',supplyRange:[3,3.6],highMaximumOffset:0.3},
+  supply:{volts:3.3,reference:'bench'},ground:{volts:0,reference:'bench'},
+  branches:[{ohms:10000,rail:{volts:5,reference:'bench'}},{ohms:20000,rail:{volts:3.3,reference:'bench'}}]}
+ const inspect=()=>inspectElectricalSafety({pullupInputChecks:[check]}).findings.filter(f=>f.rule==='CM-PULLUP-INPUT-001')
+ const finding=inspect()[0];assert.equal(finding.severity,'Review')
+ assert.ok(Math.abs(finding.calculation.highVolts-(5/10000+3.3/20000)/(1/10000+1/20000))<1e-9)
+ check.branches[1].rail.reference='isolated';assert.equal(inspect()[0].severity,'Unknown')
+ check.branches[1].rail.reference='bench';check.branches[1].ohms=0;assert.equal(inspect()[0].severity,'Unknown')
+ check.branches.pop();check.supply.volts=4;assert.equal(inspect()[0].severity,'Unknown')
+})

@@ -546,3 +546,5 @@ pinned, licensed board files and exact revision evidence as they become availabl
 ## Production visual and signal follow-up
 
 The [production verification](../competition/verification/visual-usability/final-visual-203b137/README.md) records fresh browser journeys, reconciled registry counts and a tablet toolbar fix. [VL53L0X guidance](../competition/verification/visual-usability/vl53-shutdown-guidance/README.md) now reaches the inspector and wired safety review. This adds field-level evidence, not a fully verified profile. Continue exact-variant manufacturer evidence and physical pin-position verification; 35 profiles remain partial and zero fully verified.
+
+[Pull-up input compatibility](../competition/verification/visual-usability/pullup-input-compatibility/README.md) now checks documented breakout resistor nets against the ESP32-S3 RTC-domain input guidance on the exact Feather variant. The browser journey verifies a review finding and its resolution after a rail correction. Full manufacturer verification remains open.

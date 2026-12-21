@@ -133,3 +133,5 @@ The previous assistant response and the current thread’s prior prompts are par
 [Board pull-ups](verification/visual-usability/board-pullups/README.md) records pinned resistor-net extraction and Studio evidence.
 
 [Production visual follow-up](verification/visual-usability/final-visual-203b137/README.md) records fresh screenshots, five module journeys, IDE and release checks, and the tablet toolbar correction. [VL53L0X signal guidance](verification/visual-usability/vl53-shutdown-guidance/README.md) records the source-backed input review and browser test.
+
+[Pull-up compatibility](verification/visual-usability/pullup-input-compatibility/README.md) records the ESP32-S3 input guidance, physical wiring, rail correction and browser evidence.

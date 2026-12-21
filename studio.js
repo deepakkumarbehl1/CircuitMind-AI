@@ -1169,6 +1169,51 @@ window.approveVoltageDividerCorrection=plan=>{
  fit()
  return {status:'applied',result}
 }
+function appendFindingEvidence(container,record,loads,locate){
+ const metadata=document.createElement('div');metadata.className='finding-evidence'
+ const row=(label,value)=>{
+  if(value==null||value==='')return
+  const line=document.createElement('div'),title=document.createElement('span')
+  title.className='finding-evidence-label';title.textContent=label;line.append(title,' ',value);metadata.append(line)
+ }
+ const sourceLink=(url,label)=>{
+  if(typeof url!=='string'||!/^https:\/\//i.test(url))return null
+  const link=document.createElement('a');link.href=url;link.target='_blank';link.rel='noopener noreferrer';link.textContent=label;return link
+ }
+ row('Rule',record.rule||record.kind||'CircuitGuard')
+ row('Evidence',record.classification||record.verification||'deterministic')
+ const source=sourceLink(record.source,'Manufacturer or specification source ↗')
+ if(source)metadata.append(source)
+ const describe=(component,pin)=>{
+  const match=String(component||'').match(/^instance:(\d+)$/),load=match?loads[Number(match[1])]:null
+  const pad=load?.definition?.pads?.find(p=>p.id===pin)
+  const repeated=pad&&load.definition.pads.filter(p=>p.label===pad.label).length>1
+  return [load?.name||component,pad?.label?(pad.label+(repeated?' ('+pad.id+')':'')):pin].filter(Boolean).join(' · ')
+ }
+ row('Affected',Array.isArray(record.affected)?record.affected.map(c=>describe(c)).join(', '):null)
+ row('Terminals',Array.isArray(record.terminals)?record.terminals.map(t=>describe(t.component||t.id,t.pin||t.pad)).filter(Boolean).join(', '):null)
+ row('Consequence',record.consequence);row('Recommended solution',record.recommendation||record.correction)
+ if(record.calculation&&typeof record.calculation==='object'){
+  const calculation=document.createElement('details'),summary=document.createElement('summary'),list=document.createElement('dl')
+  calculation.className='finding-calculation';summary.textContent='Calculation details';calculation.append(summary,list)
+  const label=key=>String(key).replace(/([a-z0-9])([A-Z])/g,'$1 $2').replace(/^./,c=>c.toUpperCase())
+  const format=value=>typeof value==='number'?new Intl.NumberFormat(undefined,{maximumSignificantDigits:6}).format(value):
+   typeof value==='object'?JSON.stringify(value):String(value)
+  for(const [key,value] of Object.entries(record.calculation)){
+   if(value==null)continue
+   const term=document.createElement('dt'),description=document.createElement('dd');term.textContent=label(key)
+   if(key==='sources'&&Array.isArray(value)){
+    value.forEach((url,i)=>{const link=sourceLink(url,'Source '+(i+1)+' ↗');if(link)description.append(link,' ')})
+   }else description.textContent=format(value)
+   list.append(term,description)
+  }
+  metadata.append(calculation)
+ }
+ container.append(metadata)
+ if(record.terminals?.length||record.affected?.length){
+  const button=document.createElement('button');button.type='button';button.className='finding-locate';button.textContent='Locate on canvas';button.onclick=()=>locate(record);container.append(button)
+ }
+}
 function draw(){
  $('apply').hidden=true;$('proposal').textContent='';version++;dashboard();$('reply').textContent=''
  project.circuits[project.current]=d
@@ -1194,7 +1239,7 @@ function draw(){
  const locateFinding=finding=>{const terminal=finding?.terminals?.[0];const match=String(terminal?.component||'').match(/instance:(\d+)/);if(match){idx=Number(match[1]);edit()}if(terminal?.pin){const node=$('map')?.querySelector('[data-node="'+(match?Number(match[1]):0)+'"][data-pad="'+terminal.pin+'"]');node?.focus();node?.scrollIntoView?.({block:'center',inline:'center'})}else $('map')?.scrollIntoView({block:'center'})}
  const seenIssues=new Set(), evidenceGroups=new Map()
  for(const [type,msg,entry] of issues){const el=document.createElement('div'),p=document.createElement('p');const record=entry||findingRecords.find(f=>f.severity===type&&((f.message||'').includes(msg.split(': ').pop())||String(f.reason||'').includes(msg.split(': ').pop())));const key=JSON.stringify([type,msg,record]);if((type==='Unknown'||type==='Unverified')&&seenIssues.has(key))continue;seenIssues.add(key)
-  el.className='issue '+type;const badge=document.createElement('strong');badge.textContent=type;el.append(badge);p.textContent=msg;el.append(p);if(record){const meta=document.createElement('small');meta.textContent=(record.rule||record.kind||'CircuitGuard')+' · '+(record.classification||record.verification||'deterministic')+(record.source?' · '+record.source:'');el.append(meta);const detail=(label,value)=>{if(value==null||value==='')return;const line=document.createElement('small');line.textContent=label+': '+(typeof value==='object'?JSON.stringify(value):value);el.append(line)};detail('Affected components',record.affected?.join?.(', '));detail('Terminals',record.terminals?.map?.(t=>[t.component||t.id,t.pin||t.pad].filter(Boolean).join(':')).filter(Boolean).join(', '));detail('Consequence',record.consequence);detail('Recommended solution',record.recommendation||record.correction);detail('Calculation',record.calculation);if(record.terminals?.length||record.affected?.length){const locate=document.createElement('button');locate.type='button';locate.className='finding-locate';locate.textContent='Locate on canvas';locate.onclick=()=>locateFinding(record);el.append(locate)}}
+  el.className='issue '+type;const badge=document.createElement('strong');badge.textContent=type;el.append(badge);p.textContent=msg;el.append(p);if(record)appendFindingEvidence(el,record,d.loads,locateFinding)
   if(type==='Unknown'||type==='Unverified'){
    const category=(record?.classification||record?.verification||record?.kind||'Component specifications')+' · '+(record?.rule||record?.kind||'Specifications')
    if(!evidenceGroups.has(category))evidenceGroups.set(category,[])

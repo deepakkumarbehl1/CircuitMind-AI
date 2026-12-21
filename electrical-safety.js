@@ -86,6 +86,44 @@ function studioSafetyTopology(circuit, edges, resolvePad) {
    boardSignalChecks.push({component:'instance:'+i,pin,guidance,ground,signal})
   }
  }
+ // Match physical pull-up branches to a documented receiving input. A
+ // released open-drain bus is estimated only with a shared wired return.
+ const pullups=[]
+ for(const [i,load] of circuit.loads.entries()){
+  const e=load.electricalEvidence,pads=load.definition?.pads||[],interfaces=e?.fields?.interfaces?.value
+  if(!/^https:\/\//i.test(e?.onboardPullups?.source||''))continue
+  if(Array.isArray(interfaces)&&interfaces.includes('SPI')&&pads.some(p=>p.label==='CS'&&endpointNet(i,p.id)))continue
+  const grounds=pads.filter(p=>p.kind==='ground'||/^(GND|GROUND)$/i.test(p.label)&&/ground/i.test(e.fields?.pinFunctions?.value?.[p.id]||''))
+  for(const r of e.onboardPullups.connections||[]){
+   const signal=endpointNet(i,r.signalPin),rail=potential(i,r.railPin)
+   if(signal&&Number.isFinite(r.resistanceOhm)&&r.resistanceOhm>0)
+    pullups.push({signal:signal.id,rail,grounds:grounds.map(p=>endpointNet(i,p.id)?.id).filter(Boolean),
+     ohms:r.resistanceOhm,source:e.onboardPullups.source})
+  }
+ }
+ const pullupInputChecks=[]
+ for(const [i,load] of circuit.loads.entries()){
+  const g=load.electricalEvidence?.digitalInputGuidance
+  if(!g?.source||!Array.isArray(g.pinIds)||load.electricalEvidence.conflicts?.length)continue
+  const groundNets=(g.groundIds||[]).map(id=>endpointNet(i,id)?.id).filter(Boolean)
+  const readGroup=ids=>{
+   const readings=(ids||[]).map(id=>({connected:Boolean(endpointNet(i,id)),value:potential(i,id)}))
+   const values=readings.map(r=>r.value).filter(Boolean),first=values[0]
+   return first&&!readings.some(r=>r.connected&&!r.value)&&values.every(v=>v.volts===first.volts&&v.reference===first.reference)?first:null
+  }
+  const pinsByNet=new Map()
+  for(const pin of g.pinIds){
+   const signal=endpointNet(i,pin),branches=pullups.filter(p=>p.signal===signal?.id)
+   if(!signal||!branches.length)continue
+   if(!pinsByNet.has(signal.id))pinsByNet.set(signal.id,{pins:[],branches})
+   pinsByNet.get(signal.id).pins.push(pin)
+  }
+  for(const {pins,branches} of pinsByNet.values()){
+   pullupInputChecks.push({component:'instance:'+i,pins,guidance:g,supply:readGroup(g.supplyIds),
+    ground:readGroup(g.groundIds),powered:load.stressOperating?.powerState!=='off',
+    commonReturn:branches.every(b=>b.grounds.some(id=>groundNets.includes(id))),branches})
+  }
+ }
  for (const [i,part] of [[-1,circuit],...circuit.loads.entries()]) {
   const {inputLimits={},pinLimits={}}=part.stressRatings||{}
   const functions=part.stressOperating?.pinFunctions||{}
@@ -131,7 +169,7 @@ function studioSafetyTopology(circuit, edges, resolvePad) {
  }
  return {loads:circuit.loads.map((load,index) => ({
   ...load,id:'instance:' + index,stressRatings:componentStressBinding(load)
- })),nets,i2cDevices,spiDevices,boardSignalChecks,powerTree:circuit.powerTree,powerSources:circuit.powerSources,regulators:circuit.regulators}
+ })),nets,i2cDevices,spiDevices,boardSignalChecks,pullupInputChecks,powerTree:circuit.powerTree,powerSources:circuit.powerSources,regulators:circuit.regulators}
 }
 
 function inspectWiredInterfaces(nets,add){
@@ -216,6 +254,36 @@ function inspectSharedPwmTimers(nets,add){
 function inspectElectricalSafety(circuit={}){
  const findings=[],loads=Array.isArray(circuit.loads)?circuit.loads:[],nets=Array.isArray(circuit.nets)?circuit.nets:Array.isArray(circuit.wires)?circuit.wires:[]
  const add=(rule,severity,message,extra={})=>{const verification=extra.verification||'deterministic';const classification=extra.classification||(verification==='unknown'?'missing-specification':extra.calculation?.method==='bracketed-conservative'?'conservative-estimate':extra.calculation?'calculated-risk':'deterministic-incompatibility');const consequence=extra.consequence||(severity==='Critical'?'Continuing with this condition may damage hardware or create an unsafe operating state.':severity==='Unknown'?'Safety cannot be established until the missing specification or operating evidence is supplied.':'This condition may cause unreliable operation and requires engineering review.');findings.push({rule,severity,message,verification,classification,affected:extra.affected||[],terminals:extra.terminals||[],source:extra.source||null,correction:extra.correction||null,recommendation:extra.recommendation||null,calculation:extra.calculation||null,consequence,missingComponent:extra.missingComponent||null})}
+ for(const check of circuit.pullupInputChecks||[]){
+  const {guidance:g,supply,ground,branches}=check
+  if(!/^https:\/\//i.test(g?.source||'')||!Array.isArray(branches)||!branches.length||
+   !Array.isArray(g.supplyRange)||g.supplyRange.length!==2||!g.supplyRange.every(Number.isFinite)||
+   g.supplyRange[0]>g.supplyRange[1]||!Number.isFinite(g.highMaximumOffset)||g.highMaximumOffset<0)continue
+  const extra={affected:[check.component],terminals:(check.pins||[]).map(pin=>({component:check.component,pin})),source:g.source}
+  if(!check.powered||!check.commonReturn||!Number.isFinite(supply?.volts)||!Number.isFinite(ground?.volts)||
+   !supply.reference||supply.reference!==ground.reference||branches.some(b=>!Number.isFinite(b.rail?.volts)||
+    b.rail.reference!==ground.reference||!Number.isFinite(b.ohms)||b.ohms<=0)){
+   add('CM-PULLUP-INPUT-001','Unknown','Pull-up input compatibility needs powered rails and a shared documented return.',{...extra,verification:'unknown'})
+   continue
+  }
+  const vdd=supply.volts-ground.volts
+  if(vdd<g.supplyRange[0]||vdd>g.supplyRange[1]){
+   add('CM-PULLUP-INPUT-001','Unknown','The controller supply is outside the documented input guidance range.',{...extra,verification:'unknown'})
+   continue
+  }
+  if(Number.isFinite(g.characterizationVoltage)&&Math.abs(vdd-g.characterizationVoltage)>1e-6){
+   add('CM-PULLUP-INPUT-001','Unknown','The digital input guidance is characterized at a different supply voltage.',{...extra,verification:'unknown'})
+   continue
+  }
+  const conductance=branches.reduce((sum,b)=>sum+1/b.ohms,0)
+  const high=branches.reduce((sum,b)=>sum+(b.rail.volts-ground.volts)/b.ohms,0)/conductance
+  if(high>vdd+g.highMaximumOffset+1e-9)
+   add('CM-PULLUP-INPUT-001','Review','The documented bus pull-ups can raise this input above its digital high-voltage guidance.',{
+    ...extra,correction:'Match the pull-up rail to the controller logic supply or use a suitable bidirectional level translator.',
+    calculation:{method:'unloaded-pullup-estimate',highVolts:high,maximumVolts:vdd+g.highMaximumOffset,
+     equivalentOhms:1/conductance,sources:branches.map(b=>b.source),
+     condition:'Released open-drain bus, documented pull-ups only. Other drivers, leakage and rise time are not modeled.'}})
+ }
  for(const check of circuit.boardSignalChecks||[]){
   const {guidance:g,signal,ground}=check
   if(g?.direction!=='input'||!/^https:\/\//i.test(g.source||'')||

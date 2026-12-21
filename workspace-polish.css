@@ -232,6 +232,14 @@ main>header .project-menu>summary{font-size:0!important}
 
 /* Keep open canvas tools above the component drawer. */
 #Studio #tools{z-index:20}
+.finding-evidence{display:grid;gap:5px;margin-top:8px;font-size:12px;font-weight:400;color:var(--muted);overflow-wrap:anywhere}
+.finding-evidence-label{font-weight:700;color:var(--text);margin-right:4px}
+.finding-evidence a{color:var(--accent);text-decoration:underline}
+.finding-calculation{border:1px solid var(--line);border-radius:9px;padding:7px 10px;background:var(--surface)}
+.finding-calculation summary{cursor:pointer;font-weight:650}
+.finding-calculation dl{display:grid;grid-template-columns:minmax(80px,1fr) minmax(0,2fr);gap:5px 12px;margin:8px 0 0}
+.finding-calculation dt{font-weight:650;color:var(--text)}
+.finding-calculation dd{margin:0;overflow-wrap:anywhere}
 /* The floating toolbar is centered once within the canvas. Sticky positioning
    plus auto margins and a transform previously shifted it under the sidebar. */
 main[data-route=Architect] #Studio #tools{
