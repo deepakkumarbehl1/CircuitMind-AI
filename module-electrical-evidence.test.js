@@ -3,6 +3,34 @@ const {evidenceFor}=require('./module-electrical-evidence')
 const {applyElectricalEvidence}=require('./electrical-bridge')
 const {inspectElectricalSafety,studioSafetyTopology}=require('./electrical-safety')
 
+test('INA219 separates supply and sense limits using actual wired potentials',()=>{
+ const w=registry(),p=w.CircuitMindPhysicalLibrary.search('Adafruit INA219').find(p=>p.libraryElectricalEvidence)
+ assert.ok(p)
+ const load=w.CircuitMindParts.peripheral(p),pin=name=>p.pads.find(p=>p.label===name).id
+ const labels=['VCC','GND','VIN+','VIN-'],ids=labels.map(pin)
+ assert.equal(load.electricalEvidence.differentialInputs.positiveId,ids[2])
+ assert.match(load.electricalEvidence.fields.senseAbsolute.source,/ti\.com/)
+ const values=volts=>{load.stressOperating={terminalVoltages:Object.fromEntries(ids.map((id,i)=>[id,{volts:volts[i],reference:'bench'}]))}}
+ const wires=ids.map((id,i)=>[{i:0,pad:id},{i:i+1,pad:'test'}])
+ const resolve=e=>e.i===0?{pad:p.pads.find(p=>p.id===e.pad)}:{pad:{kind:'unknown'}}
+ const findings=()=>inspectElectricalSafety(studioSafetyTopology({loads:[load,{},{},{},{}]},wires,resolve)).findings
+ values([3.3,0,24,23.95]);assert.equal(findings().filter(f=>f.rule.startsWith('CM-SENSE')).length,0)
+ values([2.8,0,26.1,25.9])
+ assert.ok(findings().some(f=>f.rule==='CM-RAIL-001'))
+ assert.ok(findings().some(f=>f.rule==='CM-SENSE-002'))
+ values([3.3,0,26,26]);assert.equal(findings().filter(f=>f.rule.startsWith('CM-SENSE')).length,0)
+ values([3.3,0,-0.4,0]);assert.ok(findings().some(f=>f.rule==='CM-SENSE-002'))
+ values([3.3,0,24,23.95]);load.stressOperating.terminalVoltages[ids[2]].reference='other'
+ assert.ok(findings().some(f=>f.rule==='CM-SENSE-001'))
+ // The breakout exposes multiple physical connectors with the same roles.
+ const alternate=labels.map(label=>p.pads.filter(p=>p.label===label).at(-1).id)
+ load.stressOperating={terminalVoltages:Object.fromEntries(alternate.map((id,i)=>[id,{volts:[3.3,0,27,26.9][i],reference:'bench'}]))}
+ const alternateWires=alternate.map((id,i)=>[{i:0,pad:id},{i:i+1,pad:'test'}])
+ const alternateFindings=()=>inspectElectricalSafety(studioSafetyTopology({loads:[load,{},{},{},{}]},alternateWires,resolve)).findings
+ assert.ok(alternateFindings().some(f=>f.rule==='CM-SENSE-002'))
+ load.electricalEvidence.conflicts=['unresolved'];assert.equal(findings().filter(f=>f.rule.startsWith('CM-SENSE')).length,0)
+})
+
 test('ADS1115 manufacturer input limits follow the actual supply and return on every wired channel',()=>{
  const w=registry(),p=w.CircuitMindPhysicalLibrary.search('ADS1115').find(p=>p.libraryElectricalEvidence)
  const load=w.CircuitMindParts.peripheral(p),id=label=>p.pads.find(p=>p.label===label).id

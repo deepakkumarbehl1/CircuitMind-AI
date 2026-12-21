@@ -1,0 +1,8 @@
+{
+  "physicalWires": 4,
+  "sourceLink": true,
+  "absoluteFaultCorrected": true,
+  "independentSupplyFindingPreserved": true,
+  "persisted": true,
+  "errors": []
+}

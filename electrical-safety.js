@@ -194,8 +194,8 @@ function inspectElectricalSafety(circuit={}){
   const findNet=pin=>nets.find(n=>(n.terminals||[]).some(t=>t.component===l.id&&t.pin===pin))
   for(const rail of evidence?.supplyRails||[]){
    if(!rail.source||!Number.isFinite(rail.minimum)||!Number.isFinite(rail.maximum)||rail.minimum>rail.maximum)continue
-   const supply=(rail.pinIds||[]).map(findNet).find(Boolean)
-   if(!supply)continue
+   const supplies=[...new Set((rail.pinIds||[]).map(findNet).filter(Boolean))]
+   for(const supply of supplies){
    const returns=(rail.groundIds||[]).map(findNet).filter(Boolean)
    const ground=returns.find(n=>n.reference&&n.reference===supply.reference&&Number.isFinite(n.actualVoltage))
    const extra={affected:[l.name||l.id],source:rail.source,terminals:supply.terminals}
@@ -208,7 +208,39 @@ function inspectElectricalSafety(circuit={}){
      add('CM-RAIL-001','Review','Supply is outside the documented operating range of '+rail.minimum+'–'+rail.maximum+' V.',
       {...extra,correction:'Check the supply and its return against the manufacturer guide.'})
    }
+   }
   }
+ }
+ // Differential sense inputs can monitor a bus separate from the IC supply.
+ for(const l of loads){
+  const d=l.electricalEvidence?.differentialInputs
+  if(!d?.source||l.electricalEvidence.conflicts?.length||
+    ![d.positiveId,d.negativeId,d.groundId].every(Boolean))continue
+  const bounds=[d.commonModeMinimum,d.commonModeMaximum,d.absolutePinMinimum,d.absolutePinMaximum,d.absoluteDifferentialMaximum]
+  if(!bounds.every(Number.isFinite)||d.commonModeMinimum>d.commonModeMaximum||
+     d.absolutePinMinimum>d.absolutePinMaximum||d.absoluteDifferentialMaximum<0)continue
+  const find=pin=>nets.find(n=>(n.terminals||[]).some(t=>t.component===l.id&&t.pin===pin))
+  const findGroup=(ids,fallback)=>{
+   const groups=[...new Set((ids||[fallback]).map(find).filter(Boolean))]
+   const first=groups[0]
+   return {connected:groups.length>0,net:groups.every(n=>Number.isFinite(n.actualVoltage)&&
+    n.reference===first.reference&&Math.abs(n.actualVoltage-first.actualVoltage)<1e-9)?first:null}
+  }
+  const positive=findGroup(d.positiveIds,d.positiveId),negative=findGroup(d.negativeIds,d.negativeId)
+  const pos=positive.net,neg=negative.net,ground=findGroup(d.groundIds,d.groundId).net
+  if(!positive.connected&&!negative.connected)continue
+  const extra={affected:[l.name||l.id],source:d.source,terminals:[...(pos?.terminals||[]),...(neg?.terminals||[])]}
+  if(![pos,neg,ground].every(n=>n&&Number.isFinite(n.actualVoltage)&&typeof n.reference==='string'&&n.reference&&n.reference===ground?.reference)){
+   add('CM-SENSE-001','Unknown','Sense input voltages require both inputs and a common documented return.',{...extra,verification:'unknown'})
+   continue
+  }
+  const p=pos.actualVoltage-ground.actualVoltage,m=neg.actualVoltage-ground.actualVoltage,cm=(p+m)/2,eps=1e-9
+  if(p<d.absolutePinMinimum-eps||p>d.absolutePinMaximum+eps||m<d.absolutePinMinimum-eps||m>d.absolutePinMaximum+eps||
+     Math.abs(p-m)>d.absoluteDifferentialMaximum+eps)
+   add('CM-SENSE-002','Critical','Sense inputs exceed a documented absolute voltage limit.',extra)
+  if(cm<d.commonModeMinimum-eps||cm>d.commonModeMaximum+eps)
+   add('CM-SENSE-003','Review','Sense common-mode voltage is outside the documented operating range.',
+    {...extra,source:d.commonModeSource||d.source})
  }
  // ADC input limits are relative to the actual supply and return, never
  // the nominal board voltage or the programmed gain/full-scale setting.

@@ -119,3 +119,5 @@ The previous assistant response and the current thread’s prior prompts are par
 [C3 header functions](verification/visual-usability/c3-header-functions/README.md) records the manufacturer comparison and its geometry limitations.
 
 [Expanded header functions](verification/visual-usability/expanded-header-functions/README.md) records C6 and S3 comparisons and source-image center measurements.
+
+[INA219 manufacturer limits](verification/visual-usability/ina219-manufacturer-limits/README.md) records separate supply and sense checks in Studio.

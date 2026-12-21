@@ -668,8 +668,8 @@
   "name": "Adafruit INA219",
   "source": "https://learn.adafruit.com/adafruit-ina219-current-sensor-breakout/pinouts",
   "voltage": [
-   3.3,
-   5
+   2.7,
+   5.5
   ],
   "interfaces": [
    "I2C"
@@ -684,7 +684,8 @@
    "VIN-": "Negative shunt measurement input"
   },
   "notes": [
-   "Check supply and logic compatibility for the exact board revision."
+   "Adafruit specifies 2.7–5.5 V for the breakout. TI specifies 3–5.5 V for the INA219; use the narrower range until the exact board and die are verified.",
+   "Sense inputs monitor a separate bus. Match VIN to the controller logic supply."
   ]
  },
  "adafruit_cc5b3ba21102141e0b29d49141454cc8_1": {
@@ -860,6 +861,13 @@
   ]
  ]
 })
+ guides['adafruit_b21ee4c5056f980ff4c35523d2cbe416_1'].deviceLimits={
+  source:'https://www.ti.com/lit/ds/symlink/ina219.pdf#page=4',
+  supply:{pin:'VCC',ground:'GND',minimum:3,maximum:5.5},
+  differential:{positive:'VIN+',negative:'VIN-',ground:'GND',
+   commonModeMinimum:0,commonModeMaximum:26,absolutePinMinimum:-0.3,absolutePinMaximum:26,
+   absoluteDifferentialMaximum:26}
+ }
  function evidenceFor(profile){
   const guide=guides[profile?.variant]
   if(!guide||profile.name!==guide.name||profile.sourceReview||profile.assetStatus!=='source-backed-physical-artwork')return null
@@ -886,13 +894,32 @@
      condition:'TI ADS1115 IC specification. Breakout limits and total board current may differ.'}
    }
   }
+  if(guide.deviceLimits){
+   const d=guide.deviceLimits
+   fields.dieSupply={value:'3–5.5 V',source:d.source,ratingType:'recommended-operating',
+    condition:'TI INA219 VS limits. The breakout guide specifies 2.7–5.5 V.'}
+   fields.senseCommonMode={value:'0–26 V',source:'https://www.ti.com/product/INA219',
+    ratingType:'recommended-operating',condition:'Common-mode sense voltage relative to GND.'}
+   fields.senseAbsolute={value:'−0.3 to 26 V per input; ±26 V differential',source:d.source,
+    ratingType:'absolute-maximum',condition:'Stress limits do not establish functional operation.'}
+  }
   const adcInputs=guide.adcInputs?{...guide.adcInputs,
    pinIds:pads.filter(p=>guide.adcInputs.labels.includes(String(p.label).toUpperCase())).map(p=>p.id),
    supplyId:pads.find(p=>String(p.label).toUpperCase()===guide.adcInputs.supply)?.id,
    groundId:pads.find(p=>String(p.label).toUpperCase()===guide.adcInputs.ground)?.id}:null
   const supplyRails=(guide.rails||[]).map(r=>({pinIds:pads.filter(p=>String(p.label).toUpperCase()===r.pin).map(p=>p.id),
    groundIds:pads.filter(p=>String(p.label).toUpperCase()===r.ground).map(p=>p.id),minimum:r.minimum,maximum:r.maximum,source}))
-  return {identity:profile.name,variant:profile.variant,source,sources:[source,...(guide.adcInputs?[guide.adcInputs.source]:[])],status:'partial',fields,supplyRails,adcInputs,
+  const d=guide.deviceLimits,pinIds=label=>pads.filter(p=>String(p.label).toUpperCase()===label).map(p=>p.id)
+  const pinId=label=>pinIds(label)[0]
+  if(d){
+   const r=d.supply
+   supplyRails.push({pinIds:pinIds(r.pin),groundIds:pinIds(r.ground),minimum:r.minimum,maximum:r.maximum,source:d.source})
+  }
+  const differentialInputs=d?{...d.differential,positiveId:pinId(d.differential.positive),
+   negativeId:pinId(d.differential.negative),groundId:pinId(d.differential.ground),source:d.source,
+   positiveIds:pinIds(d.differential.positive),negativeIds:pinIds(d.differential.negative),groundIds:pinIds(d.differential.ground),
+   commonModeSource:'https://www.ti.com/product/INA219'}:null
+  return {identity:profile.name,variant:profile.variant,source,sources:[source,...(guide.adcInputs?[guide.adcInputs.source]:[]),...(d?[d.source,'https://www.ti.com/product/INA219']:[])],status:'partial',fields,supplyRails,adcInputs,differentialInputs,
    conditions:guide.notes,conflicts:[],evidence:[],unknownFields:['absoluteMaximum','current','thermal limits','physical revision'],
    document:{name:'Adafruit manufacturer pinout guide',variant:profile.variant},i2cDefaultAddress:guide.address??null}
  }
