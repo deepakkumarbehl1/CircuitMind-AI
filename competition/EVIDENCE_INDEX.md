@@ -69,3 +69,5 @@ The previous assistant response and the current thread’s prior prompts are par
 [Visual and wiring follow-up](verification/visual-usability/wiring-followup/README.md) records the exhaustive geometry audit, real browser journeys, full pin-map verification, source coverage and remaining electrical limitations.
 
 [Visual and source verification follow-up](verification/visual-usability/source-and-browser-followup/README.md) records the latest browser, registry and manufacturer-board checks. [Design proposal](verification/visual-usability/design-proposal/README.md) awaits owner approval.
+
+[Final visual review](verification/visual-usability/final-review/README.md) records fresh Studio, artwork, board, release and simulation evidence, the reference-selection correction, and remaining verification limits. The design proposal remains preview-only.

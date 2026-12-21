@@ -465,3 +465,5 @@ The goal remains open for broad manufacturer pinout verification, source licensi
 ## Design proposal awaiting approval
 
 The current owner request asks to see the modern design before implementation. Seven workspace previews are in [design-proposal](../competition/verification/visual-usability/design-proposal/README.md). Production styling remains unchanged. The [latest verification](../competition/verification/visual-usability/source-and-browser-followup/README.md) records the preceding pin, artwork and browser checks and their limitations.
+
+The [final review](../competition/verification/visual-usability/final-review/README.md) records 389 passing tests, fresh browser journeys and a correction to stale reference selections. The expanded design preview includes mobile spacing, pin cards, grouped instruments, Build headings and a finding breakdown. Full production styling awaits owner approval. Manufacturer verification remains incomplete for most component records.

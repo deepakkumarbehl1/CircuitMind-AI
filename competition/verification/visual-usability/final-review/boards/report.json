@@ -1,0 +1,33 @@
+{
+  "transport": "real loopback HTTP and mouse",
+  "results": [
+    {
+      "variant": "adafruit_136a07ae8aaf30250653a8807cd44496_1",
+      "headerPositions": 7,
+      "portNets": 0,
+      "connected": [
+        "JP2:3"
+      ],
+      "screenshot": "Adafruit-BME280.png"
+    },
+    {
+      "variant": "adafruit_f744bdce577b81d3e9eea180f60030cf_7",
+      "headerPositions": 7,
+      "portNets": 0,
+      "connected": [
+        "JP1:3"
+      ],
+      "screenshot": "Adafruit-VL53L0X-Time-of-Flight-Distance-Sensor.png"
+    },
+    {
+      "variant": "adafruit_b2adbcfe96d0f97ca6979475a8838735_1",
+      "headerPositions": 28,
+      "portNets": 6,
+      "connected": [
+        "JP1:13",
+        "JP3:6"
+      ],
+      "screenshot": "Adafruit-ESP32-S3-Reverse-TFT-Feather.png"
+    }
+  ]
+}

@@ -9,32 +9,22 @@
     library.append(panel)
     const pins = panel.querySelector('#universalPins'), selection = panel.querySelector('#universalSelection')
     let selected = null
-    const placed = []
+    const exactProfiles = { 'ds3231-adafruit-breakout': 'rtc@1', 'drv8833-adafruit-breakout': 'drv@1' }
+    const physicalFor = def => (window.CircuitMindParts?.definitions || []).find(part => part.id === exactProfiles[def.identity.id])
     const escape = value => String(value).replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char])
     function draw(def) {
       selected = def
-      selection.textContent = def.identity.variant + ' · ' + def.pins.length + ' pins loaded automatically · ' + (def.evidence.status === 'illustrative-generated' ? 'illustrative asset' : 'source-backed')
+      panel.querySelector('#placeUniversal').disabled = !physicalFor(def)
+      selection.textContent = def.identity.variant + ' · ' + def.pins.length + ' reference pins · ' + (physicalFor(def) ? 'linked physical definition' : 'physical mapping unverified')
       pins.replaceChildren()
       def.pins.forEach(pin => { const item = document.createElement('span'); item.className = 'universal-pin-row'; item.textContent = pin.label + ' · ' + pin.kind + (pin.reserved ? ' · reserved' : ''); pins.append(item) })
     }
     panel.querySelector('#placeUniversal').onclick = () => {
       if (!selected) return
-      const defs = window.CircuitMindParts?.definitions || []
-      const wanted = String(selected.identity.variant).toLowerCase()
-      let physical = defs.find(definition => definition.name.toLowerCase() === wanted || definition.name.toLowerCase().includes(wanted))
-      const exactProfiles = { 'ds3231-adafruit-breakout': 'rtc@1', 'drv8833-adafruit-breakout': 'drv@1' }
-      if (!physical && exactProfiles[selected.identity.id]) physical = defs.find(definition => definition.id === exactProfiles[selected.identity.id])
-      if (!physical && selected.identity.category === 'board') {
-        const family = String(selected.identity.family || selected.identity.manufacturer || '').toLowerCase()
-        const sku = wanted.match(/esp32-(s3|c3|c6|p4)/)?.[1]
-        physical = defs.find(definition => sku && definition.name.toLowerCase().includes('esp32-' + sku))
-      }
-      if (physical && selected.physical.asset && !physical.asset) physical = { ...physical, asset: selected.physical.asset, assetStatus: selected.evidence.status }
-      if (!physical && typeof window.chooseHardware === 'function') {
-        physical = { type: selected.identity.category === 'board' ? 'board' : 'module', name: selected.identity.variant, w: selected.physical.width || 220, h: selected.physical.height || 140, asset: selected.physical.asset, pads: selected.pins.map((pin, index) => ({ id: pin.id, label: pin.label, gpio: Number(String(pin.label).replace(/^GPIO/i, '')) || null, kind: pin.kind, x: pin.x, y: pin.y, locked: pin.reserved })), source: selected.evidence.sources[0] || null, art: selected.identity.category === 'board' ? 'generic' : 'symbol' }
-      }
+      // A family or substring match can silently substitute a different board.
+      // Only explicitly linked physical definitions may replace this variant.
+      const physical = physicalFor(selected)
       if (physical && typeof window.chooseHardware === 'function') { window.chooseHardware(physical); return }
-      placed.push(selected); renderStage()
     }
     function update() {
       const query = document.getElementById('filter')?.value || ''
@@ -43,7 +33,15 @@
       const list = document.createElement('div'); list.id = 'universalVariantList'
       matches.forEach(def => { const button = document.createElement('button'); button.type = 'button'; button.className = 'universal-result'; button.innerHTML = '<b>' + escape(def.identity.variant) + '</b><small>' + escape(def.identity.manufacturer || 'Unknown manufacturer') + ' · ' + escape(def.identity.category) + ' · ' + def.pins.length + ' pins</small>'; button.onclick = () => draw(def); list.append(button) })
       panel.prepend(list)
-      if (!selected && matches[0]) draw(matches[0])
+      if (!matches.some(def => def.identity.id === selected?.identity.id)) {
+        selected = null
+        if (matches[0]) draw(matches[0])
+        else {
+          selection.textContent = 'No matching reference variant'
+          pins.replaceChildren()
+          panel.querySelector('#placeUniversal').disabled = true
+        }
+      }
     }
     document.getElementById('filter')?.addEventListener('input', update)
     update()

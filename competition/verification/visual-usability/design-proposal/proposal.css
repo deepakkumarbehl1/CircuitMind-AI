@@ -74,3 +74,137 @@ main[data-route=Simulate] #simulationPanel label{display:flex!important;flex-dir
 main[data-route=Simulate] #simulationPanel section{display:flex!important;flex-wrap:wrap!important;gap:10px!important;align-items:end!important}
 main[data-route=Simulate] #simulationPanel button,main[data-route=Simulate] #simulationPanel select{min-height:34px!important;border-radius:8px!important}
 main[data-route=Simulate] #workspaceContext{display:none!important}
+
+/* Preview palettes and compact layouts. */
+body[data-theme="Midnight Black"]{
+ --bg:#101e28!important;--surface:#192e3b!important;--surface-2:#223b49!important;
+ --text:#e4f0f4!important;--muted:#a9c0cb!important;--line:#365262!important;
+ --accent:#45c9be!important;--canvas-bg:#142733!important;--grid-color:#304b59!important
+}
+body[data-theme="Midnight Black"] main>header,
+body[data-theme="Midnight Black"] .card,
+body[data-theme="Midnight Black"] .inspector-rail,
+body[data-theme="Midnight Black"] #studioSelectedCard,
+body[data-theme="Midnight Black"] #tools,
+body[data-theme="Midnight Black"] .review-hero,
+body[data-theme="Midnight Black"] #instrumentDrawer{background:#192e3b!important;border-color:#365262!important;color:#e4f0f4!important}
+body[data-theme="Midnight Black"] main[data-route=Architect] #map,
+body[data-theme="Midnight Black"] main[data-route=Simulate] #map{
+ background-color:#142733!important;background-image:radial-gradient(#304b59 1px,transparent 1px)!important
+}
+body[data-theme="Midnight Black"] main[data-route=Learn] #workspaceSurface,
+body[data-theme="Midnight Black"] main[data-route=Review] #workspaceSurface,
+body[data-theme="Midnight Black"] main[data-route=Build] #workspaceSurface,
+body[data-theme="Midnight Black"] main[data-route=Code] #workspaceSurface{background:#101e28!important}
+body[data-theme="Midnight Black"] .home-recent{background:#213e47!important;border-color:#365262!important}
+body[data-theme="Midnight Black"] button.primary,body[data-theme="Midnight Black"] #studioAdd{background:#45c9be!important;color:#10252d!important}
+body[data-theme="Midnight Black"] main>header strong:before{color:#a9c0cb}
+body[data-theme="Nature Green"]{
+ --bg:#eef3ed!important;--surface:#fffef9!important;--surface-2:#f0f5ee!important;
+ --text:#263b32!important;--muted:#587063!important;--line:#d3e0d3!important;
+ --accent:#28775c!important;--canvas-bg:#f5f8ef!important;--grid-color:#c6d8c4!important
+}
+body[data-theme="Nature Green"] main>header #studioAdd,
+body[data-theme="Nature Green"] button.primary{background:#28775c!important;border-color:#28775c!important}
+body[data-theme="Nature Green"] main[data-route=Architect] #map,
+body[data-theme="Nature Green"] main[data-route=Simulate] #map{
+ background-color:#f5f8ef!important;background-image:radial-gradient(#c6d8c4 1px,transparent 1px)!important
+}
+@media(max-width:760px){
+ main[data-route]{display:grid!important;grid-template-columns:54px minmax(0,1fr)!important;grid-template-rows:62px minmax(0,1fr)!important;height:100dvh!important;min-height:0!important;overflow:hidden!important}
+ main[data-route]>nav#nav{grid-column:1!important;grid-row:1 / span 2!important;position:relative!important;top:auto!important;display:flex!important;flex-direction:column!important;align-items:center!important;width:54px!important;height:100dvh!important;padding:12px 5px!important;overflow-y:auto!important;overflow-x:hidden!important}
+ main[data-route]>nav#nav strong{width:34px!important;height:34px!important;margin:0 0 14px!important}
+ main[data-route]>nav#nav button{width:39px!important;height:38px!important;flex:0 0 38px!important;justify-content:center!important}
+ main[data-route]>nav#nav button span,.preview-brand,.preview-nav-label,.preview-nav-foot{display:none!important}
+ main[data-route]>header{grid-column:2!important;grid-row:1!important;min-height:62px!important;height:62px!important;padding:8px 10px!important;gap:5px!important;flex-wrap:nowrap!important}
+ main[data-route]>header strong{font-size:15px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:43vw}
+ main[data-route]>header #status{display:none!important}
+ main[data-route]>header #studioAdd{font-size:0!important;padding:8px!important}
+ main[data-route]>header #studioAdd:after{content:'＋ Part';font-size:12px}
+ main[data-route]>header #studioUndo{display:none!important}
+ main[data-route] #ideFrame{grid-column:2!important;grid-row:2!important;display:flex!important;flex-direction:column!important;min-height:0!important;height:100%!important;overflow:auto!important}
+ main[data-route] #workspaceSurface{min-width:0!important;min-height:0!important;width:100%!important;overflow:auto!important}
+ main[data-route] .ide-statusbar{display:none!important}
+ main[data-route=Architect] #map,main[data-route=Simulate] #map{min-height:330px!important}
+ main[data-route=Learn] #Home,main[data-route=Learn] #Learn{padding:18px!important}
+ main[data-route=Learn] .home-heading,main[data-route=Learn] .home-recent,main[data-route=Learn] .home-shortcuts{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:12px!important}
+ main[data-route=Learn] .home-heading h1{font-size:30px!important}
+ main[data-route=Learn] .home-preview{min-height:90px!important}
+ main[data-route=Code] #Firmware{padding:12px!important}
+}
+
+.preview-mobile-menu{display:none!important}
+@media(max-width:760px){
+ main[data-route]{grid-template-columns:minmax(0,1fr)!important;grid-template-rows:62px minmax(0,1fr)!important}
+ main[data-route]>header{grid-column:1!important;padding:8px 12px!important}
+ main[data-route]>header .preview-mobile-menu{display:grid!important;place-items:center;width:36px;height:36px;flex:0 0 36px;background:#e8f1f3;color:#17404b;border:1px solid #d0dfe4;border-radius:9px;font-size:18px}
+ main[data-route]>header strong{margin-right:auto!important;max-width:42vw}
+ main[data-route]>nav#nav{display:none!important}
+ main[data-route].preview-nav-open>nav#nav{display:flex!important;position:fixed!important;z-index:100;top:62px!important;left:0!important;width:min(280px,85vw)!important;height:calc(100dvh - 62px)!important;padding:18px 12px!important;align-items:stretch!important}
+ main[data-route].preview-nav-open>nav#nav button{width:100%!important;height:42px!important;flex:0 0 42px!important;justify-content:flex-start!important;padding:0 12px!important}
+ main[data-route].preview-nav-open>nav#nav button span{display:inline!important}
+ main[data-route] #ideFrame{grid-column:1!important}
+ main[data-route=Learn] #Home,main[data-route=Learn] #Learn{padding:20px!important}
+ main[data-route=Learn] .home-recent{padding:22px!important}
+ main[data-route=Learn] .home-recent-copy p{flex-wrap:wrap}
+}
+
+/* Review, library and inspector treatments in the approval preview. */
+.preview-review-meter{display:grid;gap:9px;margin:18px 0 0;padding-top:14px;border-top:1px solid var(--line);font-size:12px}
+.preview-review-bar{display:flex;gap:3px;height:8px;border-radius:8px;overflow:hidden;background:var(--surface-2)}
+.preview-review-bar span{border-radius:6px}
+.preview-review-legend{display:flex;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:11px}
+.preview-review-legend span:before{content:'';display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--dot);margin-right:5px}
+main[data-route=Review] #reviewFindings>aside{border-radius:18px!important;padding:22px!important}
+main[data-route=Review] #findings details{border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:8px 0;background:var(--surface)}
+main[data-route=Review] #findings summary{font-weight:650;cursor:pointer}
+main[data-route=Review] #checkStatus{padding:10px 12px;background:var(--surface-2);border-radius:10px}
+main[data-route=Architect] #studioSelectedCard header h2{font-size:18px!important;letter-spacing:-.035em!important}
+main[data-route=Architect] #studioSelectedPins{background:#e1f2ef!important;color:#245d58!important;border-radius:9px;padding:9px 11px;font-size:12px!important}
+main[data-route=Architect] #studioPinList{display:grid;gap:6px;max-height:290px;overflow:auto;padding:5px 2px;list-style:none}
+main[data-route=Architect] #studioPinList li{border:1px solid var(--line);background:var(--surface-2);border-radius:9px;padding:8px;display:flex;flex-wrap:wrap;gap:5px;align-items:center}
+main[data-route=Architect] #studioPinList li span{flex:1 1 100%;font-size:12px;line-height:1.5;overflow-wrap:anywhere}
+main[data-route=Architect] #studioPinList li span strong{display:block;font-size:14px;color:var(--text)}
+main[data-route=Architect] #studioPinList li span small{display:block;font-size:11px;color:var(--muted)}
+main[data-route=Architect] #studioPinList button{font-size:11px!important;border-radius:7px!important}
+.component-drawer-heading{padding:12px!important;border-bottom:1px solid var(--line)!important;gap:8px!important}
+#parts .physical-card{border:1px solid var(--line)!important;border-radius:12px!important;background:var(--surface)!important;box-shadow:0 2px 5px #18374a0a!important;gap:10px!important;padding:10px!important;align-items:center!important}
+#parts .physical-card:hover,#parts .physical-card:focus-visible{border-color:var(--accent)!important;box-shadow:0 0 0 2px #087e8326!important}
+#parts .physical-card img{border-radius:8px;object-fit:contain;background:var(--surface-2)}
+#parts .physical-card b{font-weight:700;letter-spacing:-.02em}
+#library{max-height:calc(100dvh - 110px)!important;overflow-y:auto!important;overscroll-behavior:contain!important;scrollbar-gutter:stable;padding:14px!important}
+#library:has(.physical-card) #matches{display:none!important}
+#library .preview-more-sources{margin-top:12px;border-top:1px solid var(--line);padding:12px 0;font-size:12px}
+#library .preview-more-sources summary{cursor:pointer;font-weight:650;color:var(--muted)}
+#parts{display:grid!important;gap:7px!important;margin-top:12px!important}
+#parts .physical-card{min-height:70px!important;margin:0!important;width:100%!important;text-align:left!important;display:flex!important}
+#parts .physical-card img{width:52px!important;height:48px!important;flex:0 0 52px!important}
+#parts .physical-card span{min-width:0;display:grid;gap:3px;overflow-wrap:anywhere}
+#parts .physical-card small,#parts .physical-card em{line-height:1.4!important;white-space:normal!important}
+#library>section:has(#filter){display:grid!important;gap:8px!important}
+#filter{width:100%!important;min-height:38px!important;border-radius:9px!important;outline-color:var(--accent)!important}
+.preview-library-pins{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:8px!important;margin:12px 0!important;padding:14px!important;border:1px solid var(--line);border-radius:12px;background:var(--surface-2)}
+.preview-library-pins[hidden]{display:none!important}
+.preview-library-pins:before{content:'PIN PREVIEW';display:block;font-size:10px;font-weight:750;letter-spacing:.1em;color:var(--accent)}
+.preview-library-pins strong{font-size:14px!important;line-height:1.35!important;overflow-wrap:anywhere}
+.preview-library-pins small{color:var(--muted);line-height:1.4}
+.preview-library-pin-list{display:flex;flex-wrap:wrap;gap:5px;max-height:100px;overflow:auto}
+.preview-library-pin-list span{padding:4px 7px;border:1px solid var(--line);background:var(--surface);border-radius:6px;font-size:11px;font-weight:650}
+.preview-reference-definitions{border-top:1px solid var(--line);padding:10px 0;font-size:12px}
+.preview-reference-definitions summary{cursor:pointer;color:var(--muted);font-weight:650}
+#parts>button:not(.physical-card):not(.library-more){display:none!important}
+main[data-route=Simulate] #simulationPanel details,main[data-route=Simulate] #instrumentDrawer details{border:1px solid var(--line);border-radius:10px;padding:10px;margin:8px 0}
+.preview-lab-advanced summary{font-size:12px;font-weight:650;cursor:pointer;color:var(--muted)}
+.preview-lab-advanced [hidden]{display:none!important}
+main[data-route=Build] #Power #rail label{padding:12px;background:var(--surface-2);border-radius:10px;border:1px solid var(--line)}
+.preview-power-heading{display:grid!important;gap:5px!important;margin:16px 0!important}
+.preview-power-heading strong{font-size:16px!important;letter-spacing:-.025em}
+.preview-power-heading small{font-size:12px!important;color:var(--muted)}
+@media(max-width:760px){
+ main[data-route=Architect] #studioSelectedCard{padding:12px!important}
+ #parts{overflow-y:auto!important;overscroll-behavior:contain;max-height:55dvh!important}
+ #parts .physical-card{min-height:72px!important;margin-bottom:7px!important}
+ main[data-route=Architect] #studioPinList{max-height:180px}
+ main[data-route=Simulate] #instrumentDrawer,main[data-route=Simulate] #simulationPanel{padding:12px!important}
+ main[data-route=Build] #Power #rail{grid-template-columns:1fr!important}
+}
