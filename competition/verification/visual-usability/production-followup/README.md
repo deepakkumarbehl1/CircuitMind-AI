@@ -53,6 +53,21 @@ view is provisional. The ESP32-P4 search result is a bare IC; the separate
 board illustration remains provisional. Source illustrations are not
 manufacturer photographs.
 
+## Browser artwork decode audit
+
+The production registry was enumerated through its browser search interface.
+[Decode results](browser-artwork-decode.json) record 6,104 searchable definitions,
+5,674 with declared graphics and 430 without declared graphics. Chromium decoded
+all 3,553 distinct declared artwork URLs with zero load/decode failures. The
+430 include 363 ambiguous-source-artwork and 67 source-review-required records;
+these are not verified physical artwork. A successful decode does not establish
+that the artwork depicts the correct variant or that its pins are accurate.
+The source-agreement audit above provides a separate, narrower check.
+
+Reproduce with `node tools/browser-artwork-decode.cjs` using Playwright and Chrome
+(or set `CHROME_PATH` to the Chrome executable). The harness starts and closes
+its own loopback server. The latest full regression run passed 422 tests and the
+acceptance gate validator passed its 41 focused tests.
 ## Registry scope and unresolved coverage
 
 The existing [registry follow-up](../registry-followup/README.md) contains

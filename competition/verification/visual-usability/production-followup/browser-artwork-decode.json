@@ -1,0 +1,2195 @@
+{
+  "total": 6104,
+  "uniqueAssets": 3553,
+  "kinds": {
+    "complete-module": {
+      "total": 891,
+      "decoded": 834,
+      "noAsset": 57,
+      "failed": 0
+    },
+    "discrete-component": {
+      "total": 2368,
+      "decoded": 2077,
+      "noAsset": 291,
+      "failed": 0
+    },
+    "physical-component": {
+      "total": 1177,
+      "decoded": 1157,
+      "noAsset": 20,
+      "failed": 0
+    },
+    "bare-ic": {
+      "total": 1442,
+      "decoded": 1387,
+      "noAsset": 55,
+      "failed": 0
+    },
+    "module-package": {
+      "total": 108,
+      "decoded": 108,
+      "noAsset": 0,
+      "failed": 0
+    },
+    "controller": {
+      "total": 118,
+      "decoded": 111,
+      "noAsset": 7,
+      "failed": 0
+    }
+  },
+  "failures": [],
+  "noAsset": [
+    {
+      "id": "physical:6ec168eb98d08528bb02",
+      "variant": "SparkFun-Sensors-MPL115A-",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:adafruit_cb51d58d589:v8999d0f310ef23db",
+      "variant": "adafruit_cb51d58d589f2382f9965e2f659a7951_3_37",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:Car_Battery_1",
+      "variant": "Car_Battery_1",
+      "status": "source-review-required"
+    },
+    {
+      "id": "physical:adafruit_dc2e1d9ac57:vb78e15ce348bbbd4",
+      "variant": "adafruit_dc2e1d9ac57880af3c438490fac5df4c_3_71",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:adafruit_e1078e5a38e:vd2f0a42026a30d20",
+      "variant": "adafruit_e1078e5a38e4f6e4da9adaa980bf189b_3_A5",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:SparkFun-RF-NRF24AP1",
+      "variant": "SparkFun-RF-NRF24AP1-SMD",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:SparkFun-RF-NRF24L01",
+      "variant": "SparkFun-RF-NRF24L01-SMD",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:SparkFun-RF-NRF2401A",
+      "variant": "SparkFun-RF-NRF2401A-SMD",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:641e5b49b3e97838c7f8",
+      "variant": "20mm_8x8_dot_matrix_column_cathode_led_display_narrow_pad",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:f94c65f688b866532af1",
+      "variant": "20mm_8x8_dot_matrix_column_cathode_led_display",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:4461d6a62741a154f43e",
+      "variant": "20mm_8x8_dot_matrix_row_cathode_led_display_narrow_pad",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:0053e84f443dd0a352a8",
+      "variant": "20mm_8x8_dot_matrix_row_cathode_led_display",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:SparkFun-Passives-RE:va1586e6639120bd4",
+      "variant": "SparkFun-Passives-RESISTOR-0402-ResistorModuleID",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:lijaenargnn-Resistor",
+      "variant": "lijaenargnn-ResistorModuleID",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:lijae56546nar346gnn-",
+      "variant": "lijae56546nar346gnn-ResistorModuleID",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:lijaeag5654yx6narfd3",
+      "variant": "lijaeag5654yx6narfd346gnn-ResistorModuleID",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:ResistorModuleID",
+      "variant": "ResistorModuleID",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:SparkFun-Connectors-:vdad8545a5e3b598c",
+      "variant": "SparkFun-Connectors-AUDIO-JACK-PTH",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:SparkFun-Connectors-:vc37003b8f28dd4e4",
+      "variant": "SparkFun-Connectors-AUDIO-JACK-SMD2",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:b43caea5a7566f81b1a6",
+      "variant": "32mm_8x8_dot_matrix_column_cathode_led_display_narrow_pad",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:bfdc7b4506baca141d31",
+      "variant": "32mm_8x8_dot_matrix_column_cathode_led_display",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:70588029748e71d18d19",
+      "variant": "32mm_8x8_dot_matrix_row_cathode_led_display_narrow_pad",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:bc7908154928f30e4342",
+      "variant": "32mm_8x8_dot_matrix_row_cathode_led_display",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:968576ac171c167c7319",
+      "variant": "38mm_8x8_dot_matrix_column_cathode_led_display_narrow_pad",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:cd5b3c60b89232f6e241",
+      "variant": "38mm_8x8_dot_matrix_column_cathode_led_display",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:7ac7828aaa9b0fc5d2d5",
+      "variant": "38mm_8x8_dot_matrix_row_cathode_led_display_narrow_pad",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:7e05722c92303f59e435",
+      "variant": "38mm_8x8_dot_matrix_row_cathode_led_display",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:90f1fa868df54a1e6f66",
+      "variant": "4001_4_x_2_input_NOR_gate_single",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:fd47291c8e5b8758488e",
+      "variant": "4011_4_x_2_input_NAND_gate_single",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:6d68b606d5ae1a0ab140",
+      "variant": "4070_4_x_2_input_XOR_gate_single",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:f78e74396ce3bf771747",
+      "variant": "4071_4_x_2_input_OR_gate_single",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:68d1b838def1d370276e",
+      "variant": "4077_4_x_2_input_XNOR_gate_single",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:fc2692a6e3237e207121",
+      "variant": "4081_4_x_2_input_AND_gate_single",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:eef7635998d53265f636",
+      "variant": "60mm_8x8_dot_matrix_column_cathode_led_display_narrow_pad",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:98385192f5cb60f74c96",
+      "variant": "60mm_8x8_dot_matrix_column_cathode_led_display",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:3b9cd736c86d09055c0d",
+      "variant": "60mm_8x8_dot_matrix_row_cathode_led_display_narrow_pad",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:f51f03afef861931d87f",
+      "variant": "60mm_8x8_dot_matrix_row_cathode_led_display",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:9144e30ee1d7fa9e2904",
+      "variant": "SparkFun-Displays-7-SEGMENT-4DIGIT-",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:73a54fbbd2e68c33fc2d",
+      "variant": "SparkFun-Displays-7-SEGMENT-4DIGIT-YOUNGSUN-",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:SparkFun-DigitalIC-7:vaea2d2cf3d5d6eab",
+      "variant": "SparkFun-DigitalIC-74*08-SE",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:SparkFun-DigitalIC-7:v76ff00acb668d9de",
+      "variant": "SparkFun-DigitalIC-74*32-SE",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:SparkFun-DigitalIC-7:v53c9970f560de94b",
+      "variant": "SparkFun-DigitalIC-74AHC1G08-",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:b33bf4991fb8a8c403b3",
+      "variant": "74HC139N_fa229dffcda5c58d9e589070e2239d6d_1",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:5d63623404a70187eb06",
+      "variant": "1a7828b6466fac9fd042221e931124c4",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:2a2cd0197071303e87d3",
+      "variant": "a7b011d4-01c1-4879-bb6a-93483b7c211c4",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:1683a7273f013d17e6ed",
+      "variant": "SparkFun-AnalogIC-74VHC4052_ANALOG_MUX-",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:538b48d19539f16546a5",
+      "variant": "SparkFun-DigitalIC-A6282--ES",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:eef89d7665de2136ea5f",
+      "variant": "SparkFun-AnalogIC-AD5330-",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:e3e5e1b77ca23e9b5dc9",
+      "variant": "SparkFun-AnalogIC-AD725-",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:16e6fa46c38f12c884fb",
+      "variant": "SparkFun-AnalogIC-AD7302-SMD",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:928c7d29997b42b4ae7b",
+      "variant": "SparkFun-AnalogIC-AD7745-",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:f165daff0b543297e537",
+      "variant": "SparkFun-AnalogIC-AD7781-CRUZ",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:b8ef1360eb7eef745a03",
+      "variant": "SparkFun-AnalogIC-AD9835-",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:Adafruit-_30431b9c2f",
+      "variant": "Adafruit-_30431b9c2f8a6e2e24597606fe2d8f59_1_51",
+      "status": "source-review-required"
+    },
+    {
+      "id": "physical:Adafruit-_fe3009c1b3",
+      "variant": "Adafruit-_fe3009c1b3de6e86e2cff013715b7845_1_3F",
+      "status": "source-review-required"
+    },
+    {
+      "id": "physical:Adafruit-_8ec7a38182",
+      "variant": "Adafruit-_8ec7a3818244ca4e7732fa5976aacd58_2_64",
+      "status": "source-review-required"
+    },
+    {
+      "id": "physical:Adafruit-_f46de9ae1b",
+      "variant": "Adafruit-_f46de9ae1b2280b6d305671649303d97_1_22",
+      "status": "source-review-required"
+    },
+    {
+      "id": "physical:Adafruit-_791b70cb34",
+      "variant": "Adafruit-_791b70cb340e60198fa379aaafc892de_1_35",
+      "status": "source-review-required"
+    },
+    {
+      "id": "physical:6bf42a84bfd99996dbad",
+      "variant": "SparkFun-Sensors-ADXL335-",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:b626a2adc74ae0c66bef",
+      "variant": "SparkFun-Sensors-ADXL345-",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:d5314926190e7f38121c:v13141e3260d85350",
+      "variant": "d5314926190e7f38121c06c4fed5f7e5_20",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:26261b720ada961cb156:vdbfd90a8faca8d0a",
+      "variant": "26261b720ada961cb156d737670a58e3_9D",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:7c302c13f06bcdaf3a59:vbcc93a30129002b4",
+      "variant": "7c302c13f06bcdaf3a59388be6d91f1c_24",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:e23f64e3f24020ebd77f:v4afb6e7dd82d28f7",
+      "variant": "e23f64e3f24020ebd77fd4c7188f86b9_37",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:fc3431126180c824f258:v489c2b8eac5f4e80",
+      "variant": "fc3431126180c824f25846ca2a776076_B2",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:arch_pro_v1",
+      "variant": "arch_pro_v1",
+      "status": "source-review-required"
+    },
+    {
+      "id": "physical:arch_v1.1",
+      "variant": "arch_v1.1",
+      "status": "source-review-required"
+    },
+    {
+      "id": "physical:d46d35cc6f28f56ad41f",
+      "variant": "SparkFun-AnalogIC-AS3400-",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:SparkFun-DigitalIC-A:vd41247b613ca588a",
+      "variant": "SparkFun-DigitalIC-AT25FS010-",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:SparkFun-DigitalIC-A:vf232f61eaa71c35e",
+      "variant": "SparkFun-DigitalIC-AT45DB041B-WIDE",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:526b29e43ff90a3667d9",
+      "variant": "SparkFun-DigitalIC-ATMEGA128--SMD",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:8ddd6b6d06266a6a4f2e",
+      "variant": "SparkFun-DigitalIC-ATMEGA128-_SMD",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:SparkFun-DigitalIC-A:va29aece2123b5704",
+      "variant": "SparkFun-DigitalIC-ATMEGA168-",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:SparkFun-DigitalIC-A:vf75fc4ff5b6f8b1f",
+      "variant": "SparkFun-DigitalIC-ATMEGA168-MLF",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:403aceb1200333ee7777",
+      "variant": "atmega328-tqfp",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:SparkFun-DigitalIC-A:vbe7c9faaa32c20a8",
+      "variant": "SparkFun-DigitalIC-ATMEGA8U2-AU",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:SparkFun-DigitalIC-A:vdf504222e88fa658",
+      "variant": "SparkFun-DigitalIC-ATTINY13-DIP",
+      "status": "source-review-required"
+    },
+    {
+      "id": "physical:SparkFun-DigitalIC-A:vd49047ee04e7fd48",
+      "variant": "SparkFun-DigitalIC-ATTINY24-QFN",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:SparkFun-DigitalIC-A:v91439e53a86c1e5f",
+      "variant": "SparkFun-DigitalIC-ATTINY45-DIP8",
+      "status": "source-review-required"
+    },
+    {
+      "id": "physical:SparkFun-Connectors-:v179b3e0ae598745a",
+      "variant": "SparkFun-Connectors-AUDIO-JACK2-PTH",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:SparkFun-Connectors-:vef0220aa00139a28",
+      "variant": "SparkFun-Connectors-AUDIO-JACK2-SMD",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:753f4e1c5b8b5e3cd970",
+      "variant": "AVR_SPI_PROG-PTH",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:5aa821ee8d3f46e8bf67",
+      "variant": "SparkFun-Connectors-AVR_SPI_PROG-",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:9feb487f88c87a034380",
+      "variant": "SparkFun-Connectors-AVR_SPI_PROG2-PTH",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:f121c79de88efb28b327",
+      "variant": "SparkFun-Connectors-AVR_SPI_PROG2-SMD",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:3182fa79286a67749303",
+      "variant": "Electromechanical-BATTERY-AA",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:42b0fa81e768efa7838b",
+      "variant": "Electromechanical-BATTERY-AAA",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:72cf56c69b80386dd288",
+      "variant": "SparkFun-Electromechanical-BATTERY-AA",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:Battery_Earth_1",
+      "variant": "Battery_Earth_1",
+      "status": "source-review-required"
+    },
+    {
+      "id": "physical:Battery_switch__1",
+      "variant": "Battery_switch__1",
+      "status": "source-review-required"
+    },
+    {
+      "id": "physical:Split_Charge_Relay__",
+      "variant": "Split_Charge_Relay__1",
+      "status": "source-review-required"
+    },
+    {
+      "id": "physical:ce1472ca6f82952e5f17",
+      "variant": "Electromechanical-BATTERY-2-AA",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:003fe7d54a431126b2ad",
+      "variant": "Electromechanical-BATTERY-2-AAA",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:SparkFun-DiscreteSem:vdc82585c9e2abab8",
+      "variant": "SparkFun-DiscreteSemi-BAV99-",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:SparkFun-DiscreteSem:vbba2d1c3ff34efbd",
+      "variant": "SparkFun-DiscreteSemi-BC847PN-",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:SparkFun-PowerIC-BD1",
+      "variant": "SparkFun-PowerIC-BD10KA5WF-E2-",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:adafruit_eaac8e7ab06:vaf2e86dc08ed711a",
+      "variant": "adafruit_eaac8e7ab063e22ed418f9f30c1f3ea5_1_EE",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:603ColorLEDModuleID",
+      "variant": "603ColorLEDModuleID",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:805ColorLEDModuleID",
+      "variant": "805ColorLEDModuleID",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:1206ColorLEDModuleID",
+      "variant": "1206ColorLEDModuleID",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:SparkFun_CAN-Bus_Shi",
+      "variant": "SparkFun_CAN-Bus_Shield · f.althaus · 34 terminals",
+      "status": "source-review-required"
+    },
+    {
+      "id": "physical:SparkFun-Passives-CA:v33d7d52a40311b40",
+      "variant": "SparkFun-Passives-CAP_ADJ-SMD",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:SparkFun-Passives-CA:vb748fbe73a9755f3",
+      "variant": "SparkFun-Passives-CAP-0805",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:SparkFun-Passives-CA:v0a4a660240fd5430",
+      "variant": "SparkFun-Passives-CAP-1210",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:SparkFun-Passives-CA:v7e28ec39f894a005",
+      "variant": "SparkFun-Passives-CAP-ASMD",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:SparkFun-Passives-CA:v3c987f134c99ac67",
+      "variant": "SparkFun-Passives-CAP_POL-PTH1",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:SparkFun-Passives-CA:v3d9880a60481a1c8",
+      "variant": "SparkFun-Passives-CAP_POL-PTH2",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:Car_Relay_1",
+      "variant": "Car_Relay_1",
+      "status": "source-review-required"
+    },
+    {
+      "id": "physical:Car_Fuse_1",
+      "variant": "Car_Fuse_1",
+      "status": "source-review-required"
+    },
+    {
+      "id": "physical:f15864926f7cb73c9c12",
+      "variant": "CD4048B_64153d6304720c78495cf70ab817988e_1",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:4ddebd184c1d5ec71134",
+      "variant": "SparkFun-Sensors-CMA3000-A01-",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:ad803558be069aaa80a7",
+      "variant": "SparkFun-Sensors-CMA3000-D01-",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:SparkFun-FreqCtrl-CR:vca2a4c49edb00ec9",
+      "variant": "SparkFun-FreqCtrl-CRYSTAL-32-SMD",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:SparkFun-FreqCtrl-CR:vd4efdcad32e1ab5d",
+      "variant": "SparkFun-FreqCtrl-CRYSTAL-EPSONMC146",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:SparkFun-FreqCtrl-CR:ve144adbcaa3c6794",
+      "variant": "SparkFun-FreqCtrl-CRYSTAL-TC26H",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:SparkFun-FreqCtrl-CR:v53eb0b8da6ed43d7",
+      "variant": "SparkFun-FreqCtrl-CRYSTAL-TC38H",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:kHzCrystalModuleID",
+      "variant": "kHzCrystalModuleID",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:SparkFun-DigitalIC-C:va04566aea91cde4e",
+      "variant": "SparkFun-DigitalIC-CY7C64215-",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:SparkFun-PowerIC-ULN:vbbdcff746ac9445e",
+      "variant": "SparkFun-PowerIC-ULN2803-DIP",
+      "status": "source-review-required"
+    },
+    {
+      "id": "physical:TMP102_0236d405bab45",
+      "variant": "TMP102_0236d405bab45be0dce2a8198d00689a_1",
+      "status": "source-review-required"
+    },
+    {
+      "id": "physical:SparkFun-DiscreteSem:va8ff95ede0cb890f",
+      "variant": "SparkFun-DiscreteSemi-DIODE-1N4148_v2",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:SparkFun-DiscreteSem:vdfec41d302910b4b",
+      "variant": "SparkFun-DiscreteSemi-DIODE-HV_v2",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:SparkFun-DiscreteSem:v48022045eb2db311",
+      "variant": "SparkFun-DiscreteSemi-DIODE-PTH_v2",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:SparkFun-DiscreteSem:va57cb30d8c8389b5",
+      "variant": "SparkFun-DiscreteSemi-DIODE-SMA-ALT",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:SparkFun-DiscreteSem:v70ec23aa928e6852",
+      "variant": "SparkFun-DiscreteSemi-DIODE-SMA-KIT",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:SparkFun-DiscreteSem:v6a03f4ef2bff1f95",
+      "variant": "SparkFun-DiscreteSemi-DIODE-SMA",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:SparkFun-DiscreteSem:v6b03f682eeb1cdca",
+      "variant": "SparkFun-DiscreteSemi-DIODE-SMB",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:SparkFun-DiscreteSem:v3909b7fa8c975826",
+      "variant": "SparkFun-DiscreteSemi-DIODE-SOD",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:SparkFun-DiscreteSem:v6ba44f41e1466b13",
+      "variant": "SparkFun-DiscreteSemi-DIODE-SOT23",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:SparkFun-DiscreteSem:v06a7e1dbe2577b0d",
+      "variant": "SparkFun-DiscreteSemi-DIODE-SCHOTTKY-_",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:SparkFun-DiscreteSem:v183dfb336290828b",
+      "variant": "SparkFun-DiscreteSemi-DIODE-ZENER--BZT52",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:SparkFun-DiscreteSem:v0463d4571baf22ed",
+      "variant": "SparkFun-DiscreteSemi-DIODE-ZENER-PTH",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:SparkFun-DiscreteSem:v44b29d2930eceee1",
+      "variant": "SparkFun-DiscreteSemi-DIODE-ZENER-SMB",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:SparkFun-DigitalIC-D:v7448967b13a4b655",
+      "variant": "SparkFun-DigitalIC-DOSONCHIP-IC-QFN",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:aed5223309304a2e8cf5",
+      "variant": "SparkFun-DigitalIC-DSPIC30F6015-SMD",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:SparkFun-AnalogIC-OP:vb7a9e2547c510c52",
+      "variant": "SparkFun-AnalogIC-OPAMP-DUAL-",
+      "status": "source-review-required"
+    },
+    {
+      "id": "physical:9cb1a483-254b-4e1b-8",
+      "variant": "9cb1a483-254b-4e1b-840c-fa7afc0ed5f8CapacitorModuleID",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:f80c6938-71e1-44a1-8",
+      "variant": "f80c6938-71e1-44a1-867e-442332a78ca8CapacitorModuleID",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:e593865a-8a0f-4519-9",
+      "variant": "e593865a-8a0f-4519-9b63-41a9c67e3b51CapacitorModuleID",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:fb258071-7a2a-49cf-b",
+      "variant": "fb258071-7a2a-49cf-ba81-3dd52526a3aaCapacitorModuleID",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:SmallElectrolyticCap",
+      "variant": "SmallElectrolyticCapacitorModuleID",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:325c903248d03fdc2e27",
+      "variant": "SparkFun-Connectors-EM406-",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:SparkFun-DigitalIC-E:v6491016ee7cdd5ca",
+      "variant": "SparkFun-DigitalIC-ENC28J60-",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:SparkFun-Electromech:vd16c305e9f3a2108",
+      "variant": "SparkFun-Electromechanical-ENCODER-QUADRATURE-",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:SparkFun-Passives-FB",
+      "variant": "SparkFun-Passives-FB-",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:0bdc6c8f1bb8aa154fcf",
+      "variant": "SparkFun-Sensors-FC30-SMD",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:SparkFun-DigitalIC-F:v3ad53ecad7ded3b6",
+      "variant": "SparkFun-DigitalIC-FT232RQ-",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:b608b15dec48d26bafc4",
+      "variant": "SparkFun-RF-GE865-",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:8015dc0df184692e9b77",
+      "variant": "SparkFun-RF-GE865_2-",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:SparkFun-AnalogIC-NE:v8ccdceec2e0c37d6",
+      "variant": "SparkFun-AnalogIC-NE555-P",
+      "status": "source-review-required"
+    },
+    {
+      "id": "physical:01e3c9c8e8ab28b6a17b",
+      "variant": "SparkFun-RF-GR-10-SMD",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:grove_chainable_rgb_",
+      "variant": "grove_chainable_rgb_led_274e57ac0b7cbfe5c9225af54fbb68b5_15",
+      "status": "source-review-required"
+    },
+    {
+      "id": "physical:grove_potentiometer_",
+      "variant": "grove_potentiometer_c62032f7ee35ddfe7b9a0e6976db948f_3",
+      "status": "source-review-required"
+    },
+    {
+      "id": "physical:922257a87d830576697a",
+      "variant": "SparkFun-Sensors-HALL-EFFECT-SMD",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:SparkFun-Connectors-:vc2c1ff19ba10761d",
+      "variant": "SparkFun-Connectors-M01-OFFSET",
+      "status": "source-review-required"
+    },
+    {
+      "id": "physical:8df3532dee6096dbe2d2",
+      "variant": "SparkFun-Connectors-M02-ROCKER",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:2b455e8a26289fa0c554",
+      "variant": "SparkFun-Connectors-M05X2-PTH",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:78ea55a4b1aad4a380a9",
+      "variant": "SparkFun-Connectors-M05X2-SHD_SMD",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:d2b26534b990e355109d",
+      "variant": "SparkFun-Connectors-M06-EM406",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:1573d1ab10f2cb6e409b",
+      "variant": "SparkFun-Connectors-M06-POLAR_LOCK",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:SparkFun-DigitalIC-H:v0a9c2cdbfa65ad89",
+      "variant": "SparkFun-DigitalIC-HEF4543-PTH",
+      "status": "source-review-required"
+    },
+    {
+      "id": "physical:SparkFun-DigitalIC-H:v1d50ef60a939c0ea",
+      "variant": "SparkFun-DigitalIC-HEX_CONVERTER-",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:8bcfb427e2470473c571",
+      "variant": "SparkFun-Sensors-HIH-4030-SMD",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:fb99833545521464d250",
+      "variant": "SparkFun-Sensors-HMC1052L-",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:e4a1afd0874675c84780",
+      "variant": "SparkFun-Sensors-HMC5883L-SMD",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:6e9f32b1ece058b299ad",
+      "variant": "HIH-4030_Breakout-v10",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:SparkFun-PowerIC-HV8",
+      "variant": "SparkFun-PowerIC-HV826MG_BACKLIGHT-",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:SparkFun-DigitalIC-I:v56add1f64eaf303a",
+      "variant": "SparkFun-DigitalIC-ICL3232-",
+      "status": "source-review-required"
+    },
+    {
+      "id": "physical:SparkFun-Passives-IN:v158a1b9f22e67e51",
+      "variant": "SparkFun-Passives-INDUCTOR-0603",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:SparkFun-Passives-IN:v78b98887412ea239",
+      "variant": "SparkFun-Passives-INDUCTOR-0805",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:SparkFun-Passives-IN:v4bba292271ad736a",
+      "variant": "SparkFun-Passives-INDUCTOR-1210",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:SparkFun-DigitalIC-I:vcb9c7f6574b12e89",
+      "variant": "SparkFun-DigitalIC-INVERTER-",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:SparkFun-DigitalIC-I:v754572c313496f85",
+      "variant": "SparkFun-DigitalIC-INVERTER-__",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:SparkFun-DiscreteSem:v31e890dba2bd89b9",
+      "variant": "SparkFun-DiscreteSemi-IRF7507-",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:SparkFun-DigitalIC-I:ve6165e9b9f6a37f9",
+      "variant": "SparkFun-DigitalIC-ISD1900-ISD1932",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:94f5be0ce15e06da9128",
+      "variant": "SparkFun-Sensors-ISZ500-SMD",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:ITC3780_Module_1",
+      "variant": "ITC3780_Module_1",
+      "status": "source-review-required"
+    },
+    {
+      "id": "physical:5f8729975d536a1e7373",
+      "variant": "SparkFun-Sensors-IXZ500-SMD",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:JST-XH-4A-F_1",
+      "variant": "JST-XH-4A-F_1",
+      "status": "source-review-required"
+    },
+    {
+      "id": "physical:JST-XH-4A-M_1",
+      "variant": "JST-XH-4A-M_1",
+      "status": "source-review-required"
+    },
+    {
+      "id": "physical:SparkFun-Passives-JU:v1cb79ad6b943d32e",
+      "variant": "SparkFun-Passives-JUMPER-2-OLD-SMD-NC",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:SparkFun-Passives-JU:v28b7adbac40e8c02",
+      "variant": "SparkFun-Passives-JUMPER-2-OLD-SMD-NO",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:SparkFun-Passives-JU:v58e4daf26be9bcd8",
+      "variant": "SparkFun-Passives-JUMPER-2-SMD-NC",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:SparkFun-Passives-JU:v5ce4e13e611f0404",
+      "variant": "SparkFun-Passives-JUMPER-2-SMD-NO",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:SparkFun-Passives-JU:v71f11b41b8d927c9",
+      "variant": "SparkFun-Passives-JUMPER-3-1-2",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:SparkFun-Passives-JU:vf4190f53fbcd5adb",
+      "variant": "SparkFun-Passives-JUMPER-3-2-3",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:SparkFun-Passives-JU:v45a91ff1c4c24a25",
+      "variant": "SparkFun-Passives-JUMPER-3-SMD",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:SparkFun-Passives-JU:v59bf4e29cc613af7",
+      "variant": "SparkFun-Passives-JUMPER-3-OLD-1-2",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:SparkFun-Passives-JU:vfbe7749b26da2335",
+      "variant": "SparkFun-Passives-JUMPER-3-OLD-2-3",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:SparkFun-Passives-JU:vb97e4999872c7a9b",
+      "variant": "SparkFun-Passives-JUMPER-3-OLD-SMD",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:KSD301_Thermal_Switc",
+      "variant": "KSD301_Thermal_Switch_1",
+      "status": "source-review-required"
+    },
+    {
+      "id": "physical:cca5e9d1025e4c77825f",
+      "variant": "SparkFun-PowerIC-L298-",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:f7d18c28d656546f71b9",
+      "variant": "SparkFun-PowerIC-L298-HEATSINK",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:prefix0000-LILYTiny-",
+      "variant": "prefix0000-LILYTiny-dev10899_78d04d8dfd59e88559ac6ffca9259f96_9",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:prefix0000-LILYTWINK:v477fa29c7ecc1212",
+      "variant": "prefix0000-LILYTWINKLE-dev113364_78d04d8dfd59e88559ac6ffca9259f96_7",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:fd5e719ec957b964af8f",
+      "variant": "SparkFun-Sensors-LIS302DL-",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:lm2574_dip_66badd838",
+      "variant": "lm2574_dip_66badd838e8393d3c0dbcb8723600919_5",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:lm2574_soic_139fde83",
+      "variant": "lm2574_soic_139fde836b26224f66fa149e18beb2eb_2",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:SparkFun-PowerIC-LM2:v487a3a4d954d3c75",
+      "variant": "SparkFun-PowerIC-LM2621-SMD",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:SparkFun-PowerIC-LM2:v42a0fec894eafdd8",
+      "variant": "SparkFun-PowerIC-LM2931_FIXED-",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:SparkFun-PowerIC-LM3",
+      "variant": "SparkFun-PowerIC-LM3480IM4-",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:SparkFun-AnalogIC-LM:ve65030bdac1efadf",
+      "variant": "SparkFun-AnalogIC-LM358-",
+      "status": "source-review-required"
+    },
+    {
+      "id": "physical:SparkFun-AnalogIC-LM:v3b5b8bdc63215b98",
+      "variant": "SparkFun-AnalogIC-LM386-",
+      "status": "source-review-required"
+    },
+    {
+      "id": "physical:SparkFun-PowerIC-LM4:v85898b885d915c8c",
+      "variant": "SparkFun-PowerIC-LM4128-2.5VREF-",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:0550c0027f279418a988",
+      "variant": "SparkFun-PowerIC-LM5574-",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:SparkFun-DigitalIC-L",
+      "variant": "SparkFun-DigitalIC-LPC2103-",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:be4bb0269a35f590693b",
+      "variant": "SparkFun-DigitalIC-LPC213X-",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:e248ea0c248523b1dc32",
+      "variant": "SparkFun-AnalogIC-LT1014-",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:SparkFun-AnalogIC-LT",
+      "variant": "SparkFun-AnalogIC-LTC6244-",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:LuaNode32_ESP32_f7c9",
+      "variant": "LuaNode32_ESP32_f7c9051b96163409527721065ff83086_1",
+      "status": "source-review-required"
+    },
+    {
+      "id": "physical:SparkFun-DigitalIC-M:v62374aee01a2b074",
+      "variant": "SparkFun-DigitalIC-M74HC238-",
+      "status": "source-review-required"
+    },
+    {
+      "id": "physical:SparkFun-DigitalIC-M:v5e6e70ea4b0baa6a",
+      "variant": "SparkFun-DigitalIC-M93C46-",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:dcf8a854691c39f66418",
+      "variant": "SparkFun-Connectors-MAGJACK-",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:7d88a73432c984b2b9fc",
+      "variant": "SparkFun-Connectors-MAGJACK-2-",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:SparkFun-PowerIC-MAX:vbfa8ea4b95119c4d",
+      "variant": "SparkFun-PowerIC-MAX1555-",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:SparkFun-DigitalIC-M:va537137c67f3b930",
+      "variant": "SparkFun-DigitalIC-MAX485-DIL",
+      "status": "source-review-required"
+    },
+    {
+      "id": "physical:SparkFun-AnalogIC-MA:vb975f60c5b091e66",
+      "variant": "SparkFun-AnalogIC-MAX6675-",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:SparkFun-DigitalIC-M:v5dafcd769149eafc",
+      "variant": "SparkFun-DigitalIC-MAX7219-DIP",
+      "status": "source-review-required"
+    },
+    {
+      "id": "physical:SparkFun-DigitalIC-M:vb5e59018ce8b6fb0",
+      "variant": "SparkFun-DigitalIC-MAX7456-GROUNDPAD",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:SparkFun-DigitalIC-M:vea3830cd535eb727",
+      "variant": "SparkFun-DigitalIC-MBED_NXP_LPC1768-",
+      "status": "source-review-required"
+    },
+    {
+      "id": "physical:bb771640f4e00df26275",
+      "variant": "SparkFun-DigitalIC-MC9S12XS64-",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:SparkFun-DigitalIC-M:v183984f2601fd6bc",
+      "variant": "SparkFun-DigitalIC-MCP130-SOT",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:SparkFun-AnalogIC-DA",
+      "variant": "SparkFun-AnalogIC-DAC_MCP4725-SOT",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:SparkFun-PowerIC-MCP:vde77a1e75535771d",
+      "variant": "SparkFun-PowerIC-MCP73831-",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:SparkFun-PowerIC-MCP:vf0bbc83b2429c6df",
+      "variant": "SparkFun-PowerIC-MCP7384XX-",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:f08c15630c35c3ad5e94",
+      "variant": "SparkFun-Sensors-MCP9700-SMD",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:MH-Z19_CO2_a37d490e3",
+      "variant": "MH-Z19_CO2_a37d490e3f753503f96aa4adfb4707cc_13",
+      "status": "source-review-required"
+    },
+    {
+      "id": "physical:SparkFun-PowerIC-MIC",
+      "variant": "SparkFun-PowerIC-MIC2571-SMD",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:SparkFun-DigitalIC-A:va5b0bcf310dfe09f",
+      "variant": "SparkFun-DigitalIC-AVR-MEGA8--AI",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:SparkFun-DigitalIC-A:v8da79ccfcf0bd79b",
+      "variant": "SparkFun-DigitalIC-AVR-MEGA8--MI",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:SparkFun-DigitalIC-A:vc0e762677c4e4edd",
+      "variant": "SparkFun-DigitalIC-AVR-MEGA8-P-KIT",
+      "status": "source-review-required"
+    },
+    {
+      "id": "physical:SparkFun-DigitalIC-A:v210197db3f2eed83",
+      "variant": "SparkFun-DigitalIC-AVR-MEGA8-P-PTH",
+      "status": "source-review-required"
+    },
+    {
+      "id": "physical:SparkFun-DigitalIC-A:vb1302dc4b6c5f7c8",
+      "variant": "SparkFun-DigitalIC-AVR-MEGA8-P-SIM",
+      "status": "source-review-required"
+    },
+    {
+      "id": "physical:SparkFun-DigitalIC-A:v212a2222ac3d659c",
+      "variant": "SparkFun-DigitalIC-AVR-MEGA8-P-ZIF_SOCKET",
+      "status": "source-review-required"
+    },
+    {
+      "id": "physical:micro-USB_b_horizont",
+      "variant": "micro-USB_b_horizontal",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:722d016d45278958dcf5",
+      "variant": "SparkFun-Connectors-USB-MINIB--5PIN",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:91a4d463721d46b725db",
+      "variant": "SparkFun-Sensors-MMA7361-",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:SparkFun-DiscreteSem:v6f04422aa00ecd50",
+      "variant": "SparkFun-DiscreteSemi-MMBZ27VCLT1-",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:SparkFun-DiscreteSem:vb52078d351e32a43",
+      "variant": "SparkFun-DiscreteSemi-MMDT3904-",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:28df0cec3bf14587b383",
+      "variant": "SparkFun-RF-MN5010HS-",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:SparkFun-DiscreteSem:v09b14585f4179215",
+      "variant": "SparkFun-DiscreteSemi-MOC3031-M-",
+      "status": "source-review-required"
+    },
+    {
+      "id": "physical:SparkFun-Electromech:vc5a3400a1749258e",
+      "variant": "SparkFun-Electromechanical-TAC_SWITCH-KSA_SEALED",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:6609dfbe03b075f2c3ea",
+      "variant": "SparkFun-Electromechanical-TAC_SWITCH-PTH",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:6d7ca234022c6bae6a56",
+      "variant": "SparkFun-Electromechanical-TAC_SWITCH-SMD",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:SparkFun-DiscreteSem:v35bc34a411c2a530",
+      "variant": "SparkFun-DiscreteSemi-MOSFET-NCHANNEL-FDD8580",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:SparkFun-DiscreteSem:va84833b1184fa003",
+      "variant": "SparkFun-DiscreteSemi-MOSFET-NCHANNEL-PTH",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:SparkFun-DiscreteSem:v6ca91739ab6f7825",
+      "variant": "SparkFun-DiscreteSemi-MOSFET-NCHANNEL-PTH2",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:SparkFun-DiscreteSem:v7c1ddf95dcf0cee1",
+      "variant": "SparkFun-DiscreteSemi-MOSFET-NCHANNEL-SMD",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:SparkFun-DiscreteSem:v8c0c2aef89ffdc47",
+      "variant": "SparkFun-DiscreteSemi-MOSFET-PCHANNEL-SMD",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:2853fe623edbba3a7ce5",
+      "variant": "SparkFun-Sensors-MPL3115A2-LGA8",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:MT6701_Module_1",
+      "variant": "MT6701_Module_1",
+      "status": "source-review-required"
+    },
+    {
+      "id": "physical:SparkFun-DigitalIC-N:vb35ced977f41dc9d",
+      "variant": "SparkFun-DigitalIC-NCP303LSN09-",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:NodeMCU v1.0_affe85f",
+      "variant": "NodeMCU v1.0_affe85f7c3a8d1cbc1a4f61a8f9df809_4",
+      "status": "source-review-required"
+    },
+    {
+      "id": "physical:ba3c4ec88c284c2b5565",
+      "variant": "SparkFun-DiscreteSemi-XN04312-SOT",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:e7cb46d7ea34cfb2c3e1",
+      "variant": "1238DBDC00",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:d91235e0-47e7-407c-a",
+      "variant": "d91235e0-47e7-407c-ae93-15b2e2c482c8",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:24919777cf7245b1c1f5",
+      "variant": "2244EBEC10e",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:ad3b0daf81b1ccf8e47a",
+      "variant": "NPN-to92-ebc",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:2e7bead4dc9f3a586b47",
+      "variant": "NPN_92_ECB",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:SparkFun-RF-NRF24LE1",
+      "variant": "SparkFun-RF-NRF24LE1-",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:SparkFun-RF-NRF24LU1",
+      "variant": "SparkFun-RF-NRF24LU1-",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:OLED_SSD1306_I2C_GND:ve4f538cac2c8a8d6",
+      "variant": "OLED_SSD1306_I2C_GND_VCC_128x32_878c92faf2a60e3a2a4624369ad26902_8",
+      "status": "source-review-required"
+    },
+    {
+      "id": "physical:OLED_SSD1306_I2C_128",
+      "variant": "OLED_SSD1306_I2C_128x64_dade152380b6d1002d673a280599cee6_1",
+      "status": "source-review-required"
+    },
+    {
+      "id": "physical:OLED_SSD1306_I2C_GND:va59427122c5badb6",
+      "variant": "OLED_SSD1306_I2C_GND_VCC_128x64_878c92faf2a60e3a2a4624369ad26902_3",
+      "status": "source-review-required"
+    },
+    {
+      "id": "physical:OLED_130_SSH1106_I2C",
+      "variant": "OLED_130_SSH1106_I2C_GND_VCC_128x64_0eb4932d551feb09dc3fae834493e81d_5",
+      "status": "source-review-required"
+    },
+    {
+      "id": "physical:SparkFun-AnalogIC-OP:v2122132da0f32c71",
+      "variant": "SparkFun-AnalogIC-OPA344-",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:P1000K_standup",
+      "variant": "P1000K_standup",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:SparkFun-DigitalIC-T:vde56e1ba6748e244",
+      "variant": "SparkFun-DigitalIC-TLC5940-PWP",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:SparkFun-DigitalIC-T:vead3e584eb60b758",
+      "variant": "SparkFun-DigitalIC-TLC5940--NT",
+      "status": "source-review-required"
+    },
+    {
+      "id": "physical:SparkFun-DigitalIC-T:vfc6d07daba11c892",
+      "variant": "SparkFun-DigitalIC-TLC5940--RHB",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:SparkFun-DigitalIC-P:v83f4b0915f808ff5",
+      "variant": "SparkFun-DigitalIC-PCF8575C-",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:SparkFun-DigitalIC-P:vb1c814d9244bc8d7",
+      "variant": "SparkFun-DigitalIC-PIC16F688-SMD",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:SparkFun-DigitalIC-P:v00409b4b205ec831",
+      "variant": "SparkFun-DigitalIC-PIC16F88-SSOP-",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:91d07072aa5f5913345c",
+      "variant": "SparkFun-Connectors-PIC-ICSP-POLAR_LOCK",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:SparkFun-DigitalIC-P:v60d8c54d02999723",
+      "variant": "SparkFun-DigitalIC-PIC16F88-DIP-",
+      "status": "source-review-required"
+    },
+    {
+      "id": "physical:SparkFun-DigitalIC-P:v61c7eeaa260ac4d0",
+      "variant": "SparkFun-DigitalIC-PIC16F883-",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:SparkFun-DigitalIC-P:va38889b04e08ade8",
+      "variant": "SparkFun-DigitalIC-PIC16F913-SOIC28",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:SparkFun-DigitalIC-P:v89a39bc57a3d9395",
+      "variant": "SparkFun-DigitalIC-PIC18F2455-SMD",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:SparkFun-DigitalIC-P:v76584197a9072f7b",
+      "variant": "SparkFun-DigitalIC-PIC18F2550-",
+      "status": "source-review-required"
+    },
+    {
+      "id": "physical:SparkFun-DigitalIC-P:v78c49b3f4f9025fd",
+      "variant": "SparkFun-DigitalIC-PIC24HJ32GP202-DIP",
+      "status": "source-review-required"
+    },
+    {
+      "id": "physical:SparkFun-DigitalIC-P:vabfcc4cef5a5381e",
+      "variant": "SparkFun-DigitalIC-PIC24HJ32GP202-SMD",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:33b80530a968b1f7a820",
+      "variant": "SparkFun-DigitalIC-PIC32MX440F512H-",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:SparkFun-DigitalIC-P:v9f3bf5540e9cc5e2",
+      "variant": "SparkFun-DigitalIC-PL-2303XA-",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:d3c0d44a-0983-4dc2-8",
+      "variant": "d3c0d44a-0983-4dc2-8ac1-95b91148f82a",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:f9c7a1ba92ebec426674",
+      "variant": "PNP-CBE",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:ab7d6f1171ba292f737b",
+      "variant": "2244EBEC21e",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:40df9a89cb82a15d1e73",
+      "variant": "PNP_92_ECB",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:SparkFun-Electromech:v0b78832aa9641652",
+      "variant": "SparkFun-Electromechanical-POT-",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:SparkFun-Electromech:v00ad06ca5ea34324",
+      "variant": "SparkFun-Electromechanical-POT-TRIM",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:SparkFun-Electromech:v6f9a5b9a5b4f74a0",
+      "variant": "SparkFun-Electromechanical-POT--RV16AF-20",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:SparkFun-Electromech:vb0552df36ffea0cb",
+      "variant": "SparkFun-Electromechanical-POT-MAM",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:SparkFun-PowerIC-PQ1",
+      "variant": "SparkFun-PowerIC-PQ1CY1032Z-",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:20A9BBasdfEEasdf34_S",
+      "variant": "20A9BBasdfEEasdf34_ST",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:20A9BBEE34_ST",
+      "variant": "20A9BBEE34_ST",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:4a300fed-afa9-4e78-a",
+      "variant": "4a300fed-afa9-4e78-a643-ec209be7e3b8",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:rectifier do-213aa",
+      "variant": "rectifier do-213aa",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:dc2a8a733e3b0290810f",
+      "variant": "3254CBFC44diode",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:P1000K_laydown",
+      "variant": "P1000K_laydown",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:LED-genedb611bf8177f",
+      "variant": "LED-genedb611bf8177f41ac9c325217070f0c62ColorLEDModuleID",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:15443_sfe_redboard_a:v152bd68d0482f505",
+      "variant": "15443_sfe_redboard_artemis_nano_fbf1ca8cca159e1c438a901081bc6f08_3",
+      "status": "source-review-required"
+    },
+    {
+      "id": "physical:c0e65b2d0c9003507cf4",
+      "variant": "c0e65b2d0c9003507cf4a3222e995a45",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:SparkFun-PowerIC-PTC:vbcd2f48dfe1e70f7",
+      "variant": "SparkFun-PowerIC-PTC-0603",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:SparkFun-Passives-RE:v1ee92cf9560109ad",
+      "variant": "SparkFun-Passives-RESISTOR-2010-ResistorModuleID",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:SparkFun-Passives-RE:v5e4235d297a3a132",
+      "variant": "SparkFun-Passives-RESISTOR-2512-ResistorModuleID",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:f5sadfcefde5f8072689",
+      "variant": "f5sadfcefde5f807268983b38d37da5dColorLEDModuleID",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:0d35715c371dab9d8b52",
+      "variant": "0d35715c371dab9d8b52b3c09444f755ColorLEDModuleID",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:74f3591ccbd4ba207305",
+      "variant": "74f3591ccbd4ba20730577a93d0aeda9ColorLEDModuleID",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:d4d5af9700923b8a114f",
+      "variant": "d4d5af9700923b8a114f57961f29a8a0ColorLEDModuleID",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:alps_stec12e07_fix",
+      "variant": "alps_stec12e07_fix",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:SparkFun-DigitalIC-M:v119aa8edd7c17fb3",
+      "variant": "SparkFun-DigitalIC-MAX232-PTH",
+      "status": "source-review-required"
+    },
+    {
+      "id": "physical:SparkFun-DigitalIC-M:v04c5b5a6d263410a",
+      "variant": "SparkFun-DigitalIC-MAX232-SOIC16",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:SparkFun-DigitalIC-R:v8558696c0c91265c",
+      "variant": "SparkFun-DigitalIC-RS485_SP491-",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:SparkFun-DigitalIC-S:v7003dcff0ed478d3",
+      "variant": "SparkFun-DigitalIC-SC16IS750-",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:e92ccfe0-3e83-4646-8",
+      "variant": "e92ccfe0-3e83-4646-89d9-916162578685 ",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:7a7dd4dfa170e4337e8f",
+      "variant": "145554CBFC44diode",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:tiny_ble_25bbf3726c1",
+      "variant": "tiny_ble_25bbf3726c16cf5e50695e3048eac21f_1",
+      "status": "source-review-required"
+    },
+    {
+      "id": "physical:seeeduino_v3",
+      "variant": "seeeduino_v3",
+      "status": "source-review-required"
+    },
+    {
+      "id": "physical:e068be097d67791e99da",
+      "variant": "SparkFun-DigitalIC-74*157-FK",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:1f7feb755587bae547e1",
+      "variant": "SparkFun-DigitalIC-74*595-",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:0543caa862e9f8a9317a",
+      "variant": "SparkFun-DigitalIC-74*595-FK",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:Shunt_Resistor_1",
+      "variant": "Shunt_Resistor_1",
+      "status": "source-review-required"
+    },
+    {
+      "id": "physical:SparkFun-DigitalIC-S:v42567fe67a969752",
+      "variant": "SparkFun-DigitalIC-SN74HC251-_SMD",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:SparkFun-DigitalIC-S:v9786693dca2ea6bd",
+      "variant": "SparkFun-DigitalIC-SN74LVC1G08-",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:12e84dbf971f11b64226",
+      "variant": "SO-32W",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:e3f10cc88335290e6501",
+      "variant": "so-32x",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:5dc670dc8312e44aa1ef",
+      "variant": "SO-36w",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:f9faf130ed127f84ffcf",
+      "variant": "SO-36x",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:SparkFun-Passives-SO:vc5ffca0bff6f1baf",
+      "variant": "SparkFun-Passives-SOLDERJUMPER-NC",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:SparkFun-Passives-SO:vc1ffc3bf1fcf462b",
+      "variant": "SparkFun-Passives-SOLDERJUMPER-NO",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:SparkFun-Passives-SO:v54f6b27324d96be9",
+      "variant": "SparkFun-Passives-SOLDERJUMPER-OLD-NC",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:SparkFun-Passives-SO:v60f6c5572fa424bd",
+      "variant": "SparkFun-Passives-SOLDERJUMPER-OLD-NO",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:SparkFun-Passives-SO:ve5035bed6aa0210d",
+      "variant": "SparkFun-Passives-SOLDERJUMPER_2WAY-OLD-PASTE1_2",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:SparkFun-Passives-SO:v123b5633dff8692f",
+      "variant": "SparkFun-Passives-SOLDERJUMPER_2WAY-OLD-PASTE2_3",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:SparkFun-Passives-SO:ve836c07fb3682cad",
+      "variant": "SparkFun-Passives-SOLDERJUMPER_2WAY-OLD-S",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:SparkFun-Passives-SO:v86d9a94167de9cf3",
+      "variant": "SparkFun-Passives-SOLDERJUMPER_2WAY-PASTE1_2",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:SparkFun-Passives-SO:v55eda4a7d4a79ac1",
+      "variant": "SparkFun-Passives-SOLDERJUMPER_2WAY-PASTE2_3",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:SparkFun-Passives-SO:v389780a394f15a53",
+      "variant": "SparkFun-Passives-SOLDERJUMPER_2WAY-S",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:prefix0000_f9797888a",
+      "variant": "prefix0000_f9797888ab9b62a5d86429d73a023d66_2",
+      "status": "source-review-required"
+    },
+    {
+      "id": "physical:14997_sfe_lte_cat_m1",
+      "variant": "14997_sfe_lte_cat_m1_shield_sara_r4_eb4b0a6a9cca61b466d8e62f80132864_1",
+      "status": "source-review-required"
+    },
+    {
+      "id": "physical:15444_SparkFun_RedBo",
+      "variant": "15444_SparkFun_RedBoard_Artemis_53f908f56f888eda7e890f176515d6fc_1",
+      "status": "source-review-required"
+    },
+    {
+      "id": "physical:15442_SparkFun_RedBo",
+      "variant": "15442_SparkFun_RedBoard_Artemis_ATP_f2528508d4bc00103f9b33dc8cbdc2b7_1",
+      "status": "source-review-required"
+    },
+    {
+      "id": "physical:sparkfun-samd21-mini",
+      "variant": "sparkfun-samd21-mini-breakout",
+      "status": "source-review-required"
+    },
+    {
+      "id": "physical:74bba5add952917288ef",
+      "variant": "SparkFun-Electromechanical-AYZ0202-",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:SparkFun-DigitalIC-S:v68e8cc802b43d2ea",
+      "variant": "SparkFun-DigitalIC-SPEAKJET-DIP",
+      "status": "source-review-required"
+    },
+    {
+      "id": "physical:Speed_Switch_1",
+      "variant": "Speed_Switch_1",
+      "status": "source-review-required"
+    },
+    {
+      "id": "physical:SparkFun-Electromech:v4dd428c62d974daa",
+      "variant": "SparkFun-Electromechanical-SWITCH-SPDT-PTH3",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:95440f364671431c5964",
+      "variant": "SparkFun-Electromechanical-SWITCH-SPDT-SMD",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:SparkFun-PowerIC-SPX",
+      "variant": "SparkFun-PowerIC-SPX29302-",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:7ef94f557e56a7e6edf3",
+      "variant": "SparkFun-Sensors-ST-GYRO-PR-LGA",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:6537d0cb623b3fd9a76f",
+      "variant": "SparkFun-Sensors-ST-GYRO-PY-SMD",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:SparkFun-PowerIC-STA:v46beaa161f92ce0e",
+      "variant": "SparkFun-PowerIC-STA540-",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:SparkFun-PowerIC-STA:v5a9c267f2bdc3b35",
+      "variant": "SparkFun-PowerIC-STA540-W_6400BG_HEATSINK",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:SparkFun-DigitalIC-S:vc996d6541ff6987e",
+      "variant": "SparkFun-DigitalIC-STP16CP05-",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:AnodeLEDRGBSuperflux",
+      "variant": "AnodeLEDRGBSuperfluxModuleID",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:CathodeLEDRGBSuperfl",
+      "variant": "CathodeLEDRGBSuperfluxModuleID",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:841cefed4dc82c1f6944",
+      "variant": "SparkFun-AnalogIC-SV74LV4052APWR-",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:f1a293650b2f2a8ee210",
+      "variant": "SparkFun-Electromechanical-SWITCH-DPDT-OS",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:26b972959c01d9457cc9",
+      "variant": "SparkFun-Electromechanical-SWITCH-DPDT-SMD",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:SparkFun-Electromech:v5a2a57156ed32633",
+      "variant": "SparkFun-Electromechanical-SWITCH-MOMENTARY-2-PTH",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:SparkFun-Electromech:v2bd48e52613a97be",
+      "variant": "SparkFun-Electromechanical-SWITCH-MOMENTARY-2-PTH_REED",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:SparkFun-Electromech:v5f9c21206b7a87fc",
+      "variant": "SparkFun-Electromechanical-SWITCH-MOMENTARY-2-PTH_REED2",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:SparkFun-Electromech:vcbe77052078378d6",
+      "variant": "SparkFun-Electromechanical-SWITCH-MOMENTARY-2-SMD-2",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:SparkFun-Electromech:vf64f5cb18b65f971",
+      "variant": "SparkFun-Electromechanical-SWITCH-MOMENTARY-2-SMD",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:0f9ed3b39bcdf356f0da",
+      "variant": "SparkFun-Electromechanical-SWITCH-SPST-2-RA",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:6da98db7b70a70ece3a8",
+      "variant": "SparkFun-PowerIC-V_REG_NCP1400-SOT23-5",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:SparkFun-DigitalIC-T:vc8a97968f43a48e8",
+      "variant": "SparkFun-DigitalIC-TC7SU04F-",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:468a81faaefb697c2322",
+      "variant": "SparkFun-Sensors-TMP36-GT9",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:7f205bc8c1a76cc8bf26",
+      "variant": "SparkFun-Sensors-TMP36-TO-92-KIT",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:5ad3cd7afa3d455975e1",
+      "variant": "TMP36_THT",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:SparkFun-DiscreteSem:v87fee34e572ad7a0",
+      "variant": "SparkFun-DiscreteSemi-TRANSISTOR_NPN-_",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:SparkFun-DiscreteSem:vdb3a96862feede68",
+      "variant": "SparkFun-DiscreteSemi-TRANSISTOR_NPN-SOT23-3",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:SparkFun-DiscreteSem:ve271c766cc90c542",
+      "variant": "SparkFun-DiscreteSemi-TRANSISTOR_NPN-SOT23",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:SparkFun-DiscreteSem:v6c5908be55c1164a",
+      "variant": "SparkFun-DiscreteSemi-TRANSISTOR_NPN-SOT89",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:SparkFun-DiscreteSem:vbd8c755136a57f9d",
+      "variant": "SparkFun-DiscreteSemi-TRANSISTOR_NPN-TO-92-AMMO",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:SparkFun-DiscreteSem:vef78946f01f09283",
+      "variant": "SparkFun-DiscreteSemi-TRANSISTOR_NPN-TO92",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:SparkFun-DiscreteSem:v99a41cb66e78b2d2",
+      "variant": "SparkFun-DiscreteSemi-TRANSISTOR_NPN_2-PTH",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:SparkFun-DiscreteSem:v2bcf06dba9bd5421",
+      "variant": "SparkFun-DiscreteSemi-TRANSISTOR_PNP-",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:SparkFun-DiscreteSem:v2ffec1d1fc76d033",
+      "variant": "SparkFun-DiscreteSemi-TRANSISTOR_PNP-SMD",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:SparkFun-DiscreteSem:v39f16add94942225",
+      "variant": "SparkFun-DiscreteSemi-TRANSISTOR_PNP-TO92",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:SparkFun-DiscreteSem:v99a16e064076c26a",
+      "variant": "SparkFun-DiscreteSemi-TRIAC-SMD",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:9e5d8fc4f22a28848554",
+      "variant": "SparkFun-Electromechanical-TRIMPOT-PTH",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:116fbd761f8bc6b9f5f6",
+      "variant": "SparkFun-Sensors-ADXL330-SMD",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:458dd323619f1de1cadd",
+      "variant": "SparkFun-DiscreteSemi-TVS-",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:SparkFun-DigitalIC-U:v3f282b8be8d39d0f",
+      "variant": "SparkFun-DigitalIC-UM-FPU_V3_1-DIL",
+      "status": "source-review-required"
+    },
+    {
+      "id": "physical:SparkFun-DigitalIC-U:v1ca01934cde16cc4",
+      "variant": "SparkFun-DigitalIC-UNBUFFERED_INVERTER-",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:SparkFun-Connectors-:v746a4535337200e7",
+      "variant": "SparkFun-Connectors-USB-PTH-VERTICAL",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:SparkFun-Connectors-:v1f7ec1ecb82e442c",
+      "variant": "SparkFun-Connectors-USB-PTH",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:6ddab1c0c16c01405776",
+      "variant": "SparkFun-Connectors-USB-SMD",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:SparkFun-DigitalIC-F:v694942ad0389c86f",
+      "variant": "SparkFun-DigitalIC-FT245RL-",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:SparkFun-DigitalIC-F:v21b1ca0726366c5b",
+      "variant": "SparkFun-DigitalIC-FT232RL-BASIC-SSOP",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:SparkFun-DigitalIC-F:va12a802e9260b328",
+      "variant": "SparkFun-DigitalIC-FT232RL-SSOP",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:3b68ac37be3bd270ed5e",
+      "variant": "SparkFun-Connectors-USB+SHIELD-",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:7470249239ea4fa5ea4c",
+      "variant": "SparkFun-PowerIC-V_REG_MIC5219-SMD",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:SparkFun-PowerIC-V_R:v07858bc9d52bb843",
+      "variant": "SparkFun-PowerIC-V_REG_LD1117VXX-",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:d4b5cc6f552d24a5a23b",
+      "variant": "SparkFun-PowerIC-V_REG_MC33269-DT",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:41ed49f99eb0b4e10049",
+      "variant": "SparkFun-PowerIC-V_REG_MIC2920-",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:1e768060e18873778676",
+      "variant": "SparkFun-PowerIC-V_REG_MIC5216-",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:6794052fd8fc3964fb4b",
+      "variant": "SparkFun-PowerIC-V_REG_MIC5235-",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:30c6d831d298d7b2d96e",
+      "variant": "SparkFun-PowerIC-V_REG_TPS61040-SMD",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:1714ae104fb32fab8f28",
+      "variant": "SparkFun-DiscreteSemi-V-REFERENCE-SMD",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:VL53L1X_Module_1",
+      "variant": "VL53L1X_Module_1",
+      "status": "source-review-required"
+    },
+    {
+      "id": "physical:SparkFun-PowerIC-V_R:vf840cf19f1b736d5",
+      "variant": "SparkFun-PowerIC-V_REG_317-SINK",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:SparkFun-PowerIC-V_R:v88e815b9e24179bf",
+      "variant": "SparkFun-PowerIC-V_REG_317-SINK_1",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:SparkFun-PowerIC-V_R:v8085f53242f9256c",
+      "variant": "SparkFun-PowerIC-V_REG_317-SMD",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:SparkFun-PowerIC-V_R:v273c0977fe49d4e3",
+      "variant": "SparkFun-PowerIC-V_REG_78XX--TO-220",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:SparkFun-PowerIC-V_R:v4ee995cbe06408cb",
+      "variant": "SparkFun-PowerIC-V_REG_78XX-SIDE",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:SparkFun-PowerIC-V_R:v45018af33592aa0f",
+      "variant": "SparkFun-PowerIC-V_REG_78XX-SINK",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:4880921056d0f1a2c820",
+      "variant": "SparkFun-PowerIC-V_REG_TPS76433-SOT23-5",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:8827f7ede17bd0dd59fe",
+      "variant": "1238DBDC00-voltage-reg_7833",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:fe1285c51a42bb519b2f",
+      "variant": "1238DBdfgDC00-vofdghfhjaer",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:288f3c9d28b1dda11a12",
+      "variant": "1238DBDC00-voltage-reg_7805",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:55e69fb227f318c6997a",
+      "variant": "1238DBDC00-voltage-reg_lm317",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:SparkFun-PowerIC-V_R:v25e1b646e7673c12",
+      "variant": "SparkFun-PowerIC-V_REG_LDO-SMD",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:SparkFun-PowerIC-V_R:v1652389c217d32a0",
+      "variant": "SparkFun-PowerIC-V_REG_LDO-SMD2",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:f7c8e254160988f12a65",
+      "variant": "SparkFun-PowerIC-V_REG_LM1117-SOT223",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:SparkFun-DigitalIC-V:v72171146efca8d2c",
+      "variant": "SparkFun-DigitalIC-VS1000-",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:SparkFun-DigitalIC-V:v8e1bba8830744a8e",
+      "variant": "SparkFun-DigitalIC-VS1002-",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:SparkFun-DigitalIC-V:v276a66a091f90418",
+      "variant": "SparkFun-DigitalIC-VS1033-",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:SparkFun-DigitalIC-V:vf11793309ad23aa6",
+      "variant": "SparkFun-DigitalIC-VS1103-",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:SparkFun-DigitalIC-W:ve22845f8878f589c",
+      "variant": "SparkFun-DigitalIC-WTV020SD-",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:3f99fd84dfc221515e55",
+      "variant": "1a4bfb87a0f0fd2c59be43f3497d72e6",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:b1af3a5ee1bddf3f1d50",
+      "variant": "SparkFun-RF-XBEE-1-B1",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:2e674976cf7dc31c1bf4",
+      "variant": "SparkFun-RF-XBEE-1-XBEE-1_LOCK",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:9db52a2fb86c5e365cce",
+      "variant": "XLR3_NEUTRIK_NC3MAAH",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:SparkFun-Connectors-:v9242ed82b33183ce",
+      "variant": "SparkFun-Connectors-XLR3_NCFAH2-",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:262424e9a19fcbdab2ee",
+      "variant": "SparkFun-DigitalIC-XMEGA-A3--AU",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:SparkFun-DigitalIC-X",
+      "variant": "SparkFun-DigitalIC-XR2206-",
+      "status": "source-review-required"
+    },
+    {
+      "id": "physical:439632e4-b865-415e-9",
+      "variant": "439632e4-b865-415e-9bda-daf63cb97dbcZenerDiodeModuleID",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:d35a6d1c73e4722edb6f",
+      "variant": "xc307sadf951b6bdd0d67c0d2ad67eabZenerDiodeModuleID",
+      "status": "ambiguous-source-artwork"
+    },
+    {
+      "id": "physical:8018dcc094ffb10d863b",
+      "variant": "SparkFun-PowerIC-ZXLD1360-",
+      "status": "ambiguous-source-artwork"
+    }
+  ]
+}
