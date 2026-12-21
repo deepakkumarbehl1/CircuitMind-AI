@@ -494,21 +494,53 @@ function padNode(t){
  const i=Number(t.dataset.node),p=Parts.model(i<0?d:d.loads[i],i<0)
  return {i,pad:p.pads[Number(t.dataset.pad)].id}
 }
-function padAtPoint(x,y){
+function terminalCandidatesAtPoint(x,y){
  const svg=map.querySelector('svg'),matrix=svg?.getScreenCTM()
  if(!matrix)return null
  // A component body must remain draggable even when its pins are close.
  // Outside bodies, allow a larger screen-space target for small passives.
  const body=document.elementsFromPoint(x,y).some(el=>el.classList?.contains('part-hit'))
- let nearest=null,best=(body?7:18)**2
+ let nearest=[],best=(body?7:18)**2
  for(const {point,node,locked} of terminalHits){
   if(locked)continue
   const sx=matrix.a*point.x+matrix.c*point.y+matrix.e,sy=matrix.b*point.x+matrix.d*point.y+matrix.f
   const distance=(sx-x)**2+(sy-y)**2
-  if(distance<=best){best=distance;nearest=node}
+  if(distance<best-0.0001){best=distance;nearest=[node]}
+  else if(Math.abs(distance-best)<=0.0001)nearest.push(node)
  }
  return nearest
 }
+function padAtPoint(x,y){return terminalCandidatesAtPoint(x,y)?.[0]||null}
+let terminalPicker=null
+function closeTerminalPicker(){
+ terminalPicker?.remove();terminalPicker=null
+}
+function chooseCanvasTerminal(nodes,x,y,onChoose){
+ closeTerminalPicker()
+ const panel=document.createElement('div')
+ panel.className='canvas-terminal-picker';panel.setAttribute('role','dialog')
+ panel.setAttribute('aria-label','Choose a physical terminal')
+ const title=document.createElement('strong');title.textContent='Choose terminal'
+ const note=document.createElement('p');note.textContent='These terminals share a position. Select the intended pin.'
+ panel.append(title,note)
+ for(const node of nodes){
+  const item=node.i<0?d:d.loads[node.i],model=Parts.model(item,node.i<0)
+  const pin=model.pads.find(p=>p.id===node.pad)
+  const button=document.createElement('button');button.type='button'
+  button.textContent=(pin?.label||'Unnamed')+' · '+node.pad
+  button.addEventListener('click',()=>{closeTerminalPicker();onChoose(node)})
+  panel.append(button)
+ }
+ const cancel=document.createElement('button');cancel.type='button';cancel.textContent='Cancel'
+ cancel.addEventListener('click',closeTerminalPicker);panel.append(cancel)
+ panel.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();e.stopPropagation();closeTerminalPicker()}})
+ document.body.append(panel);terminalPicker=panel
+ const rect=panel.getBoundingClientRect()
+ panel.style.left=Math.max(8,Math.min(x+10,window.innerWidth-rect.width-8))+'px'
+ panel.style.top=Math.max(8,Math.min(y+10,window.innerHeight-rect.height-8))+'px'
+ panel.querySelector('button')?.focus()
+}
+document.addEventListener('pointerdown',e=>{if(terminalPicker&&!terminalPicker.contains(e.target))closeTerminalPicker()},true)
 function terminalWorld(n){
  if(!n)return null
  const item=n.i<0?d:d.loads[n.i],p=Parts.model(item,n.i<0),o=layout()[n.i+1],a=p.pads.find(pad=>pad.id===n.pad)
@@ -685,14 +717,17 @@ map.onmouseover=map.onfocusin=e=>{
 }
 map.onpointerdown=e=>{
  if(gesture||e.button!==0)return
- const p=point(e),t=e.target,node=t?.closest?.('[data-part]')?null:padAtPoint(e.clientX,e.clientY)
+ const p=point(e),t=e.target,candidates=t?.closest?.('[data-part]')?[]:(terminalCandidatesAtPoint(e.clientX,e.clientY)||[]),node=candidates[0]||null
  const screenElements=document.elementsFromPoint(e.clientX,e.clientY)
  const crossing=t?.closest?.('[data-crossing]')||screenElements.map(el=>el.closest?.('[data-crossing]')).find(Boolean)
  if(crossing){toggleCrossingAt(crossing);return}
+ if(candidates.length>1){
+  chooseCanvasTerminal(candidates,e.clientX,e.clientY,chosen=>wire(selectedPad,chosen));return
+ }
  const part=t?.closest?.('[data-part]')||screenElements.map(el=>el.closest?.('[data-part]')).find(Boolean)
- const wire=t?.closest?.('[data-wire]')||screenElements.map(el=>el.closest?.('[data-wire]')).find(Boolean)
- if(wire&&!node&&!part){
-  const wireIndex=Number(wire.dataset.wire)
+ const wireElement=t?.closest?.('[data-wire]')||screenElements.map(el=>el.closest?.('[data-wire]')).find(Boolean)
+ if(wireElement&&!node&&!part){
+  const wireIndex=Number(wireElement.dataset.wire)
   if(e.shiftKey||e.altKey){selectedWire=wireIndex;selectedPad=null;renderCanvas();$('hint').textContent='Net highlighted. Click a wire to disconnect it, or press Escape to clear.';return}
   disconnectWire(wireIndex);return
  }
@@ -761,6 +796,10 @@ map.onpointerup=e=>{
  const end=padAtPoint(e.clientX,e.clientY)
  previewPoint=null
  if(g.node){
+  const candidates=terminalCandidatesAtPoint(e.clientX,e.clientY)||[]
+  if(candidates.length>1){
+   chooseCanvasTerminal(candidates,e.clientX,e.clientY,chosen=>wire(g.node,chosen));return
+  }
   if(end&&(end.i!==g.node.i||end.pad!==g.node.pad))wire(g.node,end)
   else wire(selectedPad,g.node)
   return

@@ -68,6 +68,18 @@ Reproduce with `node tools/browser-artwork-decode.cjs` using Playwright and Chro
 (or set `CHROME_PATH` to the Chrome executable). The harness starts and closes
 its own loopback server. The latest full regression run passed 422 tests and the
 acceptance gate validator passed its 41 focused tests.
+## Coincident terminal interaction
+
+The canvas now presents a terminal picker when multiple unlocked terminals
+share the nearest physical position. Each choice retains its original ID and
+coordinate. Click-to-connect and dragging to a shared terminal both use the
+picker. Selecting a terminal does not certify the source pin mapping.
+
+[Browser results](coincident-terminals.json) cover all 109 shared-position
+groups in 43 default definitions. Each terminal in each group was wired with
+real mouse interaction. The separate passive browser check passed 84/84 records.
+The full regression suite passed 422 tests and the gate validator passed its
+41 focused tests. Reproduce with `node tools/browser-coincident-terminals.cjs`.
 ## Registry scope and unresolved coverage
 
 The existing [registry follow-up](../registry-followup/README.md) contains

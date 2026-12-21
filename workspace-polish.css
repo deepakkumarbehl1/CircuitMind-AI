@@ -295,3 +295,9 @@ body[data-custom-palette=true] main[data-route] #workspaceSurface,
 body[data-custom-palette=true] main[data-route=Architect] #inspectorRail{background:var(--bg)!important}
 body[data-custom-palette=true] main[data-route] #map{background-color:var(--canvas-bg)!important;background-image:radial-gradient(var(--grid-color) 1px,transparent 1px)!important}
 body[data-custom-palette=true][data-grid-visible=false] main[data-route] #map{background-image:none!important}
+
+.canvas-terminal-picker{position:fixed;z-index:10000;display:grid;gap:6px;width:min(260px,calc(100vw - 16px));max-height:min(360px,70vh);overflow:auto;padding:12px;border:1px solid var(--line,#42635e);border-radius:12px;background:#183b37;color:#f1faf7;box-shadow:0 10px 30px #071c2490;font:13px/1.4 system-ui,sans-serif}
+.canvas-terminal-picker strong{font-size:14px}
+.canvas-terminal-picker p{margin:0 0 3px;color:#c0d9d1}
+.canvas-terminal-picker button{display:block;text-align:left;padding:7px 10px;border:1px solid #53776f;border-radius:7px;background:#244c45;color:#fff;cursor:pointer;overflow-wrap:anywhere}
+.canvas-terminal-picker button:hover,.canvas-terminal-picker button:focus-visible{background:#326358;outline:2px solid #75dbc3;outline-offset:1px}
