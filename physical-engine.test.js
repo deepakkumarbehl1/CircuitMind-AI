@@ -30,6 +30,12 @@ test('stable connector IDs survive wiring and model inspection', () => {
   assert.equal(Parts.ref(board, { i: 0, pad: 'JP1.3' }).pad.id, 'JP1.3')
 })
 
+test('repeated placements receive distinct instance identities', () => {
+  const existing = [{ instanceId: 'rtc@1' }, { instanceId: 'rtc@1-1' }]
+  assert.equal(Parts.componentId({ id: 'rtc@1' }, 0, existing), 'rtc@1-2')
+  assert.equal(Parts.componentId({ id: 'rtc@1' }, 0, []), 'rtc@1')
+})
+
 test('explicit wire crossings remain separate until the user connects them', () => {
   const board = Parts.board(Parts.get('s3-N8@1'))
   board.loads.push(Parts.peripheral(Parts.get('rtc@1')), Parts.peripheral(Parts.get('rtc@1')))

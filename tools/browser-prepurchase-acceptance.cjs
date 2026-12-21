@@ -31,7 +31,9 @@ async function main(){
   // Load the physical registry without placing a circuit, then return to Learn.
   await page.getByRole('button',{name:'Architect',exact:true}).click()
   await page.waitForFunction(()=>Boolean(window.CircuitMindPhysicalLibrary?.stats?.searchIndexedDefinitions))
-  await page.getByRole('button',{name:'Learn',exact:true}).click()
+  // Mentor is an inspector-owned workflow; open Review's expandable tools group.
+  await page.getByRole('button',{name:'Review',exact:true}).first().click()
+  await page.locator('#reviewExtras > summary').click()
   await page.locator('#mentorDock > summary').click()
   await page.locator('#prePurchasePanel > summary').click()
   await page.locator('#prePurchaseComponents').fill('ESP32-S3, HC-SR04, DRV8833')

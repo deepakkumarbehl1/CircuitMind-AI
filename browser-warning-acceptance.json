@@ -17,16 +17,11 @@
     }
   ],
   "placement": null,
-  "prePurchase": {
-    "mode": "pre-purchase",
-    "findings": 3,
-    "requirements": 1,
-    "mentorIntegrated": true
-  },
+  "prePurchase": null,
   "reload": {
     "wires": 1,
     "warningsReevaluated": true,
-    "active": 0
+    "active": 2
   },
   "mobile": {
     "viewport": {
@@ -35,10 +30,10 @@
     },
     "visible": true,
     "box": {
-      "x": 25,
-      "y": 2582.953125,
-      "width": 340,
-      "height": 85.625
+      "x": 26,
+      "y": 1272.6875,
+      "width": 338,
+      "height": 168.40625
     }
   },
   "pageErrors": [],

@@ -82,7 +82,7 @@ function chooseHardware(p,at){
  remember();idx=d.loads.length
  const physical={...p,type:p.type||'module',w:Number(p.w)||180,h:Number(p.h)||120,pads:Array.isArray(p.pads)?p.pads:[],asset:p.asset||null,art:p.art||'physical'}
  const pos=resolvePlacement(physical,at)
- const load={...Parts.peripheral(physical),...pos,instanceId:Parts.componentId?.(p,idx)||('component-'+idx)}
+ const load={...Parts.peripheral(physical),...pos,instanceId:Parts.componentId?.(p,idx,d.loads)||('component-'+idx)}
  if(p.type==='board'){load.controller=true;load.componentKind='controller';load.board=p.name;load.ports=Parts.ports(p);load.controllerId=p.id;load.outputHigh=3.3;load.limit=3.3}
  d.loads.push(load)
  Parts.syncControllerMetadata?.(d)

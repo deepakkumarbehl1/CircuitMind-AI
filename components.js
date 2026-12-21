@@ -105,7 +105,7 @@ const Parts=(()=>{
   return {...common,signals:p.pads.filter(a=>a.kind==='gpio').map(a=>({name:a.label,id:a.id,pin:NaN}))}
  }
  const isController=item=>Boolean(item?.controller||item?.componentKind==='controller'||item?.type==='board')
- const componentId=(item,index=0)=>{if(!item)return 'component-'+index;if(typeof item.instanceId==='string'&&item.instanceId)return item.instanceId;if(typeof item.id==='string'&&item.id)return item.id;return 'component-'+index}
+ const componentId=(item,index=0,loads=[])=>{if(!item)return 'component-'+index;const base=typeof item.instanceId==='string'&&item.instanceId?item.instanceId:(typeof item.id==='string'&&item.id?item.id:'component-'+index);let id=base,suffix=1;while(Array.isArray(loads)&&loads.some(load=>load&&load.instanceId===id))id=base+'-'+suffix++;return id}
  function syncControllerMetadata(c){
   const controller=c.loads?.find(isController)
   if(controller){c.board=controller.board||controller.name||c.board;c.ports=Array.isArray(controller.ports)?[...controller.ports]:ports(model(controller));c.limit=Number.isFinite(controller.limit)?controller.limit:(Number.isFinite(c.limit)?c.limit:3.3);c.outputHigh=Number.isFinite(controller.outputHigh)?controller.outputHigh:(Number.isFinite(c.outputHigh)?c.outputHigh:3.3)}
