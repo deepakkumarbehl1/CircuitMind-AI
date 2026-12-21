@@ -5,7 +5,7 @@ const c3=parts.definitions.find(p=>p.id==='c3@1')
 test('C3 dual headers match manufacturer functions without certifying positions',()=>{
  assert.equal(c3.headerDocumentation.matched,30)
  assert.deepEqual(c3.headerDocumentation.missing,[])
- assert.equal(c3.geometryStatus,'illustrative-unverified')
+ assert.equal(c3.geometryStatus,'manufacturer-illustration')
  assert.deepEqual(c3.pads.filter(p=>p.label==='GND').map(p=>p.id),['J1.1','J1.6','J1.8','J1.12','J1.15','J3.1','J3.4','J3.7','J3.12','J3.15'])
  assert.equal(c3.pads.find(p=>p.id==='J3.2').headerDocumentation.note,'U0TXD')
  assert.match(c3.pads.find(p=>p.id==='J3.6').headerDocumentation.note,/strapping/)
@@ -13,6 +13,26 @@ test('C3 dual headers match manufacturer functions without certifying positions'
  const result=docs.apply(changed)
  assert.equal(result.headerDocumentation.matched,29)
  assert.equal(result.pads.find(p=>p.id==='J3.2').locked,true)
+})
+test('C6 v1.2 dual headers match the guide and no-connect pads stay locked',()=>{
+ const c6=parts.get('c6@1')
+ assert.equal(c6.headerDocumentation.matched,32)
+ assert.deepEqual(c6.headerDocumentation.missing,[])
+ assert.equal(c6.geometryStatus,'manufacturer-illustration')
+ assert.deepEqual(c6.pads.filter(p=>p.locked).map(p=>p.id),['J1.16','J3.16'])
+ assert.deepEqual(c6.pads.filter(p=>p.label==='GND').map(p=>p.id),['J1.15','J3.1','J3.12','J3.15'])
+ assert.equal(c6.pads.find(p=>p.id==='J3.13').headerDocumentation.note,'USB_D+')
+})
+test('S3 v1.1 documented SKUs match both headers and reserve octal memory pins',()=>{
+ for(const sku of ['N8','N8R2','N16R8']){
+  const part=parts.get('s3-'+sku+'@1')
+  assert.equal(part.headerDocumentation.matched,44,sku)
+  assert.deepEqual(part.headerDocumentation.missing,[])
+  assert.equal(part.pads.find(p=>p.id==='J3.2').headerDocumentation.note,'U0TXD')
+  assert.equal(part.pads.filter(p=>p.label==='GND').length,4)
+  if(sku==='N16R8')assert.deepEqual(part.pads.filter(p=>p.locked).map(p=>p.gpio),[37,36,35])
+ }
+ assert.equal(parts.get('s3-N8R8@1').headerDocumentation,undefined)
 })
 test('documented header functions match the exact board without certifying geometry',()=>{
  assert.equal(board.headerDocumentation.matched,40)

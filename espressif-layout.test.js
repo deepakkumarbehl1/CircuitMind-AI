@@ -14,9 +14,9 @@ test('all sourced board layouts retain pinned artwork and map every header posit
    assert.equal(p.pads.find(a=>a.id==='J3.3').label,'RX')
    for(const a of p.pads){
     const [,header,number]=a.id.match(/^J([13])\.(\d+)$/)
-    const x=l.columns[header==='1'?0:1],y=l.rows[Number(number)-1]
-    const project=(v,axis)=>(v*l.size[axis]/l.preview[axis]-l.crop[axis])/l.crop[axis+2]*(axis?l.height:l.width)
-    assert.ok(Math.abs(a.x-project(x,0))<.001&&Math.abs(a.y-project(y,1))<.001)
+    const [x,y]=l.sourceCenters[header==='1'?0:1][Number(number)-1]
+    assert.ok(Math.abs(a.x-(x-l.crop[0])/l.crop[2]*l.width)<.001&&
+     Math.abs(a.y-(y-l.crop[1])/l.crop[3]*l.height)<.001)
    }
   }
  }

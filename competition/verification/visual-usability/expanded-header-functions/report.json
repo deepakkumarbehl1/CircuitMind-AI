@@ -1,0 +1,29 @@
+{
+  "boards": [
+    {
+      "board": "ESP32-P4-Function-EV-Board v1.5.2",
+      "matched": 40,
+      "grounds": 8,
+      "locked": 5,
+      "visibleLabels": 40,
+      "clippedLabels": 0
+    },
+    {
+      "board": "ESP32-C3-DevKitM-1",
+      "matched": 30,
+      "grounds": 10
+    },
+    {
+      "id": "c6@1",
+      "matched": 32,
+      "source": "https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32c6/esp32-c6-devkitc-1/user_guide.html#header-block"
+    },
+    {
+      "id": "s3-N16R8@1",
+      "matched": 44,
+      "source": "https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32s3/esp32-s3-devkitc-1/user_guide_v1.1.html#header-block"
+    }
+  ],
+  "positions": "Illustration or schematic layout only; PCB geometry unverified",
+  "errors": []
+}

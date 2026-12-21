@@ -17,15 +17,21 @@
    size:[1307,1024],preview:[720,564],crop:[708,113,256,603],width:206,height:485,
    columns:[396.5,523.5],rows:[108,122,136,150,164,178.5,192.5,206.5,220.5,234.5,249,263,277,291,305,319.5]}
  }
+ // Pixel centers measured from the pinned source artwork.
+ const sourceCenters={"s3":[[[705,184.5],[705,211.5],[705,238.5],[705,264.5],[705,291.5],[705,318.5],[705,344.5],[705,371.5],[705,398.5],[705,425],[705,451.5],[705,478.5],[705,504.5],[705,531.5],[705,558.5],[705,584.5],[705,611.5],[705,638.5],[705,664.5],[705,691.5],[705,718.5],[705,744.5]],[[945,184.5],[945,211.5],[945,238.5],[945,264.5],[945,291.5],[945,318.5],[945,344.5],[945,371.5],[945,398.5],[945,425],[945,451.5],[945,478.5],[945,505],[945,531.5],[945,558.5],[945,584.5],[945,611.5],[945,638.5],[945,664.5],[945,691.5],[945,718.5],[945,744.5]]],"c3":[[[638.5,226.5],[638.5,261.5],[638.5,296.5],[638.5,331.5],[638.5,365.5],[638.5,400.5],[638.5,435.5],[638.5,470.5],[638.5,505.5],[638.5,539.5],[638.5,574.5],[638.5,609.5],[638.5,644.5],[638.5,679],[638.5,713.5]],[[961.5,226.5],[961.5,261.5],[961.5,296.5],[961.5,331.5],[961.5,365.5],[961.5,400.5],[961.5,435.5],[961.5,470.5],[961.5,505.5],[961.5,539.5],[961.5,574.5],[961.5,609.5],[961.5,644.5],[961.5,679],[961.5,713.5]]],"c6":[[[719.5,196.5],[719.5,221.5],[719.5,247.5],[719.5,273],[719.5,298.5],[719.5,324.5],[719.5,349.5],[719.5,375.5],[719.5,401],[719.5,426.5],[719.5,452.5],[719.5,477.5],[719.5,503.5],[719.5,529],[719.5,554.5],[719.5,580.5]],[[950.5,196.5],[950.5,221.5],[950.5,247.5],[950.5,273],[950.5,298.5],[950.5,324.5],[950.5,349.5],[950.5,375.5],[950.5,401],[950.5,426.5],[950.5,452.5],[950.5,477.5],[950.5,503.5],[950.5,529],[950.5,554.5],[950.5,580.5]]]}
+ for(const [key,centers] of Object.entries(sourceCenters))layouts[key].sourceCenters=centers
  function apply(part){
   const [key,l]=Object.entries(layouts).find(([,v])=>v.ids.includes(part.id))||[]
   if(!l)return part
   const [left,top,w,h]=l.crop
-  const point=(value,axis)=>+(((value*l.size[axis]/l.preview[axis]-l.crop[axis])/l.crop[axis+2])*(axis?l.height:l.width)).toFixed(3)
   const pads=part.pads.map(p=>{
    const m=p.id.match(/^J([13])\.(\d+)$/),row=m&&Number(m[2])-1,col=m&&m[1]==='1'?0:1
    if(!m||row<0||row>=l.rows.length)throw Error('Unexpected board header '+p.id)
-   return {...p,label:l.labels?.[p.id]||p.label,x:point(l.columns[col],0),y:point(l.rows[row],1)}
+   const center=l.sourceCenters?.[col]?.[row]
+   if(!center)throw Error('Missing source illustration center: '+p.id)
+   return {...p,label:l.labels?.[p.id]||p.label,
+    x:+((center[0]-left)/w*l.width).toFixed(3),y:+((center[1]-top)/h*l.height).toFixed(3),
+    illustrationPosition:{status:'source-image-center-matched',source:base+l.path,sourcePixel:center}}
   })
   return {...part,pads,w:l.width,h:l.height,source:l.guide,asset:'/assets/components/espressif-'+key+'-layout.png',
    assetStatus:'manufacturer-layout-illustration',geometryStatus:'manufacturer-illustration',

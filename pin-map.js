@@ -3,6 +3,21 @@
 (function(root){
  'use strict'
  function layout(part){
+  // Illustrated board headers have measured image centers. Keep their labels
+  // beside the corresponding row, including the first and last pins.
+  if(part.pads?.length&&part.pads.every(p=>p.illustrationPosition?.status==='source-image-center-matched'&&/^J[13]\.\d+$/.test(p.id))){
+   const pins=part.pads,ys=[...new Set(pins.map(p=>p.y))].sort((a,b)=>a-b)
+   const gaps=ys.slice(1).map((y,i)=>y-ys[i]).filter(g=>g>1)
+   const scale=Math.max(Math.min(440/part.w,300/part.h),22/Math.min(...gaps))
+   const label=p=>p.gpio!=null?(p.label==='TX'||p.label==='RX'?p.label+' / GPIO'+p.gpio:'GPIO'+p.gpio):String(p.label||'Name unknown')
+   const margin=Math.max(100,...pins.map(p=>label(p).length*8+24))
+   const left=margin+24,top=22,bw=part.w*scale
+   const entries=pins.map(pin=>{
+    const side=pin.id.startsWith('J1.')?0:1,x=left+pin.x*scale,y=top+pin.y*scale
+    return {pin,label:label(pin),side,x,y,labelX:side?left+bw+18:left-18,labelY:y,anchor:side?'start':'end'}
+   })
+   return {width:left+bw+margin+24,height:top+part.h*scale+22,left,top,scale,entries}
+  }
   const pins=part.pads||[],scale=Math.min(440/Math.max(part.w,1),300/Math.max(part.h,1))
   const sides=[[],[],[],[]],label=p=>globalThis.CircuitMindPinLabel?.format(p.label).text||String(p.label||'Name unknown')
   // Interior rows on display modules and connectors often run across the
@@ -79,7 +94,7 @@
    const {x,y,label,side,labelX,labelY,pin,anchor}=entry
    const g=el('g',{tabindex:0,role:'button','aria-label':'Locate '+label+', source ID '+pin.id,'data-pin-id':pin.id,class:'pin-map-entry'})
    const title=el('title')
-   title.textContent=label+' · source label '+pin.label+' · source ID '+pin.id+' · '+(pin.positionEvidence?.status||'manufacturer position unverified')+(pin.positionEvidence?' · '+pin.positionEvidence.boardPad:'')+(pin.positionEvidence?.seriesPath?' · Via '+pin.positionEvidence.seriesPath.element+' to '+pin.positionEvidence.seriesPath.toNet:'')
+   title.textContent=label+' · source label '+pin.label+' · source ID '+pin.id+' · '+(pin.positionEvidence?.status||(pin.illustrationPosition?'Manufacturer illustration center matched; PCB position unverified':'manufacturer position unverified'))+(pin.positionEvidence?' · '+pin.positionEvidence.boardPad:'')+(pin.positionEvidence?.seriesPath?' · Via '+pin.positionEvidence.seriesPath.element+' to '+pin.positionEvidence.seriesPath.toNet:'')
    g.append(title)
    const endX=side<2?(side?labelX-8:labelX+8):labelX,endY=side===2?labelY+7:side===3?labelY-9:labelY
    const leader=el('path',{d:'M'+x+' '+y+' L'+endX+' '+endY,fill:'none',stroke:'#829ba9','stroke-width':1})
@@ -96,7 +111,7 @@
   scroll.append(svg);dialog.append(header,help)
   const agreement=document.createElement('p')
   const headerDoc=root.CircuitMindHeaderDocumentation?.apply(part)?.headerDocumentation
-  agreement.textContent=headerDoc?headerDoc.matched+'/'+headerDoc.expected+' header functions match the manufacturer guide. Physical drawing positions remain unverified.':'Checking source drawing…';dialog.append(agreement)
+  agreement.textContent=headerDoc?headerDoc.matched+'/'+headerDoc.expected+' header functions match the manufacturer guide. '+(part.pads.every(p=>p.illustrationPosition)?'Terminal centers match the manufacturer illustration. PCB positions remain unverified.':'Physical drawing positions remain unverified.'):'Checking source drawing…';dialog.append(agreement)
   if(headerDoc){
    const link=document.createElement('a');link.href=headerDoc.source;link.target='_blank';link.rel='noopener noreferrer'
    link.textContent='Manufacturer header guide · '+headerDoc.revision;dialog.append(link)

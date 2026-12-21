@@ -1005,6 +1005,7 @@ function edit(){
     const formatted=globalThis.CircuitMindPinLabel?.format(pin.label)
     name.textContent=formatted?.text||pin.label||'Name unknown'
     note.textContent='source ID '+pin.id+(pin.label?.includes('~{')?' · active low (source '+pin.label+')':'')+' · '+(pin.headerDocumentation?.status==='function-matched'?'Function matches manufacturer guide':pin.headerDocumentation?.status==='conflict'?'Conflicting header function':pin.electricalType||'electrical role unverified')+(pin.headerDocumentation?.note?' · '+pin.headerDocumentation.note:'')+(pin.positionEvidence?' · '+(pin.positionEvidence.status==='board-position-matched'?'Position matches manufacturer PCB':'Net matches PCB; position unverified')+' · '+pin.positionEvidence.boardPad:' · manufacturer position unverified')+(pin.positionEvidence?.seriesPath?' · via '+pin.positionEvidence.seriesPath.element+' to '+pin.positionEvidence.seriesPath.toNet:'')
+    if(pin.illustrationPosition?.status==='source-image-center-matched')note.textContent=note.textContent.replace('manufacturer position unverified','center matches manufacturer illustration; PCB position unverified')
     label.append(name,note)
     select.type='button';select.textContent='Wire from pin'
     select.disabled=Boolean(pin.locked)

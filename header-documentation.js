@@ -2,8 +2,17 @@
 (function(root){
  'use strict'
  const records={
+  'c6@1':{
+   name:'ESP32-C6-DevKitC-1 v1.2',revision:'v1.2 header guide',
+   source:'https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32c6/esp32-c6-devkitc-1/user_guide.html#header-block',
+   headers:{J1:['3V3','RST',4,5,6,7,0,1,8,10,11,2,3,'5V','GND','NC'],
+    J3:['GND',{label:'TX',gpio:16},{label:'RX',gpio:17},15,23,22,21,20,19,18,9,'GND',13,12,'GND','NC']},
+   notes:{'J1.2':'Chip enable / reset','J1.3':'MTMS strapping pin','J1.4':'MTDI strapping pin',
+    'J1.9':'Strapping pin and onboard RGB LED','J3.2':'U0TXD','J3.3':'U0RXD',
+    'J3.4':'GPIO15 strapping pin','J3.11':'GPIO9 strapping pin','J3.13':'USB_D+','J3.14':'USB_D-'}
+  },
   'c3@1':{
-   name:'ESP32-C3-DevKitM-1',revision:'ESP32-C3-DevKitM-1 / N4X header guide',geometryStatus:'illustrative-unverified',
+   name:'ESP32-C3-DevKitM-1',revision:'ESP32-C3-DevKitM-1 / N4X header guide',
    source:'https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32c3/esp32-c3-devkitm-1/user_guide.html#header-block',
    headers:{J1:['GND','3V3','3V3',2,3,'GND','RST','GND',0,1,10,'GND','5V','5V','GND'],
     J3:['GND',{label:'TX',gpio:21},{label:'RX',gpio:20},'GND',9,8,'GND',7,6,5,4,'GND',18,19,'GND']},
@@ -18,6 +27,19 @@
    // Names in the manufacturer's J1 table, in physical pin-number order.
    names:['3V3','5V',7,'5V',8,'GND',23,37,'GND',38,21,22,20,'GND',6,5, '3V3',4,3,'GND',2,'NC(1)','NC(0)',36,'GND',32,'NC','NC',33,'GND',26,54,48,'GND',53,46,47,27,'GND','NC(45)'],
    notes:{8:'U0TXD',10:'U0RXD',22:'GPIO1 requires a board modification',23:'GPIO0 requires a board modification',40:'GPIO45 requires a board modification'}
+  }
+ }
+ // The v1.1 guide covers these listed SKUs. Other SKU names require
+ // independent evidence before receiving the same function annotation.
+ for(const sku of ['N8','N8R2','N16R8']){
+  records['s3-'+sku+'@1']={
+   name:'ESP32-S3-DevKitC-1-'+sku+' v1.1',revision:'v1.1 / '+sku+' header guide',
+   source:'https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32s3/esp32-s3-devkitc-1/user_guide_v1.1.html#header-block',
+   headers:{J1:['3V3','3V3','RST',4,5,6,7,15,16,17,18,8,3,46,9,10,11,12,13,14,'5V','GND'],
+    J3:['GND',{label:'TX',gpio:43},{label:'RX',gpio:44},1,2,42,41,40,39,38,37,36,35,0,45,48,47,21,20,19,'GND','GND']},
+   notes:{'J1.3':'EN reset input','J3.2':'U0TXD','J3.3':'U0RXD','J3.10':'Onboard RGB LED',
+    'J3.19':'USB_D+','J3.20':'USB_D-',...(sku==='N16R8'?{
+     'J3.11':'Reserved for octal memory','J3.12':'Reserved for octal memory','J3.13':'Reserved for octal memory'}:{})}
   }
  }
  function apply(part){

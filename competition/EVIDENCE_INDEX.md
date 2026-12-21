@@ -117,3 +117,5 @@ The previous assistant response and the current thread’s prior prompts are par
 [Visible wire replay](verification/visual-usability/visible-wire-replay/README.md) records the toolbar control and sequential pointer-wiring verification.
 
 [C3 header functions](verification/visual-usability/c3-header-functions/README.md) records the manufacturer comparison and its geometry limitations.
+
+[Expanded header functions](verification/visual-usability/expanded-header-functions/README.md) records C6 and S3 comparisons and source-image center measurements.

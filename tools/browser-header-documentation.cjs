@@ -58,8 +58,24 @@ async function main(){
   await page.locator('#studioFullPinMap').click();await dialog.waitFor()
   assert.equal(await dialog.locator('.pin-map-entry').count(),30)
   await page.screenshot({path:out+'/c3-pin-map.png'});await dialog.getByRole('button',{name:'Close'}).click()
+  const extra=[]
+  for(const [id,query,count] of [['c6@1','ESP32-C6-DevKitC-1',32],['s3-N16R8@1','ESP32-S3-DevKitC-1-N16R8',44]]){
+   if(!(await page.locator('#filter').isVisible()))await page.locator('#studioAdd').click()
+   await page.locator('#filter').fill(query)
+   await page.locator('[data-profile-id="'+id+'"]:visible').click();await page.locator('#fit').click()
+   assert.match(await link.innerText(),new RegExp(count+'/'+count+' header functions match manufacturer guide'))
+   const detail=page.locator('#studioSelectedCard details').first()
+   if(!(await detail.evaluate(el=>el.open)))await detail.locator('summary').click()
+   assert.equal(await pins.count(),count)
+   assert.equal(await pins.filter({hasText:'Function matches manufacturer guide'}).count(),count)
+   await page.locator('#studioFullPinMap').click();await dialog.waitFor()
+   assert.equal(await dialog.locator('.pin-map-entry').count(),count)
+   await page.screenshot({path:out+'/'+id.split('@')[0]+'-pin-map.png'})
+   await dialog.getByRole('button',{name:'Close'}).click()
+   extra.push({id,matched:count,source:await link.getAttribute('href')})
+  }
   assert.deepEqual(errors,[])
-  fs.writeFileSync(out+'/report.json',JSON.stringify({boards:[{board:'ESP32-P4-Function-EV-Board v1.5.2',matched:40,grounds:8,locked:5,visibleLabels:labelBounds.length,clippedLabels:0},{board:'ESP32-C3-DevKitM-1',matched:30,grounds:10}],positions:'Illustrative, unverified',lastSource:await link.getAttribute('href'),errors},null,2)+'\n')
+  fs.writeFileSync(out+'/report.json',JSON.stringify({boards:[{board:'ESP32-P4-Function-EV-Board v1.5.2',matched:40,grounds:8,locked:5,visibleLabels:labelBounds.length,clippedLabels:0},{board:'ESP32-C3-DevKitM-1',matched:30,grounds:10},...extra],positions:'Illustration or schematic layout only; PCB geometry unverified',errors},null,2)+'\n')
   console.log('Manufacturer header functions and limitations verified in Studio')
  }finally{await browser?.close();await new Promise(ok=>server.close(ok))}
 }
