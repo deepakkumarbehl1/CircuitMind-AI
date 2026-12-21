@@ -80,6 +80,15 @@ groups in 43 default definitions. Each terminal in each group was wired with
 real mouse interaction. The separate passive browser check passed 84/84 records.
 The full regression suite passed 422 tests and the gate validator passed its
 41 focused tests. Reproduce with `node tools/browser-coincident-terminals.cjs`.
+## Latest simulation browser verification
+
+[Fresh captures and results](latest-simulation/) cover four source-derived
+board passive models and the HC-SR04 ideal pulse test. Each board was wired
+with actual mouse interactions and checked in Simulation Lab. The active
+circuitry remains unmodeled, and the test supply is ideal. The pulse test
+verified a 5,800 µs echo for 100 cm and persistence after reload. The separate
+I²C probe journey also passed with two wired ADS1115 boards, including a
+changed address strap. These checks do not establish full circuit simulation.
 ## Registry scope and unresolved coverage
 
 The existing [registry follow-up](../registry-followup/README.md) contains
