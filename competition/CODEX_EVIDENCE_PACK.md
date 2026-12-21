@@ -275,3 +275,7 @@ validator passed 38 gates. Source agreement is not hardware certification.
 ### Cross-folder source recovery
 
 The [latest evidence](sessions/fritzing-cross-folder-source-recovery.md) records 5,579 source agreements among 6,104 searchable definitions, up from 5,395. Full regression: 415 passed. The real browser source-pin journey passed. These are source comparisons, not hardware certification.
+
+### Board simulation expansion
+
+[Evidence](sessions/board-simulation-expansion.md) records four source-backed partial board models, including the ESP32-S3 Reverse TFT Feather. The browser verified its 10 kΩ reset pull-up at 0.33 mA under an ideal 3.3 V test. Active circuitry remains unmodeled.

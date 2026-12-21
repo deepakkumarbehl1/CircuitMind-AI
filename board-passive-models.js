@@ -1,6 +1,163 @@
 // Generated from pinned manufacturer board designs; see board-sources for licenses and attribution.
 (function(){const models=[
   {
+    "name": "Adafruit ADS1115 16Bit I2C ADC",
+    "variant": "adafruit_b5f9951570be0e9678775cd7193acf99_1",
+    "source": "https://github.com/adafruit/ADS1X15-Breakout-Board-PCBs/blob/5aa7dbfdd92692a7751740b0f622606c2ff9ca55/Adafruit_ADS1115_16Bit_I2C_ADC.brd",
+    "sha256": "e19603443535fb9a989f4caa97034500353cf259599081b7bb3c008128a8e6fa",
+    "revision": "5aa7dbfdd92692a7751740b0f622606c2ff9ca55",
+    "license": "Public domain as stated in board description; disclaimer retained",
+    "attribution": "Adafruit Industries, ADS1115 16-bit I2C ADC PCB. Original board and license text retained in board-sources.",
+    "pins": [
+      {
+        "id": "connector10",
+        "label": "AIN3",
+        "net": "AIN3",
+        "status": "board-position-matched"
+      },
+      {
+        "id": "connector11",
+        "label": "AIN2",
+        "net": "AIN2",
+        "status": "board-position-matched"
+      },
+      {
+        "id": "connector12",
+        "label": "AIN1",
+        "net": "AIN1",
+        "status": "board-position-matched"
+      },
+      {
+        "id": "connector13",
+        "label": "AIN0",
+        "net": "AIN0",
+        "status": "board-position-matched"
+      },
+      {
+        "id": "connector14",
+        "label": "ALERT",
+        "net": "ALERT",
+        "status": "board-position-matched"
+      },
+      {
+        "id": "connector15",
+        "label": "ADDR",
+        "net": "ADDR",
+        "status": "board-position-matched"
+      },
+      {
+        "id": "connector16",
+        "label": "SDA",
+        "net": "SDA",
+        "status": "board-position-matched"
+      },
+      {
+        "id": "connector17",
+        "label": "SCL",
+        "net": "SCL",
+        "status": "board-position-matched"
+      },
+      {
+        "id": "connector18",
+        "label": "GND",
+        "net": "N$2",
+        "status": "board-position-matched"
+      },
+      {
+        "id": "connector19",
+        "label": "VDD",
+        "net": "N$1",
+        "status": "board-position-matched"
+      }
+    ],
+    "elements": [
+      {
+        "name": "C2",
+        "value": "1µF",
+        "nets": [
+          "N$1",
+          "N$2"
+        ],
+        "model": "capacitor",
+        "capacitanceF": 0.000001
+      }
+    ],
+    "excluded": [
+      "C1",
+      "R1",
+      "R2",
+      "R3",
+      "R4"
+    ],
+    "geometry": {
+      "asset": "/assets/parts/d796365a05f9021f031576eae39d9601805a40baa6781b46cada178ee500a604.svg",
+      "w": 111.76,
+      "h": 68.58,
+      "pads": [
+        [
+          "connector10",
+          "AIN3",
+          101.6,
+          60.96
+        ],
+        [
+          "connector11",
+          "AIN2",
+          91.44,
+          60.96
+        ],
+        [
+          "connector12",
+          "AIN1",
+          81.28,
+          60.96
+        ],
+        [
+          "connector13",
+          "AIN0",
+          71.12,
+          60.96
+        ],
+        [
+          "connector14",
+          "ALERT",
+          60.96,
+          60.96
+        ],
+        [
+          "connector15",
+          "ADDR",
+          50.8,
+          60.96
+        ],
+        [
+          "connector16",
+          "SDA",
+          40.64,
+          60.96
+        ],
+        [
+          "connector17",
+          "SCL",
+          30.48,
+          60.96
+        ],
+        [
+          "connector18",
+          "GND",
+          20.32,
+          60.96
+        ],
+        [
+          "connector19",
+          "VDD",
+          10.16,
+          60.96
+        ]
+      ]
+    }
+  },
+  {
     "name": "Adafruit BME280",
     "variant": "adafruit_136a07ae8aaf30250653a8807cd44496_1",
     "source": "https://github.com/adafruit/Adafruit-BME280-Breakout-PCB/blob/93e2b97928ba906ba19b265e9f2d0024d29472f0/Adafruit%20BME280.brd",
@@ -107,7 +264,617 @@
     "excluded": [
       "R1",
       "R2"
-    ]
+    ],
+    "geometry": {
+      "asset": "/assets/parts/ba1aad378a9b1d02e50aff3cbbf8f84f92285d8f4db3919e3c829f3777420533.svg",
+      "w": 89.6,
+      "h": 96,
+      "pads": [
+        [
+          "connector6",
+          "VIN",
+          6.4,
+          83.2
+        ],
+        [
+          "connector7",
+          "3.3V",
+          19.2,
+          83.2
+        ],
+        [
+          "connector8",
+          "GND",
+          32,
+          83.2
+        ],
+        [
+          "connector9",
+          "SCK/SCL",
+          44.8,
+          83.2
+        ],
+        [
+          "connector10",
+          "SDO/ADR",
+          57.6,
+          83.2
+        ],
+        [
+          "connector11",
+          "SDI/SDA",
+          70.4,
+          83.2
+        ],
+        [
+          "connector12",
+          "CS",
+          83.2,
+          83.2
+        ]
+      ]
+    }
+  },
+  {
+    "name": "Adafruit ESP32-S3 Reverse TFT Feather",
+    "variant": "adafruit_b2adbcfe96d0f97ca6979475a8838735_1",
+    "source": "https://github.com/adafruit/Adafruit-ESP32-S3-Reverse-TFT-Feather-PCB/blob/633459d74623227a18f7c4b1594db0840ba5592d/Adafruit%20ESP32-S3%20Reverse%20TFT%20Feather.brd",
+    "sha256": "af760d002fb4a645a7e40f48b2b1b82fc0b280c41e40fdbfc90ce77b189775ef",
+    "revision": "633459d74623227a18f7c4b1594db0840ba5592d",
+    "license": "CC BY-SA 3.0",
+    "attribution": "Adafruit Industries, ESP32-S3 Reverse TFT Feather PCB. Extracted pad coordinates and net names.",
+    "pins": [
+      {
+        "id": "connector24",
+        "label": "TXD0",
+        "net": "TXD0",
+        "status": "board-position-matched"
+      },
+      {
+        "id": "connector25",
+        "label": "TX",
+        "net": "TX",
+        "status": "board-position-matched"
+      },
+      {
+        "id": "connector26",
+        "label": "RX",
+        "net": "RX",
+        "status": "board-position-matched"
+      },
+      {
+        "id": "connector27",
+        "label": "MISO",
+        "net": "MISO",
+        "status": "board-position-matched"
+      },
+      {
+        "id": "connector28",
+        "label": "MOSI",
+        "net": "MOSI",
+        "status": "board-position-matched"
+      },
+      {
+        "id": "connector29",
+        "label": "SCK",
+        "net": "SCK",
+        "status": "board-position-matched"
+      },
+      {
+        "id": "connector30",
+        "label": "A5",
+        "net": "A5",
+        "status": "board-position-matched"
+      },
+      {
+        "id": "connector31",
+        "label": "A4",
+        "net": "A4",
+        "status": "board-position-matched"
+      },
+      {
+        "id": "connector32",
+        "label": "A3",
+        "net": "A3",
+        "status": "board-position-matched"
+      },
+      {
+        "id": "connector33",
+        "label": "A2",
+        "net": "A2",
+        "status": "board-position-matched"
+      },
+      {
+        "id": "connector34",
+        "label": "A1",
+        "net": "A1",
+        "status": "board-position-matched"
+      },
+      {
+        "id": "connector35",
+        "label": "A0",
+        "net": "A0",
+        "status": "board-position-matched"
+      },
+      {
+        "id": "connector36",
+        "label": "GND",
+        "net": "GND",
+        "status": "board-position-matched"
+      },
+      {
+        "id": "connector37",
+        "label": "3.3V",
+        "net": "3.3V",
+        "status": "board-position-matched"
+      },
+      {
+        "id": "connector38",
+        "label": "3.3V",
+        "net": "3.3V",
+        "status": "board-position-matched"
+      },
+      {
+        "id": "connector39",
+        "label": "RESET",
+        "net": "RESET",
+        "status": "board-position-matched"
+      },
+      {
+        "id": "connector40",
+        "label": "VBAT",
+        "net": "VBAT",
+        "status": "board-position-matched"
+      },
+      {
+        "id": "connector41",
+        "label": "EN",
+        "net": "EN",
+        "status": "board-position-matched"
+      },
+      {
+        "id": "connector42",
+        "label": "VBUS",
+        "net": "VBUS",
+        "status": "board-position-matched"
+      },
+      {
+        "id": "connector43",
+        "label": "D13",
+        "net": "D13",
+        "status": "board-position-matched"
+      },
+      {
+        "id": "connector44",
+        "label": "D12",
+        "net": "D12",
+        "status": "board-position-matched"
+      },
+      {
+        "id": "connector45",
+        "label": "D11",
+        "net": "D11",
+        "status": "board-position-matched"
+      },
+      {
+        "id": "connector46",
+        "label": "D10",
+        "net": "D10",
+        "status": "board-position-matched"
+      },
+      {
+        "id": "connector47",
+        "label": "D9",
+        "net": "D9",
+        "status": "board-position-matched"
+      },
+      {
+        "id": "connector48",
+        "label": "D6",
+        "net": "D6",
+        "status": "board-position-matched"
+      },
+      {
+        "id": "connector49",
+        "label": "D5",
+        "net": "D5",
+        "status": "board-position-matched"
+      },
+      {
+        "id": "connector50",
+        "label": "SCL",
+        "net": "SCL",
+        "status": "board-position-matched"
+      },
+      {
+        "id": "connector51",
+        "label": "SDA",
+        "net": "SDA",
+        "status": "board-position-matched"
+      },
+      {
+        "id": "connector5",
+        "label": "GND",
+        "net": "GND",
+        "status": "port-net-matched-location-unverified"
+      },
+      {
+        "id": "connector6",
+        "label": "VSENSOR",
+        "net": "VSENSOR",
+        "status": "port-net-matched-location-unverified"
+      },
+      {
+        "id": "connector7",
+        "label": "SDA",
+        "net": "SDA",
+        "status": "port-net-matched-location-unverified"
+      },
+      {
+        "id": "connector8",
+        "label": "SCL",
+        "net": "SCL",
+        "status": "port-net-matched-location-unverified"
+      },
+      {
+        "id": "connector71",
+        "label": "GND",
+        "net": "GND",
+        "status": "port-net-matched-location-unverified"
+      },
+      {
+        "id": "connector72",
+        "label": "VBAT",
+        "net": "VBAT",
+        "status": "port-net-matched-location-unverified"
+      }
+    ],
+    "elements": [
+      {
+        "name": "C8",
+        "value": "10uF",
+        "nets": [
+          "3.3V",
+          "GND"
+        ],
+        "model": "capacitor",
+        "capacitanceF": 0.000009999999999999999
+      },
+      {
+        "name": "C3",
+        "value": "10uF",
+        "nets": [
+          "VBAT",
+          "GND"
+        ],
+        "model": "capacitor",
+        "capacitanceF": 0.000009999999999999999
+      },
+      {
+        "name": "C2",
+        "value": "10uF",
+        "nets": [
+          "3.3V",
+          "GND"
+        ],
+        "model": "capacitor",
+        "capacitanceF": 0.000009999999999999999
+      },
+      {
+        "name": "C1",
+        "value": "10uF",
+        "nets": [
+          "3.3V",
+          "GND"
+        ],
+        "model": "capacitor",
+        "capacitanceF": 0.000009999999999999999
+      },
+      {
+        "name": "R12",
+        "value": "100K",
+        "nets": [
+          "GND",
+          "VBUS"
+        ],
+        "model": "resistor",
+        "resistanceOhm": 100000
+      },
+      {
+        "name": "C4",
+        "value": "1uF",
+        "nets": [
+          "RESET",
+          "GND"
+        ],
+        "model": "capacitor",
+        "capacitanceF": 0.000001
+      },
+      {
+        "name": "R1",
+        "value": "10K",
+        "nets": [
+          "RESET",
+          "3.3V"
+        ],
+        "model": "resistor",
+        "resistanceOhm": 10000
+      },
+      {
+        "name": "C7",
+        "value": "10uF",
+        "nets": [
+          "3.3V",
+          "GND"
+        ],
+        "model": "capacitor",
+        "capacitanceF": 0.000009999999999999999
+      },
+      {
+        "name": "C9",
+        "value": "10uF",
+        "nets": [
+          "3.3V",
+          "GND"
+        ],
+        "model": "capacitor",
+        "capacitanceF": 0.000009999999999999999
+      },
+      {
+        "name": "C10",
+        "value": "1uF",
+        "nets": [
+          "3.3V",
+          "GND"
+        ],
+        "model": "capacitor",
+        "capacitanceF": 0.000001
+      },
+      {
+        "name": "C11",
+        "value": "1uF",
+        "nets": [
+          "VSENSOR",
+          "GND"
+        ],
+        "model": "capacitor",
+        "capacitanceF": 0.000001
+      },
+      {
+        "name": "C12",
+        "value": "10uF",
+        "nets": [
+          "VSENSOR",
+          "GND"
+        ],
+        "model": "capacitor",
+        "capacitanceF": 0.000009999999999999999
+      }
+    ],
+    "excluded": [
+      "C6",
+      "R2",
+      "R10",
+      "R7",
+      "R4",
+      "R5",
+      "R8",
+      "R17",
+      "C5",
+      "R9",
+      "R13"
+    ],
+    "geometry": {
+      "asset": "/assets/parts/91c12b0ba7cdbe565e321a959aa1b3f7d8a221b29886a41ef32850dab509ed98.svg",
+      "w": 209.788,
+      "h": 98.751,
+      "pads": [
+        [
+          "connector37",
+          "3.3V",
+          164.068,
+          93.671
+        ],
+        [
+          "connector38",
+          "3.3V",
+          174.228,
+          93.671
+        ],
+        [
+          "connector40",
+          "VBAT",
+          143.748,
+          12.391
+        ],
+        [
+          "connector72",
+          "VBAT",
+          172.606,
+          3.851
+        ],
+        [
+          "connector42",
+          "VBUS",
+          123.428,
+          12.391
+        ],
+        [
+          "connector6",
+          "VSENSOR",
+          3.347,
+          55.819
+        ],
+        [
+          "connector24",
+          "TXD0",
+          31.988,
+          93.671
+        ],
+        [
+          "connector25",
+          "TX",
+          42.148,
+          93.671
+        ],
+        [
+          "connector26",
+          "RX",
+          52.308,
+          93.671
+        ],
+        [
+          "connector27",
+          "MISO",
+          62.468,
+          93.671
+        ],
+        [
+          "connector28",
+          "MOSI",
+          72.628,
+          93.671
+        ],
+        [
+          "connector29",
+          "SCK",
+          82.788,
+          93.671
+        ],
+        [
+          "connector30",
+          "A5",
+          92.948,
+          93.671
+        ],
+        [
+          "connector31",
+          "A4",
+          103.108,
+          93.671
+        ],
+        [
+          "connector32",
+          "A3",
+          113.268,
+          93.671
+        ],
+        [
+          "connector33",
+          "A2",
+          123.428,
+          93.671
+        ],
+        [
+          "connector34",
+          "A1",
+          133.588,
+          93.671
+        ],
+        [
+          "connector35",
+          "A0",
+          143.748,
+          93.671
+        ],
+        [
+          "connector39",
+          "RESET",
+          184.388,
+          93.671
+        ],
+        [
+          "connector7",
+          "SDA",
+          3.347,
+          49.864
+        ],
+        [
+          "connector51",
+          "SDA",
+          31.988,
+          12.391
+        ],
+        [
+          "connector50",
+          "SCL",
+          42.148,
+          12.391
+        ],
+        [
+          "connector8",
+          "SCL",
+          3.347,
+          43.909
+        ],
+        [
+          "connector49",
+          "D5",
+          52.308,
+          12.391
+        ],
+        [
+          "connector48",
+          "D6",
+          62.468,
+          12.391
+        ],
+        [
+          "connector47",
+          "D9",
+          72.628,
+          12.391
+        ],
+        [
+          "connector46",
+          "D10",
+          82.788,
+          12.391
+        ],
+        [
+          "connector45",
+          "D11",
+          92.948,
+          12.391
+        ],
+        [
+          "connector44",
+          "D12",
+          103.108,
+          12.391
+        ],
+        [
+          "connector43",
+          "D13",
+          113.268,
+          12.391
+        ],
+        [
+          "connector41",
+          "EN",
+          133.588,
+          12.391
+        ],
+        [
+          "connector36",
+          "GND",
+          153.908,
+          93.671
+        ],
+        [
+          "connector5",
+          "GND",
+          3.347,
+          61.735
+        ],
+        [
+          "connector71",
+          "GND",
+          160.606,
+          3.851
+        ]
+      ]
+    }
   },
   {
     "name": "Adafruit VL53L0X Time of Flight Distance Sensor",
@@ -227,96 +994,55 @@
       "R1",
       "R2",
       "R5"
-    ]
-  },
-  {
-    "name": "Adafruit ADS1115 16Bit I2C ADC",
-    "variant": "adafruit_b5f9951570be0e9678775cd7193acf99_1",
-    "source": "https://github.com/adafruit/ADS1X15-Breakout-Board-PCBs/blob/5aa7dbfdd92692a7751740b0f622606c2ff9ca55/Adafruit_ADS1115_16Bit_I2C_ADC.brd",
-    "sha256": "e19603443535fb9a989f4caa97034500353cf259599081b7bb3c008128a8e6fa",
-    "revision": "5aa7dbfdd92692a7751740b0f622606c2ff9ca55",
-    "license": "Public domain as stated in board description; disclaimer retained",
-    "attribution": "Adafruit Industries, ADS1115 16-bit I2C ADC PCB. Original board and license text retained in board-sources.",
-    "pins": [
-      {
-        "id": "connector10",
-        "label": "AIN3",
-        "net": "AIN3",
-        "status": "board-position-matched"
-      },
-      {
-        "id": "connector11",
-        "label": "AIN2",
-        "net": "AIN2",
-        "status": "board-position-matched"
-      },
-      {
-        "id": "connector12",
-        "label": "AIN1",
-        "net": "AIN1",
-        "status": "board-position-matched"
-      },
-      {
-        "id": "connector13",
-        "label": "AIN0",
-        "net": "AIN0",
-        "status": "board-position-matched"
-      },
-      {
-        "id": "connector14",
-        "label": "ALERT",
-        "net": "ALERT",
-        "status": "board-position-matched"
-      },
-      {
-        "id": "connector15",
-        "label": "ADDR",
-        "net": "ADDR",
-        "status": "board-position-matched"
-      },
-      {
-        "id": "connector16",
-        "label": "SDA",
-        "net": "SDA",
-        "status": "board-position-matched"
-      },
-      {
-        "id": "connector17",
-        "label": "SCL",
-        "net": "SCL",
-        "status": "board-position-matched"
-      },
-      {
-        "id": "connector18",
-        "label": "GND",
-        "net": "N$2",
-        "status": "board-position-matched"
-      },
-      {
-        "id": "connector19",
-        "label": "VDD",
-        "net": "N$1",
-        "status": "board-position-matched"
-      }
     ],
-    "elements": [
-      {
-        "name": "C2",
-        "value": "1µF",
-        "nets": [
-          "N$1",
-          "N$2"
+    "geometry": {
+      "asset": "/assets/parts/637fd60a98d158d65ae7c8cf974fbe1321771f564ac55e2d5b1386df50dbefee.svg",
+      "w": 96,
+      "h": 84,
+      "pads": [
+        [
+          "connector10",
+          "VIN",
+          12,
+          72
         ],
-        "model": "capacitor",
-        "capacitanceF": 0.000001
-      }
-    ],
-    "excluded": [
-      "C1",
-      "R1",
-      "R2",
-      "R3",
-      "R4"
-    ]
+        [
+          "connector11",
+          "2.8V",
+          24,
+          72
+        ],
+        [
+          "connector12",
+          "GND",
+          36,
+          72
+        ],
+        [
+          "connector13",
+          "GPIO",
+          48,
+          72
+        ],
+        [
+          "connector14",
+          "XSHUT",
+          60,
+          72
+        ],
+        [
+          "connector15",
+          "SCL",
+          72,
+          72
+        ],
+        [
+          "connector16",
+          "SDA",
+          84,
+          72
+        ]
+      ]
+    }
   }
 ];if(typeof module!=='undefined')module.exports=models;else window.CircuitMindBoardPassives=models})()

@@ -5,14 +5,15 @@ const {valueOf,compile,build}=require('./tools/build-board-passives.cjs')
 const {readBoard}=require('./tools/eagle-board-pins.cjs')
 function boardDefinition(index){
  const proof=proofs.find(p=>p.variant===models[index].variant)
- return {name:proof.name,variant:proof.variant,asset:'/test-board.svg',
+ const g=models[index].geometry
+ return {name:proof.name,variant:proof.variant,asset:g.asset,w:g.w,h:g.h,
   boardPinEvidence:{source:proof.source,revision:proof.revision},
-  pads:proof.pins.map((p,i)=>({id:p.id,label:p.label,kind:p.label==='GND'?'ground':'signal',x:i,y:0}))}
+  pads:g.pads.map(([id,label,x,y])=>({id,label,kind:label==='GND'?'ground':'signal',x,y}))}
 }
 function fixture(){
- const board=boardDefinition(0),source={name:'Test supply',simulation:{model:'voltage-source',voltageV:5},
+ const index=models.findIndex(m=>m.name==='Adafruit BME280'),board=boardDefinition(index),source={name:'Test supply',simulation:{model:'voltage-source',voltageV:5},
   definition:{asset:'/test.svg',pads:[{id:'p',label:'OUT'},{id:'n',label:'GND',kind:'ground'}]}}
- const pin=net=>models[0].pins.find(p=>p.net===net).id
+ const pin=net=>models[index].pins.find(p=>p.net===net).id
  return {loads:[{name:board.name,definition:board},source],wires:[
   [{i:1,pad:'p'},{i:0,pad:pin('5.0V')}],
   [{i:1,pad:'n'},{i:0,pad:pin('GND')}],
@@ -22,6 +23,9 @@ function fixture(){
 test('pinned board sources reproduce partial passive models and reject invalid values',()=>{
  assert.deepEqual(build(),models)
  assert.equal(valueOf('R1','10K').resistanceOhm,10000)
+ assert.equal(valueOf('R17','1Meg').resistanceOhm,1000000)
+ assert.equal(valueOf('R9','22ohm').resistanceOhm,22)
+ assert.equal(valueOf('R1','10m'),null,'ambiguous lowercase suffix is not guessed')
  assert.equal(valueOf('C1','0.1µF').capacitanceF,1e-7)
  assert.equal(valueOf('C1','unknown'),null)
  assert.equal(valueOf('R1','0'),null)
@@ -36,6 +40,10 @@ test('partial board models require exact identity, provenance and pin labels',()
  assert.equal(simulation.boardPassiveFor(changed),null)
  const revision=boardDefinition(0);revision.boardPinEvidence.revision='other'
  assert.equal(simulation.boardPassiveFor(revision),null)
+ const moved=boardDefinition(0);moved.pads[0].x+=1
+ assert.equal(simulation.boardPassiveFor(moved),null)
+ const artwork=boardDefinition(0);artwork.asset='/another-board.svg'
+ assert.equal(simulation.boardPassiveFor(artwork),null)
 })
 test('actual mapped resistor contributes current while active board stays partial',()=>{
  const result=simulation.simulateDC(fixture(),Parts)
@@ -61,4 +69,25 @@ test('unwired board passives and unsupported active circuitry are never invented
  assert.equal(net.unsupportedLoads[0].modeledPassives,1)
  assert.ok(!net.elements.some(e=>e.name.endsWith('R7')))
  assert.ok(net.elements.every(e=>e.model!=='behavioral'))
+})
+
+test('reverse TFT Feather uses its own documented reset pull-up and supply nets',()=>{
+ const index=models.findIndex(m=>m.name==='Adafruit ESP32-S3 Reverse TFT Feather')
+ assert.ok(index>=0)
+ const model=models[index],board=boardDefinition(index)
+ assert.deepEqual(model.elements.find(e=>e.name==='R1').nets,['RESET','3.3V'])
+ assert.ok(!model.elements.some(e=>e.name==='R13'),'resistor network is not a two-terminal resistor')
+ const pin=net=>model.pins.find(p=>p.net===net).id
+ const source={name:'3.3 V test supply',simulation:{model:'voltage-source',voltageV:3.3},
+  definition:{asset:'/test.svg',pads:[{id:'p',label:'OUT'},{id:'n',label:'GND',kind:'ground'}]}}
+ const circuit={loads:[{name:board.name,definition:board},source],wires:[
+  [{i:1,pad:'p'},{i:0,pad:pin('3.3V')}],
+  [{i:1,pad:'n'},{i:0,pad:pin('GND')}],
+  [{i:1,pad:'n'},{i:0,pad:pin('RESET')}]
+ ]}
+ const result=simulation.simulateDC(circuit,Parts)
+ assert.equal(result.ok,true)
+ assert.equal(result.netlist.status,'partial')
+ const resistor=result.netlist.elements.find(e=>e.name.endsWith('R1'))
+ assert.ok(Math.abs(Math.abs(result.branches[resistor.id].currentA)-0.00033)<1e-12)
 })

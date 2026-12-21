@@ -7,9 +7,10 @@ const dir=path.join(__dirname,'../competition/verification/visual-usability/boar
 function valueOf(name,value){
  const s=String(value||'').trim().replace(/µ|μ/g,'u')
  if(/^R\d+$/.test(name)){
-  const m=s.match(/^(\d+(?:\.\d+)?)([kKM]?)(?:Ω|ohm)?$/)
+  const m=s.match(/^(\d+(?:\.\d+)?)(k|K|M|Meg|MEG|meg)?(?:Ω|[oO][hH][mM])?$/)
   if(!m)return null
-  const n=Number(m[1])*({k:1e3,K:1e3,M:1e6}[m[2]]||1)
+  const multiplier=({k:1e3,K:1e3,M:1e6,meg:1e6}[m[2]]||(/^meg$/i.test(m[2]||'')?1e6:1))
+  const n=Number(m[1])*multiplier
   return n>0&&Number.isFinite(n)?{model:'resistor',resistanceOhm:n}:null
  }
  if(/^C\d+$/.test(name)){
@@ -36,11 +37,25 @@ function compile(board,proof){
   pins:proof.pins.map(({id,label,net,status})=>({id,label,net,status})),elements,excluded}
 }
 function build(){
- return ['bme280','vl53l0x','ads1115'].map(name=>{
-  const config=JSON.parse(fs.readFileSync(path.join(dir,name+'-map.json'),'utf8'))
+ // Resolve against the same production registry geometry used by Studio.
+ const vm=require('node:vm'),context={window:{addEventListener(){}},document:{getElementById(){return null}}}
+ vm.createContext(context)
+ for(const file of ['pin-agreement-signature.js','coreLibrary.js','adafruitLibrary.js','kicadPackageLibrary.js','imported-library.js','board-pin-evidence.js','source-pin-repairs.js','source-internal-buses.js','source-label-repairs.js','reference-modules.js','catalog.js'])
+  vm.runInContext(fs.readFileSync(path.join(__dirname,'..',file),'utf8'),context,{filename:file})
+ const registry=context.window.CircuitMindPhysicalLibrary
+ // Every reviewed board map participates automatically. A map without an
+ // exact board proof is an error rather than an implicitly trusted model.
+ return fs.readdirSync(dir).filter(name=>name.endsWith('-map.json')).sort().map(name=>{
+  const config=JSON.parse(fs.readFileSync(path.join(dir,name),'utf8'))
   const proof=evidence.find(e=>e.variant===config.variant)
   if(!proof)throw Error('Missing board proof')
-  return compile(readBoard(fs.readFileSync(path.join(dir,config.boardFile))),proof)
+  if(proof.sha256!==config.boardSha256||proof.source!==config.source||proof.revision!==config.revision)throw Error('Board map provenance mismatch: '+name)
+  const model=compile(readBoard(fs.readFileSync(path.join(dir,config.boardFile))),proof)
+  const part=registry.profiles.find(p=>p.variant===proof.variant&&p.name===proof.name)
+  if(!part||!proof.pins.every(p=>part.pads.some(q=>q.id===p.id&&q.label===p.label)))throw Error('Registry pin mapping mismatch: '+name)
+  model.geometry={asset:part.asset,w:part.w,h:part.h,
+   pads:Array.from(part.pads,p=>[p.id,p.label,p.x,p.y])}
+  return model
  })
 }
 if(require.main===module){

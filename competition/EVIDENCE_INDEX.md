@@ -85,3 +85,5 @@ The previous assistant response and the current thread’s prior prompts are par
 [Source-backed signal simulation](sessions/source-backed-signal-simulation.md) records the partial board models, pulse-echo browser journey and limitations.
 
 [Cross-folder Fritzing source recovery](sessions/fritzing-cross-folder-source-recovery.md) records the updated source agreement audit and browser results.
+
+[Board simulation expansion](sessions/board-simulation-expansion.md) documents four source-backed partial board models and browser measurements.
