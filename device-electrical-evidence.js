@@ -2,10 +2,54 @@
 // device ratings from a package name or a similar symbol.
 (function(root){
  const source='https://ww1.microchip.com/downloads/en/DeviceDoc/ATmega48A-PA-88A-PA-168A-PA-328-P-DS-DS40002061B.pdf'
+ const quadAmplifiers={
+  'physical:2175694b7550da13504c':{name:'LM324AN',variant:'digikey-kicad:Texas Instruments:LM324AN:digikey-footprints:DIP-14_W3mm',
+   asset:'59f0a9cd7525845b230a2878f260744ae205894be31c28786c5c24ae22beb5e4',signature:'7fc6c5be699d4876',package:'PDIP-14'},
+  'physical:83b05c89de74fa622035':{name:'LM324ADR',variant:'digikey-kicad:Texas Instruments:LM324ADR:digikey-footprints:SOIC-14_W3.9mm',
+   asset:'25f440447634a6f2bc6a595a49ce136f5ca546e058daec823ba68b62d01df1bd',signature:'7ab3bb8b3c589679',package:'SOIC-14'}
+ }
+ function quadAmplifierEvidence(p){
+  const b=quadAmplifiers[p?.id],signature=root.CircuitMindPinSignature||(typeof require==='function'?require('./pin-agreement-signature'):null)
+  const original=Array.from({length:14},(_,i)=>i===3?'VCC':i===10?'GND':'Pin '+(i+1))
+  if(!b||p.name!==b.name||p.variant!==b.variant||p.assetStatus!=='generated-package'||p.asset!=='/assets/parts/'+b.asset+'.svg'||
+   !signature||p.pads.length!==14||signature(p.pads.map(q=>[q.id,q.label,q.x,q.y]))!==b.signature||
+   original.some((label,i)=>!p.pads.some(q=>q.number===String(i+1)&&q.label===label)))return null
+  const doc='https://www.ti.com/lit/ds/symlink/lm324.pdf',pinSource=doc+'#page=3',limits=doc+'#page=6',absolute=doc+'#page=5'
+  const labels=['1OUT','1IN−','1IN+','VCC+','2IN+','2IN−','2OUT','3OUT','3IN−','3IN+','VCC−','4IN+','4IN−','4OUT']
+  const kinds=['output','input','input','power','input','input','output','output','input','input','power','input','input','output']
+  const documentedLabels=Object.fromEntries(labels.map((v,i)=>[String(i+1),v]))
+  const documentedKinds=Object.fromEntries(kinds.map((v,i)=>[String(i+1),v]))
+  const field=(value,source,ratingType,condition,normalized)=>({value,source,ratingType,condition,...(normalized?{normalized}:{})})
+  return {identity:p.name,variant:p.variant,source:pinSource,sources:[pinSource,limits,absolute],status:'partial',conflicts:[],
+   documentedLabels,documentedKinds,packagePinout:{scope:'manufacturer-package-pinout',source:pinSource,matchedPins:14,totalPins:14,
+    signature:signature(p.pads.map(q=>[q.id,documentedLabels[q.id],q.x,q.y]))},
+   fields:{packagePinout:field('14 of 14 '+b.package+' pins match the manufacturer pinout',pinSource,'manufacturer-pinout'),
+    pinFunctions:field(documentedLabels,pinSource,'manufacturer-pinout'),
+    operatingVoltage:field('3–30 V',limits,'recommended-operating','Original LM324A supply difference.',{minimum:3,maximum:30,unit:'V'}),
+    commonMode:field('VCC− to VCC+ − 2 V',limits,'recommended-operating','Common-mode voltage.'),
+    supplyAbsolute:field('32 V maximum',absolute,'absolute-maximum','Stress limit only.'),
+    ambientRange:field('0–70 °C',limits,'recommended-operating')},
+   supplyRails:[{pinIds:['4'],groundIds:['11'],minimum:3,maximum:30,source:limits}],
+   requiredConnections:{pinIds:['4','11'],source:pinSource},terminalVoltageLimits:[{positiveId:'4',negativeId:'11',maximum:32,source:absolute}],
+   amplifierInputs:{channels:[{positiveId:'3',negativeId:'2'},{positiveId:'5',negativeId:'6'},
+    {positiveId:'10',negativeId:'9'},{positiveId:'12',negativeId:'13'}],positiveSupplyId:'4',negativeSupplyId:'11',
+    commonModeMinOffset:0,commonModeMaxOffset:-2,absoluteMinOffset:-.3,absoluteMaximumV:32,differentialMaximumV:32,
+    operatingSource:limits,absoluteSource:absolute},
+   unknownFields:['land-pattern manufacturing validation','actual operating conditions','complete thermal model'],
+   conditions:['Generated package projection. Verify the land pattern and circuit conditions separately.']}
+ }
  const logicAndRegulator={
   'physical:d5e7f4ce2226a50a4fa5':{name:'SN74HC00N',variant:'digikey-kicad:Texas Instruments:SN74HC00N:digikey-footprints:DIP-14_W3mm',
    asset:'59f0a9cd7525845b230a2878f260744ae205894be31c28786c5c24ae22beb5e4',signature:'4e5ae6f4c5f7d0e6',
    source:'https://www.ti.com/lit/ds/symlink/sn74hc00.pdf',package:'PDIP-14',
+   names:['1A','1B','1Y','2A','2B','2Y','GND','3Y','3A','3B','4Y','4A','4B','VCC']},
+  'physical:1cecf9e6aa1a5f7998f5':{name:'SN74HC04N',variant:'digikey-kicad:Texas Instruments:SN74HC04N:digikey-footprints:DIP-14_W3mm',
+   asset:'59f0a9cd7525845b230a2878f260744ae205894be31c28786c5c24ae22beb5e4',signature:'60cbfb1683ee73de',
+   source:'https://www.ti.com/lit/ds/symlink/sn74hc04.pdf',package:'PDIP-14',
+   names:['1A','1Y','2A','2Y','3A','3Y','GND','4Y','4A','5Y','5A','6Y','6A','VCC']},
+  'physical:02734db0489704292b37':{name:'SN74HC08N',variant:'digikey-kicad:Texas Instruments:SN74HC08N:digikey-footprints:DIP-14_W3mm',
+   asset:'59f0a9cd7525845b230a2878f260744ae205894be31c28786c5c24ae22beb5e4',signature:'4e5ae6f4c5f7d0e6',
+   source:'https://www.ti.com/lit/ds/symlink/sn74hc08.pdf',package:'PDIP-14',
    names:['1A','1B','1Y','2A','2B','2Y','GND','3Y','3A','3B','4Y','4A','4B','VCC']},
   'physical:571bdb2d54b03a5749f6':{name:'L7805CV',variant:'digikey-kicad:STMicroelectronics:L7805CV:digikey-footprints:TO-220-3',
    asset:'99111b97c2edb081296369995ea5c2a4060720b62b7b04a1c710b10b3e4b5ea8',signature:'a5bff386de748e3a',
@@ -26,14 +70,14 @@
    unknownFields:['land-pattern manufacturing validation','actual operating conditions','complete thermal model'],
    conditions:['Generated package projection. Verify the land pattern and circuit conditions separately.']}
   if(b.names.length===14){
-   result.fields.operatingVoltage=field('2–6 V',limits,'recommended-operating','SN74HC00 supply.',{minimum:2,maximum:6,unit:'V'})
+   result.fields.operatingVoltage=field('2–6 V',limits,'recommended-operating',p.name+' supply.',{minimum:2,maximum:6,unit:'V'})
    result.fields.inputRange=field('0 V to VCC',limits,'recommended-operating','Input voltage relative to GND.')
    result.fields.logicThresholds=field('At VCC = 2 / 4.5 / 6 V: VIH ≥ 1.5 / 3.15 / 4.2 V; VIL ≤ 0.5 / 1.35 / 1.8 V',limits,'recommended-operating','Use only the specified supply test points.')
    result.fields.supplyAbsolute=field('−0.5 to 7 V',b.source+'#page=4','absolute-maximum','Stress limits only.')
    result.fields.ambientRange=field('−40 to 85 °C',limits,'recommended-operating')
    result.fields.supportingCircuitry=field('Terminate unused inputs to VCC or GND',b.source+'#page=12','application-guidance')
    result.supplyRails=[{pinIds:['14'],groundIds:['7'],minimum:2,maximum:6,source:limits}]
-   result.logicInputGuidance={pinIds:['1','2','4','5','9','10','12','13'],supplyId:'14',groundId:'7',source:limits,
+   result.logicInputGuidance={pinIds:b.names.flatMap((name,i)=>/^\d+[AB]$/.test(name)?[String(i+1)]:[]),supplyId:'14',groundId:'7',source:limits,
     thresholds:[{supplyV:2,highMin:1.5,lowMax:.5},{supplyV:4.5,highMin:3.15,lowMax:1.35},
      {supplyV:6,highMin:4.2,lowMax:1.8}]}
    result.requiredConnections={pinIds:['14','7'],source:pinSource}
@@ -59,7 +103,9 @@
   'physical:682b9066ec68d40682ee':{name:'BSS138LT1G',variant:'digikey-kicad:ON Semiconductor:BSS138LT1G:digikey-footprints:SOT-23-3',
    asset:'a7f1ee57add7b28d0730983050beb53cc8923a89b8dac6a0d749481c3d27470b',signature:'ddec1e45f69c45ef',family:'mosfet',package:'SOT-23'},
   'physical:bd0aa1b8cce05bb495cc':{name:'LM358P',variant:'digikey-kicad:Texas Instruments:LM358P:digikey-footprints:DIP-8_W7.62mm',
-   asset:'27223de69b07ad1f56719e176efa896f8e93b681c57554ddcf77d0e008a827a1',signature:'3f9741ac8970e186',family:'opamp',package:'PDIP-8'}
+   asset:'27223de69b07ad1f56719e176efa896f8e93b681c57554ddcf77d0e008a827a1',signature:'3f9741ac8970e186',family:'opamp',package:'PDIP-8'},
+  'physical:eac06cbdea6286bafb5a':{name:'LM358DR',variant:'digikey-kicad:Texas Instruments:LM358DR:digikey-footprints:SOIC-8_W3.9mm',
+   asset:'e984a5cf214ce58e3a6d5c8b7a1dba43979946c2790a46586f557d694650b5de',signature:'85bb6ad6739d224a',family:'opamp',package:'SOIC-8'}
  }
  function otherEvidence(p){
   const b=otherDevices[p?.id],signature=root.CircuitMindPinSignature||(typeof require==='function'?require('./pin-agreement-signature'):null)
@@ -144,6 +190,7 @@
   10:'OC0A / AIN0',11:'AIN1',12:'ICP1 / CLKO',13:'OC1A',14:'SS / OC1B',15:'MOSI / OC2A',16:'MISO',17:'SCK',
   23:'ADC1',24:'ADC0',25:'ADC2',26:'ADC3',27:'ADC4 / SDA',28:'ADC5 / SCL',29:'RESET',30:'RXD',31:'TXD',32:'INT0'}
  function evidenceFor(p){
+  if(quadAmplifiers[p?.id])return quadAmplifierEvidence(p)
   if(logicAndRegulator[p?.id])return logicOrRegulatorEvidence(p)
   if(otherDevices[p?.id])return otherEvidence(p)
   const binding=bindings[p?.id]

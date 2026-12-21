@@ -93,3 +93,26 @@ test('TI NAND and ST regulator bind exact packages and enforce sourced electrica
  load.stressOperating.terminalVoltages['1'].reference='different'
  assert.ok(scan().some(f=>f.rule==='CM-LOGIC-006'&&f.verification==='unknown'))
 })
+test('additional TI logic and amplifier packages retain exact pin functions and channel limits',()=>{
+ const lib=registry()
+ for(const [name,id,count] of [['SN74HC04N','1cecf9e6aa1a5f7998f5',14],['SN74HC08N','02734db0489704292b37',14],
+  ['LM358DR','eac06cbdea6286bafb5a',8],['LM324AN','2175694b7550da13504c',14],['LM324ADR','83b05c89de74fa622035',14]]){
+  const p=lib.search(name).find(p=>p.id==='physical:'+id)
+  assert.ok(p,name);assert.equal(summarize(p).packagePinoutMatches,count,name)
+  assert.equal(summarize(p).status,'partial');assert.equal(evidenceFor({...p,variant:'different'}),null)
+  if(name==='SN74HC04N')assert.deepEqual(Array.from(p.libraryElectricalEvidence.logicInputGuidance.pinIds),['1','3','5','9','11','13'])
+  if(name.startsWith('LM324')){
+   assert.equal(p.pads.find(q=>q.id==='11').label,'VCC−')
+   assert.equal(p.libraryElectricalEvidence.amplifierInputs.channels.length,4)
+   assert.equal(p.pads.find(q=>q.id==='12').label,'4IN+')
+  }
+ }
+ const p=lib.search('LM324AN').find(p=>p.id==='physical:2175694b7550da13504c')
+ const load={name:p.name,definition:p,electricalEvidence:p.libraryElectricalEvidence,
+  stressOperating:{terminalVoltages:Object.fromEntries([['4',5],['11',0],['12',4],['13',4]].map(([id,volts])=>[id,{volts,reference:'bench'}]))}}
+ const other={definition:{pads:['a','b','c','d'].map(id=>({id,label:id}))}}
+ const wires=['4','11','12','13'].map((pad,i)=>[{i:0,pad},{i:1,pad:['a','b','c','d'][i]}])
+ const resolve=n=>[load,other][n.i].definition.pads.find(q=>q.id===n.pad)
+ const findings=inspectElectricalSafety(studioSafetyTopology({loads:[load,other]},wires,resolve)).findings
+ assert.ok(findings.some(f=>f.rule==='CM-AMP-003'&&f.source.includes('lm324')))
+})
