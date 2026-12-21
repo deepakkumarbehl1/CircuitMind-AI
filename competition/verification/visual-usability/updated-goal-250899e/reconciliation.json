@@ -1,0 +1,158 @@
+{
+  "static": {
+    "classified": 176,
+    "dispositions": {
+      "reference-material": 37,
+      "test-or-documentation": 61,
+      "runtime-url-review": 18,
+      "html-flow-review": 33,
+      "logging-review": 2,
+      "maintenance-review": 1,
+      "tool-output": 23,
+      "accessibility-review": 1
+    },
+    "htmlScopedReviews": 33,
+    "recordedOriginalScanLocationsMatching": 9,
+    "scope": "Source review with per-signal limitations, not exhaustive data-flow proof"
+  },
+  "registry": {
+    "total": 11656,
+    "physical": 6104,
+    "byCategory": {
+      "sensors": {
+        "records": 362,
+        "passed": 362,
+        "failed": 0,
+        "unverified": 0
+      },
+      "other components": {
+        "records": 4487,
+        "passed": 4446,
+        "failed": 0,
+        "unverified": 41
+      },
+      "other modules": {
+        "records": 613,
+        "passed": 611,
+        "failed": 0,
+        "unverified": 2
+      },
+      "LEDs": {
+        "records": 140,
+        "passed": 140,
+        "failed": 0,
+        "unverified": 0
+      },
+      "displays and matrices": {
+        "records": 214,
+        "passed": 214,
+        "failed": 0,
+        "unverified": 0
+      },
+      "resistors": {
+        "records": 33,
+        "passed": 33,
+        "failed": 0,
+        "unverified": 0
+      },
+      "controllers": {
+        "records": 118,
+        "passed": 118,
+        "failed": 0,
+        "unverified": 0
+      },
+      "diodes": {
+        "records": 28,
+        "passed": 28,
+        "failed": 0,
+        "unverified": 0
+      },
+      "transistors": {
+        "records": 42,
+        "passed": 42,
+        "failed": 0,
+        "unverified": 0
+      },
+      "footprint templates": {
+        "records": 5552,
+        "passed": 0,
+        "failed": 0,
+        "unverified": 5552
+      },
+      "capacitors": {
+        "records": 67,
+        "passed": 67,
+        "failed": 0,
+        "unverified": 0
+      }
+    }
+  },
+  "artwork": {
+    "total": 6104,
+    "checked": 6104,
+    "counts": {
+      "source-image": 5869,
+      "labelled-fallback": 235
+    },
+    "uniqueSourceImages": 3635,
+    "decodedImages": 3635,
+    "problems": [],
+    "pageErrors": [],
+    "scope": "Production renderer markup and browser image decoding. Source geometry and variant accuracy require separate evidence; labelled fallbacks are not physical artwork."
+  },
+  "pins": {
+    "sourceMatched": 5774,
+    "manufacturerPositions": 52,
+    "manufacturerRecords": 4,
+    "unknownNames": 5555
+  },
+  "modules": [
+    {
+      "query": "XL6009",
+      "id": "reference:xl6009-flying-fish",
+      "name": "XL6009 Flying Fish boost module",
+      "terminalCount": 4
+    },
+    {
+      "query": "OLED",
+      "id": "physical:adafruit_60542663bce:v7ea843a8994bbad4",
+      "name": "OLED Monochrome 128x32 I2C",
+      "terminalCount": 6
+    },
+    {
+      "query": "LED matrix",
+      "id": "physical:73187e572e0b6021f47a",
+      "name": "LED Matrix - Serial Interface - Red/Green/Blue",
+      "terminalCount": 12
+    },
+    {
+      "query": "ESP32",
+      "id": "physical:adafruit_b2adbcfe96d",
+      "name": "Adafruit ESP32-S3 Reverse TFT Feather",
+      "terminalCount": 34
+    },
+    {
+      "query": "HC-SR04",
+      "id": "physical:d8f1f3a1ef3d990af2c8",
+      "name": "HC-SR04 Ultrasonic Distance Sensor",
+      "terminalCount": 4
+    }
+  ],
+  "visualChecks": {
+    "calloutsAvoidOtherComponents": true,
+    "fit": true,
+    "fitLabelsInView": true,
+    "pinLocate": true,
+    "zoom": true,
+    "wiring": true,
+    "deletion": true,
+    "undo": true,
+    "redo": true,
+    "identityConflictWarning": true
+  },
+  "simulations": {
+    "pulseEcho": "supported ideal model",
+    "boardPassives": "partial board models",
+    "adc": "supported ADC model"
+  }
+}

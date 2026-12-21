@@ -7,6 +7,16 @@ const triage=old('competition/STATIC_FINDINGS_TRIAGE.json'),html=old('competitio
 const key=r=>r.file+':'+(r.line??r.originalLine)
 const keys=new Set(triage.results.map(key)),htmlKeys=new Set(html.results.map(key))
 assert.equal(keys.size,176);assert.equal(htmlKeys.size,33)
+assert.equal(triage.results.length,keys.size)
+assert.equal(html.results.length,htmlKeys.size)
+const dispositions={}
+for(const finding of triage.results){
+ assert.ok(finding.file&&Number.isInteger(finding.line)&&finding.message&&finding.kind&&finding.disposition)
+ dispositions[finding.disposition]=(dispositions[finding.disposition]||0)+1
+}
+assert.deepEqual(dispositions,triage.counts)
+const htmlFindings=new Set(triage.results.filter(r=>r.disposition==='html-flow-review').map(key))
+assert.deepEqual(htmlKeys,htmlFindings)
 assert.ok(html.results.every(r=>keys.has(key(r))&&r.observation&&r.limitation))
 const records=rows('registry/records.jsonl'),summary=read('registry/summary.json'),byCategory={}
 assert.equal(records.length,summary.total);assert.equal(new Set(records.map(r=>r.id)).size,records.length)
@@ -29,8 +39,8 @@ const artwork=old(visualDir+'/render-audit/report.json')
 const modules=read('modules/report.json'),visual=read('production/evidence.json')
 assert.ok(modules.results.every(r=>r.physicalCoordinatesMatch&&r.mouseWireAndReload&&r.renderedLabels.length===r.terminalCount))
 assert.ok(Object.values(visual.checks).every(Boolean)&&visual.errors.length===0)
-const report={static:{classified:keys.size,htmlScopedReviews:htmlKeys.size,scope:'Source review with per-signal limitations, not exhaustive data-flow proof'},
+const report={static:{classified:keys.size,dispositions,htmlScopedReviews:htmlKeys.size,recordedOriginalScanLocationsMatching:triage.results.filter(r=>r.sourceMatchesSignal===true).length,scope:'Source review with per-signal limitations, not exhaustive data-flow proof'},
  registry:{total:records.length,physical:physicalIds.size,byCategory},artwork,pins,modules:modules.results.map(({query,id,name,terminalCount})=>({query,id,name,terminalCount})),
  visualChecks:visual.checks,simulations:{pulseEcho:'supported ideal model',boardPassives:'partial board models',adc:'supported ADC model'}}
-fs.writeFileSync(path.join(dir,'reconciliation.json'),JSON.stringify(report,null,2)+'\n')
+fs.writeFileSync(process.env.CIRCUITMIND_RECONCILIATION_OUTPUT||path.join(dir,'reconciliation.json'),JSON.stringify(report,null,2)+'\n')
 console.log(JSON.stringify({classified:keys.size,html:htmlKeys.size,physical:physicalIds.size,pins,modules:modules.results.length}))

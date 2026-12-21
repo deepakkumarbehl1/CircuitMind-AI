@@ -55,6 +55,15 @@ async function main() {
     await openLibrary()
     await page.locator('#filter').fill('XL6009')
     await page.locator('#parts .physical-card:visible').filter({ hasText: 'XL6009' }).first().waitFor()
+    // Capture the production thumbnails after decoding, not the transient
+    // empty image boxes shown while lazy loading is pending.
+    const searchThumbnails=await page.locator('#parts .physical-card:visible img').evaluateAll(async images=>{
+      await Promise.all(images.map(image=>image.decode()))
+      return images.map(image=>({alt:image.alt,width:image.naturalWidth,height:image.naturalHeight}))
+    })
+    assert.ok(searchThumbnails.length>0&&searchThumbnails.every(image=>image.width>0&&image.height>0))
+    evidence.checks={...evidence.checks,searchThumbnailsDecoded:true}
+    evidence.searchThumbnails=searchThumbnails
     await capture('02-xl6009-search')
     await page.locator('#parts .physical-card:visible').filter({ hasText: 'XL6009' }).first().click()
     await capture('03-xl6009-placed')

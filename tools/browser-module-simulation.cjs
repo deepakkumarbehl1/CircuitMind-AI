@@ -25,7 +25,7 @@ async function main(){
   const result=await page.evaluate(()=>window.CircuitMindVirtualLab.result())
   assert.equal(result.netlist.status,'partial');assert.equal(result.netlist.unsupportedLoads.length,5)
   assert.ok(Math.abs(Math.abs(result.branches.E0.currentA)-0.005)<1e-9);assert.deepEqual(errors,[])
-  const out='competition/verification/visual-usability/registry-followup';fs.mkdirSync(out,{recursive:true})
+  const out=process.env.CIRCUITMIND_EVIDENCE_DIR||'competition/verification/visual-usability/registry-followup';fs.mkdirSync(out,{recursive:true})
   fs.writeFileSync(out+'/module-simulation.json',JSON.stringify({transport:'real loopback HTTP and browser UI',placed,coverage:result.netlist.status,unsupported:result.netlist.unsupportedLoads,modeledResistorCurrentA:result.branches.E0.currentA,limitations:'Only the explicitly configured resistor and test supply are simulated. The five module models are unavailable.'},null,2)+'\n')
   await page.screenshot({path:out+'/partial-simulation.png'});console.log('Module simulation coverage correctly reported as partial')
  }finally{await browser?.close();await new Promise(ok=>server.close(ok))}

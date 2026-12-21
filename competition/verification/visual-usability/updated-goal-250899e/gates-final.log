@@ -1,0 +1,50 @@
+acceptance gates valid: 54 gates, 54 unique IDs
+✔ datasheet support pad binding requires exact part, component value and unambiguous pin identities (2.7099ms)
+✔ dependency audit preserves per-instance requirements and verifies wired supporting terminals (6.3523ms)
+✔ MOSFET conduction loss requires the documented on-state drive when declared (5.9927ms)
+✔ MOSFET VGS uses its physical source potential and independent positive and negative limits (0.6003ms)
+✔ transient thermal check uses matching impedance point and initial junction temperature (0.4536ms)
+✔ diode checks reverse peaks and matches documented forward surge pulse conditions (0.3359ms)
+✔ resistor current-driven heating uses maximum resistance and documented rating conditions (0.4798ms)
+✔ charging traces only documented closed protection switches and detects an alternate bypass (2.2282ms)
+✔ charging audit follows a documented series fuse without assuming unknown or ambiguous paths (1.8201ms)
+✔ PWM timer audit finds conflicting rates only within the same controller timer (1.0632ms)
+✔ SPI clock and PWM frequency checks require documented limits and match boundary rates (1.0026ms)
+✔ declared wired UART and SPI roles catch TX contention and missing or crossed chip-select (0.6814ms)
+✔ wired pin assignments check unsupported functions, simultaneous mux use and boot sensitivity (0.8053ms)
+✔ unpowered receiver uses only the documented power-off limit on its wired net (0.7527ms)
+✔ wired ADC and logic limits distinguish equality, incompatible levels and unknown states (0.9985ms)
+✔ missing-component BOM includes confirmed pack-specific protection gaps only (0.4253ms)
+✔ document stress binding requires exact part identity, explicit units and consistent page evidence (0.4559ms)
+✔ Studio physical wire chains propagate operating evidence and quarantine conflicting potentials (1.0425ms)
+✔ fuse checks continuous load, opening voltage and interrupt capacity independently (0.3157ms)
+✔ fuse interrupt check uses the conservative documented fault-loop bound (0.3751ms)
+✔ fuse clearing time requires a matching fault point and documented downstream withstand (0.341ms)
+✔ Studio fuse checks distinguish a physical bypass, parallel paths and an unmapped terminal (0.4776ms)
+✔ MOSFET SOA comparison requires matching voltage, pulse duration and conditions (0.3974ms)
+✔ motor compares startup and stall against the wired driver and its pulse duration (1.4994ms)
+✔ charging compares verified pack and connected charger fields and retains conflicts (0.4083ms)
+✔ charging checks lower regulation bound and only lists confirmed missing balancing (0.7626ms)
+✔ balancing audit detects swapped ordered taps, bridged cell taps and incomplete wiring (0.8476ms)
+✔ correctly wired balancing compares individual cell voltages, threshold and current evidence (0.8204ms)
+✔ resistor stress uses minimum resistance, accepts equality and retains unknown conflicts (0.3221ms)
+✔ capacitor and diode check voltage across their own physical terminals (0.2619ms)
+✔ capacitor excursion catches a peak above rating or reverse bias despite an in-range DC point (0.2607ms)
+✔ decoupling capacitor sizing uses explicit transient evidence (0.312ms)
+✔ MOSFET conduction and thermal checks require matching documented conditions (0.2466ms)
+✔ removing one short preserves an independent driven-output finding and wire (0.2566ms)
+✔ calculates safe nominal divider values (1.008ms)
+✔ calculates an evidence-backed pull-up or pull-down resistance interval (0.2565ms)
+✔ rejects incomplete topology (0.2029ms)
+✔ approved correction connects the target to the midpoint and preserves an unrelated wire (4.8695ms)
+✔ qualifies tolerances, logic thresholds, loading, drive, timing and sequencing (0.3338ms)
+✔ real Studio wires preserve an unrelated fault across correction and project reload (28.5698ms)
+✔ the localhost server serves every startup script and keeps the static allowlist closed (55.0579ms)
+ℹ tests 41
+ℹ suites 0
+ℹ pass 41
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 230.381

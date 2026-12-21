@@ -109,3 +109,5 @@ The previous assistant response and the current thread’s prior prompts are par
 [Physical firmware](verification/visual-usability/physical-firmware/README.md) records actual sketch generation from wired pins and the local compiler limitation.
 
 [Shared I²C firmware](verification/visual-usability/physical-firmware/dual-sensor/README.md) records the second documented sensor, physical wiring and generated sketch.
+
+[Updated production Studio verification](verification/visual-usability/updated-goal-250899e/README.md) records fresh screenshots, mouse wiring, the hover fix, regression results and manufacturer-verification limits.

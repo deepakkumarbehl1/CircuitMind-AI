@@ -28,6 +28,13 @@ async function main(){
    }))
   })
   const click=async p=>page.mouse.click(p.x,p.y)
+  await page.mouse.move(points[0][0].x,points[0][0].y)
+  const hover=await page.locator('#map .contact-hit:hover').evaluate(el=>{
+   const style=getComputedStyle(el)
+   return {fill:style.fill,stroke:style.stroke}
+  })
+  assert.ok(['transparent','rgba(0, 0, 0, 0)'].includes(hover.fill),'The enlarged hit target must remain invisible on hover')
+  assert.ok(['transparent','rgba(0, 0, 0, 0)'].includes(hover.stroke),'The enlarged hit target must not show a ring on hover')
   await click(points[0][0]);await click(points[1][0])
   const wire=page.locator('#map .wire-appearing').first()
   await wire.waitFor()
@@ -48,7 +55,7 @@ async function main(){
   assert.equal(disabled.animation,'none');assert.equal(disabled.dash,'none')
   assert.equal(await page.evaluate(()=>window.CircuitMindStudio.getCircuit().wires.length),2)
   assert.deepEqual(errors,[])
-  fs.writeFileSync(out+'/browser.json',JSON.stringify({animation,disabled,mouseWires:2,errors},null,2)+'\n')
+  fs.writeFileSync(out+'/browser.json',JSON.stringify({animation,hover,disabled,mouseWires:2,errors},null,2)+'\n')
   console.log('Wire draw animation and disabled mode verified')
  }finally{await browser?.close();await new Promise(ok=>server.close(ok))}
 }

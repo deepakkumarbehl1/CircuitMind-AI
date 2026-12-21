@@ -40,6 +40,7 @@ body[data-canvas-pattern=plain] #map,body[data-grid-visible=false] #map{backgrou
 #map .terminal-label{pointer-events:none;paint-order:stroke;stroke:var(--canvas-bg,#11161a);stroke-width:2px;stroke-linejoin:round}
 #map .terminal-indicator{pointer-events:none}
 #map .contact-hit{fill:transparent;stroke:transparent;pointer-events:all}
+#map .contact-hit:hover,#map .contact-hit:active{fill:transparent;stroke:transparent}
 #map .contact-hit:focus{outline:none}
 #map .contact-hit:focus-visible{stroke:var(--accent);stroke-width:2;stroke-dasharray:3 2}
 #map .wire-hit{pointer-events:stroke;cursor:pointer}
