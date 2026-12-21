@@ -338,7 +338,9 @@ function canvasLabelPlans(all,scale,showLegacy,highlighted=new Set()){
    const origin=label.y,step=label.fontSize*1.6
    let box=boxAt(origin)
    const collides=box=>occupied.some(other=>(!inline||other.owner!==o.i)&&overlaps(box,other))
-   for(let attempt=0;attempt<8&&collides(box);attempt++){
+   // Long displaced labels can appear to belong to a neighboring component.
+   // Keep overview callouts local; the inspector retains every pin name.
+   for(let attempt=0;attempt<4&&collides(box);attempt++){
     const distance=Math.floor(attempt/2)+1
     label.y=origin+(attempt%2?-1:1)*distance*step
     box=boxAt(label.y)
@@ -346,6 +348,12 @@ function canvasLabelPlans(all,scale,showLegacy,highlighted=new Set()){
    if(collides(box)||
       box.left<view.x||box.right>view.x+view.w||
       box.top<view.y||box.bottom>view.y+view.h){label.visible=false;continue}
+   const terminal=world(o,o.p,pin,o.angle)
+   const distance=Math.hypot(Math.max(box.left-terminal.x,0,terminal.x-box.right),
+    Math.max(box.top-terminal.y,0,terminal.y-box.bottom))
+   // Avoid leaders that visually associate a pin with a neighboring board.
+   // Selected pins still have the dedicated Locate callout and full pin map.
+   if(!inline&&distance*scale>65){label.visible=false;continue}
    occupied.push(box)
   }
   plans.set(o.i,labels)
