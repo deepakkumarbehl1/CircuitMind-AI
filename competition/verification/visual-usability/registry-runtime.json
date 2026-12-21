@@ -1,0 +1,68 @@
+{
+  "scope": "Production registry and search API; geometry and file checks do not verify manufacturer pinouts.",
+  "stats": {
+    "sourceDefinitions": 13036,
+    "importedDefinitions": 13037,
+    "rejectedDefinitions": 0,
+    "searchIndexedDefinitions": 6092,
+    "allIndexedDefinitions": 11644,
+    "footprintTemplateDefinitions": 5552,
+    "searchablePhysicalDefinitions": 6092,
+    "validPhysicalGraphics": 5154,
+    "allValidPhysicalGraphics": 10706,
+    "validTerminalMappings": 6092,
+    "allValidTerminalMappings": 11644,
+    "placementEligibleDefinitions": 6092,
+    "allPlacementEligibleDefinitions": 11644,
+    "electricallyDocumentedDefinitions": 3,
+    "distinctDocumentedElectricalProfiles": 3,
+    "sourceIllustrationDefinitions": 46,
+    "generatedPackageDefinitions": 2840,
+    "sourceArtworkDefinitions": 2267,
+    "uniqueComponentVariants": 6092,
+    "uniquePhysicalArtwork": 3100,
+    "allUniqueArtwork": 8333,
+    "ambiguousArtworkDefinitions": 938
+  },
+  "searchableItems": 11644,
+  "distinctIds": 11644,
+  "searchVerified": 11644,
+  "terminalMappings": 11644,
+  "localArtwork": 10706,
+  "uniqueArtworkPaths": 8333,
+  "hashVerified": 8330,
+  "legacySourceAddressed": 2,
+  "statuses": {
+    "ambiguous-source-artwork": 938,
+    "source-backed-physical-artwork": 2267,
+    "generated-package": 8392,
+    "source-backed-illustration": 46,
+    "illustrated-provisional": 1
+  },
+  "kinds": {
+    "complete-module": 1012,
+    "discrete-component": 2495,
+    "physical-component": 930,
+    "bare-ic": 1406,
+    "module-package": 100,
+    "controller": 149,
+    "footprint-template": 5552
+  },
+  "pinEvidence": {
+    "named": 91212,
+    "numberOnly": 78815,
+    "unknownRole": 137307,
+    "componentNamed": 87137,
+    "componentNumberOnly": 10136,
+    "componentUnknownRole": 64553,
+    "coincidentPositionDefinitions": 548,
+    "componentCoincidentPositionDefinitions": 44
+  },
+  "qualityLimits": {
+    "quarantinedArtworkDefinitions": 938,
+    "manufacturerPinoutVerification": "Not established by this structural audit",
+    "coincidentPositions": "Review required; repeated physical pads can be legitimate"
+  },
+  "elapsedMs": 51739,
+  "issues": []
+}

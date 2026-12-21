@@ -35,6 +35,36 @@ test('rejects unsafe or oversized archive entries before parsing',()=>{
  assert.throws(()=>safeArchiveEntries(Buffer.from(unsafe)),/unsafe/i)
 })
 
+test('FZBZ resolves the named artwork instead of an unrelated first SVG',async()=>{
+ const root=fs.mkdtempSync(path.join(os.tmpdir(),'circuitmind-fzbz-'))
+ try{
+  const wrong=fritzingSvg().replace('connector0pin','wrong0')
+  const nested=zipSync({
+   'svg.breadboard.other.svg':strToU8(wrong),
+   'part.fixture.fzp':strToU8(fritzingPart()),
+   'svg.breadboard.fixture.svg':strToU8(fritzingSvg())
+  })
+  const outer=zipSync({'parts.fzbz':nested})
+  const report=await importArchive(Buffer.from(outer),{assetsDir:path.join(root,'assets'),checkpointDir:path.join(root,'checkpoints')})
+  assert.equal(report.imported,1)
+  assert.equal(report.rejected.length,0)
+  assert.deepEqual(report.rows[0][9].map(p=>p[0]),['connector0','connector1'])
+ }finally{fs.rmSync(root,{recursive:true,force:true})}
+})
+
+test('resumed imports retain rejected and duplicate reasons',async()=>{
+ const root=fs.mkdtempSync(path.join(os.tmpdir(),'circuitmind-resume-'))
+ try{
+  const archive=zipSync({'bad.fzp':strToU8('<broken/>'),'good.fzp':strToU8(fritzingPart()),'svg.breadboard.fixture.svg':strToU8(fritzingSvg())})
+  const options={assetsDir:path.join(root,'assets'),checkpointDir:path.join(root,'checkpoints')}
+  const first=await importArchive(Buffer.from(archive),options)
+  const resumed=await importArchive(Buffer.from(archive),{...options,previousRows:first.rows})
+  assert.equal(first.rejected.length,1)
+  assert.deepEqual(resumed.rejected,first.rejected)
+  assert.equal(resumed.imported,0)
+ }finally{fs.rmSync(root,{recursive:true,force:true})}
+})
+
 test('imports an extracted library directory without changing the renderer path',async()=>{
  const root=fs.mkdtempSync(path.join(os.tmpdir(),'circuitmind-directory-'))
  try{

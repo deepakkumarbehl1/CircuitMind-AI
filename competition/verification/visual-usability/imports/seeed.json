@@ -1,0 +1,360 @@
+{
+  "source": {
+    "name": "Seeed Studio Fritzing Parts",
+    "url": "https://github.com/Seeed-Studio/Fritzing_Parts",
+    "license": "CC BY-SA 4.0"
+  },
+  "archiveSha256": "28009341d78bd5f3851bb42accb265381bf77e16015a5793283c9c2050da8300",
+  "entries": 78,
+  "added": 7,
+  "duplicates": [
+    {
+      "entry": "fritzing_parts-master/Grove_Breakout_for_LinkIt7697.fzpz",
+      "identity": "lisa_ad06579d65071869cae244859b8af13a_2",
+      "reason": "duplicate component identity"
+    },
+    {
+      "entry": "fritzing_parts-master/LED Driver Board for Seeed Studio XIAO.fzpz",
+      "identity": "SDIFHASDIFHSDF_350a6173b58dbd03d8bd3173ae3496c6_14",
+      "reason": "duplicate component identity"
+    },
+    {
+      "entry": "fritzing_parts-master/LoRa-E5 Dev Boards/LoRa-E5 Development Kit .fzpz",
+      "identity": "prefixVNVNFRD3421_61805fd18f8330b5005aa567d8ecab11_3",
+      "reason": "duplicate component identity"
+    },
+    {
+      "entry": "fritzing_parts-master/LoRa-E5 Dev Boards/Wio-E5 mini.fzpz",
+      "identity": "prefixcvbnmj12345678_6b1c79e1a73bea20832508389d058eb4_3",
+      "reason": "duplicate component identity"
+    },
+    {
+      "entry": "fritzing_parts-master/Wio parts/Wio-SX1262.fzpz",
+      "identity": "fgsydfgsdf7dsfgsdfggdsfgdsgfggdsggf_3b186a6a4142942cf03712786dfd0940_7",
+      "reason": "duplicate component identity"
+    },
+    {
+      "entry": "fritzing_parts-master/XIAO Accessories/24GHz mmWave Sensor for XIAO .fzpz",
+      "identity": "prefix1245794_105000500a41f298598e43dfd74a4738_10",
+      "reason": "duplicate component identity"
+    },
+    {
+      "entry": "fritzing_parts-master/XIAO Accessories/Bus Servo Driver Board for Seeed Studio XIAO.fzpz",
+      "identity": "jipiobfmko_910dd6effdf0bf7727461750f677ef03_10",
+      "reason": "duplicate component identity"
+    },
+    {
+      "entry": "fritzing_parts-master/XIAO Accessories/Grove Shield for XIAO .fzpz",
+      "identity": "prefixIEWFY5DS_e14a38472e7d7344adfd705d7c538a58_7",
+      "reason": "duplicate component identity"
+    },
+    {
+      "entry": "fritzing_parts-master/XIAO Accessories/Grove Smart IR Gesture Sensor.fzpz",
+      "identity": "prefixAEUIBGUIADSVV6_0176bcfff90feb7799ca189d7d5f20bb_4",
+      "reason": "duplicate component identity"
+    },
+    {
+      "entry": "fritzing_parts-master/XIAO Accessories/Grove Vision AI Module.fzpz",
+      "identity": "prefixKDRGBJIOERAB_daf254073223a7797c2756b261968950_18",
+      "reason": "duplicate component identity"
+    },
+    {
+      "entry": "fritzing_parts-master/XIAO Accessories/L76K GNSS Module for SeeedStudio XIAO.fzpz",
+      "identity": "prefixIUWEFGEIG7878_77eb3c9122bc830292ebcf748eb9f455_4",
+      "reason": "duplicate component identity"
+    },
+    {
+      "entry": "fritzing_parts-master/XIAO Accessories/RS-485 Breakout Board for XIAO.fzpz",
+      "identity": "prefix871652346905xx_edb70bce9f38e704cfbf91ce549c6501_11",
+      "reason": "duplicate component identity"
+    },
+    {
+      "entry": "fritzing_parts-master/XIAO Accessories/Relay Add-on Module for Seeed Studio XIAO and QT Py.fzpz",
+      "identity": "prefix783241612347GGG_67209c6e1ad6955c574c14e3507731ac_3",
+      "reason": "duplicate component identity"
+    },
+    {
+      "entry": "fritzing_parts-master/XIAO Accessories/Seeed Studio 6x10 RGB MATRIX for XIAO .fzpz",
+      "identity": "prefixEHWFBUEHWBF_437361fae851f23e8a818aa1c128c624_8",
+      "reason": "duplicate component identity"
+    },
+    {
+      "entry": "fritzing_parts-master/XIAO Accessories/Seeed Studio Round Display for XIAO.fzpz",
+      "identity": "prefixUYGBEUF55_7b9cfdbc2ec1794c8e9ab7f526ec6254_2",
+      "reason": "duplicate component identity"
+    },
+    {
+      "entry": "fritzing_parts-master/XIAO Accessories/Seeed Studio XIAO Expansion Board.fzpz",
+      "identity": "prefix145784692_1952b7502200a30f9ad5b93770912613_3",
+      "reason": "duplicate component identity"
+    },
+    {
+      "entry": "fritzing_parts-master/XIAO Accessories/Seeed Studio ePaper Breakout Board.fzpz",
+      "identity": "prefixDSFIWBDE67_a4cda46527ce3e69124ba69e532a02e2_5",
+      "reason": "duplicate component identity"
+    },
+    {
+      "entry": "fritzing_parts-master/XIAO Accessories/Wi-Fi HaLow Module for Seeed Studio XIAO.fzpz",
+      "identity": "prefixFCTXCFCGF556GFCG56XXX_1f58285e47b6a80ce89b26e79e0e0287_8",
+      "reason": "duplicate component identity"
+    },
+    {
+      "entry": "fritzing_parts-master/XIAO Accessories/XIAO CAN Bus Expansion Board.fzpz",
+      "identity": "prefixYCDUCXUGCU_c2a2475b2444addac05fbdc273f95ad0_13",
+      "reason": "duplicate component identity"
+    },
+    {
+      "entry": "fritzing_parts-master/XIAO Accessories/XIAO Logger HAT.fzpz",
+      "identity": "prefix0000_c0a730aa82dd860b8fe2c453d3cf24d7_3",
+      "reason": "duplicate component identity"
+    },
+    {
+      "entry": "fritzing_parts-master/XIAO Accessories/ePaper Driver Board for Seeed Studio XIAO V2.fzpz",
+      "identity": "prefix0000DDDD_2f9717006a620ad89beb3dc3b2ba7d85_7",
+      "reason": "duplicate component identity"
+    },
+    {
+      "entry": "fritzing_parts-master/XIAO Boards/Seeed Studio XIAO ESP32C6.fzpz",
+      "identity": "prefix0000_6bfd1446f2bbafe619aa6bd54f2505d0_6",
+      "reason": "duplicate component identity"
+    },
+    {
+      "entry": "fritzing_parts-master/XIAO Boards/Seeed Studio XIAO ESP32S3 Plus.fzpz",
+      "identity": "prefix0000D_4af5d6ad1dc08d83d3961393a595383e_11",
+      "reason": "duplicate component identity"
+    },
+    {
+      "entry": "fritzing_parts-master/XIAO Boards/Seeed Studio XIAO ESP32S3.fzpz",
+      "identity": "prefix147852_6251fd1ad57b81ff23bca9ef2923ed6d_3",
+      "reason": "duplicate component identity"
+    },
+    {
+      "entry": "fritzing_parts-master/XIAO Boards/Seeed Studio XIAO MG24 sense.fzpz",
+      "identity": "prefix0000ufieugfeigfCC_9f2f38340e560bd2951ea224d1ac9a21_8",
+      "reason": "duplicate component identity"
+    },
+    {
+      "entry": "fritzing_parts-master/XIAO Boards/Seeed Studio XIAO MG24.fzpz",
+      "identity": "prefix0000ufieugfeigf_74185824c7ec8709d6b83aceca3af057_7",
+      "reason": "duplicate component identity"
+    },
+    {
+      "entry": "fritzing_parts-master/XIAO Boards/Seeed Studio XIAO RA4M1.fzpz",
+      "identity": "prefixFCTXCFCGF556GFCG56_675947bb8ef804f64f75e1b7090985e1_4",
+      "reason": "duplicate component identity"
+    },
+    {
+      "entry": "fritzing_parts-master/XIAO Boards/Seeed Studio XIAO RP2040.fzpz",
+      "identity": "prefix007_40002d857c44d9a7280d910cc59ea5ea_10",
+      "reason": "duplicate component identity"
+    },
+    {
+      "entry": "fritzing_parts-master/XIAO Boards/Seeed Studio XIAO RP2350.fzpz",
+      "identity": "prefix1245798_af305d0ef8b465b8f407f3837d37443f_6",
+      "reason": "duplicate component identity"
+    },
+    {
+      "entry": "fritzing_parts-master/XIAO Boards/Seeed Studio XIAO SAMD21(Seeeduino).fzpz",
+      "identity": "prefix00701_f8ef90fd23a3eed552943e93afc08008_1",
+      "reason": "duplicate component identity"
+    },
+    {
+      "entry": "fritzing_parts-master/XIAO Boards/Seeed Studio XIAO nRF52840  Plus.fzpz",
+      "identity": "prefix0000FUISUIvvv_68b9047b7de5c7a005412ff91caeaff6_8",
+      "reason": "duplicate component identity"
+    },
+    {
+      "entry": "fritzing_parts-master/XIAO Boards/Seeed Studio XIAO nRF52840 Sense Plus.fzpz",
+      "identity": "prefix0000FUISUI_e680671b4bccab02d317b3a631555863_11",
+      "reason": "duplicate component identity"
+    },
+    {
+      "entry": "fritzing_parts-master/XIAO Boards/Seeed Studio XIAO nRF52840(Sense).fzpz",
+      "identity": "prefix813897_28793a42fd9a4a61241a2c8e1aae785e_4",
+      "reason": "duplicate component identity"
+    },
+    {
+      "entry": "fritzing_parts-master/XIAO Boards/Seeed Studio XIAO nRF54L15 .fzpz",
+      "identity": "prefix0000kjlndfbvz;kmlopS_3229e31b91de87e34333a49e824ddbac_2",
+      "reason": "duplicate component identity"
+    },
+    {
+      "entry": "fritzing_parts-master/XIAO Boards/Seeed Studio XIAO nRF54L15 Sense.fzpz",
+      "identity": "prefix0000kjlndfbvz;kmlop_1a3cc2cdef9ce55ea7f8128c1a8b75fe_8",
+      "reason": "duplicate component identity"
+    },
+    {
+      "entry": "fritzing_parts-master/seeed_fritzing_parts.fzbz/part.grove_3axis_digital_accelerometer_16g.fzp",
+      "identity": "grove_3axis_digital_accelerometer_16g",
+      "reason": "duplicate component identity"
+    },
+    {
+      "entry": "fritzing_parts-master/seeed_fritzing_parts.fzbz/part.grove_4digit_display.fzp",
+      "identity": "grove_4digit_display",
+      "reason": "duplicate component identity"
+    },
+    {
+      "entry": "fritzing_parts-master/seeed_fritzing_parts.fzbz/part.grove_button.fzp",
+      "identity": "grove_button",
+      "reason": "duplicate component identity"
+    },
+    {
+      "entry": "fritzing_parts-master/seeed_fritzing_parts.fzbz/part.grove_buzz.fzp",
+      "identity": "grove_buzz",
+      "reason": "duplicate component identity"
+    },
+    {
+      "entry": "fritzing_parts-master/seeed_fritzing_parts.fzbz/part.grove_infrared_emitter.fzp",
+      "identity": "grove_infrared_emitter",
+      "reason": "duplicate component identity"
+    },
+    {
+      "entry": "fritzing_parts-master/seeed_fritzing_parts.fzbz/part.grove_infrared_receiver.fzp",
+      "identity": "grove_infrared_receiver",
+      "reason": "duplicate component identity"
+    },
+    {
+      "entry": "fritzing_parts-master/seeed_fritzing_parts.fzbz/part.grove_light_sensor.fzp",
+      "identity": "grove_light_sensor",
+      "reason": "duplicate component identity"
+    },
+    {
+      "entry": "fritzing_parts-master/seeed_fritzing_parts.fzbz/part.grove_oled_128x96.fzp",
+      "identity": "grove_oled_128x96",
+      "reason": "duplicate component identity"
+    },
+    {
+      "entry": "fritzing_parts-master/seeed_fritzing_parts.fzbz/part.grove_temperature_sensor.fzp",
+      "identity": "grove_temperature_sensor",
+      "reason": "duplicate component identity"
+    },
+    {
+      "entry": "fritzing_parts-master/seeed_fritzing_parts.fzbz/part.lisa_ad06579d65071869cae244859b8af13a_2.fzp",
+      "identity": "lisa_ad06579d65071869cae244859b8af13a_2",
+      "reason": "duplicate component identity"
+    },
+    {
+      "entry": "fritzing_parts-master/src/24GHz mmWave Sensor.fzpz",
+      "identity": "prefixTTRGGD_387c5465362262417d1a3aed3d9f0524_4",
+      "reason": "duplicate component identity"
+    },
+    {
+      "entry": "fritzing_parts-master/src/part.arch_pro_v1.fzp",
+      "identity": "arch_pro_v1",
+      "reason": "duplicate component identity"
+    },
+    {
+      "entry": "fritzing_parts-master/src/part.arch_v1.1.fzp",
+      "identity": "arch_v1.1",
+      "reason": "duplicate component identity"
+    },
+    {
+      "entry": "fritzing_parts-master/src/part.grove_3axis_digital_accelerometer_16g.fzp",
+      "identity": "grove_3axis_digital_accelerometer_16g",
+      "reason": "duplicate component identity"
+    },
+    {
+      "entry": "fritzing_parts-master/src/part.grove_4digit_display.fzp",
+      "identity": "grove_4digit_display",
+      "reason": "duplicate component identity"
+    },
+    {
+      "entry": "fritzing_parts-master/src/part.grove_button.fzp",
+      "identity": "grove_button",
+      "reason": "duplicate component identity"
+    },
+    {
+      "entry": "fritzing_parts-master/src/part.grove_buzz.fzp",
+      "identity": "grove_buzz",
+      "reason": "duplicate component identity"
+    },
+    {
+      "entry": "fritzing_parts-master/src/part.grove_chainable_rgb_led_274e57ac0b7cbfe5c9225af54fbb68b5_15.fzp",
+      "identity": "grove_chainable_rgb_led_274e57ac0b7cbfe5c9225af54fbb68b5_15",
+      "reason": "duplicate component identity"
+    },
+    {
+      "entry": "fritzing_parts-master/src/part.grove_infrared_emitter.fzp",
+      "identity": "grove_infrared_emitter",
+      "reason": "duplicate component identity"
+    },
+    {
+      "entry": "fritzing_parts-master/src/part.grove_infrared_receiver.fzp",
+      "identity": "grove_infrared_receiver",
+      "reason": "duplicate component identity"
+    },
+    {
+      "entry": "fritzing_parts-master/src/part.grove_light_sensor.fzp",
+      "identity": "grove_light_sensor",
+      "reason": "duplicate component identity"
+    },
+    {
+      "entry": "fritzing_parts-master/src/part.grove_oled_128x96.fzp",
+      "identity": "grove_oled_128x96",
+      "reason": "duplicate component identity"
+    },
+    {
+      "entry": "fritzing_parts-master/src/part.grove_potentiometer_c62032f7ee35ddfe7b9a0e6976db948f_3.fzp",
+      "identity": "grove_potentiometer_c62032f7ee35ddfe7b9a0e6976db948f_3",
+      "reason": "duplicate component identity"
+    },
+    {
+      "entry": "fritzing_parts-master/src/part.grove_temperature_sensor.fzp",
+      "identity": "grove_temperature_sensor",
+      "reason": "duplicate component identity"
+    },
+    {
+      "entry": "fritzing_parts-master/src/part.lisa_ad06579d65071869cae244859b8af13a_2.fzp",
+      "identity": "lisa_ad06579d65071869cae244859b8af13a_2",
+      "reason": "duplicate component identity"
+    },
+    {
+      "entry": "fritzing_parts-master/src/part.seeeduino_v3.fzp",
+      "identity": "seeeduino_v3",
+      "reason": "duplicate component identity"
+    },
+    {
+      "entry": "fritzing_parts-master/src/part.tiny_ble_25bbf3726c16cf5e50695e3048eac21f_1.fzp",
+      "identity": "tiny_ble_25bbf3726c16cf5e50695e3048eac21f_1",
+      "reason": "duplicate component identity"
+    }
+  ],
+  "rejected": [
+    {
+      "entry": "fritzing_parts-master/XIAO Accessories/COB LED Driver Board for Seeed Studio XIAO.fzpz",
+      "reason": "Invalid bus"
+    },
+    {
+      "entry": "fritzing_parts-master/XIAO Boards/Seeed Studio XIAO ESP32C3.fzpz",
+      "reason": "Invalid bus"
+    },
+    {
+      "entry": "fritzing_parts-master/XIAO Boards/Seeed Studio XIAO ESP32C5.fzpz",
+      "reason": "Invalid bus"
+    },
+    {
+      "entry": "fritzing_parts-master/XIAO Boards/Seeed Studio XIAO ESP32S3(Sense).fzpz",
+      "reason": "Complex graphic"
+    },
+    {
+      "entry": "fritzing_parts-master/seeed_fritzing_parts.fzbz/part.arch_ble_82babccb63a29a72165a2ae668791ae2_33.fzp",
+      "reason": "Invalid bus"
+    },
+    {
+      "entry": "fritzing_parts-master/seeed_fritzing_parts.fzbz/part.base_shield_v2_cd2b6af6e135ba0da8257ba9f2af9844_14.fzp",
+      "reason": "Missing or ambiguous breadboard terminal connector46"
+    },
+    {
+      "entry": "fritzing_parts-master/seeed_fritzing_parts.fzbz/part.ble_micro_623fcaf5dbccd172d16928552d92504c_13.fzp",
+      "reason": "Invalid bus"
+    },
+    {
+      "entry": "fritzing_parts-master/src/part.arch_ble_82babccb63a29a72165a2ae668791ae2_33.fzp",
+      "reason": "Invalid bus"
+    },
+    {
+      "entry": "fritzing_parts-master/src/part.ble_micro_623fcaf5dbccd172d16928552d92504c_13.fzp",
+      "reason": "Invalid bus"
+    }
+  ]
+}

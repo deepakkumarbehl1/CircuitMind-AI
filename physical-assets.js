@@ -9,8 +9,8 @@
   if(!doc||doc.documentElement.localName!==root||doc.getElementsByTagName('parsererror').length)throw Error('Malformed '+root)
   return doc.documentElement
  }
- const elements=new Set('svg g defs path rect line polyline polygon circle ellipse text tspan title desc linearGradient radialGradient stop clipPath'.split(' '))
- const attrs=new Set('id viewBox width height x y x1 y1 x2 y2 cx cy fx fy rx ry r d points transform offset gradientUnits gradientTransform fill fill-opacity fill-rule stroke stroke-width stroke-opacity stroke-linecap stroke-linejoin stroke-miterlimit stroke-dasharray opacity font-family font-weight font-size text-anchor letter-spacing stop-color stop-opacity clip-path clip-rule'.split(' '))
+ const elements=new Set('svg g defs path rect line polyline polygon circle ellipse text tspan title desc linearGradient radialGradient stop clipPath pattern'.split(' '))
+ const attrs=new Set('id viewBox width height x y x1 y1 x2 y2 cx cy fx fy rx ry r d points transform offset gradientUnits gradientTransform patternUnits patternContentUnits patternTransform spreadMethod fill fill-opacity fill-rule stroke stroke-width stroke-opacity stroke-linecap stroke-linejoin stroke-miterlimit stroke-dasharray opacity font-family font-weight font-size text-anchor letter-spacing stop-color stop-opacity clip-path clip-rule'.split(' '))
  function sanitizeSvg(source){
   const root=parse(source,'svg')
   const dest=parse('<svg xmlns="http://www.w3.org/2000/svg"/>','svg')

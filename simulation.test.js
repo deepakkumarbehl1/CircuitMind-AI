@@ -12,6 +12,22 @@ function fixture(){
  return {loads:[source,resistor],wires:[[{i:0,pad:'p'},{i:1,pad:'a'}],[{i:0,pad:'n'},{i:1,pad:'b'}]]}
 }
 test('topology extraction and DC MNA solve derive resistor voltage, current and power',()=>{const result=simulateDC(fixture(),Parts);assert.equal(result.ok,true);const active=Object.entries(result.voltages).find(([name])=>name!=='0');assert.equal(active[1],5);const branch=result.branches.E1;assert.equal(branch.currentA,0.005);assert.equal(branch.powerW,0.025);assert.deepEqual(measure(result,{kind:'multimeter',node:active[0]}),{ok:true,value:5,unit:'V'});assert.deepEqual(measure(result,{kind:'current-probe',branch:'E1'}),{ok:true,value:0.005,unit:'A'})})
+
+test('large series and parallel resistor networks agree with analytical currents',()=>{
+ const source=fixture().loads[0],resistor=()=>({name:'1k resistor',simulation:{model:'resistor',resistanceOhm:1000},definition:{pads:[pad('a','A'),pad('b','B')]}})
+ const count=100,series={loads:[source,...Array.from({length:count},resistor)],wires:[]}
+ series.wires.push([{i:0,pad:'p'},{i:1,pad:'a'}])
+ for(let i=1;i<count;i++)series.wires.push([{i,pad:'b'},{i:i+1,pad:'a'}])
+ series.wires.push([{i:count,pad:'b'},{i:0,pad:'n'}])
+ const solved=simulateDC(series,Parts)
+ assert.equal(solved.ok,true)
+ for(const branch of Object.values(solved.branches).filter(b=>b.name==='1k resistor'))assert.ok(Math.abs(Math.abs(branch.currentA)-5/(1000*count))<1e-10)
+ const parallel={loads:[source,...Array.from({length:256},resistor)],wires:[]}
+ for(let i=1;i<parallel.loads.length;i++)parallel.wires.push([{i:0,pad:'p'},{i,pad:'a'}],[{i:0,pad:'n'},{i,pad:'b'}])
+ const result=simulateDC(parallel,Parts)
+ assert.equal(result.ok,true)
+ assert.ok(Math.abs(Math.abs(result.branches.E0.currentA)-256*0.005)<1e-10)
+})
 test('unsupported or unreferenced circuits fail without fabricated results',()=>{const c=fixture();c.loads[1].simulation={model:'unknown'};const result=simulateDC(c,Parts);assert.equal(result.ok,false);assert.match(result.error,/Unknown simulation model/);const noGround=fixture();noGround.loads.forEach(l=>l.definition.pads.forEach(p=>{if(p.kind==='ground'){p.kind='gpio';p.label='floating'}}));assert.equal(simulateDC(noGround,Parts).ok,false)})
 test('unmodeled connected loads are reported as partial rather than full simulation',()=>{const c=fixture();c.loads.push({name:'Unmodeled sensor',definition:{pads:[pad('x','OUT')]},simulation:null});c.wires.push([{i:2,pad:'x'},{i:1,pad:'a'}]);const netlist=buildNetlist(c,Parts);assert.equal(netlist.status,'partial');assert.equal(netlist.unsupportedLoads[0].name,'Unmodeled sensor')})
 test('explicit simulation terminal mapping is honored instead of pad order',()=>{const c=fixture();c.loads[1].simulation.terminalMap={positive:'b',negative:'a'};const netlist=buildNetlist(c,Parts);assert.deepEqual(netlist.elements[1].terminals,[netlist.endpointNets['1:b'],netlist.endpointNets['1:a']].map(name=>netlist.nets.find(n=>n.name===name)?.id))})

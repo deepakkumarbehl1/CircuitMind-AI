@@ -1,0 +1,23 @@
+{
+  "source": {
+    "name": "GreenShoeGarage Arduino Fritzing parts",
+    "url": "https://github.com/GreenShoeGarage/Fritzing-Parts-Modern-Arduino-Boards",
+    "license": "CC BY-SA 3.0"
+  },
+  "archiveSha256": "50fb714c98e5f823b37381c211ad9e48ccee5181714e20fa7a3df98dbecc489e",
+  "entries": 8,
+  "added": 6,
+  "duplicates": [
+    {
+      "entry": "Fritzing-Parts-Modern-Arduino-Boards-65e4695c74728fb2cd41ecfc7ce55f5aea28b849/mkr-wifi-1010.fzpz",
+      "identity": "com.greenshoegarage.arduino.mkr-wifi-1010-tht-v1",
+      "reason": "duplicate component identity"
+    }
+  ],
+  "rejected": [
+    {
+      "entry": "Fritzing-Parts-Modern-Arduino-Boards-65e4695c74728fb2cd41ecfc7ce55f5aea28b849/part.arduino_mkr_wifi_1010.fzp",
+      "reason": "FZP metadata has no paired breadboard SVG."
+    }
+  ]
+}

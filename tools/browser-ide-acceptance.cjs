@@ -60,7 +60,7 @@ async function main(){
   if(!(await page.locator('#filter').isVisible()))await page.locator('#studioAdd').click()
   await page.locator('#filter').fill(profile.name)
   await page.waitForFunction(name=>[...document.querySelectorAll('#parts .physical-card')].some(card=>card.getClientRects().length&&card.querySelector('b')?.textContent===name),profile.name)
-  const card=page.locator('#parts .physical-card:visible').filter({hasText:profile.name}).first()
+  const card=page.locator('[data-profile-id="'+profile.id+'"]:visible').first()
   assert.equal(await card.count(),1,`exact variant card missing for ${profile.name}`)
   await card.click()
   await page.waitForTimeout(30)
@@ -186,21 +186,29 @@ async function main(){
  await editTool('lockPart');await page.waitForFunction(()=>document.querySelector('#map [data-part="0"]')?.dataset.locked==='false')
  const snap=page.locator('#snapToggle');assert.equal(await snap.getAttribute('aria-pressed'),'true');await editTool('snapToggle');assert.equal(await snap.getAttribute('aria-pressed'),'false');assert.equal(await page.evaluate(()=>localStorage.cmCanvasSnap),'off');await editTool('snapToggle');assert.equal(await snap.getAttribute('aria-pressed'),'true');editing.snapPersistence=true
  const lastIndex=queries.length-1
- const movedPart=page.locator(`#map [data-part="${lastIndex}"]`)
- const box=await movedPart.boundingBox();assert.ok(box)
-  const snapBefore=await page.evaluate(index=>{const load=window.CircuitMindStudio.getCircuit().loads[index];return {x:load.x,y:load.y}},lastIndex)
-  const snapTarget=await page.evaluate(()=>{
-   const rect=document.getElementById('map').getBoundingClientRect()
-   for(let y=rect.top+18;y<rect.bottom-18;y+=18)for(let x=rect.left+18;x<rect.right-18;x+=18){
-    const target=document.elementFromPoint(x,y)
-    if(target?.closest('#map')&&!target.closest('[data-part],[data-node],[data-wire]'))return {x,y}
-   }
-   return null
-  })
-  assert.ok(snapTarget,'a free canvas location is required for pointer snap acceptance')
-  await page.mouse.move(box.x+box.width/2,box.y+box.height/2);await page.mouse.down();await page.mouse.move(snapTarget.x,snapTarget.y);await page.mouse.up()
+ const snapBefore=await page.evaluate(index=>{const load=window.CircuitMindStudio.getCircuit().loads[index];return {x:load.x,y:load.y}},lastIndex)
+ const drag=await page.evaluate(index=>{
+  const map=document.getElementById('map').getBoundingClientRect()
+  const hit=document.querySelector('#map [data-part="'+index+'"] .part-hit'),box=hit.getBoundingClientRect()
+  const others=[...document.querySelectorAll('#map [data-part] .part-hit')].filter(el=>el!==hit).map(el=>el.getBoundingClientRect())
+  let start=null
+  for(const yf of [.5,.35,.7,.12,.9])for(const xf of [.5,.35,.7,.12,.9]){
+   const x=box.left+box.width*xf,y=box.top+box.height*yf
+   if(document.elementFromPoint(x,y)===hit)start={x,y}
+  }
+  if(!start)return null
+  for(let radius=48;radius<=400;radius+=24)for(const [dx,dy] of [[radius,0],[-radius,0],[0,radius],[0,-radius],[radius,radius],[-radius,-radius]]){
+   const moved={left:box.left+dx,right:box.right+dx,top:box.top+dy,bottom:box.bottom+dy}
+   if(moved.left<map.left+20||moved.right>map.right-20||moved.top<map.top+20||moved.bottom>map.bottom-20)continue
+   if(others.some(b=>moved.left<b.right+12&&moved.right>b.left-12&&moved.top<b.bottom+12&&moved.bottom>b.top-12))continue
+   return {start,end:{x:start.x+dx,y:start.y+dy}}
+  }
+  return null
+ },lastIndex)
+ assert.ok(drag,'an exposed component body and clear drag destination are required')
+ await page.mouse.move(drag.start.x,drag.start.y);await page.mouse.down();await page.mouse.move(drag.end.x,drag.end.y,{steps:5});await page.mouse.up()
   const snapAfter=await page.evaluate(index=>{const load=window.CircuitMindStudio.getCircuit().loads[index];return {x:load.x,y:load.y}},lastIndex)
-  assert.notDeepEqual(snapAfter,snapBefore,'pointer movement must update the component position')
+  assert.notDeepEqual(snapAfter,snapBefore,'pointer movement must update the component position '+JSON.stringify({drag,snapBefore,snapAfter,hint:await page.locator('#hint').innerText()}))
   assert.equal(Math.round(snapAfter.x/16)*16,snapAfter.x,'pointer movement must land on the 16-unit snap grid')
   assert.equal(Math.round(snapAfter.y/16)*16,snapAfter.y,'pointer movement must land on the 16-unit snap grid')
   editing.pointerSnap=true
@@ -216,7 +224,20 @@ async function main(){
  assert.equal(await page.locator('#map .wire-preview').count(),1,'first terminal click must arm click-to-connect preview')
  await secondPad.click({force:true})
  await page.waitForFunction(()=>document.querySelectorAll('#map [data-wire]').length>=1)
- await page.locator('#map [data-wire]').first().click({force:true,modifiers:['Shift']})
+ const wirePoint=await page.evaluate(()=>{
+  for(const path of document.querySelectorAll('#map .wire-hit')){
+   for(const fraction of [.5,.35,.65,.2,.8,.1,.9]){
+    const point=path.getPointAtLength(path.getTotalLength()*fraction).matrixTransform(path.getScreenCTM())
+    const hits=document.elementsFromPoint(point.x,point.y)
+    if(!hits.some(el=>el.closest?.('[data-node]'))&&hits.some(el=>el.closest?.('[data-wire]')))
+     return {x:point.x,y:point.y}
+   }
+  }
+  return null
+ })
+ assert.ok(wirePoint,'a visible wire segment must be available for highlighting')
+ await page.keyboard.down('Shift')
+ try{await page.mouse.click(wirePoint.x,wirePoint.y)}finally{await page.keyboard.up('Shift')}
  assert.equal(await page.locator('#map [data-wire][data-selected="true"]').count(),1,'shift-click must highlight the selected net')
  assert.match(await page.locator('#hint').innerText(),/Net highlighted/)
  await page.locator('#map').focus();await page.keyboard.press('Escape')

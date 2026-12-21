@@ -23,7 +23,7 @@ function safeEntryList(entries,options={}){
  for(const [name,raw] of entries){
   if(!safeName(name))throw Error('Archive contains an unsafe entry.')
   const bytes=Buffer.isBuffer(raw)?raw:Buffer.from(raw)
-  if(bytes.length>MAX_ENTRY){
+  if(bytes.length>MAX_ENTRY&&!/\.(?:zip|fzbz)$/i.test(name)){
    if(options.skipOversize){rejected.push({entry:name,reason:'Archive entry exceeds the bounded import limit.'});continue}
    throw Error('Archive entry exceeds the bounded import limit.')
   }
@@ -36,20 +36,20 @@ function safeEntryList(entries,options={}){
 function readArchiveEntries(buffer){
  if(!(Buffer.isBuffer(buffer)||buffer instanceof Uint8Array)||buffer.length>MAX_ARCHIVE)throw Error('Archive exceeds the bounded import limit.')
  if(!Buffer.isBuffer(buffer))buffer=Buffer.from(buffer)
- let files,oversized=[]
- try{files=unzipSync(buffer,{filter:entry=>{if(entry.originalSize>MAX_ENTRY){oversized.push({entry:entry.name,reason:'Archive entry exceeds the bounded import limit.'});return false}return true}})}catch(error){if(String(error.message).includes('bounded import limit'))throw error;throw Error('Malformed or unsupported ZIP archive.')}
+ let files,oversized=[],expandedBytes=0
+ try{files=unzipSync(buffer,{filter:entry=>{if(entry.originalSize>MAX_ENTRY&&!/\.(?:zip|fzbz)$/i.test(entry.name)){oversized.push({entry:entry.name,reason:'Archive entry exceeds the bounded import limit.'});return false}expandedBytes+=entry.originalSize;if(expandedBytes>MAX_ARCHIVE)throw Error('Archive exceeds the bounded import limit.');return true}})}catch(error){if(String(error.message).includes('bounded import limit'))throw error;throw Error('Malformed or unsupported ZIP archive.')}
  const result=safeEntryList(Object.entries(files),{skipOversize:true,withRejections:true})
  return {entries:result.entries,rejected:[...oversized,...result.rejected]}
 }
 function safeArchiveEntries(buffer){
  return readArchiveEntries(buffer).entries
 }
-function expandNestedCollections(entries,depth=0,prefix=''){
+function expandNestedCollections(entries,depth=0,prefix='',budget={bytes:0}){
  const expanded=[],rejected=[]
  for(const [name,bytes] of entries){
   const qualified=prefix?prefix+'/'+name:name
-  if(/\.zip$/i.test(name)&&depth<3){
-   try{const nested=readArchiveEntries(bytes);const result=expandNestedCollections(nested.entries,depth+1,qualified);expanded.push(...result.entries);rejected.push(...nested.rejected,...result.rejected)}
+  if(/\.(?:zip|fzbz)$/i.test(name)&&depth<3){
+   try{const nested=readArchiveEntries(bytes);budget.bytes+=nested.entries.reduce((n,[,b])=>n+b.length,0);if(budget.bytes>MAX_ARCHIVE)throw Error('Nested archives exceed the bounded import limit.');const result=expandNestedCollections(nested.entries,depth+1,qualified,budget);expanded.push(...result.entries);rejected.push(...nested.rejected,...result.rejected)}
    catch(error){rejected.push({entry:qualified,reason:'Nested archive rejected: '+String(error.message||error).slice(0,160)})}
   }else expanded.push([qualified,bytes])
  }
@@ -111,7 +111,13 @@ function resolveFritzing(entries,entryName,raw){
  const image=raw.match(/<breadboardView[^>]*\bimage=['"]([^'"]+)['"]/i)?.[1]||raw.match(/<breadboardView[^>]*>[\s\S]*?\bimage=['"]([^'"]+)['"]/i)?.[1]
  if(image){
   const wanted=path.posix.normalize(image).replace(/^\.?\//,'')
-  const found=entries.find(([name])=>name.endsWith(wanted)||name.endsWith('/'+wanted)||/breadboard[^/]*\.svg$/i.test(name))
+  const base=path.posix.basename(wanted),flat='svg.'+wanted.replaceAll('/','.')
+  const matches=entries.filter(([name])=>{
+   const leaf=path.posix.basename(name)
+   return name===wanted||name.endsWith('/'+wanted)||leaf===flat||(wanted.startsWith('breadboard/')&&leaf===base&&name.includes('/breadboard/'))
+  })
+  const parent=path.posix.dirname(entryName),scoped=matches.filter(([name])=>path.posix.dirname(name)===parent)
+  const found=scoped.length===1?scoped[0]:matches.length===1?matches[0]:null
   if(found){svgName=found[0];svg=strFromU8(found[1])}
  }
  return {fzp,svg,svgName,entryName}
@@ -121,14 +127,19 @@ async function importArchive(input,options={}){
  if(typeof input==='string'&&fs.statSync(input).isDirectory()){const result=readDirectoryEntries(input);entries=result.entries;preRejected=result.rejected}
  else {const buffer=Buffer.isBuffer(input)?input:fs.readFileSync(input);const result=readArchiveEntries(buffer);const expanded=expandNestedCollections(result.entries);entries=expanded.entries;preRejected=[...result.rejected,...expanded.rejected]}
  const sourceName=options.sourceName||'Local physical archive',sourceRef=options.sourceUrl||sourceName,license=options.license||(/kicad/i.test(sourceName)?'CC BY-SA 4.0 with KiCad exception':'CC BY-SA 3.0'),revision=options.revision||null
- const archiveHash=digestEntries(entries),cacheName=options.cacheName||'universal-physical-'+archiveHash.slice(0,12)
+ const archiveHash=digestEntries(entries),cacheName=(options.cacheName||'universal-physical-'+archiveHash.slice(0,12))+'-mapping-v3'
  const checkpointDir=options.checkpointDir||path.resolve('.review','physical'),cache=create(cacheName,{directory:checkpointDir})
  const assetDir=options.assetsDir||path.resolve('assets','parts'),oldRows=Array.isArray(options.previousRows)?options.previousRows.slice():[]
  const rows=[...oldRows],rejected=[...preRejected],duplicates=[],existing=new Set(rows.map(r=>String(r[5]||r[1]||r[0]))),seen=new Set(existing)
  const candidates=entries.filter(([name])=>/\.kicad_mod$/i.test(name)||/\.fzp(?:z)?$/i.test(name))
  const worker=async([name,bytes])=>{
   const key=name+'@'+digest(bytes)
-  if(cache.has(key)){const saved=cache.state.completed[key];return saved?.row?{row:saved.row,reused:true}:null}
+  if(cache.has(key)){
+   const saved=cache.state.completed[key]
+   if(saved?.status==='rejected'){rejected.push({entry:name,reason:saved.reason});return null}
+   if(saved?.status==='duplicate'){duplicates.push({entry:name,identity:saved.identity,reason:'duplicate component identity'});return null}
+   return saved?.row?{row:saved.row,reused:true}:null
+  }
   try{
    let result
    if(/\.kicad_mod$/i.test(name)){

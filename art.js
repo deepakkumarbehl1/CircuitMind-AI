@@ -9,6 +9,16 @@ const HardwareArt=(()=>{
  const chip=(x,y,w,h,n)=>repeat(n,i=>box(x-5,y+3+i*(h-6)/n,w+10,3,'#cfb89a',0))+box(x,y,w,h,'#191d28')+box(x+2,y+2,w-4,h-4,'#303441')+circle(x+6,y+6,2,'#111521')
  const defs='<defs><linearGradient id="steel" x2="1" y2=".3"><stop stop-color="#839399"/><stop offset=".33" stop-color="#f2f3eb"/><stop offset=".7" stop-color="#b1bdc3"/><stop offset="1" stop-color="#78848a"/></linearGradient></defs>'
  const metal='url(#steel)'
+ // SVG image errors do not bubble. Reveal the labelled fallback only when
+ // loading actually fails, so transparent artwork never shows a card behind it.
+ if(typeof document!=='undefined'&&typeof document.addEventListener==='function')document.addEventListener('error',event=>{
+  const image=event.target
+  if(image?.localName==='image'&&image.hasAttribute('data-artwork-image')){
+   image.style.display='none'
+   const fallback=image.previousElementSibling
+   if(fallback?.classList.contains('asset-fallback'))fallback.removeAttribute('display')
+  }
+ },true)
  function art(p){
   const placeholder=()=>'<g class="asset-fallback" data-artwork-status="'+esc(p.assetStatus||'missing-artwork')+'" pointer-events="none">'+box(0,0,p.w,p.h,'#263746',3)+txt(p.w/2,p.h*.48,'ARTWORK UNAVAILABLE',Math.min(12,p.w/13,p.h/4),'#f0c674')+txt(p.w/2,p.h*.75,String(p.name||'Component').slice(0,28),Math.min(11,p.w/20,p.h/4))+'</g>'
   if(p.art==='physical'&&(!localAsset(p.asset)||p.assetStatus==='ambiguous-source-artwork'))return placeholder()
@@ -19,8 +29,8 @@ const HardwareArt=(()=>{
    // Keep a clearly labelled fallback when an asset is unavailable. A failed
    // request must never turn a valid placed component into an empty, invisible
    // record; the fallback is intentionally distinct from source-backed art.
-   const fallback='<g class="asset-fallback" data-artwork-status="source-backed-physical-artwork" pointer-events="none" opacity=".9">'+box(0,0,p.w,p.h,'#263746',8)+box(12,12,Math.max(20,p.w-24),Math.max(20,p.h-40),'#17232f',5)+txt(p.w/2,Math.max(24,p.h-12),String(p.name||'physical component').slice(0,28),Math.min(13,Math.max(8,p.w/16)),'#d9e3ea')+'</g>'
-   return fallback+'<image href="'+esc(p.asset)+'" x="0" y="0" width="'+p.w+'" height="'+p.h+'" preserveAspectRatio="xMidYMid meet" pointer-events="none"/>'
+   const fallback='<g class="asset-fallback" display="none" data-artwork-status="missing-artwork" pointer-events="none" opacity=".9">'+box(0,0,p.w,p.h,'#263746',8)+box(12,12,Math.max(20,p.w-24),Math.max(20,p.h-40),'#17232f',5)+txt(p.w/2,Math.max(24,p.h-12),String(p.name||'physical component').slice(0,28),Math.min(13,Math.max(8,p.w/16)),'#d9e3ea')+'</g>'
+   return fallback+'<image data-artwork-image="true" href="'+esc(p.asset)+'" x="0" y="0" width="'+p.w+'" height="'+p.h+'" preserveAspectRatio="xMidYMid meet" pointer-events="none"/>'
   }
   let body=box(0,0,p.w,p.h,p.type==='board'?'#142d32':p.art==='rtc'?'#165d87':'#4b327d',10)
   const hole=(x,y)=>circle(x,y,10,'#e4ba79')+circle(x,y,7,'#151d2b')
@@ -52,16 +62,58 @@ const HardwareArt=(()=>{
   }
   return body
  }
+ const terminalSizes=new WeakMap()
+ function terminalSize(p,a){
+  let sizes=terminalSizes.get(p)
+  if(!sizes){
+   sizes=new Map()
+   for(const pin of p.pads){
+    let nearest=Infinity
+    for(const other of p.pads)if(pin!==other)nearest=Math.min(nearest,Math.hypot(pin.x-other.x,pin.y-other.y))
+    sizes.set(pin.id,Math.max(.6,Math.min(p.art==='symbol'?4.5:5.5,nearest*.32)))
+   }
+   terminalSizes.set(p,sizes)
+  }
+  return sizes.get(a.id)||3
+ }
  function socket(p,a,attr,connected=false,hitRadius=16,labelInfo={visible:true,fontSize:10}){
   const board=p.type==='board',rtc=p.art==='rtc',top=a.id.startsWith('J1.')&&!board
   const x=a.x,y=a.y,color=a.locked?'#746b70':a.kind==='power'?'#ff747c':a.kind==='ground'?'#c2c8d4':a.label==='SCL'?'#ffd06c':'#58ead2'
-  const label=board&&a.kind==='gpio'?'IO'+a.label:a.label
+  const label=labelInfo.text||(board&&a.kind==='gpio'?'IO'+a.label:a.label)
   const desc=esc(a.id+' · '+label+' · '+(a.detail||a.kind))
-  const icon=top?circle(x,y,6,metal)+box(x-5,y-1,10,2,'#383940'):circle(x,y,p.art==='symbol'?4.5:5.5,'#e5b774')+circle(x,y,p.art==='symbol'?2.5:3.5,connected?color:'#121723')
+  const radius=terminalSize(p,a)
+  const icon=top?circle(x,y,radius,metal)+box(x-radius*.8,y-radius*.16,radius*1.6,radius*.32,'#383940'):circle(x,y,radius,'#e5b774')+circle(x,y,radius*.62,connected?color:'#121723')
   const lx=labelInfo.x??(p.art==='p4'?(x===15?-13:67):rtc||top?x:x+(x<p.w/2?1:-1)*(p.art==='symbol'?54:24)),ly=labelInfo.y??(y+(rtc?-15:top?24:4)),anchor=labelInfo.anchor||'middle'
-  const labelMarkup=labelInfo.visible===false?'':'<text class="terminal-label" x="'+lx+'" y="'+ly+'" font-size="'+(labelInfo.fontSize||10)+'" text-anchor="'+anchor+'" fill="'+(a.locked?'#bd9e9f':'#fff')+'">'+esc(p.art==='symbol'?(a.number+' '+label).slice(0,13):label)+'</text>'
+  const leader=labelInfo.leader?'<path class="terminal-leader" d="M'+x+' '+y+' L'+lx+' '+(ly-(labelInfo.fontSize||10)*.3)+'" fill="none" stroke="#879cad" stroke-width="0.8" opacity=".7"/>':''
+  const labelMarkup=labelInfo.visible===false?'':leader+'<text class="terminal-label" x="'+lx+'" y="'+ly+'" font-size="'+(labelInfo.fontSize||10)+'" text-anchor="'+anchor+'" fill="'+(a.locked?'#bd9e9f':'#fff')+'">'+esc(p.art==='symbol'?(a.number+' '+label):label)+'</text>'
   return '<g class="terminal-indicator" pointer-events="none">'+icon+labelMarkup+'</g>'+
   '<circle class="contact-hit" tabindex="0" role="button" aria-label="'+desc+'" cx="'+x+'" cy="'+y+'" r="'+hitRadius+'" '+attr+'><title>'+desc+'</title></circle>'
  }
- return {art,defs,socket,esc}
+ const imageChecks=new Map()
+ function bind(root){
+  if(!root?.querySelectorAll||typeof Image==='undefined')return
+  for(const svgImage of root.querySelectorAll('image[data-artwork-image]')){
+   const url=svgImage.getAttribute('href')
+   if(!url)continue
+   let check=imageChecks.get(url)
+   if(!check){
+    check=new Promise(resolve=>{
+     const probe=new Image()
+     probe.onload=()=>resolve(true)
+     probe.onerror=()=>resolve(false)
+     probe.src=url
+    })
+    imageChecks.set(url,check)
+    if(imageChecks.size>1024)imageChecks.delete(imageChecks.keys().next().value)
+   }
+   check.then(ok=>{
+    svgImage.dataset.artworkLoaded=String(ok)
+    if(ok)return
+    svgImage.style.display='none'
+    const fallback=svgImage.previousElementSibling
+    if(fallback?.classList.contains('asset-fallback'))fallback.removeAttribute('display')
+   })
+  }
+ }
+ return {art,defs,socket,esc,bind}
 })()

@@ -1,2 +1,3 @@
 specifications/*.md -text
 .agents/skills/** -text
+assets/parts/*.svg -text

@@ -107,7 +107,7 @@ function constructIdeShell(){
  selectedCard.id='studioSelectedCard'
  selectedCard.className='card studio-selection'
  selectedCard.hidden=true
- selectedCard.innerHTML='<header><h2 id="studioSelectedName"></h2><button type="button" id="studioInspectorClose" aria-label="Close component inspector">×</button></header><p id="studioSelectedPins"></p><div><button type="button" id="studioSelectedRemove">Delete component</button><button type="button" id="studioSelectedReview">Engineering Review</button></div>'
+ selectedCard.innerHTML='<header><h2 id="studioSelectedName"></h2><button type="button" id="studioInspectorClose" aria-label="Close component inspector">×</button></header><p id="studioSelectedPins"></p><details><summary>Pin names and mapping</summary><ul id="studioPinList"></ul></details><div><button type="button" id="studioSelectedRemove">Delete component</button><button type="button" id="studioSelectedReview">Engineering Review</button></div>'
  inspector.prepend(selectedCard)
  selectedCard.querySelector('#studioInspectorClose').onclick=()=>{main.dataset.inspector='collapsed'}
  selectedCard.querySelector('#studioSelectedRemove').onclick=()=>document.getElementById('remove').click()
@@ -863,9 +863,18 @@ function edit(){
  if(selection){
   selection.hidden=!l
   if(l){
-   const terminals=Parts.model(l)?.pads?.length||0
+   const physical=Parts.model(l),terminals=physical?.pads?.length||0
    $('studioSelectedName').textContent=l.name
-   $('studioSelectedPins').textContent=(Parts.isController(l)?'Controller':'Component')+' · '+(terminals?terminals+' physical terminals':'Terminal mapping unavailable')
+   $('studioSelectedPins').textContent=(Parts.isController(l)?'Controller':'Component')+' · '+(terminals?terminals+' physical terminals':'Terminal mapping unavailable')+(physical?.profileKind==='module-package'?' · Module footprint — generated view, verify board':physical?.profileKind==='footprint-template'?' · Footprint template — pad numbers only; no device functions':physical?.assetStatus==='illustrated-provisional'?' · Provisional illustration — verify pin locations':!physical?.asset&&physical?.art!=='physical'?' · Illustrated artwork':'')
+   $('studioPinList').replaceChildren(...(physical?.pads||[]).map(pin=>{
+    const item=document.createElement('li')
+    const label=document.createElement('span'),select=document.createElement('button'),componentIndex=idx
+    label.textContent=pin.id+' · '+(pin.label||'Name unknown')+' · '+(pin.kind||'role unknown')+' '
+    select.type='button';select.textContent='Wire from pin'
+    select.onclick=()=>window.CircuitMindSelectTerminal?.(componentIndex,pin.id)
+    item.append(label,select)
+    return item
+   }))
    $('studioSelectedRemove').textContent=Parts.isController(l)?'Delete controller':'Delete component'
    $('studioSelectedRemove').disabled=Boolean(l.locked)
   }
@@ -1286,12 +1295,13 @@ function library(){
  }
  if(physical){
   const counts=physical.stats||{}
-  if($('size'))$('size').textContent=(counts.searchIndexedDefinitions||0)+' indexed · '+(counts.placementEligibleDefinitions||0)+' placeable · '+(counts.uniquePhysicalArtwork||0)+' artworks'
+  if($('size'))$('size').textContent=(counts.searchIndexedDefinitions||0)+' components · '+(counts.footprintTemplateDefinitions||0)+' footprint templates'
   const query=$('filter').value||'', source=$('vendor').value==='built'?'':$('vendor').value
+  const includeTemplates=Boolean($('includeFootprintTemplates')?.checked)
   let offset=0
   const pageSize=30
   const renderPhysical=()=>{
-   const result=physical.page?physical.page(query,{source,offset,limit:pageSize}):{items:physical.search(query,{source,offset,limit:pageSize}),total:physical.count?physical.count(query,{source}):0}
+   const result=physical.page?physical.page(query,{source,offset,limit:pageSize,includeTemplates}):{items:physical.search(query,{source,offset,limit:pageSize,includeTemplates}),total:physical.count?physical.count(query,{source,includeTemplates}):0}
    const boardQuery=norm(query)
    const builtinBoards=(!source||source==='')?(Parts?.definitions||[]).filter(p=>p.type==='board'&&(!boardQuery||norm(p.name+' '+(p.target||'')+' '+(p.sku||'')).includes(boardQuery))):[]
    const batch=[...builtinBoards,...result.items].filter((part,index,all)=>all.findIndex(other=>(other.id&&part.id&&other.id===part.id)||other.name===part.name)===index)
@@ -1306,20 +1316,21 @@ function library(){
     btn.innerHTML='<img loading="lazy" decoding="async" alt=""><span><b></b><small></small><em class="physical-evidence-badge"></em></span>'
     const img=btn.querySelector('img');
     img.alt=p.name+' physical artwork'
-    const fallback='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 80"><rect width="120" height="80" rx="8" fill="#263746"/><path d="M28 22h64v36H28zM18 30h10M18 40h10M18 50h10M92 30h10M92 40h10M92 50h10" fill="none" stroke="#d0a86e" stroke-width="3"/><text x="60" y="72" fill="#fff" font-size="8" text-anchor="middle">source artwork pending</text></svg>')
+    const fallback='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 80"><text x="60" y="36" fill="#708597" font-size="12" text-anchor="middle">Artwork</text><text x="60" y="52" fill="#708597" font-size="12" text-anchor="middle">unavailable</text></svg>')
     img.onerror=()=>{img.onerror=null;img.removeAttribute('src');img.src=fallback}
     img.src=image||fallback
     btn.querySelector('b').textContent=p.name
-    const kindLabels={'complete-module':'Complete module','bare-ic':'Bare IC/package','controller':'Controller','schematic-symbol':'Schematic symbol','supplier-reference':'Supplier reference','discrete-component':'Discrete component'}
+    const kindLabels={'complete-module':'Complete module','bare-ic':'Bare IC/package','controller':'Controller','schematic-symbol':'Schematic symbol','supplier-reference':'Supplier reference','discrete-component':'Discrete component','footprint-template':'Footprint template','module-package':'Module footprint','physical-component':'Physical component'}
     const profileKind=p.profileKind||(p.type==='board'?'controller':'physical')
     const dimension=Number.isFinite(p.widthMM)&&Number.isFinite(p.heightMM)?' · '+p.widthMM.toFixed(1)+'×'+p.heightMM.toFixed(1)+' mm':''
     btn.querySelector('small').textContent=p.pads.length+' terminals · '+(kindLabels[profileKind]||'Physical component')+' · '+(p.manufacturer||'CircuitMind registry')+' · '+(p.sourceName||'CircuitMind verified board registry')
     const evidenceBadge=btn.querySelector('.physical-evidence-badge')
     const incomplete=profileKind==='bare-ic'||profileKind==='schematic-symbol'||String(p.license||'').toUpperCase().includes('UNVERIFIED')||p.electricalStatus==='incomplete'
-    evidenceBadge.textContent=incomplete?'Evidence incomplete':'Physical definition verified'
-    evidenceBadge.dataset.status=incomplete?'incomplete':'verified'
+    evidenceBadge.textContent=profileKind==='module-package'?'Module footprint · generated view, verify board':profileKind==='footprint-template'?'Package geometry only · no device pin functions':profileKind==='bare-ic'?'Bare IC/package · module not included':incomplete?'Evidence incomplete':p.assetStatus==='source-backed-illustration'?'Source illustration · verify board revision':p.assetStatus==='generated-package'?'Generated package view · verify pinout':p.asset?'Source artwork · electrical limits require evidence':p.type==='board'?'Illustrated board · verify layout':'Artwork unavailable'
+    evidenceBadge.dataset.status=incomplete||p.assetStatus!=='source-backed-physical-artwork'?'incomplete':'documented-artwork'
     btn.title=(p.variant||p.name)+' · '+(p.license||'source tracked')+dimension+(profileKind==='bare-ic'?' · bare package, not a complete converter/module':'')
-    btn.ondragstart=e=>e.dataTransfer.setData('application/x-physical',p.id)
+    btn.dataset.profileId=p.id
+     btn.ondragstart=e=>e.dataTransfer.setData('application/x-physical',p.id)
     btn.onclick=()=>{ if(typeof window.chooseHardware==='function')window.chooseHardware(p) }
     $('parts').append(btn)
    })
@@ -1329,7 +1340,7 @@ function library(){
     const more=document.createElement('button');more.className='library-more';more.type='button';more.textContent='Load more physical components';more.onclick=()=>{more.remove();renderPhysical()};$('parts').append(more)
    }
    const matching=result.total
-   if($('partNote'))$('partNote').textContent=(source?source+' · ':'')+(query?matching+' matching · ':'')+'Showing '+Math.min(offset,matching)+' of '+matching+' physical components · thumbnails load on demand'
+   if($('partNote'))$('partNote').textContent=(source?source+' · ':'')+(query?matching+' matching · ':'')+'Showing '+Math.min(offset,matching)+' of '+matching+' physical components · thumbnails load on demand'+(query&&matching&&result.items.every(p=>p.profileKind==='bare-ic')?' · Only bare ICs found. A complete module needs its own documented definition.':'' )
   }
   renderPhysical()
  }
@@ -1350,6 +1361,7 @@ let libraryRefreshTimer
 // Coalesce bursts of keystrokes without rebuilding sixty cards for each
 // character. A bounded delay keeps deliberate searches responsive while
 // making keyboard entry one registry repaint rather than one per key.
+if($('includeFootprintTemplates'))$('includeFootprintTemplates').onchange=library
 $('filter').oninput=()=>{clearTimeout(libraryRefreshTimer);libraryRefreshTimer=setTimeout(library,80)}
 map.ondragover=e=>e.preventDefault()
 map.ondrop=e=>{

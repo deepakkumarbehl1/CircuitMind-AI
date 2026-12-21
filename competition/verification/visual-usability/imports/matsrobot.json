@@ -1,0 +1,88 @@
+{
+  "source": {
+    "name": "MatsRobot Fritzing Part Catalogue",
+    "url": "https://github.com/MatsRobot/Fritzing_Part_Catalogue",
+    "license": "MIT"
+  },
+  "archiveSha256": "abbd6690c09bc5ff2d90ffeec31308f5a8586a4223f60800b70ffa173b56efa2",
+  "entries": 15,
+  "added": 0,
+  "duplicates": [
+    {
+      "entry": "Fritzing_Part_Catalogue-9e02881669420e177a9a0958e5f01fc75f609154/assets/parts-files/Battery_Earth.fzpz",
+      "identity": "Battery_Earth_1",
+      "reason": "duplicate component identity"
+    },
+    {
+      "entry": "Fritzing_Part_Catalogue-9e02881669420e177a9a0958e5f01fc75f609154/assets/parts-files/Battery_Switch.fzpz",
+      "identity": "Battery_switch__1",
+      "reason": "duplicate component identity"
+    },
+    {
+      "entry": "Fritzing_Part_Catalogue-9e02881669420e177a9a0958e5f01fc75f609154/assets/parts-files/Car Relay.fzpz",
+      "identity": "Car_Relay_1",
+      "reason": "duplicate component identity"
+    },
+    {
+      "entry": "Fritzing_Part_Catalogue-9e02881669420e177a9a0958e5f01fc75f609154/assets/parts-files/Car_Battery.fzpz",
+      "identity": "Car_Battery_1",
+      "reason": "duplicate component identity"
+    },
+    {
+      "entry": "Fritzing_Part_Catalogue-9e02881669420e177a9a0958e5f01fc75f609154/assets/parts-files/Car_Fuse.fzpz",
+      "identity": "Car_Fuse_1",
+      "reason": "duplicate component identity"
+    },
+    {
+      "entry": "Fritzing_Part_Catalogue-9e02881669420e177a9a0958e5f01fc75f609154/assets/parts-files/ITC3780_Module_1.fzpz",
+      "identity": "ITC3780_Module_1",
+      "reason": "duplicate component identity"
+    },
+    {
+      "entry": "Fritzing_Part_Catalogue-9e02881669420e177a9a0958e5f01fc75f609154/assets/parts-files/JST-XH-4A-F.fzpz",
+      "identity": "JST-XH-4A-F_1",
+      "reason": "duplicate component identity"
+    },
+    {
+      "entry": "Fritzing_Part_Catalogue-9e02881669420e177a9a0958e5f01fc75f609154/assets/parts-files/JST-XH-4A-M.fzpz",
+      "identity": "JST-XH-4A-M_1",
+      "reason": "duplicate component identity"
+    },
+    {
+      "entry": "Fritzing_Part_Catalogue-9e02881669420e177a9a0958e5f01fc75f609154/assets/parts-files/KSD301_Thermal_Switch.fzpz",
+      "identity": "KSD301_Thermal_Switch_1",
+      "reason": "duplicate component identity"
+    },
+    {
+      "entry": "Fritzing_Part_Catalogue-9e02881669420e177a9a0958e5f01fc75f609154/assets/parts-files/MT6701_Module.fzpz",
+      "identity": "MT6701_Module_1",
+      "reason": "duplicate component identity"
+    },
+    {
+      "entry": "Fritzing_Part_Catalogue-9e02881669420e177a9a0958e5f01fc75f609154/assets/parts-files/Shunt_Resistor_0.01_Ohms.fzpz",
+      "identity": "Shunt_Resistor_1",
+      "reason": "duplicate component identity"
+    },
+    {
+      "entry": "Fritzing_Part_Catalogue-9e02881669420e177a9a0958e5f01fc75f609154/assets/parts-files/Speed_Switch.fzpz",
+      "identity": "Speed_Switch_1",
+      "reason": "duplicate component identity"
+    },
+    {
+      "entry": "Fritzing_Part_Catalogue-9e02881669420e177a9a0958e5f01fc75f609154/assets/parts-files/Split_Charge_Relay.fzpz",
+      "identity": "Split_Charge_Relay__1",
+      "reason": "duplicate component identity"
+    },
+    {
+      "entry": "Fritzing_Part_Catalogue-9e02881669420e177a9a0958e5f01fc75f609154/assets/parts-files/VL53L1X_Module_1.fzpz",
+      "identity": "VL53L1X_Module_1",
+      "reason": "duplicate component identity"
+    }
+  ],
+  "rejected": [
+    {
+      "entry": "Fritzing_Part_Catalogue-9e02881669420e177a9a0958e5f01fc75f609154/assets/parts-files/Wiper_Motor.fzpz",
+      "reason": "Invalid bus"
+    }
+  ]
+}

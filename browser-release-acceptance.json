@@ -176,9 +176,9 @@
             },
             "content": {
               "left": 113,
-              "top": 221.78125,
+              "top": 242.625,
               "right": 423,
-              "bottom": 1046.78125,
+              "bottom": 1067.625,
               "width": 310,
               "height": 825
             }
@@ -429,7 +429,7 @@
         }
       ],
       "visualLabels": {
-        "visible": 4,
+        "visible": 6,
         "artwork": 0,
         "terminals": 0,
         "componentNames": 0,
@@ -619,9 +619,9 @@
             },
             "content": {
               "left": 113,
-              "top": 221.78125,
+              "top": 242.625,
               "right": 423,
-              "bottom": 734.78125,
+              "bottom": 755.625,
               "width": 310,
               "height": 513
             }
@@ -872,7 +872,7 @@
         }
       ],
       "visualLabels": {
-        "visible": 4,
+        "visible": 6,
         "artwork": 0,
         "terminals": 0,
         "componentNames": 0,
@@ -1062,9 +1062,9 @@
             },
             "content": {
               "left": 95,
-              "top": 221.78125,
+              "top": 242.625,
               "right": 405,
-              "bottom": 734.78125,
+              "bottom": 755.625,
               "width": 310,
               "height": 513
             }
@@ -1315,7 +1315,7 @@
         }
       ],
       "visualLabels": {
-        "visible": 4,
+        "visible": 6,
         "artwork": 0,
         "terminals": 0,
         "componentNames": 0,
@@ -1505,9 +1505,9 @@
             },
             "content": {
               "left": 95,
-              "top": 221.78125,
+              "top": 242.625,
               "right": 405,
-              "bottom": 990.78125,
+              "bottom": 1011.625,
               "width": 310,
               "height": 769
             }
@@ -1758,7 +1758,7 @@
         }
       ],
       "visualLabels": {
-        "visible": 4,
+        "visible": 6,
         "artwork": 0,
         "terminals": 0,
         "componentNames": 0,
@@ -1948,9 +1948,9 @@
             },
             "content": {
               "left": 35,
-              "top": 308.953125,
+              "top": 329.796875,
               "right": 345,
-              "bottom": 897.953125,
+              "bottom": 918.796875,
               "width": 310,
               "height": 589
             }
@@ -2201,7 +2201,7 @@
         }
       ],
       "visualLabels": {
-        "visible": 4,
+        "visible": 6,
         "artwork": 0,
         "terminals": 0,
         "componentNames": 0,
@@ -2240,7 +2240,7 @@
     "state": "connected · contextual",
     "tabs": {
       "recommendations": {
-        "length": 1282,
+        "length": 1294,
         "preview": "I understood this brief as: ESP32-S3, HC-SR04. ESP32-S3 is the current controller context. Critical: A supply and a load expect different voltage ranges. Continuing can overstress the input or prevent reliable operation. Critical: CircuitGu"
       },
       "architecture": {

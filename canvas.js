@@ -108,6 +108,7 @@ function hardwareLibrary(){
   btn.className='hardwareCard'
   const sub=p.type==='board'?'New circuit':p.art==='symbol'?p.category+' · symbol':'Breakout'
   btn.innerHTML='<svg aria-hidden="true" viewBox="-6 -12 '+(p.w+12)+' '+(p.h+22)+'">'+HardwareArt.defs+HardwareArt.art(p)+p.pads.map(a=>'<circle cx="'+a.x+'" cy="'+a.y+'" r="7" fill="#e8bb73"/>').join('')+'</svg><span><b></b><small></small></span>'
+  HardwareArt.bind(btn)
   btn.querySelector('b').textContent=p.name
   btn.querySelector('small').textContent=p.pads.length+' pads · '+sub
   btn.title=p.note
@@ -178,29 +179,32 @@ function transformPart(origin,p,angle=0){
 }
 
 let autoFrame=true
-function fit(items=layout(),maximumScale=1.35){
+function fit(items=layout(),maximumScale=4.25){
  autoFrame=true
- const all=items.length?items:layout(),bounds=[]
+ const all=items.length?items:layout(),base=[]
  const showLegacy=Boolean(d.board)&&!d.loads?.some(l=>Parts.isController?.(l)||l.controller)
- for(const o of all){
-  if(!showLegacy&&o.i<0)continue
-  bounds.push({left:o.left,top:o.top,right:o.left+o.w,bottom:o.top+o.h})
-  // Physical pads may legitimately extend beyond the artwork body (for
-  // example, through-hole headers and compact passives). Include their
-  // documented locations in the fit calculation so a responsive viewport
-  // never clips the actual interaction targets.
+ const parts=all.filter(o=>showLegacy||o.i>=0)
+ for(const o of parts){
+  base.push({left:o.left,top:o.top,right:o.left+o.w,bottom:o.top+o.h})
   for(const pad of o.p.pads||[]){
-   const point=world(o,o.p,pad,o.angle),radius=16
-   bounds.push({left:point.x-radius,top:point.y-radius,right:point.x+radius,bottom:point.y+radius})
+   const point=world(o,o.p,pad,o.angle),radius=7
+   base.push({left:point.x-radius,top:point.y-radius,right:point.x+radius,bottom:point.y+radius})
   }
  }
- if(!bounds.length){Object.assign(view,{x:0,y:0,w:map.clientWidth||760,h:map.clientHeight||430});renderCanvas();return}
- const x=Math.min(...bounds.map(o=>o.left))-45,y=Math.min(...bounds.map(o=>o.top))-36
- const w=Math.max(...bounds.map(o=>o.right))-x+48,h=Math.max(...bounds.map(o=>o.bottom))-y+42
- const width=map.clientWidth||760,height=map.clientHeight||430
- const toolbarSpace=Math.min(64,height*.14)
- const scale=Math.max(w/width,h/(height-toolbarSpace),1/maximumScale)
- Object.assign(view,{x:x-(width*scale-w)/2,y:y-((height+toolbarSpace)*scale-h)/2,w:width*scale,h:height*scale})
+ if(!base.length){Object.assign(view,{x:0,y:0,w:map.clientWidth||760,h:map.clientHeight||430});renderCanvas();return}
+ const width=map.clientWidth||760,height=map.clientHeight||430,toolbarSpace=Math.min(64,height*.14)
+ function extent(boxes){
+  return {left:Math.min(...boxes.map(b=>b.left)),right:Math.max(...boxes.map(b=>b.right)),
+   top:Math.min(...boxes.map(b=>b.top)),bottom:Math.max(...boxes.map(b=>b.bottom))}
+ }
+ function required(box){
+  return Math.max((box.right-box.left+48)/width,(box.bottom-box.top+32)/(height-toolbarSpace),1/maximumScale)
+ }
+ // Frame the actual circuit. Screen-relative labels must not expand the
+ // physical bounds recursively and shrink the artwork into a tiny cluster.
+ const box=extent(base),scale=required(box)*1.12
+ Object.assign(view,{x:(box.left+box.right-width*scale)/2,
+  y:(box.top+box.bottom-(height+toolbarSpace)*scale)/2,w:width*scale,h:height*scale})
  renderCanvas()
 }
 $('fit').onclick=()=>fit()
@@ -223,27 +227,92 @@ $('plus').onclick=()=>zoom(.8)
 if($('zoomSelection'))$('zoomSelection').onclick=zoomSelection
 if($('resetView'))$('resetView').onclick=resetView
 map.addEventListener('wheel',e=>{e.preventDefault();zoom(e.deltaY>0?1.12:.89255,e.clientX,e.clientY)},{passive:false})
-function labelPlan(p,zoomScale,connections,componentIndex){
- const linked=new Set(connections.flat().map(n=>n.i+':'+n.pad)),occupied=[],result=new Map()
- const threshold=p.pads.length>64?1.25:p.pads.length>32?.92:p.pads.length>16?.68:.42
- const size=zoomScale>=.72?11:10
- for(const a of p.pads){
-  const key=a.id,force=linked.has(componentIndex+':'+key)||a.kind==='power'||a.kind==='ground',visible=force||zoomScale>=threshold
-  if(!visible){result.set(key,{visible:false});continue}
-  const side=a.x<p.w/2?'left':'right',offset=5/Math.max(zoomScale,.1),width=Math.max(18,String(a.label||a.id).length*size*.58)/Math.max(zoomScale,.1),height=(size+4)/Math.max(zoomScale,.1),outside=side==='left'?-offset-6:p.w+offset+6,candidates=side==='left' ? [
-   {x:outside,y:a.y,anchor:'end'},
-   {x:outside,y:a.y-9/Math.max(zoomScale,.1),anchor:'end'},
-   {x:outside,y:a.y+12/Math.max(zoomScale,.1),anchor:'end'}
-  ] : [
-   {x:outside,y:a.y,anchor:'start'},
-   {x:outside,y:a.y-9/Math.max(zoomScale,.1),anchor:'start'},
-   {x:outside,y:a.y+12/Math.max(zoomScale,.1),anchor:'start'}
-  ]
-  let chosen=null
-  for(const candidate of candidates){const left=candidate.anchor==='end'?candidate.x-width:candidate.x,right=candidate.anchor==='end'?candidate.x:candidate.x+width,box={left,right,top:candidate.y-height,bottom:candidate.y+2/Math.max(zoomScale,.1)};if(!occupied.some(other=>other.left<box.right&&box.left<other.right&&other.top<box.bottom&&box.top<other.bottom)){occupied.push(box);chosen={...candidate,fontSize:Math.min(22,size/zoomScale)};break}}
-  result.set(key,chosen||{visible:false})
+function labelPlan(p,zoomScale){
+ const counts=new Map()
+ for(const pin of p.pads)counts.set(String(pin.label||pin.id),(counts.get(String(pin.label||pin.id))||0)+1)
+ const sides=new Map(p.pads.map(pin=>[pin.id,pin.x<p.w/2?'left':'right']))
+ // Headers along a horizontal edge keep their left-to-right order. This
+ // prevents crossing leaders when several pins share the same edge.
+ for(const side of ['top','bottom']){
+  const edge=p.pads.filter(a=>side==='top'?a.y<=p.h*.18:a.y>=p.h*.82)
+  if(edge.length>=3&&Math.max(...edge.map(a=>a.x))-Math.min(...edge.map(a=>a.x))>=p.w*.35)
+   for(const pin of edge)sides.set(pin.id,side)
+ }
+ const result=new Map(),scale=Math.max(.18,zoomScale),fontSize=Math.max(3,Math.min(70,13/scale)),step=fontSize*1.45,gap=8/scale
+ // Lay out every terminal name on two rails. Leader lines retain the
+ // documented attachment coordinates even for tightly spaced headers.
+ for(const side of ['left','right']){
+  const pins=p.pads.filter(a=>sides.get(a.id)===side).sort((a,b)=>a.y-b.y||a.x-b.x)
+  if(!pins.length)continue
+  // Dense headers use additional label columns on their physical side.
+  // This keeps the board readable without drawing leaders across its body.
+  const columns=Math.min(4,Math.max(1,Math.ceil(pins.length*step/Math.max(p.h,step))))
+  let offset=gap
+  for(let col=0;col<columns;col++){
+   const group=pins.filter((_,i)=>i%columns===col)
+   if(!group.length)continue
+   const positions=group.map(a=>a.y)
+   for(let i=1;i<positions.length;i++)positions[i]=Math.max(positions[i],positions[i-1]+step)
+   const shift=(positions[0]+positions.at(-1)-group[0].y-group.at(-1).y)/2
+   let widest=0
+   group.forEach((a,i)=>{
+    const text=counts.get(String(a.label||a.id))>1?String(a.label||a.id)+' ['+String(a.number||a.id).replace(/^connector(\d+)$/i,'$1')+']':null
+    widest=Math.max(widest,String(text||a.label||a.id).length*fontSize*.7)
+    result.set(a.id,{visible:true,x:side==='left'?-offset:p.w+offset,y:positions[i]-shift+fontSize*.3,anchor:side==='left'?'end':'start',fontSize,leader:true,text})
+   })
+   offset+=widest+gap*1.5
+  }
+ }
+ for(const side of ['top','bottom']){
+  const pins=p.pads.filter(a=>sides.get(a.id)===side).sort((a,b)=>a.x-b.x)
+  const lanes=[]
+  for(const pin of pins){
+   const text=counts.get(String(pin.label||pin.id))>1?String(pin.label||pin.id)+' ['+String(pin.number||pin.id).replace(/^connector(\d+)$/i,'$1')+']':null
+   const width=String(text||pin.label||pin.id).length*fontSize*.72
+   const left=pin.x-width/2,right=pin.x+width/2
+   let lane=lanes.findIndex(end=>end+gap<=left)
+   if(lane<0){lane=lanes.length;lanes.push(-Infinity)}
+   lanes[lane]=right
+   result.set(pin.id,{visible:true,x:pin.x,y:side==='top'?-gap-lane*step:p.h+gap+fontSize*.75+lane*step,
+    anchor:'middle',fontSize,leader:true,text})
+  }
  }
  return result
+}
+function canvasLabelPlans(all,scale,showLegacy){
+ const parts=all.filter(o=>showLegacy||o.i>=0),plans=new Map()
+ const occupied=parts.map(o=>({left:o.left-3,right:o.left+o.w+3,top:o.top-3,bottom:o.top+o.h+3}))
+ const overlaps=(a,b)=>a.left<b.right&&b.left<a.right&&a.top<b.bottom&&b.top<a.bottom
+ for(const o of parts){
+  const labels=labelPlan(o.p,scale)
+  // At overview scale the physical artwork takes priority. Pin names remain
+  // available in the inspector and return automatically when zooming in.
+  const detail=Math.min(o.w,o.h)*scale>=48&&Math.max(o.w,o.h)*scale>=95
+  for(const pin of o.p.pads){
+   const label=labels.get(pin.id),text=String(label.text||(o.p.type==='board'&&pin.kind==='gpio'?'IO'+pin.label:pin.label||pin.id))
+   if(!detail){label.visible=false;continue}
+   const width=text.length*label.fontSize*.68
+   const boxAt=y=>{
+    const x=label.anchor==='end'?label.x-width:label.anchor==='middle'?label.x-width/2:label.x
+    const corners=[]
+    for(const u of [x,x+width])for(const v of [y-label.fontSize,y+label.fontSize*.25])corners.push(world(o,o.p,{x:u,y:v},o.angle))
+    return {left:Math.min(...corners.map(p=>p.x))-2,right:Math.max(...corners.map(p=>p.x))+2,top:Math.min(...corners.map(p=>p.y))-2,bottom:Math.max(...corners.map(p=>p.y))+2}
+   }
+   const origin=label.y,step=label.fontSize*1.6
+   let box=boxAt(origin)
+   for(let attempt=0;attempt<8&&occupied.some(other=>overlaps(box,other));attempt++){
+    const distance=Math.floor(attempt/2)+1
+    label.y=origin+(attempt%2?-1:1)*distance*step
+    box=boxAt(label.y)
+   }
+   if(occupied.some(other=>overlaps(box,other))||
+      box.left<view.x||box.right>view.x+view.w||
+      box.top<view.y||box.bottom>view.y+view.h){label.visible=false;continue}
+   occupied.push(box)
+  }
+  plans.set(o.i,labels)
+ }
+ return plans
 }
 function cubicPoint(a,b,t){
  const c1={x:a.x+(b.x-a.x)*.42,y:a.y},c2={x:b.x-(b.x-a.x)*.42,y:b.y},u=1-t
@@ -297,6 +366,7 @@ function renderCanvas(){
  const linked=new Set(connections.flat().map(key)),spots=new Map()
  let bodies='',contacts='',wires=''
  const showLegacy=Boolean(d.board)&&!d.loads?.some(l=>Parts.isController?.(l)||l.controller)
+ const plans=canvasLabelPlans(all,zoomScale,showLegacy)
  for(const o of all){
   if(!showLegacy&&o.i<0)continue
   const {p,i}=o,transform=transformPart(o,p,o.angle)
@@ -307,7 +377,7 @@ function renderCanvas(){
   if((p.art==='symbol'||p.art==='generic')&&!p.asset)bodies+='<text class="component-label" x="'+(p.w/2)+'" y="-8" font-size="13" text-anchor="middle" fill="#fff">'+HardwareArt.esc(p.name.slice(0,24))+'</text>'
   bodies+='</g>'
   contacts+='<g data-terminal-group="'+i+'" transform="'+transform+'">'
-  const labels=labelPlan(p,zoomScale,connections,i)
+  const labels=plans.get(i)
   p.pads.forEach((a,j)=>{
    const id=key({i,pad:a.id})
    spots.set(id,world(o,p,a,o.angle))
@@ -342,6 +412,7 @@ function renderCanvas(){
  const preview=start&&end?'<path id="ghost" class="wire-preview" d="M'+start.x+' '+start.y+' C'+(start.x+45)+' '+start.y+' '+(end.x-45)+' '+end.y+' '+end.x+' '+end.y+'" fill="none"/>'+('<g class="wire-crosshair"><path d="M'+(end.x-9)+' '+end.y+'H'+(end.x+9)+'M'+end.x+' '+(end.y-9)+'V'+(end.y+9)+'"/></g>'):'<path id="ghost" class="wire-preview" fill="none"/>'
  const selection=selectionBox?'<rect class="selection-box" x="'+Math.min(selectionBox.x,selectionBox.x2)+'" y="'+Math.min(selectionBox.y,selectionBox.y2)+'" width="'+Math.abs(selectionBox.x2-selectionBox.x)+'" height="'+Math.abs(selectionBox.y2-selectionBox.y)+'" fill="rgba(119,230,210,.12)" stroke="#77e6d2" stroke-dasharray="6 4" pointer-events="none"/>':''
  map.innerHTML='<svg viewBox="'+[view.x,view.y,view.w,view.h].join(' ')+'" font-family="monospace">'+HardwareArt.defs+bodies+wires+crossingMarkup+junctionMarkup+contacts+preview+selection+'</svg>'
+ HardwareArt.bind(map)
 }
 function padNode(t){
  if(!t?.matches('[data-node]'))return null
@@ -443,6 +514,14 @@ function wire(first,last){
   remember(state);idx=Math.max(first.i,last.i,0);edit()
   $('hint').textContent=describe(first)+' → '+describe(last)
  }catch(e){renderCanvas();$('hint').textContent=e.message}
+}
+// The inspector can select a specific terminal even when source pads share
+// coordinates. Coincident terminals remain distinct until explicitly wired.
+window.CircuitMindSelectTerminal=(i,pad)=>{
+ const node={i,pad}
+ if(!Parts.ref(d,node)?.pad)return false
+ wire(null,node)
+ return true
 }
 map.onkeydown=e=>{
  const crossingNode=e.target.closest?.('[data-crossing]')

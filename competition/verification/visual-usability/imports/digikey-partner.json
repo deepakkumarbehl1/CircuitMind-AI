@@ -1,0 +1,370 @@
+{
+  "source": "https://github.com/Digi-Key/digikey-partner-kicad-library",
+  "sha256": "8522df923421be3c077b42e3650c023d1ccc82bc5ce13bbf6b525554bada43d4",
+  "symbols": 135,
+  "footprints": 24,
+  "accepted": 45,
+  "added": 0,
+  "rejected": [
+    {
+      "entry": "digikey-partner-kicad-library-master/Trinamic/src/Source_Symbols/1460-1040-ND.lib:TMC248-LA",
+      "reason": "No unique assigned local footprint"
+    },
+    {
+      "entry": "digikey-partner-kicad-library-master/Trinamic/src/Source_Symbols/1460-1045-ND.lib:TMC389-LA",
+      "reason": "No unique assigned local footprint"
+    },
+    {
+      "entry": "digikey-partner-kicad-library-master/Trinamic/src/Source_Symbols/1460-1049-ND.lib:TMC5031-LA",
+      "reason": "No unique assigned local footprint"
+    },
+    {
+      "entry": "digikey-partner-kicad-library-master/Trinamic/src/Source_Symbols/1460-1050-ND.lib:TMC603A-LA",
+      "reason": "No unique assigned local footprint"
+    },
+    {
+      "entry": "digikey-partner-kicad-library-master/Trinamic/src/Source_Symbols/1460-1055-5-ND.lib:TMC239A-SA",
+      "reason": "No unique assigned local footprint"
+    },
+    {
+      "entry": "digikey-partner-kicad-library-master/Trinamic/src/Source_Symbols/1460-10565-5-ND.lib:TMC249A-SA",
+      "reason": "No unique assigned local footprint"
+    },
+    {
+      "entry": "digikey-partner-kicad-library-master/Trinamic/src/Source_Symbols/1460-1062-1-ND.lib:TMC2660-PA",
+      "reason": "No unique assigned local footprint"
+    },
+    {
+      "entry": "digikey-partner-kicad-library-master/Trinamic/src/Source_Symbols/1460-1063-1-ND.lib:TMC4210-I",
+      "reason": "No unique assigned local footprint"
+    },
+    {
+      "entry": "digikey-partner-kicad-library-master/Trinamic/src/Source_Symbols/1460-1069-1-ND.lib:TMC262-LA",
+      "reason": "No unique assigned local footprint"
+    },
+    {
+      "entry": "digikey-partner-kicad-library-master/Trinamic/src/Source_Symbols/1460-1071-1-ND.lib:TMC429-LI",
+      "reason": "No unique assigned local footprint"
+    },
+    {
+      "entry": "digikey-partner-kicad-library-master/Trinamic/src/Source_Symbols/1460-1095-1-ND.lib:TMC5062-LA",
+      "reason": "No unique assigned local footprint"
+    },
+    {
+      "entry": "digikey-partner-kicad-library-master/Trinamic/src/Source_Symbols/1460-1126-1-ND.lib:TMC5130A-TA",
+      "reason": "No unique assigned local footprint"
+    },
+    {
+      "entry": "digikey-partner-kicad-library-master/Trinamic/src/Source_Symbols/1460-1127-1-ND.lib:TMC261-PA",
+      "reason": "No unique assigned local footprint"
+    },
+    {
+      "entry": "digikey-partner-kicad-library-master/Trinamic/src/Source_Symbols/1460-1128-1-ND.lib:TMC2100-LA",
+      "reason": "No unique assigned local footprint"
+    },
+    {
+      "entry": "digikey-partner-kicad-library-master/Trinamic/src/Source_Symbols/1460-1130-1-ND.lib:TMC2130-LA",
+      "reason": "No unique assigned local footprint"
+    },
+    {
+      "entry": "digikey-partner-kicad-library-master/Trinamic/src/Source_Symbols/1460-1136-2-ND.lib:TMC6130-LA",
+      "reason": "No unique assigned local footprint"
+    },
+    {
+      "entry": "digikey-partner-kicad-library-master/Trinamic/src/Source_Symbols/1460-1141-1-ND.lib:TMC5041-LA",
+      "reason": "No unique assigned local footprint"
+    },
+    {
+      "entry": "digikey-partner-kicad-library-master/Trinamic/src/Source_Symbols/1460-1142-1-ND.lib:TMC5072-LA",
+      "reason": "No unique assigned local footprint"
+    },
+    {
+      "entry": "digikey-partner-kicad-library-master/Trinamic/src/Source_Symbols/1460-1156-ND.lib:TMCC160-LC",
+      "reason": "No unique assigned local footprint"
+    },
+    {
+      "entry": "digikey-partner-kicad-library-master/Trinamic/src/Source_Symbols/1460-1173-ND.lib:TMC260-PA",
+      "reason": "No unique assigned local footprint"
+    },
+    {
+      "entry": "digikey-partner-kicad-library-master/Trinamic/src/Source_Symbols/1460-1174-ND.lib:TMC246B-PA",
+      "reason": "No unique assigned local footprint"
+    },
+    {
+      "entry": "digikey-partner-kicad-library-master/Trinamic/src/Source_Symbols/1460-1176-ND.lib:TMC4361A-LA",
+      "reason": "No unique assigned local footprint"
+    },
+    {
+      "entry": "digikey-partner-kicad-library-master/Trinamic/src/Source_Symbols/1460-1184-1-ND.lib:TMC2208-LA",
+      "reason": "No unique assigned local footprint"
+    },
+    {
+      "entry": "digikey-partner-kicad-library-master/Trinamic/src/Source_Symbols/1460-1186-1-ND.lib:TMC2130-TA",
+      "reason": "No unique assigned local footprint"
+    },
+    {
+      "entry": "digikey-partner-kicad-library-master/Trinamic/src/Source_Symbols/1460-1228-1-ND.lib:TMC2041-LA",
+      "reason": "No unique assigned local footprint"
+    },
+    {
+      "entry": "digikey-partner-kicad-library-master/Trinamic/src/Source_Symbols/1460-1236-ND.lib:TMC4330A-LA",
+      "reason": "No unique assigned local footprint"
+    },
+    {
+      "entry": "digikey-partner-kicad-library-master/Trinamic/src/Source_Symbols/1460-1237-ND.lib:TMC4331A-LA",
+      "reason": "No unique assigned local footprint"
+    },
+    {
+      "entry": "digikey-partner-kicad-library-master/Trinamic/src/Source_Symbols/1460-1240-ND.lib:TMC2041-BOB",
+      "reason": "No unique assigned local footprint"
+    },
+    {
+      "entry": "digikey-partner-kicad-library-master/Trinamic/src/Source_Symbols/1460-1241-ND.lib:TMC261-BOB",
+      "reason": "No unique assigned local footprint"
+    },
+    {
+      "entry": "digikey-partner-kicad-library-master/Trinamic/src/Source_Symbols/1460-1242-ND.lib:TMC262-BOB30",
+      "reason": "No unique assigned local footprint"
+    },
+    {
+      "entry": "digikey-partner-kicad-library-master/Trinamic/src/Source_Symbols/1460-1243-ND.lib:TMC262-BOB40",
+      "reason": "No unique assigned local footprint"
+    },
+    {
+      "entry": "digikey-partner-kicad-library-master/Trinamic/src/Source_Symbols/1460-1244-ND.lib:TMC262-BOB60",
+      "reason": "No unique assigned local footprint"
+    },
+    {
+      "entry": "digikey-partner-kicad-library-master/Trinamic/src/Source_Symbols/1460-1245-ND.lib:TMC2660-BOB",
+      "reason": "No unique assigned local footprint"
+    },
+    {
+      "entry": "digikey-partner-kicad-library-master/Trinamic/src/Source_Symbols/1460-1246-ND.lib:TMC5041-BOB",
+      "reason": "No unique assigned local footprint"
+    },
+    {
+      "entry": "digikey-partner-kicad-library-master/Trinamic/src/Source_Symbols/1460-1247-ND.lib:TMC5072-BOB",
+      "reason": "No unique assigned local footprint"
+    },
+    {
+      "entry": "digikey-partner-kicad-library-master/Trinamic/src/Source_Symbols/1460-1248-ND.lib:TMC5130A-BOB",
+      "reason": "No unique assigned local footprint"
+    },
+    {
+      "entry": "digikey-partner-kicad-library-master/Trinamic/src/Source_Symbols/1460-1249-ND.lib:TMC5160-TA",
+      "reason": "No unique assigned local footprint"
+    },
+    {
+      "entry": "digikey-partner-kicad-library-master/Trinamic/src/Source_Symbols/1460-1250-ND.lib:TMC5160-BOB",
+      "reason": "No unique assigned local footprint"
+    },
+    {
+      "entry": "digikey-partner-kicad-library-master/Trinamic/src/Source_Symbols/1460-1256-ND.lib:TMC4361A-BOB",
+      "reason": "No unique assigned local footprint"
+    },
+    {
+      "entry": "digikey-partner-kicad-library-master/Trinamic/src/Source_Symbols/1460-1257-ND.lib:TMC8461-BA",
+      "reason": "No unique assigned local footprint"
+    },
+    {
+      "entry": "digikey-partner-kicad-library-master/Trinamic/src/Source_Symbols/1460-1258-ND.lib:TMC8462-BA",
+      "reason": "No unique assigned local footprint"
+    },
+    {
+      "entry": "digikey-partner-kicad-library-master/Trinamic/src/Source_Symbols/1460-1273-ND.lib:TMC5160-WA",
+      "reason": "No unique assigned local footprint"
+    },
+    {
+      "entry": "digikey-partner-kicad-library-master/Trinamic/src/Source_Symbols/1460-1274-ND.lib:TMC8462-BOB-ETH",
+      "reason": "No unique assigned local footprint"
+    },
+    {
+      "entry": "digikey-partner-kicad-library-master/Trinamic/src/Source_Symbols/1460-1302-ND.lib:TMC4671-ES",
+      "reason": "No unique assigned local footprint"
+    },
+    {
+      "entry": "digikey-partner-kicad-library-master/Trinamic/src/Source_Symbols/1460-1317-ND.lib:TMC4671-BOB",
+      "reason": "No unique assigned local footprint"
+    },
+    {
+      "entry": "digikey-partner-kicad-library-master/Trinamic/trinamic.lib:TMC248-LA_LTB",
+      "reason": "Duplicate device and footprint"
+    },
+    {
+      "entry": "digikey-partner-kicad-library-master/Trinamic/trinamic.lib:TMC389-LA",
+      "reason": "Duplicate device and footprint"
+    },
+    {
+      "entry": "digikey-partner-kicad-library-master/Trinamic/trinamic.lib:TMC5031-LA",
+      "reason": "Duplicate device and footprint"
+    },
+    {
+      "entry": "digikey-partner-kicad-library-master/Trinamic/trinamic.lib:TMC603A-LA",
+      "reason": "Duplicate device and footprint"
+    },
+    {
+      "entry": "digikey-partner-kicad-library-master/Trinamic/trinamic.lib:TMC239A-SA",
+      "reason": "Duplicate device and footprint"
+    },
+    {
+      "entry": "digikey-partner-kicad-library-master/Trinamic/trinamic.lib:TMC249A-SA",
+      "reason": "Duplicate device and footprint"
+    },
+    {
+      "entry": "digikey-partner-kicad-library-master/Trinamic/trinamic.lib:TMC2660-PA-T",
+      "reason": "Duplicate device and footprint"
+    },
+    {
+      "entry": "digikey-partner-kicad-library-master/Trinamic/trinamic.lib:TMC4210-I-T",
+      "reason": "Duplicate device and footprint"
+    },
+    {
+      "entry": "digikey-partner-kicad-library-master/Trinamic/trinamic.lib:TMC262-LA-T",
+      "reason": "Duplicate device and footprint"
+    },
+    {
+      "entry": "digikey-partner-kicad-library-master/Trinamic/trinamic.lib:TMC429-LI-T",
+      "reason": "Duplicate device and footprint"
+    },
+    {
+      "entry": "digikey-partner-kicad-library-master/Trinamic/trinamic.lib:TMC5062-LA-T",
+      "reason": "Duplicate device and footprint"
+    },
+    {
+      "entry": "digikey-partner-kicad-library-master/Trinamic/trinamic.lib:TMC5130A-TA-T",
+      "reason": "Duplicate device and footprint"
+    },
+    {
+      "entry": "digikey-partner-kicad-library-master/Trinamic/trinamic.lib:TMC261-PA-T",
+      "reason": "Duplicate device and footprint"
+    },
+    {
+      "entry": "digikey-partner-kicad-library-master/Trinamic/trinamic.lib:TMC2100-LA-T",
+      "reason": "Duplicate device and footprint"
+    },
+    {
+      "entry": "digikey-partner-kicad-library-master/Trinamic/trinamic.lib:TMC2130-LA-T",
+      "reason": "Duplicate device and footprint"
+    },
+    {
+      "entry": "digikey-partner-kicad-library-master/Trinamic/trinamic.lib:TMC6130-LA-T_NonStock",
+      "reason": "Duplicate device and footprint"
+    },
+    {
+      "entry": "digikey-partner-kicad-library-master/Trinamic/trinamic.lib:TMC5041-LA-T",
+      "reason": "Duplicate device and footprint"
+    },
+    {
+      "entry": "digikey-partner-kicad-library-master/Trinamic/trinamic.lib:TMC5072-LA-T",
+      "reason": "Duplicate device and footprint"
+    },
+    {
+      "entry": "digikey-partner-kicad-library-master/Trinamic/trinamic.lib:TMCC160-LC",
+      "reason": "Duplicate device and footprint"
+    },
+    {
+      "entry": "digikey-partner-kicad-library-master/Trinamic/trinamic.lib:TMC260A-PA",
+      "reason": "Duplicate device and footprint"
+    },
+    {
+      "entry": "digikey-partner-kicad-library-master/Trinamic/trinamic.lib:TMC246B-PA",
+      "reason": "Duplicate device and footprint"
+    },
+    {
+      "entry": "digikey-partner-kicad-library-master/Trinamic/trinamic.lib:TMC4361A-LA",
+      "reason": "Duplicate device and footprint"
+    },
+    {
+      "entry": "digikey-partner-kicad-library-master/Trinamic/trinamic.lib:TMC2208-LA-T",
+      "reason": "Duplicate device and footprint"
+    },
+    {
+      "entry": "digikey-partner-kicad-library-master/Trinamic/trinamic.lib:TMC2130-TA-T",
+      "reason": "Duplicate device and footprint"
+    },
+    {
+      "entry": "digikey-partner-kicad-library-master/Trinamic/trinamic.lib:TMC2041-LA-T",
+      "reason": "Duplicate device and footprint"
+    },
+    {
+      "entry": "digikey-partner-kicad-library-master/Trinamic/trinamic.lib:TMC4330A-LA",
+      "reason": "Duplicate device and footprint"
+    },
+    {
+      "entry": "digikey-partner-kicad-library-master/Trinamic/trinamic.lib:TMC4331A-LA",
+      "reason": "Duplicate device and footprint"
+    },
+    {
+      "entry": "digikey-partner-kicad-library-master/Trinamic/trinamic.lib:TMC2041-BOB",
+      "reason": "Duplicate device and footprint"
+    },
+    {
+      "entry": "digikey-partner-kicad-library-master/Trinamic/trinamic.lib:TMC261-BOB",
+      "reason": "Duplicate device and footprint"
+    },
+    {
+      "entry": "digikey-partner-kicad-library-master/Trinamic/trinamic.lib:TMC262-BOB30",
+      "reason": "Duplicate device and footprint"
+    },
+    {
+      "entry": "digikey-partner-kicad-library-master/Trinamic/trinamic.lib:TMC262-BOB40",
+      "reason": "Duplicate device and footprint"
+    },
+    {
+      "entry": "digikey-partner-kicad-library-master/Trinamic/trinamic.lib:TMC262-BOB60",
+      "reason": "Duplicate device and footprint"
+    },
+    {
+      "entry": "digikey-partner-kicad-library-master/Trinamic/trinamic.lib:TMC2660-BOB",
+      "reason": "Duplicate device and footprint"
+    },
+    {
+      "entry": "digikey-partner-kicad-library-master/Trinamic/trinamic.lib:TMC5041-BOB",
+      "reason": "Duplicate device and footprint"
+    },
+    {
+      "entry": "digikey-partner-kicad-library-master/Trinamic/trinamic.lib:TMC5072-BOB",
+      "reason": "Duplicate device and footprint"
+    },
+    {
+      "entry": "digikey-partner-kicad-library-master/Trinamic/trinamic.lib:TMC5130A-BOB",
+      "reason": "Duplicate device and footprint"
+    },
+    {
+      "entry": "digikey-partner-kicad-library-master/Trinamic/trinamic.lib:TMC5160-TA",
+      "reason": "Duplicate device and footprint"
+    },
+    {
+      "entry": "digikey-partner-kicad-library-master/Trinamic/trinamic.lib:TMC5160-BOB",
+      "reason": "Duplicate device and footprint"
+    },
+    {
+      "entry": "digikey-partner-kicad-library-master/Trinamic/trinamic.lib:TMC4361A-BOB",
+      "reason": "Duplicate device and footprint"
+    },
+    {
+      "entry": "digikey-partner-kicad-library-master/Trinamic/trinamic.lib:TMC8461-BA",
+      "reason": "Duplicate device and footprint"
+    },
+    {
+      "entry": "digikey-partner-kicad-library-master/Trinamic/trinamic.lib:TMC8462-BA",
+      "reason": "Duplicate device and footprint"
+    },
+    {
+      "entry": "digikey-partner-kicad-library-master/Trinamic/trinamic.lib:TMC5160-WA",
+      "reason": "Duplicate device and footprint"
+    },
+    {
+      "entry": "digikey-partner-kicad-library-master/Trinamic/trinamic.lib:TMC8462-BOB-ETH",
+      "reason": "Duplicate device and footprint"
+    },
+    {
+      "entry": "digikey-partner-kicad-library-master/Trinamic/trinamic.lib:TMC4671-ES",
+      "reason": "Duplicate device and footprint"
+    },
+    {
+      "entry": "digikey-partner-kicad-library-master/Trinamic/trinamic.lib:TMC4671-BOB",
+      "reason": "Duplicate device and footprint"
+    }
+  ]
+}

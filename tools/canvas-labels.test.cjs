@@ -1,0 +1,45 @@
+const test = require('node:test')
+const assert = require('node:assert/strict')
+const fs = require('node:fs')
+const vm = require('node:vm')
+
+test('all terminals receive distinct readable label positions at fit scales', () => {
+  const source = fs.readFileSync('canvas.js', 'utf8')
+  const context = {}
+  vm.createContext(context)
+  vm.runInContext(source.slice(source.indexOf('function labelPlan('), source.indexOf('function cubicPoint(')), context)
+  const plan = vm.runInContext('labelPlan', context)
+  const pads = Array.from({ length: 44 }, (_, i) => ({ id: 'P' + i, label: i % 2 ? 'GND' : 'GPIO' + i, x: i < 22 ? 0 : 100, y: (i % 22) * 4 }))
+  for (const scale of [.25, .7, 2, 4]) {
+    const labels = plan({ w: 100, h: 100, pads }, scale)
+    assert.equal(labels.size, pads.length)
+    assert.ok([...labels.values()].every(label => label.visible && label.leader && Number.isFinite(label.y)))
+    assert.notEqual(labels.get('P1').text, labels.get('P3').text)
+    for (const side of ['start', 'end']) {
+      const ys = [...labels.values()].filter(label => label.anchor === side).map(label => label.y)
+      assert.equal(new Set(ys).size, ys.length)
+    }
+  }
+})
+test('dense headers keep labels on the physical connector side', () => {
+  const source = fs.readFileSync('canvas.js', 'utf8'), context = {}
+  vm.createContext(context)
+  vm.runInContext(source.slice(source.indexOf('function labelPlan('), source.indexOf('function cubicPoint(')), context)
+  const plan = vm.runInContext('labelPlan', context)
+  const pads = Array.from({ length: 40 }, (_, i) => ({ id: 'J' + i, label: 'GPIO' + i, x: i % 2 ? 39 : 15, y: Math.floor(i / 2) * 20 }))
+  const labels = [...plan({ w: 345, h: 430, pads }, 1).values()]
+  assert.equal(labels.length, 40)
+  assert.ok(labels.every(label => label.anchor === 'end'))
+  assert.equal(new Set(labels.map(label => label.x + ':' + label.y)).size, pads.length)
+})
+
+test('horizontal headers preserve pin order and use aligned label lanes', () => {
+  const source=fs.readFileSync('canvas.js','utf8'),context={}
+  vm.createContext(context)
+  vm.runInContext(source.slice(source.indexOf('function labelPlan('),source.indexOf('function canvasLabelPlans(')),context)
+  const plan=vm.runInContext('labelPlan',context)
+  const pads=['VIN','GND','SCL','SDA'].map((label,i)=>({id:String(i),label,x:15+i*25,y:8}))
+  const labels=pads.map(p=>plan({w:110,h:140,pads},1).get(p.id))
+  assert.ok(labels.every(l=>l.anchor==='middle'&&l.y<0))
+  assert.deepEqual(labels.map(l=>l.x),pads.map(p=>p.x))
+})

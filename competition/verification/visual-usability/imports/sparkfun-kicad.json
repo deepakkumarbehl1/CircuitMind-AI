@@ -1,0 +1,566 @@
+{
+  "revision": "07c18b5615d41bbc062f542906ab9c5d959cd9ce",
+  "sha": "a6933e1f749cfaf1492a02de8def3e3426d47a2929d427035833962827d7e824",
+  "symbolCount": 808,
+  "footprintCount": 644,
+  "accepted": 669,
+  "added": 0,
+  "rejected": [
+    {
+      "entry": "SparkFun-KiCad-Libraries-07c18b5615d41bbc062f542906ab9c5d959cd9ce/symbols/SparkFun-Aesthetic.kicad_sym:Fiducial_0.5mm",
+      "reason": "No usable physical pads"
+    },
+    {
+      "entry": "SparkFun-KiCad-Libraries-07c18b5615d41bbc062f542906ab9c5d959cd9ce/symbols/SparkFun-Aesthetic.kicad_sym:GNSS_Flex_Module_Legend",
+      "reason": "No usable physical pads"
+    },
+    {
+      "entry": "SparkFun-KiCad-Libraries-07c18b5615d41bbc062f542906ab9c5d959cd9ce/symbols/SparkFun-Aesthetic.kicad_sym:OSHW_Logo",
+      "reason": "No usable physical pads"
+    },
+    {
+      "entry": "SparkFun-KiCad-Libraries-07c18b5615d41bbc062f542906ab9c5d959cd9ce/symbols/SparkFun-Aesthetic.kicad_sym:Ordering_Instructions",
+      "reason": "No usable physical pads"
+    },
+    {
+      "entry": "SparkFun-KiCad-Libraries-07c18b5615d41bbc062f542906ab9c5d959cd9ce/symbols/SparkFun-Aesthetic.kicad_sym:Raspberry_Pi_HAT+_Logo",
+      "reason": "No unique exact local footprint"
+    },
+    {
+      "entry": "SparkFun-KiCad-Libraries-07c18b5615d41bbc062f542906ab9c5d959cd9ce/symbols/SparkFun-Aesthetic.kicad_sym:SparkFun_Logo",
+      "reason": "No unique exact local footprint"
+    },
+    {
+      "entry": "SparkFun-KiCad-Libraries-07c18b5615d41bbc062f542906ab9c5d959cd9ce/symbols/SparkFun-Aesthetic.kicad_sym:SparkPNT_Logo",
+      "reason": "No unique exact local footprint"
+    },
+    {
+      "entry": "SparkFun-KiCad-Libraries-07c18b5615d41bbc062f542906ab9c5d959cd9ce/symbols/SparkFun-Aesthetic.kicad_sym:SparkX_Logo",
+      "reason": "No unique exact local footprint"
+    },
+    {
+      "entry": "SparkFun-KiCad-Libraries-07c18b5615d41bbc062f542906ab9c5d959cd9ce/symbols/SparkFun-Aesthetic.kicad_sym:qwiic_Logo",
+      "reason": "No unique exact local footprint"
+    },
+    {
+      "entry": "SparkFun-KiCad-Libraries-07c18b5615d41bbc062f542906ab9c5d959cd9ce/symbols/SparkFun-Board.kicad_sym:MicroMod-Function",
+      "reason": "Conflicting pin names"
+    },
+    {
+      "entry": "SparkFun-KiCad-Libraries-07c18b5615d41bbc062f542906ab9c5d959cd9ce/symbols/SparkFun-Camera.kicad_sym:Camera_HM01B0_Connector",
+      "reason": "Symbol and footprint pin numbers differ"
+    },
+    {
+      "entry": "SparkFun-KiCad-Libraries-07c18b5615d41bbc062f542906ab9c5d959cd9ce/symbols/SparkFun-Camera.kicad_sym:Camera_HM01B0_Outline",
+      "reason": "No unique exact local footprint"
+    },
+    {
+      "entry": "SparkFun-KiCad-Libraries-07c18b5615d41bbc062f542906ab9c5d959cd9ce/symbols/SparkFun-Capacitor.kicad_sym:C_Polarized",
+      "reason": "No unique exact local footprint"
+    },
+    {
+      "entry": "SparkFun-KiCad-Libraries-07c18b5615d41bbc062f542906ab9c5d959cd9ce/symbols/SparkFun-Capacitor.kicad_sym:C_Polarized_Small",
+      "reason": "No unique exact local footprint"
+    },
+    {
+      "entry": "SparkFun-KiCad-Libraries-07c18b5615d41bbc062f542906ab9c5d959cd9ce/symbols/SparkFun-Clock.kicad_sym:Crystal_GND",
+      "reason": "No unique exact local footprint"
+    },
+    {
+      "entry": "SparkFun-KiCad-Libraries-07c18b5615d41bbc062f542906ab9c5d959cd9ce/symbols/SparkFun-Clock.kicad_sym:Oscillator",
+      "reason": "No unique exact local footprint"
+    },
+    {
+      "entry": "SparkFun-KiCad-Libraries-07c18b5615d41bbc062f542906ab9c5d959cd9ce/symbols/SparkFun-Clock.kicad_sym:Resonator",
+      "reason": "No unique exact local footprint"
+    },
+    {
+      "entry": "SparkFun-KiCad-Libraries-07c18b5615d41bbc062f542906ab9c5d959cd9ce/symbols/SparkFun-Coil.kicad_sym:27uH_PTH_44A",
+      "reason": "No unique exact local footprint"
+    },
+    {
+      "entry": "SparkFun-KiCad-Libraries-07c18b5615d41bbc062f542906ab9c5d959cd9ce/symbols/SparkFun-Connector.kicad_sym:Conn_01x03_JST_P1.0mm_Horizontal_SMD",
+      "reason": "Symbol and footprint pin numbers differ"
+    },
+    {
+      "entry": "SparkFun-KiCad-Libraries-07c18b5615d41bbc062f542906ab9c5d959cd9ce/symbols/SparkFun-Connector.kicad_sym:Conn_01x03_JST_P1.0mm_Vertical_SMD",
+      "reason": "Symbol and footprint pin numbers differ"
+    },
+    {
+      "entry": "SparkFun-KiCad-Libraries-07c18b5615d41bbc062f542906ab9c5d959cd9ce/symbols/SparkFun-Connector.kicad_sym:Conn_01x03_JST_P2.0mm_Horizontal_SMD",
+      "reason": "Symbol and footprint pin numbers differ"
+    },
+    {
+      "entry": "SparkFun-KiCad-Libraries-07c18b5615d41bbc062f542906ab9c5d959cd9ce/symbols/SparkFun-Connector.kicad_sym:Conn_01x04_JST_P1.0mm_Horizontal_SMD",
+      "reason": "Symbol and footprint pin numbers differ"
+    },
+    {
+      "entry": "SparkFun-KiCad-Libraries-07c18b5615d41bbc062f542906ab9c5d959cd9ce/symbols/SparkFun-Connector.kicad_sym:Conn_01x04_JST_P1.0mm_Vertical_SMD",
+      "reason": "Symbol and footprint pin numbers differ"
+    },
+    {
+      "entry": "SparkFun-KiCad-Libraries-07c18b5615d41bbc062f542906ab9c5d959cd9ce/symbols/SparkFun-Connector.kicad_sym:Conn_01x04_JST_P2.0mm_Horizontal_SMD",
+      "reason": "Symbol and footprint pin numbers differ"
+    },
+    {
+      "entry": "SparkFun-KiCad-Libraries-07c18b5615d41bbc062f542906ab9c5d959cd9ce/symbols/SparkFun-Connector.kicad_sym:Conn_01x05_JST_P1.0mm_Horizontal_SMD",
+      "reason": "Symbol and footprint pin numbers differ"
+    },
+    {
+      "entry": "SparkFun-KiCad-Libraries-07c18b5615d41bbc062f542906ab9c5d959cd9ce/symbols/SparkFun-Connector.kicad_sym:Conn_01x06_JST_P1.0mm_Horizontal_SMD",
+      "reason": "Symbol and footprint pin numbers differ"
+    },
+    {
+      "entry": "SparkFun-KiCad-Libraries-07c18b5615d41bbc062f542906ab9c5d959cd9ce/symbols/SparkFun-Connector.kicad_sym:Conn_01x06_JST_P1.0mm_Vertical_SMD",
+      "reason": "Symbol and footprint pin numbers differ"
+    },
+    {
+      "entry": "SparkFun-KiCad-Libraries-07c18b5615d41bbc062f542906ab9c5d959cd9ce/symbols/SparkFun-Connector.kicad_sym:Conn_01x07_JST_P1.0mm_Horizontal_SMD",
+      "reason": "Symbol and footprint pin numbers differ"
+    },
+    {
+      "entry": "SparkFun-KiCad-Libraries-07c18b5615d41bbc062f542906ab9c5d959cd9ce/symbols/SparkFun-Connector.kicad_sym:Conn_01x08_JST_P1.0mm_Horizontal_SMD",
+      "reason": "Symbol and footprint pin numbers differ"
+    },
+    {
+      "entry": "SparkFun-KiCad-Libraries-07c18b5615d41bbc062f542906ab9c5d959cd9ce/symbols/SparkFun-Connector.kicad_sym:Conn_01x09_JST_P1.0mm_Horizontal_SMD",
+      "reason": "Symbol and footprint pin numbers differ"
+    },
+    {
+      "entry": "SparkFun-KiCad-Libraries-07c18b5615d41bbc062f542906ab9c5d959cd9ce/symbols/SparkFun-Connector.kicad_sym:Conn_01x10_JST_P1.0mm_Horizontal_SMD",
+      "reason": "Symbol and footprint pin numbers differ"
+    },
+    {
+      "entry": "SparkFun-KiCad-Libraries-07c18b5615d41bbc062f542906ab9c5d959cd9ce/symbols/SparkFun-Connector.kicad_sym:Conn_01x12_FPC_P0.5mm_Horizontal_DualContact",
+      "reason": "No unique exact local footprint"
+    },
+    {
+      "entry": "SparkFun-KiCad-Libraries-07c18b5615d41bbc062f542906ab9c5d959cd9ce/symbols/SparkFun-Connector.kicad_sym:Conn_01x12_FPC_P0.5mm_Vertical_LowerContact",
+      "reason": "Symbol and footprint pin numbers differ"
+    },
+    {
+      "entry": "SparkFun-KiCad-Libraries-07c18b5615d41bbc062f542906ab9c5d959cd9ce/symbols/SparkFun-Connector.kicad_sym:Conn_01x12_JST_P1.0mm_Horizontal_SMD",
+      "reason": "Symbol and footprint pin numbers differ"
+    },
+    {
+      "entry": "SparkFun-KiCad-Libraries-07c18b5615d41bbc062f542906ab9c5d959cd9ce/symbols/SparkFun-Connector.kicad_sym:Conn_01x14_JST_1mm",
+      "reason": "No unique exact local footprint"
+    },
+    {
+      "entry": "SparkFun-KiCad-Libraries-07c18b5615d41bbc062f542906ab9c5d959cd9ce/symbols/SparkFun-Connector.kicad_sym:Conn_01x18_FPC_P0.5mm_Horizontal_BottomContact_Hinge",
+      "reason": "Symbol and footprint pin numbers differ"
+    },
+    {
+      "entry": "SparkFun-KiCad-Libraries-07c18b5615d41bbc062f542906ab9c5d959cd9ce/symbols/SparkFun-Connector.kicad_sym:Conn_01x18_FPC_P0.5mm_Horizontal_BottomContact_Hinge_ReverseNumbering",
+      "reason": "Symbol and footprint pin numbers differ"
+    },
+    {
+      "entry": "SparkFun-KiCad-Libraries-07c18b5615d41bbc062f542906ab9c5d959cd9ce/symbols/SparkFun-Connector.kicad_sym:Conn_01x21_FPC_P0.3mm_Horizontal_DualContact",
+      "reason": "Conflicting pin names"
+    },
+    {
+      "entry": "SparkFun-KiCad-Libraries-07c18b5615d41bbc062f542906ab9c5d959cd9ce/symbols/SparkFun-Connector.kicad_sym:Conn_01x22_FPC_P0.5mm_Horizontal_BottomContact",
+      "reason": "Symbol and footprint pin numbers differ"
+    },
+    {
+      "entry": "SparkFun-KiCad-Libraries-07c18b5615d41bbc062f542906ab9c5d959cd9ce/symbols/SparkFun-Connector.kicad_sym:Conn_01x22_FPC_P0.5mm_Vertical_LowerContact",
+      "reason": "Symbol and footprint pin numbers differ"
+    },
+    {
+      "entry": "SparkFun-KiCad-Libraries-07c18b5615d41bbc062f542906ab9c5d959cd9ce/symbols/SparkFun-Connector.kicad_sym:Conn_01x24_FPC_P0.5mm_Horizontal_BottomContact",
+      "reason": "Symbol and footprint pin numbers differ"
+    },
+    {
+      "entry": "SparkFun-KiCad-Libraries-07c18b5615d41bbc062f542906ab9c5d959cd9ce/symbols/SparkFun-Connector.kicad_sym:Conn_01x40_FPC_P0.5mm_Horizontal_DualContact",
+      "reason": "Conflicting pin names"
+    },
+    {
+      "entry": "SparkFun-KiCad-Libraries-07c18b5615d41bbc062f542906ab9c5d959cd9ce/symbols/SparkFun-Connector.kicad_sym:Conn_02x15_Camera_HM01B0",
+      "reason": "Symbol and footprint pin numbers differ"
+    },
+    {
+      "entry": "SparkFun-KiCad-Libraries-07c18b5615d41bbc062f542906ab9c5d959cd9ce/symbols/SparkFun-Connector.kicad_sym:DE9_Header_Horizontal_PTH",
+      "reason": "Symbol and footprint pin numbers differ"
+    },
+    {
+      "entry": "SparkFun-KiCad-Libraries-07c18b5615d41bbc062f542906ab9c5d959cd9ce/symbols/SparkFun-Connector.kicad_sym:DE9_Socket_Horizontal_PTH",
+      "reason": "Symbol and footprint pin numbers differ"
+    },
+    {
+      "entry": "SparkFun-KiCad-Libraries-07c18b5615d41bbc062f542906ab9c5d959cd9ce/symbols/SparkFun-Connector.kicad_sym:Debug-Cortex-2x5_P1.27mm-SMD-Unshrouded",
+      "reason": "Symbol and footprint pin numbers differ"
+    },
+    {
+      "entry": "SparkFun-KiCad-Libraries-07c18b5615d41bbc062f542906ab9c5d959cd9ce/symbols/SparkFun-Connector.kicad_sym:Portability_Shield_10",
+      "reason": "No unique exact local footprint"
+    },
+    {
+      "entry": "SparkFun-KiCad-Libraries-07c18b5615d41bbc062f542906ab9c5d959cd9ce/symbols/SparkFun-Connector.kicad_sym:Portability_Shield_9",
+      "reason": "No unique exact local footprint"
+    },
+    {
+      "entry": "SparkFun-KiCad-Libraries-07c18b5615d41bbc062f542906ab9c5d959cd9ce/symbols/SparkFun-Connector.kicad_sym:RJ45_MagJack_PoE",
+      "reason": "Symbol and footprint pin numbers differ"
+    },
+    {
+      "entry": "SparkFun-KiCad-Libraries-07c18b5615d41bbc062f542906ab9c5d959cd9ce/symbols/SparkFun-Connector.kicad_sym:Raspberry_Pi_PCIe_FPC_0.5mm-16",
+      "reason": "Symbol and footprint pin numbers differ"
+    },
+    {
+      "entry": "SparkFun-KiCad-Libraries-07c18b5615d41bbc062f542906ab9c5d959cd9ce/symbols/SparkFun-DiscreteSemi.kicad_sym:D_Schottky_1A_60V_0.68V",
+      "reason": "Symbol and footprint pin numbers differ"
+    },
+    {
+      "entry": "SparkFun-KiCad-Libraries-07c18b5615d41bbc062f542906ab9c5d959cd9ce/symbols/SparkFun-DiscreteSemi.kicad_sym:D_TVS",
+      "reason": "Symbol and footprint pin numbers differ"
+    },
+    {
+      "entry": "SparkFun-KiCad-Libraries-07c18b5615d41bbc062f542906ab9c5d959cd9ce/symbols/SparkFun-DiscreteSemi.kicad_sym:D_Zener",
+      "reason": "No unique exact local footprint"
+    },
+    {
+      "entry": "SparkFun-KiCad-Libraries-07c18b5615d41bbc062f542906ab9c5d959cd9ce/symbols/SparkFun-DiscreteSemi.kicad_sym:Q_PMOS_9A_30V",
+      "reason": "No unique exact local footprint"
+    },
+    {
+      "entry": "SparkFun-KiCad-Libraries-07c18b5615d41bbc062f542906ab9c5d959cd9ce/symbols/SparkFun-Display.kicad_sym:LCD_TFT_2.0in-CapTouch",
+      "reason": "No usable physical pads"
+    },
+    {
+      "entry": "SparkFun-KiCad-Libraries-07c18b5615d41bbc062f542906ab9c5d959cd9ce/symbols/SparkFun-Display.kicad_sym:OLED_1.5in",
+      "reason": "Symbol and footprint pin numbers differ"
+    },
+    {
+      "entry": "SparkFun-KiCad-Libraries-07c18b5615d41bbc062f542906ab9c5d959cd9ce/symbols/SparkFun-Display.kicad_sym:ePaper-2.1in",
+      "reason": "Symbol and footprint pin numbers differ"
+    },
+    {
+      "entry": "SparkFun-KiCad-Libraries-07c18b5615d41bbc062f542906ab9c5d959cd9ce/symbols/SparkFun-Fuse.kicad_sym:Fuse",
+      "reason": "No unique exact local footprint"
+    },
+    {
+      "entry": "SparkFun-KiCad-Libraries-07c18b5615d41bbc062f542906ab9c5d959cd9ce/symbols/SparkFun-GNSS.kicad_sym:ZED-F9T",
+      "reason": "Symbol and footprint pin numbers differ"
+    },
+    {
+      "entry": "SparkFun-KiCad-Libraries-07c18b5615d41bbc062f542906ab9c5d959cd9ce/symbols/SparkFun-GNSS.kicad_sym:mosaic-T",
+      "reason": "Symbol and footprint pin numbers differ"
+    },
+    {
+      "entry": "SparkFun-KiCad-Libraries-07c18b5615d41bbc062f542906ab9c5d959cd9ce/symbols/SparkFun-GNSS.kicad_sym:mosaic-X5",
+      "reason": "Symbol and footprint pin numbers differ"
+    },
+    {
+      "entry": "SparkFun-KiCad-Libraries-07c18b5615d41bbc062f542906ab9c5d959cd9ce/symbols/SparkFun-Hardware.kicad_sym:Machine_Screw_M1.6x6mm",
+      "reason": "No unique exact local footprint"
+    },
+    {
+      "entry": "SparkFun-KiCad-Libraries-07c18b5615d41bbc062f542906ab9c5d959cd9ce/symbols/SparkFun-Hardware.kicad_sym:Standoff",
+      "reason": "No usable physical pads"
+    },
+    {
+      "entry": "SparkFun-KiCad-Libraries-07c18b5615d41bbc062f542906ab9c5d959cd9ce/symbols/SparkFun-Hardware.kicad_sym:Standoff_Hole-2.75mm_Clearance-1.625mm",
+      "reason": "No usable physical pads"
+    },
+    {
+      "entry": "SparkFun-KiCad-Libraries-07c18b5615d41bbc062f542906ab9c5d959cd9ce/symbols/SparkFun-IC-Amplifier.kicad_sym:TSU114",
+      "reason": "Symbol and footprint pin numbers differ"
+    },
+    {
+      "entry": "SparkFun-KiCad-Libraries-07c18b5615d41bbc062f542906ab9c5d959cd9ce/symbols/SparkFun-IC-Comm.kicad_sym:ST3222B",
+      "reason": "Symbol and footprint pin numbers differ"
+    },
+    {
+      "entry": "SparkFun-KiCad-Libraries-07c18b5615d41bbc062f542906ab9c5d959cd9ce/symbols/SparkFun-IC-Comm.kicad_sym:i226",
+      "reason": "Conflicting pin names"
+    },
+    {
+      "entry": "SparkFun-KiCad-Libraries-07c18b5615d41bbc062f542906ab9c5d959cd9ce/symbols/SparkFun-IC-Logic.kicad_sym:74LVC1G14",
+      "reason": "Symbol and footprint pin numbers differ"
+    },
+    {
+      "entry": "SparkFun-KiCad-Libraries-07c18b5615d41bbc062f542906ab9c5d959cd9ce/symbols/SparkFun-IC-Logic.kicad_sym:74LVC1G17",
+      "reason": "Symbol and footprint pin numbers differ"
+    },
+    {
+      "entry": "SparkFun-KiCad-Libraries-07c18b5615d41bbc062f542906ab9c5d959cd9ce/symbols/SparkFun-IC-Memory.kicad_sym:AT25SF041-SSHD-T",
+      "reason": "No unique exact local footprint"
+    },
+    {
+      "entry": "SparkFun-KiCad-Libraries-07c18b5615d41bbc062f542906ab9c5d959cd9ce/symbols/SparkFun-IC-Memory.kicad_sym:W25Q128JWSIQ",
+      "reason": "No unique exact local footprint"
+    },
+    {
+      "entry": "SparkFun-KiCad-Libraries-07c18b5615d41bbc062f542906ab9c5d959cd9ce/symbols/SparkFun-IC-Memory.kicad_sym:W25Q64JVXGIM",
+      "reason": "No unique exact local footprint"
+    },
+    {
+      "entry": "SparkFun-KiCad-Libraries-07c18b5615d41bbc062f542906ab9c5d959cd9ce/symbols/SparkFun-IC-Microcontroller.kicad_sym:MIMXRT1062DVL6B",
+      "reason": "Symbol and footprint pin numbers differ"
+    },
+    {
+      "entry": "SparkFun-KiCad-Libraries-07c18b5615d41bbc062f542906ab9c5d959cd9ce/symbols/SparkFun-IC-Microcontroller.kicad_sym:MKL02Z32VFG4",
+      "reason": "No unique exact local footprint"
+    },
+    {
+      "entry": "SparkFun-KiCad-Libraries-07c18b5615d41bbc062f542906ab9c5d959cd9ce/symbols/SparkFun-IC-Microcontroller.kicad_sym:STM32H750VBTx",
+      "reason": "No unique exact local footprint"
+    },
+    {
+      "entry": "SparkFun-KiCad-Libraries-07c18b5615d41bbc062f542906ab9c5d959cd9ce/symbols/SparkFun-IC-Power.kicad_sym:ACS37800",
+      "reason": "Symbol and footprint pin numbers differ"
+    },
+    {
+      "entry": "SparkFun-KiCad-Libraries-07c18b5615d41bbc062f542906ab9c5d959cd9ce/symbols/SparkFun-IC-Power.kicad_sym:MIC94064YC6",
+      "reason": "Symbol and footprint pin numbers differ"
+    },
+    {
+      "entry": "SparkFun-KiCad-Libraries-07c18b5615d41bbc062f542906ab9c5d959cd9ce/symbols/SparkFun-IC-Power.kicad_sym:MPM3630GQV",
+      "reason": "Symbol and footprint pin numbers differ"
+    },
+    {
+      "entry": "SparkFun-KiCad-Libraries-07c18b5615d41bbc062f542906ab9c5d959cd9ce/symbols/SparkFun-IC-Power.kicad_sym:REC15E-4805SZ",
+      "reason": "Symbol and footprint pin numbers differ"
+    },
+    {
+      "entry": "SparkFun-KiCad-Libraries-07c18b5615d41bbc062f542906ab9c5d959cd9ce/symbols/SparkFun-IC-Power.kicad_sym:STUSB4500",
+      "reason": "No unique exact local footprint"
+    },
+    {
+      "entry": "SparkFun-KiCad-Libraries-07c18b5615d41bbc062f542906ab9c5d959cd9ce/symbols/SparkFun-IC-Special-Function.kicad_sym:DRV8411A",
+      "reason": "No unique exact local footprint"
+    },
+    {
+      "entry": "SparkFun-KiCad-Libraries-07c18b5615d41bbc062f542906ab9c5d959cd9ce/symbols/SparkFun-IC-Special-Function.kicad_sym:PC817",
+      "reason": "No unique exact local footprint"
+    },
+    {
+      "entry": "SparkFun-KiCad-Libraries-07c18b5615d41bbc062f542906ab9c5d959cd9ce/symbols/SparkFun-IC-Special-Function.kicad_sym:SFH619A-SMT",
+      "reason": "No unique exact local footprint"
+    },
+    {
+      "entry": "SparkFun-KiCad-Libraries-07c18b5615d41bbc062f542906ab9c5d959cd9ce/symbols/SparkFun-Jumper.kicad_sym:SolderJumper_3_Bridged12_No_Silk",
+      "reason": "Conflicting pin names"
+    },
+    {
+      "entry": "SparkFun-KiCad-Libraries-07c18b5615d41bbc062f542906ab9c5d959cd9ce/symbols/SparkFun-PowerSymbol.kicad_sym:0.85V",
+      "reason": "No unique exact local footprint"
+    },
+    {
+      "entry": "SparkFun-KiCad-Libraries-07c18b5615d41bbc062f542906ab9c5d959cd9ce/symbols/SparkFun-PowerSymbol.kicad_sym:0.9V",
+      "reason": "No unique exact local footprint"
+    },
+    {
+      "entry": "SparkFun-KiCad-Libraries-07c18b5615d41bbc062f542906ab9c5d959cd9ce/symbols/SparkFun-PowerSymbol.kicad_sym:1.1V",
+      "reason": "No unique exact local footprint"
+    },
+    {
+      "entry": "SparkFun-KiCad-Libraries-07c18b5615d41bbc062f542906ab9c5d959cd9ce/symbols/SparkFun-PowerSymbol.kicad_sym:1.5V",
+      "reason": "No unique exact local footprint"
+    },
+    {
+      "entry": "SparkFun-KiCad-Libraries-07c18b5615d41bbc062f542906ab9c5d959cd9ce/symbols/SparkFun-PowerSymbol.kicad_sym:1.8V",
+      "reason": "No unique exact local footprint"
+    },
+    {
+      "entry": "SparkFun-KiCad-Libraries-07c18b5615d41bbc062f542906ab9c5d959cd9ce/symbols/SparkFun-PowerSymbol.kicad_sym:12V",
+      "reason": "No unique exact local footprint"
+    },
+    {
+      "entry": "SparkFun-KiCad-Libraries-07c18b5615d41bbc062f542906ab9c5d959cd9ce/symbols/SparkFun-PowerSymbol.kicad_sym:2.8V",
+      "reason": "No unique exact local footprint"
+    },
+    {
+      "entry": "SparkFun-KiCad-Libraries-07c18b5615d41bbc062f542906ab9c5d959cd9ce/symbols/SparkFun-PowerSymbol.kicad_sym:3.3V",
+      "reason": "No unique exact local footprint"
+    },
+    {
+      "entry": "SparkFun-KiCad-Libraries-07c18b5615d41bbc062f542906ab9c5d959cd9ce/symbols/SparkFun-PowerSymbol.kicad_sym:3.3V_A",
+      "reason": "No unique exact local footprint"
+    },
+    {
+      "entry": "SparkFun-KiCad-Libraries-07c18b5615d41bbc062f542906ab9c5d959cd9ce/symbols/SparkFun-PowerSymbol.kicad_sym:3.3V_P",
+      "reason": "No unique exact local footprint"
+    },
+    {
+      "entry": "SparkFun-KiCad-Libraries-07c18b5615d41bbc062f542906ab9c5d959cd9ce/symbols/SparkFun-PowerSymbol.kicad_sym:5V",
+      "reason": "No unique exact local footprint"
+    },
+    {
+      "entry": "SparkFun-KiCad-Libraries-07c18b5615d41bbc062f542906ab9c5d959cd9ce/symbols/SparkFun-PowerSymbol.kicad_sym:EGND",
+      "reason": "No unique exact local footprint"
+    },
+    {
+      "entry": "SparkFun-KiCad-Libraries-07c18b5615d41bbc062f542906ab9c5d959cd9ce/symbols/SparkFun-PowerSymbol.kicad_sym:GND",
+      "reason": "No unique exact local footprint"
+    },
+    {
+      "entry": "SparkFun-KiCad-Libraries-07c18b5615d41bbc062f542906ab9c5d959cd9ce/symbols/SparkFun-PowerSymbol.kicad_sym:PWR_FLAG",
+      "reason": "No unique exact local footprint"
+    },
+    {
+      "entry": "SparkFun-KiCad-Libraries-07c18b5615d41bbc062f542906ab9c5d959cd9ce/symbols/SparkFun-PowerSymbol.kicad_sym:VBATT",
+      "reason": "No unique exact local footprint"
+    },
+    {
+      "entry": "SparkFun-KiCad-Libraries-07c18b5615d41bbc062f542906ab9c5d959cd9ce/symbols/SparkFun-PowerSymbol.kicad_sym:VBUS",
+      "reason": "No unique exact local footprint"
+    },
+    {
+      "entry": "SparkFun-KiCad-Libraries-07c18b5615d41bbc062f542906ab9c5d959cd9ce/symbols/SparkFun-PowerSymbol.kicad_sym:VCC",
+      "reason": "No unique exact local footprint"
+    },
+    {
+      "entry": "SparkFun-KiCad-Libraries-07c18b5615d41bbc062f542906ab9c5d959cd9ce/symbols/SparkFun-PowerSymbol.kicad_sym:VDD",
+      "reason": "No unique exact local footprint"
+    },
+    {
+      "entry": "SparkFun-KiCad-Libraries-07c18b5615d41bbc062f542906ab9c5d959cd9ce/symbols/SparkFun-PowerSymbol.kicad_sym:VDDA",
+      "reason": "No unique exact local footprint"
+    },
+    {
+      "entry": "SparkFun-KiCad-Libraries-07c18b5615d41bbc062f542906ab9c5d959cd9ce/symbols/SparkFun-PowerSymbol.kicad_sym:VHST",
+      "reason": "No unique exact local footprint"
+    },
+    {
+      "entry": "SparkFun-KiCad-Libraries-07c18b5615d41bbc062f542906ab9c5d959cd9ce/symbols/SparkFun-PowerSymbol.kicad_sym:VIN",
+      "reason": "No unique exact local footprint"
+    },
+    {
+      "entry": "SparkFun-KiCad-Libraries-07c18b5615d41bbc062f542906ab9c5d959cd9ce/symbols/SparkFun-PowerSymbol.kicad_sym:VOUT",
+      "reason": "No unique exact local footprint"
+    },
+    {
+      "entry": "SparkFun-KiCad-Libraries-07c18b5615d41bbc062f542906ab9c5d959cd9ce/symbols/SparkFun-PowerSymbol.kicad_sym:VRAW",
+      "reason": "No unique exact local footprint"
+    },
+    {
+      "entry": "SparkFun-KiCad-Libraries-07c18b5615d41bbc062f542906ab9c5d959cd9ce/symbols/SparkFun-PowerSymbol.kicad_sym:VSD",
+      "reason": "No unique exact local footprint"
+    },
+    {
+      "entry": "SparkFun-KiCad-Libraries-07c18b5615d41bbc062f542906ab9c5d959cd9ce/symbols/SparkFun-PowerSymbol.kicad_sym:VSD_IO",
+      "reason": "No unique exact local footprint"
+    },
+    {
+      "entry": "SparkFun-KiCad-Libraries-07c18b5615d41bbc062f542906ab9c5d959cd9ce/symbols/SparkFun-PowerSymbol.kicad_sym:VSW",
+      "reason": "No unique exact local footprint"
+    },
+    {
+      "entry": "SparkFun-KiCad-Libraries-07c18b5615d41bbc062f542906ab9c5d959cd9ce/symbols/SparkFun-PowerSymbol.kicad_sym:VUSB",
+      "reason": "No unique exact local footprint"
+    },
+    {
+      "entry": "SparkFun-KiCad-Libraries-07c18b5615d41bbc062f542906ab9c5d959cd9ce/symbols/SparkFun-RF.kicad_sym:Antenna",
+      "reason": "No unique exact local footprint"
+    },
+    {
+      "entry": "SparkFun-KiCad-Libraries-07c18b5615d41bbc062f542906ab9c5d959cd9ce/symbols/SparkFun-RF.kicad_sym:Conn_Coaxial",
+      "reason": "No unique exact local footprint"
+    },
+    {
+      "entry": "SparkFun-KiCad-Libraries-07c18b5615d41bbc062f542906ab9c5d959cd9ce/symbols/SparkFun-RF.kicad_sym:ESP32-C5-WROOM-1_Narrow",
+      "reason": "No unique exact local footprint"
+    },
+    {
+      "entry": "SparkFun-KiCad-Libraries-07c18b5615d41bbc062f542906ab9c5d959cd9ce/symbols/SparkFun-RF.kicad_sym:ESP32-WROOM",
+      "reason": "No unique exact local footprint"
+    },
+    {
+      "entry": "SparkFun-KiCad-Libraries-07c18b5615d41bbc062f542906ab9c5d959cd9ce/symbols/SparkFun-RF.kicad_sym:ID-2/12/20_Outline",
+      "reason": "No usable physical pads"
+    },
+    {
+      "entry": "SparkFun-KiCad-Libraries-07c18b5615d41bbc062f542906ab9c5d959cd9ce/symbols/SparkFun-RF.kicad_sym:ID-20LF_MF_Outline",
+      "reason": "No usable physical pads"
+    },
+    {
+      "entry": "SparkFun-KiCad-Libraries-07c18b5615d41bbc062f542906ab9c5d959cd9ce/symbols/SparkFun-RF.kicad_sym:Power_Divider_BP2G1+_Bypass1",
+      "reason": "Symbol and footprint pin numbers differ"
+    },
+    {
+      "entry": "SparkFun-KiCad-Libraries-07c18b5615d41bbc062f542906ab9c5d959cd9ce/symbols/SparkFun-RF.kicad_sym:Power_Divider_BP2G1+_Bypass2",
+      "reason": "Symbol and footprint pin numbers differ"
+    },
+    {
+      "entry": "SparkFun-KiCad-Libraries-07c18b5615d41bbc062f542906ab9c5d959cd9ce/symbols/SparkFun-RF.kicad_sym:RC522",
+      "reason": "Symbol and footprint pin numbers differ"
+    },
+    {
+      "entry": "SparkFun-KiCad-Libraries-07c18b5615d41bbc062f542906ab9c5d959cd9ce/symbols/SparkFun-Resistor.kicad_sym:10k_Potentiometer_PTH_Vertical_3386U",
+      "reason": "No unique exact local footprint"
+    },
+    {
+      "entry": "SparkFun-KiCad-Libraries-07c18b5615d41bbc062f542906ab9c5d959cd9ce/symbols/SparkFun-Resistor.kicad_sym:R_Potentiometer",
+      "reason": "No unique exact local footprint"
+    },
+    {
+      "entry": "SparkFun-KiCad-Libraries-07c18b5615d41bbc062f542906ab9c5d959cd9ce/symbols/SparkFun-Sensor.kicad_sym:BMV080",
+      "reason": "Symbol and footprint pin numbers differ"
+    },
+    {
+      "entry": "SparkFun-KiCad-Libraries-07c18b5615d41bbc062f542906ab9c5d959cd9ce/symbols/SparkFun-Sensor.kicad_sym:FPC235x",
+      "reason": "Symbol and footprint pin numbers differ"
+    },
+    {
+      "entry": "SparkFun-KiCad-Libraries-07c18b5615d41bbc062f542906ab9c5d959cd9ce/symbols/SparkFun-Sensor.kicad_sym:HMC6343",
+      "reason": "Symbol and footprint pin numbers differ"
+    },
+    {
+      "entry": "SparkFun-KiCad-Libraries-07c18b5615d41bbc062f542906ab9c5d959cd9ce/symbols/SparkFun-Sensor.kicad_sym:IM23-Outline",
+      "reason": "No usable physical pads"
+    },
+    {
+      "entry": "SparkFun-KiCad-Libraries-07c18b5615d41bbc062f542906ab9c5d959cd9ce/symbols/SparkFun-Sensor.kicad_sym:SEN55_Connector",
+      "reason": "No unique exact local footprint"
+    },
+    {
+      "entry": "SparkFun-KiCad-Libraries-07c18b5615d41bbc062f542906ab9c5d959cd9ce/symbols/SparkFun-Sensor.kicad_sym:SEN55_Outline",
+      "reason": "No usable physical pads"
+    },
+    {
+      "entry": "SparkFun-KiCad-Libraries-07c18b5615d41bbc062f542906ab9c5d959cd9ce/symbols/SparkFun-Sensor.kicad_sym:SHTC3",
+      "reason": "Symbol and footprint pin numbers differ"
+    },
+    {
+      "entry": "SparkFun-KiCad-Libraries-07c18b5615d41bbc062f542906ab9c5d959cd9ce/symbols/SparkFun-Sensor.kicad_sym:SPH0641LM4H-1_Microphone",
+      "reason": "No unique exact local footprint"
+    },
+    {
+      "entry": "SparkFun-KiCad-Libraries-07c18b5615d41bbc062f542906ab9c5d959cd9ce/symbols/SparkFun-Sensor.kicad_sym:STC31",
+      "reason": "Symbol and footprint pin numbers differ"
+    },
+    {
+      "entry": "SparkFun-KiCad-Libraries-07c18b5615d41bbc062f542906ab9c5d959cd9ce/symbols/SparkFun-Switch.kicad_sym:Joystick_PTH",
+      "reason": "Symbol and footprint pin numbers differ"
+    },
+    {
+      "entry": "SparkFun-KiCad-Libraries-07c18b5615d41bbc062f542906ab9c5d959cd9ce/symbols/SparkFun-Switch.kicad_sym:SP3T_Slide_SMD_9.0x3.6mm",
+      "reason": "Symbol and footprint pin numbers differ"
+    },
+    {
+      "entry": "SparkFun-KiCad-Libraries-07c18b5615d41bbc062f542906ab9c5d959cd9ce/symbols/SparkFun-Switch.kicad_sym:SPST_Push_PTH_12x12mm_h8.0mm",
+      "reason": "No unique exact local footprint"
+    },
+    {
+      "entry": "SparkFun-KiCad-Libraries-07c18b5615d41bbc062f542906ab9c5d959cd9ce/symbols/SparkFun-Switch.kicad_sym:SPST_Push_PTH_LED-Red",
+      "reason": "No unique exact local footprint"
+    },
+    {
+      "entry": "SparkFun-KiCad-Libraries-07c18b5615d41bbc062f542906ab9c5d959cd9ce/symbols/SparkFun-Switch.kicad_sym:SPST_Push_SMD_12x12mm_h8.5mm",
+      "reason": "No unique exact local footprint"
+    },
+    {
+      "entry": "SparkFun-KiCad-Libraries-07c18b5615d41bbc062f542906ab9c5d959cd9ce/symbols/SparkFun-Switch.kicad_sym:SPST_Push_SMD_4.2x3.2mm_h2.5mm_Black",
+      "reason": "No unique exact local footprint"
+    },
+    {
+      "entry": "SparkFun-KiCad-Libraries-07c18b5615d41bbc062f542906ab9c5d959cd9ce/symbols/SparkFun-Switch.kicad_sym:SPST_Push_SMD_Horizontal_4.5x3.4mm_h3.3mm",
+      "reason": "Symbol and footprint pin numbers differ"
+    },
+    {
+      "entry": "SparkFun-KiCad-Libraries-07c18b5615d41bbc062f542906ab9c5d959cd9ce/symbols/SparkFun-Switch.kicad_sym:SW_Reed",
+      "reason": "No unique exact local footprint"
+    }
+  ]
+}

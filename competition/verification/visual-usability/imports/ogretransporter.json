@@ -1,0 +1,33 @@
+{
+  "source": {
+    "name": "OgreTransporter Fritzing parts",
+    "url": "https://github.com/OgreTransporter/fritzing-parts-extra",
+    "license": "GPL-3.0"
+  },
+  "archiveSha256": "462f8664aca4530c86a5861c5d1953ec11231b7c7477c3c83aebd6616e1f9b7f",
+  "entries": 8,
+  "added": 4,
+  "duplicates": [
+    {
+      "entry": "fritzing-parts-extra-d2b6cd12f8b231a97ab975f715358e4212efd0df/all_parts.fzbz/part.BH1750FVI_GY-30_cf86ada4b50b6309b3903714b61904c0_8.fzp",
+      "identity": "BH1750FVI_GY-30_cf86ada4b50b6309b3903714b61904c0_8",
+      "reason": "duplicate component identity"
+    },
+    {
+      "entry": "fritzing-parts-extra-d2b6cd12f8b231a97ab975f715358e4212efd0df/all_parts.fzbz/part.DFRobot_Capacitive_Soil_Moisture_Sensor_7146bdbd2b931655f303cfb38c782794_8.fzp",
+      "identity": "DFRobot_Capacitive_Soil_Moisture_Sensor_7146bdbd2b931655f303cfb38c782794_8",
+      "reason": "duplicate component identity"
+    },
+    {
+      "entry": "fritzing-parts-extra-d2b6cd12f8b231a97ab975f715358e4212efd0df/all_parts.fzbz/part.DS18B20_Module_495403871dc1ab946f1f77d5609b84b6_14.fzp",
+      "identity": "DS18B20_Module_495403871dc1ab946f1f77d5609b84b6_14",
+      "reason": "duplicate component identity"
+    },
+    {
+      "entry": "fritzing-parts-extra-d2b6cd12f8b231a97ab975f715358e4212efd0df/all_parts.fzbz/part.NodeMCU_v3_LoLin_d5bd7e67e4f02de544d9700cf8fac7cc_5.fzp",
+      "identity": "NodeMCU_v3_LoLin_d5bd7e67e4f02de544d9700cf8fac7cc_5",
+      "reason": "duplicate component identity"
+    }
+  ],
+  "rejected": []
+}

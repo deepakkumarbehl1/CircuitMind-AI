@@ -6,20 +6,39 @@ const vm = require('node:vm')
 test('legacy source records normalize into one searchable, placeable registry', () => {
   const context = { window: { addEventListener() {} }, document: { getElementById() { return null } } }
   vm.createContext(context)
-  for (const file of ['coreLibrary.js', 'adafruitLibrary.js', 'kicadPackageLibrary.js', 'imported-library.js']) vm.runInContext(fs.readFileSync(file, 'utf8'), context)
+  for (const file of ['coreLibrary.js', 'adafruitLibrary.js', 'kicadPackageLibrary.js', 'imported-library.js', 'reference-modules.js']) vm.runInContext(fs.readFileSync(file, 'utf8'), context)
   vm.runInContext(fs.readFileSync('catalog.js', 'utf8'), context)
   const library = context.window.CircuitMindPhysicalLibrary
-  assert.equal(library.stats.sourceDefinitions, 10126)
-  assert.equal(library.stats.searchIndexedDefinitions, 8733)
-  assert.equal(library.stats.placementEligibleDefinitions, 8733)
-  assert.equal(library.stats.uniqueComponentVariants, 8733)
+  assert.equal(library.stats.sourceDefinitions, 13036)
+  assert.equal(library.stats.searchIndexedDefinitions, 6092)
+  assert.equal(library.stats.placementEligibleDefinitions, 6092)
+  assert.equal(library.stats.footprintTemplateDefinitions, 5552)
+  assert.equal(library.stats.allIndexedDefinitions, 11644)
+  assert.equal(library.stats.uniqueComponentVariants, 6092)
   assert.ok(library.stats.uniquePhysicalArtwork > 0)
-  assert.equal(library.search('XL6009').length, 1)
+  assert.equal(library.search('XL6009').length, 2)
+  assert.equal(library.search('XL6009')[0].profileKind, 'complete-module')
   assert.ok(library.search('sparkfun').length > 0)
   assert.ok(library.search('', {source:'kicad', limit:10}).length > 0)
+  const template=library.search('CP_Elec_10x10.5',{templatesOnly:true})[0]
+  assert.equal(template.profileKind,'footprint-template')
+  assert.ok(template.pads.every(p=>p.kind==='unknown'&&!p.electricalType))
+  assert.ok(!library.search('CP_Elec_10x10.5').some(p=>p.profileKind==='footprint-template'))
+  assert.equal(library.get(template.id).id,template.id)
+  const imu=library.search('SEN0140').find(p=>p.profileKind==='module-package')
+  assert.ok(imu&&imu.manufacturer==='DFRobot'&&imu.assetStatus==='generated-package')
+  assert.deepEqual(Array.from(imu.pads,p=>p.label).sort(),['GND','SCL','SDA','VIN'])
+  assert.ok(imu.pads.every(p=>p.electricalType&&Number.isFinite(p.x)&&Number.isFinite(p.y)))
   assert.equal(library.search('', {limit:2}).length, 2)
-  const part = library.search('XL6009')[0]
-  assert.ok(part.asset.endsWith('.png'))
+  const part = library.search('XL6009').find(p => p.profileKind === 'bare-ic')
+  assert.ok(part.asset.endsWith('.svg'))
+  assert.ok(fs.existsSync('.' + part.asset), 'canvas source artwork must exist')
+  assert.ok(library.search('SSD1306').some(p => p.profileKind === 'complete-module'))
+  assert.ok(library.search('SSD1306').some(p => p.assetStatus === 'source-backed-illustration'))
+  const cap=library.search('100uF_6.6x6.6_25V_20%').find(p=>p.assetStatus==='generated-package')
+  assert.equal(cap?.profileKind,'discrete-component')
+  const packagePart=library.search('0.1uF_0603_25V_20%').find(p=>p.assetStatus==='generated-package')
+  assert.ok(packagePart?.footprint&&packagePart.pads.every(p=>p.number&&p.electricalType),'KiCad pin mapping must remain available')
   assert.equal(part.art, 'physical')
   assert.equal(part.assetStatus, 'source-backed-physical-artwork')
   assert.ok(part.sourceName)
@@ -30,7 +49,12 @@ test('legacy source records normalize into one searchable, placeable registry', 
   assert.ok(part.widthMM>0&&part.heightMM>0)
   assert.ok(part.pads.every(pin=>pin.x>=0&&pin.x<=part.w&&pin.y>=0&&pin.y<=part.h))
   const resistor=library.search('resistor')[0]
+  assert.equal(resistor.name.toLowerCase(),'resistor','exact resistor must outrank photoresistors')
+  assert.ok(library.search('capacitor')[0].asset,'search should prefer available artwork over a quarantined fallback')
   assert.equal(resistor.profileKind,'discrete-component')
+  assert.ok(Math.max(resistor.w,resistor.h)>=96)
+  assert.ok(resistor.displayScale>=1)
+  assert.ok(resistor.pads.every(p=>p.x>=0&&p.y>=0&&p.x<=resistor.w&&p.y<=resistor.h))
   const can=library.search('SparkFun_CAN-Bus_Shield');assert.equal(can.length,2);assert.notEqual(can[0].pads.length,can[1].pads.length);assert.ok(can.every(p=>p.identityConflict))
 })
 
@@ -41,6 +65,20 @@ test('shared artwork hashes are quarantined without losing physical placement', 
  assert.equal(profiles.length,2);assert.equal(profiles[0].assetStatus,'ambiguous-source-artwork');assert.equal(profiles[0].asset,null)
  assert.equal(context.window.CircuitMindPhysicalLibrary.stats.ambiguousArtworkDefinitions,2)
  assert.equal(context.window.CircuitMindPhysicalLibrary.stats.placementEligibleDefinitions,2)
+})
+
+test('truncated legacy IDs resolve to the selected variant after reload', () => {
+ const hash='a'.repeat(64),context={window:{addEventListener(){}},document:{getElementById(){return null}},
+  coreLibrary:[
+   ['short','Board A','a','source','Maker','board-a',hash,40,20,[['1','GND',4,10]]],
+   ['short','Board B','b','source','Maker','board-b',hash,40,20,[['2','VCC',36,10]]]
+  ],adafruitLibrary:[],kicadPackageLibrary:[],importedLibrary:[]}
+ vm.createContext(context);vm.runInContext(fs.readFileSync('catalog.js','utf8'),context)
+ const library=context.window.CircuitMindPhysicalLibrary,a=library.search('Board A')[0],b=library.search('Board B')[0]
+ assert.notEqual(a.id,b.id)
+ assert.equal(library.get(b.id).variant,'board-b')
+ assert.equal(library.get('physical:short','board-b').pads[0].label,'VCC')
+ assert.equal(library.get('physical:short','unknown'),null)
 })
 
 test('generated local archive definitions join the same universal registry',()=>{
@@ -92,4 +130,13 @@ test('bulk registration validates once, deduplicates variants and invalid batche
  assert.throws(()=>library.registerMany([{...base,id:'fixture:batch-c',name:'Batch C',variant:'Batch C v1'},{...base,id:'bad id',name:'Broken',variant:'Broken v1'}]))
  assert.equal(library.stats.searchIndexedDefinitions,before)
  assert.equal(library.search('Batch C').length,0)
+})
+
+test('legacy KiCad drawings are identified as generated packages',()=>{
+ const context={window:{addEventListener(){}},document:{getElementById(){return null}}}
+ vm.createContext(context)
+ for(const file of ['kicadPackageLibrary.js','catalog.js'])vm.runInContext(fs.readFileSync(file,'utf8'),context)
+ const library=context.window.CircuitMindPhysicalLibrary
+ assert.equal(library.search('R_0603_1608Metric',{templatesOnly:true})[0].assetStatus,'generated-package')
+ assert.equal(library.search('SOIC-8_3.9x4.9mm_P1.27mm',{templatesOnly:true})[0].assetStatus,'generated-package')
 })

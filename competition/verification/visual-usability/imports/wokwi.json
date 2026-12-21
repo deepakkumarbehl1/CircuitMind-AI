@@ -1,0 +1,28 @@
+{
+  "revision": "34a216f66ec3b862c57e52d2232a9e39b108a4c7",
+  "archiveSha256": "7d68890762cf9fc67fd69731713ba7b925adc248f1fdeb48c2b968df6048a3f6",
+  "candidates": 51,
+  "added": 0,
+  "rejected": [
+    {
+      "tag": "wokwi-buzzer",
+      "reason": "page.evaluate: Error: Invalid pin coordinates\n    at eval (eval at evaluate (:377:30), <anonymous>:10:195)\n    at async <anonymous>:388:23"
+    },
+    {
+      "tag": "wokwi-ir-remote",
+      "reason": "page.evaluate: Error: Invalid pin coordinates\n    at eval (eval at evaluate (:377:30), <anonymous>:10:195)\n    at async <anonymous>:388:23"
+    },
+    {
+      "tag": "wokwi-membrane-keypad",
+      "reason": "page.evaluate: Error: Invalid pin coordinates\n    at eval (eval at evaluate (:377:30), <anonymous>:10:195)\n    at async <anonymous>:388:23"
+    },
+    {
+      "tag": "wokwi-neopixel-matrix",
+      "reason": "page.evaluate: Error: Invalid pin coordinates\n    at eval (eval at evaluate (:377:30), <anonymous>:10:195)\n    at async <anonymous>:388:23"
+    },
+    {
+      "tag": "wokwi-show-pins",
+      "reason": "page.evaluate: Error: Empty viewport\n    at eval (eval at evaluate (:377:30), <anonymous>:8:41)\n    at async <anonymous>:388:23"
+    }
+  ]
+}

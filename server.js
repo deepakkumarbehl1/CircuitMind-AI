@@ -34,10 +34,11 @@ files.set('/correction-engine.js','correction-engine.js')
 files.set('/enrichment.js','enrichment.js')
 files.set('/enrichment-dashboard.js','enrichment-dashboard.js')
 files.set('/catalog.js','catalog.js')
+files.set('/reference-modules.js','reference-modules.js')
 files.set('/universal.js','universal.js')
 files.set('/universal-canvas.js','universal-canvas.js')
 files.set('/assets/components/esp32-s3-generated.png','assets/components/esp32-s3-generated.png')
-for(const asset of ['ds3231-breakout.svg','drv8833-breakout.svg','resistor-axial.svg','liion-2s-pack.svg','hc-sr04-module.svg'])files.set('/assets/components/'+asset,'assets/components/'+asset)
+for(const asset of ['ds3231-breakout.svg','drv8833-breakout.svg','resistor-axial.svg','liion-2s-pack.svg','hc-sr04-module.svg','xl6009-ane.svg'])files.set('/assets/components/'+asset,'assets/components/'+asset)
 files.set('/editor.js','editor.js')
 for(const asset of ['pdf.min.mjs','pdf.worker.min.mjs','sheets.js','evelta.js'])files.set('/'+asset,asset)
 for(const asset of ['components.js','art.js','kicad.js','symbol-data.js','canvas.js'])files.set('/'+asset,asset)
@@ -73,7 +74,7 @@ function createServer(key=process.env.OPENROUTER_API_KEY,request=fetch,guard=req
  if(req.url.startsWith('/assets/parts/')){
   const name=req.url.slice('/assets/parts/'.length)
   if(!/^[a-f0-9]{64}\.(?:svg|png)$/.test(name))return send(404,{})
-  try{let assetPath=__dirname+'/assets/parts/'+name;if(!fs.existsSync(assetPath)&&name.endsWith('.png'))assetPath=assetPath.slice(0,-4)+'.svg';const type=assetPath.endsWith('.png')?'image/png':'image/svg+xml';res.writeHead(200,{'Content-Type':type,'Cache-Control':'public,max-age=31536000,immutable','X-Content-Type-Options':'nosniff'});return res.end(fs.readFileSync(assetPath))}catch{return send(404,{})}
+  try{let assetPath=__dirname+'/assets/parts/'+name;if(!fs.existsSync(assetPath))assetPath=assetPath.slice(0,-4)+(name.endsWith('.png')?'.svg':'.png');const type=assetPath.endsWith('.png')?'image/png':'image/svg+xml';res.writeHead(200,{'Content-Type':type,'Cache-Control':'public,max-age=31536000,immutable','X-Content-Type-Options':'nosniff'});return res.end(fs.readFileSync(assetPath))}catch{return send(404,{})}
  }
 if(!['/session','/login','/register','/logout','/compile','/compile-project','/quota','/explain','/discover','/datasheet','/document','/enrich','/enrich-rows'].includes(req.url))return send(404,{})
  if(req.method!=='POST'||req.headers.origin!=='http://'+host||req.headers['content-type']!=='application/json')return send(403,{})

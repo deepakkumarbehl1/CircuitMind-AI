@@ -124,7 +124,7 @@ const Parts=(()=>{
   return c
  }
  function model(item,controller=false){
-  let p=(item.definition&&item.definition.asset)?item.definition:(get(item.profile)||item.definition)
+  let p=(item.definition&&item.definition.asset)?item.definition:((typeof window!=='undefined'?window.CircuitMindPhysicalLibrary?.get(item.profile,item.variant):null)||get(item.profile)||item.definition)
   if(!p&&controller&&item.board){
    const text=String(item.board).toLowerCase()
    const family=text.match(/esp32[- ]?(s3|c3|c6|p4)/)?.[1]

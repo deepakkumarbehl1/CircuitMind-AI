@@ -1,0 +1,12 @@
+{
+  "transport": "real loopback HTTP",
+  "checks": {
+    "excludedByDefault": true,
+    "explicitOptIn": true,
+    "templateLabel": true,
+    "placed": 2,
+    "mouseWiring": true,
+    "reloaded": true
+  },
+  "errors": []
+}

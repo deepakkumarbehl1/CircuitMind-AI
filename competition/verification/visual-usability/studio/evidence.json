@@ -1,0 +1,70 @@
+{
+  "transport": "real loopback HTTP",
+  "screenshots": [
+    "01-empty-studio.png",
+    "02-xl6009-search.png",
+    "03-xl6009-placed.png",
+    "04-seven-components.png",
+    "05-selected-controller.png",
+    "06-firmware-studio.png",
+    "07-circuitguard-findings.png"
+  ],
+  "placements": [
+    {
+      "query": "Resistor",
+      "id": "physical:5BandResistorModuleI",
+      "name": "Resistor",
+      "artwork": "source-backed-physical-artwork",
+      "terminals": 2
+    },
+    {
+      "query": "Capacitor",
+      "id": "physical:SparkFun-Passives-CA:vfa7290e4ef1f1fe0",
+      "name": "Capacitor",
+      "artwork": "source-backed-physical-artwork",
+      "terminals": 2
+    },
+    {
+      "query": "HC-SR04",
+      "id": "physical:bfd6977eab37d007b523",
+      "name": "HC-SR04 · Wokwi illustration",
+      "artwork": "source-backed-illustration",
+      "terminals": 4
+    },
+    {
+      "query": "Battery",
+      "id": "physical:1000AFDF10011leg",
+      "name": "Battery",
+      "artwork": "source-backed-physical-artwork",
+      "terminals": 2
+    },
+    {
+      "query": "DRV8833",
+      "id": "physical:adafruit_b1b54e5f689",
+      "name": "Adafruit DRV8833 DC/Stepper Motor Driver",
+      "artwork": "source-backed-physical-artwork",
+      "terminals": 16
+    },
+    {
+      "query": "ESP32-S3",
+      "id": "physical:adafruit_b2adbcfe96d",
+      "name": "Adafruit ESP32-S3 Reverse TFT Feather",
+      "artwork": "source-backed-physical-artwork",
+      "terminals": 34
+    }
+  ],
+  "checks": {
+    "fit": true,
+    "fitLabelsInView": true,
+    "zoom": true,
+    "wiring": true,
+    "deletion": true,
+    "undo": true,
+    "redo": true
+  },
+  "errors": [],
+  "artworkFrame": {
+    "width": 0.7173382331585062,
+    "height": 0.736313281102483
+  }
+}

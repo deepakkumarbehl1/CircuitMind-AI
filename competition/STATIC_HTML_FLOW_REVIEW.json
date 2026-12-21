@@ -1,0 +1,237 @@
+{
+  "source": "STATIC_FINDINGS_TRIAGE.json",
+  "reviewScope": "File-level source review; original scan coordinates retained",
+  "results": [
+    {
+      "file": "architect.js",
+      "originalLine": 40,
+      "classification": "scoped-source-review",
+      "observation": "Toolbar uses fixed TYPES constants. Graph rendering escapes node and edge text with escapeHtml and coerces node transforms to numbers.",
+      "limitation": "Imported graph coordinates and camera values are not independently fuzz-tested here."
+    },
+    {
+      "file": "architect.js",
+      "originalLine": 42,
+      "classification": "scoped-source-review",
+      "observation": "Toolbar uses fixed TYPES constants. Graph rendering escapes node and edge text with escapeHtml and coerces node transforms to numbers.",
+      "limitation": "Imported graph coordinates and camera values are not independently fuzz-tested here."
+    },
+    {
+      "file": "canvas.js",
+      "originalLine": 105,
+      "classification": "scoped-source-review",
+      "observation": "Card and SVG markup uses HardwareArt plus physical registry geometry. Labels are escaped by the artwork helper. Embedded portable definitions are checked for finite geometry and unique pin IDs.",
+      "limitation": "This review does not prove safety of every custom registry source or every SVG path."
+    },
+    {
+      "file": "canvas.js",
+      "originalLine": 328,
+      "classification": "scoped-source-review",
+      "observation": "Card and SVG markup uses HardwareArt plus physical registry geometry. Labels are escaped by the artwork helper. Embedded portable definitions are checked for finite geometry and unique pin IDs.",
+      "limitation": "This review does not prove safety of every custom registry source or every SVG path."
+    },
+    {
+      "file": "editor.js",
+      "originalLine": 22,
+      "classification": "scoped-source-review",
+      "observation": "Syntax highlighting escapes code before adding fixed span markup.",
+      "limitation": "This is a source review of the highlight path; no exhaustive fuzzing was run."
+    },
+    {
+      "file": "enrichment.js",
+      "originalLine": 28,
+      "classification": "scoped-source-review",
+      "observation": "Inspector placeholder and upload form use fixed HTML strings. Evidence is rendered through DOM text nodes elsewhere in this module.",
+      "limitation": "No exhaustive browser injection test was run for every evidence field."
+    },
+    {
+      "file": "enrichment.js",
+      "originalLine": 49,
+      "classification": "scoped-source-review",
+      "observation": "Inspector placeholder and upload form use fixed HTML strings. Evidence is rendered through DOM text nodes elsewhere in this module.",
+      "limitation": "No exhaustive browser injection test was run for every evidence field."
+    },
+    {
+      "file": "studio.js",
+      "originalLine": 30,
+      "classification": "scoped-source-review",
+      "observation": "Reviewed templates include fixed workspace controls, theme constants, numeric summaries, escaped lesson and architecture text, and static component cards populated with textContent.",
+      "limitation": "Original scan line numbers have drifted. File-level review cannot uniquely map every original signal to a current sink. Stored appearance values and all dynamic paths have not been exhaustively fuzzed."
+    },
+    {
+      "file": "studio.js",
+      "originalLine": 31,
+      "classification": "scoped-source-review",
+      "observation": "Reviewed templates include fixed workspace controls, theme constants, numeric summaries, escaped lesson and architecture text, and static component cards populated with textContent.",
+      "limitation": "Original scan line numbers have drifted. File-level review cannot uniquely map every original signal to a current sink. Stored appearance values and all dynamic paths have not been exhaustively fuzzed."
+    },
+    {
+      "file": "studio.js",
+      "originalLine": 43,
+      "classification": "scoped-source-review",
+      "observation": "Reviewed templates include fixed workspace controls, theme constants, numeric summaries, escaped lesson and architecture text, and static component cards populated with textContent.",
+      "limitation": "Original scan line numbers have drifted. File-level review cannot uniquely map every original signal to a current sink. Stored appearance values and all dynamic paths have not been exhaustively fuzzed."
+    },
+    {
+      "file": "studio.js",
+      "originalLine": 48,
+      "classification": "scoped-source-review",
+      "observation": "Reviewed templates include fixed workspace controls, theme constants, numeric summaries, escaped lesson and architecture text, and static component cards populated with textContent.",
+      "limitation": "Original scan line numbers have drifted. File-level review cannot uniquely map every original signal to a current sink. Stored appearance values and all dynamic paths have not been exhaustively fuzzed."
+    },
+    {
+      "file": "studio.js",
+      "originalLine": 59,
+      "classification": "scoped-source-review",
+      "observation": "Reviewed templates include fixed workspace controls, theme constants, numeric summaries, escaped lesson and architecture text, and static component cards populated with textContent.",
+      "limitation": "Original scan line numbers have drifted. File-level review cannot uniquely map every original signal to a current sink. Stored appearance values and all dynamic paths have not been exhaustively fuzzed."
+    },
+    {
+      "file": "studio.js",
+      "originalLine": 66,
+      "classification": "scoped-source-review",
+      "observation": "Reviewed templates include fixed workspace controls, theme constants, numeric summaries, escaped lesson and architecture text, and static component cards populated with textContent.",
+      "limitation": "Original scan line numbers have drifted. File-level review cannot uniquely map every original signal to a current sink. Stored appearance values and all dynamic paths have not been exhaustively fuzzed."
+    },
+    {
+      "file": "studio.js",
+      "originalLine": 71,
+      "classification": "scoped-source-review",
+      "observation": "Reviewed templates include fixed workspace controls, theme constants, numeric summaries, escaped lesson and architecture text, and static component cards populated with textContent.",
+      "limitation": "Original scan line numbers have drifted. File-level review cannot uniquely map every original signal to a current sink. Stored appearance values and all dynamic paths have not been exhaustively fuzzed."
+    },
+    {
+      "file": "studio.js",
+      "originalLine": 76,
+      "classification": "scoped-source-review",
+      "observation": "Reviewed templates include fixed workspace controls, theme constants, numeric summaries, escaped lesson and architecture text, and static component cards populated with textContent.",
+      "limitation": "Original scan line numbers have drifted. File-level review cannot uniquely map every original signal to a current sink. Stored appearance values and all dynamic paths have not been exhaustively fuzzed."
+    },
+    {
+      "file": "studio.js",
+      "originalLine": 83,
+      "classification": "scoped-source-review",
+      "observation": "Reviewed templates include fixed workspace controls, theme constants, numeric summaries, escaped lesson and architecture text, and static component cards populated with textContent.",
+      "limitation": "Original scan line numbers have drifted. File-level review cannot uniquely map every original signal to a current sink. Stored appearance values and all dynamic paths have not been exhaustively fuzzed."
+    },
+    {
+      "file": "studio.js",
+      "originalLine": 94,
+      "classification": "scoped-source-review",
+      "observation": "Reviewed templates include fixed workspace controls, theme constants, numeric summaries, escaped lesson and architecture text, and static component cards populated with textContent.",
+      "limitation": "Original scan line numbers have drifted. File-level review cannot uniquely map every original signal to a current sink. Stored appearance values and all dynamic paths have not been exhaustively fuzzed."
+    },
+    {
+      "file": "studio.js",
+      "originalLine": 109,
+      "classification": "scoped-source-review",
+      "observation": "Reviewed templates include fixed workspace controls, theme constants, numeric summaries, escaped lesson and architecture text, and static component cards populated with textContent.",
+      "limitation": "Original scan line numbers have drifted. File-level review cannot uniquely map every original signal to a current sink. Stored appearance values and all dynamic paths have not been exhaustively fuzzed."
+    },
+    {
+      "file": "studio.js",
+      "originalLine": 123,
+      "classification": "scoped-source-review",
+      "observation": "Reviewed templates include fixed workspace controls, theme constants, numeric summaries, escaped lesson and architecture text, and static component cards populated with textContent.",
+      "limitation": "Original scan line numbers have drifted. File-level review cannot uniquely map every original signal to a current sink. Stored appearance values and all dynamic paths have not been exhaustively fuzzed."
+    },
+    {
+      "file": "studio.js",
+      "originalLine": 146,
+      "classification": "scoped-source-review",
+      "observation": "Reviewed templates include fixed workspace controls, theme constants, numeric summaries, escaped lesson and architecture text, and static component cards populated with textContent.",
+      "limitation": "Original scan line numbers have drifted. File-level review cannot uniquely map every original signal to a current sink. Stored appearance values and all dynamic paths have not been exhaustively fuzzed."
+    },
+    {
+      "file": "studio.js",
+      "originalLine": 162,
+      "classification": "scoped-source-review",
+      "observation": "Reviewed templates include fixed workspace controls, theme constants, numeric summaries, escaped lesson and architecture text, and static component cards populated with textContent.",
+      "limitation": "Original scan line numbers have drifted. File-level review cannot uniquely map every original signal to a current sink. Stored appearance values and all dynamic paths have not been exhaustively fuzzed."
+    },
+    {
+      "file": "studio.js",
+      "originalLine": 175,
+      "classification": "scoped-source-review",
+      "observation": "Reviewed templates include fixed workspace controls, theme constants, numeric summaries, escaped lesson and architecture text, and static component cards populated with textContent.",
+      "limitation": "Original scan line numbers have drifted. File-level review cannot uniquely map every original signal to a current sink. Stored appearance values and all dynamic paths have not been exhaustively fuzzed."
+    },
+    {
+      "file": "studio.js",
+      "originalLine": 213,
+      "classification": "scoped-source-review",
+      "observation": "Reviewed templates include fixed workspace controls, theme constants, numeric summaries, escaped lesson and architecture text, and static component cards populated with textContent.",
+      "limitation": "Original scan line numbers have drifted. File-level review cannot uniquely map every original signal to a current sink. Stored appearance values and all dynamic paths have not been exhaustively fuzzed."
+    },
+    {
+      "file": "studio.js",
+      "originalLine": 251,
+      "classification": "scoped-source-review",
+      "observation": "Reviewed templates include fixed workspace controls, theme constants, numeric summaries, escaped lesson and architecture text, and static component cards populated with textContent.",
+      "limitation": "Original scan line numbers have drifted. File-level review cannot uniquely map every original signal to a current sink. Stored appearance values and all dynamic paths have not been exhaustively fuzzed."
+    },
+    {
+      "file": "studio.js",
+      "originalLine": 964,
+      "classification": "scoped-source-review",
+      "observation": "Reviewed templates include fixed workspace controls, theme constants, numeric summaries, escaped lesson and architecture text, and static component cards populated with textContent.",
+      "limitation": "Original scan line numbers have drifted. File-level review cannot uniquely map every original signal to a current sink. Stored appearance values and all dynamic paths have not been exhaustively fuzzed."
+    },
+    {
+      "file": "studio.js",
+      "originalLine": 1065,
+      "classification": "scoped-source-review",
+      "observation": "Reviewed templates include fixed workspace controls, theme constants, numeric summaries, escaped lesson and architecture text, and static component cards populated with textContent.",
+      "limitation": "Original scan line numbers have drifted. File-level review cannot uniquely map every original signal to a current sink. Stored appearance values and all dynamic paths have not been exhaustively fuzzed."
+    },
+    {
+      "file": "studio.js",
+      "originalLine": 1160,
+      "classification": "scoped-source-review",
+      "observation": "Reviewed templates include fixed workspace controls, theme constants, numeric summaries, escaped lesson and architecture text, and static component cards populated with textContent.",
+      "limitation": "Original scan line numbers have drifted. File-level review cannot uniquely map every original signal to a current sink. Stored appearance values and all dynamic paths have not been exhaustively fuzzed."
+    },
+    {
+      "file": "studio.js",
+      "originalLine": 1185,
+      "classification": "scoped-source-review",
+      "observation": "Reviewed templates include fixed workspace controls, theme constants, numeric summaries, escaped lesson and architecture text, and static component cards populated with textContent.",
+      "limitation": "Original scan line numbers have drifted. File-level review cannot uniquely map every original signal to a current sink. Stored appearance values and all dynamic paths have not been exhaustively fuzzed."
+    },
+    {
+      "file": "studio.js",
+      "originalLine": 1186,
+      "classification": "scoped-source-review",
+      "observation": "Reviewed templates include fixed workspace controls, theme constants, numeric summaries, escaped lesson and architecture text, and static component cards populated with textContent.",
+      "limitation": "Original scan line numbers have drifted. File-level review cannot uniquely map every original signal to a current sink. Stored appearance values and all dynamic paths have not been exhaustively fuzzed."
+    },
+    {
+      "file": "studio.js",
+      "originalLine": 1279,
+      "classification": "scoped-source-review",
+      "observation": "Reviewed templates include fixed workspace controls, theme constants, numeric summaries, escaped lesson and architecture text, and static component cards populated with textContent.",
+      "limitation": "Original scan line numbers have drifted. File-level review cannot uniquely map every original signal to a current sink. Stored appearance values and all dynamic paths have not been exhaustively fuzzed."
+    },
+    {
+      "file": "studio.js",
+      "originalLine": 1574,
+      "classification": "scoped-source-review",
+      "observation": "Reviewed templates include fixed workspace controls, theme constants, numeric summaries, escaped lesson and architecture text, and static component cards populated with textContent.",
+      "limitation": "Original scan line numbers have drifted. File-level review cannot uniquely map every original signal to a current sink. Stored appearance values and all dynamic paths have not been exhaustively fuzzed."
+    },
+    {
+      "file": "universal-canvas.js",
+      "originalLine": 8,
+      "classification": "scoped-source-review",
+      "observation": "Toolbar is static. Search results escape identity and manufacturer strings before insertion.",
+      "limitation": "The review covers these templates, not arbitrary upstream registry providers."
+    },
+    {
+      "file": "universal-canvas.js",
+      "originalLine": 44,
+      "classification": "scoped-source-review",
+      "observation": "Toolbar is static. Search results escape identity and manufacturer strings before insertion.",
+      "limitation": "The review covers these templates, not arbitrary upstream registry providers."
+    }
+  ]
+}

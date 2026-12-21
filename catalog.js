@@ -23,8 +23,10 @@
   const n=Number(match[1]),unit=String(value).toLowerCase()
   return Number.isFinite(n)&&n>0?(unit.includes('in')?n*25.4:n):null
  }
- const classify=(text,category)=>{
+ const classify=(text,category,name)=>{
   const value=String(text||'').toLowerCase()
+  if(/^[a-z]{1,5}\d{3,}$/i.test(String(name||''))&&!/esp32|rp2040/i.test(name))return 'bare-ic'
+  if(/\b(?:oled|lcd|led matrix)\b/i.test(value)&&/i2c|spi|serial interface|featherwing|display|matrix/i.test(value))return 'complete-module'
   if(/schematic|symbol|logic symbol/.test(value))return 'schematic-symbol'
   if(/supplier|catalog|product listing|reference only/.test(value))return 'supplier-reference'
   if(/devkit|development board|breakout|module|shield|feather|converter|sensor|motor driver|display|battery|breadboard|adapter|kit/.test(value))return category==='board'?'controller':'complete-module'
@@ -33,7 +35,7 @@
   return 'discrete-component'
  }
  function profile(row){
-  const [key,name,,file,author,moduleId,hash,sourceW,sourceH,pads=[],internal=[],legacyWidthMM,legacyHeightMM,rawProps=[],revision,recordLicense]=row
+  const [key,name,,file,author,moduleId,hash,sourceW,sourceH,pads=[],internal=[],legacyWidthMM,legacyHeightMM,rawProps=[],revision,recordLicense,metadata={}]=row
   const props=Array.isArray(rawProps)?rawProps:[]
   // Archive imports store documented dimensions as the first two properties,
   // while the older core compiler stores them in tuple slots 11/12. Accept
@@ -42,19 +44,28 @@
   const widthMM=metric(legacyWidthMM)||propertyDimensions[0]||null
   const heightMM=metric(legacyHeightMM)||propertyDimensions[1]||null
   const evidenceProps=widthMM&&heightMM&&propertyDimensions[0]&&propertyDimensions[1]&&props.every(v=>metric(v)!==null)?[]:props
-  const source=sourceFor(author,file,file,recordLicense), variant=moduleId||name||key
+  const source=sourceFor(author,file,file,recordLicense)
+  const template=metadata?.profileKind==='footprint-template'||(String(moduleId).endsWith('.kicad_mod')&&/kicad/i.test(String(author)))
+  const variant=template&&metadata?.footprint?String(metadata.footprint).replace(/^.*\/([^/]+)\.pretty\/([^/]+)\.kicad_mod$/,'$1:$2'):moduleId||name||key
+  const referenceProfiles=window.CircuitMindElectricalProfiles||{}
+  const electricalProfileKey=[key,variant].find(id=>Object.hasOwn(referenceProfiles,id))||null
   const safePads=(Array.isArray(pads)?pads:[]).map((pad,i)=>{
    const [id,label,x,y,kind,detail]=Array.isArray(pad)?pad:[]
    const labelText=String(label||id||i+1)
-   return {id:String(id||'pad'+i),label:labelText,number:String(id||i+1),x:Number(x),y:Number(y),kind:kind||(/gnd|0v|vss|agnd/i.test(labelText)?'ground':/vcc|vin|\+v|5v|3v3|vdd/i.test(labelText)?'power':'gpio'),locked:/n\/c|reserved/i.test(labelText),detail:detail||'Physical terminal mapped from source definition'}
+   const electrical=metadata?.pinFunctions?.[id]||{}
+   const mappedKind=metadata?.kind==='generated-package'&&electrical.electrical?(
+    electrical.electrical==='no_connect'?'nc':/^(?:GND|VSS|AGND|DGND|VEE)$/i.test(labelText)?'ground':
+    /^power_(?:in|out)$/.test(electrical.electrical)?'power':electrical.electrical==='passive'?'passive':
+    electrical.electrical==='input'?'input':electrical.electrical==='output'?'output':'signal'):null
+   return {id:String(id||'pad'+i),label:labelText,number:String(electrical.number??(template?labelText:id)??i+1),electricalType:electrical.electrical||null,x:Number(x),y:Number(y),kind:template?'unknown':kind||mappedKind||(/gnd|0v|vss|agnd/i.test(labelText)?'ground':/vcc|vin|\+v|5v|3v3|vdd/i.test(labelText)?'power':'gpio'),locked:electrical.electrical==='no_connect'||/n\/c|reserved/i.test(labelText),detail:detail||'Physical terminal mapped from source definition'}
   })
   // Opaque Fritzing module IDs are identity keys, not product categories;
   // classify from human-readable metadata so a 5BandResistorModuleID is not
   // mislabeled as a complete module.
   const text=[name,author,...evidenceProps].join(' ')
   const categoryText=[name,author,...evidenceProps].join(' ')
-  const category=String(evidenceProps.find?.(v=>/resistor|capac|diode|sensor|motor|battery|connector|display|led|module|board|ic|driver|regulator|converter/i.test(String(v)))||categoryText.match(/regulator|converter|sensor|motor|battery|connector|display|resistor|capacitor|diode|transistor|mosfet|led|board|module|driver|ic/i)?.[0]||'electronic component')
-  const profileKind=classify(text,category)
+  const category=metadata?.category||String(evidenceProps.find?.(v=>/resistor|capac|diode|sensor|motor|battery|connector|display|led|module|board|ic|driver|regulator|converter/i.test(String(v)))||categoryText.match(/regulator|converter|sensor|motor|battery|connector|display|resistor|capacitor|diode|transistor|mosfet|led|board|module|driver|ic/i)?.[0]||'electronic component')
+  const profileKind=template?'footprint-template':metadata?.profileKind|| (metadata?.kind==='generated-package'&&metadata?.reference==='U'?'bare-ic':metadata?.kind==='generated-package'&&/^[RCLDQ]$/.test(metadata?.reference||'')?'discrete-component':classify(text,category))
   const rawWidth=Number(sourceW)||180,rawHeight=Number(sourceH)||120
   // Metric-backed artwork gets one consistent physical scale. If the source
   // omitted dimensions, preserve its own coordinate system explicitly.
@@ -67,8 +78,12 @@
    w=+(widthMM*scale).toFixed(3);h=+(heightMM*scale).toFixed(3)
    geometryScaleX=w/rawWidth;geometryScaleY=h/rawHeight;dimensionSource='documented-mm'
   }
+  // Keep small passives selectable and legible beside large boards. Only
+  // display geometry is enlarged; documented dimensions remain in millimetres.
+  const displayScale=Math.max(1,96/Math.max(w,h))
+  if(displayScale>1){w=+(w*displayScale).toFixed(3);h=+(h*displayScale).toFixed(3);geometryScaleX*=displayScale;geometryScaleY*=displayScale}
   const scaledPads=safePads.map(pad=>({...pad,x:+(pad.x*geometryScaleX).toFixed(3),y:+(pad.y*geometryScaleY).toFixed(3)}))
-  return {schema:1,id:'physical:'+key,type:'module',name:name||variant,manufacturer:author||null,variant,revision:revision||null,category,profileKind,aliases:[file,moduleId,name].filter(Boolean),asset:hash?'/assets/parts/'+hash+'.png':null,thumbnail:hash?'/assets/parts/'+hash+'.png':null,art:'physical',w,h,sourceW:rawWidth,sourceH:rawHeight,pads:scaledPads,internal,widthMM,heightMM,dimensionSource,props:evidenceProps,source:source.url,sourceName:source.name,license:source.license,assetStatus:hash?'source-backed-physical-artwork':'missing-artwork'}
+  return {schema:1,id:'physical:'+key,electricalProfileKey,documentedElectricalProfile:electricalProfileKey?referenceProfiles[electricalProfileKey]:null,type:'module',name:name||variant,manufacturer:metadata?.manufacturer||(['generated-package','illustrative-visual'].includes(metadata?.kind)?null:author||null),variant,legacyVariant:template?moduleId:null,revision:revision||null,category,profileKind,aliases:[file,moduleId,name].filter(Boolean),asset:hash?'/assets/parts/'+hash+'.svg':null,thumbnail:hash?'/assets/parts/'+hash+'.svg':null,art:'physical',w,h,sourceW:rawWidth,sourceH:rawHeight,pads:scaledPads,internal,widthMM,heightMM,dimensionSource,displayScale,props:evidenceProps,source:source.url,sourceName:source.name,license:source.license,footprint:metadata?.footprint||null,datasheet:metadata?.datasheet||null,assetStatus:(metadata?.kind==='generated-package'||(String(moduleId).endsWith('.kicad_mod')&&/kicad/i.test(String(author))))?'generated-package':metadata?.kind==='illustrative-visual'?'source-backed-illustration':hash?'source-backed-physical-artwork':'missing-artwork'}
  }
  const profiles=rows.map(profile)
  // A physical asset hash is only safe when every source definition using it
@@ -76,11 +91,11 @@
  // for unrelated records; displaying it would mislead users. Quarantine those
  // collisions universally and let HardwareArt render its labelled fallback.
  const artworkNames=new Map()
- for(const p of profiles){if(!p.asset)continue;const hash=p.asset.split('/').pop().replace(/\.png$/,'');if(!artworkNames.has(hash))artworkNames.set(hash,new Set());artworkNames.get(hash).add(normalize(p.name))}
+ for(const p of profiles){if(!p.asset||p.assetStatus==='generated-package')continue;const hash=p.asset.split('/').pop().replace(/\.(?:png|svg)$/,'');if(!artworkNames.has(hash))artworkNames.set(hash,new Set());artworkNames.get(hash).add(normalize(p.name))}
  const ambiguousArtwork=new Set([...artworkNames].filter(([,names])=>names.size>1).map(([hash])=>hash))
  for(let i=0;i<profiles.length;i++){
-  const p=profiles[i],hash=p.asset?.split('/').pop().replace(/\.png$/,'')
-  if(hash&&ambiguousArtwork.has(hash))profiles[i]={...p,asset:null,thumbnail:null,assetStatus:'ambiguous-source-artwork',artworkIssue:'The source hash is shared by unrelated component identities; artwork is quarantined.'}
+  const p=profiles[i],hash=p.asset?.split('/').pop().replace(/\.(?:png|svg)$/,'')
+  if(hash&&p.assetStatus!=='generated-package'&&ambiguousArtwork.has(hash))profiles[i]={...p,asset:null,thumbnail:null,assetStatus:'ambiguous-source-artwork',artworkIssue:'The source hash is shared by unrelated component identities; artwork is quarantined.'}
  }
  // Keep every source row for provenance and audit, but expose one deterministic
  // variant in Studio search so repeated community copies do not clutter results.
@@ -89,6 +104,24 @@
  const countConflicts=new Map(),conflictSeen=new Map()
  for(const p of profiles){const k=p.variant+'|'+normalize(p.name),set=countConflicts.get(k)||new Set();set.add(p.pads.length);countConflicts.set(k,set)}
  for(let i=0;i<profiles.length;i++){const p=profiles[i],k=p.variant+'|'+normalize(p.name),set=countConflicts.get(k);if(set?.size>1){const ordinal=(conflictSeen.get(k)||0)+1;conflictSeen.set(k,ordinal);profiles[i]={...p,variant:p.variant+' · '+p.sourceName+' · '+p.pads.length+' terminals',aliases:[...p.aliases,p.variant],identityConflict:'same identity has conflicting terminal counts',conflictOrdinal:ordinal}}}
+ profiles.push(...(window.CircuitMindReferenceModules||[]))
+ // Older importers truncated source keys. Different variants can share that
+ // prefix, so give colliding variants stable IDs while retaining legacy lookup.
+ const idGroups=new Map()
+ for(const p of profiles){if(!idGroups.has(p.id))idGroups.set(p.id,new Set());idGroups.get(p.id).add(p.variant)}
+ const variantHash=value=>{
+  let a=2166136261,b=2246822507
+  for(const ch of String(value)){a=Math.imul(a^ch.charCodeAt(0),16777619);b=Math.imul(b^ch.charCodeAt(0),3266489909)}
+  return (a>>>0).toString(16).padStart(8,'0')+(b>>>0).toString(16).padStart(8,'0')
+ }
+ for(const p of profiles)if(idGroups.get(p.id)?.size>1){p.legacyId=p.id;p.id+=':v'+variantHash(p.variant)}
+ const getProfile=(id,variant)=>{
+  const exact=searchProfiles.find(p=>p.id===id)||profiles.find(p=>p.id===id)
+  if(exact)return exact
+  if(!variant)return null
+  const base=String(id).replace(/:v[0-9a-f]{16}$/,''),matches=profiles.filter(p=>((p.legacyId||p.id)===base)&&[p.variant,p.legacyVariant].includes(variant))
+  return matches.length===1?matches[0]:null
+ }
  let searchProfiles=[...new Map(profiles.map(p=>[p.variant,p])).values()]
  const validTerminals=p=>Array.isArray(p.pads)&&p.pads.length>0&&p.pads.every(a=>a.id&&Number.isFinite(a.x)&&Number.isFinite(a.y))
  const validGraphics=p=>Boolean(p.asset&&(/^[a-f0-9]{64}\.(?:png|svg)$/.test(p.asset.split('/').pop())||/^\/assets\/components\/[a-z0-9_.-]+\.(?:svg|png)$/i.test(p.asset)))
@@ -98,17 +131,23 @@
  const resultCache=new Map()
  const indexedText=p=>normalize([p.name,p.variant,p.manufacturer,p.category,p.profileKind,p.sourceName,...p.aliases,p.props].join(' '))
  const rebuildSearchIndex=()=>{
-  indexedProfiles=searchProfiles.map(profile=>({profile,text:indexedText(profile),source:normalize([profile.sourceName,profile.manufacturer].join(' ')),name:normalize(profile.name),variant:normalize(profile.variant),aliases:profile.aliases.map(normalize)})).sort((a,b)=>a.profile.name.localeCompare(b.profile.name))
+  indexedProfiles=searchProfiles.map(profile=>({profile,text:indexedText(profile),source:normalize([profile.sourceName,profile.manufacturer,profile.source].join(' ')),name:normalize(profile.name),variant:normalize(profile.variant),aliases:profile.aliases.map(normalize)})).sort((a,b)=>a.profile.name.localeCompare(b.profile.name))
   resultCache.clear()
  }
  rebuildSearchIndex()
+ const startsAtWord=(value,q)=>{
+  const words=String(value||'').toLowerCase().split(/[^a-z0-9]+/).filter(Boolean)
+  return words.some((_,i)=>words.slice(i).join('').startsWith(q))
+ }
  const matching=(query,options={})=>{
-  const q=normalize(query),source=normalize(options.source||''),key=q+'\u0000'+source
+  const q=normalize(query),source=normalize(options.source||''),key=q+'\u0000'+source+'\u0000'+Boolean(options.includeTemplates)+'\u0000'+Boolean(options.templatesOnly)
   const cached=resultCache.get(key)
   if(cached)return cached
-  const result=indexedProfiles.filter(item=>(!q||item.text.includes(q))&&(!source||item.source.includes(source))).map(item=>{
+  const result=indexedProfiles.filter(item=>(options.includeTemplates||options.templatesOnly||item.profile.profileKind!=='footprint-template')&&(!options.templatesOnly||item.profile.profileKind==='footprint-template')&&(!q||item.text.includes(q))&&(!source||item.source.includes(source))).map(item=>{
    let score=0
-   if(q){if(item.name===q||item.variant===q)score+=1000;else if(item.name.startsWith(q)||item.variant.startsWith(q))score+=700;else if(item.aliases.some(alias=>alias===q))score+=600;else if(item.aliases.some(alias=>alias.startsWith(q)))score+=350;else if(item.name.includes(q)||item.variant.includes(q))score+=220;if(item.profile.profileKind==='complete-module')score+=35;if(item.profile.profileKind==='bare-ic')score+=20}
+   if(q){if(item.name===q||item.variant===q)score+=item.profile.profileKind==='bare-ic'?1000:5000;else if(item.name.startsWith(q)||item.variant.startsWith(q))score+=700;else if(item.aliases.some(alias=>alias===q))score+=600;else if(item.aliases.some(alias=>alias.startsWith(q)))score+=350;else if(item.name.includes(q)||item.variant.includes(q))score+=220;if(q&&item.profile.profileKind==='complete-module'&&(startsAtWord(item.profile.name,q)||startsAtWord(item.profile.variant,q)||item.profile.aliases.some(alias=>startsAtWord(alias,q))))score+=/\d/.test(q)?5000:1100;if(item.profile.profileKind==='bare-ic')score+=20
+    if(item.profile.assetStatus==='source-backed-physical-artwork'||item.profile.assetStatus==='source-backed-illustration')score+=200
+    if(item.profile.assetStatus==='ambiguous-source-artwork')score-=500}
    return {profile:item.profile,score}
   }).sort((a,b)=>b.score-a.score||a.profile.name.localeCompare(b.profile.name)).map(item=>item.profile)
   resultCache.set(key,result)
@@ -118,7 +157,7 @@
  const page=(query,options={})=>{const offset=Math.max(0,Number(options.offset)||0),limit=Math.max(0,Math.min(500,Number(options.limit)||120)),matches=matching(query,options);return {items:matches.slice(offset,offset+limit),total:matches.length}}
  const search=(query,options={})=>page(query,options).items
  const counts={}
- const refreshCounts=()=>Object.assign(counts,{sourceDefinitions:rows.length,importedDefinitions:profiles.length,rejectedDefinitions:profiles.filter(p=>!validTerminals(p)).length,searchIndexedDefinitions:searchProfiles.length,searchablePhysicalDefinitions:searchProfiles.filter(validTerminals).length,validPhysicalGraphics:searchProfiles.filter(validGraphics).length,validTerminalMappings:searchProfiles.filter(validTerminals).length,placementEligibleDefinitions:searchProfiles.filter(validTerminals).length,electricallyDocumentedDefinitions:0,uniqueComponentVariants:searchProfiles.length,uniquePhysicalArtwork:new Set(profiles.map(p=>p.asset).filter(Boolean)).size,ambiguousArtworkDefinitions:searchProfiles.filter(p=>p.assetStatus==='ambiguous-source-artwork').length})
+ const refreshCounts=()=>Object.assign(counts,{sourceDefinitions:rows.length,importedDefinitions:profiles.length,rejectedDefinitions:profiles.filter(p=>!validTerminals(p)).length,searchIndexedDefinitions:searchProfiles.filter(p=>p.profileKind!=='footprint-template').length,allIndexedDefinitions:searchProfiles.length,footprintTemplateDefinitions:searchProfiles.filter(p=>p.profileKind==='footprint-template').length,searchablePhysicalDefinitions:searchProfiles.filter(p=>p.profileKind!=='footprint-template'&&validTerminals(p)).length,validPhysicalGraphics:searchProfiles.filter(p=>p.profileKind!=='footprint-template'&&validGraphics(p)).length,allValidPhysicalGraphics:searchProfiles.filter(validGraphics).length,validTerminalMappings:searchProfiles.filter(p=>p.profileKind!=='footprint-template'&&validTerminals(p)).length,allValidTerminalMappings:searchProfiles.filter(validTerminals).length,placementEligibleDefinitions:searchProfiles.filter(p=>p.profileKind!=='footprint-template'&&validTerminals(p)).length,allPlacementEligibleDefinitions:searchProfiles.filter(validTerminals).length,electricallyDocumentedDefinitions:searchProfiles.filter(p=>p.documentedElectricalProfile?.source).length,distinctDocumentedElectricalProfiles:new Set(searchProfiles.map(p=>p.electricalProfileKey).filter(Boolean)).size,sourceIllustrationDefinitions:searchProfiles.filter(p=>p.assetStatus==='source-backed-illustration').length,generatedPackageDefinitions:searchProfiles.filter(p=>p.profileKind!=='footprint-template'&&p.assetStatus==='generated-package').length,sourceArtworkDefinitions:searchProfiles.filter(p=>p.assetStatus==='source-backed-physical-artwork').length,uniqueComponentVariants:searchProfiles.filter(p=>p.profileKind!=='footprint-template').length,uniquePhysicalArtwork:new Set(searchProfiles.filter(p=>p.profileKind!=='footprint-template').map(p=>p.asset).filter(Boolean)).size,allUniqueArtwork:new Set(searchProfiles.map(p=>p.asset).filter(Boolean)).size,ambiguousArtworkDefinitions:searchProfiles.filter(p=>p.assetStatus==='ambiguous-source-artwork').length})
  refreshCounts()
  const normalizeRegistration=raw=>{
   if(!raw||typeof raw!=='object')throw Error('Invalid discovered component')
@@ -144,6 +183,6 @@
  }
  const register=raw=>registerMany([raw])[0]
  window.CircuitMindCoreLibrary=rows
- window.CircuitMindPhysicalLibrary={rows,profiles,search,page,count:(query,options={})=>page(query,options).total,get:id=>profiles.find(p=>p.id===id)||null,toPart:profile,register,registerMany,validate:{terminals:validTerminals,graphics:validGraphics},sources:[...new Map(profiles.map(p=>[p.sourceName,{name:p.sourceName,url:p.source,license:p.license}])).values()],stats:counts}
+ window.CircuitMindPhysicalLibrary={rows,profiles,search,page,count:(query,options={})=>page(query,options).total,get:getProfile,toPart:profile,register,registerMany,validate:{terminals:validTerminals,graphics:validGraphics},sources:[...new Map(profiles.map(p=>[p.sourceName,{name:p.sourceName,url:p.source,license:p.license}])).values()],stats:counts}
  window.CircuitMindLibraryStats=counts
 })()

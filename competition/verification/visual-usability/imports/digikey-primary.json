@@ -1,0 +1,106 @@
+{
+  "source": "https://github.com/Digi-Key/digikey-kicad-library",
+  "sha256": "31b3380aa1a57d91d117fdf91db169465755bcf1679b81400a7a120c6d016c77",
+  "symbols": 2150,
+  "footprints": 464,
+  "accepted": 2126,
+  "added": 0,
+  "rejected": [
+    {
+      "entry": "digikey-kicad-library-master/digikey-symbols/dk_Interface-Controllers.lib:CP2102-GMR_NRND",
+      "reason": "Conflicting pin names"
+    },
+    {
+      "entry": "digikey-kicad-library-master/digikey-symbols/dk_Oscillators.lib:SIT9102AI-243N25E200_00000Y_NRND",
+      "reason": "Symbol and footprint pin numbers differ"
+    },
+    {
+      "entry": "digikey-kicad-library-master/src/Source_Symbols/1473-1521-1-ND.lib:1473-1521-1-ND",
+      "reason": "Symbol and footprint pin numbers differ"
+    },
+    {
+      "entry": "digikey-kicad-library-master/src/Source_Symbols/1490-1019-ND.lib:1490-1019-ND",
+      "reason": "No unique assigned local footprint"
+    },
+    {
+      "entry": "digikey-kicad-library-master/src/Source_Symbols/1490-1033-1-ND.lib:1490-1033-1-ND",
+      "reason": "No unique assigned local footprint"
+    },
+    {
+      "entry": "digikey-kicad-library-master/src/Source_Symbols/1568-1214-ND.lib:1568-1214-ND",
+      "reason": "No unique assigned local footprint"
+    },
+    {
+      "entry": "digikey-kicad-library-master/src/Source_Symbols/1589-1661-1-ND.lib:1589-1661-1-ND",
+      "reason": "No unique assigned local footprint"
+    },
+    {
+      "entry": "digikey-kicad-library-master/src/Source_Symbols/223-1595-1-ND.lib:223-1595-1-ND",
+      "reason": "Missing model or footprint reference"
+    },
+    {
+      "entry": "digikey-kicad-library-master/src/Source_Symbols/296-21883-1-ND.lib:296-21883-1-ND",
+      "reason": "Duplicate device and footprint"
+    },
+    {
+      "entry": "digikey-kicad-library-master/src/Source_Symbols/296-25495-1-ND.lib:296-25495-1-ND",
+      "reason": "Duplicate device and footprint"
+    },
+    {
+      "entry": "digikey-kicad-library-master/src/Source_Symbols/296-35718-1-ND.lib:296-35718-1-ND",
+      "reason": "No unique assigned local footprint"
+    },
+    {
+      "entry": "digikey-kicad-library-master/src/Source_Symbols/336-1160-1-ND.lib:336-1160-1-ND",
+      "reason": "Conflicting pin names"
+    },
+    {
+      "entry": "digikey-kicad-library-master/src/Source_Symbols/475-1259-1-ND.lib:475-1259-1-ND",
+      "reason": "Missing model or footprint reference"
+    },
+    {
+      "entry": "digikey-kicad-library-master/src/Source_Symbols/516-3281-1-ND.lib:~516-3281-1-ND",
+      "reason": "Missing model or footprint reference"
+    },
+    {
+      "entry": "digikey-kicad-library-master/src/Source_Symbols/541-3473-ND.lib:541-3473-ND",
+      "reason": "Missing model or footprint reference"
+    },
+    {
+      "entry": "digikey-kicad-library-master/src/Source_Symbols/541-3474-ND.lib:541-3474-ND",
+      "reason": "Missing model or footprint reference"
+    },
+    {
+      "entry": "digikey-kicad-library-master/src/Source_Symbols/541-3475-nd.lib:541-3475-ND",
+      "reason": "Missing model or footprint reference"
+    },
+    {
+      "entry": "digikey-kicad-library-master/src/Source_Symbols/ADXL343BCCZ-ND.lib:ADXL343BCCZ-ND",
+      "reason": "No unique assigned local footprint"
+    },
+    {
+      "entry": "digikey-kicad-library-master/src/Source_Symbols/ADXL345BCCZ-ND.lib:ADXL345BCCZ-ND",
+      "reason": "No unique assigned local footprint"
+    },
+    {
+      "entry": "digikey-kicad-library-master/src/Source_Symbols/ADXL345BCCZ-RL7CT-ND.lib:ADXL345BCCZ-RL7CT-ND",
+      "reason": "No unique assigned local footprint"
+    },
+    {
+      "entry": "digikey-kicad-library-master/src/Source_Symbols/ADXL345BCCZ-RLCT-ND.lib:ADXL345BCCZ-RLCT-ND",
+      "reason": "No unique assigned local footprint"
+    },
+    {
+      "entry": "digikey-kicad-library-master/src/Source_Symbols/AS-MLV-P2-ND.lib:AS-MLV-P2-ND",
+      "reason": "No unique assigned local footprint"
+    },
+    {
+      "entry": "digikey-kicad-library-master/src/Source_Symbols/NC7SZ125P5XCT-ND.lib:296-11604-1-ND",
+      "reason": "Duplicate device and footprint"
+    },
+    {
+      "entry": "digikey-kicad-library-master/src/Source_Symbols/ed2609-nd.lib:ED2609-ND",
+      "reason": "No unique assigned local footprint"
+    }
+  ]
+}

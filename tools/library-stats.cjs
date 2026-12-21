@@ -1,10 +1,18 @@
-const fs=require('node:fs'),vm=require('node:vm')
-const audit=require('./registry-audit.cjs').audit()
-function rows(file,name){const c={};vm.createContext(c);vm.runInContext(fs.readFileSync(file,'utf8')+';this.rows='+name,c);return c.rows||[]}
-const files=[['coreLibrary.js','coreLibrary'],['adafruitLibrary.js','adafruitLibrary'],['kicadPackageLibrary.js','kicadPackageLibrary'],['imported-library.js','importedLibrary'],['expandedLibrary.js','expandedLibrary'],['additionalLibrary.js','additionalLibrary'],['packageLibrary.js','packageLibrary']]
-const sets=files.filter(([f])=>fs.existsSync(f)).map(([f,n])=>rows(f,n))
-const all=sets.flat(), unique=new Set(all.map(r=>Array.isArray(r)?r[5]||r[1]:r.id||r.name)), assets=new Set(fs.existsSync('assets/parts')?fs.readdirSync('assets/parts'):[])
-const valid=r=>Array.isArray(r)&&Array.isArray(r[9])&&r[9].length>0&&r[9].every(p=>Array.isArray(p)&&Number.isFinite(Number(p[2]))&&Number.isFinite(Number(p[3])))
-const graphics=r=>Array.isArray(r)&&typeof r[6]==='string'&&(assets.has(r[6]+'.png')||assets.has(r[6]+'.svg'))
-const terminals=all.reduce((n,r)=>n+(valid(r)?r[9].length:0),0)
-console.log(JSON.stringify({supplierListings:0,sourceDefinitions:audit.sourceDefinitions,interactiveComponents:audit.uniqueComponentVariants,searchIndexedDefinitions:audit.searchIndexedDefinitions,physicalGraphics:audit.validPhysicalGraphics,documentedTerminals:terminals,placementEligible:audit.placementEligibleDefinitions,uniquePhysicalArtwork:audit.uniquePhysicalArtwork,verifiedElectricalProfiles:audit.electricallyDocumentedDefinitions,rejectedDefinitions:audit.rejectedDefinitions,sourceReport:audit.sourceReport,sourceFiles:files.filter(([f])=>fs.existsSync(f)).map(([f])=>f)},null,2))
+// Report the production Studio registry, keeping source records and usable variants separate.
+const fs=require('node:fs'),vm=require('node:vm'),path=require('node:path')
+const root=path.resolve(__dirname,'..')
+const context={window:{addEventListener(){}},document:{getElementById(){return null}}}
+vm.createContext(context)
+for(const file of ['coreLibrary.js','adafruitLibrary.js','kicadPackageLibrary.js','imported-library.js',
+ 'electrical-profiles.js','reference-modules.js','catalog.js'])
+ vm.runInContext(fs.readFileSync(path.join(root,file),'utf8'),context,{filename:file})
+const library=context.window.CircuitMindPhysicalLibrary,items=[]
+for(let offset=0;offset<library.stats.searchIndexedDefinitions;offset+=500)
+ items.push(...library.page('',{offset,limit:500}).items)
+console.log(JSON.stringify({
+ supplierListings:null,
+ ...library.stats,
+ searchableTerminalCount:items.reduce((sum,p)=>sum+p.pads.length,0),
+ searchableArtworkPaths:new Set(items.map(p=>p.asset).filter(Boolean)).size,
+ electricalCoverage:'Source-backed reference matches are partial; no comprehensive electrical certification is implied.'
+},null,2))

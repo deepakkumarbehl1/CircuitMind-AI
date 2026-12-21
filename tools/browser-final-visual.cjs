@@ -1,0 +1,132 @@
+// Captures production UI over a real, isolated loopback HTTP server.
+const net = require('node:net')
+const fs = require('node:fs')
+const path = require('node:path')
+const assert = require('node:assert/strict')
+const { chromium } = require('playwright')
+async function main() {
+  const reservation = net.createServer()
+  await new Promise((resolve, reject) => reservation.once('error', reject).listen(0, '127.0.0.1', resolve))
+  const port = reservation.address().port
+  await new Promise(resolve => reservation.close(resolve))
+  process.env.CIRCUITMIND_HOST = '127.0.0.1:' + port
+  const createServer = require('../server')
+  const server = createServer('')
+  await new Promise((resolve, reject) => server.once('error', reject).listen(port, '127.0.0.1', resolve))
+  let browser
+  const out = path.join(process.cwd(), '.review', 'final-visual')
+  fs.mkdirSync(out, { recursive: true })
+  const errors = [], evidence = { transport: 'real loopback HTTP', screenshots: [], placements: [], checks: {}, errors }
+  try {
+    browser = await chromium.launch(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : { channel: 'chrome' })
+    const page = await browser.newPage({ viewport: { width: 1366, height: 768 }, reducedMotion: 'reduce' })
+    page.setDefaultTimeout(30000)
+    page.on('pageerror', error => errors.push(error.message))
+    const capture = async name => {
+      await page.screenshot({ path: path.join(out, name + '.png') })
+      evidence.screenshots.push(name + '.png')
+    }
+    const studio = async () => page.locator('#nav [data-go="Architect"]').click()
+    const openLibrary = async () => {
+      if (!(await page.locator('#filter').isVisible())) await page.locator('#studioAdd').click()
+      await page.locator('#filter').waitFor({ state: 'visible' })
+    }
+    const place = async query => {
+      await openLibrary()
+      await page.waitForFunction(()=>!!window.CircuitMindPhysicalLibrary)
+      const profile=await page.evaluate(q=>{
+        const p=window.CircuitMindPhysicalLibrary.search(q,{limit:1})[0]
+        return p?{id:p.id,name:p.name,artwork:p.assetStatus,terminals:p.pads.length}:null
+      },query)
+      assert.ok(profile,'No matching component for '+query)
+      await page.locator('#filter').fill(profile.name)
+      const card=page.locator('[data-profile-id="'+profile.id+'"]:visible').first()
+      await card.waitFor()
+      await card.click()
+      evidence.placements.push({query,...profile})
+    }
+    await page.goto('http://' + process.env.CIRCUITMIND_HOST + '/', { waitUntil: 'domcontentloaded' })
+    await page.waitForFunction(() => document.documentElement.dataset.startup === 'ready')
+    await studio()
+    if (await page.locator('#filter').isVisible()) await page.locator('.component-drawer-heading button').click()
+    assert.equal(await page.locator('#map [data-part]').count(), 0)
+    await capture('01-empty-studio')
+    await openLibrary()
+    await page.locator('#filter').fill('XL6009')
+    await page.locator('#parts .physical-card:visible').filter({ hasText: 'XL6009' }).first().waitFor()
+    await capture('02-xl6009-search')
+    await page.locator('#parts .physical-card:visible').filter({ hasText: 'XL6009' }).first().click()
+    await capture('03-xl6009-placed')
+    for (const query of ['Resistor', 'Capacitor', 'HC-SR04', 'Battery', 'DRV8833', 'ESP32-S3']) await place(query)
+    assert.equal(await page.locator('#map [data-part]').count(), 7)
+    await page.locator('#fit').click()
+    const clippedLabels=await page.evaluate(()=>{
+      const box=document.getElementById('map').getBoundingClientRect()
+      return [...document.querySelectorAll('#map .terminal-label')].filter(el=>{
+        const r=el.getBoundingClientRect()
+        return r.left<box.left-2||r.right>box.right+2||r.top<box.top-2||r.bottom>box.bottom+2
+      }).map(el=>el.textContent)
+    })
+    assert.deepEqual(clippedLabels,[],'Fit All must keep terminal labels within the canvas')
+    const artworkFrame=await page.evaluate(()=>{
+      const canvas=document.getElementById('map').getBoundingClientRect()
+      const parts=[...document.querySelectorAll('#map [data-part] .part-hit')].map(el=>el.getBoundingClientRect())
+      return {width:(Math.max(...parts.map(r=>r.right))-Math.min(...parts.map(r=>r.left)))/canvas.width,
+        height:(Math.max(...parts.map(r=>r.bottom))-Math.min(...parts.map(r=>r.top)))/canvas.height}
+    })
+    assert.ok(Math.max(artworkFrame.width,artworkFrame.height)>.55,'Fit All must show readable artwork, not a tiny cluster')
+    evidence.artworkFrame=artworkFrame
+    await capture('04-seven-components')
+    const menu = page.locator('.canvas-more')
+    if (!(await menu.evaluate(el => el.open))) await menu.locator('summary').click()
+    await page.locator('#pick').selectOption('6')
+    if (await menu.evaluate(el => el.open)) await menu.locator('summary').click()
+    await capture('05-selected-controller')
+    const box = await page.locator('#map').boundingBox()
+    const before = await page.locator('#map svg').getAttribute('viewBox')
+    await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2)
+    await page.mouse.wheel(0, -180)
+    assert.notEqual(await page.locator('#map svg').getAttribute('viewBox'), before)
+    await page.locator('#fit').click()
+    const nodes = page.locator('#map [data-node]')
+    await page.getByText('Pin names and mapping', { exact: true }).click()
+    await page.locator('#studioPinList button').first().click()
+    await nodes.first().click({ force: true })
+    await page.locator('#map [data-wire]').first().waitFor()
+    await page.getByText('Pin names and mapping', { exact: true }).click()
+    const first = nodes.first(), second = page.locator('#map [data-node]:not([data-node="0"])').first()
+    await first.click({ force: true })
+    await second.click({ force: true })
+    await page.locator('#map [data-wire]').first().waitFor()
+    const tool = async id => {
+      if (!(await menu.evaluate(el => el.open))) await menu.locator('summary').click()
+      await page.locator('#' + id).click()
+      if (await menu.evaluate(el => el.open)) await menu.locator('summary').click()
+    }
+    await tool('remove')
+    assert.equal(await page.locator('#map [data-part]').count(), 6)
+    await tool('undo')
+    assert.equal(await page.locator('#map [data-part]').count(), 7)
+    await tool('redo')
+    assert.equal(await page.locator('#map [data-part]').count(), 6)
+    await tool('undo')
+    evidence.checks = { fit: true, fitLabelsInView:true, zoom: true, wiring: true, deletion: true, undo: true, redo: true }
+    await page.locator('#nav [data-go="Code"]').click()
+    await page.locator('#sketch').waitFor()
+    await capture('06-firmware-studio')
+    await page.locator('#nav [data-go="Review"]').click()
+    await page.locator('#scanProject').click()
+    await page.getByRole('button', { name: 'Close', exact: true }).click()
+    const group = page.locator('#findings details').first()
+    await group.waitFor()
+    if (!(await group.evaluate(el => el.open))) await group.locator('summary').first().click()
+    await group.scrollIntoViewIfNeeded()
+    await capture('07-circuitguard-findings')
+    assert.deepEqual(errors, [])
+  } finally {
+    fs.writeFileSync(path.join(out, 'evidence.json'), JSON.stringify(evidence, null, 2))
+    await browser?.close()
+    await new Promise(resolve => server.close(resolve))
+  }
+}
+main().catch(error => { console.error(error); process.exitCode = 1 })
