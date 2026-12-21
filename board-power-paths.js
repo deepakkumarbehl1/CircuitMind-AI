@@ -56,9 +56,70 @@
    "dropoutMaximumAt150mAV": 0.45,
    "junctionMaximumC": 125,
    "referenceThetaCPerW": 235,
+   "outputCapacitors": [
+    {
+     "name": "C3",
+     "value": "10uF",
+     "capacitanceF": 0.000009999999999999999
+    }
+   ],
+   "outputCapacitorGuidance": {
+    "minimumF": 0.000001,
+    "source": "https://ww1.microchip.com/downloads/aemDocuments/documents/APID/ProductDocuments/DataSheets/MIC5225-Ultra-Low-Quiescent-Current-150mA-MicroCap-Low-Dropout-Regulator-DS20006683.pdf#page=9"
+   },
    "source": "https://ww1.microchip.com/downloads/aemDocuments/documents/APID/ProductDocuments/DataSheets/MIC5225-Ultra-Low-Quiescent-Current-150mA-MicroCap-Low-Dropout-Regulator-DS20006683.pdf#page=4",
    "thermalSource": "https://ww1.microchip.com/downloads/aemDocuments/documents/APID/ProductDocuments/DataSheets/MIC5225-Ultra-Low-Quiescent-Current-150mA-MicroCap-Low-Dropout-Regulator-DS20006683.pdf#page=9"
   },
+  "signalChannels": [
+   {
+    "role": "SCL",
+    "externalId": "connector9",
+    "transistor": "Q3",
+    "package": "SOT23-WIDE",
+    "sensorPads": [
+     "4"
+    ],
+    "gateNet": "3.3V",
+    "lowNet": "SCK_3V",
+    "highNet": "SCK/SCL_5V",
+    "lowPullups": [
+     {
+      "name": "R2",
+      "resistanceOhm": 10000
+     }
+    ],
+    "highPullups": [
+     {
+      "name": "R7",
+      "resistanceOhm": 10000
+     }
+    ]
+   },
+   {
+    "role": "SDA",
+    "externalId": "connector11",
+    "transistor": "Q4",
+    "package": "SOT23-WIDE",
+    "sensorPads": [
+     "3"
+    ],
+    "gateNet": "3.3V",
+    "lowNet": "SDI_3V",
+    "highNet": "SDI/SDA_5V",
+    "lowPullups": [
+     {
+      "name": "R1",
+      "resistanceOhm": 10000
+     }
+    ],
+    "highPullups": [
+     {
+      "name": "R8",
+      "resistanceOhm": 10000
+     }
+    ]
+   }
+  ],
   "series": []
  },
  {
@@ -121,9 +182,75 @@
    "dropoutMaximumAt150mAV": 0.45,
    "junctionMaximumC": 125,
    "referenceThetaCPerW": 235,
+   "outputCapacitors": [
+    {
+     "name": "C2",
+     "value": "10µF",
+     "capacitanceF": 0.000009999999999999999
+    },
+    {
+     "name": "C3",
+     "value": "0.1uF",
+     "capacitanceF": 1e-7
+    }
+   ],
+   "outputCapacitorGuidance": {
+    "minimumF": 0.000001,
+    "source": "https://ww1.microchip.com/downloads/aemDocuments/documents/APID/ProductDocuments/DataSheets/MIC5225-Ultra-Low-Quiescent-Current-150mA-MicroCap-Low-Dropout-Regulator-DS20006683.pdf#page=9"
+   },
    "source": "https://ww1.microchip.com/downloads/aemDocuments/documents/APID/ProductDocuments/DataSheets/MIC5225-Ultra-Low-Quiescent-Current-150mA-MicroCap-Low-Dropout-Regulator-DS20006683.pdf#page=4",
    "thermalSource": "https://ww1.microchip.com/downloads/aemDocuments/documents/APID/ProductDocuments/DataSheets/MIC5225-Ultra-Low-Quiescent-Current-150mA-MicroCap-Low-Dropout-Regulator-DS20006683.pdf#page=9"
   },
+  "signalChannels": [
+   {
+    "role": "SDA",
+    "externalId": "connector16",
+    "transistor": "Q1",
+    "package": "SOT23-WIDE",
+    "sensorPads": [
+     "9"
+    ],
+    "gateNet": "2.8V",
+    "lowNet": "SDA_2.8V",
+    "highNet": "SDA",
+    "lowPullups": [
+     {
+      "name": "R1",
+      "resistanceOhm": 10000
+     }
+    ],
+    "highPullups": [
+     {
+      "name": "R3",
+      "resistanceOhm": 10000
+     }
+    ]
+   },
+   {
+    "role": "SCL",
+    "externalId": "connector15",
+    "transistor": "Q2",
+    "package": "SOT23-WIDE",
+    "sensorPads": [
+     "10"
+    ],
+    "gateNet": "2.8V",
+    "lowNet": "SCL_2.8V",
+    "highNet": "SCL",
+    "lowPullups": [
+     {
+      "name": "R2",
+      "resistanceOhm": 10000
+     }
+    ],
+    "highPullups": [
+     {
+      "name": "R4",
+      "resistanceOhm": 10000
+     }
+    ]
+   }
+  ],
   "series": []
  },
  {
@@ -175,6 +302,7 @@
   ],
   "regulator": null,
   "regulatorLimits": null,
+  "signalChannels": [],
   "series": [
    "FB1",
    "FB2"

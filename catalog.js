@@ -152,6 +152,11 @@
      (powerPath.regulator?powerPath.regulator+' regulator. ':'Ferrite beads separate the external and IC rails. ')+
      'Board current and thermal capacity remain unverified.'}
    evidence.sources.push(powerPath.source)
+   if(powerPath.signalChannels?.length){
+    evidence.fields.boardSignalPaths={value:powerPath.signalChannels.map(c=>c.role+': '+c.transistor+' · '+
+     c.highNet+' ↔ '+c.lowNet+' · pull-ups '+[...c.highPullups,...c.lowPullups].map(r=>r.name).join(', ')),
+     source:powerPath.source,ratingType:'board-netlist',condition:'PCB connectivity only. Signal direction, speed, loading and voltage compatibility still require review.'}
+   }
    if(powerPath.regulatorLimits){
     const r=powerPath.regulatorLimits
     const boardRange=evidence.fields.operatingVoltage?.normalized
@@ -161,6 +166,8 @@
      source:r.source,ratingType:'device-guidance',condition:'IC ratings only. Board input limits and thermal margins may be lower.'}
     evidence.fields.regulatorThermal={value:'235 °C/W reference θJA',source:r.thermalSource,ratingType:'thermal-metric',
      condition:'Reference footprint only. Actual board thermal resistance depends on layout and environment.'}
+    evidence.fields.regulatorOutputCapacitors={value:r.outputCapacitors.map(c=>c.name+' · '+c.value).join(', ')||'None identified',
+     source:powerPath.source,ratingType:'board-netlist',condition:'Capacitors traced across regulator output and ground. Effective capacitance, ESR and voltage rating require separate evidence.'}
     evidence.sources.push(r.source,r.thermalSource)
    }
   }

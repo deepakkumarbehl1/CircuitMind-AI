@@ -2,6 +2,7 @@
 const fs=require('node:fs'),path=require('node:path')
 const {readBoard}=require('./eagle-board-pins.cjs')
 const proofs=require('../board-pin-evidence')
+const {valueOf}=require('./build-board-passives.cjs')
 const recipes=[
  {file:'bme280.brd',variant:'adafruit_136a07ae8aaf30250653a8807cd44496_1',
   parts:{U1:'BME280',U2:'MIC5225-3.3'},paths:[['JP2:1','U2:1'],['U2:5','U1:6','U1:8','JP2:2'],['JP2:3','U2:2','U1:1','U1:7']],
@@ -26,16 +27,39 @@ function build(){return recipes.map(r=>{
  for(const part of r.series||[])if(new Set(elements.get(part).pads.map(p=>p.net)).size!==2)throw Error('Invalid series part')
  const isolated=r.isolated.map(group=>group.map(key=>{const pin=proof.pins.find(p=>p.boardPad===key);if(!pin||pin.status!=='board-position-matched')throw Error('Unmatched external pin '+key);return pin.id}))
  const external=key=>{const pin=proof.pins.find(p=>p.boardPad===key&&p.status==='board-position-matched');if(!pin)throw Error('Unmatched regulator terminal '+key);return pin.id}
+ // Trace actual capacitors across the regulator output and return. Nominal
+ // capacitance alone cannot establish effective capacitance, ESR or voltage rating.
+ const outputCapacitors=r.regulator?board.elements.flatMap(e=>{
+  const spec=valueOf(e.name,e.value),pair=e.pads.map(p=>p.net),out=net('U2:5'),gnd=net('U2:2')
+  return /^C\d+$/.test(e.name)&&pair.length===2&&out&&gnd&&out!==gnd&&pair.includes(out)&&pair.includes(gnd)?
+   [{name:e.name,value:e.value||'Unknown',capacitanceF:spec?.model==='capacitor'?spec.capacitanceF:null}]:[]
+ }):[]
+ // Trace each documented BSS138 footprint between an external signal and
+ // the sensor. This records PCB connectivity, not an unverified FET rating.
+ const signalChannels=r.regulator?board.elements.filter(e=>/^Q\d+$/.test(e.name)&&e.value==='BSS138'&&e.package==='SOT23-WIDE').flatMap(q=>{
+  const qnet=id=>q.pads.find(p=>p.id===id)?.net,gate=qnet('1'),low=qnet('2'),high=qnet('3')
+  const input=net('U2:1'),output=net('U2:5'),external=proof.pins.find(p=>p.net===high&&/^(?:SDA|SCL|SDI\/SDA|SCK\/SCL)$/i.test(p.label)&&p.status==='board-position-matched')
+  const sensor=board.elements.find(e=>e.name==='U1')?.pads.filter(p=>p.net===low).map(p=>p.id)||[]
+  const pullup=(signal,rail)=>board.elements.filter(e=>{
+   const pair=e.pads.map(p=>p.net);return valueOf(e.name,e.value)?.model==='resistor'&&pair.length===2&&pair.includes(signal)&&pair.includes(rail)
+  }).map(e=>({name:e.name,resistanceOhm:valueOf(e.name,e.value).resistanceOhm}))
+  if(!gate||!low||!high||gate!==output||new Set([gate,low,high,input]).size!==4||!external||!sensor.length)return []
+  const lowPullups=pullup(low,output),highPullups=pullup(high,input)
+  if(!lowPullups.length||!highPullups.length)return []
+  return [{role:/SDA/i.test(external.label)?'SDA':'SCL',externalId:external.id,transistor:q.name,package:q.package,
+   sensorPads:sensor,gateNet:gate,lowNet:low,highNet:high,lowPullups,highPullups}]
+ }):[]
  const regulatorLimits=r.regulator?{
   inputId:external(r.paths[0][0]),outputId:external(r.paths[1].at(-1)),groundId:external(r.paths[2][0]),
   nominalOutputV:r.regulator==='MIC5225-3.3'?3.3:2.8,inputMinimumV:2.3,inputMaximumV:16,
   outputCurrentMaximumA:0.15,dropoutMaximumAt150mAV:0.45,junctionMaximumC:125,referenceThetaCPerW:235,
+  outputCapacitors,outputCapacitorGuidance:{minimumF:1e-6,source:'https://ww1.microchip.com/downloads/aemDocuments/documents/APID/ProductDocuments/DataSheets/MIC5225-Ultra-Low-Quiescent-Current-150mA-MicroCap-Low-Dropout-Regulator-DS20006683.pdf#page=9'},
   source:'https://ww1.microchip.com/downloads/aemDocuments/documents/APID/ProductDocuments/DataSheets/MIC5225-Ultra-Low-Quiescent-Current-150mA-MicroCap-Low-Dropout-Regulator-DS20006683.pdf#page=4',
   thermalSource:'https://ww1.microchip.com/downloads/aemDocuments/documents/APID/ProductDocuments/DataSheets/MIC5225-Ultra-Low-Quiescent-Current-150mA-MicroCap-Low-Dropout-Regulator-DS20006683.pdf#page=9'
  }:null
  return {name:proof.name,variant:r.variant,source:proof.source,revision:proof.revision,sha256:proof.sha256,
   parts:r.parts,paths:r.paths.map(group=>({pads:group,net:net(group[0])})),isolated,
-  regulator:r.regulator||null,regulatorLimits,series:r.series||[]}
+  regulator:r.regulator||null,regulatorLimits,signalChannels,series:r.series||[]}
 })}
 function render(){return '// Generated from pinned manufacturer PCB sources. Run node tools/build-board-power-paths.cjs --write\n'+
  '(function(root){const data='+JSON.stringify(build(),null,1)+';if(typeof module!==\'undefined\')module.exports=data;else root.CircuitMindBoardPowerPaths=data})(typeof window!==\'undefined\'?window:globalThis)\n'}

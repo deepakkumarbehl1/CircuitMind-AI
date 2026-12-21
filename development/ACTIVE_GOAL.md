@@ -563,3 +563,5 @@ The [production verification](../competition/verification/visual-usability/final
 [Semiconductor source evidence](../competition/verification/visual-usability/semiconductor-evidence/README.md) records four additional exact package matches, physical Studio wiring and the current 43 partial / zero fully verified profiles. Full manufacturer verification remains open.
 
 [Regulator evidence](../competition/verification/visual-usability/regulator-evidence/README.md) binds two pinned breakout regulators to manufacturer limits and checks wired rails and optional thermal estimates. Full board verification remains open.
+
+[Board signal paths](../competition/verification/visual-usability/board-signal-paths/README.md) records four source-traced signal paths and regulator output capacitors on two exact variants.

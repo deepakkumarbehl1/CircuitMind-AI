@@ -15,6 +15,10 @@ test('pinned regulator limits use actual wired rails and explicit operating cond
   ['Adafruit VL53L0X','adafruit_f744bdce577b81d3e9eea180f60030cf_7',2.8]]){
   const p=lib.search(query).find(p=>p.variant===variant),e=p.libraryElectricalEvidence,r=e.boardPowerPath.regulatorLimits
   assert.equal(r.nominalOutputV,nominal);assert.ok(e.fields.regulatorThermal.source.startsWith('https://'))
+  assert.ok(r.outputCapacitors.some(c=>c.name===(nominal===3.3?'C3':'C2')&&Math.abs(c.capacitanceF-10e-6)<1e-12))
+  const channels=e.boardPowerPath.signalChannels
+  assert.deepEqual(Array.from(channels,c=>c.role).sort(),['SCL','SDA'])
+  assert.ok(channels.every(c=>c.sensorPads.length&&c.lowPullups[0].resistanceOhm===10000&&c.highPullups[0].resistanceOhm===10000))
   const ids=[r.inputId,r.outputId,r.groundId],values=[5,nominal,0]
   const load={name:p.name,definition:p,electricalEvidence:e,stressOperating:{
    terminalVoltages:Object.fromEntries(ids.map((id,i)=>[id,{volts:values[i],reference:'bench'}])),
@@ -25,6 +29,9 @@ test('pinned regulator limits use actual wired rails and explicit operating cond
    n=>n.i===0?p.pads.find(q=>q.id===n.pad):{kind:'unknown'})).findings.filter(f=>f.rule.startsWith('CM-REGULATOR'))
   assert.ok(scan().some(f=>f.rule==='CM-REGULATOR-004'))
   load.stressOperating.ambientC=25;assert.equal(scan().length,0)
+  const caps=r.outputCapacitors;r.outputCapacitors=[]
+  assert.ok(scan().some(f=>f.rule==='CM-REGULATOR-005'));r.outputCapacitors=[{capacitanceF:null}]
+  assert.ok(scan().some(f=>f.rule==='CM-REGULATOR-005'&&f.severity==='Unknown'));r.outputCapacitors=caps
   load.stressOperating.regulatorOutputCurrentA=.151;assert.ok(scan().some(f=>f.rule==='CM-REGULATOR-001'))
   load.stressOperating.regulatorOutputCurrentA=.15
   load.stressOperating.terminalVoltages[r.inputId].volts=nominal+.44
@@ -40,5 +47,13 @@ test('pinned regulator limits use actual wired rails and explicit operating cond
   assert.ok(!all.some(f=>f.rule==='CM-REGULATOR-002'))
   load.stressOperating.terminalVoltages[r.inputId].reference='other'
   assert.ok(!scan().some(f=>f.rule==='CM-REGULATOR-002'||f.rule==='CM-REGULATOR-004'))
+  const allFindings=()=>inspectElectricalSafety(studioSafetyTopology({loads:[load,{},{},{}]},wires,
+   n=>n.i===0?p.pads.find(q=>q.id===n.pad):{kind:'unknown'})).findings
+  wires.push([{i:0,pad:channels[0].externalId},{i:0,pad:channels[1].externalId}],
+   [{i:0,pad:channels[0].externalId},{i:0,pad:r.groundId}])
+  assert.ok(allFindings().some(f=>f.rule==='CM-BOARD-SIGNAL-002'))
+  assert.ok(allFindings().some(f=>f.rule==='CM-BOARD-SIGNAL-003'))
+  wires.pop();assert.ok(!allFindings().some(f=>f.rule==='CM-BOARD-SIGNAL-002'))
+  assert.ok(allFindings().some(f=>f.rule==='CM-BOARD-SIGNAL-003'))
  }
 })

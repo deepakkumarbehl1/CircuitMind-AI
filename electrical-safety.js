@@ -334,6 +334,17 @@ function inspectElectricalSafety(circuit={}){
      correction:'Check the voltage between the documented terminals before powering the device.'})
   }
   const boardPath=evidence?.boardPowerPath
+  if(/^https:\/\//i.test(boardPath?.source||'')){
+   const channels=(boardPath.signalChannels||[]).map(c=>({...c,net:findNet(c.externalId)})).filter(c=>c.net)
+   const rails=boardPath.regulatorLimits?['inputId','outputId','groundId'].map(k=>findNet(boardPath.regulatorLimits[k])).filter(Boolean):[]
+   for(const c of channels)if(rails.includes(c.net))add('CM-BOARD-SIGNAL-002','Review',
+    'A documented board signal is wired directly to a power rail.',{affected:[l.name||l.id],source:boardPath.source,
+     terminals:[{component:l.id,pin:c.externalId}],correction:'Remove the direct rail connection and check the required signal pull-up and bus wiring.'})
+   for(let i=0;i<channels.length;i++)for(let j=i+1;j<channels.length;j++)if(channels[i].net===channels[j].net)
+    add('CM-BOARD-SIGNAL-003','Review','Separate documented board signals are connected together.',{
+     affected:[l.name||l.id],source:boardPath.source,terminals:[channels[i],channels[j]].map(c=>({component:l.id,pin:c.externalId})),
+     correction:'Keep the clock and data signals on separate nets.'})
+  }
   const regulator=boardPath?.regulatorLimits
   if(/^https:\/\//i.test(regulator?.source||'')){
    const input=findNet(regulator.inputId),output=findNet(regulator.outputId),ground=findNet(regulator.groundId)
@@ -341,6 +352,15 @@ function inspectElectricalSafety(circuit={}){
    const vin=potential(input),vout=potential(output),gnd=potential(ground)
    const operating=l.stressOperating||{},current=operating.regulatorOutputCurrentA
    const extra={affected:[l.name||l.id],source:regulator.source,terminals:[...(input?.terminals||[]),...(output?.terminals||[]),...(ground?.terminals||[])]}
+   const cap=regulator.outputCapacitorGuidance,capacitors=regulator.outputCapacitors
+   if(/^https:\/\//i.test(cap?.source||'')&&Number.isFinite(cap.minimumF)&&cap.minimumF>0&&Array.isArray(capacitors)){
+    const nominal=capacitors.reduce((sum,c)=>sum+(Number.isFinite(c.capacitanceF)&&c.capacitanceF>0?c.capacitanceF:0),0)
+    const unknown=capacitors.some(c=>!Number.isFinite(c.capacitanceF)||c.capacitanceF<=0)
+    if(unknown)add('CM-REGULATOR-005','Unknown','A regulator output capacitor has an unknown value.',{...extra,source:cap.source,verification:'unknown'})
+    else if(nominal+1e-15<cap.minimumF)add('CM-REGULATOR-005','Review','Documented regulator output capacitance is below the stability guidance.',{
+     ...extra,source:cap.source,calculation:{nominalF:nominal,minimumF:cap.minimumF},
+     correction:'Review the output capacitor, effective capacitance and ESR against the regulator datasheet.'})
+   }
    if(Number.isFinite(current)&&current>=0&&current>regulator.outputCurrentMaximumA+1e-9)
     add('CM-REGULATOR-001','Review','Declared regulator output current exceeds the IC rating.',{...extra,calculation:{current,maximum:regulator.outputCurrentMaximumA}})
    if(vin&&gnd&&vin.reference===gnd.reference){
