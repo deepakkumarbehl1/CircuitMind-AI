@@ -127,3 +127,5 @@ The previous assistant response and the current thread’s prior prompts are par
 [RTC and DAC checks](verification/visual-usability/rtc-dac-limits/README.md) records backup supply and address strap limits.
 
 [Bosch and ST sensor limits](verification/visual-usability/bosch-st-sensor-limits/README.md) records regulated-rail checks and current evidence coverage.
+
+[Reverse TFT Feather](verification/visual-usability/reverse-feather/README.md) records source-bound GPIO aliases and production browser verification.

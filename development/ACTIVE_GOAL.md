@@ -534,3 +534,7 @@ and reusable PCB matching. The runtime registry contains 34 partial source-backe
 profiles among 6,104 searchable records. Three profiles have matched PCB
 positions. No profile has complete manufacturer verification. Continue with
 pinned, licensed board files and exact revision evidence as they become available.
+
+## Reverse TFT Feather follow-up
+
+[Source review and browser evidence](../competition/verification/visual-usability/reverse-feather/README.md) adds exact-board GPIO aliases and shared PCB nets. The registry has 35 partial source-backed profiles; full manufacturer verification remains open.

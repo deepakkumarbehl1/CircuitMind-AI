@@ -170,9 +170,23 @@ test('ADS1115 manufacturer input limits follow the actual supply and return on e
 function registry(){
  const context={window:{addEventListener(){}},document:{getElementById(){return null}}}
  vm.createContext(context)
- for(const f of ['pin-agreement-signature.js','coreLibrary.js','adafruitLibrary.js','kicadPackageLibrary.js','imported-library.js','electrical-profiles.js','module-electrical-evidence.js','reference-modules.js','catalog.js','components.js'])vm.runInContext(fs.readFileSync(f,'utf8'),context)
+ for(const f of ['pin-agreement-signature.js','coreLibrary.js','adafruitLibrary.js','kicadPackageLibrary.js','imported-library.js','electrical-profiles.js','module-electrical-evidence.js','reference-modules.js','board-pin-evidence.js','catalog.js','components.js'])vm.runInContext(fs.readFileSync(f,'utf8'),context)
  return context.window
 }
+
+test('Reverse TFT Feather loads only documented GPIO aliases and shared physical nets',()=>{
+ const w=registry(),p=w.CircuitMindPhysicalLibrary.search('ESP32-S3 Reverse TFT Feather').find(p=>p.libraryElectricalEvidence)
+ assert.ok(p);assert.equal(p.type,'board');assert.equal(p.target,'ESP32-S3')
+ const pin=label=>p.pads.find(a=>a.label===label)
+ assert.equal(pin('A0').gpio,18);assert.equal(pin('TX').gpio,39);assert.equal(pin('SDA').gpio,3)
+ assert.equal(pin('D11').kind,'unknown');assert.equal(pin('D11').gpio,undefined)
+ assert.equal(pin('VBAT').kind,'unknown');assert.equal(pin('GND').kind,'ground')
+ assert.match(p.libraryElectricalEvidence.fields.controllerGpios.source,/arduino-esp32/)
+ const load=w.CircuitMindParts.peripheral(p)
+ assert.equal(load.controller,true);assert.equal(load.ports.filter(n=>n===3).length,1)
+ assert.ok(p.internal.some(group=>p.pads.filter(a=>a.label==='GND').every(a=>group.includes(a.id))))
+ assert.equal(evidenceFor({...p,sourcePinSignature:'other'}),null)
+})
 test('manufacturer evidence binds only exact source variants and survives placement',()=>{
  const w=registry(),library=w.CircuitMindPhysicalLibrary
  for(const [query,min,max] of [['BME280',3,5],['VL53L0X',3,5],['ADS1115',2,5]]){
@@ -236,14 +250,14 @@ test('all reviewed variants expose bound, source-backed partial profiles and rej
   for(const p of page.items)if(p.libraryElectricalEvidence)found.push(p)
   if(offset+500>=page.total)break
  }
- assert.equal(found.length,34)
- assert.equal(new Set(found.map(p=>p.variant)).size,34)
+ assert.equal(found.length,35)
+ assert.equal(new Set(found.map(p=>p.variant)).size,35)
  for(const p of found){
   const e=p.libraryElectricalEvidence
   assert.equal(e.status,'partial')
   assert.match(e.source,/^https:\/\/learn\.adafruit\.com\//)
   if(e.fields.operatingVoltage)assert.ok(e.fields.operatingVoltage.normalized.minimum<=e.fields.operatingVoltage.normalized.maximum)
-  else assert.ok(e.supplyRails.length>0)
+  else assert.ok(e.supplyRails.length>0||e.fields.controllerGpios)
   assert.equal(Object.keys(e.fields.pinFunctions.value).length,p.pads.length)
   assert.equal(evidenceFor({...p,sourcePinSignature:'changed'}),null)
   assert.equal(evidenceFor({...p,asset:'/assets/parts/wrong.svg'}),null)

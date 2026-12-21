@@ -135,7 +135,33 @@
    }else if(hash&&p.assetStatus!=='generated-package'&&ambiguousArtwork.has(hash))profiles[i]={...p,asset:null,thumbnail:null,assetStatus:'ambiguous-source-artwork',artworkIssue:'The source hash is shared by unrelated component identities; artwork is quarantined.',...(p.internalBusEvidence?{internal:[],internalBusEvidence:null}:{})}
  }
  // Attach evidence after artwork quarantine so ambiguous visuals cannot acquire ratings.
- for(const p of profiles){const evidence=window.CircuitMindModuleEvidence?.evidenceFor(p);if(evidence){p.libraryElectricalEvidence=evidence;p.electricalProfileKey=p.variant;p.documentedElectricalProfile=evidence}}
+ for(const p of profiles){
+  const evidence=window.CircuitMindModuleEvidence?.evidenceFor(p)
+  if(!evidence)continue
+  p.libraryElectricalEvidence=evidence;p.electricalProfileKey=p.variant;p.documentedElectricalProfile=evidence
+  // Only source-bound controller aliases become allocatable GPIOs. Preserve
+  // physical IDs and coordinates, including unmapped and repeated terminals.
+  const aliases=evidence.fields.controllerGpios?.value
+  if(aliases&&evidence.controllerTarget){
+   p.type='board';p.profileKind='controller';p.target=evidence.controllerTarget
+   p.pads=p.pads.map(pad=>{
+    const label=String(pad.label).toUpperCase(),gpio=aliases[label],detail=evidence.fields.pinFunctions.value[pad.id]
+    return {...pad,detail,kind:Number.isInteger(gpio)?'gpio':label==='GND'?'ground':label==='RESET'?'reset':label==='EN'?'enable':'unknown',
+     ...(Number.isInteger(gpio)?{gpio}:{})}
+   })
+   const layout=window.CircuitMindBoardPinEvidence?.find(b=>b.variant===p.variant&&b.libraryRow===p.id.replace(/^physical:/,''))
+   if(layout&&layout.pins.length===p.pads.length){
+    const nets=new Map()
+    for(const pin of layout.pins){
+     if(!pin.net||!['board-position-matched','port-net-matched-location-unverified'].includes(pin.status)||!p.pads.some(pad=>pad.id===pin.id&&pad.label===pin.label))continue
+     if(!nets.has(pin.net))nets.set(pin.net,[])
+     nets.get(pin.net).push(pin.id)
+    }
+    p.internal=[...(p.internal||[]),...[...nets.values()].filter(ids=>ids.length>1)]
+    p.internalBusEvidence={source:layout.source,sha256:layout.sha256,status:'board-net-matched'}
+   }
+  }
+ }
  // Offer a separate source PCB view only for fully matched variants. Keep
  // assembled-module artwork on the canvas when it is available.
  const boardLayouts=new Map((window.CircuitMindBoardLayouts||[]).map(b=>[b.variant+'|'+b.libraryRow,b]))

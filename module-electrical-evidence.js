@@ -35,6 +35,32 @@
    notes:['I2C pull-ups connect to the board supply.','Select the supply to match controller logic.']
   }
  }
+ // The Arduino variant explicitly identifies these header aliases. Other
+ // digital labels remain unmapped until their GPIO numbers are documented.
+ const reverseFeather='adafruit_b2adbcfe96d0f97ca6979475a8838735_1'
+ guides[reverseFeather]={
+  name:'Adafruit ESP32-S3 Reverse TFT Feather',
+  source:'https://learn.adafruit.com/esp32-s3-reverse-tft-feather/pinouts',
+  pins:{'3.3V':'Regulated 3.3 V output',VBAT:'Battery connection',VBUS:'USB 5 V when connected',
+   VSENSOR:'Switched sensor supply; verify enable state',TXD0:'UART0 transmit',TX:'UART transmit',RX:'UART receive',
+   MISO:'SPI data input to controller',MOSI:'SPI data output from controller',SCK:'SPI clock',
+   A0:'Analog input A0',A1:'Analog input A1',A2:'Analog input A2',A3:'Analog input A3',A4:'Analog input A4',A5:'Analog input A5',
+   RESET:'Reset input',SDA:'I2C data, shared with STEMMA QT',SCL:'I2C clock, shared with STEMMA QT',
+   D5:'Digital I/O',D6:'Digital I/O',D9:'Digital I/O',D10:'Digital I/O',D11:'Digital I/O',D12:'Digital I/O',D13:'Digital I/O',
+   EN:'Enable input',GND:'Power and logic ground'},
+  interfaces:['GPIO','I2C','SPI','UART'],controllerTarget:'ESP32-S3',
+  controllerGpios:{SDA:3,SCL:4,MOSI:35,SCK:36,MISO:37,A0:18,A1:17,A2:16,A3:15,A4:14,A5:8,TX:39,RX:38},
+  controllerGpioSource:'https://github.com/espressif/arduino-esp32/blob/master/variants/adafruit_feather_esp32s3_reversetft/pins_arduino.h',
+  extraFields:{regulator:{value:'3.3 V, 500 mA peak',ratingType:'board-guidance',
+   condition:'Adafruit warns that continuous 500 mA from 5 V can overheat the regulator.'}},
+  manufacturerSpecs:{powerManagement:{value:'USB 5 V or single-cell LiPo; 3.3 V regulator output',
+   source:'https://learn.adafruit.com/esp32-s3-reverse-tft-feather/power-management',ratingType:'board-guidance',
+   condition:'Check battery polarity and thermal limits before powering the board.'}},
+  notes:['SDA and SCL have 10 kΩ pull-ups and share the STEMMA QT interface.',
+   'Enable TFT_I2C_POWER for the TFT and STEMMA QT connector. The onboard display uses SPI.',
+   'Digital aliases without a documented GPIO number remain unavailable for automatic allocation.',
+   'The onboard battery monitor may be MAX17048 at 0x36 or LC709203F at 0x0B. Verify the fitted device.']
+ }
  // Source artwork and pin signatures for the reviewed registry projections.
  // Duplicate registry rows may share artwork while differing in pin mapping.
  const bindings={
@@ -42,6 +68,7 @@
   'adafruit_f744bdce577b81d3e9eea180f60030cf_7':['637fd60a98d158d65ae7c8cf974fbe1321771f564ac55e2d5b1386df50dbefee',['5a8d8a897eebc08d','53fa540294d5e58e']],
   'adafruit_b5f9951570be0e9678775cd7193acf99_1':['d796365a05f9021f031576eae39d9601805a40baa6781b46cada178ee500a604',['29f9526c1401a2f4','5a0871103fe504b2']]
  }
+ bindings[reverseFeather]=['91c12b0ba7cdbe565e321a959aa1b3f7d8a221b29886a41ef32850dab509ed98',['1847b4be1ee08864']]
  // The driver has separate logic and motor supplies. Do not flatten them
  // into a single operating-voltage range.
  for(const variant of ['Adafruit-_023e7e818b9f1f4a25bc7b8b8475500e_1','Adafruit-_023e7e818b9f1f4a25bc7b8b8475500e_1_8E']){
@@ -1008,7 +1035,8 @@
    negativeId:pinId(d.differential.negative),groundId:pinId(d.differential.ground),source:d.source,
    positiveIds:pinIds(d.differential.positive),negativeIds:pinIds(d.differential.negative),groundIds:pinIds(d.differential.ground),
    commonModeSource:'https://www.ti.com/product/INA219'}:null
-  return {identity:profile.name,variant:profile.variant,source,sources:[...new Set([source,...Object.values(guide.manufacturerSpecs||{}).map(s=>s.source),...(guide.adcInputs?[guide.adcInputs.source]:[]),...(d?[d.source,'https://www.ti.com/product/INA219']:[])])],status:'partial',fields,supplyRails,separateRails,adcInputs,differentialInputs,spiSignals,requiredSpiSelects,
+  if(guide.controllerGpios)fields.controllerGpios={value:{...guide.controllerGpios},source:guide.controllerGpioSource,condition:'Arduino board aliases; other pin numbers are unverified.'}
+  return {identity:profile.name,variant:profile.variant,source,sources:[...new Set([source,...Object.values(guide.manufacturerSpecs||{}).map(s=>s.source),...(guide.controllerGpioSource?[guide.controllerGpioSource]:[]),...(guide.adcInputs?[guide.adcInputs.source]:[]),...(d?[d.source,'https://www.ti.com/product/INA219']:[])])],status:'partial',fields,supplyRails,separateRails,adcInputs,differentialInputs,spiSignals,requiredSpiSelects,controllerTarget:guide.controllerTarget||null,
    i2cPins:guide.i2cPins||null,addressStraps:guide.addressStraps||null,
    conditions:guide.notes,conflicts:[],evidence:[],unknownFields:['complete board absolute limits','total board current','board thermal limits','physical revision'],
    document:{name:'Adafruit manufacturer pinout guide',variant:profile.variant},i2cDefaultAddress:guide.address??null}

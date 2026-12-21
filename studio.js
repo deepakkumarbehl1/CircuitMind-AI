@@ -1037,14 +1037,27 @@ function edit(){
    const fieldLinks=[]
      const fieldLabel=key=>{
       const words=String(key).replace(/([a-z0-9])([A-Z])/g,'$1 $2').split(' ')
-      const acronyms={adc:'ADC',io:'I/O',i2c:'I²C',spi:'SPI',gpio:'GPIO',pwm:'PWM'}
+      const acronyms={adc:'ADC',io:'I/O',i2c:'I²C',spi:'SPI',gpio:'GPIO',gpios:'GPIOs',pwm:'PWM'}
       return words.map((word,i)=>acronyms[word.toLowerCase()]||(i===0?word[0].toUpperCase()+word.slice(1):word.toLowerCase())).join(' ')
      }
    for(const [key,field] of Object.entries(evidence.fields||{})){
     if(key==='pinFunctions')continue
-    const row=document.createElement('p')
-      row.textContent=fieldLabel(key)+': '+(Array.isArray(field.value)?field.value.join(', '):String(field.value??'Unknown'))
-    evidenceBody.append(row)
+    if(field.value&&typeof field.value==='object'&&!Array.isArray(field.value)){
+     const details=document.createElement('details'),summary=document.createElement('summary'),list=document.createElement('ul')
+     const entries=Object.entries(field.value)
+     summary.textContent=fieldLabel(key)+' · '+entries.length+' entries';details.append(summary,list)
+     for(const [name,value] of entries){
+      const item=document.createElement('li')
+      item.textContent=name+' · '+(key==='controllerGpios'&&Number.isInteger(value)?'GPIO'+value:
+       typeof value==='object'?JSON.stringify(value):String(value??'Unknown'))
+      list.append(item)
+     }
+     evidenceBody.append(details)
+    }else{
+     const row=document.createElement('p')
+     row.textContent=fieldLabel(key)+': '+(Array.isArray(field.value)?field.value.map(v=>typeof v==='object'?JSON.stringify(v):String(v)).join(', '):String(field.value??'Unknown'))
+     evidenceBody.append(row)
+    }
       if(field.ratingType){const rating=document.createElement('small');rating.textContent=fieldLabel(field.ratingType.replaceAll('-',' '));evidenceBody.append(rating)}
     if(field.condition){const condition=document.createElement('small');condition.textContent=field.condition;evidenceBody.append(condition)}
     if(/^https:\/\//i.test(field.source||'')&&field.source!==evidence.source){
