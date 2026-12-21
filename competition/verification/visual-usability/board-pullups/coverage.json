@@ -1,0 +1,958 @@
+{
+  "searchableRecords": 6104,
+  "sourceBackedProfiles": 35,
+  "distinctVariants": 35,
+  "fullyVerifiedProfiles": 0,
+  "profilesWithPcbPositionEvidence": 4,
+  "profilesWithCompletePcbPositionCoverage": 3,
+  "completePcbLayoutViews": 3,
+  "partialPcbLayoutViews": 1,
+  "profilesWithDocumentedOnboardPullups": 3,
+  "scope": "Runtime manufacturer-guide fields and separately matched PCB terminal evidence. Partial evidence does not certify complete electrical safety.",
+  "profiles": [
+    {
+      "id": "physical:Adafruit-_ab6b07bd4f:v4ae8ddd7e921aa21",
+      "variant": "Adafruit-_ab6b07bd4f92b09f7ceef6e7d1176f23_1",
+      "name": "Adafruit 2.13in eInk Breakout Rev D",
+      "status": "partial",
+      "source": "https://learn.adafruit.com/adafruit-2-13-eink-display-breakouts-and-featherwings?view=all",
+      "fieldSources": {
+        "operatingVoltage": "https://learn.adafruit.com/adafruit-2-13-eink-display-breakouts-and-featherwings?view=all",
+        "interfaces": "https://learn.adafruit.com/adafruit-2-13-eink-display-breakouts-and-featherwings?view=all",
+        "pinFunctions": "https://learn.adafruit.com/adafruit-2-13-eink-display-breakouts-and-featherwings?view=all"
+      },
+      "terminalCount": 13,
+      "pcbPositionMatches": 0,
+      "completePcbPositionCoverage": false,
+      "pcbLayoutView": null,
+      "documentedOnboardPullups": 0,
+      "pcbNetOnlyMatches": 0,
+      "pcbSource": null,
+      "unknownFields": [
+        "complete board absolute limits",
+        "total board current",
+        "board thermal limits",
+        "physical revision"
+      ],
+      "conflicts": []
+    },
+    {
+      "id": "physical:Adafruit-_27b538861d:vf4ba0c39b548e949",
+      "variant": "Adafruit-_27b538861d63abeb1c99b0d55958a79f_1",
+      "name": "Adafruit 24LC32 I2C EEPROM Breakout - 32Kbit / 4 KB - Stemma QT",
+      "status": "partial",
+      "source": "https://learn.adafruit.com/adafruit-24lc32-i2c-eeprom-breakout-32kbit-4-kb/pinouts",
+      "fieldSources": {
+        "operatingVoltage": "https://learn.adafruit.com/adafruit-24lc32-i2c-eeprom-breakout-32kbit-4-kb/pinouts",
+        "interfaces": "https://learn.adafruit.com/adafruit-24lc32-i2c-eeprom-breakout-32kbit-4-kb/pinouts",
+        "pinFunctions": "https://learn.adafruit.com/adafruit-24lc32-i2c-eeprom-breakout-32kbit-4-kb/pinouts"
+      },
+      "terminalCount": 18,
+      "pcbPositionMatches": 0,
+      "completePcbPositionCoverage": false,
+      "pcbLayoutView": null,
+      "documentedOnboardPullups": 0,
+      "pcbNetOnlyMatches": 0,
+      "pcbSource": null,
+      "unknownFields": [
+        "complete board absolute limits",
+        "total board current",
+        "board thermal limits",
+        "physical revision"
+      ],
+      "conflicts": []
+    },
+    {
+      "id": "physical:Adafruit-_27b538861d:v77790fe0b98bc3d0",
+      "variant": "Adafruit-_27b538861d63abeb1c99b0d55958a79f_1_DB",
+      "name": "Adafruit 24LC32 I2C EEPROM Breakout - 32Kbit / 4 KB - Stemma QT",
+      "status": "partial",
+      "source": "https://learn.adafruit.com/adafruit-24lc32-i2c-eeprom-breakout-32kbit-4-kb/pinouts",
+      "fieldSources": {
+        "operatingVoltage": "https://learn.adafruit.com/adafruit-24lc32-i2c-eeprom-breakout-32kbit-4-kb/pinouts",
+        "interfaces": "https://learn.adafruit.com/adafruit-24lc32-i2c-eeprom-breakout-32kbit-4-kb/pinouts",
+        "pinFunctions": "https://learn.adafruit.com/adafruit-24lc32-i2c-eeprom-breakout-32kbit-4-kb/pinouts"
+      },
+      "terminalCount": 18,
+      "pcbPositionMatches": 0,
+      "completePcbPositionCoverage": false,
+      "pcbLayoutView": null,
+      "documentedOnboardPullups": 0,
+      "pcbNetOnlyMatches": 0,
+      "pcbSource": null,
+      "unknownFields": [
+        "complete board absolute limits",
+        "total board current",
+        "board thermal limits",
+        "physical revision"
+      ],
+      "conflicts": []
+    },
+    {
+      "id": "physical:Adafruit-_023e7e818b:v2e847d60f95cbc44",
+      "variant": "Adafruit-_023e7e818b9f1f4a25bc7b8b8475500e_1",
+      "name": "Adafruit A4988 Stepper Motor Driver Breakout",
+      "status": "partial",
+      "source": "https://learn.adafruit.com/adafruit-a4988-stepper-motor-driver-breakout-board?view=all",
+      "fieldSources": {
+        "supplyRails": "https://learn.adafruit.com/adafruit-a4988-stepper-motor-driver-breakout-board?view=all",
+        "interfaces": "https://learn.adafruit.com/adafruit-a4988-stepper-motor-driver-breakout-board?view=all",
+        "pinFunctions": "https://learn.adafruit.com/adafruit-a4988-stepper-motor-driver-breakout-board?view=all"
+      },
+      "terminalCount": 16,
+      "pcbPositionMatches": 0,
+      "completePcbPositionCoverage": false,
+      "pcbLayoutView": null,
+      "documentedOnboardPullups": 0,
+      "pcbNetOnlyMatches": 0,
+      "pcbSource": null,
+      "unknownFields": [
+        "complete board absolute limits",
+        "total board current",
+        "board thermal limits",
+        "physical revision"
+      ],
+      "conflicts": []
+    },
+    {
+      "id": "physical:Adafruit-_023e7e818b:vb7c2a17eb2893f16",
+      "variant": "Adafruit-_023e7e818b9f1f4a25bc7b8b8475500e_1_8E",
+      "name": "Adafruit A4988 Stepper Motor Driver Breakout",
+      "status": "partial",
+      "source": "https://learn.adafruit.com/adafruit-a4988-stepper-motor-driver-breakout-board?view=all",
+      "fieldSources": {
+        "supplyRails": "https://learn.adafruit.com/adafruit-a4988-stepper-motor-driver-breakout-board?view=all",
+        "interfaces": "https://learn.adafruit.com/adafruit-a4988-stepper-motor-driver-breakout-board?view=all",
+        "pinFunctions": "https://learn.adafruit.com/adafruit-a4988-stepper-motor-driver-breakout-board?view=all"
+      },
+      "terminalCount": 16,
+      "pcbPositionMatches": 0,
+      "completePcbPositionCoverage": false,
+      "pcbLayoutView": null,
+      "documentedOnboardPullups": 0,
+      "pcbNetOnlyMatches": 0,
+      "pcbSource": null,
+      "unknownFields": [
+        "complete board absolute limits",
+        "total board current",
+        "board thermal limits",
+        "physical revision"
+      ],
+      "conflicts": []
+    },
+    {
+      "id": "physical:adafruit_b5f9951570b",
+      "variant": "adafruit_b5f9951570be0e9678775cd7193acf99_1",
+      "name": "Adafruit ADS1115 16Bit I2C ADC",
+      "status": "partial",
+      "source": "https://learn.adafruit.com/adafruit-4-channel-adc-breakouts/pinouts",
+      "fieldSources": {
+        "operatingVoltage": "https://learn.adafruit.com/adafruit-4-channel-adc-breakouts/pinouts",
+        "interfaces": "https://learn.adafruit.com/adafruit-4-channel-adc-breakouts/pinouts",
+        "pinFunctions": "https://learn.adafruit.com/adafruit-4-channel-adc-breakouts/pinouts",
+        "adcInputOperating": "https://www.ti.com/lit/ds/symlink/ads1115.pdf#page=4",
+        "adcInputAbsolute": "https://www.ti.com/lit/ds/symlink/ads1115.pdf#page=4",
+        "adcDieAmbient": "https://www.ti.com/lit/ds/symlink/ads1115.pdf#page=4",
+        "adcDieSupplyAbsolute": "https://www.ti.com/lit/ds/symlink/ads1115.pdf#page=4",
+        "adcDieSupplyCurrent": "https://www.ti.com/lit/ds/symlink/ads1115.pdf#page=6",
+        "adcDieSampleRates": "https://www.ti.com/lit/ds/symlink/ads1115.pdf#page=6",
+        "adcDieDigitalInput": "https://www.ti.com/lit/ds/symlink/ads1115.pdf#page=4",
+        "onboardPullups": "https://github.com/adafruit/ADS1X15-Breakout-Board-PCBs/blob/5aa7dbfdd92692a7751740b0f622606c2ff9ca55/Adafruit_ADS1115_16Bit_I2C_ADC.brd"
+      },
+      "terminalCount": 10,
+      "pcbPositionMatches": 10,
+      "completePcbPositionCoverage": true,
+      "pcbLayoutView": "complete",
+      "documentedOnboardPullups": 2,
+      "pcbNetOnlyMatches": 0,
+      "pcbSource": "https://github.com/adafruit/ADS1X15-Breakout-Board-PCBs/blob/5aa7dbfdd92692a7751740b0f622606c2ff9ca55/Adafruit_ADS1115_16Bit_I2C_ADC.brd",
+      "unknownFields": [
+        "complete board absolute limits",
+        "total board current",
+        "board thermal limits",
+        "physical revision"
+      ],
+      "conflicts": []
+    },
+    {
+      "id": "physical:adafruit_d34c2446fc0",
+      "variant": "adafruit_d34c2446fc0901e09aa5ed34d68accf9_7",
+      "name": "Adafruit ADXL345",
+      "status": "partial",
+      "source": "https://learn.adafruit.com/adxl345-digital-accelerometer/pinouts",
+      "fieldSources": {
+        "operatingVoltage": "https://learn.adafruit.com/adxl345-digital-accelerometer/pinouts",
+        "interfaces": "https://learn.adafruit.com/adxl345-digital-accelerometer/pinouts",
+        "pinFunctions": "https://learn.adafruit.com/adxl345-digital-accelerometer/pinouts"
+      },
+      "terminalCount": 9,
+      "pcbPositionMatches": 0,
+      "completePcbPositionCoverage": false,
+      "pcbLayoutView": null,
+      "documentedOnboardPullups": 0,
+      "pcbNetOnlyMatches": 0,
+      "pcbSource": null,
+      "unknownFields": [
+        "complete board absolute limits",
+        "total board current",
+        "board thermal limits",
+        "physical revision"
+      ],
+      "conflicts": []
+    },
+    {
+      "id": "physical:adafruit_873096366da",
+      "variant": "adafruit_873096366da6049bbe1203fd0a4ee811_1",
+      "name": "Adafruit AHT20 Temperature and Humidity Sensor",
+      "status": "partial",
+      "source": "https://learn.adafruit.com/adafruit-aht20/pinouts",
+      "fieldSources": {
+        "operatingVoltage": "https://learn.adafruit.com/adafruit-aht20/pinouts",
+        "interfaces": "https://learn.adafruit.com/adafruit-aht20/pinouts",
+        "pinFunctions": "https://learn.adafruit.com/adafruit-aht20/pinouts"
+      },
+      "terminalCount": 12,
+      "pcbPositionMatches": 0,
+      "completePcbPositionCoverage": false,
+      "pcbLayoutView": null,
+      "documentedOnboardPullups": 0,
+      "pcbNetOnlyMatches": 0,
+      "pcbSource": null,
+      "unknownFields": [
+        "complete board absolute limits",
+        "total board current",
+        "board thermal limits",
+        "physical revision"
+      ],
+      "conflicts": []
+    },
+    {
+      "id": "physical:adafruit_18704aff3bd",
+      "variant": "adafruit_18704aff3bd36b29920a18a6d3a554a8_1",
+      "name": "Adafruit BH1750",
+      "status": "partial",
+      "source": "https://learn.adafruit.com/adafruit-bh1750-ambient-light-sensor/pinouts",
+      "fieldSources": {
+        "operatingVoltage": "https://learn.adafruit.com/adafruit-bh1750-ambient-light-sensor/pinouts",
+        "interfaces": "https://learn.adafruit.com/adafruit-bh1750-ambient-light-sensor/pinouts",
+        "pinFunctions": "https://learn.adafruit.com/adafruit-bh1750-ambient-light-sensor/pinouts"
+      },
+      "terminalCount": 14,
+      "pcbPositionMatches": 0,
+      "completePcbPositionCoverage": false,
+      "pcbLayoutView": null,
+      "documentedOnboardPullups": 0,
+      "pcbNetOnlyMatches": 0,
+      "pcbSource": null,
+      "unknownFields": [
+        "complete board absolute limits",
+        "total board current",
+        "board thermal limits",
+        "physical revision"
+      ],
+      "conflicts": []
+    },
+    {
+      "id": "physical:adafruit_136a07ae8aa",
+      "variant": "adafruit_136a07ae8aaf30250653a8807cd44496_1",
+      "name": "Adafruit BME280",
+      "status": "partial",
+      "source": "https://learn.adafruit.com/adafruit-bme280-humidity-barometric-pressure-temperature-sensor-breakout/pinouts",
+      "fieldSources": {
+        "operatingVoltage": "https://learn.adafruit.com/adafruit-bme280-humidity-barometric-pressure-temperature-sensor-breakout/pinouts",
+        "supplyRails": "https://learn.adafruit.com/adafruit-bme280-humidity-barometric-pressure-temperature-sensor-breakout/pinouts",
+        "interfaces": "https://learn.adafruit.com/adafruit-bme280-humidity-barometric-pressure-temperature-sensor-breakout/pinouts",
+        "pinFunctions": "https://learn.adafruit.com/adafruit-bme280-humidity-barometric-pressure-temperature-sensor-breakout/pinouts",
+        "dieIoSupply": "https://www.bosch-sensortec.com/media/boschsensortec/downloads/datasheets/bst-bme280-ds002.pdf#page=2",
+        "dieHumidityPressureTemperatureCurrent": "https://www.bosch-sensortec.com/media/boschsensortec/downloads/datasheets/bst-bme280-ds002.pdf#page=2",
+        "dieInterfaceRates": "https://www.bosch-sensortec.com/media/boschsensortec/downloads/datasheets/bst-bme280-ds002.pdf#page=2",
+        "onboardPullups": "https://github.com/adafruit/Adafruit-BME280-Breakout-PCB/blob/93e2b97928ba906ba19b265e9f2d0024d29472f0/Adafruit%20BME280.brd"
+      },
+      "terminalCount": 7,
+      "pcbPositionMatches": 7,
+      "completePcbPositionCoverage": true,
+      "pcbLayoutView": "complete",
+      "documentedOnboardPullups": 2,
+      "pcbNetOnlyMatches": 0,
+      "pcbSource": "https://github.com/adafruit/Adafruit-BME280-Breakout-PCB/blob/93e2b97928ba906ba19b265e9f2d0024d29472f0/Adafruit%20BME280.brd",
+      "unknownFields": [
+        "complete board absolute limits",
+        "total board current",
+        "board thermal limits",
+        "physical revision"
+      ],
+      "conflicts": []
+    },
+    {
+      "id": "physical:adafruit_caab9d12962",
+      "variant": "adafruit_caab9d1296289d2fa830fa57df685455_7",
+      "name": "Adafruit BME680",
+      "status": "partial",
+      "source": "https://learn.adafruit.com/adafruit-bme680-humidity-temperature-barometic-pressure-voc-gas/pinouts",
+      "fieldSources": {
+        "operatingVoltage": "https://learn.adafruit.com/adafruit-bme680-humidity-temperature-barometic-pressure-voc-gas/pinouts",
+        "interfaces": "https://learn.adafruit.com/adafruit-bme680-humidity-temperature-barometic-pressure-voc-gas/pinouts",
+        "pinFunctions": "https://learn.adafruit.com/adafruit-bme680-humidity-temperature-barometic-pressure-voc-gas/pinouts"
+      },
+      "terminalCount": 7,
+      "pcbPositionMatches": 0,
+      "completePcbPositionCoverage": false,
+      "pcbLayoutView": null,
+      "documentedOnboardPullups": 0,
+      "pcbNetOnlyMatches": 0,
+      "pcbSource": null,
+      "unknownFields": [
+        "complete board absolute limits",
+        "total board current",
+        "board thermal limits",
+        "physical revision"
+      ],
+      "conflicts": []
+    },
+    {
+      "id": "physical:adafruit_eb1b00a1502",
+      "variant": "adafruit_eb1b00a1502b0e71da29129cf5d9a01b_1",
+      "name": "Adafruit BNO055 STEMMA QT",
+      "status": "partial",
+      "source": "https://learn.adafruit.com/adafruit-bno055-absolute-orientation-sensor/pinouts",
+      "fieldSources": {
+        "operatingVoltage": "https://learn.adafruit.com/adafruit-bno055-absolute-orientation-sensor/pinouts",
+        "interfaces": "https://learn.adafruit.com/adafruit-bno055-absolute-orientation-sensor/pinouts",
+        "pinFunctions": "https://learn.adafruit.com/adafruit-bno055-absolute-orientation-sensor/pinouts"
+      },
+      "terminalCount": 18,
+      "pcbPositionMatches": 0,
+      "completePcbPositionCoverage": false,
+      "pcbLayoutView": null,
+      "documentedOnboardPullups": 0,
+      "pcbNetOnlyMatches": 0,
+      "pcbSource": null,
+      "unknownFields": [
+        "complete board absolute limits",
+        "total board current",
+        "board thermal limits",
+        "physical revision"
+      ],
+      "conflicts": []
+    },
+    {
+      "id": "physical:adafruit_4ddacba599f",
+      "variant": "adafruit_4ddacba599feb8acb8d251a84ec7861b_1",
+      "name": "Adafruit CCS811",
+      "status": "partial",
+      "source": "https://learn.adafruit.com/adafruit-ccs811-air-quality-sensor/pinouts",
+      "fieldSources": {
+        "operatingVoltage": "https://learn.adafruit.com/adafruit-ccs811-air-quality-sensor/pinouts",
+        "interfaces": "https://learn.adafruit.com/adafruit-ccs811-air-quality-sensor/pinouts",
+        "pinFunctions": "https://learn.adafruit.com/adafruit-ccs811-air-quality-sensor/pinouts"
+      },
+      "terminalCount": 16,
+      "pcbPositionMatches": 0,
+      "completePcbPositionCoverage": false,
+      "pcbLayoutView": null,
+      "documentedOnboardPullups": 0,
+      "pcbNetOnlyMatches": 0,
+      "pcbSource": null,
+      "unknownFields": [
+        "complete board absolute limits",
+        "total board current",
+        "board thermal limits",
+        "physical revision"
+      ],
+      "conflicts": []
+    },
+    {
+      "id": "physical:adafruit_2733c17b59e",
+      "variant": "adafruit_2733c17b59ee58d6fb19255d43d47d62_1",
+      "name": "Adafruit DS3231",
+      "status": "partial",
+      "source": "https://learn.adafruit.com/adafruit-ds3231-precision-rtc-breakout/pinouts",
+      "fieldSources": {
+        "operatingVoltage": "https://learn.adafruit.com/adafruit-ds3231-precision-rtc-breakout/pinouts",
+        "supplyRails": "https://learn.adafruit.com/adafruit-ds3231-precision-rtc-breakout/pinouts",
+        "interfaces": "https://learn.adafruit.com/adafruit-ds3231-precision-rtc-breakout/pinouts",
+        "pinFunctions": "https://learn.adafruit.com/adafruit-ds3231-precision-rtc-breakout/pinouts",
+        "backupSupply": "https://learn.adafruit.com/adafruit-ds3231-precision-rtc-breakout/pinouts",
+        "squareWaveOutput": "https://learn.adafruit.com/adafruit-ds3231-precision-rtc-breakout/pinouts"
+      },
+      "terminalCount": 8,
+      "pcbPositionMatches": 0,
+      "completePcbPositionCoverage": false,
+      "pcbLayoutView": null,
+      "documentedOnboardPullups": 0,
+      "pcbNetOnlyMatches": 0,
+      "pcbSource": null,
+      "unknownFields": [
+        "complete board absolute limits",
+        "total board current",
+        "board thermal limits",
+        "physical revision"
+      ],
+      "conflicts": []
+    },
+    {
+      "id": "physical:adafruit_b2adbcfe96d",
+      "variant": "adafruit_b2adbcfe96d0f97ca6979475a8838735_1",
+      "name": "Adafruit ESP32-S3 Reverse TFT Feather",
+      "status": "partial",
+      "source": "https://learn.adafruit.com/esp32-s3-reverse-tft-feather/pinouts",
+      "fieldSources": {
+        "interfaces": "https://learn.adafruit.com/esp32-s3-reverse-tft-feather/pinouts",
+        "pinFunctions": "https://learn.adafruit.com/esp32-s3-reverse-tft-feather/pinouts",
+        "regulator": "https://learn.adafruit.com/esp32-s3-reverse-tft-feather/pinouts",
+        "powerManagement": "https://learn.adafruit.com/esp32-s3-reverse-tft-feather/power-management",
+        "controllerGpios": "https://github.com/espressif/arduino-esp32/blob/master/variants/adafruit_feather_esp32s3_reversetft/pins_arduino.h"
+      },
+      "terminalCount": 34,
+      "pcbPositionMatches": 28,
+      "completePcbPositionCoverage": false,
+      "pcbLayoutView": "partial",
+      "documentedOnboardPullups": 0,
+      "pcbNetOnlyMatches": 6,
+      "pcbSource": "https://github.com/adafruit/Adafruit-ESP32-S3-Reverse-TFT-Feather-PCB/blob/633459d74623227a18f7c4b1594db0840ba5592d/Adafruit%20ESP32-S3%20Reverse%20TFT%20Feather.brd",
+      "unknownFields": [
+        "complete board absolute limits",
+        "total board current",
+        "board thermal limits",
+        "physical revision"
+      ],
+      "conflicts": []
+    },
+    {
+      "id": "physical:adafruit_eb47e21a4cc",
+      "variant": "adafruit_eb47e21a4cc64f1ab5e09921aad48353_1",
+      "name": "Adafruit HTU21D-F Temperature & Humidity Sensor",
+      "status": "partial",
+      "source": "https://learn.adafruit.com/adafruit-htu21d-f-temperature-humidity-sensor/pinouts",
+      "fieldSources": {
+        "operatingVoltage": "https://learn.adafruit.com/adafruit-htu21d-f-temperature-humidity-sensor/pinouts",
+        "interfaces": "https://learn.adafruit.com/adafruit-htu21d-f-temperature-humidity-sensor/pinouts",
+        "pinFunctions": "https://learn.adafruit.com/adafruit-htu21d-f-temperature-humidity-sensor/pinouts"
+      },
+      "terminalCount": 13,
+      "pcbPositionMatches": 0,
+      "completePcbPositionCoverage": false,
+      "pcbLayoutView": null,
+      "documentedOnboardPullups": 0,
+      "pcbNetOnlyMatches": 0,
+      "pcbSource": null,
+      "unknownFields": [
+        "complete board absolute limits",
+        "total board current",
+        "board thermal limits",
+        "physical revision"
+      ],
+      "conflicts": []
+    },
+    {
+      "id": "physical:adafruit_b21ee4c5056",
+      "variant": "adafruit_b21ee4c5056f980ff4c35523d2cbe416_1",
+      "name": "Adafruit INA219",
+      "status": "partial",
+      "source": "https://learn.adafruit.com/adafruit-ina219-current-sensor-breakout/pinouts",
+      "fieldSources": {
+        "operatingVoltage": "https://learn.adafruit.com/adafruit-ina219-current-sensor-breakout/pinouts",
+        "interfaces": "https://learn.adafruit.com/adafruit-ina219-current-sensor-breakout/pinouts",
+        "pinFunctions": "https://learn.adafruit.com/adafruit-ina219-current-sensor-breakout/pinouts",
+        "dieSupply": "https://www.ti.com/lit/ds/symlink/ina219.pdf#page=4",
+        "senseCommonMode": "https://www.ti.com/product/INA219",
+        "senseAbsolute": "https://www.ti.com/lit/ds/symlink/ina219.pdf#page=4"
+      },
+      "terminalCount": 16,
+      "pcbPositionMatches": 0,
+      "completePcbPositionCoverage": false,
+      "pcbLayoutView": null,
+      "documentedOnboardPullups": 0,
+      "pcbNetOnlyMatches": 0,
+      "pcbSource": null,
+      "unknownFields": [
+        "complete board absolute limits",
+        "total board current",
+        "board thermal limits",
+        "physical revision"
+      ],
+      "conflicts": []
+    },
+    {
+      "id": "physical:adafruit_d538a847105",
+      "variant": "adafruit_d538a847105fdb00fd97abc30be85b29_1",
+      "name": "Adafruit LIS3DH Triple-Axis Accelerometer",
+      "status": "partial",
+      "source": "https://learn.adafruit.com/adafruit-lis3dh-triple-axis-accelerometer-breakout/pinouts",
+      "fieldSources": {
+        "operatingVoltage": "https://learn.adafruit.com/adafruit-lis3dh-triple-axis-accelerometer-breakout/pinouts",
+        "interfaces": "https://learn.adafruit.com/adafruit-lis3dh-triple-axis-accelerometer-breakout/pinouts",
+        "pinFunctions": "https://learn.adafruit.com/adafruit-lis3dh-triple-axis-accelerometer-breakout/pinouts"
+      },
+      "terminalCount": 20,
+      "pcbPositionMatches": 0,
+      "completePcbPositionCoverage": false,
+      "pcbLayoutView": null,
+      "documentedOnboardPullups": 0,
+      "pcbNetOnlyMatches": 0,
+      "pcbSource": null,
+      "unknownFields": [
+        "complete board absolute limits",
+        "total board current",
+        "board thermal limits",
+        "physical revision"
+      ],
+      "conflicts": []
+    },
+    {
+      "id": "physical:adafruit_def3e855423",
+      "variant": "adafruit_def3e8554231a4086b5e847bb3dbfd08_7",
+      "name": "Adafruit MAX31856 Thermocouple Amp",
+      "status": "partial",
+      "source": "https://learn.adafruit.com/adafruit-max31856-thermocouple-amplifier/pinouts",
+      "fieldSources": {
+        "operatingVoltage": "https://learn.adafruit.com/adafruit-max31856-thermocouple-amplifier/pinouts",
+        "interfaces": "https://learn.adafruit.com/adafruit-max31856-thermocouple-amplifier/pinouts",
+        "pinFunctions": "https://learn.adafruit.com/adafruit-max31856-thermocouple-amplifier/pinouts"
+      },
+      "terminalCount": 11,
+      "pcbPositionMatches": 0,
+      "completePcbPositionCoverage": false,
+      "pcbLayoutView": null,
+      "documentedOnboardPullups": 0,
+      "pcbNetOnlyMatches": 0,
+      "pcbSource": null,
+      "unknownFields": [
+        "complete board absolute limits",
+        "total board current",
+        "board thermal limits",
+        "physical revision"
+      ],
+      "conflicts": []
+    },
+    {
+      "id": "physical:adafruit_e6170f79b53",
+      "variant": "adafruit_e6170f79b5327d9a7ed4b993bd01d983_1",
+      "name": "Adafruit MCP4725 Breakout Board - 12-Bit DAC",
+      "status": "partial",
+      "source": "https://learn.adafruit.com/mcp4725-12-bit-dac-tutorial/pinouts",
+      "fieldSources": {
+        "operatingVoltage": "https://learn.adafruit.com/mcp4725-12-bit-dac-tutorial/pinouts",
+        "interfaces": "https://learn.adafruit.com/mcp4725-12-bit-dac-tutorial/pinouts",
+        "pinFunctions": "https://learn.adafruit.com/mcp4725-12-bit-dac-tutorial/pinouts",
+        "addressSelection": "https://learn.adafruit.com/mcp4725-12-bit-dac-tutorial/pinouts"
+      },
+      "terminalCount": 6,
+      "pcbPositionMatches": 0,
+      "completePcbPositionCoverage": false,
+      "pcbLayoutView": null,
+      "documentedOnboardPullups": 0,
+      "pcbNetOnlyMatches": 0,
+      "pcbSource": null,
+      "unknownFields": [
+        "complete board absolute limits",
+        "total board current",
+        "board thermal limits",
+        "physical revision"
+      ],
+      "conflicts": []
+    },
+    {
+      "id": "physical:adafruit_18b408b6e28",
+      "variant": "adafruit_18b408b6e281d5087d000f80dab50556_7",
+      "name": "Adafruit Mini TFT Display - 0.96in 160x80",
+      "status": "partial",
+      "source": "https://learn.adafruit.com/adafruit-mini-tft-0-dot-96-inch-180x60-breakout?view=all",
+      "fieldSources": {
+        "operatingVoltage": "https://learn.adafruit.com/adafruit-mini-tft-0-dot-96-inch-180x60-breakout?view=all",
+        "interfaces": "https://learn.adafruit.com/adafruit-mini-tft-0-dot-96-inch-180x60-breakout?view=all",
+        "pinFunctions": "https://learn.adafruit.com/adafruit-mini-tft-0-dot-96-inch-180x60-breakout?view=all",
+        "backlightCurrent": "https://learn.adafruit.com/adafruit-mini-tft-0-dot-96-inch-180x60-breakout?view=all",
+        "regulator": "https://learn.adafruit.com/adafruit-mini-tft-0-dot-96-inch-180x60-breakout?view=all"
+      },
+      "terminalCount": 11,
+      "pcbPositionMatches": 0,
+      "completePcbPositionCoverage": false,
+      "pcbLayoutView": null,
+      "documentedOnboardPullups": 0,
+      "pcbNetOnlyMatches": 0,
+      "pcbSource": null,
+      "unknownFields": [
+        "complete board absolute limits",
+        "total board current",
+        "board thermal limits",
+        "physical revision"
+      ],
+      "conflicts": []
+    },
+    {
+      "id": "physical:adafruit_85cecdd9791:vb80cd10d0dc7eab9",
+      "variant": "adafruit_85cecdd9791ec52b2a29adf1da2a7753_1",
+      "name": "Adafruit PCA9685 PWM/Servo Breakout",
+      "status": "partial",
+      "source": "https://learn.adafruit.com/16-channel-pwm-servo-driver/pinouts",
+      "fieldSources": {
+        "operatingVoltage": "https://learn.adafruit.com/16-channel-pwm-servo-driver/pinouts",
+        "supplyRails": "https://learn.adafruit.com/16-channel-pwm-servo-driver/pinouts",
+        "interfaces": "https://learn.adafruit.com/16-channel-pwm-servo-driver/pinouts",
+        "pinFunctions": "https://learn.adafruit.com/16-channel-pwm-servo-driver/pinouts",
+        "servoSupplyGuidance": "https://learn.adafruit.com/16-channel-pwm-servo-driver/pinouts",
+        "pwmOutputLogic": "https://learn.adafruit.com/16-channel-pwm-servo-driver/pinouts"
+      },
+      "terminalCount": 64,
+      "pcbPositionMatches": 0,
+      "completePcbPositionCoverage": false,
+      "pcbLayoutView": null,
+      "documentedOnboardPullups": 0,
+      "pcbNetOnlyMatches": 0,
+      "pcbSource": null,
+      "unknownFields": [
+        "complete board absolute limits",
+        "total board current",
+        "board thermal limits",
+        "physical revision"
+      ],
+      "conflicts": []
+    },
+    {
+      "id": "physical:adafruit_9e6ef2fe37b",
+      "variant": "adafruit_9e6ef2fe37b0dc8cff1c4187a94c3787_1",
+      "name": "Adafruit PCF8523 STEMMA QT",
+      "status": "partial",
+      "source": "https://learn.adafruit.com/adafruit-pcf8523-real-time-clock/pinouts",
+      "fieldSources": {
+        "operatingVoltage": "https://learn.adafruit.com/adafruit-pcf8523-real-time-clock/pinouts",
+        "interfaces": "https://learn.adafruit.com/adafruit-pcf8523-real-time-clock/pinouts",
+        "pinFunctions": "https://learn.adafruit.com/adafruit-pcf8523-real-time-clock/pinouts"
+      },
+      "terminalCount": 13,
+      "pcbPositionMatches": 0,
+      "completePcbPositionCoverage": false,
+      "pcbLayoutView": null,
+      "documentedOnboardPullups": 0,
+      "pcbNetOnlyMatches": 0,
+      "pcbSource": null,
+      "unknownFields": [
+        "complete board absolute limits",
+        "total board current",
+        "board thermal limits",
+        "physical revision"
+      ],
+      "conflicts": []
+    },
+    {
+      "id": "physical:adafruit_068919341b2",
+      "variant": "adafruit_068919341b283f3ae283050fc48d5ca1_1",
+      "name": "Adafruit SGP40",
+      "status": "partial",
+      "source": "https://learn.adafruit.com/adafruit-sgp40/pinouts",
+      "fieldSources": {
+        "operatingVoltage": "https://learn.adafruit.com/adafruit-sgp40/pinouts",
+        "interfaces": "https://learn.adafruit.com/adafruit-sgp40/pinouts",
+        "pinFunctions": "https://learn.adafruit.com/adafruit-sgp40/pinouts"
+      },
+      "terminalCount": 13,
+      "pcbPositionMatches": 0,
+      "completePcbPositionCoverage": false,
+      "pcbLayoutView": null,
+      "documentedOnboardPullups": 0,
+      "pcbNetOnlyMatches": 0,
+      "pcbSource": null,
+      "unknownFields": [
+        "complete board absolute limits",
+        "total board current",
+        "board thermal limits",
+        "physical revision"
+      ],
+      "conflicts": []
+    },
+    {
+      "id": "physical:adafruit_42d5b33c5be",
+      "variant": "adafruit_42d5b33c5bec07b4d095001feeca45a1_7",
+      "name": "Adafruit SHT31-D Sensirion Temperature/Humidity Sensor",
+      "status": "partial",
+      "source": "https://learn.adafruit.com/adafruit-sht31-d-temperature-and-humidity-sensor-breakout/pinouts",
+      "fieldSources": {
+        "operatingVoltage": "https://learn.adafruit.com/adafruit-sht31-d-temperature-and-humidity-sensor-breakout/pinouts",
+        "interfaces": "https://learn.adafruit.com/adafruit-sht31-d-temperature-and-humidity-sensor-breakout/pinouts",
+        "pinFunctions": "https://learn.adafruit.com/adafruit-sht31-d-temperature-and-humidity-sensor-breakout/pinouts"
+      },
+      "terminalCount": 7,
+      "pcbPositionMatches": 0,
+      "completePcbPositionCoverage": false,
+      "pcbLayoutView": null,
+      "documentedOnboardPullups": 0,
+      "pcbNetOnlyMatches": 0,
+      "pcbSource": null,
+      "unknownFields": [
+        "complete board absolute limits",
+        "total board current",
+        "board thermal limits",
+        "physical revision"
+      ],
+      "conflicts": []
+    },
+    {
+      "id": "physical:adafruit_9dc0edd41c0",
+      "variant": "adafruit_9dc0edd41c0e7e0c68cdbcc3c7c6d3d0_1",
+      "name": "Adafruit SHTC3 STEMMA QT",
+      "status": "partial",
+      "source": "https://learn.adafruit.com/adafruit-sensirion-shtc3-temperature-humidity-sensor/pinouts",
+      "fieldSources": {
+        "operatingVoltage": "https://learn.adafruit.com/adafruit-sensirion-shtc3-temperature-humidity-sensor/pinouts",
+        "interfaces": "https://learn.adafruit.com/adafruit-sensirion-shtc3-temperature-humidity-sensor/pinouts",
+        "pinFunctions": "https://learn.adafruit.com/adafruit-sensirion-shtc3-temperature-humidity-sensor/pinouts"
+      },
+      "terminalCount": 13,
+      "pcbPositionMatches": 0,
+      "completePcbPositionCoverage": false,
+      "pcbLayoutView": null,
+      "documentedOnboardPullups": 0,
+      "pcbNetOnlyMatches": 0,
+      "pcbSource": null,
+      "unknownFields": [
+        "complete board absolute limits",
+        "total board current",
+        "board thermal limits",
+        "physical revision"
+      ],
+      "conflicts": []
+    },
+    {
+      "id": "physical:adafruit_d0c922f5cb7",
+      "variant": "adafruit_d0c922f5cb7e8ff45b9228ad0983e61e_1",
+      "name": "Adafruit Si7021 Humidity and Temperature Sensor",
+      "status": "partial",
+      "source": "https://learn.adafruit.com/adafruit-si7021-temperature-plus-humidity-sensor/pinouts",
+      "fieldSources": {
+        "operatingVoltage": "https://learn.adafruit.com/adafruit-si7021-temperature-plus-humidity-sensor/pinouts",
+        "interfaces": "https://learn.adafruit.com/adafruit-si7021-temperature-plus-humidity-sensor/pinouts",
+        "pinFunctions": "https://learn.adafruit.com/adafruit-si7021-temperature-plus-humidity-sensor/pinouts"
+      },
+      "terminalCount": 13,
+      "pcbPositionMatches": 0,
+      "completePcbPositionCoverage": false,
+      "pcbLayoutView": null,
+      "documentedOnboardPullups": 0,
+      "pcbNetOnlyMatches": 0,
+      "pcbSource": null,
+      "unknownFields": [
+        "complete board absolute limits",
+        "total board current",
+        "board thermal limits",
+        "physical revision"
+      ],
+      "conflicts": []
+    },
+    {
+      "id": "physical:adafruit_6220ddee623",
+      "variant": "adafruit_6220ddee62398d885fd79aedffc82196_1",
+      "name": "Adafruit TCA9548A",
+      "status": "partial",
+      "source": "https://learn.adafruit.com/adafruit-tca9548a-1-to-8-i2c-multiplexer-breakout/pinouts",
+      "fieldSources": {
+        "operatingVoltage": "https://learn.adafruit.com/adafruit-tca9548a-1-to-8-i2c-multiplexer-breakout/pinouts",
+        "interfaces": "https://learn.adafruit.com/adafruit-tca9548a-1-to-8-i2c-multiplexer-breakout/pinouts",
+        "pinFunctions": "https://learn.adafruit.com/adafruit-tca9548a-1-to-8-i2c-multiplexer-breakout/pinouts",
+        "addressSelection": "https://learn.adafruit.com/adafruit-tca9548a-1-to-8-i2c-multiplexer-breakout/pinouts"
+      },
+      "terminalCount": 24,
+      "pcbPositionMatches": 0,
+      "completePcbPositionCoverage": false,
+      "pcbLayoutView": null,
+      "documentedOnboardPullups": 0,
+      "pcbNetOnlyMatches": 0,
+      "pcbSource": null,
+      "unknownFields": [
+        "complete board absolute limits",
+        "total board current",
+        "board thermal limits",
+        "physical revision"
+      ],
+      "conflicts": []
+    },
+    {
+      "id": "physical:adafruit_cc5b3ba2110",
+      "variant": "adafruit_cc5b3ba21102141e0b29d49141454cc8_1",
+      "name": "Adafruit TSL2561",
+      "status": "partial",
+      "source": "https://learn.adafruit.com/tsl2561/wiring-the-tsl2561-sensor",
+      "fieldSources": {
+        "operatingVoltage": "https://learn.adafruit.com/tsl2561/wiring-the-tsl2561-sensor",
+        "interfaces": "https://learn.adafruit.com/tsl2561/wiring-the-tsl2561-sensor",
+        "pinFunctions": "https://learn.adafruit.com/tsl2561/wiring-the-tsl2561-sensor"
+      },
+      "terminalCount": 7,
+      "pcbPositionMatches": 0,
+      "completePcbPositionCoverage": false,
+      "pcbLayoutView": null,
+      "documentedOnboardPullups": 0,
+      "pcbNetOnlyMatches": 0,
+      "pcbSource": null,
+      "unknownFields": [
+        "complete board absolute limits",
+        "total board current",
+        "board thermal limits",
+        "physical revision"
+      ],
+      "conflicts": []
+    },
+    {
+      "id": "physical:adafruit_4d9e2accc03",
+      "variant": "adafruit_4d9e2accc0383353784ce9dc4f9e5cc2_1",
+      "name": "Adafruit TSL2591",
+      "status": "partial",
+      "source": "https://learn.adafruit.com/adafruit-tsl2591/pinouts",
+      "fieldSources": {
+        "operatingVoltage": "https://learn.adafruit.com/adafruit-tsl2591/pinouts",
+        "interfaces": "https://learn.adafruit.com/adafruit-tsl2591/pinouts",
+        "pinFunctions": "https://learn.adafruit.com/adafruit-tsl2591/pinouts"
+      },
+      "terminalCount": 6,
+      "pcbPositionMatches": 0,
+      "completePcbPositionCoverage": false,
+      "pcbLayoutView": null,
+      "documentedOnboardPullups": 0,
+      "pcbNetOnlyMatches": 0,
+      "pcbSource": null,
+      "unknownFields": [
+        "complete board absolute limits",
+        "total board current",
+        "board thermal limits",
+        "physical revision"
+      ],
+      "conflicts": []
+    },
+    {
+      "id": "physical:adafruit_57fd8d68717",
+      "variant": "adafruit_57fd8d68717171f62a871f91acfcc723_1",
+      "name": "Adafruit VEML7700 STEMMA QT",
+      "status": "partial",
+      "source": "https://learn.adafruit.com/adafruit-veml7700/pinouts",
+      "fieldSources": {
+        "operatingVoltage": "https://learn.adafruit.com/adafruit-veml7700/pinouts",
+        "interfaces": "https://learn.adafruit.com/adafruit-veml7700/pinouts",
+        "pinFunctions": "https://learn.adafruit.com/adafruit-veml7700/pinouts"
+      },
+      "terminalCount": 13,
+      "pcbPositionMatches": 0,
+      "completePcbPositionCoverage": false,
+      "pcbLayoutView": null,
+      "documentedOnboardPullups": 0,
+      "pcbNetOnlyMatches": 0,
+      "pcbSource": null,
+      "unknownFields": [
+        "complete board absolute limits",
+        "total board current",
+        "board thermal limits",
+        "physical revision"
+      ],
+      "conflicts": []
+    },
+    {
+      "id": "physical:adafruit_f744bdce577",
+      "variant": "adafruit_f744bdce577b81d3e9eea180f60030cf_7",
+      "name": "Adafruit VL53L0X Time of Flight Distance Sensor",
+      "status": "partial",
+      "source": "https://learn.adafruit.com/adafruit-vl53l0x-micro-lidar-distance-sensor-breakout/pinouts",
+      "fieldSources": {
+        "operatingVoltage": "https://learn.adafruit.com/adafruit-vl53l0x-micro-lidar-distance-sensor-breakout/pinouts",
+        "supplyRails": "https://learn.adafruit.com/adafruit-vl53l0x-micro-lidar-distance-sensor-breakout/pinouts",
+        "interfaces": "https://learn.adafruit.com/adafruit-vl53l0x-micro-lidar-distance-sensor-breakout/pinouts",
+        "pinFunctions": "https://learn.adafruit.com/adafruit-vl53l0x-micro-lidar-distance-sensor-breakout/pinouts",
+        "dieSupplyAbsolute": "https://www.st.com/resource/en/datasheet/vl53l0x.pdf#page=19",
+        "dieIoAbsolute": "https://www.st.com/resource/en/datasheet/vl53l0x.pdf#page=19",
+        "dieIoModes": "https://www.st.com/resource/en/datasheet/vl53l0x.pdf#page=19",
+        "dieTemperature": "https://www.st.com/resource/en/datasheet/vl53l0x.pdf#page=19",
+        "onboardPullups": "https://github.com/adafruit/Adafruit-VL53L0X-ToF-Distance-Sensor-PCB/blob/1ef873512150740edc9798f90028facfa35fd81f/Adafruit%20VL53L0X.brd"
+      },
+      "terminalCount": 7,
+      "pcbPositionMatches": 7,
+      "completePcbPositionCoverage": true,
+      "pcbLayoutView": "complete",
+      "documentedOnboardPullups": 2,
+      "pcbNetOnlyMatches": 0,
+      "pcbSource": "https://github.com/adafruit/Adafruit-VL53L0X-ToF-Distance-Sensor-PCB/blob/1ef873512150740edc9798f90028facfa35fd81f/Adafruit%20VL53L0X.brd",
+      "unknownFields": [
+        "complete board absolute limits",
+        "total board current",
+        "board thermal limits",
+        "physical revision"
+      ],
+      "conflicts": []
+    },
+    {
+      "id": "physical:adafruit_7931cf4c6f6",
+      "variant": "adafruit_7931cf4c6f694138a7715c564f540c8e_1",
+      "name": "Adafruit VL6180X Time of Flight Distance Sensor",
+      "status": "partial",
+      "source": "https://learn.adafruit.com/adafruit-vl6180x-time-of-flight-micro-lidar-distance-sensor-breakout/pinouts",
+      "fieldSources": {
+        "operatingVoltage": "https://learn.adafruit.com/adafruit-vl6180x-time-of-flight-micro-lidar-distance-sensor-breakout/pinouts",
+        "interfaces": "https://learn.adafruit.com/adafruit-vl6180x-time-of-flight-micro-lidar-distance-sensor-breakout/pinouts",
+        "pinFunctions": "https://learn.adafruit.com/adafruit-vl6180x-time-of-flight-micro-lidar-distance-sensor-breakout/pinouts"
+      },
+      "terminalCount": 7,
+      "pcbPositionMatches": 0,
+      "completePcbPositionCoverage": false,
+      "pcbLayoutView": null,
+      "documentedOnboardPullups": 0,
+      "pcbNetOnlyMatches": 0,
+      "pcbSource": null,
+      "unknownFields": [
+        "complete board absolute limits",
+        "total board current",
+        "board thermal limits",
+        "physical revision"
+      ],
+      "conflicts": []
+    },
+    {
+      "id": "physical:adafruit_645ced1b0e3",
+      "variant": "adafruit_645ced1b0e3c90425a5ef2d022fc1a68_1",
+      "name": "Adafruit_BMP280",
+      "status": "partial",
+      "source": "https://learn.adafruit.com/adafruit-bmp280-barometric-pressure-plus-temperature-sensor-breakout/pinouts",
+      "fieldSources": {
+        "operatingVoltage": "https://learn.adafruit.com/adafruit-bmp280-barometric-pressure-plus-temperature-sensor-breakout/pinouts",
+        "interfaces": "https://learn.adafruit.com/adafruit-bmp280-barometric-pressure-plus-temperature-sensor-breakout/pinouts",
+        "pinFunctions": "https://learn.adafruit.com/adafruit-bmp280-barometric-pressure-plus-temperature-sensor-breakout/pinouts"
+      },
+      "terminalCount": 7,
+      "pcbPositionMatches": 0,
+      "completePcbPositionCoverage": false,
+      "pcbLayoutView": null,
+      "documentedOnboardPullups": 0,
+      "pcbNetOnlyMatches": 0,
+      "pcbSource": null,
+      "unknownFields": [
+        "complete board absolute limits",
+        "total board current",
+        "board thermal limits",
+        "physical revision"
+      ],
+      "conflicts": []
+    },
+    {
+      "id": "physical:adafruit_409e1e9f913",
+      "variant": "adafruit_409e1e9f913c9d15a531c472d9dd409e_1",
+      "name": "MCP9808 High Accuracy I2C Temperature Sensor",
+      "status": "partial",
+      "source": "https://learn.adafruit.com/adafruit-mcp9808-precision-i2c-temperature-sensor-guide/pinouts",
+      "fieldSources": {
+        "operatingVoltage": "https://learn.adafruit.com/adafruit-mcp9808-precision-i2c-temperature-sensor-guide/pinouts",
+        "interfaces": "https://learn.adafruit.com/adafruit-mcp9808-precision-i2c-temperature-sensor-guide/pinouts",
+        "pinFunctions": "https://learn.adafruit.com/adafruit-mcp9808-precision-i2c-temperature-sensor-guide/pinouts"
+      },
+      "terminalCount": 8,
+      "pcbPositionMatches": 0,
+      "completePcbPositionCoverage": false,
+      "pcbLayoutView": null,
+      "documentedOnboardPullups": 0,
+      "pcbNetOnlyMatches": 0,
+      "pcbSource": null,
+      "unknownFields": [
+        "complete board absolute limits",
+        "total board current",
+        "board thermal limits",
+        "physical revision"
+      ],
+      "conflicts": []
+    }
+  ]
+}

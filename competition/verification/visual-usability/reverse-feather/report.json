@@ -38,5 +38,7 @@
   },
   "physicalWire": true,
   "persisted": true,
+  "pcbHeaderPositions": 28,
+  "unverifiedPortLocations": 6,
   "errors": []
 }

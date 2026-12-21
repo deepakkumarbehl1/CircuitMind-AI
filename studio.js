@@ -995,7 +995,15 @@ function edit(){
    if(busInfo){
     const evidence=physical?.internalBusEvidence
     busInfo.hidden=!evidence
-    busInfo.textContent=evidence?'Source declares '+(physical.internal||[]).length+' internal connection groups · '+evidence.source+' · verify against the exact board revision.':''
+    busInfo.replaceChildren()
+    if(evidence){
+     busInfo.append('Source declares '+(physical.internal||[]).length+' internal connection groups. ')
+     if(/^https:\/\//i.test(evidence.source||'')){
+      const link=document.createElement('a');link.href=evidence.source;link.target='_blank';link.rel='noopener noreferrer'
+      link.textContent='View source ↗';busInfo.append(link,' · ')
+     }
+     busInfo.append('Verify the exact board revision.')
+    }
    }
    $('studioPinList').replaceChildren(...(physical?.pads||[]).map(pin=>{
     const item=document.createElement('li')
@@ -1542,7 +1550,7 @@ function library(){
     const incomplete=profileKind==='bare-ic'||profileKind==='schematic-symbol'||String(p.license||'').toUpperCase().includes('UNVERIFIED')||p.electricalStatus==='incomplete'
     evidenceBadge.textContent=p.geometryStatus==='illustrative-unverified'?'Illustrative board · physical pin positions unverified':p.assetStatus==='source-shared-illustration'?'Shared source drawing · verify physical board and pinout':p.assetStatus==='source-shared-module-artwork'?'Shared source board artwork · verify revision':p.assetStatus==='source-package-adapter'?'Shared '+p.packageArtwork.package+' adapter drawing · verify pinout':profileKind==='module-package'?'Module footprint · generated view, verify board':profileKind==='footprint-template'?'Package geometry only · no device pin functions':profileKind==='bare-ic'?'Bare IC/package · module not included':incomplete?'Evidence incomplete':p.assetStatus==='source-backed-illustration'?'Source illustration · verify board revision':p.assetStatus==='generated-package'?'Generated package view · verify pinout':p.asset?'Source artwork · electrical limits require evidence':p.type==='board'?'Illustrated board · verify layout':'Artwork unavailable'
     if(p.sourceReview)evidenceBadge.textContent='Source mapping requires review · artwork withheld'
-    if(p.boardLayoutEvidence)evidenceBadge.textContent='Module artwork · PCB positions matched'
+    if(p.boardLayoutEvidence)evidenceBadge.textContent=p.boardLayoutEvidence.partial?'Module artwork · some PCB positions matched':'Module artwork · PCB positions matched'
     if(p.identityConflict)evidenceBadge.textContent='Conflicting source pin counts · verify exact variant'
     evidenceBadge.dataset.status=incomplete||!['source-backed-physical-artwork','source-pcb-layout'].includes(p.assetStatus)?'incomplete':'documented-artwork'
     btn.title=(p.variant||p.name)+' · '+(p.license||'source tracked')+dimension+(profileKind==='bare-ic'?' · bare package, not a complete converter/module':'')

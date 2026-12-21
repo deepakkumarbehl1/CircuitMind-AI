@@ -110,15 +110,19 @@ function generate(){
  const evidence=require('../board-pin-evidence.js'),layouts=[]
  for(const board of evidence){
   const config=fs.readdirSync(dir).filter(f=>f.endsWith('-map.json')).map(f=>JSON.parse(fs.readFileSync(path.join(dir,f),'utf8'))).find(c=>c.variant===board.variant)
-  if(!config||board.pins.some(p=>p.status!=='board-position-matched'))continue
+  if(!config)continue
+  const positioned=board.pins.filter(p=>p.status==='board-position-matched')
+  if(!positioned.length||board.pins.some(p=>!['board-position-matched','port-net-matched-location-unverified'].includes(p.status)))continue
   const bytes=fs.readFileSync(path.join(dir,config.boardFile))
   if(crypto.createHash('sha256').update(bytes).digest('hex')!==config.boardSha256)throw Error('Board hash mismatch')
   const {svg,bounds:b}=render(bytes,config)
   const asset='assets/components/pcb-'+config.variant+'.svg'
-  const pins=board.pins.map(p=>({...p,x:(p.boardMm.x-b.left)/b.width,y:(b.top-p.boardMm.y)/b.height}))
+  const pins=positioned.map(p=>({...p,x:(p.boardMm.x-b.left)/b.width,y:(b.top-p.boardMm.y)/b.height}))
   if(pins.some(p=>p.x<0||p.x>1||p.y<0||p.y>1))throw Error('Pin outside board')
   fs.writeFileSync(path.join(__dirname,'..',asset),svg)
-  layouts.push({variant:board.variant,libraryRow:board.libraryRow,asset,width:b.width,height:b.height,pins:pins.map(({id,label,x,y})=>({id,label,x,y})),source:config.source,revision:config.revision,license:config.license,sha256:config.boardSha256})
+  const omittedPinIds=board.pins.filter(p=>p.status!=='board-position-matched').map(p=>p.id)
+  layouts.push({variant:board.variant,libraryRow:board.libraryRow,asset,width:b.width,height:b.height,pins:pins.map(({id,label,x,y})=>({id,label,x,y})),
+   ...(omittedPinIds.length?{partial:true,omittedPinIds}:{}),source:config.source,revision:config.revision,license:config.license,sha256:config.boardSha256})
  }
  fs.writeFileSync(path.join(__dirname,'../board-layouts.js'),"// Generated from pinned manufacturer PCB sources; see tools/render-eagle-layout.cjs.\n(function(){const layouts="+JSON.stringify(layouts,null,1)+";if(typeof module!=='undefined')module.exports=layouts;else window.CircuitMindBoardLayouts=layouts})()\n")
  return layouts

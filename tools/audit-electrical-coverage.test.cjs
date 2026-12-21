@@ -7,6 +7,8 @@ test('coverage requires all reviewed checks and exact PCB terminal matches',()=>
    checks:Object.fromEntries(requiredChecks.map(k=>[k,{result:'verified',source}]))}}}
  const proof={variant:'v',name:'board',source,pins:[{id:'a',label:'A',status:'board-position-matched'}]}
  assert.equal(summarize(profile,[proof]).status,'verified')
+ assert.equal(summarize(profile,[proof]).completePcbPositionCoverage,true)
+ assert.equal(summarize(profile,[{...proof,pins:[{...proof.pins[0],status:'port-net-matched-location-unverified'}]}]).completePcbPositionCoverage,false)
  delete profile.libraryElectricalEvidence.verification.checks.thermal
  assert.equal(summarize(profile,[proof]).status,'partial')
  profile.libraryElectricalEvidence.verification.checks.thermal={result:'not-applicable',source,reason:'Documented passive design'}

@@ -111,6 +111,196 @@
   "sha256": "1e1f41d7ce8e7c7cf1ce9f71684186378fff93980b69399ed1486062f2738f14"
  },
  {
+  "variant": "adafruit_b2adbcfe96d0f97ca6979475a8838735_1",
+  "libraryRow": "adafruit_b2adbcfe96d",
+  "asset": "assets/components/pcb-adafruit_b2adbcfe96d0f97ca6979475a8838735_1.svg",
+  "width": 50.8,
+  "height": 22.86,
+  "pins": [
+   {
+    "id": "connector24",
+    "label": "TXD0",
+    "x": 0.8750000000000001,
+    "y": 0.9444444444444444
+   },
+   {
+    "id": "connector25",
+    "label": "TX",
+    "x": 0.825,
+    "y": 0.9444444444444444
+   },
+   {
+    "id": "connector26",
+    "label": "RX",
+    "x": 0.775,
+    "y": 0.9444444444444444
+   },
+   {
+    "id": "connector27",
+    "label": "MISO",
+    "x": 0.725,
+    "y": 0.9444444444444444
+   },
+   {
+    "id": "connector28",
+    "label": "MOSI",
+    "x": 0.675,
+    "y": 0.9444444444444444
+   },
+   {
+    "id": "connector29",
+    "label": "SCK",
+    "x": 0.625,
+    "y": 0.9444444444444444
+   },
+   {
+    "id": "connector30",
+    "label": "A5",
+    "x": 0.5750000000000001,
+    "y": 0.9444444444444444
+   },
+   {
+    "id": "connector31",
+    "label": "A4",
+    "x": 0.525,
+    "y": 0.9444444444444444
+   },
+   {
+    "id": "connector32",
+    "label": "A3",
+    "x": 0.47500000000000003,
+    "y": 0.9444444444444444
+   },
+   {
+    "id": "connector33",
+    "label": "A2",
+    "x": 0.42500000000000004,
+    "y": 0.9444444444444444
+   },
+   {
+    "id": "connector34",
+    "label": "A1",
+    "x": 0.37500000000000006,
+    "y": 0.9444444444444444
+   },
+   {
+    "id": "connector35",
+    "label": "A0",
+    "x": 0.32500000000000007,
+    "y": 0.9444444444444444
+   },
+   {
+    "id": "connector36",
+    "label": "GND",
+    "x": 0.275,
+    "y": 0.9444444444444444
+   },
+   {
+    "id": "connector37",
+    "label": "3.3V",
+    "x": 0.225,
+    "y": 0.9444444444444444
+   },
+   {
+    "id": "connector38",
+    "label": "3.3V",
+    "x": 0.17500000000000002,
+    "y": 0.9444444444444444
+   },
+   {
+    "id": "connector39",
+    "label": "RESET",
+    "x": 0.125,
+    "y": 0.9444444444444444
+   },
+   {
+    "id": "connector40",
+    "label": "VBAT",
+    "x": 0.32500000000000007,
+    "y": 0.05555555555555554
+   },
+   {
+    "id": "connector41",
+    "label": "EN",
+    "x": 0.37500000000000006,
+    "y": 0.05555555555555554
+   },
+   {
+    "id": "connector42",
+    "label": "VBUS",
+    "x": 0.42500000000000004,
+    "y": 0.05555555555555554
+   },
+   {
+    "id": "connector43",
+    "label": "D13",
+    "x": 0.47500000000000003,
+    "y": 0.05555555555555554
+   },
+   {
+    "id": "connector44",
+    "label": "D12",
+    "x": 0.525,
+    "y": 0.05555555555555554
+   },
+   {
+    "id": "connector45",
+    "label": "D11",
+    "x": 0.5750000000000001,
+    "y": 0.05555555555555554
+   },
+   {
+    "id": "connector46",
+    "label": "D10",
+    "x": 0.625,
+    "y": 0.05555555555555554
+   },
+   {
+    "id": "connector47",
+    "label": "D9",
+    "x": 0.675,
+    "y": 0.05555555555555554
+   },
+   {
+    "id": "connector48",
+    "label": "D6",
+    "x": 0.725,
+    "y": 0.05555555555555554
+   },
+   {
+    "id": "connector49",
+    "label": "D5",
+    "x": 0.775,
+    "y": 0.05555555555555554
+   },
+   {
+    "id": "connector50",
+    "label": "SCL",
+    "x": 0.825,
+    "y": 0.05555555555555554
+   },
+   {
+    "id": "connector51",
+    "label": "SDA",
+    "x": 0.8750000000000001,
+    "y": 0.05555555555555554
+   }
+  ],
+  "partial": true,
+  "omittedPinIds": [
+   "connector5",
+   "connector6",
+   "connector7",
+   "connector8",
+   "connector71",
+   "connector72"
+  ],
+  "source": "https://github.com/adafruit/Adafruit-ESP32-S3-Reverse-TFT-Feather-PCB/blob/633459d74623227a18f7c4b1594db0840ba5592d/Adafruit%20ESP32-S3%20Reverse%20TFT%20Feather.brd",
+  "revision": "633459d74623227a18f7c4b1594db0840ba5592d",
+  "license": "CC BY-SA 3.0",
+  "sha256": "af760d002fb4a645a7e40f48b2b1b82fc0b280c41e40fdbfc90ce77b189775ef"
+ },
+ {
   "variant": "adafruit_b5f9951570be0e9678775cd7193acf99_1",
   "libraryRow": "adafruit_b5f9951570b",
   "asset": "assets/components/pcb-adafruit_b5f9951570be0e9678775cd7193acf99_1.svg",

@@ -46,6 +46,16 @@ async function main(){
   await aliases.locator('summary').click()
   assert.ok(await aliases.getByText('A0 · GPIO18',{exact:true}).isVisible())
   assert.ok(!(await evidence.innerText()).includes('[object Object]'))
+  const pinPanel=page.locator('#studioSelectedName').locator('..').locator('..').locator('details').first()
+  if(!(await pinPanel.evaluate(el=>el.open)))await pinPanel.locator(':scope > summary').click()
+  await page.locator('#studioFullPinMap').click()
+  const dialog=page.locator('.physical-pin-map')
+  await dialog.getByRole('button',{name:'View manufacturer PCB layout'}).click()
+  assert.ok(await dialog.getByText(/6 port locations are unverified/).isVisible())
+  assert.equal(await dialog.locator('[data-pin-id]').count(),28)
+  const out=process.env.CIRCUITMIND_EVIDENCE_DIR||'.review/reverse-feather'
+  fs.mkdirSync(out,{recursive:true});await page.screenshot({path:out+'/pcb-pin-map.png'})
+  await dialog.getByRole('button',{name:'Close',exact:true}).click()
   await page.reload();await page.waitForFunction(()=>document.documentElement.dataset.startup==='ready')
   assert.equal(await page.evaluate(()=>window.CircuitMindStudio.getCircuit().wires.length),1)
   assert.deepEqual(errors,[])
@@ -57,9 +67,8 @@ async function main(){
   if(await page.locator('#pick').isVisible())await page.getByText('Edit tools',{exact:true}).click()
   if(!(await evidence.evaluate(el=>el.open)))await evidence.locator(':scope > summary').click()
   await evidence.locator('details').filter({hasText:'Controller GPIOs'}).locator('summary').click()
-  const out=process.env.CIRCUITMIND_EVIDENCE_DIR||'.review/reverse-feather'
-  fs.mkdirSync(out,{recursive:true});await page.screenshot({path:out+'/studio.png'})
-  fs.writeFileSync(out+'/report.json',JSON.stringify({board,physicalWire:true,persisted:true,errors},null,2)+'\n')
+  await page.screenshot({path:out+'/studio.png'})
+  fs.writeFileSync(out+'/report.json',JSON.stringify({board,physicalWire:true,persisted:true,pcbHeaderPositions:28,unverifiedPortLocations:6,errors},null,2)+'\n')
   console.log('Reverse Feather placement, GPIO mapping, wiring and reload passed')
  }finally{await browser?.close();await new Promise(ok=>server.close(ok))}
 }

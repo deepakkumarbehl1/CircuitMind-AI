@@ -1,0 +1,10 @@
+{
+  "modules": [
+    "BME280",
+    "VL53L0X"
+  ],
+  "sourceLinks": true,
+  "physicalWires": 1,
+  "persisted": true,
+  "errors": []
+}

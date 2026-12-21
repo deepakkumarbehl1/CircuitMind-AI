@@ -129,3 +129,5 @@ The previous assistant response and the current thread’s prior prompts are par
 [Bosch and ST sensor limits](verification/visual-usability/bosch-st-sensor-limits/README.md) records regulated-rail checks and current evidence coverage.
 
 [Reverse TFT Feather](verification/visual-usability/reverse-feather/README.md) records source-bound GPIO aliases and production browser verification.
+
+[Board pull-ups](verification/visual-usability/board-pullups/README.md) records pinned resistor-net extraction and Studio evidence.

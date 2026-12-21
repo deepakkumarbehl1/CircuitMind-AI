@@ -538,3 +538,7 @@ pinned, licensed board files and exact revision evidence as they become availabl
 ## Reverse TFT Feather follow-up
 
 [Source review and browser evidence](../competition/verification/visual-usability/reverse-feather/README.md) adds exact-board GPIO aliases and shared PCB nets. The registry has 35 partial source-backed profiles; full manufacturer verification remains open.
+
+## Manufacturer PCB pull-up follow-up
+
+[Source-backed pull-ups](../competition/verification/visual-usability/board-pullups/README.md) now expose exact resistor nets for three breakout variants and inform supporting-component review. The Feather has a partial PCB view with six port positions omitted. The coverage audit reports 35 partial electrical profiles, three complete PCB position sets, one partial set and zero fully verified profiles. The broad goal remains open.

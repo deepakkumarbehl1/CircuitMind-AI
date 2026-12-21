@@ -77,7 +77,7 @@
   const pcb=part.boardLayoutEvidence
   const displayPart=layoutView&&pcb?{
    ...part,w:pcb.width*10,h:pcb.height*10,asset:pcb.asset,assetStatus:'source-pcb-layout',
-   pads:part.pads.map(pin=>{const pos=pcb.pins.find(p=>p.id===pin.id);return {...pin,x:pos.x*pcb.width*10,y:pos.y*pcb.height*10}})
+   pads:part.pads.flatMap(pin=>{const pos=pcb.pins.find(p=>p.id===pin.id);return pos?[{...pin,x:pos.x*pcb.width*10,y:pos.y*pcb.height*10}]:[]})
   }:part
   const ns='http://www.w3.org/2000/svg',plan=layout(displayPart)
   const el=(tag,attrs={})=>{const n=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(attrs))n.setAttribute(k,String(v));return n}
@@ -117,14 +117,14 @@
    link.textContent='Manufacturer header guide · '+headerDoc.revision;dialog.append(link)
   }
   if(!headerDoc)root.CircuitMindPinAgreement?.load().then(index=>{
-   agreement.textContent=root.CircuitMindPinAgreement.describe(root.CircuitMindPinAgreement.match(index,part))
+   agreement.textContent=(layoutView?'PCB positions are matched to the manufacturer board source. ':'Assembled view. ')+root.CircuitMindPinAgreement.describe(root.CircuitMindPinAgreement.match(index,part))
   }).catch(()=>{agreement.textContent='Source comparison unavailable. Verify the physical pinout before wiring.'})
   if(pcb){
    const toggle=document.createElement('button');toggle.type='button'
    toggle.textContent=layoutView?'View assembled module':'View manufacturer PCB layout'
    toggle.onclick=()=>{dialog.close();open(part,{art,locate,layoutView:!layoutView})}
    dialog.append(toggle)
-   if(layoutView){const note=document.createElement('p');note.textContent='Source-derived top PCB layout. Canvas artwork remains the assembled module view.';dialog.append(note)}
+   if(layoutView){const note=document.createElement('p');note.textContent='Source-derived top PCB layout. Canvas artwork remains the assembled module view.'+(pcb.partial?' '+pcb.omittedPinIds.length+' port locations are unverified and omitted from this view. View the assembled module for those terminals.':'');dialog.append(note)}
   }
   const illustration=root.CircuitMindPinAgreement?.illustrationMatch(part)
   if(illustration){

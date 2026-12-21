@@ -1,4 +1,11 @@
 // Deterministic supporting-component rules driven by documented profiles and actual nets.
+function hasDocumentedI2cPullups(profile){
+ const evidence=profile.onboardPullups
+ if(!evidence||!/^https:\/\//i.test(evidence.source||'')||!Array.isArray(evidence.connections))return false
+ const valid=evidence.connections.filter(r=>['SDA','SCL'].includes(r.role)&&r.railPin&&r.signalPin&&
+  r.resistor&&Number.isFinite(r.resistanceOhm)&&r.resistanceOhm>0)
+ return valid.some(a=>a.role==='SDA'&&valid.some(b=>b.role==='SCL'&&a.railPin===b.railPin&&a.resistor!==b.resistor&&a.signalPin!==b.signalPin))
+}
 function resolveDependencies(component,netlist=[],profiles={},context){
  const p=profiles[component.profile||component.id]||component.electrical||{},out=[],has=k=>netlist.some(n=>n.kind===k||n.category===k||n.label===k),requirements=component.supportingRequirements||p.supportingRequirements||[]
  for(const r of requirements){
@@ -35,6 +42,13 @@ function resolveDependencies(component,netlist=[],profiles={},context){
    finding('Supporting component is present but connection or documented rating is unsuitable.','Review',false)
   }
  }
- if(p.logicVoltage?.value==='Echo is 5V logic'&&!has('level-shifter')&&!has('voltage-divider'))out.push({kind:'voltage-divider',reason:'5V Echo must be reduced before a 3.3V GPIO',severity:'Critical'});if(p.interfaces?.includes('I2C')&&!has('pull-up')&&!requirements.some(r=>r.kind==='pull-up-resistor'))out.push({kind:'pull-up',reason:'I2C requires documented pull-up resistors unless already present',severity:'Review'});if(p.interfaces?.includes('PWM')&&!has('motor-decoupling'))out.push({kind:'motor-decoupling',reason:'Motor supply needs local bulk/ceramic decoupling',severity:'Warning'});if(p.current?.value&&/4A|1\.5A/.test(String(p.current.value))&&!has('power-supply'))out.push({kind:'power-supply',reason:'High-current load requires a documented supply and return path',severity:'Critical'});if(!has('common-ground')&&p.interfaces?.length)out.push({kind:'common-ground',reason:'Signal interfaces require a verified common ground',severity:'Review'});return out
+ if(p.logicVoltage?.value==='Echo is 5V logic'&&!has('level-shifter')&&!has('voltage-divider'))out.push({kind:'voltage-divider',reason:'5V Echo must be reduced before a 3.3V GPIO',severity:'Critical'})
+ const declaredInterfaces=p.interfaces||p.fields?.interfaces?.value
+ const interfaces=Array.isArray(declaredInterfaces)?declaredInterfaces:[]
+ if(interfaces.includes('I2C')&&!hasDocumentedI2cPullups(p)&&!has('pull-up')&&!requirements.some(r=>r.kind==='pull-up-resistor'))out.push({kind:'pull-up',reason:'I2C requires documented pull-up resistors unless already present',severity:'Review'})
+ if(p.interfaces?.includes('PWM')&&!has('motor-decoupling'))out.push({kind:'motor-decoupling',reason:'Motor supply needs local bulk/ceramic decoupling',severity:'Warning'})
+ if(p.current?.value&&/4A|1\.5A/.test(String(p.current.value))&&!has('power-supply'))out.push({kind:'power-supply',reason:'High-current load requires a documented supply and return path',severity:'Critical'})
+ if(!has('common-ground')&&p.interfaces?.length)out.push({kind:'common-ground',reason:'Signal interfaces require a verified common ground',severity:'Review'})
+ return out
 }
-if(typeof module!=='undefined')module.exports={resolveDependencies};else window.resolveDependencies=resolveDependencies
+if(typeof module!=='undefined')module.exports={resolveDependencies,hasDocumentedI2cPullups};else window.resolveDependencies=resolveDependencies

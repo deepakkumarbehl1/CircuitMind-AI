@@ -42,10 +42,16 @@ async function main(){
   const evidence=page.locator('#studioSelectedEvidence')
   if(!(await evidence.evaluate(el=>el.open)))await evidence.locator('summary').click()
   assert.match(await evidence.getByRole('link',{name:'Die I/O supply source ↗'}).getAttribute('href'),/bosch-sensortec/)
+  assert.match(await evidence.getByRole('link',{name:'Onboard pullups source ↗'}).getAttribute('href'),/Adafruit-BME280-Breakout-PCB/)
+  assert.match(await evidence.innerText(),/R7 10000 Ω/)
+  const out=process.env.CIRCUITMIND_EVIDENCE_DIR||'.review/sensor-die-limits'
+  if(await page.locator('#pick').isVisible())await page.getByText('Edit tools',{exact:true}).click()
+  await evidence.getByText(/Onboard pullups:.*R7 10000 Ω/).scrollIntoViewIfNeeded()
+  fs.mkdirSync(out,{recursive:true});await page.screenshot({path:out+'/onboard-pullups.png'})
+  if(!(await page.locator('#pick').isVisible()))await page.getByText('Edit tools',{exact:true}).click()
   await page.locator('#pick').selectOption('1')
   assert.match(await evidence.getByRole('link',{name:'Die supply absolute source ↗'}).getAttribute('href'),/st\.com/)
   if(await page.locator('#pick').isVisible())await page.getByText('Edit tools',{exact:true}).click()
-  const out=process.env.CIRCUITMIND_EVIDENCE_DIR||'.review/sensor-die-limits'
   fs.mkdirSync(out,{recursive:true});await page.screenshot({path:out+'/studio.png'})
   await page.reload();await page.waitForFunction(()=>document.documentElement.dataset.startup==='ready')
   assert.equal(await page.evaluate(()=>window.CircuitMindStudio.getCircuit().wires.length),1)

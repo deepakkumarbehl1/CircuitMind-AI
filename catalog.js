@@ -139,6 +139,14 @@
   const evidence=window.CircuitMindModuleEvidence?.evidenceFor(p)
   if(!evidence)continue
   p.libraryElectricalEvidence=evidence;p.electricalProfileKey=p.variant;p.documentedElectricalProfile=evidence
+  const pullups=window.CircuitMindBoardPullups?.find(b=>b.variant===p.variant&&b.name===p.name&&
+   b.source===p.boardPinEvidence?.source&&b.revision===p.boardPinEvidence?.revision)
+  if(pullups&&pullups.pullups.every(r=>p.pads.some(pin=>pin.id===r.signalPin)&&p.pads.some(pin=>pin.id===r.railPin))){
+   evidence.onboardPullups={source:pullups.source,revision:pullups.revision,connections:pullups.pullups}
+   evidence.fields.onboardPullups={value:pullups.pullups.map(r=>r.role+': '+r.resistor+' '+r.resistanceOhm+' Ω to '+r.railLabel).join(' · '),
+    source:pullups.source,ratingType:'board-netlist',condition:'Physical PCB resistor values and nets. Check rail voltage and bus mode before use.'}
+   evidence.sources.push(pullups.source)
+  }
   // Only source-bound controller aliases become allocatable GPIOs. Preserve
   // physical IDs and coordinates, including unmapped and repeated terminals.
   const aliases=evidence.fields.controllerGpios?.value
@@ -167,9 +175,15 @@
  const boardLayouts=new Map((window.CircuitMindBoardLayouts||[]).map(b=>[b.variant+'|'+b.libraryRow,b]))
  for(const p of profiles){
   const layout=boardLayouts.get(p.variant+'|'+p.id.replace(/^physical:/,''))
-  if(!layout||layout.pins.length!==p.pads.length)continue
+  if(!layout||(!layout.partial&&layout.pins.length!==p.pads.length))continue
   const pins=new Map(layout.pins.map(pin=>[pin.id,pin]))
-  if(!p.pads.every(pin=>pins.get(pin.id)?.label===pin.label))continue
+  if(!layout.pins.every(pin=>p.pads.some(pad=>pad.id===pin.id&&pad.label===pin.label)))continue
+  if(layout.partial){
+   const omitted=new Set(layout.omittedPinIds||[])
+   const proof=window.CircuitMindBoardPinEvidence?.find(b=>b.variant===p.variant&&b.libraryRow===layout.libraryRow&&b.source===layout.source&&b.revision===layout.revision)
+   if(!proof||pins.size+omitted.size!==p.pads.length||!p.pads.every(pin=>pins.has(pin.id)!==omitted.has(pin.id))||
+    !layout.pins.every(pin=>proof.pins.some(p=>p.id===pin.id&&p.label===pin.label&&p.status==='board-position-matched')))continue
+  }else if(!p.pads.every(pin=>pins.get(pin.id)?.label===pin.label))continue
   p.boardLayoutEvidence={...layout,asset:'/'+layout.asset}
  }
  // Keep every source row for provenance and audit, but expose one deterministic

@@ -170,9 +170,26 @@ test('ADS1115 manufacturer input limits follow the actual supply and return on e
 function registry(){
  const context={window:{addEventListener(){}},document:{getElementById(){return null}}}
  vm.createContext(context)
- for(const f of ['pin-agreement-signature.js','coreLibrary.js','adafruitLibrary.js','kicadPackageLibrary.js','imported-library.js','electrical-profiles.js','module-electrical-evidence.js','reference-modules.js','board-pin-evidence.js','catalog.js','components.js'])vm.runInContext(fs.readFileSync(f,'utf8'),context)
+ for(const f of ['pin-agreement-signature.js','coreLibrary.js','adafruitLibrary.js','kicadPackageLibrary.js','imported-library.js','electrical-profiles.js','module-electrical-evidence.js','reference-modules.js','board-pin-evidence.js','board-pullups.js','catalog.js','components.js'])vm.runInContext(fs.readFileSync(f,'utf8'),context)
  return context.window
 }
+
+test('pinned PCB pull-ups reach placed profiles and prevent duplicate supporting-part advice',()=>{
+ const w=registry(),{resolveDependencies,hasDocumentedI2cPullups}=require('./dependency-rules')
+ for(const query of ['BME280','VL53L0X','ADS1115']){
+  const p=w.CircuitMindPhysicalLibrary.search(query).find(p=>p.libraryElectricalEvidence?.onboardPullups)
+  assert.ok(p,query)
+  const e=w.CircuitMindParts.peripheral(p).electricalEvidence
+  assert.equal(e.onboardPullups.connections.length,2)
+  assert.ok(e.onboardPullups.connections.every(r=>r.resistanceOhm===10000))
+  assert.ok(hasDocumentedI2cPullups(e))
+  const review=profile=>resolveDependencies({electrical:profile},[]).some(f=>f.kind==='pull-up')
+  assert.equal(review(e),false)
+  assert.equal(review({...e,onboardPullups:null}),true)
+  const incomplete={...e,onboardPullups:{...e.onboardPullups,connections:e.onboardPullups.connections.slice(0,1)}}
+  assert.equal(review(incomplete),true)
+ }
+})
 
 test('Reverse TFT Feather loads only documented GPIO aliases and shared physical nets',()=>{
  const w=registry(),p=w.CircuitMindPhysicalLibrary.search('ESP32-S3 Reverse TFT Feather').find(p=>p.libraryElectricalEvidence)
