@@ -53,7 +53,7 @@ async function main(){
   const counts={}
   for(const r of rows)counts[r.status]=(counts[r.status]||0)+1
   const problems=rows.filter(r=>r.problem||(r.status==='source-image'&&!decoded[r.asset]))
-  const out='competition/verification/visual-usability/production-followup/component-render-audit'
+  const out=process.env.CIRCUITMIND_EVIDENCE_DIR||'competition/verification/visual-usability/production-followup/component-render-audit'
   fs.mkdirSync(out,{recursive:true})
   fs.writeFileSync(out+'/registry.jsonl',rows.map(r=>JSON.stringify(r)).join('\n')+'\n')
   const report={total,checked:rows.length,counts,uniqueSourceImages:assets.length,decodedImages:Object.values(decoded).filter(Boolean).length,problems,pageErrors:errors,scope:'Production renderer markup and browser image decoding. Source geometry and variant accuracy require separate evidence; labelled fallbacks are not physical artwork.'}

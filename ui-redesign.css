@@ -317,6 +317,13 @@ main[data-route=Code] #workspaceContext .context-actions{display:none}
 #map .wire-flow{pointer-events:none;stroke:#b7fff1;stroke:color-mix(in srgb,var(--flow-color,#53e5c1) 48%,white);stroke-width:1.15px;stroke-dasharray:5 19;vector-effect:non-scaling-stroke;opacity:1;animation:wire-flow 1.4s linear infinite}
 body[data-wire-motion="off"] #map .wire-flow{display:none}
 @keyframes wire-flow{to{stroke-dashoffset:-24}}
+/* Trace each newly connected wire along its routed path, then show flow. */
+#map .wire-appearing{vector-effect:none;stroke-width:var(--draw-width,1.7px);stroke-dasharray:var(--draw-length) var(--draw-length);stroke-dashoffset:var(--draw-length);animation:wire-draw .85s linear var(--draw-delay,0s) both}
+@keyframes wire-draw{to{stroke-dashoffset:0}}
+#map .wire-flow-wait{opacity:0;animation:wire-flow 1.4s linear infinite,wire-flow-visible .01s step-end var(--reveal-remaining,.85s) forwards}
+@keyframes wire-flow-visible{to{opacity:1}}
+body[data-wire-motion="off"] #map .wire-appearing{animation:none;stroke-dasharray:none;stroke-dashoffset:0}
+@media(prefers-reduced-motion:reduce){#map .wire-appearing{animation:none;stroke-dasharray:none;stroke-dashoffset:0}}
 @media(prefers-reduced-motion:reduce){#map .wire-flow{display:none;animation:none}}
 /* Expanded physical pin maps keep every available label readable. */
 .physical-pin-map{width:min(960px,94vw);max-width:94vw;max-height:96vh;padding:20px;border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--text)}

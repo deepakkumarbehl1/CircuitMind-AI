@@ -12,7 +12,7 @@
   return pending
  }
  function match(index,part,registry=root.CircuitMindPhysicalLibrary){
-  if(!part||!['source-backed-physical-artwork','generated-package'].includes(part.assetStatus))return null
+  if(!part||!['source-backed-physical-artwork','source-shared-illustration','generated-package'].includes(part.assetStatus))return null
   // Saved projects may contain edited or older snapshots. Verify geometry
   // against the current definition even if the snapshot carries a signature.
   const current=registry?.get(part.id,part.variant)
@@ -34,10 +34,12 @@
   const record=variants.map(v=>index.records.get(id+'|'+v+'|'+artwork))
    .find(r=>r?.signature===signature)
   if(part.assetStatus==='generated-package'&&record?.scope!=='kicad-symbol-footprint')return null
-  if(part.assetStatus==='source-backed-physical-artwork'&&record?.scope==='kicad-symbol-footprint')return null
-  return record?{...record,sha256:index.sources.get(record.source)}:null
+  if(part.assetStatus!=='generated-package'&&record?.scope==='kicad-symbol-footprint')return null
+  return record?{...record,sha256:index.sources.get(record.source),
+   sharedIllustration:part.assetStatus==='source-shared-illustration'}:null
  }
  function describe(record){
+  if(record?.sharedIllustration)return 'Pin names and positions match the pinned Fritzing drawing. The artwork is shared with other identities and does not establish the exact physical board.'
   if(record?.scope==='kicad-symbol-footprint')return 'Pin numbers, names, electrical types and positions match the pinned KiCad symbol and footprint ('+record.source+', SHA-256 '+record.sha256?.slice(0,12)+'). This is a package projection; operating limits and assembled-board wiring remain unverified.'
   return record?'All displayed pin names and positions match the pinned Fritzing drawing within source rounding ('+record.source+', SHA-256 '+record.sha256?.slice(0,12)+'). This does not certify the physical hardware.':
    'No matching source comparison is available for this displayed variant. Verify the physical pinout before wiring.'
@@ -62,5 +64,5 @@
   return 'registry-identity-or-pin-geometry-differs'
  }
  root.CircuitMindPinAgreement={load,match,describe,unmatchedReason,illustrationMatch}
- if(typeof module!=='undefined')module.exports={match,illustrationMatch}
+ if(typeof module!=='undefined')module.exports={match,describe,illustrationMatch}
 })(typeof window!=='undefined'?window:globalThis)

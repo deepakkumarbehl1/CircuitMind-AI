@@ -1,0 +1,13 @@
+{
+  "total": 6104,
+  "checked": 6104,
+  "counts": {
+    "source-image": 5869,
+    "labelled-fallback": 235
+  },
+  "uniqueSourceImages": 3635,
+  "decodedImages": 3635,
+  "problems": [],
+  "pageErrors": [],
+  "scope": "Production renderer markup and browser image decoding. Source geometry and variant accuracy require separate evidence; labelled fallbacks are not physical artwork."
+}

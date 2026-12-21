@@ -33,6 +33,7 @@
     'generated-package':'Generated package view · not a complete module',
     'source-package-adapter':'Shared package illustration · verify pinout',
     'source-shared-module-artwork':'Shared board artwork · verify revision',
+    'source-shared-illustration':'Shared source drawing · verify physical artwork and pinout',
     'illustrated-provisional':'Provisional illustration · verify physical positions',
     'virtual-instrument':'Virtual instrument · simulation only',
     'source-backed-illustration':'Source illustration · verify physical revision'

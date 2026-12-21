@@ -458,6 +458,8 @@ function detectRoutedCrossings(wires,paths){
 }
 function crossingIsConnected(crossing){return Boolean((d.crossings||[]).some(item=>(item.a===crossing.a&&item.b===crossing.b)||(item.a===crossing.b&&item.b===crossing.a))) }
 let terminalHits=[]
+// Keep the reveal clock across canvas redraws while a new wire is drawn.
+const wireRevealStarts=new Map(),wireRevealDuration=850
 const wireRouteCache=new Map()
 function renderCanvas(){
  const all=layout(),b=all[0].p,allConnections=Parts.edges(d),connections=allConnections.filter(pair=>!pair.virtual)
@@ -527,8 +529,15 @@ function renderCanvas(){
   const configured=/^#[0-9a-f]{6}$/i.test(requested)?requested:'#53e5c1'
   const color=({ground:'#a3b6ce',power:'#ff6c78'})[h.kind]||(t.label==='SCL'?'#fac85d':configured)
   const route=routedPath(from,to,a,z),path=route.path
+  const edge=Parts.edgeKey([a,z]),elapsed=performance.now()-(wireRevealStarts.get(edge)??-Infinity)
+  const revealing=route.resolved&&elapsed<wireRevealDuration
+  if(!revealing)wireRevealStarts.delete(edge)
+  const revealClass=revealing?' wire-appearing':''
+  const drawLength=(route.points||[]).slice(1).reduce((sum,p,i)=>sum+Math.hypot(p.x-route.points[i].x,p.y-route.points[i].y),0)
+  const revealAttrs=revealing?' style="--draw-length:'+Math.max(.01,drawLength)+'px;--draw-width:'+(1.7/zoomScale)+'px;--draw-delay:-'+Math.max(0,elapsed)/1000+'s"':''
+  const flowStyle='--flow-color:'+HardwareArt.esc(color)+(revealing?';--reveal-remaining:'+Math.max(0,wireRevealDuration-elapsed)/1000+'s':'')
   if(route.points)wirePaths.set(Parts.edgeKey([a,z]),route.points)
-  wires+='<g data-route="'+(route.resolved?'resolved':'unresolved')+'" data-wire="'+i+'" data-selected="'+(highlighted.has(i)?'true':'false')+'" tabindex="0" role="button" aria-label="Wire '+HardwareArt.esc(h.id+' '+h.label+' to '+t.label)+'. Shift-click to highlight this net."><title>'+HardwareArt.esc(h.id+' '+h.label+' → '+t.label)+' · Click to disconnect · Shift-click to highlight net</title><path class="wire-hit" d="'+path+'" stroke="transparent" stroke-width="16" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path class="wire-visible'+(highlighted.has(i)?' wire-selected':'')+'" d="'+path+'" stroke="'+color+'" stroke-dasharray="'+(route.resolved?'none':'5 5')+'" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'+(route.resolved?'<path class="wire-flow" style="--flow-color:'+HardwareArt.esc(color)+'" d="'+path+'" fill="none" stroke-linecap="round" stroke-linejoin="round"/>':'')+'</g>'
+  wires+='<g data-route="'+(route.resolved?'resolved':'unresolved')+'" data-wire="'+i+'" data-revealing="'+revealing+'" tabindex="0" role="button" aria-label="Wire '+HardwareArt.esc(h.id+' '+h.label+' to '+t.label)+'. Shift-click to highlight this net."><title>'+HardwareArt.esc(h.id+' '+h.label+' → '+t.label)+' · Click to disconnect · Shift-click to highlight net</title><path class="wire-hit" d="'+path+'" stroke="transparent" stroke-width="16" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path class="wire-visible'+revealClass+(highlighted.has(i)?' wire-selected':'')+'"'+revealAttrs+' d="'+path+'" stroke="'+color+'" stroke-dasharray="'+(route.resolved?'none':'5 5')+'" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'+(route.resolved?'<path class="wire-flow'+(revealing?' wire-flow-wait':'')+'" style="'+flowStyle+'" d="'+path+'" fill="none" stroke-linecap="round" stroke-linejoin="round"/>':'')+'</g>'
  })
  const crossings=detectRoutedCrossings(d.wires||[],wirePaths),crossingMarkup=crossings.map(crossing=>{
   const connected=crossingIsConnected(crossing),id=HardwareArt.esc(crossing.a+'~'+crossing.b)
@@ -721,7 +730,14 @@ function duplicateSelection(){
  for(const i of targets){const source=d.loads[i],copy=structuredClone(source);copy.instanceId='instance-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,7);copy.x=(source.x??515)+offset;copy.y=(source.y??35)+offset;if(copy.signals)copy.signals.forEach(signal=>{signal.pin=NaN});if(copy.bus){copy.pin=NaN;copy.clock=NaN}delete copy.wires;d.loads.push(copy);added.push(d.loads.length-1)}
  idx=added[added.length-1];selectedParts.clear();added.forEach(i=>selectedParts.add(i));edit();fit();$('hint').textContent=added.length+' independent component'+(added.length===1?'':'s')+' duplicated.'
 }
-function connectCanvasTerminals(first,last,remove=false){return Parts.connect(d,first,last,remove)}
+function connectCanvasTerminals(first,last,remove=false,animate=false){
+ const result=Parts.connect(d,first,last,remove)
+ if(animate&&!remove){
+  if(wireRevealStarts.size>500)wireRevealStarts.clear()
+  wireRevealStarts.set(Parts.edgeKey([first,last]),performance.now())
+ }
+ return result
+}
 function wire(first,last){
  if((first&&Parts.ref(d,first)?.pad?.locked)||(last&&Parts.ref(d,last)?.pad?.locked)){
   selectedPad=null;renderCanvas();$('hint').textContent='This terminal is reserved or unavailable for wiring.';return
@@ -734,7 +750,7 @@ function wire(first,last){
  selectedPad=null
  try{
   const state=snapshot()
-  connectCanvasTerminals(first,last)
+  connectCanvasTerminals(first,last,false,true)
   remember(state);idx=Math.max(first.i,last.i,0);edit()
   $('hint').textContent=describe(first)+' → '+describe(last)
  }catch(e){renderCanvas();$('hint').textContent=e.message}

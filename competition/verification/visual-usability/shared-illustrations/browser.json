@@ -1,0 +1,37 @@
+{
+  "results": [
+    {
+      "kind": "complete-module",
+      "id": "physical:f94c65f688b866532af1",
+      "variant": "20mm_8x8_dot_matrix_column_cathode_led_display",
+      "artwork": "/assets/parts/4674d82624092938e74db99a59013c41a8e6d9287b57df8f0d1bc1179d0fe09e.svg",
+      "wired": true,
+      "reloaded": true
+    },
+    {
+      "kind": "physical-component",
+      "id": "physical:fe1285c51a42bb519b2f",
+      "variant": "1238DBdfgDC00-vofdghfhjaer",
+      "artwork": "/assets/parts/c50e0c30a5076a0bdedabac6c94760d00d9c4da4474159958d28567eb3ed00b7.svg",
+      "wired": true,
+      "reloaded": true
+    },
+    {
+      "kind": "discrete-component",
+      "id": "physical:5d63623404a70187eb06",
+      "variant": "1a7828b6466fac9fd042221e931124c4",
+      "artwork": "/assets/parts/763f0beb871f6d116d99a8862cfc6f72c969964316a4c11a016a2be4e8b2efd4.svg",
+      "wired": true,
+      "reloaded": true
+    },
+    {
+      "kind": "bare-ic",
+      "id": "physical:90f1fa868df54a1e6f66",
+      "variant": "4001_4_x_2_input_NOR_gate_single",
+      "artwork": "/assets/parts/f07fcc22d53d6f3a58ef3e9fd41d557fb3210475d974fc9144863583077be3f5.svg",
+      "wired": true,
+      "reloaded": true
+    }
+  ],
+  "errors": []
+}

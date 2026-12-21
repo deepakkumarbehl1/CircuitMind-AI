@@ -500,3 +500,7 @@ The [current production verification](../competition/verification/visual-usabili
 ## Supply-rail follow-up
 
 The live Studio and CircuitGuard now support source-bound A4988 logic and motor rail checks, with 32 partial electrical profiles across the registry. [Evidence](../competition/verification/visual-usability/rail-evidence/README.md) records the browser and regression results. Full hardware verification remains open.
+
+## Shared artwork and wire reveal follow-up
+
+[Shared source illustrations](../competition/verification/visual-usability/shared-illustrations/README.md) recover 195 provisional drawings with source-bound terminals. [Wire reveal](../competition/verification/visual-usability/wire-animation/README.md) adds a routed draw-along animation verified with mouse input. Broad manufacturer verification remains open.

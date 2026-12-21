@@ -91,3 +91,5 @@ The previous assistant response and the current thread’s prior prompts are par
 [Production verification follow-up](verification/visual-usability/goal-verification/README.md) records fresh Studio and release journeys, registry-wide geometry checks, real passive wiring, label fixes and supported ideal simulation tests.
 
 [Supply-rail follow-up](verification/visual-usability/rail-evidence/README.md) records the additional A4988 and 24LC32 profiles, actual Studio wiring, CircuitGuard findings and verification limits.
+
+[Shared source illustrations](verification/visual-usability/shared-illustrations/README.md) and [wire reveal](verification/visual-usability/wire-animation/README.md) document production rendering, real-pointer checks and limitations.

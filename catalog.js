@@ -45,6 +45,7 @@
  const sourceRepairs=new Map((window.CircuitMindSourcePinRepairs||[]).map(r=>[r.id+'|'+r.variant+'|'+r.previousArtwork,r]))
  const sourceBuses=new Map((window.CircuitMindSourceInternalBuses||[]).map(r=>[r.id+'|'+r.variant+'|'+r.artwork,r]))
  const sourceLabels=new Map((window.CircuitMindSourceLabelRepairs||[]).map(r=>[r.id+'|'+r.variant+'|'+r.artwork,r]))
+ const sharedIllustrations=new Map((window.CircuitMindSharedSourceIllustrations||[]).map(r=>[r.id+'|'+r.variant,r]))
  function profile(row){
   const labelEvidence=sourceLabels.get(row[0]+'|'+row[5]+'|'+row[6])
   if(labelEvidence&&row[16]?.sourceReview===labelEvidence.review){row=row.slice();row[16]={...row[16],sourceReview:null}}
@@ -124,8 +125,11 @@
   const p=profiles[i],hash=p.asset?.split('/').pop().replace(/\.(?:png|svg)$/,'')
   const sharedModule=window.CircuitMindSharedModuleArt?.[hash]?.includes(p.name)&&['complete-module','controller'].includes(p.profileKind)&&!p.sourceReview
   const packageEvidence=packageArtwork.get(p)
+  const shared=sharedIllustrations.get(p.id+'|'+p.variant)
   if(sharedModule&&hash&&ambiguousArtwork.has(hash)){
    profiles[i]={...p,assetStatus:'source-shared-module-artwork',artworkIssue:'The source drawing is shared by named variants; verify the exact board revision.'}
+  }else if(shared&&hash===shared.artwork&&p.sourcePinSignature===shared.signature&&ambiguousArtwork.has(hash)){
+   profiles[i]={...p,assetStatus:'source-shared-illustration',artworkIssue:'Shared Fritzing drawing. Verify the physical board, labels and revision before wiring.'}
   }else if(packageEvidence&&hash&&ambiguousArtwork.has(hash)){
    profiles[i]={...p,assetStatus:'source-package-adapter',packageArtwork:packageEvidence,artworkIssue:'Shared source adapter drawing; component pin functions and exact package require verification.'}
    }else if(hash&&p.assetStatus!=='generated-package'&&ambiguousArtwork.has(hash))profiles[i]={...p,asset:null,thumbnail:null,assetStatus:'ambiguous-source-artwork',artworkIssue:'The source hash is shared by unrelated component identities; artwork is quarantined.',...(p.internalBusEvidence?{internal:[],internalBusEvidence:null}:{})}

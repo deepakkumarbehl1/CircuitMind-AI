@@ -1,0 +1,13 @@
+{
+  "animation": {
+    "name": "wire-draw",
+    "length": 142.89,
+    "offset": "97.5518px"
+  },
+  "disabled": {
+    "animation": "none",
+    "dash": "none"
+  },
+  "mouseWires": 2,
+  "errors": []
+}
