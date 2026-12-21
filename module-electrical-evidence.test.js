@@ -47,4 +47,7 @@ test('default address warnings require shared physical I2C nets and unstrapped a
  assert.ok(!findings([wire('SDA')]).some(f=>f.rule==='CM-I2C-002'))
  assert.ok(findings([wire('SDA'),wire('SCL')]).some(f=>f.rule==='CM-I2C-002'&&f.severity==='Review'))
  assert.ok(!findings([wire('SDA'),wire('SCL'),wire('ADDR')]).some(f=>f.rule==='CM-I2C-002'))
+ const strap=(i)=>[{i,pad:pin('ADDR')},{i,pad:pin('SDA')}]
+ assert.ok(findings([wire('SDA'),wire('SCL'),strap(0),strap(1)]).some(f=>f.rule==='CM-I2C-002'))
+ assert.ok(!findings([wire('SDA'),wire('SCL'),strap(1)]).some(f=>f.rule==='CM-I2C-002'))
 })

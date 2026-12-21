@@ -7,6 +7,9 @@ const componentStressBinding = typeof module !== 'undefined'
 const powerTreeAnalyzer = typeof module !== 'undefined'
  ? require('./power-tree.js').analyzePowerTree
  : analyzePowerTree
+const addressResolver = typeof module !== 'undefined'
+ ? require('./i2c-probe.js').addressFor
+ : window.CircuitMindI2CProbe?.addressFor
 
 // Studio indexes endpoints by instance and pad. Union physical wires into electrical nets.
 function studioSafetyTopology(circuit, edges, resolvePad) {
@@ -74,10 +77,16 @@ function studioSafetyTopology(circuit, edges, resolvePad) {
   const pads=load.definition?.pads||[],sda=pads.find(p=>p.label==='SDA'),scl=pads.find(p=>p.label==='SCL')
   if(!sda||!scl)continue
   const pinFunctions=evidence.fields?.pinFunctions?.value||{}
-  if(pads.some(p=>/address selection/i.test(pinFunctions[p.id]||'')&&endpoints.has(key({i,pad:p.id}))))continue
+  const pin=label=>pads.find(p=>String(p.label).toUpperCase()===label)
+  const connected=label=>!!pin(label)&&endpoints.has(key({i,pad:pin(label).id}))
+  const same=(a,b)=>connected(a)&&connected(b)&&root(key({i,pad:pin(a).id}))===root(key({i,pad:pin(b).id}))
+  const strapped=pads.some(p=>/address selection/i.test(pinFunctions[p.id]||'')&&endpoints.has(key({i,pad:p.id})))
+  const address=addressResolver?addressResolver(load.definition?.variant,evidence.i2cDefaultAddress,connected,same):
+   (strapped?null:evidence.i2cDefaultAddress)
+  if(address===null)continue
   const a=key({i,pad:sda.id}),b=key({i,pad:scl.id})
   if(!endpoints.has(a)||!endpoints.has(b)||root(a)===root(b))continue
-  i2cDevices.push({name:load.name,address:evidence.i2cDefaultAddress,sda:root(a),scl:root(b),source:evidence.source})
+  i2cDevices.push({name:load.name,address,sda:root(a),scl:root(b),source:evidence.source})
  }
  return {loads:circuit.loads.map((load,index) => ({
   ...load,id:'instance:' + index,stressRatings:componentStressBinding(load)
@@ -169,7 +178,7 @@ function inspectElectricalSafety(circuit={}){
  const defaultBuses=new Map()
  for(const device of circuit.i2cDevices||[]){
   const key=JSON.stringify([device.sda,device.scl,device.address]),prior=defaultBuses.get(key)
-  if(prior)add('CM-I2C-002','Review',device.name+' shares a documented default I2C address with '+prior.name+'.',{affected:[prior.name,device.name],source:device.source,correction:'Confirm the configured addresses and change one or isolate the buses.'})
+  if(prior)add('CM-I2C-002','Review',device.name+' may share a documented I2C address with '+prior.name+'.',{affected:[prior.name,device.name],source:device.source,correction:'Confirm the configured addresses and change one or isolate the buses.'})
   else defaultBuses.set(key,device)
  }
  for(const n of nets){const terms=n.terminals||n.connections||[],types=terms.map(t=>t.role||t.kind||'unknown'),sources=terms.filter(t=>['power-source','supply','output'].includes(t.role||t.kind)),grounds=terms.filter(t=>['ground','gnd'].includes(String(t.role||t.kind).toLowerCase()));if(sources.length>1&&new Set(sources.map(t=>t.voltage)).size>1)add('CM-POWER-001','Critical','Conflicting voltage sources share one electrical net.',{affected:terms.map(t=>t.component||t.id),terminals:terms});if(sources.length&&grounds.length)add('CM-POWER-002','Critical','Supply-to-ground short detected on one net.',{affected:terms.map(t=>t.component||t.id),terminals:terms});if(types.filter(x=>['output','power-source'].includes(x)).length>1&&!n.openDrain)add('CM-SIGNAL-001','Critical','Multiple driven outputs are connected together.',{affected:terms.map(t=>t.component||t.id),terminals:terms})}

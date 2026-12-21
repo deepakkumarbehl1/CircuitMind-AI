@@ -1,5 +1,19 @@
 (function(root){
  const evidence=typeof module!=='undefined'?require('./module-electrical-evidence'):root.CircuitMindModuleEvidence
+ // Resolve only documented straps on the exact reviewed variant. The caller
+ // supplies physical-net equivalence; an unrecognized strap stays unknown.
+ function addressFor(variant,defaultAddress,connected,same){
+  const ads=variant==='adafruit_b5f9951570be0e9678775cd7193acf99_1'
+  const bme=variant==='adafruit_136a07ae8aaf30250653a8807cd44496_1'
+  if(!connected('ADDR')&&!connected('SDO/ADR'))return defaultAddress
+  if(bme)return same('SDO/ADR','GND')?0x76:null
+  if(ads){
+   const choices=[['GND',0x48],['VDD',0x49],['SDA',0x4a],['SCL',0x4b]]
+   const matches=choices.filter(([pin])=>same('ADDR',pin))
+   return matches.length===1?matches[0][1]:null
+  }
+  return null
+ }
  function scan(c,Parts,index,{assumeDefaults=false}={}){
   if(!Number.isInteger(index)||!c?.loads?.[index])return {ok:false,error:'Select a documented I²C device.'}
   if(!assumeDefaults)return {ok:false,error:'Confirm powered devices and default addresses for this ideal probe.'}
@@ -31,13 +45,9 @@
    if(!d.addressPin||!d.family)continue
    const strap=endpoint(d.i,d.addressPin)
    if(!touched.has(strap))continue
-   const same=pin=>pin&&find(strap)===find(endpoint(d.i,pin))
-   if(d.family==='bme280'&&same(d.ground))d.address=0x76
-   else if(d.family==='ads1115'){
-    const choices=[[d.ground,0x48],[d.supply,0x49],[d.sda,0x4a],[d.scl,0x4b]]
-    const matches=choices.filter(([pin])=>same(pin))
-    d.address=matches.length===1?matches[0][1]:null
-   }else d.address=null
+   const p=Parts.model(c.loads[d.i]),id=label=>p.pads.find(a=>String(a.label).toUpperCase()===label)?.id
+   d.address=addressFor(p.variant,d.address,label=>!!id(label)&&touched.has(endpoint(d.i,id(label))),
+    (a,b)=>!!id(a)&&!!id(b)&&find(endpoint(d.i,id(a)))===find(endpoint(d.i,id(b))))
    d.addressSource=d.family==='ads1115'?'https://learn.adafruit.com/adafruit-4-channel-adc-breakouts/assembly-and-wiring':'https://learn.adafruit.com/working-with-multiple-i2c-devices/two-devices-using-alternate-address'
   }
   const addresses={}
@@ -45,7 +55,7 @@
   return {ok:true,devices,conflicts:Object.entries(addresses).filter(([,d])=>d.length>1).map(([address,devices])=>({address:Number(address),devices})),
    limitation:'Ideal address comparison only. Open straps use documented defaults. Unknown straps require review. Verify power, pull-ups, voltage and controller configuration.'}
  }
- const api={scan}
+ const api={scan,addressFor}
  if(typeof module!=='undefined')module.exports=api
  else root.CircuitMindI2CProbe=api
 })(typeof window!=='undefined'?window:globalThis)
