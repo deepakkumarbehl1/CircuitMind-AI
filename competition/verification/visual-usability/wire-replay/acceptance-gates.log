@@ -1,0 +1,50 @@
+acceptance gates valid: 49 gates, 49 unique IDs
+✔ datasheet support pad binding requires exact part, component value and unambiguous pin identities (11.425ms)
+✔ dependency audit preserves per-instance requirements and verifies wired supporting terminals (36.3201ms)
+✔ MOSFET conduction loss requires the documented on-state drive when declared (60.029ms)
+✔ MOSFET VGS uses its physical source potential and independent positive and negative limits (2.3519ms)
+✔ transient thermal check uses matching impedance point and initial junction temperature (1.8151ms)
+✔ diode checks reverse peaks and matches documented forward surge pulse conditions (1.6557ms)
+✔ resistor current-driven heating uses maximum resistance and documented rating conditions (1.5546ms)
+✔ charging traces only documented closed protection switches and detects an alternate bypass (28.4332ms)
+✔ charging audit follows a documented series fuse without assuming unknown or ambiguous paths (6.8894ms)
+✔ PWM timer audit finds conflicting rates only within the same controller timer (11.3394ms)
+✔ SPI clock and PWM frequency checks require documented limits and match boundary rates (10.9254ms)
+✔ declared wired UART and SPI roles catch TX contention and missing or crossed chip-select (5.9428ms)
+✔ wired pin assignments check unsupported functions, simultaneous mux use and boot sensitivity (1.7568ms)
+✔ unpowered receiver uses only the documented power-off limit on its wired net (2.0517ms)
+✔ wired ADC and logic limits distinguish equality, incompatible levels and unknown states (13.796ms)
+✔ missing-component BOM includes confirmed pack-specific protection gaps only (1.6897ms)
+✔ document stress binding requires exact part identity, explicit units and consistent page evidence (1.2644ms)
+✔ Studio physical wire chains propagate operating evidence and quarantine conflicting potentials (17.5043ms)
+✔ fuse checks continuous load, opening voltage and interrupt capacity independently (0.8032ms)
+✔ fuse interrupt check uses the conservative documented fault-loop bound (1.2949ms)
+✔ fuse clearing time requires a matching fault point and documented downstream withstand (1.6614ms)
+✔ Studio fuse checks distinguish a physical bypass, parallel paths and an unmapped terminal (1.4476ms)
+✔ MOSFET SOA comparison requires matching voltage, pulse duration and conditions (2.196ms)
+✔ motor compares startup and stall against the wired driver and its pulse duration (3.4217ms)
+✔ charging compares verified pack and connected charger fields and retains conflicts (1.6097ms)
+✔ charging checks lower regulation bound and only lists confirmed missing balancing (13.419ms)
+✔ balancing audit detects swapped ordered taps, bridged cell taps and incomplete wiring (3.4966ms)
+✔ correctly wired balancing compares individual cell voltages, threshold and current evidence (2.4849ms)
+✔ resistor stress uses minimum resistance, accepts equality and retains unknown conflicts (1.1299ms)
+✔ capacitor and diode check voltage across their own physical terminals (1.2246ms)
+✔ capacitor excursion catches a peak above rating or reverse bias despite an in-range DC point (1.4095ms)
+✔ decoupling capacitor sizing uses explicit transient evidence (1.2644ms)
+✔ MOSFET conduction and thermal checks require matching documented conditions (0.829ms)
+✔ removing one short preserves an independent driven-output finding and wire (1.0387ms)
+✔ calculates safe nominal divider values (3.629ms)
+✔ calculates an evidence-backed pull-up or pull-down resistance interval (0.9426ms)
+✔ rejects incomplete topology (0.6114ms)
+✔ approved correction connects the target to the midpoint and preserves an unrelated wire (16.1852ms)
+✔ qualifies tolerances, logic thresholds, loading, drive, timing and sequencing (1.0264ms)
+✔ real Studio wires preserve an unrelated fault across correction and project reload (182.7949ms)
+✔ the localhost server serves every startup script and keeps the static allowlist closed (302.6646ms)
+ℹ tests 41
+ℹ suites 0
+ℹ pass 41
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1414.9466

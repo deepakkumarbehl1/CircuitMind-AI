@@ -1,0 +1,29 @@
+{
+  "states": {
+    "first": [
+      {
+        "offset": 75.0593,
+        "length": 142.89
+      },
+      {
+        "offset": 189.36,
+        "length": 189.35999999999996
+      }
+    ],
+    "second": [
+      {
+        "offset": 0,
+        "length": 142.89
+      },
+      {
+        "offset": 110.586,
+        "length": 189.35999999999996
+      }
+    ]
+  },
+  "mouseWires": 2,
+  "unchanged": true,
+  "automaticFinish": true,
+  "motionOffRespected": true,
+  "errors": []
+}

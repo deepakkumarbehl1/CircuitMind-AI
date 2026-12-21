@@ -325,6 +325,10 @@ body[data-wire-motion="off"] #map .wire-flow{display:none}
 body[data-wire-motion="off"] #map .wire-appearing{animation:none;stroke-dasharray:none;stroke-dashoffset:0}
 @media(prefers-reduced-motion:reduce){#map .wire-appearing{animation:none;stroke-dasharray:none;stroke-dashoffset:0}}
 @media(prefers-reduced-motion:reduce){#map .wire-flow{display:none;animation:none}}
+/* Replay existing wires in connection order, keeping each physical route intact. */
+#map .wire-replaying{vector-effect:none;stroke-width:var(--draw-width,1.7px);stroke-dasharray:var(--draw-length) var(--draw-length);stroke-dashoffset:var(--draw-length);animation:wire-draw var(--replay-duration) linear var(--replay-delay) both}
+#map .wire-flow-replay{opacity:0;animation:wire-flow 1.4s linear infinite,wire-flow-visible .01s step-end var(--replay-flow-delay) forwards}
+@media(prefers-reduced-motion:reduce){#map .wire-replaying{animation:none;stroke-dasharray:none;stroke-dashoffset:0}#map .wire-flow-replay{display:none}}
 /* Expanded physical pin maps keep every available label readable. */
 .physical-pin-map{width:min(960px,94vw);max-width:94vw;max-height:96vh;padding:20px;border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--text)}
 .physical-pin-map::backdrop{background:#14232d88}

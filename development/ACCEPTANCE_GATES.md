@@ -77,3 +77,5 @@ The product requirement registry remains the source for approved requirements; `
 | APP-CURRENT-VISUAL-RECONCILIATION | Reconcile registry and triage counts | tools/summarize-current-visual-goal.cjs | node tools/summarize-current-visual-goal.cjs | All per-record totals match | Verified | 11656 records reconciled | Source review is scoped |
 
 | APP-BME280-REGISTER-PROBE | Ideal wired BME280 register conversion and persistence | bme280-probe.js; bme280-probe-ui.js | node --test bme280-probe.test.js; node tools/browser-bme280-probe.cjs | Verified | Chrome mouse wiring and reload passed; 437 regression tests passed | Synthetic calibration; no timing or firmware emulation |
+
+| APP-WIRE-SEQUENTIAL-REPLAY | Replay existing routed wires in connection order | canvas.js; studio.js; ui-redesign.css | node tools/browser-wire-replay.cjs | Verified | Chrome sampled sequential draw offsets, stop and completion | Unresolved routes remain dashed; motion preferences respected |

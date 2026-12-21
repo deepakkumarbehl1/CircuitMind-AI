@@ -466,8 +466,27 @@ let terminalHits=[]
 // Keep the reveal clock across canvas redraws while a new wire is drawn.
 const wireRevealStarts=new Map(),wireRevealDuration=850
 const wireRouteCache=new Map()
+// Replay is presentation only. Its clock survives SVG redraws during zoom/pan.
+let wireReplay=null,wireReplayTimer=null
+function stopWireReplay(){
+ if(!wireReplay)return
+ clearTimeout(wireReplayTimer);wireReplay=null
+ window.dispatchEvent(new Event('circuitmind:wire-replay-stopped'))
+}
+window.CircuitMindReplayWires=()=>{
+ if(wireReplay){stopWireReplay();renderCanvas();return false}
+ const edges=Parts.edges(d).filter(pair=>!pair.virtual)
+ if(!edges.length)return false
+ const reduced=window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+ if(document.body.dataset.wireMotion==='off'||reduced)return false
+ const keys=edges.map(pair=>Parts.edgeKey(pair)),step=Math.min(850,12000/keys.length)
+ wireReplay={start:performance.now(),keys,step}
+ wireReplayTimer=setTimeout(()=>{stopWireReplay();renderCanvas()},step*keys.length+50)
+ renderCanvas();return true
+}
 function renderCanvas(){
  const all=layout(),b=all[0].p,allConnections=Parts.edges(d),connections=allConnections.filter(pair=>!pair.virtual)
+ if(wireReplay&&(connections.length!==wireReplay.keys.length||connections.some((pair,i)=>Parts.edgeKey(pair)!==wireReplay.keys[i])))stopWireReplay()
  if(selectedWire!==null&&!connections[selectedWire])selectedWire=null
  const highlighted=selectedWire===null?new Set():wireNet(selectedWire,connections),junctions=new Map()
  connections.forEach(pair=>pair.forEach(node=>{const id=keyForNode(node);junctions.set(id,(junctions.get(id)||0)+1)}))
@@ -535,14 +554,16 @@ function renderCanvas(){
   const color=({ground:'#a3b6ce',power:'#ff6c78'})[h.kind]||(t.label==='SCL'?'#fac85d':configured)
   const route=routedPath(from,to,a,z),path=route.path
   const edge=Parts.edgeKey([a,z]),elapsed=performance.now()-(wireRevealStarts.get(edge)??-Infinity)
-  const revealing=route.resolved&&elapsed<wireRevealDuration
+  const replaying=Boolean(route.resolved&&wireReplay)
+  const replayDelay=replaying?i*wireReplay.step-(performance.now()-wireReplay.start):0
+  const revealing=!replaying&&route.resolved&&elapsed<wireRevealDuration
   if(!revealing)wireRevealStarts.delete(edge)
-  const revealClass=revealing?' wire-appearing':''
+  const revealClass=replaying?' wire-replaying':revealing?' wire-appearing':''
   const drawLength=(route.points||[]).slice(1).reduce((sum,p,i)=>sum+Math.hypot(p.x-route.points[i].x,p.y-route.points[i].y),0)
-  const revealAttrs=revealing?' style="--draw-length:'+Math.max(.01,drawLength)+'px;--draw-width:'+(1.7/zoomScale)+'px;--draw-delay:-'+Math.max(0,elapsed)/1000+'s"':''
-  const flowStyle='--flow-color:'+HardwareArt.esc(color)+(revealing?';--reveal-remaining:'+Math.max(0,wireRevealDuration-elapsed)/1000+'s':'')
+  const revealAttrs=replaying?' style="--draw-length:'+Math.max(.01,drawLength)+'px;--draw-width:'+(1.7/zoomScale)+'px;--replay-delay:'+replayDelay/1000+'s;--replay-duration:'+wireReplay.step/1000+'s"':revealing?' style="--draw-length:'+Math.max(.01,drawLength)+'px;--draw-width:'+(1.7/zoomScale)+'px;--draw-delay:-'+Math.max(0,elapsed)/1000+'s"':''
+  const flowStyle='--flow-color:'+HardwareArt.esc(color)+(replaying?';--replay-flow-delay:'+Math.max(0,replayDelay+wireReplay.step)/1000+'s':revealing?';--reveal-remaining:'+Math.max(0,wireRevealDuration-elapsed)/1000+'s':'')
   if(route.points)wirePaths.set(Parts.edgeKey([a,z]),route.points)
-  wires+='<g data-route="'+(route.resolved?'resolved':'unresolved')+'" data-wire="'+i+'" data-selected="'+highlighted.has(i)+'" data-revealing="'+revealing+'" tabindex="0" role="button" aria-label="Wire '+HardwareArt.esc(h.id+' '+h.label+' to '+t.label)+'. Shift-click to highlight this net."><title>'+HardwareArt.esc(h.id+' '+h.label+' → '+t.label)+' · Click to disconnect · Shift-click to highlight net</title><path class="wire-hit" d="'+path+'" stroke="transparent" stroke-width="16" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path class="wire-visible'+revealClass+(highlighted.has(i)?' wire-selected':'')+'"'+revealAttrs+' d="'+path+'" stroke="'+color+'" stroke-dasharray="'+(route.resolved?'none':'5 5')+'" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'+(route.resolved?'<path class="wire-flow'+(revealing?' wire-flow-wait':'')+'" style="'+flowStyle+'" d="'+path+'" fill="none" stroke-linecap="round" stroke-linejoin="round"/>':'')+'</g>'
+  wires+='<g data-route="'+(route.resolved?'resolved':'unresolved')+'" data-wire="'+i+'" data-selected="'+highlighted.has(i)+'" data-revealing="'+(revealing||replaying)+'" tabindex="0" role="button" aria-label="Wire '+HardwareArt.esc(h.id+' '+h.label+' to '+t.label)+'. Shift-click to highlight this net."><title>'+HardwareArt.esc(h.id+' '+h.label+' → '+t.label)+' · Click to disconnect · Shift-click to highlight net</title><path class="wire-hit" d="'+path+'" stroke="transparent" stroke-width="16" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path class="wire-visible'+revealClass+(highlighted.has(i)?' wire-selected':'')+'"'+revealAttrs+' d="'+path+'" stroke="'+color+'" stroke-dasharray="'+(route.resolved?'none':'5 5')+'" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'+(route.resolved?'<path class="wire-flow'+(replaying?' wire-flow-replay':revealing?' wire-flow-wait':'')+'" style="'+flowStyle+'" d="'+path+'" fill="none" stroke-linecap="round" stroke-linejoin="round"/>':'')+'</g>'
  })
  const crossings=detectRoutedCrossings(d.wires||[],wirePaths),crossingMarkup=crossings.map(crossing=>{
   const connected=crossingIsConnected(crossing),id=HardwareArt.esc(crossing.a+'~'+crossing.b)

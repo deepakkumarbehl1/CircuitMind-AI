@@ -297,6 +297,16 @@ window.addEventListener('load', () => {
  const applyWireMotion=()=>{document.body.dataset.wireMotion=motion.checked?'on':'off';try{localStorage.cmWireMotion=document.body.dataset.wireMotion}catch{}}
  applyWireMotion();motion.addEventListener('change',applyWireMotion)
  motionLabel.append(motion,document.createTextNode(' Animate wires'));menu.append(motionLabel)
+ const replay=document.createElement('button');replay.type='button';replay.id='replayWires';replay.textContent='Replay wire drawing';replay.setAttribute('aria-pressed','false')
+ replay.addEventListener('click',()=>{
+  const playing=window.CircuitMindReplayWires?.()
+  replay.textContent=playing?'Stop wire replay':'Replay wire drawing';replay.setAttribute('aria-pressed',String(Boolean(playing)))
+  if(!playing&&!document.querySelector('#map [data-wire]'))document.getElementById('hint').textContent='Connect two terminals to replay wire drawing.'
+  else if(!playing&&(motion.checked===false||window.matchMedia('(prefers-reduced-motion: reduce)').matches))document.getElementById('hint').textContent='Wire motion is disabled in your motion settings.'
+ })
+ window.addEventListener('circuitmind:wire-replay-stopped',()=>{replay.textContent='Replay wire drawing';replay.setAttribute('aria-pressed','false')})
+ motion.addEventListener('change',()=>{if(!motion.checked&&replay.getAttribute('aria-pressed')==='true')window.CircuitMindReplayWires?.()})
+ menu.append(replay)
  toolbar.append(more)
 })
 function initializeFloatingInstrument(){

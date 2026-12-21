@@ -97,3 +97,5 @@ The previous assistant response and the current thread’s prior prompts are par
 [Current Studio verification](verification/visual-usability/current-goal/README.md) records the browser journeys, per-record audit, screenshots, simulation scope and limitations.
 
 [BME280 register probe](verification/visual-usability/bme280-probe/README.md) records the production Studio browser journey, source references and model limitations.
+
+[Sequential wire replay](verification/visual-usability/wire-replay/README.md) records actual pointer wiring and animation verification.
