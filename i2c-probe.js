@@ -22,13 +22,14 @@
    if(!e||!e.fields.interfaces.value.includes('I2C'))return null
    const pin=label=>p.pads.find(a=>String(a.label).toUpperCase()===label)?.id
    const sda=pin('SDA')||pin('SDI/SDA'),scl=pin('SCL')||pin('SCK/SCL')
-   return sda&&scl?{i,name:p.name,sda,scl,address:e.i2cDefaultAddress,source:e.source,
+   const addressPins=p.pads.filter(a=>/address selection|address select/i.test(e.fields.pinFunctions.value[a.id]||'')).map(a=>a.id)
+   return sda&&scl?{i,name:p.name,sda,scl,address:e.i2cDefaultAddress??null,source:e.source,addressPins,
     chipSelect: e.fields.interfaces.value.includes('SPI')?pin('CS'):null,
     addressPin:pin('ADDR')||pin('SDO/ADR'),ground:pin('GND'),supply:pin('VDD')||pin('VIN'),
     family:p.variant.startsWith('adafruit_b5f995')?'ads1115':p.variant.startsWith('adafruit_136a07')?'bme280':null}:null
   }
   const target=device(index)
-  if(!target)return {ok:false,error:'No documented I²C address for this device.'}
+  if(!target||!Number.isInteger(target.address))return {ok:false,error:'No documented I²C address for this device.'}
   const parent=new Map(),key=n=>n.i+':'+n.pad
   const find=k=>{if(!parent.has(k))parent.set(k,k);while(parent.get(k)!==k)k=parent.get(k);return k}
   for(const pair of Parts.electricalEdges(c)){
@@ -45,6 +46,7 @@
    return {ok:false,error:'Connect separate SDA and SCL nets first.'}
   const devices=c.loads.flatMap((_,i)=>{const d=device(i);return d&&!(d.chipSelect&&touched.has(endpoint(i,d.chipSelect)))&&find(endpoint(i,d.sda))===sda&&find(endpoint(i,d.scl))===scl?[d]:[]})
   for(const d of devices){
+   if(!d.family&&d.addressPins.some(pad=>touched.has(endpoint(d.i,pad)))){d.address=null;continue}
    if(!d.addressPin||!d.family)continue
    const strap=endpoint(d.i,d.addressPin)
    if(!touched.has(strap))continue
@@ -54,7 +56,7 @@
    d.addressSource=d.family==='ads1115'?'https://learn.adafruit.com/adafruit-4-channel-adc-breakouts/assembly-and-wiring':'https://learn.adafruit.com/working-with-multiple-i2c-devices/two-devices-using-alternate-address'
   }
   const addresses={}
-  for(const d of devices)if(d.address!==null)(addresses[d.address]??=[]).push(d)
+  for(const d of devices)if(Number.isInteger(d.address))(addresses[d.address]??=[]).push(d)
   return {ok:true,devices,conflicts:Object.entries(addresses).filter(([,d])=>d.length>1).map(([address,devices])=>({address:Number(address),devices})),
    limitation:'Ideal address comparison only. Open straps use documented defaults. Unknown straps require review. Verify power, pull-ups, voltage and controller configuration.'}
  }

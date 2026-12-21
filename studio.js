@@ -467,7 +467,33 @@ window.CircuitMindStudio={getCircuit:()=>d,getProject:()=>project,getParts:()=>w
  const encoded=JSON.stringify({...source,current:0});if(encoded.length>maxWorkspaceBytes)throw Error('Portable project exceeds the 5 MB safety limit.')
  const copy=decodeWorkspace(encoded);copy.name=uniqueProjectName(copy.name);copy.current=0;workspace.projects.push(copy);workspace.active=workspace.projects.length-1;project=copy;commitView();ensureWorkspaceSaved('import');return copy
 }}
-Object.assign(window.CircuitMindStudio,{isDirty:workspaceDirty,save:()=>ensureWorkspaceSaved('manual')})
+Object.assign(window.CircuitMindStudio,{isDirty:workspaceDirty,save:()=>ensureWorkspaceSaved('manual'),
+ addVirtualSupply:(voltage,currentLimit)=>{
+  if(!Number.isFinite(voltage)||voltage<0||voltage>60||!Number.isFinite(currentLimit)||currentLimit<=0||currentLimit>100)return false
+  const part={name:'Virtual DC supply',type:'module',art:'physical',asset:'/assets/components/virtual-dc-supply.svg',w:160,h:100,
+   assetStatus:'virtual-instrument',note:'Ideal virtual instrument · simulation only',
+   pads:[{id:'positive',label:'+',kind:'power',x:20,y:76},{id:'negative',label:'GND',kind:'ground',x:140,y:76}]}
+  window.chooseHardware(part)
+  d.loads.at(-1).simulation={model:'dc-supply',voltageV:voltage,currentLimitA:currentLimit,terminals:['positive','negative'],provenance:'User-configured virtual instrument'}
+  edit();return true
+ },
+ setIdealPassive:(index,kind,value)=>{
+  const load=d.loads[index],p=load&&Parts.model(load)
+  if(!load||!p||p.type==='board'||p.pads.length!==2||p.pads.some(a=>a.locked)||!['none','resistor','capacitor'].includes(kind))return false
+  if(kind!=='none'&&(!Number.isFinite(value)||value<=0))return false
+  if(load.simulation&&!['resistor','capacitor'].includes(load.simulation.model))return false
+  remember()
+  if(kind==='none')delete load.simulation
+  else load.simulation={model:kind,[kind==='resistor'?'resistanceOhm':'capacitanceF']:value,terminals:p.pads.map(a=>a.id),provenance:'User-declared ideal passive model'}
+  edit();return true
+ },
+ setVirtualSupply:(index,voltage,currentLimit)=>{
+  const load=d.loads[index]
+  if(load?.simulation?.model!=='dc-supply'||load.simulation.provenance!=='User-configured virtual instrument'||
+   !Number.isFinite(voltage)||voltage<0||voltage>60||!Number.isFinite(currentLimit)||currentLimit<=0||currentLimit>100)return false
+  remember();Object.assign(load.simulation,{voltageV:voltage,currentLimitA:currentLimit});edit();return true
+ }
+})
 let simulationSession=null
  function setupSimulation(){const api=window.CircuitMindSimulation;if(!api||!$('simulationStart'))return;const status=$('simulationStatus'),readings=$('simulationReadings');const show=()=>{const state=simulationSession?.getState();status.textContent=state?state.status:'Idle';readings.textContent=state?.result?.ok?JSON.stringify(state.result.analysis==='transient'?state.result.state:state.result,null,2):(state?.result?.error||'')};$('simulationStart').onclick=()=>{simulationSession=api.createSimulationSession(d,Parts);simulationSession.configure({analysis:$('simulationAnalysis').value});simulationSession.start();show();window.CircuitMindWarningUI?.evaluate('simulation-readiness')};$('simulationPause').onclick=()=>{simulationSession?.pause();show()};$('simulationResume').onclick=()=>{simulationSession?.resume();show()};$('simulationStop').onclick=()=>{simulationSession?.stop();show()};$('simulationReset').onclick=()=>{simulationSession?.reset();show()};$('instrumentRead').onclick=()=>{const result=simulationSession?.getState().result;if(!result){status.textContent='Start a simulation before reading.';return}const kind=$('instrumentKind').value,node=$('instrumentNode')?.value||$('probePositive')?.value||'',branch=$('instrumentBranch')?.value||'',config={node,branch};if($('instrumentRange')?.value)config.range=Number($('instrumentRange').value);try{readings.textContent=JSON.stringify(api.measure(result,api.createInstrument(kind,config)),null,2)}catch(error){readings.textContent=error.message}}}
 window.addEventListener('load',()=>setTimeout(setupSimulation,0))
@@ -916,6 +942,8 @@ function edit(){
   selection.hidden=!l
   if(l){
    const physical=Parts.model(l),terminals=physical?.pads?.length||0
+   window.CircuitMindComponentPreview?.render(physical)
+   window.CircuitMindIdealModelsUI?.refresh(l,physical,idx)
    const passiveNote=$('studioBoardPassiveNote'),passive=window.CircuitMindBoardPassiveLookup?.find(physical)
    passiveNote.hidden=!passive
    passiveNote.replaceChildren()

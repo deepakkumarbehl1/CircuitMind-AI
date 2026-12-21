@@ -29,6 +29,792 @@
   'adafruit_f744bdce577b81d3e9eea180f60030cf_7':['637fd60a98d158d65ae7c8cf974fbe1321771f564ac55e2d5b1386df50dbefee',['5a8d8a897eebc08d','53fa540294d5e58e']],
   'adafruit_b5f9951570be0e9678775cd7193acf99_1':['d796365a05f9021f031576eae39d9601805a40baa6781b46cada178ee500a604',['29f9526c1401a2f4','5a0871103fe504b2']]
  }
+ // Additional source-reviewed manufacturer guides, bound to artwork and pin signatures.
+ Object.assign(guides,{
+ "adafruit_42d5b33c5bec07b4d095001feeca45a1_7": {
+  "name": "Adafruit SHT31-D Sensirion Temperature/Humidity Sensor",
+  "source": "https://learn.adafruit.com/adafruit-sht31-d-temperature-and-humidity-sensor-breakout/pinouts",
+  "voltage": [
+   2.5,
+   5
+  ],
+  "interfaces": [
+   "I2C"
+  ],
+  "address": 68,
+  "pins": {
+   "VIN": "Supply input",
+   "GND": "Power and logic ground",
+   "SCL": "I2C clock",
+   "SDA": "I2C data",
+   "ADDR": "I2C address selection",
+   "RST": "Hardware reset, active low",
+   "ALERT": "Alert output"
+  },
+  "notes": [
+   "ADDR high selects 0x45. Pull-ups connect to VIN."
+  ]
+ },
+ "adafruit_873096366da6049bbe1203fd0a4ee811_1": {
+  "name": "Adafruit AHT20 Temperature and Humidity Sensor",
+  "source": "https://learn.adafruit.com/adafruit-aht20/pinouts",
+  "voltage": [
+   2.7,
+   5.5
+  ],
+  "interfaces": [
+   "I2C"
+  ],
+  "address": 56,
+  "pins": {
+   "VCC": "Supply input",
+   "GND": "Power and logic ground",
+   "SCL": "I2C clock",
+   "SDA": "I2C data"
+  },
+  "notes": [
+   "Fixed I2C address. Logic follows the supply voltage."
+  ]
+ },
+ "adafruit_645ced1b0e3c90425a5ef2d022fc1a68_1": {
+  "name": "Adafruit_BMP280",
+  "source": "https://learn.adafruit.com/adafruit-bmp280-barometric-pressure-plus-temperature-sensor-breakout/pinouts",
+  "voltage": [
+   3,
+   5
+  ],
+  "interfaces": [
+   "I2C",
+   "SPI"
+  ],
+  "pins": {
+   "VIN": "Supply input",
+   "3.3V": "Regulated 3.3 V output",
+   "GND": "Power and logic ground",
+   "SCK/SCL": "SPI clock or I2C clock",
+   "SDO/ADR": "SPI data output or I2C address selection",
+   "SDI/SDA": "SPI data input or I2C data",
+   "CS": "SPI chip select, active low"
+  },
+  "notes": [
+   "Match supply to controller logic."
+  ]
+ },
+ "adafruit_eb1b00a1502b0e71da29129cf5d9a01b_1": {
+  "name": "Adafruit BNO055 STEMMA QT",
+  "source": "https://learn.adafruit.com/adafruit-bno055-absolute-orientation-sensor/pinouts",
+  "voltage": [
+   3.3,
+   5
+  ],
+  "interfaces": [
+   "I2C"
+  ],
+  "pins": {
+   "VCC": "Supply input",
+   "3.3V": "Regulated 3.3 V output",
+   "GND": "Power and logic ground",
+   "SCL": "I2C clock",
+   "SDA": "I2C data",
+   "RESET": "Hardware reset, active low",
+   "INT_3V": "Interrupt output, 3 V logic",
+   "I2CADDR_3V": "I2C address selection, 3 V logic",
+   "PS0_3V": "Interface selection",
+   "PS1_3V": "Interface selection"
+  },
+  "notes": [
+   "Adafruit warns of I2C compatibility issues with ESP32, ESP32-S3 and some multiplexers. Leave PS0 and PS1 unconnected for normal I2C use."
+  ]
+ },
+ "adafruit_18704aff3bd36b29920a18a6d3a554a8_1": {
+  "name": "Adafruit BH1750",
+  "source": "https://learn.adafruit.com/adafruit-bh1750-ambient-light-sensor/pinouts",
+  "voltage": [
+   3,
+   5
+  ],
+  "interfaces": [
+   "I2C"
+  ],
+  "address": 35,
+  "pins": {
+   "VCC": "Supply input",
+   "3.3V": "Regulated 3.3 V output",
+   "GND": "Power and logic ground",
+   "SCL": "I2C clock",
+   "SDA": "I2C data",
+   "ADDR": "I2C address selection"
+  },
+  "notes": [
+   "ADDR high selects 0x5C."
+  ]
+ },
+ "adafruit_caab9d1296289d2fa830fa57df685455_7": {
+  "name": "Adafruit BME680",
+  "source": "https://learn.adafruit.com/adafruit-bme680-humidity-temperature-barometic-pressure-voc-gas/pinouts",
+  "voltage": [
+   3,
+   5
+  ],
+  "interfaces": [
+   "I2C",
+   "SPI"
+  ],
+  "pins": {
+   "VIN": "Supply input",
+   "3.3V": "Regulated 3.3 V output",
+   "GND": "Power and logic ground",
+   "SCK/SCL": "SPI clock or I2C clock",
+   "SDO/ADR": "SPI data output or I2C address selection",
+   "SDI/SDA": "SPI data input or I2C data",
+   "CS": "SPI chip select, active low"
+  },
+  "notes": [
+   "Match supply to controller logic."
+  ]
+ },
+ "adafruit_9e6ef2fe37b0dc8cff1c4187a94c3787_1": {
+  "name": "Adafruit PCF8523 STEMMA QT",
+  "source": "https://learn.adafruit.com/adafruit-pcf8523-real-time-clock/pinouts",
+  "voltage": [
+   3,
+   5
+  ],
+  "interfaces": [
+   "I2C"
+  ],
+  "address": 104,
+  "pins": {
+   "VCC": "Supply input",
+   "GND": "Power and logic ground",
+   "SCL": "I2C clock",
+   "SDA": "I2C data",
+   "SQW": "Square-wave output"
+  },
+  "notes": [
+   "Fixed I2C address. Match supply to logic."
+  ]
+ },
+ "adafruit_2733c17b59ee58d6fb19255d43d47d62_1": {
+  "name": "Adafruit DS3231",
+  "source": "https://learn.adafruit.com/adafruit-ds3231-precision-rtc-breakout/pinouts",
+  "voltage": [
+   2.3,
+   5.5
+  ],
+  "interfaces": [
+   "I2C"
+  ],
+  "address": 104,
+  "pins": {
+   "VIN": "Supply input",
+   "GND": "Power and logic ground",
+   "SCL": "I2C clock",
+   "SDA": "I2C data",
+   "BAT": "Backup battery positive",
+   "32KHZ": "32 kHz output",
+   "SQW": "Square-wave or interrupt output",
+   "!RTC_RST": "Reset pin"
+  },
+  "notes": [
+   "I2C pull-ups connect to VIN. Check backup supply separately."
+  ]
+ },
+ "adafruit_d34c2446fc0901e09aa5ed34d68accf9_7": {
+  "name": "Adafruit ADXL345",
+  "source": "https://learn.adafruit.com/adxl345-digital-accelerometer/pinouts",
+  "voltage": [
+   3.3,
+   5
+  ],
+  "interfaces": [
+   "I2C",
+   "SPI"
+  ],
+  "address": 83,
+  "pins": {
+   "VIN": "Supply input",
+   "3.3V": "Regulated 3.3 V output",
+   "GND": "Power and logic ground",
+   "CS": "SPI chip select",
+   "INT1": "Interrupt output 1",
+   "INT2": "Interrupt output 2",
+   "SDO/ADDR": "SPI data output or I2C address selection",
+   "SDA/SDIO": "I2C data or SPI bidirectional data",
+   "SCL": "I2C clock or SPI clock"
+  },
+  "notes": [
+   "Match supply to controller logic."
+  ]
+ },
+ "adafruit_e6170f79b5327d9a7ed4b993bd01d983_1": {
+  "name": "Adafruit MCP4725 Breakout Board - 12-Bit DAC",
+  "source": "https://learn.adafruit.com/mcp4725-12-bit-dac-tutorial/pinouts",
+  "voltage": [
+   2.7,
+   5.5
+  ],
+  "interfaces": [
+   "I2C"
+  ],
+  "address": 98,
+  "pins": {
+   "VDD": "Supply input",
+   "VOUT": "Analog voltage output",
+   "A0": "I2C address selection",
+   "SDA": "I2C data",
+   "SCL": "I2C clock",
+   "GND": "Power and logic ground"
+  },
+  "notes": [
+   "A0 high selects 0x63."
+  ]
+ },
+ "adafruit_7931cf4c6f694138a7715c564f540c8e_1": {
+  "name": "Adafruit VL6180X Time of Flight Distance Sensor",
+  "source": "https://learn.adafruit.com/adafruit-vl6180x-time-of-flight-micro-lidar-distance-sensor-breakout/pinouts",
+  "voltage": [
+   3,
+   5
+  ],
+  "interfaces": [
+   "I2C"
+  ],
+  "address": 41,
+  "pins": {
+   "VIN": "Supply input",
+   "2.8V": "Regulated 2.8 V output",
+   "GND": "Power and logic ground",
+   "GPIO": "Data-ready output, 2.8 V logic",
+   "XSHUT": "Shutdown input, active low",
+   "SCL": "I2C clock",
+   "SDA": "I2C data"
+  },
+  "notes": [
+   "GPIO is not level shifted. Multiple sensors require shutdown control for address configuration."
+  ]
+ },
+ "adafruit_85cecdd9791ec52b2a29adf1da2a7753_1": {
+  "name": "Adafruit PCA9685 PWM/Servo Breakout",
+  "source": "https://learn.adafruit.com/16-channel-pwm-servo-driver/pinouts",
+  "voltage": [
+   3,
+   5
+  ],
+  "interfaces": [
+   "I2C"
+  ],
+  "address": 64,
+  "pins": {
+   "PWRIN": "External servo power input",
+   "5.0V": "Servo power rail",
+   "VCC": "Logic supply input",
+   "SDA": "I2C data",
+   "SCL": "I2C clock",
+   "OE": "Output enable, active low",
+   "GND": "Power and logic ground",
+   "PWM0": "PWM output 0",
+   "PWM1": "PWM output 1",
+   "PWM2": "PWM output 2",
+   "PWM3": "PWM output 3",
+   "PWM4": "PWM output 4",
+   "PWM5": "PWM output 5",
+   "PWM6": "PWM output 6",
+   "PWM7": "PWM output 7",
+   "PWM8": "PWM output 8",
+   "PWM9": "PWM output 9",
+   "PWM10": "PWM output 10",
+   "PWM11": "PWM output 11",
+   "PWM12": "PWM output 12",
+   "PWM13": "PWM output 13",
+   "PWM14": "PWM output 14",
+   "PWM15": "PWM output 15"
+  },
+  "notes": [
+   "VCC powers logic and I2C pull-ups. Servo supply is separate from VCC."
+  ]
+ }
+})
+ Object.assign(bindings,{
+ "adafruit_42d5b33c5bec07b4d095001feeca45a1_7": [
+  "a5302c2e69d3dd7d2260eb52f4d3c5768cb27820b337ac37bb8ee620b0286d11",
+  [
+   "fc5ae7481c6df8d6"
+  ]
+ ],
+ "adafruit_873096366da6049bbe1203fd0a4ee811_1": [
+  "42b222b5b1ebf0f7e6c4d865cccc751cc8f4d85bc35d338acf4c7988ba20a0e1",
+  [
+   "490ba6543bbe1024"
+  ]
+ ],
+ "adafruit_645ced1b0e3c90425a5ef2d022fc1a68_1": [
+  "3f188612e9dc84bf13f6bbf9097bc1499fdf69abfd4634639c77537892c5e6de",
+  [
+   "8f9a4a7b8c990de9"
+  ]
+ ],
+ "adafruit_eb1b00a1502b0e71da29129cf5d9a01b_1": [
+  "4ab0e457e07740c03fd971279603efd9b9a153ed730557d6e75602fdb9df936f",
+  [
+   "d4513341a6ccefc5"
+  ]
+ ],
+ "adafruit_18704aff3bd36b29920a18a6d3a554a8_1": [
+  "b3c5cf66db9911197cd11628b81a417b90bdb514b8ce23f4738f608e6e70e279",
+  [
+   "4463c6256113f631"
+  ]
+ ],
+ "adafruit_caab9d1296289d2fa830fa57df685455_7": [
+  "d10083dc1342906c27927daf86e82c9318010f8ff0332b39b6e1966be21c98e3",
+  [
+   "fbb9d4167e1d697e"
+  ]
+ ],
+ "adafruit_9e6ef2fe37b0dc8cff1c4187a94c3787_1": [
+  "38544ab3d66364add7e69376f1271e87f6f24c0a54525f102e733ed793154c47",
+  [
+   "44a8e7d309ceaea3"
+  ]
+ ],
+ "adafruit_2733c17b59ee58d6fb19255d43d47d62_1": [
+  "ddd2ee73550ef83b308f0484c76d6b4dee29ea8c09797fbbe89cb3b4b4b76f98",
+  [
+   "591b65effccf5547"
+  ]
+ ],
+ "adafruit_d34c2446fc0901e09aa5ed34d68accf9_7": [
+  "a92cf08555dd8b9f8f367890778948e1a9165d25634b334db8aa5f4b94b1baab",
+  [
+   "493b597f3ac618bf"
+  ]
+ ],
+ "adafruit_e6170f79b5327d9a7ed4b993bd01d983_1": [
+  "1fd6fe5ad02c1ead18170963f52ed24f47af876b135701930f27ea02ec559ac0",
+  [
+   "147e6c679418bf45"
+  ]
+ ],
+ "adafruit_7931cf4c6f694138a7715c564f540c8e_1": [
+  "c76176065bfff99ecf42776be0b22affec87bf3911c7bb0076abfebcb0260bce",
+  [
+   "53fa540294d5e58e"
+  ]
+ ],
+ "adafruit_85cecdd9791ec52b2a29adf1da2a7753_1": [
+  "50d9872637236e95251016ffdd96f1ce4f4facd3576c17dbff4fde1fbe1f505f",
+  [
+   "2d1b5e738cd2e485"
+  ]
+ ]
+})
+ // Additional source-reviewed manufacturer guides, bound to artwork and pin signatures.
+ Object.assign(guides,{
+ "adafruit_4d9e2accc0383353784ce9dc4f9e5cc2_1": {
+  "name": "Adafruit TSL2591",
+  "source": "https://learn.adafruit.com/adafruit-tsl2591/pinouts",
+  "voltage": [
+   3,
+   5
+  ],
+  "interfaces": [
+   "I2C"
+  ],
+  "address": 41,
+  "pins": {
+   "VIN": "Supply input",
+   "GND": "Power and logic ground",
+   "3.3V": "Regulated 3.3 V output",
+   "INT": "Interrupt output",
+   "SDA": "I2C data",
+   "SCL": "I2C clock"
+  },
+  "notes": [
+   "Check supply and logic compatibility for the exact board revision."
+  ]
+ },
+ "adafruit_57fd8d68717171f62a871f91acfcc723_1": {
+  "name": "Adafruit VEML7700 STEMMA QT",
+  "source": "https://learn.adafruit.com/adafruit-veml7700/pinouts",
+  "voltage": [
+   3,
+   5
+  ],
+  "interfaces": [
+   "I2C"
+  ],
+  "pins": {
+   "VCC": "Supply input",
+   "3.3V": "Regulated 3.3 V output",
+   "GND": "Power and logic ground",
+   "SCL": "I2C clock",
+   "SDA": "I2C data"
+  },
+  "notes": [
+   "Check supply and logic compatibility for the exact board revision."
+  ]
+ },
+ "adafruit_068919341b283f3ae283050fc48d5ca1_1": {
+  "name": "Adafruit SGP40",
+  "source": "https://learn.adafruit.com/adafruit-sgp40/pinouts",
+  "voltage": [
+   3,
+   5
+  ],
+  "interfaces": [
+   "I2C"
+  ],
+  "pins": {
+   "VCC": "Supply input",
+   "3.3V": "Regulated 3.3 V output",
+   "GND": "Power and logic ground",
+   "SCL": "I2C clock",
+   "SDA": "I2C data"
+  },
+  "notes": [
+   "Check supply and logic compatibility for the exact board revision."
+  ]
+ },
+ "adafruit_4ddacba599feb8acb8d251a84ec7861b_1": {
+  "name": "Adafruit CCS811",
+  "source": "https://learn.adafruit.com/adafruit-ccs811-air-quality-sensor/pinouts",
+  "voltage": [
+   3,
+   5
+  ],
+  "interfaces": [
+   "I2C"
+  ],
+  "pins": {
+   "VCC": "Supply input",
+   "3.3V": "Regulated 3.3 V output",
+   "GND": "Power and logic ground",
+   "SCL": "I2C clock",
+   "SDA": "I2C data",
+   "!INT": "Interrupt output, active low",
+   "!RESET": "Reset input, active low",
+   "!WAKE": "Wake input, active low"
+  },
+  "notes": [
+   "Check supply and logic compatibility for the exact board revision."
+  ]
+ },
+ "adafruit_9dc0edd41c0e7e0c68cdbcc3c7c6d3d0_1": {
+  "name": "Adafruit SHTC3 STEMMA QT",
+  "source": "https://learn.adafruit.com/adafruit-sensirion-shtc3-temperature-humidity-sensor/pinouts",
+  "voltage": [
+   3,
+   5
+  ],
+  "interfaces": [
+   "I2C"
+  ],
+  "pins": {
+   "VCC": "Supply input",
+   "3.3V": "Regulated 3.3 V output",
+   "GND": "Power and logic ground",
+   "SCL": "I2C clock",
+   "SDA": "I2C data"
+  },
+  "notes": [
+   "Check supply and logic compatibility for the exact board revision."
+  ]
+ },
+ "adafruit_eb47e21a4cc64f1ab5e09921aad48353_1": {
+  "name": "Adafruit HTU21D-F Temperature & Humidity Sensor",
+  "source": "https://learn.adafruit.com/adafruit-htu21d-f-temperature-humidity-sensor/pinouts",
+  "voltage": [
+   3,
+   5
+  ],
+  "interfaces": [
+   "I2C"
+  ],
+  "address": 64,
+  "pins": {
+   "VCC": "Supply input",
+   "3.3V": "Regulated 3.3 V output",
+   "GND": "Power and logic ground",
+   "SCL": "I2C clock",
+   "SDA": "I2C data"
+  },
+  "notes": [
+   "Check supply and logic compatibility for the exact board revision."
+  ]
+ },
+ "adafruit_d0c922f5cb7e8ff45b9228ad0983e61e_1": {
+  "name": "Adafruit Si7021 Humidity and Temperature Sensor",
+  "source": "https://learn.adafruit.com/adafruit-si7021-temperature-plus-humidity-sensor/pinouts",
+  "voltage": [
+   3,
+   5
+  ],
+  "interfaces": [
+   "I2C"
+  ],
+  "address": 64,
+  "pins": {
+   "VCC": "Supply input",
+   "3.3V": "Regulated 3.3 V output",
+   "GND": "Power and logic ground",
+   "SCL": "I2C clock",
+   "SDA": "I2C data"
+  },
+  "notes": [
+   "Check supply and logic compatibility for the exact board revision."
+  ]
+ },
+ "adafruit_409e1e9f913c9d15a531c472d9dd409e_1": {
+  "name": "MCP9808 High Accuracy I2C Temperature Sensor",
+  "source": "https://learn.adafruit.com/adafruit-mcp9808-precision-i2c-temperature-sensor-guide/pinouts",
+  "voltage": [
+   2.7,
+   5.5
+  ],
+  "interfaces": [
+   "I2C"
+  ],
+  "address": 24,
+  "pins": {
+   "VDD": "Supply and logic input",
+   "GND": "Power and logic ground",
+   "SCL": "I2C clock",
+   "SDA": "I2C data",
+   "ALERT": "Alert output",
+   "A0": "Address selection bit 0",
+   "A1": "Address selection bit 1",
+   "A2": "Address selection bit 2"
+  },
+  "notes": [
+   "Check supply and logic compatibility for the exact board revision."
+  ]
+ },
+ "adafruit_d538a847105fdb00fd97abc30be85b29_1": {
+  "name": "Adafruit LIS3DH Triple-Axis Accelerometer",
+  "source": "https://learn.adafruit.com/adafruit-lis3dh-triple-axis-accelerometer-breakout/pinouts",
+  "voltage": [
+   3,
+   5
+  ],
+  "interfaces": [
+   "I2C",
+   "SPI"
+  ],
+  "pins": {
+   "VCC": "Supply input",
+   "3.3V": "Regulated 3.3 V output",
+   "GND": "Power and logic ground",
+   "SCL": "I2C clock",
+   "SDA": "I2C data",
+   "INT1": "Interrupt output 1",
+   "INT2": "Interrupt output 2",
+   "ADC1": "Analog input 1",
+   "ADC2": "Analog input 2",
+   "ADC3": "Analog input 3",
+   "SDO": "SPI data output or I2C address select",
+   "CS": "SPI chip select"
+  },
+  "notes": [
+   "Check supply and logic compatibility for the exact board revision."
+  ]
+ },
+ "adafruit_b21ee4c5056f980ff4c35523d2cbe416_1": {
+  "name": "Adafruit INA219",
+  "source": "https://learn.adafruit.com/adafruit-ina219-current-sensor-breakout/pinouts",
+  "voltage": [
+   3.3,
+   5
+  ],
+  "interfaces": [
+   "I2C"
+  ],
+  "address": 64,
+  "pins": {
+   "VCC": "Supply input",
+   "GND": "Power and logic ground",
+   "SCL": "I2C clock",
+   "SDA": "I2C data",
+   "VIN+": "Positive shunt measurement input",
+   "VIN-": "Negative shunt measurement input"
+  },
+  "notes": [
+   "Check supply and logic compatibility for the exact board revision."
+  ]
+ },
+ "adafruit_cc5b3ba21102141e0b29d49141454cc8_1": {
+  "name": "Adafruit TSL2561",
+  "source": "https://learn.adafruit.com/tsl2561/wiring-the-tsl2561-sensor",
+  "voltage": [
+   3.3,
+   5
+  ],
+  "interfaces": [
+   "I2C"
+  ],
+  "address": 57,
+  "pins": {
+   "VIN": "Supply input",
+   "GND": "Power and logic ground",
+   "3.3V": "Regulated 3.3 V output",
+   "ADDR": "I2C address selection",
+   "INT": "Interrupt output",
+   "SDA": "I2C data",
+   "SCL": "I2C clock"
+  },
+  "notes": [
+   "Address depends on ADDR strapping. Check board revision and logic level."
+  ]
+ },
+ "adafruit_def3e8554231a4086b5e847bb3dbfd08_7": {
+  "name": "Adafruit MAX31856 Thermocouple Amp",
+  "source": "https://learn.adafruit.com/adafruit-max31856-thermocouple-amplifier/pinouts",
+  "voltage": [
+   3,
+   5
+  ],
+  "interfaces": [
+   "SPI"
+  ],
+  "pins": {
+   "DRDY": "Data ready output",
+   "!FAULT": "Fault output, active low",
+   "!CS": "Chip select, active low",
+   "SDI": "SPI data input",
+   "SDO": "SPI data output",
+   "SCK": "SPI clock",
+   "GND": "Power and logic ground",
+   "3.3V": "Regulated 3.3 V output",
+   "VIN": "Supply input",
+   "THERM+": "Thermocouple positive input",
+   "THERM-": "Thermocouple negative input"
+  },
+  "notes": [
+   "Check supply and logic compatibility for the exact board revision."
+  ]
+ },
+ "adafruit_6220ddee62398d885fd79aedffc82196_1": {
+  "name": "Adafruit TCA9548A",
+  "source": "https://learn.adafruit.com/adafruit-tca9548a-1-to-8-i2c-multiplexer-breakout/pinouts",
+  "voltage": [
+   3,
+   5
+  ],
+  "interfaces": [
+   "I2C"
+  ],
+  "address": 112,
+  "pins": {
+   "VCC": "Supply input",
+   "GND": "Power and logic ground",
+   "INPUTSDA": "Upstream I2C data",
+   "INPUTSCL": "Upstream I2C clock",
+   "RESET": "Reset input, active low",
+   "A0": "Address selection bit 0",
+   "A1": "Address selection bit 1",
+   "A2": "Address selection bit 2",
+   "0SDA": "Channel 0 I2C data",
+   "0SCL": "Channel 0 I2C clock",
+   "1SDA": "Channel 1 I2C data",
+   "1SCL": "Channel 1 I2C clock",
+   "2SDA": "Channel 2 I2C data",
+   "2SCL": "Channel 2 I2C clock",
+   "3SDA": "Channel 3 I2C data",
+   "3SCL": "Channel 3 I2C clock",
+   "4SDA": "Channel 4 I2C data",
+   "4SCL": "Channel 4 I2C clock",
+   "5SDA": "Channel 5 I2C data",
+   "5SCL": "Channel 5 I2C clock",
+   "6SDA": "Channel 6 I2C data",
+   "6SCL": "Channel 6 I2C clock",
+   "7SDA": "Channel 7 I2C data",
+   "7SCL": "Channel 7 I2C clock"
+  },
+  "notes": [
+   "Check supply and logic compatibility for the exact board revision."
+  ]
+ }
+})
+ Object.assign(bindings,{
+ "adafruit_4d9e2accc0383353784ce9dc4f9e5cc2_1": [
+  "a21cbcf82409f8dfd3cfd59bcfba16f2ccfc958a23d41264bd16ca9c3c20a7da",
+  [
+   "6cfc1a1f9a4d4007"
+  ]
+ ],
+ "adafruit_57fd8d68717171f62a871f91acfcc723_1": [
+  "7cb0f18377f8b7b6aa69f2a8b1ab69592a3d8fab51cd5d9bdc3bdfca96d7f326",
+  [
+   "86cdc0b431ee3f52"
+  ]
+ ],
+ "adafruit_068919341b283f3ae283050fc48d5ca1_1": [
+  "b6f2c3e221bd9f0d7c8bceb6a6dcae0de7dbbf35a58a3fe03fecd3216d05ced9",
+  [
+   "6047971ac0124066"
+  ]
+ ],
+ "adafruit_4ddacba599feb8acb8d251a84ec7861b_1": [
+  "49d1f679ee50ad7c893c14caa0883e392a44c6abadd65111aa96f60e13c4c7d6",
+  [
+   "7ebc945bd2abf6a9"
+  ]
+ ],
+ "adafruit_9dc0edd41c0e7e0c68cdbcc3c7c6d3d0_1": [
+  "eaeb063bbebed63ae2e99c3ad95bd1d8c7859f9743de7fbdf348bf0a282d7173",
+  [
+   "5ed4f4da5678d2b0"
+  ]
+ ],
+ "adafruit_eb47e21a4cc64f1ab5e09921aad48353_1": [
+  "7266f84642f1d01663e1d22cd4c8c9ae2158aad65d562edc33ef057b94ccb000",
+  [
+   "3aaecf0ed5f03616"
+  ]
+ ],
+ "adafruit_d0c922f5cb7e8ff45b9228ad0983e61e_1": [
+  "f9e5106e6f204caccbb7671a5fd2250320942873057d9e2effc7a545013912a3",
+  [
+   "4cbf92f043d00a58"
+  ]
+ ],
+ "adafruit_409e1e9f913c9d15a531c472d9dd409e_1": [
+  "41ce5a7ecec1af496ba7a017f30110ca40625009c5039c1edd77bd500cf048a0",
+  [
+   "8a0e01818ab2251f"
+  ]
+ ],
+ "adafruit_d538a847105fdb00fd97abc30be85b29_1": [
+  "73f7376d1c7ed3c436820f464d8abd45b0f2ad3bd5b5e820fe44d644d4d1c20e",
+  [
+   "ff5d67954f569bf7"
+  ]
+ ],
+ "adafruit_b21ee4c5056f980ff4c35523d2cbe416_1": [
+  "05e4a594b16654af129f76102653e270be119b8f67e8f133b867571ce7afdf19",
+  [
+   "f8bc5897743f9493"
+  ]
+ ],
+ "adafruit_cc5b3ba21102141e0b29d49141454cc8_1": [
+  "b50dfa1801e4deea87192e6c3b0549e733ca4554b44bd129f8c5787a6932678f",
+  [
+   "e78aa2dd7efd65dd"
+  ]
+ ],
+ "adafruit_def3e8554231a4086b5e847bb3dbfd08_7": [
+  "8f1a72a5b64e8bf187d40d9bde6a69cf2bb174d8b8818fd65bb0f7061dee7682",
+  [
+   "3e778b4bd0d4ba21"
+  ]
+ ],
+ "adafruit_6220ddee62398d885fd79aedffc82196_1": [
+  "4ce8417263782e80ecb65e0e104b28957890cc895a3b1d019da498ccba94f02e",
+  [
+   "d3f1ed411ce79627"
+  ]
+ ]
+})
  function evidenceFor(profile){
   const guide=guides[profile?.variant]
   if(!guide||profile.name!==guide.name||profile.sourceReview||profile.assetStatus!=='source-backed-physical-artwork')return null
@@ -46,7 +832,7 @@
   }
   return {identity:profile.name,variant:profile.variant,source,sources:[source],status:'partial',fields,
    conditions:guide.notes,conflicts:[],evidence:[],unknownFields:['absoluteMaximum','current','thermal limits','physical revision'],
-   document:{name:'Adafruit manufacturer pinout guide',variant:profile.variant},i2cDefaultAddress:guide.address}
+   document:{name:'Adafruit manufacturer pinout guide',variant:profile.variant},i2cDefaultAddress:guide.address??null}
  }
  const api={evidenceFor}
  if(typeof module!=='undefined')module.exports=api

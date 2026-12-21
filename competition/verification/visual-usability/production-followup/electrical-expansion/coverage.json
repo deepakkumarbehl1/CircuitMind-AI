@@ -1,0 +1,490 @@
+{
+  "searchableRecords": 6104,
+  "sourceBackedPartialProfiles": 28,
+  "distinctVariants": 28,
+  "fullyVerifiedProfiles": 0,
+  "scope": "Manufacturer guide evidence for supply ranges, interfaces and mapped pin functions. Full electrical safety, revision, current and thermal verification remain incomplete.",
+  "profiles": [
+    {
+      "id": "physical:adafruit_b5f9951570b",
+      "variant": "adafruit_b5f9951570be0e9678775cd7193acf99_1",
+      "name": "Adafruit ADS1115 16Bit I2C ADC",
+      "status": "partial",
+      "source": "https://learn.adafruit.com/adafruit-4-channel-adc-breakouts/pinouts",
+      "voltage": {
+        "minimum": 2,
+        "typical": null,
+        "maximum": 5,
+        "unit": "V"
+      },
+      "interfaces": [
+        "I2C"
+      ],
+      "pinCount": 10
+    },
+    {
+      "id": "physical:adafruit_d34c2446fc0",
+      "variant": "adafruit_d34c2446fc0901e09aa5ed34d68accf9_7",
+      "name": "Adafruit ADXL345",
+      "status": "partial",
+      "source": "https://learn.adafruit.com/adxl345-digital-accelerometer/pinouts",
+      "voltage": {
+        "minimum": 3.3,
+        "typical": null,
+        "maximum": 5,
+        "unit": "V"
+      },
+      "interfaces": [
+        "I2C",
+        "SPI"
+      ],
+      "pinCount": 9
+    },
+    {
+      "id": "physical:adafruit_873096366da",
+      "variant": "adafruit_873096366da6049bbe1203fd0a4ee811_1",
+      "name": "Adafruit AHT20 Temperature and Humidity Sensor",
+      "status": "partial",
+      "source": "https://learn.adafruit.com/adafruit-aht20/pinouts",
+      "voltage": {
+        "minimum": 2.7,
+        "typical": null,
+        "maximum": 5.5,
+        "unit": "V"
+      },
+      "interfaces": [
+        "I2C"
+      ],
+      "pinCount": 12
+    },
+    {
+      "id": "physical:adafruit_18704aff3bd",
+      "variant": "adafruit_18704aff3bd36b29920a18a6d3a554a8_1",
+      "name": "Adafruit BH1750",
+      "status": "partial",
+      "source": "https://learn.adafruit.com/adafruit-bh1750-ambient-light-sensor/pinouts",
+      "voltage": {
+        "minimum": 3,
+        "typical": null,
+        "maximum": 5,
+        "unit": "V"
+      },
+      "interfaces": [
+        "I2C"
+      ],
+      "pinCount": 14
+    },
+    {
+      "id": "physical:adafruit_136a07ae8aa",
+      "variant": "adafruit_136a07ae8aaf30250653a8807cd44496_1",
+      "name": "Adafruit BME280",
+      "status": "partial",
+      "source": "https://learn.adafruit.com/adafruit-bme280-humidity-barometric-pressure-temperature-sensor-breakout/pinouts",
+      "voltage": {
+        "minimum": 3,
+        "typical": null,
+        "maximum": 5,
+        "unit": "V"
+      },
+      "interfaces": [
+        "I2C",
+        "SPI"
+      ],
+      "pinCount": 7
+    },
+    {
+      "id": "physical:adafruit_caab9d12962",
+      "variant": "adafruit_caab9d1296289d2fa830fa57df685455_7",
+      "name": "Adafruit BME680",
+      "status": "partial",
+      "source": "https://learn.adafruit.com/adafruit-bme680-humidity-temperature-barometic-pressure-voc-gas/pinouts",
+      "voltage": {
+        "minimum": 3,
+        "typical": null,
+        "maximum": 5,
+        "unit": "V"
+      },
+      "interfaces": [
+        "I2C",
+        "SPI"
+      ],
+      "pinCount": 7
+    },
+    {
+      "id": "physical:adafruit_eb1b00a1502",
+      "variant": "adafruit_eb1b00a1502b0e71da29129cf5d9a01b_1",
+      "name": "Adafruit BNO055 STEMMA QT",
+      "status": "partial",
+      "source": "https://learn.adafruit.com/adafruit-bno055-absolute-orientation-sensor/pinouts",
+      "voltage": {
+        "minimum": 3.3,
+        "typical": null,
+        "maximum": 5,
+        "unit": "V"
+      },
+      "interfaces": [
+        "I2C"
+      ],
+      "pinCount": 18
+    },
+    {
+      "id": "physical:adafruit_4ddacba599f",
+      "variant": "adafruit_4ddacba599feb8acb8d251a84ec7861b_1",
+      "name": "Adafruit CCS811",
+      "status": "partial",
+      "source": "https://learn.adafruit.com/adafruit-ccs811-air-quality-sensor/pinouts",
+      "voltage": {
+        "minimum": 3,
+        "typical": null,
+        "maximum": 5,
+        "unit": "V"
+      },
+      "interfaces": [
+        "I2C"
+      ],
+      "pinCount": 16
+    },
+    {
+      "id": "physical:adafruit_2733c17b59e",
+      "variant": "adafruit_2733c17b59ee58d6fb19255d43d47d62_1",
+      "name": "Adafruit DS3231",
+      "status": "partial",
+      "source": "https://learn.adafruit.com/adafruit-ds3231-precision-rtc-breakout/pinouts",
+      "voltage": {
+        "minimum": 2.3,
+        "typical": null,
+        "maximum": 5.5,
+        "unit": "V"
+      },
+      "interfaces": [
+        "I2C"
+      ],
+      "pinCount": 8
+    },
+    {
+      "id": "physical:adafruit_eb47e21a4cc",
+      "variant": "adafruit_eb47e21a4cc64f1ab5e09921aad48353_1",
+      "name": "Adafruit HTU21D-F Temperature & Humidity Sensor",
+      "status": "partial",
+      "source": "https://learn.adafruit.com/adafruit-htu21d-f-temperature-humidity-sensor/pinouts",
+      "voltage": {
+        "minimum": 3,
+        "typical": null,
+        "maximum": 5,
+        "unit": "V"
+      },
+      "interfaces": [
+        "I2C"
+      ],
+      "pinCount": 13
+    },
+    {
+      "id": "physical:adafruit_b21ee4c5056",
+      "variant": "adafruit_b21ee4c5056f980ff4c35523d2cbe416_1",
+      "name": "Adafruit INA219",
+      "status": "partial",
+      "source": "https://learn.adafruit.com/adafruit-ina219-current-sensor-breakout/pinouts",
+      "voltage": {
+        "minimum": 3.3,
+        "typical": null,
+        "maximum": 5,
+        "unit": "V"
+      },
+      "interfaces": [
+        "I2C"
+      ],
+      "pinCount": 16
+    },
+    {
+      "id": "physical:adafruit_d538a847105",
+      "variant": "adafruit_d538a847105fdb00fd97abc30be85b29_1",
+      "name": "Adafruit LIS3DH Triple-Axis Accelerometer",
+      "status": "partial",
+      "source": "https://learn.adafruit.com/adafruit-lis3dh-triple-axis-accelerometer-breakout/pinouts",
+      "voltage": {
+        "minimum": 3,
+        "typical": null,
+        "maximum": 5,
+        "unit": "V"
+      },
+      "interfaces": [
+        "I2C",
+        "SPI"
+      ],
+      "pinCount": 20
+    },
+    {
+      "id": "physical:adafruit_def3e855423",
+      "variant": "adafruit_def3e8554231a4086b5e847bb3dbfd08_7",
+      "name": "Adafruit MAX31856 Thermocouple Amp",
+      "status": "partial",
+      "source": "https://learn.adafruit.com/adafruit-max31856-thermocouple-amplifier/pinouts",
+      "voltage": {
+        "minimum": 3,
+        "typical": null,
+        "maximum": 5,
+        "unit": "V"
+      },
+      "interfaces": [
+        "SPI"
+      ],
+      "pinCount": 11
+    },
+    {
+      "id": "physical:adafruit_e6170f79b53",
+      "variant": "adafruit_e6170f79b5327d9a7ed4b993bd01d983_1",
+      "name": "Adafruit MCP4725 Breakout Board - 12-Bit DAC",
+      "status": "partial",
+      "source": "https://learn.adafruit.com/mcp4725-12-bit-dac-tutorial/pinouts",
+      "voltage": {
+        "minimum": 2.7,
+        "typical": null,
+        "maximum": 5.5,
+        "unit": "V"
+      },
+      "interfaces": [
+        "I2C"
+      ],
+      "pinCount": 6
+    },
+    {
+      "id": "physical:adafruit_85cecdd9791:vb80cd10d0dc7eab9",
+      "variant": "adafruit_85cecdd9791ec52b2a29adf1da2a7753_1",
+      "name": "Adafruit PCA9685 PWM/Servo Breakout",
+      "status": "partial",
+      "source": "https://learn.adafruit.com/16-channel-pwm-servo-driver/pinouts",
+      "voltage": {
+        "minimum": 3,
+        "typical": null,
+        "maximum": 5,
+        "unit": "V"
+      },
+      "interfaces": [
+        "I2C"
+      ],
+      "pinCount": 64
+    },
+    {
+      "id": "physical:adafruit_9e6ef2fe37b",
+      "variant": "adafruit_9e6ef2fe37b0dc8cff1c4187a94c3787_1",
+      "name": "Adafruit PCF8523 STEMMA QT",
+      "status": "partial",
+      "source": "https://learn.adafruit.com/adafruit-pcf8523-real-time-clock/pinouts",
+      "voltage": {
+        "minimum": 3,
+        "typical": null,
+        "maximum": 5,
+        "unit": "V"
+      },
+      "interfaces": [
+        "I2C"
+      ],
+      "pinCount": 13
+    },
+    {
+      "id": "physical:adafruit_068919341b2",
+      "variant": "adafruit_068919341b283f3ae283050fc48d5ca1_1",
+      "name": "Adafruit SGP40",
+      "status": "partial",
+      "source": "https://learn.adafruit.com/adafruit-sgp40/pinouts",
+      "voltage": {
+        "minimum": 3,
+        "typical": null,
+        "maximum": 5,
+        "unit": "V"
+      },
+      "interfaces": [
+        "I2C"
+      ],
+      "pinCount": 13
+    },
+    {
+      "id": "physical:adafruit_42d5b33c5be",
+      "variant": "adafruit_42d5b33c5bec07b4d095001feeca45a1_7",
+      "name": "Adafruit SHT31-D Sensirion Temperature/Humidity Sensor",
+      "status": "partial",
+      "source": "https://learn.adafruit.com/adafruit-sht31-d-temperature-and-humidity-sensor-breakout/pinouts",
+      "voltage": {
+        "minimum": 2.5,
+        "typical": null,
+        "maximum": 5,
+        "unit": "V"
+      },
+      "interfaces": [
+        "I2C"
+      ],
+      "pinCount": 7
+    },
+    {
+      "id": "physical:adafruit_9dc0edd41c0",
+      "variant": "adafruit_9dc0edd41c0e7e0c68cdbcc3c7c6d3d0_1",
+      "name": "Adafruit SHTC3 STEMMA QT",
+      "status": "partial",
+      "source": "https://learn.adafruit.com/adafruit-sensirion-shtc3-temperature-humidity-sensor/pinouts",
+      "voltage": {
+        "minimum": 3,
+        "typical": null,
+        "maximum": 5,
+        "unit": "V"
+      },
+      "interfaces": [
+        "I2C"
+      ],
+      "pinCount": 13
+    },
+    {
+      "id": "physical:adafruit_d0c922f5cb7",
+      "variant": "adafruit_d0c922f5cb7e8ff45b9228ad0983e61e_1",
+      "name": "Adafruit Si7021 Humidity and Temperature Sensor",
+      "status": "partial",
+      "source": "https://learn.adafruit.com/adafruit-si7021-temperature-plus-humidity-sensor/pinouts",
+      "voltage": {
+        "minimum": 3,
+        "typical": null,
+        "maximum": 5,
+        "unit": "V"
+      },
+      "interfaces": [
+        "I2C"
+      ],
+      "pinCount": 13
+    },
+    {
+      "id": "physical:adafruit_6220ddee623",
+      "variant": "adafruit_6220ddee62398d885fd79aedffc82196_1",
+      "name": "Adafruit TCA9548A",
+      "status": "partial",
+      "source": "https://learn.adafruit.com/adafruit-tca9548a-1-to-8-i2c-multiplexer-breakout/pinouts",
+      "voltage": {
+        "minimum": 3,
+        "typical": null,
+        "maximum": 5,
+        "unit": "V"
+      },
+      "interfaces": [
+        "I2C"
+      ],
+      "pinCount": 24
+    },
+    {
+      "id": "physical:adafruit_cc5b3ba2110",
+      "variant": "adafruit_cc5b3ba21102141e0b29d49141454cc8_1",
+      "name": "Adafruit TSL2561",
+      "status": "partial",
+      "source": "https://learn.adafruit.com/tsl2561/wiring-the-tsl2561-sensor",
+      "voltage": {
+        "minimum": 3.3,
+        "typical": null,
+        "maximum": 5,
+        "unit": "V"
+      },
+      "interfaces": [
+        "I2C"
+      ],
+      "pinCount": 7
+    },
+    {
+      "id": "physical:adafruit_4d9e2accc03",
+      "variant": "adafruit_4d9e2accc0383353784ce9dc4f9e5cc2_1",
+      "name": "Adafruit TSL2591",
+      "status": "partial",
+      "source": "https://learn.adafruit.com/adafruit-tsl2591/pinouts",
+      "voltage": {
+        "minimum": 3,
+        "typical": null,
+        "maximum": 5,
+        "unit": "V"
+      },
+      "interfaces": [
+        "I2C"
+      ],
+      "pinCount": 6
+    },
+    {
+      "id": "physical:adafruit_57fd8d68717",
+      "variant": "adafruit_57fd8d68717171f62a871f91acfcc723_1",
+      "name": "Adafruit VEML7700 STEMMA QT",
+      "status": "partial",
+      "source": "https://learn.adafruit.com/adafruit-veml7700/pinouts",
+      "voltage": {
+        "minimum": 3,
+        "typical": null,
+        "maximum": 5,
+        "unit": "V"
+      },
+      "interfaces": [
+        "I2C"
+      ],
+      "pinCount": 13
+    },
+    {
+      "id": "physical:adafruit_f744bdce577",
+      "variant": "adafruit_f744bdce577b81d3e9eea180f60030cf_7",
+      "name": "Adafruit VL53L0X Time of Flight Distance Sensor",
+      "status": "partial",
+      "source": "https://learn.adafruit.com/adafruit-vl53l0x-micro-lidar-distance-sensor-breakout/pinouts",
+      "voltage": {
+        "minimum": 3,
+        "typical": null,
+        "maximum": 5,
+        "unit": "V"
+      },
+      "interfaces": [
+        "I2C"
+      ],
+      "pinCount": 7
+    },
+    {
+      "id": "physical:adafruit_7931cf4c6f6",
+      "variant": "adafruit_7931cf4c6f694138a7715c564f540c8e_1",
+      "name": "Adafruit VL6180X Time of Flight Distance Sensor",
+      "status": "partial",
+      "source": "https://learn.adafruit.com/adafruit-vl6180x-time-of-flight-micro-lidar-distance-sensor-breakout/pinouts",
+      "voltage": {
+        "minimum": 3,
+        "typical": null,
+        "maximum": 5,
+        "unit": "V"
+      },
+      "interfaces": [
+        "I2C"
+      ],
+      "pinCount": 7
+    },
+    {
+      "id": "physical:adafruit_645ced1b0e3",
+      "variant": "adafruit_645ced1b0e3c90425a5ef2d022fc1a68_1",
+      "name": "Adafruit_BMP280",
+      "status": "partial",
+      "source": "https://learn.adafruit.com/adafruit-bmp280-barometric-pressure-plus-temperature-sensor-breakout/pinouts",
+      "voltage": {
+        "minimum": 3,
+        "typical": null,
+        "maximum": 5,
+        "unit": "V"
+      },
+      "interfaces": [
+        "I2C",
+        "SPI"
+      ],
+      "pinCount": 7
+    },
+    {
+      "id": "physical:adafruit_409e1e9f913",
+      "variant": "adafruit_409e1e9f913c9d15a531c472d9dd409e_1",
+      "name": "MCP9808 High Accuracy I2C Temperature Sensor",
+      "status": "partial",
+      "source": "https://learn.adafruit.com/adafruit-mcp9808-precision-i2c-temperature-sensor-guide/pinouts",
+      "voltage": {
+        "minimum": 2.7,
+        "typical": null,
+        "maximum": 5.5,
+        "unit": "V"
+      },
+      "interfaces": [
+        "I2C"
+      ],
+      "pinCount": 8
+    }
+  ]
+}

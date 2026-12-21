@@ -63,3 +63,46 @@ test('dual-interface BME280 boards participate only when SPI selection is unwire
  assert.ok(findings(bus).some(f=>f.rule==='CM-I2C-002'))
  assert.ok(!findings([...bus,wire('CS')]).some(f=>f.rule==='CM-I2C-002'))
 })
+
+test('all reviewed variants expose bound, source-backed partial profiles and reject identity drift',()=>{
+ const w=registry(),lib=w.CircuitMindPhysicalLibrary,found=[]
+ for(let offset=0;;offset+=500){
+  const page=lib.page('',{offset,limit:500})
+  for(const p of page.items)if(p.libraryElectricalEvidence)found.push(p)
+  if(offset+500>=page.total)break
+ }
+ assert.equal(found.length,28)
+ assert.equal(new Set(found.map(p=>p.variant)).size,28)
+ for(const p of found){
+  const e=p.libraryElectricalEvidence
+  assert.equal(e.status,'partial')
+  assert.match(e.source,/^https:\/\/learn\.adafruit\.com\//)
+  assert.ok(e.fields.operatingVoltage.normalized.minimum<=e.fields.operatingVoltage.normalized.maximum)
+  assert.equal(Object.keys(e.fields.pinFunctions.value).length,p.pads.length)
+  assert.equal(evidenceFor({...p,sourcePinSignature:'changed'}),null)
+  assert.equal(evidenceFor({...p,asset:'/assets/parts/wrong.svg'}),null)
+  const load=w.CircuitMindParts.peripheral(p)
+  applyElectricalEvidence(load)
+  assert.equal(load.minimumVoltage,e.fields.operatingVoltage.normalized.minimum)
+  assert.equal(load.maximumVoltage,e.fields.operatingVoltage.normalized.maximum)
+  load.actualVoltage=load.maximumVoltage+0.1
+  assert.ok(inspectElectricalSafety({loads:[load]}).findings.some(f=>f.rule==='CM-VOLT-003'),p.name)
+ }
+})
+
+test('unknown addresses and unreviewed address straps cannot create false bus conflicts',()=>{
+ const w=registry(),lib=w.CircuitMindPhysicalLibrary,probe=require('./i2c-probe'),Parts=require('./components')
+ const adc=lib.search('ADS1115').find(p=>p.libraryElectricalEvidence)
+ const unknown=lib.search('BMP280').find(p=>p.libraryElectricalEvidence)
+ const selectable=lib.search('MCP9808').find(p=>p.libraryElectricalEvidence)
+ const loads=[adc,unknown,unknown,selectable].map(p=>w.CircuitMindParts.peripheral(p))
+ const pin=(i,label)=>loads[i].definition.pads.find(p=>p.label===label||String(p.label).split('/').includes(label)).id
+ const wires=[]
+ for(const i of [1,2,3])for(const label of ['SDA','SCL'])wires.push([{i:0,pad:pin(0,label)},{i,pad:pin(i,label)}])
+ wires.push([{i:3,pad:pin(3,'A0')},{i:3,pad:pin(3,'VDD')}])
+ const result=probe.scan({loads,wires},Parts,0,{assumeDefaults:true})
+ assert.equal(result.ok,true)
+ assert.deepEqual(result.devices.map(d=>d.address),[0x48,null,null,null])
+ assert.equal(result.conflicts.length,0)
+ assert.equal(probe.scan({loads,wires},Parts,1,{assumeDefaults:true}).ok,false)
+})

@@ -1,0 +1,55 @@
+{
+  "results": [
+    {
+      "query": "SHT31-D",
+      "id": "physical:adafruit_42d5b33c5be",
+      "source": "https://learn.adafruit.com/adafruit-sht31-d-temperature-and-humidity-sensor-breakout/pinouts",
+      "minimumVoltage": 2.5,
+      "maximumVoltage": 5
+    },
+    {
+      "query": "BMP280",
+      "id": "physical:adafruit_645ced1b0e3",
+      "source": "https://learn.adafruit.com/adafruit-bmp280-barometric-pressure-plus-temperature-sensor-breakout/pinouts",
+      "minimumVoltage": 3,
+      "maximumVoltage": 5
+    },
+    {
+      "query": "MCP4725",
+      "id": "physical:adafruit_e6170f79b53",
+      "source": "https://learn.adafruit.com/mcp4725-12-bit-dac-tutorial/pinouts",
+      "minimumVoltage": 2.7,
+      "maximumVoltage": 5.5
+    },
+    {
+      "query": "INA219",
+      "id": "physical:adafruit_b21ee4c5056",
+      "source": "https://learn.adafruit.com/adafruit-ina219-current-sensor-breakout/pinouts",
+      "minimumVoltage": 3.3,
+      "maximumVoltage": 5
+    },
+    {
+      "query": "PCF8523",
+      "id": "physical:adafruit_9e6ef2fe37b",
+      "source": "https://learn.adafruit.com/adafruit-pcf8523-real-time-clock/pinouts",
+      "minimumVoltage": 3,
+      "maximumVoltage": 5
+    },
+    {
+      "query": "MAX31856",
+      "id": "physical:adafruit_def3e855423",
+      "source": "https://learn.adafruit.com/adafruit-max31856-thermocouple-amplifier/pinouts",
+      "minimumVoltage": 3,
+      "maximumVoltage": 5
+    },
+    {
+      "query": "TCA9548A",
+      "id": "physical:adafruit_6220ddee623",
+      "source": "https://learn.adafruit.com/adafruit-tca9548a-1-to-8-i2c-multiplexer-breakout/pinouts",
+      "minimumVoltage": 3,
+      "maximumVoltage": 5
+    }
+  ],
+  "persistence": true,
+  "errors": []
+}

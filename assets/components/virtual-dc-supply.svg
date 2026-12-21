@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 100">
+ <rect x="2" y="2" width="156" height="96" rx="9" fill="#263b48" stroke="#6f8998" stroke-width="2"/>
+ <rect x="12" y="12" width="136" height="39" rx="4" fill="#122733" stroke="#557180"/>
+ <text x="80" y="29" text-anchor="middle" font-family="monospace" font-size="12" fill="#79dfca">DC SUPPLY</text>
+ <text x="80" y="43" text-anchor="middle" font-family="monospace" font-size="8" fill="#b5d2d8">VIRTUAL INSTRUMENT</text>
+ <circle cx="20" cy="76" r="10" fill="#d95d60" stroke="#f6b2a5"/><circle cx="140" cy="76" r="10" fill="#151d25" stroke="#a7b9c0"/>
+ <text x="42" y="80" font-size="13" fill="#f4e6df">+</text><text x="118" y="80" font-size="13" fill="#e1ebef">−</text>
+</svg>
