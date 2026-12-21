@@ -1,0 +1,1529 @@
+{
+  "schemaVersion": 1,
+  "project": {
+    "name": "BME280 environmental monitor",
+    "current": 0,
+    "links": [],
+    "circuits": [
+      {
+        "name": "Main",
+        "budget": null,
+        "loads": [
+          {
+            "profile": "physical:adafruit_136a07ae8aa",
+            "definition": {
+              "schema": 1,
+              "id": "physical:adafruit_136a07ae8aa",
+              "sourcePinSignature": "8f9a4a7b8c990de9",
+              "electricalProfileKey": "adafruit_136a07ae8aaf30250653a8807cd44496_1",
+              "documentedElectricalProfile": {
+                "identity": "Adafruit BME280",
+                "variant": "adafruit_136a07ae8aaf30250653a8807cd44496_1",
+                "source": "https://learn.adafruit.com/adafruit-bme280-humidity-barometric-pressure-temperature-sensor-breakout/pinouts",
+                "sources": [
+                  "https://learn.adafruit.com/adafruit-bme280-humidity-barometric-pressure-temperature-sensor-breakout/pinouts"
+                ],
+                "status": "partial",
+                "fields": {
+                  "operatingVoltage": {
+                    "value": "3–5 V",
+                    "source": "https://learn.adafruit.com/adafruit-bme280-humidity-barometric-pressure-temperature-sensor-breakout/pinouts",
+                    "ratingType": "recommended-operating",
+                    "normalized": {
+                      "minimum": 3,
+                      "typical": null,
+                      "maximum": 5,
+                      "unit": "V"
+                    }
+                  },
+                  "interfaces": {
+                    "value": [
+                      "I2C",
+                      "SPI"
+                    ],
+                    "source": "https://learn.adafruit.com/adafruit-bme280-humidity-barometric-pressure-temperature-sensor-breakout/pinouts"
+                  },
+                  "pinFunctions": {
+                    "value": {
+                      "connector6": "Board supply input",
+                      "connector7": "Regulated 3.3 V output",
+                      "connector8": "Power and logic ground",
+                      "connector9": "SPI clock or I2C clock",
+                      "connector10": "SPI data output or I2C address selection",
+                      "connector11": "SPI data input or I2C data",
+                      "connector12": "SPI chip select, active low"
+                    },
+                    "source": "https://learn.adafruit.com/adafruit-bme280-humidity-barometric-pressure-temperature-sensor-breakout/pinouts"
+                  }
+                },
+                "supplyRails": [],
+                "conditions": [
+                  "I2C address changes to 0x76 when the address select is grounded.",
+                  "Use the board supply at the controller logic voltage."
+                ],
+                "conflicts": [],
+                "evidence": [],
+                "unknownFields": [
+                  "absoluteMaximum",
+                  "current",
+                  "thermal limits",
+                  "physical revision"
+                ],
+                "document": {
+                  "name": "Adafruit manufacturer pinout guide",
+                  "variant": "adafruit_136a07ae8aaf30250653a8807cd44496_1"
+                },
+                "i2cDefaultAddress": 119
+              },
+              "type": "module",
+              "name": "Adafruit BME280",
+              "manufacturer": "ladyada",
+              "variant": "adafruit_136a07ae8aaf30250653a8807cd44496_1",
+              "legacyVariant": null,
+              "internalBusEvidence": null,
+              "boardPinEvidence": {
+                "source": "https://github.com/adafruit/Adafruit-BME280-Breakout-PCB/blob/93e2b97928ba906ba19b265e9f2d0024d29472f0/Adafruit%20BME280.brd",
+                "revision": "93e2b97928ba906ba19b265e9f2d0024d29472f0",
+                "license": "CC BY-SA 3.0",
+                "attribution": "Adafruit Industries, Adafruit BME280 PCB. Extracted pad coordinates and net names."
+              },
+              "sourceReview": null,
+              "moduleClassificationSource": null,
+              "preferredModuleArtwork": false,
+              "revision": "4",
+              "category": "electronic component",
+              "profileKind": "discrete-component",
+              "aliases": [
+                "Supplied physical collection adafruit.zip",
+                "adafruit_136a07ae8aaf30250653a8807cd44496_1",
+                "Adafruit BME280"
+              ],
+              "asset": "/assets/parts/ba1aad378a9b1d02e50aff3cbbf8f84f92285d8f4db3919e3c829f3777420533.svg",
+              "thumbnail": "/assets/parts/ba1aad378a9b1d02e50aff3cbbf8f84f92285d8f4db3919e3c829f3777420533.svg",
+              "art": "physical",
+              "w": 89.6,
+              "h": 96,
+              "sourceW": 50.4,
+              "sourceH": 54,
+              "pads": [
+                {
+                  "id": "connector6",
+                  "label": "VIN",
+                  "number": "connector6",
+                  "electricalType": null,
+                  "x": 6.4,
+                  "y": 83.2,
+                  "kind": "power",
+                  "locked": false,
+                  "detail": "Physical terminal mapped from source definition",
+                  "positionEvidence": {
+                    "id": "connector6",
+                    "label": "VIN",
+                    "boardPad": "JP2:1",
+                    "net": "5.0V",
+                    "boardMm": {
+                      "x": 1.27,
+                      "y": 2.54
+                    },
+                    "status": "board-position-matched",
+                    "positionErrorMm": 0
+                  }
+                },
+                {
+                  "id": "connector7",
+                  "label": "3.3V",
+                  "number": "connector7",
+                  "electricalType": null,
+                  "x": 19.2,
+                  "y": 83.2,
+                  "kind": "unknown",
+                  "locked": false,
+                  "detail": "Physical terminal mapped from source definition",
+                  "positionEvidence": {
+                    "id": "connector7",
+                    "label": "3.3V",
+                    "boardPad": "JP2:2",
+                    "net": "3.3V",
+                    "boardMm": {
+                      "x": 3.81,
+                      "y": 2.54
+                    },
+                    "status": "board-position-matched",
+                    "positionErrorMm": 0
+                  }
+                },
+                {
+                  "id": "connector8",
+                  "label": "GND",
+                  "number": "connector8",
+                  "electricalType": null,
+                  "x": 32,
+                  "y": 83.2,
+                  "kind": "ground",
+                  "locked": false,
+                  "detail": "Physical terminal mapped from source definition",
+                  "positionEvidence": {
+                    "id": "connector8",
+                    "label": "GND",
+                    "boardPad": "JP2:3",
+                    "net": "GND",
+                    "boardMm": {
+                      "x": 6.35,
+                      "y": 2.54
+                    },
+                    "status": "board-position-matched",
+                    "positionErrorMm": 0
+                  }
+                },
+                {
+                  "id": "connector9",
+                  "label": "SCK/SCL",
+                  "number": "connector9",
+                  "electricalType": null,
+                  "x": 44.8,
+                  "y": 83.2,
+                  "kind": "unknown",
+                  "locked": false,
+                  "detail": "Physical terminal mapped from source definition",
+                  "positionEvidence": {
+                    "id": "connector9",
+                    "label": "SCK/SCL",
+                    "boardPad": "JP2:4",
+                    "net": "SCK/SCL_5V",
+                    "boardMm": {
+                      "x": 8.89,
+                      "y": 2.54
+                    },
+                    "status": "board-position-matched",
+                    "positionErrorMm": 0
+                  }
+                },
+                {
+                  "id": "connector10",
+                  "label": "SDO/ADR",
+                  "number": "connector10",
+                  "electricalType": null,
+                  "x": 57.6,
+                  "y": 83.2,
+                  "kind": "unknown",
+                  "locked": false,
+                  "detail": "Physical terminal mapped from source definition",
+                  "positionEvidence": {
+                    "id": "connector10",
+                    "label": "SDO/ADR",
+                    "boardPad": "JP2:5",
+                    "net": "SDO/ADR_3V",
+                    "boardMm": {
+                      "x": 11.43,
+                      "y": 2.54
+                    },
+                    "status": "board-position-matched",
+                    "positionErrorMm": 0
+                  }
+                },
+                {
+                  "id": "connector11",
+                  "label": "SDI/SDA",
+                  "number": "connector11",
+                  "electricalType": null,
+                  "x": 70.4,
+                  "y": 83.2,
+                  "kind": "unknown",
+                  "locked": false,
+                  "detail": "Physical terminal mapped from source definition",
+                  "positionEvidence": {
+                    "id": "connector11",
+                    "label": "SDI/SDA",
+                    "boardPad": "JP2:6",
+                    "net": "SDI/SDA_5V",
+                    "boardMm": {
+                      "x": 13.97,
+                      "y": 2.54
+                    },
+                    "status": "board-position-matched",
+                    "positionErrorMm": 0
+                  }
+                },
+                {
+                  "id": "connector12",
+                  "label": "CS",
+                  "number": "connector12",
+                  "electricalType": null,
+                  "x": 83.2,
+                  "y": 83.2,
+                  "kind": "unknown",
+                  "locked": false,
+                  "detail": "Physical terminal mapped from source definition",
+                  "positionEvidence": {
+                    "id": "connector12",
+                    "label": "CS",
+                    "boardPad": "JP2:7",
+                    "net": "CS_5V",
+                    "boardMm": {
+                      "x": 16.51,
+                      "y": 2.54
+                    },
+                    "status": "board-position-matched",
+                    "positionErrorMm": 0
+                  }
+                }
+              ],
+              "internal": [],
+              "widthMM": 17.779999999999998,
+              "heightMM": 19.049999999999997,
+              "dimensionSource": "documented-mm",
+              "displayScale": 1.2598425196850394,
+              "props": [],
+              "source": "https://github.com/adafruit/Fritzing-Library",
+              "sourceName": "Adafruit Fritzing Library",
+              "license": "CC BY-SA 3.0",
+              "footprint": null,
+              "datasheet": null,
+              "assetStatus": "source-backed-physical-artwork",
+              "libraryElectricalEvidence": {
+                "identity": "Adafruit BME280",
+                "variant": "adafruit_136a07ae8aaf30250653a8807cd44496_1",
+                "source": "https://learn.adafruit.com/adafruit-bme280-humidity-barometric-pressure-temperature-sensor-breakout/pinouts",
+                "sources": [
+                  "https://learn.adafruit.com/adafruit-bme280-humidity-barometric-pressure-temperature-sensor-breakout/pinouts"
+                ],
+                "status": "partial",
+                "fields": {
+                  "operatingVoltage": {
+                    "value": "3–5 V",
+                    "source": "https://learn.adafruit.com/adafruit-bme280-humidity-barometric-pressure-temperature-sensor-breakout/pinouts",
+                    "ratingType": "recommended-operating",
+                    "normalized": {
+                      "minimum": 3,
+                      "typical": null,
+                      "maximum": 5,
+                      "unit": "V"
+                    }
+                  },
+                  "interfaces": {
+                    "value": [
+                      "I2C",
+                      "SPI"
+                    ],
+                    "source": "https://learn.adafruit.com/adafruit-bme280-humidity-barometric-pressure-temperature-sensor-breakout/pinouts"
+                  },
+                  "pinFunctions": {
+                    "value": {
+                      "connector6": "Board supply input",
+                      "connector7": "Regulated 3.3 V output",
+                      "connector8": "Power and logic ground",
+                      "connector9": "SPI clock or I2C clock",
+                      "connector10": "SPI data output or I2C address selection",
+                      "connector11": "SPI data input or I2C data",
+                      "connector12": "SPI chip select, active low"
+                    },
+                    "source": "https://learn.adafruit.com/adafruit-bme280-humidity-barometric-pressure-temperature-sensor-breakout/pinouts"
+                  }
+                },
+                "supplyRails": [],
+                "conditions": [
+                  "I2C address changes to 0x76 when the address select is grounded.",
+                  "Use the board supply at the controller logic voltage."
+                ],
+                "conflicts": [],
+                "evidence": [],
+                "unknownFields": [
+                  "absoluteMaximum",
+                  "current",
+                  "thermal limits",
+                  "physical revision"
+                ],
+                "document": {
+                  "name": "Adafruit manufacturer pinout guide",
+                  "variant": "adafruit_136a07ae8aaf30250653a8807cd44496_1"
+                },
+                "i2cDefaultAddress": 119
+              },
+              "boardLayoutEvidence": {
+                "variant": "adafruit_136a07ae8aaf30250653a8807cd44496_1",
+                "libraryRow": "adafruit_136a07ae8aa",
+                "asset": "/assets/components/pcb-adafruit_136a07ae8aaf30250653a8807cd44496_1.svg",
+                "width": 17.78,
+                "height": 19.05,
+                "pins": [
+                  {
+                    "id": "connector6",
+                    "label": "VIN",
+                    "x": 0.07142857142857142,
+                    "y": 0.8666666666666667
+                  },
+                  {
+                    "id": "connector7",
+                    "label": "3.3V",
+                    "x": 0.21428571428571427,
+                    "y": 0.8666666666666667
+                  },
+                  {
+                    "id": "connector8",
+                    "label": "GND",
+                    "x": 0.3571428571428571,
+                    "y": 0.8666666666666667
+                  },
+                  {
+                    "id": "connector9",
+                    "label": "SCK/SCL",
+                    "x": 0.5,
+                    "y": 0.8666666666666667
+                  },
+                  {
+                    "id": "connector10",
+                    "label": "SDO/ADR",
+                    "x": 0.6428571428571428,
+                    "y": 0.8666666666666667
+                  },
+                  {
+                    "id": "connector11",
+                    "label": "SDI/SDA",
+                    "x": 0.7857142857142857,
+                    "y": 0.8666666666666667
+                  },
+                  {
+                    "id": "connector12",
+                    "label": "CS",
+                    "x": 0.9285714285714286,
+                    "y": 0.8666666666666667
+                  }
+                ],
+                "source": "https://github.com/adafruit/Adafruit-BME280-Breakout-PCB/blob/93e2b97928ba906ba19b265e9f2d0024d29472f0/Adafruit%20BME280.brd",
+                "revision": "93e2b97928ba906ba19b265e9f2d0024d29472f0",
+                "license": "CC BY-SA 3.0",
+                "sha256": "63b1e8a9b0b54b5bc9d352977e5ebe291e6f45c6409181c8db318636447edf64"
+              }
+            },
+            "name": "Adafruit BME280",
+            "variant": "adafruit_136a07ae8aaf30250653a8807cd44496_1",
+            "manufacturer": "ladyada",
+            "electricalEvidence": {
+              "identity": "Adafruit BME280",
+              "variant": "adafruit_136a07ae8aaf30250653a8807cd44496_1",
+              "source": "https://learn.adafruit.com/adafruit-bme280-humidity-barometric-pressure-temperature-sensor-breakout/pinouts",
+              "sources": [
+                "https://learn.adafruit.com/adafruit-bme280-humidity-barometric-pressure-temperature-sensor-breakout/pinouts"
+              ],
+              "status": "partial",
+              "fields": {
+                "operatingVoltage": {
+                  "value": "3–5 V",
+                  "source": "https://learn.adafruit.com/adafruit-bme280-humidity-barometric-pressure-temperature-sensor-breakout/pinouts",
+                  "ratingType": "recommended-operating",
+                  "normalized": {
+                    "minimum": 3,
+                    "typical": null,
+                    "maximum": 5,
+                    "unit": "V"
+                  }
+                },
+                "interfaces": {
+                  "value": [
+                    "I2C",
+                    "SPI"
+                  ],
+                  "source": "https://learn.adafruit.com/adafruit-bme280-humidity-barometric-pressure-temperature-sensor-breakout/pinouts"
+                },
+                "pinFunctions": {
+                  "value": {
+                    "connector6": "Board supply input",
+                    "connector7": "Regulated 3.3 V output",
+                    "connector8": "Power and logic ground",
+                    "connector9": "SPI clock or I2C clock",
+                    "connector10": "SPI data output or I2C address selection",
+                    "connector11": "SPI data input or I2C data",
+                    "connector12": "SPI chip select, active low"
+                  },
+                  "source": "https://learn.adafruit.com/adafruit-bme280-humidity-barometric-pressure-temperature-sensor-breakout/pinouts"
+                }
+              },
+              "supplyRails": [],
+              "conditions": [
+                "I2C address changes to 0x76 when the address select is grounded.",
+                "Use the board supply at the controller logic voltage."
+              ],
+              "conflicts": [],
+              "evidence": [],
+              "unknownFields": [
+                "absoluteMaximum",
+                "current",
+                "thermal limits",
+                "physical revision"
+              ],
+              "document": {
+                "name": "Adafruit manufacturer pinout guide",
+                "variant": "adafruit_136a07ae8aaf30250653a8807cd44496_1"
+              },
+              "i2cDefaultAddress": 119
+            },
+            "componentKind": "unknown",
+            "ma": null,
+            "volts": null,
+            "count": 1,
+            "signals": [],
+            "x": 448,
+            "y": 48,
+            "instanceId": "physical:adafruit_136a07ae8aa",
+            "electricalProfile": {
+              "identity": "Adafruit BME280",
+              "variant": "adafruit_136a07ae8aaf30250653a8807cd44496_1",
+              "identityRecord": null,
+              "fields": {
+                "operatingVoltage": {
+                  "value": "3–5 V",
+                  "source": "https://learn.adafruit.com/adafruit-bme280-humidity-barometric-pressure-temperature-sensor-breakout/pinouts",
+                  "ratingType": "recommended-operating",
+                  "normalized": {
+                    "minimum": 3,
+                    "typical": null,
+                    "maximum": 5,
+                    "unit": "V"
+                  }
+                },
+                "interfaces": {
+                  "value": [
+                    "I2C",
+                    "SPI"
+                  ],
+                  "source": "https://learn.adafruit.com/adafruit-bme280-humidity-barometric-pressure-temperature-sensor-breakout/pinouts"
+                },
+                "pinFunctions": {
+                  "value": {
+                    "connector6": "Board supply input",
+                    "connector7": "Regulated 3.3 V output",
+                    "connector8": "Power and logic ground",
+                    "connector9": "SPI clock or I2C clock",
+                    "connector10": "SPI data output or I2C address selection",
+                    "connector11": "SPI data input or I2C data",
+                    "connector12": "SPI chip select, active low"
+                  },
+                  "source": "https://learn.adafruit.com/adafruit-bme280-humidity-barometric-pressure-temperature-sensor-breakout/pinouts"
+                }
+              },
+              "conditions": [
+                "I2C address changes to 0x76 when the address select is grounded.",
+                "Use the board supply at the controller logic voltage."
+              ],
+              "source": "https://learn.adafruit.com/adafruit-bme280-humidity-barometric-pressure-temperature-sensor-breakout/pinouts",
+              "sources": [
+                "https://learn.adafruit.com/adafruit-bme280-humidity-barometric-pressure-temperature-sensor-breakout/pinouts"
+              ],
+              "conflicts": [],
+              "validation": null,
+              "evidence": [],
+              "unknownFields": [
+                "absoluteMaximum",
+                "current",
+                "thermal limits",
+                "physical revision"
+              ],
+              "document": {
+                "name": "Adafruit manufacturer pinout guide",
+                "variant": "adafruit_136a07ae8aaf30250653a8807cd44496_1"
+              },
+              "registryProfile": null,
+              "status": "partial"
+            },
+            "minimumVoltage": 3,
+            "maximumVoltage": 5,
+            "powerRequirements": {
+              "voltageMinV": {
+                "value": 3,
+                "status": "source-backed",
+                "source": "https://learn.adafruit.com/adafruit-bme280-humidity-barometric-pressure-temperature-sensor-breakout/pinouts"
+              },
+              "voltageMaxV": {
+                "value": 5,
+                "status": "source-backed",
+                "source": "https://learn.adafruit.com/adafruit-bme280-humidity-barometric-pressure-temperature-sensor-breakout/pinouts"
+              }
+            },
+            "bmeTest": {
+              "temperature": 519888,
+              "pressure": 415148,
+              "humidity": 30000
+            }
+          },
+          {
+            "profile": "physical:adafruit_b2adbcfe96d",
+            "definition": {
+              "schema": 1,
+              "id": "physical:adafruit_b2adbcfe96d",
+              "sourcePinSignature": "1847b4be1ee08864",
+              "electricalProfileKey": null,
+              "documentedElectricalProfile": null,
+              "type": "module",
+              "name": "Adafruit ESP32-S3 Reverse TFT Feather",
+              "manufacturer": "kattni",
+              "variant": "adafruit_b2adbcfe96d0f97ca6979475a8838735_1",
+              "legacyVariant": null,
+              "internalBusEvidence": {
+                "source": "adafruit.zip",
+                "sha256": "82e9cc450944b40a0a202f44c30d6fdcaacfb48ac0c62a9049d3af19a6f6e829",
+                "status": "source-declared"
+              },
+              "boardPinEvidence": {
+                "source": "https://github.com/adafruit/Adafruit-ESP32-S3-Reverse-TFT-Feather-PCB/blob/633459d74623227a18f7c4b1594db0840ba5592d/Adafruit%20ESP32-S3%20Reverse%20TFT%20Feather.brd",
+                "revision": "633459d74623227a18f7c4b1594db0840ba5592d",
+                "license": "CC BY-SA 3.0",
+                "attribution": "Adafruit Industries, ESP32-S3 Reverse TFT Feather PCB. Extracted pad coordinates and net names."
+              },
+              "sourceReview": null,
+              "moduleClassificationSource": null,
+              "preferredModuleArtwork": false,
+              "revision": "4",
+              "category": "electronic component",
+              "profileKind": "complete-module",
+              "aliases": [
+                "Supplied physical collection adafruit.zip",
+                "adafruit_b2adbcfe96d0f97ca6979475a8838735_1",
+                "Adafruit ESP32-S3 Reverse TFT Feather"
+              ],
+              "asset": "/assets/parts/91c12b0ba7cdbe565e321a959aa1b3f7d8a221b29886a41ef32850dab509ed98.svg",
+              "thumbnail": "/assets/parts/91c12b0ba7cdbe565e321a959aa1b3f7d8a221b29886a41ef32850dab509ed98.svg",
+              "art": "physical",
+              "w": 209.788,
+              "h": 98.751,
+              "sourceW": 148.6684,
+              "sourceH": 69.9813,
+              "pads": [
+                {
+                  "id": "connector37",
+                  "label": "3.3V",
+                  "number": "connector37",
+                  "electricalType": null,
+                  "x": 164.068,
+                  "y": 93.671,
+                  "kind": "unknown",
+                  "locked": false,
+                  "detail": "Physical terminal mapped from source definition",
+                  "positionEvidence": {
+                    "id": "connector37",
+                    "label": "3.3V",
+                    "boardPad": "JP1:14",
+                    "net": "3.3V",
+                    "boardMm": {
+                      "x": 11.43,
+                      "y": 1.27
+                    },
+                    "status": "board-position-matched",
+                    "positionErrorMm": 0
+                  }
+                },
+                {
+                  "id": "connector38",
+                  "label": "3.3V",
+                  "number": "connector38",
+                  "electricalType": null,
+                  "x": 174.228,
+                  "y": 93.671,
+                  "kind": "unknown",
+                  "locked": false,
+                  "detail": "Physical terminal mapped from source definition",
+                  "positionEvidence": {
+                    "id": "connector38",
+                    "label": "3.3V",
+                    "boardPad": "JP1:15",
+                    "net": "3.3V",
+                    "boardMm": {
+                      "x": 8.89,
+                      "y": 1.27
+                    },
+                    "status": "board-position-matched",
+                    "positionErrorMm": 0
+                  }
+                },
+                {
+                  "id": "connector40",
+                  "label": "VBAT",
+                  "number": "connector40",
+                  "electricalType": null,
+                  "x": 143.748,
+                  "y": 12.391,
+                  "kind": "unknown",
+                  "locked": false,
+                  "detail": "Physical terminal mapped from source definition",
+                  "positionEvidence": {
+                    "id": "connector40",
+                    "label": "VBAT",
+                    "boardPad": "JP3:1",
+                    "net": "VBAT",
+                    "boardMm": {
+                      "x": 16.51,
+                      "y": 21.59
+                    },
+                    "status": "board-position-matched",
+                    "positionErrorMm": 0
+                  }
+                },
+                {
+                  "id": "connector72",
+                  "label": "VBAT",
+                  "number": "connector72",
+                  "electricalType": null,
+                  "x": 172.606,
+                  "y": 3.851,
+                  "kind": "unknown",
+                  "locked": false,
+                  "detail": "Physical terminal mapped from source definition",
+                  "positionEvidence": {
+                    "id": "connector72",
+                    "label": "VBAT",
+                    "boardPad": "X1:2",
+                    "net": "VBAT",
+                    "boardMm": {
+                      "x": 11.795,
+                      "y": 15.604
+                    },
+                    "status": "port-net-matched-location-unverified",
+                    "positionErrorMm": null
+                  }
+                },
+                {
+                  "id": "connector42",
+                  "label": "VBUS",
+                  "number": "connector42",
+                  "electricalType": null,
+                  "x": 123.428,
+                  "y": 12.391,
+                  "kind": "unknown",
+                  "locked": false,
+                  "detail": "Physical terminal mapped from source definition",
+                  "positionEvidence": {
+                    "id": "connector42",
+                    "label": "VBUS",
+                    "boardPad": "JP3:3",
+                    "net": "VBUS",
+                    "boardMm": {
+                      "x": 21.59,
+                      "y": 21.59
+                    },
+                    "status": "board-position-matched",
+                    "positionErrorMm": 0
+                  }
+                },
+                {
+                  "id": "connector6",
+                  "label": "VSENSOR",
+                  "number": "connector6",
+                  "electricalType": null,
+                  "x": 3.347,
+                  "y": 55.819,
+                  "kind": "unknown",
+                  "locked": false,
+                  "detail": "Physical terminal mapped from source definition",
+                  "positionEvidence": {
+                    "id": "connector6",
+                    "label": "VSENSOR",
+                    "boardPad": "CONN1:2",
+                    "net": "VSENSOR",
+                    "boardMm": {
+                      "x": 24.546,
+                      "y": 10.93
+                    },
+                    "status": "port-net-matched-location-unverified",
+                    "positionErrorMm": null
+                  }
+                },
+                {
+                  "id": "connector24",
+                  "label": "TXD0",
+                  "number": "connector24",
+                  "electricalType": null,
+                  "x": 31.988,
+                  "y": 93.671,
+                  "kind": "unknown",
+                  "locked": false,
+                  "detail": "Physical terminal mapped from source definition",
+                  "positionEvidence": {
+                    "id": "connector24",
+                    "label": "TXD0",
+                    "boardPad": "JP1:1",
+                    "net": "TXD0",
+                    "boardMm": {
+                      "x": 44.45,
+                      "y": 1.27
+                    },
+                    "status": "board-position-matched",
+                    "positionErrorMm": 0
+                  }
+                },
+                {
+                  "id": "connector25",
+                  "label": "TX",
+                  "number": "connector25",
+                  "electricalType": null,
+                  "x": 42.148,
+                  "y": 93.671,
+                  "kind": "unknown",
+                  "locked": false,
+                  "detail": "Physical terminal mapped from source definition",
+                  "positionEvidence": {
+                    "id": "connector25",
+                    "label": "TX",
+                    "boardPad": "JP1:2",
+                    "net": "TX",
+                    "boardMm": {
+                      "x": 41.91,
+                      "y": 1.27
+                    },
+                    "status": "board-position-matched",
+                    "positionErrorMm": 0
+                  }
+                },
+                {
+                  "id": "connector26",
+                  "label": "RX",
+                  "number": "connector26",
+                  "electricalType": null,
+                  "x": 52.308,
+                  "y": 93.671,
+                  "kind": "unknown",
+                  "locked": false,
+                  "detail": "Physical terminal mapped from source definition",
+                  "positionEvidence": {
+                    "id": "connector26",
+                    "label": "RX",
+                    "boardPad": "JP1:3",
+                    "net": "RX",
+                    "boardMm": {
+                      "x": 39.37,
+                      "y": 1.27
+                    },
+                    "status": "board-position-matched",
+                    "positionErrorMm": 0
+                  }
+                },
+                {
+                  "id": "connector27",
+                  "label": "MISO",
+                  "number": "connector27",
+                  "electricalType": null,
+                  "x": 62.468,
+                  "y": 93.671,
+                  "kind": "unknown",
+                  "locked": false,
+                  "detail": "Physical terminal mapped from source definition",
+                  "positionEvidence": {
+                    "id": "connector27",
+                    "label": "MISO",
+                    "boardPad": "JP1:4",
+                    "net": "MISO",
+                    "boardMm": {
+                      "x": 36.83,
+                      "y": 1.27
+                    },
+                    "status": "board-position-matched",
+                    "positionErrorMm": 0
+                  }
+                },
+                {
+                  "id": "connector28",
+                  "label": "MOSI",
+                  "number": "connector28",
+                  "electricalType": null,
+                  "x": 72.628,
+                  "y": 93.671,
+                  "kind": "unknown",
+                  "locked": false,
+                  "detail": "Physical terminal mapped from source definition",
+                  "positionEvidence": {
+                    "id": "connector28",
+                    "label": "MOSI",
+                    "boardPad": "JP1:5",
+                    "net": "MOSI",
+                    "boardMm": {
+                      "x": 34.29,
+                      "y": 1.27
+                    },
+                    "status": "board-position-matched",
+                    "positionErrorMm": 0
+                  }
+                },
+                {
+                  "id": "connector29",
+                  "label": "SCK",
+                  "number": "connector29",
+                  "electricalType": null,
+                  "x": 82.788,
+                  "y": 93.671,
+                  "kind": "unknown",
+                  "locked": false,
+                  "detail": "Physical terminal mapped from source definition",
+                  "positionEvidence": {
+                    "id": "connector29",
+                    "label": "SCK",
+                    "boardPad": "JP1:6",
+                    "net": "SCK",
+                    "boardMm": {
+                      "x": 31.75,
+                      "y": 1.27
+                    },
+                    "status": "board-position-matched",
+                    "positionErrorMm": 0
+                  }
+                },
+                {
+                  "id": "connector30",
+                  "label": "A5",
+                  "number": "connector30",
+                  "electricalType": null,
+                  "x": 92.948,
+                  "y": 93.671,
+                  "kind": "unknown",
+                  "locked": false,
+                  "detail": "Physical terminal mapped from source definition",
+                  "positionEvidence": {
+                    "id": "connector30",
+                    "label": "A5",
+                    "boardPad": "JP1:7",
+                    "net": "A5",
+                    "boardMm": {
+                      "x": 29.21,
+                      "y": 1.27
+                    },
+                    "status": "board-position-matched",
+                    "positionErrorMm": 0
+                  }
+                },
+                {
+                  "id": "connector31",
+                  "label": "A4",
+                  "number": "connector31",
+                  "electricalType": null,
+                  "x": 103.108,
+                  "y": 93.671,
+                  "kind": "unknown",
+                  "locked": false,
+                  "detail": "Physical terminal mapped from source definition",
+                  "positionEvidence": {
+                    "id": "connector31",
+                    "label": "A4",
+                    "boardPad": "JP1:8",
+                    "net": "A4",
+                    "boardMm": {
+                      "x": 26.67,
+                      "y": 1.27
+                    },
+                    "status": "board-position-matched",
+                    "positionErrorMm": 0
+                  }
+                },
+                {
+                  "id": "connector32",
+                  "label": "A3",
+                  "number": "connector32",
+                  "electricalType": null,
+                  "x": 113.268,
+                  "y": 93.671,
+                  "kind": "unknown",
+                  "locked": false,
+                  "detail": "Physical terminal mapped from source definition",
+                  "positionEvidence": {
+                    "id": "connector32",
+                    "label": "A3",
+                    "boardPad": "JP1:9",
+                    "net": "A3",
+                    "boardMm": {
+                      "x": 24.13,
+                      "y": 1.27
+                    },
+                    "status": "board-position-matched",
+                    "positionErrorMm": 0
+                  }
+                },
+                {
+                  "id": "connector33",
+                  "label": "A2",
+                  "number": "connector33",
+                  "electricalType": null,
+                  "x": 123.428,
+                  "y": 93.671,
+                  "kind": "unknown",
+                  "locked": false,
+                  "detail": "Physical terminal mapped from source definition",
+                  "positionEvidence": {
+                    "id": "connector33",
+                    "label": "A2",
+                    "boardPad": "JP1:10",
+                    "net": "A2",
+                    "boardMm": {
+                      "x": 21.59,
+                      "y": 1.27
+                    },
+                    "status": "board-position-matched",
+                    "positionErrorMm": 0
+                  }
+                },
+                {
+                  "id": "connector34",
+                  "label": "A1",
+                  "number": "connector34",
+                  "electricalType": null,
+                  "x": 133.588,
+                  "y": 93.671,
+                  "kind": "unknown",
+                  "locked": false,
+                  "detail": "Physical terminal mapped from source definition",
+                  "positionEvidence": {
+                    "id": "connector34",
+                    "label": "A1",
+                    "boardPad": "JP1:11",
+                    "net": "A1",
+                    "boardMm": {
+                      "x": 19.05,
+                      "y": 1.27
+                    },
+                    "status": "board-position-matched",
+                    "positionErrorMm": 0
+                  }
+                },
+                {
+                  "id": "connector35",
+                  "label": "A0",
+                  "number": "connector35",
+                  "electricalType": null,
+                  "x": 143.748,
+                  "y": 93.671,
+                  "kind": "unknown",
+                  "locked": false,
+                  "detail": "Physical terminal mapped from source definition",
+                  "positionEvidence": {
+                    "id": "connector35",
+                    "label": "A0",
+                    "boardPad": "JP1:12",
+                    "net": "A0",
+                    "boardMm": {
+                      "x": 16.51,
+                      "y": 1.27
+                    },
+                    "status": "board-position-matched",
+                    "positionErrorMm": 0
+                  }
+                },
+                {
+                  "id": "connector39",
+                  "label": "RESET",
+                  "number": "connector39",
+                  "electricalType": null,
+                  "x": 184.388,
+                  "y": 93.671,
+                  "kind": "unknown",
+                  "locked": false,
+                  "detail": "Physical terminal mapped from source definition",
+                  "positionEvidence": {
+                    "id": "connector39",
+                    "label": "RESET",
+                    "boardPad": "JP1:16",
+                    "net": "RESET",
+                    "boardMm": {
+                      "x": 6.35,
+                      "y": 1.27
+                    },
+                    "status": "board-position-matched",
+                    "positionErrorMm": 0
+                  }
+                },
+                {
+                  "id": "connector7",
+                  "label": "SDA",
+                  "number": "connector7",
+                  "electricalType": null,
+                  "x": 3.347,
+                  "y": 49.864,
+                  "kind": "unknown",
+                  "locked": false,
+                  "detail": "Physical terminal mapped from source definition",
+                  "positionEvidence": {
+                    "id": "connector7",
+                    "label": "SDA",
+                    "boardPad": "CONN1:3",
+                    "net": "SDA",
+                    "boardMm": {
+                      "x": 24.546,
+                      "y": 11.93
+                    },
+                    "status": "port-net-matched-location-unverified",
+                    "positionErrorMm": null
+                  }
+                },
+                {
+                  "id": "connector51",
+                  "label": "SDA",
+                  "number": "connector51",
+                  "electricalType": null,
+                  "x": 31.988,
+                  "y": 12.391,
+                  "kind": "unknown",
+                  "locked": false,
+                  "detail": "Physical terminal mapped from source definition",
+                  "positionEvidence": {
+                    "id": "connector51",
+                    "label": "SDA",
+                    "boardPad": "JP3:12",
+                    "net": "SDA",
+                    "boardMm": {
+                      "x": 44.45,
+                      "y": 21.59
+                    },
+                    "status": "board-position-matched",
+                    "positionErrorMm": 0
+                  }
+                },
+                {
+                  "id": "connector50",
+                  "label": "SCL",
+                  "number": "connector50",
+                  "electricalType": null,
+                  "x": 42.148,
+                  "y": 12.391,
+                  "kind": "unknown",
+                  "locked": false,
+                  "detail": "Physical terminal mapped from source definition",
+                  "positionEvidence": {
+                    "id": "connector50",
+                    "label": "SCL",
+                    "boardPad": "JP3:11",
+                    "net": "SCL",
+                    "boardMm": {
+                      "x": 41.91,
+                      "y": 21.59
+                    },
+                    "status": "board-position-matched",
+                    "positionErrorMm": 0
+                  }
+                },
+                {
+                  "id": "connector8",
+                  "label": "SCL",
+                  "number": "connector8",
+                  "electricalType": null,
+                  "x": 3.347,
+                  "y": 43.909,
+                  "kind": "unknown",
+                  "locked": false,
+                  "detail": "Physical terminal mapped from source definition",
+                  "positionEvidence": {
+                    "id": "connector8",
+                    "label": "SCL",
+                    "boardPad": "CONN1:4",
+                    "net": "SCL",
+                    "boardMm": {
+                      "x": 24.546,
+                      "y": 12.93
+                    },
+                    "status": "port-net-matched-location-unverified",
+                    "positionErrorMm": null
+                  }
+                },
+                {
+                  "id": "connector49",
+                  "label": "D5",
+                  "number": "connector49",
+                  "electricalType": null,
+                  "x": 52.308,
+                  "y": 12.391,
+                  "kind": "unknown",
+                  "locked": false,
+                  "detail": "Physical terminal mapped from source definition",
+                  "positionEvidence": {
+                    "id": "connector49",
+                    "label": "D5",
+                    "boardPad": "JP3:10",
+                    "net": "D5",
+                    "boardMm": {
+                      "x": 39.37,
+                      "y": 21.59
+                    },
+                    "status": "board-position-matched",
+                    "positionErrorMm": 0
+                  }
+                },
+                {
+                  "id": "connector48",
+                  "label": "D6",
+                  "number": "connector48",
+                  "electricalType": null,
+                  "x": 62.468,
+                  "y": 12.391,
+                  "kind": "unknown",
+                  "locked": false,
+                  "detail": "Physical terminal mapped from source definition",
+                  "positionEvidence": {
+                    "id": "connector48",
+                    "label": "D6",
+                    "boardPad": "JP3:9",
+                    "net": "D6",
+                    "boardMm": {
+                      "x": 36.83,
+                      "y": 21.59
+                    },
+                    "status": "board-position-matched",
+                    "positionErrorMm": 0
+                  }
+                },
+                {
+                  "id": "connector47",
+                  "label": "D9",
+                  "number": "connector47",
+                  "electricalType": null,
+                  "x": 72.628,
+                  "y": 12.391,
+                  "kind": "unknown",
+                  "locked": false,
+                  "detail": "Physical terminal mapped from source definition",
+                  "positionEvidence": {
+                    "id": "connector47",
+                    "label": "D9",
+                    "boardPad": "JP3:8",
+                    "net": "D9",
+                    "boardMm": {
+                      "x": 34.29,
+                      "y": 21.59
+                    },
+                    "status": "board-position-matched",
+                    "positionErrorMm": 0
+                  }
+                },
+                {
+                  "id": "connector46",
+                  "label": "D10",
+                  "number": "connector46",
+                  "electricalType": null,
+                  "x": 82.788,
+                  "y": 12.391,
+                  "kind": "unknown",
+                  "locked": false,
+                  "detail": "Physical terminal mapped from source definition",
+                  "positionEvidence": {
+                    "id": "connector46",
+                    "label": "D10",
+                    "boardPad": "JP3:7",
+                    "net": "D10",
+                    "boardMm": {
+                      "x": 31.75,
+                      "y": 21.59
+                    },
+                    "status": "board-position-matched",
+                    "positionErrorMm": 0
+                  }
+                },
+                {
+                  "id": "connector45",
+                  "label": "D11",
+                  "number": "connector45",
+                  "electricalType": null,
+                  "x": 92.948,
+                  "y": 12.391,
+                  "kind": "unknown",
+                  "locked": false,
+                  "detail": "Physical terminal mapped from source definition",
+                  "positionEvidence": {
+                    "id": "connector45",
+                    "label": "D11",
+                    "boardPad": "JP3:6",
+                    "net": "D11",
+                    "boardMm": {
+                      "x": 29.21,
+                      "y": 21.59
+                    },
+                    "status": "board-position-matched",
+                    "positionErrorMm": 0
+                  }
+                },
+                {
+                  "id": "connector44",
+                  "label": "D12",
+                  "number": "connector44",
+                  "electricalType": null,
+                  "x": 103.108,
+                  "y": 12.391,
+                  "kind": "unknown",
+                  "locked": false,
+                  "detail": "Physical terminal mapped from source definition",
+                  "positionEvidence": {
+                    "id": "connector44",
+                    "label": "D12",
+                    "boardPad": "JP3:5",
+                    "net": "D12",
+                    "boardMm": {
+                      "x": 26.67,
+                      "y": 21.59
+                    },
+                    "status": "board-position-matched",
+                    "positionErrorMm": 0
+                  }
+                },
+                {
+                  "id": "connector43",
+                  "label": "D13",
+                  "number": "connector43",
+                  "electricalType": null,
+                  "x": 113.268,
+                  "y": 12.391,
+                  "kind": "unknown",
+                  "locked": false,
+                  "detail": "Physical terminal mapped from source definition",
+                  "positionEvidence": {
+                    "id": "connector43",
+                    "label": "D13",
+                    "boardPad": "JP3:4",
+                    "net": "D13",
+                    "boardMm": {
+                      "x": 24.13,
+                      "y": 21.59
+                    },
+                    "status": "board-position-matched",
+                    "positionErrorMm": 0
+                  }
+                },
+                {
+                  "id": "connector41",
+                  "label": "EN",
+                  "number": "connector41",
+                  "electricalType": null,
+                  "x": 133.588,
+                  "y": 12.391,
+                  "kind": "unknown",
+                  "locked": false,
+                  "detail": "Physical terminal mapped from source definition",
+                  "positionEvidence": {
+                    "id": "connector41",
+                    "label": "EN",
+                    "boardPad": "JP3:2",
+                    "net": "EN",
+                    "boardMm": {
+                      "x": 19.05,
+                      "y": 21.59
+                    },
+                    "status": "board-position-matched",
+                    "positionErrorMm": 0
+                  }
+                },
+                {
+                  "id": "connector36",
+                  "label": "GND",
+                  "number": "connector36",
+                  "electricalType": null,
+                  "x": 153.908,
+                  "y": 93.671,
+                  "kind": "ground",
+                  "locked": false,
+                  "detail": "Physical terminal mapped from source definition",
+                  "positionEvidence": {
+                    "id": "connector36",
+                    "label": "GND",
+                    "boardPad": "JP1:13",
+                    "net": "GND",
+                    "boardMm": {
+                      "x": 13.97,
+                      "y": 1.27
+                    },
+                    "status": "board-position-matched",
+                    "positionErrorMm": 0
+                  }
+                },
+                {
+                  "id": "connector5",
+                  "label": "GND",
+                  "number": "connector5",
+                  "electricalType": null,
+                  "x": 3.347,
+                  "y": 61.735,
+                  "kind": "ground",
+                  "locked": false,
+                  "detail": "Physical terminal mapped from source definition",
+                  "positionEvidence": {
+                    "id": "connector5",
+                    "label": "GND",
+                    "boardPad": "CONN1:1",
+                    "net": "GND",
+                    "boardMm": {
+                      "x": 24.546,
+                      "y": 9.93
+                    },
+                    "status": "port-net-matched-location-unverified",
+                    "positionErrorMm": null
+                  }
+                },
+                {
+                  "id": "connector71",
+                  "label": "GND",
+                  "number": "connector71",
+                  "electricalType": null,
+                  "x": 160.606,
+                  "y": 3.851,
+                  "kind": "ground",
+                  "locked": false,
+                  "detail": "Physical terminal mapped from source definition",
+                  "positionEvidence": {
+                    "id": "connector71",
+                    "label": "GND",
+                    "boardPad": "X1:1",
+                    "net": "GND",
+                    "boardMm": {
+                      "x": 9.795,
+                      "y": 15.604
+                    },
+                    "status": "port-net-matched-location-unverified",
+                    "positionErrorMm": null
+                  }
+                }
+              ],
+              "internal": [
+                [
+                  "connector36",
+                  "connector5",
+                  "connector71"
+                ],
+                [
+                  "connector37",
+                  "connector38"
+                ],
+                [
+                  "connector50",
+                  "connector8"
+                ],
+                [
+                  "connector7",
+                  "connector51"
+                ],
+                [
+                  "connector40",
+                  "connector72"
+                ]
+              ],
+              "widthMM": 52.446935999999994,
+              "heightMM": 24.6878602,
+              "dimensionSource": "documented-mm",
+              "displayScale": 1,
+              "props": [],
+              "source": "https://github.com/adafruit/Fritzing-Library",
+              "sourceName": "Adafruit Fritzing Library",
+              "license": "CC BY-SA 3.0",
+              "footprint": null,
+              "datasheet": null,
+              "assetStatus": "source-backed-physical-artwork"
+            },
+            "name": "Adafruit ESP32-S3 Reverse TFT Feather",
+            "variant": "adafruit_b2adbcfe96d0f97ca6979475a8838735_1",
+            "manufacturer": "kattni",
+            "componentKind": "unknown",
+            "ma": null,
+            "volts": null,
+            "count": 1,
+            "signals": [],
+            "x": 448,
+            "y": 224,
+            "instanceId": "physical:adafruit_b2adbcfe96d",
+            "electricalEvidence": null
+          },
+          {
+            "definition": {
+              "name": "Virtual DC supply",
+              "type": "module",
+              "art": "physical",
+              "asset": "/assets/components/virtual-dc-supply.svg",
+              "w": 160,
+              "h": 100,
+              "assetStatus": "virtual-instrument",
+              "note": "Ideal virtual instrument · simulation only",
+              "pads": [
+                {
+                  "id": "positive",
+                  "label": "+",
+                  "kind": "power",
+                  "x": 20,
+                  "y": 76
+                },
+                {
+                  "id": "negative",
+                  "label": "GND",
+                  "kind": "ground",
+                  "x": 140,
+                  "y": 76
+                }
+              ]
+            },
+            "name": "Virtual DC supply",
+            "variant": "Virtual DC supply",
+            "manufacturer": null,
+            "componentKind": "unknown",
+            "ma": null,
+            "volts": null,
+            "count": 1,
+            "signals": [],
+            "x": 624,
+            "y": 48,
+            "instanceId": "component-2",
+            "electricalEvidence": null,
+            "simulation": {
+              "model": "dc-supply",
+              "voltageV": 3.3,
+              "currentLimitA": 0.5,
+              "terminals": [
+                "positive",
+                "negative"
+              ],
+              "provenance": "User-configured virtual instrument"
+            }
+          }
+        ],
+        "wires": [
+          [
+            {
+              "i": 0,
+              "pad": "connector6"
+            },
+            {
+              "i": 2,
+              "pad": "positive"
+            }
+          ],
+          [
+            {
+              "i": 0,
+              "pad": "connector8"
+            },
+            {
+              "i": 2,
+              "pad": "negative"
+            }
+          ],
+          [
+            {
+              "i": 0,
+              "pad": "connector11"
+            },
+            {
+              "i": 1,
+              "pad": "connector49"
+            }
+          ],
+          [
+            {
+              "i": 0,
+              "pad": "connector9"
+            },
+            {
+              "i": 1,
+              "pad": "connector48"
+            }
+          ]
+        ]
+      }
+    ],
+    "architecture": {
+      "version": 1,
+      "nodes": [],
+      "edges": [],
+      "groups": [],
+      "camera": {
+        "x": 0,
+        "y": 0,
+        "scale": 1
+      }
+    }
+  }
+}

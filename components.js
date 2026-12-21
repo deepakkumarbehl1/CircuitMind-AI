@@ -1,6 +1,7 @@
 // Connector identities are stable within a version. Coordinates are illustration units.
 const Parts=(()=>{
  const boardArtwork=globalThis.CircuitMindBoardArtwork||(typeof require==='function'?require('./board-art-layouts'):null)
+ const headerDocs=globalThis.CircuitMindHeaderDocumentation||(typeof require==='function'?require('./header-documentation'):null)
  const source='https://docs.espressif.com/projects/esp-idf/en/v5.3.1/esp32s3/hw-reference/esp32s3/user-guide-devkitc-1.html'
  const functions=[
  "3.3 V power supply",
@@ -51,6 +52,7 @@ const Parts=(()=>{
  const definitions=[]
  function register(part){
   part=boardArtwork?.apply(part)||part
+  part=headerDocs?.apply(part)||part
   const ids=new Set()
   for(const p of part.pads){
    if(ids.has(p.id)||!p.label||!Number.isFinite(p.x)||!Number.isFinite(p.y))throw Error('Invalid connector')

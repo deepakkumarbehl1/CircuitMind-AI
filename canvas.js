@@ -213,7 +213,29 @@ function fit(items=layout(),maximumScale=4.25){
  }
  // Frame the actual circuit. Screen-relative labels must not expand the
  // physical bounds recursively and shrink the artwork into a tiny cluster.
- const box=extent(base),scale=required(box)*1.12
+ let box=extent(base),scale=required(box)*1.12
+ // A single selected module shows all pin callouts. Include those rails in
+ // Fit All, so labels cannot sit underneath the sidebar or outside the SVG.
+ if(parts.length===1&&parts[0].p.pads.length<=64){
+  const o=parts[0]
+  for(let iteration=0;iteration<8;iteration++){
+   const labels=labelPlan(o.p,1/scale),bounds=[...base]
+   for(const pin of o.p.pads){
+    const l=labels.get(pin.id)
+    if(!l)continue
+    const text=String(l.text||(o.p.type==='board'&&pin.kind==='gpio'&&/^\d+$/.test(String(pin.label))?'IO'+pin.label:globalThis.CircuitMindPinLabel?.format(pin.label).text||pin.label||pin.id))
+    const width=text.length*l.fontSize*.72,left=l.anchor==='end'?l.x-width:l.anchor==='middle'?l.x-width/2:l.x
+    const corners=[]
+    for(const x of [left,left+width])for(const y of [l.y-l.fontSize,l.y+l.fontSize*.3])corners.push(world(o,o.p,{x,y},o.angle))
+    bounds.push({left:Math.min(...corners.map(p=>p.x)),right:Math.max(...corners.map(p=>p.x)),
+     top:Math.min(...corners.map(p=>p.y)),bottom:Math.max(...corners.map(p=>p.y))})
+   }
+   box=extent(bounds)
+   const next=required(box)*1.12
+   if(Math.abs(next-scale)<.001){scale=next;break}
+   scale=next
+  }
+ }
  Object.assign(view,{x:(box.left+box.right-width*scale)/2,
   y:(box.top+box.bottom-(height+toolbarSpace)*scale)/2,w:width*scale,h:height*scale})
  renderCanvas()

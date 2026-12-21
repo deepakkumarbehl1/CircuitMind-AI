@@ -512,3 +512,8 @@ The live Studio and CircuitGuard now support source-bound A4988 logic and motor 
 [The BME280 register probe](../competition/verification/visual-usability/bme280-probe/README.md) verifies one additional source-bound sensor simulation. Full hardware simulation and broad manufacturer verification remain open.
 
 [Sequential wire replay](../competition/verification/visual-usability/wire-replay/README.md) traces existing routes through Edit tools, preserving the electrical netlist and motion settings.
+
+[Header documentation](../competition/verification/visual-usability/header-documentation/README.md) records the P4 guide-function comparison and Fit All label framing. Physical positions remain unverified.
+# Final Studio journey follow-up
+
+[Fresh production browser results](../competition/verification/visual-usability/final-end-to-end/README.md) verify the supported project journey and sequential wire animation. Broad manufacturer verification remains open.

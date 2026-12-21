@@ -43,6 +43,7 @@ for(const file of ['pin-label.js','pin-agreement-signature.js','pin-agreement.js
 files.set('/board-pin-evidence.js','board-pin-evidence.js')
 files.set('/board-layouts.js','board-layouts.js')
 files.set('/board-art-layouts.js','board-art-layouts.js')
+files.set('/header-documentation.js','header-documentation.js')
 for(const key of Object.keys(require('./board-art-layouts').layouts)){
  const asset='assets/components/espressif-'+key+'-layout.png'
  files.set('/'+asset,asset)

@@ -1,0 +1,11 @@
+{
+  "board": "ESP32-P4-Function-EV-Board v1.5.2",
+  "matched": 40,
+  "grounds": 8,
+  "locked": 5,
+  "visibleLabels": 40,
+  "clippedLabels": 0,
+  "positions": "Illustrative, unverified",
+  "source": "https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32p4/esp32-p4-function-ev-board/user_guide.html#header-block",
+  "errors": []
+}

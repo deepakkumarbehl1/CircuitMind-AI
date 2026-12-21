@@ -81,3 +81,5 @@ The product requirement registry remains the source for approved requirements; `
 | APP-WIRE-SEQUENTIAL-REPLAY | Replay existing routed wires in connection order | canvas.js; studio.js; ui-redesign.css | node tools/browser-wire-replay.cjs | Verified | Chrome sampled sequential draw offsets, stop and completion | Unresolved routes remain dashed; motion preferences respected |
 
 | APP-WIRE-LIVE-ROUTE | Preview snapped routed paths before click or drag completion | canvas.js renderCanvas and pointer handler | node tools/browser-wire-replay.cjs | Verified | Browser compared preview and committed path for both gestures | Unsnapped previews use an elbow |
+
+| APP-HEADER-DOCUMENTATION | Source-matched header functions and unclipped Fit All labels | header-documentation.js; canvas.js; studio.js; pin-map.js | node --test header-documentation.test.js; node tools/browser-header-documentation.cjs | Verified | 40 labels, 8 grounds, 5 unavailable pins, source link and pin map | Physical P4 coordinates remain unverified |

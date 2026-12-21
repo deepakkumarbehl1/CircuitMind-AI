@@ -279,3 +279,6 @@ The [latest evidence](sessions/fritzing-cross-folder-source-recovery.md) records
 ### Board simulation expansion
 
 [Evidence](sessions/board-simulation-expansion.md) records four source-backed partial board models, including the ESP32-S3 Reverse TFT Feather. The browser verified its 10 kΩ reset pull-up at 0.33 mA under an ideal 3.3 V test. Active circuitry remains unmodeled.
+# Current Studio verification follow-up
+
+The [production journey](verification/visual-usability/final-end-to-end/README.md) records the latest IDE and release browser checks, screenshots, a real-browser wire animation capture, project export and reload. The [header follow-up](verification/visual-usability/header-documentation/README.md) distinguishes documented pin functions from unverified physical positions. The BME280 probe remains an ideal register model and does not establish hardware operation or firmware compilation.

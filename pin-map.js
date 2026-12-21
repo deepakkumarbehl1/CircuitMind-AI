@@ -95,8 +95,13 @@
   }
   scroll.append(svg);dialog.append(header,help)
   const agreement=document.createElement('p')
-  agreement.textContent='Checking source drawing…';dialog.append(agreement)
-  root.CircuitMindPinAgreement?.load().then(index=>{
+  const headerDoc=root.CircuitMindHeaderDocumentation?.apply(part)?.headerDocumentation
+  agreement.textContent=headerDoc?headerDoc.matched+'/'+headerDoc.expected+' header functions match the manufacturer guide. Physical drawing positions remain unverified.':'Checking source drawing…';dialog.append(agreement)
+  if(headerDoc){
+   const link=document.createElement('a');link.href=headerDoc.source;link.target='_blank';link.rel='noopener noreferrer'
+   link.textContent='Manufacturer header guide · '+headerDoc.revision;dialog.append(link)
+  }
+  if(!headerDoc)root.CircuitMindPinAgreement?.load().then(index=>{
    agreement.textContent=root.CircuitMindPinAgreement.describe(root.CircuitMindPinAgreement.match(index,part))
   }).catch(()=>{agreement.textContent='Source comparison unavailable. Verify the physical pinout before wiring.'})
   if(pcb){

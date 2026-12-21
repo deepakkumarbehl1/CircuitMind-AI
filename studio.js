@@ -970,6 +970,17 @@ function edit(){
    $('studioSelectedPins').textContent=(Parts.isController(l)?'Controller':'Component')+' · '+(terminals?terminals+' physical terminals':'Terminal mapping unavailable')+(physical?.assetStatus==='source-shared-illustration'?' · Shared source drawing — verify physical board and pinout':'')+(physical?.assetStatus==='source-shared-module-artwork'?' · Shared source board artwork — verify revision':'')+(physical?.assetStatus==='source-package-adapter'?' · Shared '+physical.packageArtwork.package+' adapter drawing — verify pinout':'')+(physical?.sourceReview?' · Source mapping requires review: '+physical.sourceReview:'')+(physical?.identityConflict?' · Conflicting source pin counts — verify exact variant':'')+(physical?.profileKind==='module-package'?' · Module footprint — generated view, verify board':physical?.profileKind==='footprint-template'?' · Footprint template — pad numbers only; no device functions':physical?.assetStatus==='illustrated-provisional'?' · Provisional illustration — verify pin locations':!physical?.asset&&physical?.art!=='physical'?' · Illustrated artwork':'')
    if(physical?.geometryStatus==='illustrative-unverified')$('studioSelectedPins').textContent+=' · Illustrative layout — physical pin positions unverified'
    if(physical?.geometryStatus==='manufacturer-illustration')$('studioSelectedPins').textContent+=' · Header positions from manufacturer illustration; PCB geometry unverified'
+   let headerLink=$('studioHeaderSource')
+   if(!headerLink){
+    headerLink=document.createElement('a');headerLink.id='studioHeaderSource'
+    $('studioSelectedPins').insertAdjacentElement('afterend',headerLink)
+   }
+   const header=physical?.headerDocumentation
+   headerLink.hidden=!header
+   if(header){
+    headerLink.href=header.source;headerLink.target='_blank';headerLink.rel='noopener noreferrer'
+    headerLink.textContent=header.matched+'/'+header.expected+' header functions match manufacturer guide · '+header.revision+' · positions unverified'
+   }
    let artworkLink=$('studioBoardArtworkSource')
    if(!artworkLink){
     artworkLink=document.createElement('a');artworkLink.id='studioBoardArtworkSource'
@@ -993,7 +1004,7 @@ function edit(){
     const name=document.createElement('strong'),note=document.createElement('small')
     const formatted=globalThis.CircuitMindPinLabel?.format(pin.label)
     name.textContent=formatted?.text||pin.label||'Name unknown'
-    note.textContent='source ID '+pin.id+(pin.label?.includes('~{')?' · active low (source '+pin.label+')':'')+' · '+(pin.electricalType||'electrical role unverified')+(pin.positionEvidence?' · '+(pin.positionEvidence.status==='board-position-matched'?'Position matches manufacturer PCB':'Net matches PCB; position unverified')+' · '+pin.positionEvidence.boardPad:' · manufacturer position unverified')+(pin.positionEvidence?.seriesPath?' · via '+pin.positionEvidence.seriesPath.element+' to '+pin.positionEvidence.seriesPath.toNet:'')
+    note.textContent='source ID '+pin.id+(pin.label?.includes('~{')?' · active low (source '+pin.label+')':'')+' · '+(pin.headerDocumentation?.status==='function-matched'?'Function matches manufacturer guide':pin.headerDocumentation?.status==='conflict'?'Conflicting header function':pin.electricalType||'electrical role unverified')+(pin.headerDocumentation?.note?' · '+pin.headerDocumentation.note:'')+(pin.positionEvidence?' · '+(pin.positionEvidence.status==='board-position-matched'?'Position matches manufacturer PCB':'Net matches PCB; position unverified')+' · '+pin.positionEvidence.boardPad:' · manufacturer position unverified')+(pin.positionEvidence?.seriesPath?' · via '+pin.positionEvidence.seriesPath.element+' to '+pin.positionEvidence.seriesPath.toNet:'')
     label.append(name,note)
     select.type='button';select.textContent='Wire from pin'
     select.disabled=Boolean(pin.locked)

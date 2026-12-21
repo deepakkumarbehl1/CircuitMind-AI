@@ -1,0 +1,20 @@
+✔ documented header functions match the exact board without certifying geometry (2.961ms)
+✔ conflicting functions are locked and a different variant is not certified (0.5522ms)
+✔ free model only (8.1888ms)
+✔ quota exposes counters only (3.9065ms)
+✔ cross origin blocked (2.6186ms)
+✔ quota exhausted stops without retry (2.9374ms)
+✔ document retrieval endpoint rejects unsafe URLs before network access (6.3918ms)
+✔ document retrieval endpoint rejects a different variant (2.5325ms)
+✔ row enrichment keeps the exact selected variant identity (54.7354ms)
+✔ enrichment rejects evidence without a selected variant (4.3784ms)
+✔ physical asset route serves the imported thumbnail and retains SVG fallback support (8.0871ms)
+✔ component artwork routes preserve their actual media MIME types (11.7954ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 495.0225
