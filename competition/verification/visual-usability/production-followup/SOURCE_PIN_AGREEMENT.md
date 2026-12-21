@@ -1,5 +1,7 @@
 # Source pin agreement follow-up
 
+Historical snapshot at 9cc891ec. See the [latest source recovery](../../../sessions/fritzing-cross-folder-source-recovery.md) for current counts and results.
+
 The production library currently exposes 6,104 default searchable definitions.
 The browser audit compared the displayed registry identity, artwork hash and
 terminal signature with a pinned-source index. It found 5,395 matches and 709

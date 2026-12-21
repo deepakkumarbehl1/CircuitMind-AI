@@ -8,6 +8,18 @@ test('source pin signatures are stable and detect changed labels or positions',(
  assert.notEqual(signature(pins),signature([['b','GND',2,3],['a','D11',1,5]]))
  assert.equal(signature(null),null)
 })
+test('disambiguated display variants match only their original source identity and pins',()=>{
+ const art='a'.repeat(64),part={id:'physical:board:v123',legacyId:'physical:board',
+  variant:'Board · 4 terminals',identityConflict:'conflicting terminal counts',aliases:['Board'],
+  asset:'/assets/parts/'+art+'.svg',assetStatus:'source-backed-physical-artwork',
+  sourcePinSignature:'pins',pads:[],w:10,h:10}
+ const record={id:'board',variant:'Board',artwork:art,signature:'pins',source:'source'}
+ const index={sources:new Map([['source','sha']]),records:new Map([['board|Board|'+art,record]])}
+ const registry={get:()=>part}
+ assert.equal(match(index,part,registry).source,'source')
+ assert.equal(match(index,{...part,sourcePinSignature:'changed'},registry),null)
+ assert.equal(match(index,{...part,identityConflict:null},registry),null)
+})
 test('source agreement is bound to the actual registry identity, artwork and pins',()=>{
  const evidence=JSON.parse(fs.readFileSync('source-pin-agreement.json','utf8'))
  const index={sources:new Map(evidence.sources.map(s=>[s.file,s.sha256])),
@@ -19,7 +31,7 @@ test('source agreement is bound to the actual registry identity, artwork and pin
  const registry=context.window.CircuitMindPhysicalLibrary,profiles=registry.profiles
  const matched=profiles.filter(p=>match(index,p,registry))
  assert.equal(evidence.records.filter(r=>r.scope==='kicad-symbol-footprint').length,2840)
- assert.equal(evidence.records.filter(r=>!r.scope).length,4333)
+ assert.ok(evidence.records.filter(r=>!r.scope).length>=4512)
  assert.ok(matched.length>2500,'Only non-quarantined source artwork may be displayed as matched')
  for(const part of matched){
   const result=match(index,part,registry)

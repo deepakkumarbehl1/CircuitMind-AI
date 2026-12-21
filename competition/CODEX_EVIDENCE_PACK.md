@@ -271,3 +271,7 @@ compares 6,104 searchable records with pinned source mappings. It records
 the comparison scope and KiCad active-low labels retain their source notation
 in details. The local regression suite passed 402 tests and the acceptance
 validator passed 38 gates. Source agreement is not hardware certification.
+
+### Cross-folder source recovery
+
+The [latest evidence](sessions/fritzing-cross-folder-source-recovery.md) records 5,579 source agreements among 6,104 searchable definitions, up from 5,395. Full regression: 414 passed. The real browser source-pin journey passed. These are source comparisons, not hardware certification.

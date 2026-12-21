@@ -83,3 +83,5 @@ The previous assistant response and the current thread’s prior prompts are par
 [Registry and production follow-up](verification/visual-usability/registry-followup/README.md) records the pinned source-label corrections, dense-header zoom behavior, complete canvas geometry audit, passive mouse wiring and current limitations.
 
 [Source-backed signal simulation](sessions/source-backed-signal-simulation.md) records the partial board models, pulse-echo browser journey and limitations.
+
+[Cross-folder Fritzing source recovery](sessions/fritzing-cross-folder-source-recovery.md) records the updated source agreement audit and browser results.

@@ -1,3 +1,7 @@
+# Current source-evidence follow-up
+
+[Cross-folder Fritzing recovery](../competition/sessions/fritzing-cross-folder-source-recovery.md) records 5,579 source agreements and remaining gaps. Full hardware verification remains open.
+
 # Active Goal
 
 ## Source-backed simulation follow-up

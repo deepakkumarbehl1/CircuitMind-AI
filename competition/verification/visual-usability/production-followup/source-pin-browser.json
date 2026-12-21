@@ -3,24 +3,24 @@
   "scope": "Pinned Fritzing and KiCad symbol/footprint agreement for default searchable definitions. Hardware certification remains separate.",
   "coverage": {
     "total": 6104,
-    "matched": 5395,
-    "unmatched": 709,
+    "matched": 5579,
+    "unmatched": 525,
     "byKind": {
       "complete-module": {
         "total": 891,
-        "matched": 720
+        "matched": 803
       },
       "discrete-component": {
         "total": 2368,
-        "matched": 1954
+        "matched": 2027
       },
       "physical-component": {
         "total": 1177,
-        "matched": 1132
+        "matched": 1156
       },
       "bare-ic": {
         "total": 1442,
-        "matched": 1382
+        "matched": 1384
       },
       "module-package": {
         "total": 108,
@@ -28,20 +28,20 @@
       },
       "controller": {
         "total": 118,
-        "matched": 99
+        "matched": 101
       }
     },
     "byScope": {
-      "fritzing": 2555,
+      "fritzing": 2739,
       "kicad-symbol-footprint": 2840
     },
     "unmatchedByArtworkStatus": {
       "ambiguous-source-artwork": 363,
-      "source-backed-physical-artwork": 187,
       "source-review-required": 67,
       "source-backed-illustration": 58,
       "source-package-adapter": 29,
       "source-shared-module-artwork": 4,
+      "source-backed-physical-artwork": 3,
       "illustrated-provisional": 1
     }
   },

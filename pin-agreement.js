@@ -28,10 +28,14 @@
   const artwork=part.asset?.match(/^\/assets\/parts\/([a-f0-9]{64})\.svg$/)?.[1]
   if(!artwork)return null
   const id=(part.legacyId||part.id).replace(/^physical:/,'')
-  const record=index.records.get(id+'|'+part.variant+'|'+artwork)
+  // Conflicting source variants get a display suffix in the registry. Match
+  // the original source variant only with the same ID, artwork and pin signature.
+  const variants=[part.variant,...(part.identityConflict?(part.aliases||[]):[])]
+  const record=variants.map(v=>index.records.get(id+'|'+v+'|'+artwork))
+   .find(r=>r?.signature===signature)
   if(part.assetStatus==='generated-package'&&record?.scope!=='kicad-symbol-footprint')return null
   if(part.assetStatus==='source-backed-physical-artwork'&&record?.scope==='kicad-symbol-footprint')return null
-  return record?.signature===signature?{...record,sha256:index.sources.get(record.source)}:null
+  return record?{...record,sha256:index.sources.get(record.source)}:null
  }
  function describe(record){
   if(record?.scope==='kicad-symbol-footprint')return 'Pin numbers, names, electrical types and positions match the pinned KiCad symbol and footprint ('+record.source+', SHA-256 '+record.sha256?.slice(0,12)+'). This is a package projection; operating limits and assembled-board wiring remain unverified.'

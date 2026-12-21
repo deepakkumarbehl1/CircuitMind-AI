@@ -3,6 +3,7 @@
 const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto')
 const {unzipSync,strFromU8}=require('fflate'),{fritzing}=require('../physical-assets')
 const {loadRows}=require('./import-collections.cjs')
+const {breadboardSource}=require('./fritzing-source-path.cjs')
 const hash=b=>crypto.createHash('sha256').update(b).digest('hex')
 const base=path.resolve(process.argv[2]||'.review/physical')
 const output=path.resolve(process.argv[3]||'.review/source-artwork-audit.json')
@@ -31,7 +32,9 @@ const canonicalBuses=groups=>JSON.stringify((Array.isArray(groups)?groups:[]).fi
 function parseSource(entry,entries,kind,root){
  if(kind==='core'&&!/\.fzpz$/i.test(entry)){
   const fzp=strFromU8(entries[entry]),image=fzp.match(/<breadboardView[^>]*>[\s\S]*?image=["']([^"']+)["']/i)?.[1]
-  const svg=entries[root+'svg/core/'+image]
+  // The core archive also includes contrib parts whose artwork lives under
+  // svg/contrib. Resolve against the part's own folder before parsing.
+  const svg=breadboardSource(entries,root,entry,image)
   if(!image||!svg)throw Error('Missing breadboard source')
   return fritzing(fzp,strFromU8(svg))
  }
