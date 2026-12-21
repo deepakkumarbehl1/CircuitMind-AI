@@ -3,7 +3,7 @@ const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),cryp
 const {reviewDefinition}=require('./registry-quality-review.cjs')
 const root=path.resolve(__dirname,'..'),context={window:{addEventListener(){}},document:{getElementById(){return null}}}
 vm.createContext(context)
-for(const file of ['coreLibrary.js','adafruitLibrary.js','kicadPackageLibrary.js','imported-library.js',
+for(const file of ['pin-agreement-signature.js','coreLibrary.js','adafruitLibrary.js','kicadPackageLibrary.js','imported-library.js',
  'electrical-profiles.js','module-electrical-evidence.js','board-pin-evidence.js','source-pin-repairs.js','source-internal-buses.js','source-label-repairs.js','package-art-evidence.js','package-art-manifest.js','shared-module-art-manifest.js','reference-modules.js','catalog.js'])vm.runInContext(fs.readFileSync(path.join(root,file),'utf8'),context,{filename:file})
 const library=context.window.CircuitMindPhysicalLibrary,items=[]
 for(let offset=0;offset<library.stats.allIndexedDefinitions;offset+=500)items.push(...library.page('',{offset,limit:500,includeTemplates:true}).items)

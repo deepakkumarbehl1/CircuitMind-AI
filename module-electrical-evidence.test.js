@@ -5,7 +5,7 @@ const {inspectElectricalSafety,studioSafetyTopology}=require('./electrical-safet
 function registry(){
  const context={window:{addEventListener(){}},document:{getElementById(){return null}}}
  vm.createContext(context)
- for(const f of ['coreLibrary.js','adafruitLibrary.js','kicadPackageLibrary.js','imported-library.js','electrical-profiles.js','module-electrical-evidence.js','reference-modules.js','catalog.js','components.js'])vm.runInContext(fs.readFileSync(f,'utf8'),context)
+ for(const f of ['pin-agreement-signature.js','coreLibrary.js','adafruitLibrary.js','kicadPackageLibrary.js','imported-library.js','electrical-profiles.js','module-electrical-evidence.js','reference-modules.js','catalog.js','components.js'])vm.runInContext(fs.readFileSync(f,'utf8'),context)
  return context.window
 }
 test('manufacturer evidence binds only exact source variants and survives placement',()=>{
@@ -19,6 +19,8 @@ test('manufacturer evidence binds only exact source variants and survives placem
   assert.equal(e.fields.pinFunctions.value&&Object.keys(e.fields.pinFunctions.value).length,p.pads.length)
   assert.equal(evidenceFor({...p,variant:p.variant+'-other'}),null)
   assert.equal(evidenceFor({...p,sourceReview:'unresolved'}),null)
+  assert.equal(evidenceFor({...p,asset:'/assets/parts/other.svg'}),null)
+  assert.equal(evidenceFor({...p,sourcePinSignature:'changed'}),null)
   assert.equal(evidenceFor({...p,pads:p.pads.slice(1)}),null)
   const load=w.CircuitMindParts.peripheral(p)
   assert.notEqual(load.electricalEvidence,e)

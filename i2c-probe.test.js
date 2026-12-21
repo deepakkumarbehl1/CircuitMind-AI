@@ -2,7 +2,7 @@ const test=require('node:test'),assert=require('node:assert/strict')
 const probe=require('./i2c-probe'),Parts=require('./components')
 function fixture(){
  const sensor=()=>({name:'Adafruit ADS1115 16Bit I2C ADC',variant:'adafruit_b5f9951570be0e9678775cd7193acf99_1',assetStatus:'source-backed-physical-artwork',
-  asset:'/fixture.svg',pads:['AIN0','AIN1','AIN2','AIN3','ALERT','ADDR','SDA','SCL','GND','VDD'].map(label=>({id:label,label,x:0,y:0}))})
+  asset:'/assets/parts/d796365a05f9021f031576eae39d9601805a40baa6781b46cada178ee500a604.svg',sourcePinSignature:'5a0871103fe504b2',pads:['AIN0','AIN1','AIN2','AIN3','ALERT','ADDR','SDA','SCL','GND','VDD'].map(label=>({id:label,label,x:0,y:0}))})
  const loads=[0,1].map(()=>({definition:sensor()}))
  return {loads,wires:['SDA','SCL'].map(pad=>[{i:0,pad},{i:1,pad}])}
 }

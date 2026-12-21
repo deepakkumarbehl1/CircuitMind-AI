@@ -4,7 +4,7 @@ const fs=require('node:fs'),vm=require('node:vm'),path=require('node:path'),asse
 const root=path.resolve(__dirname,'..'),input=path.resolve(process.argv[2]||'.review/registry-wiring')
 const context={window:{addEventListener(){}},document:{getElementById(){return null}}}
 vm.createContext(context)
-for(const file of ['coreLibrary.js','adafruitLibrary.js','kicadPackageLibrary.js','imported-library.js',
+for(const file of ['pin-agreement-signature.js','coreLibrary.js','adafruitLibrary.js','kicadPackageLibrary.js','imported-library.js',
  'electrical-profiles.js','module-electrical-evidence.js','board-pin-evidence.js','source-pin-repairs.js','source-internal-buses.js','source-label-repairs.js','package-art-evidence.js','package-art-manifest.js',
  'shared-module-art-manifest.js','reference-modules.js','catalog.js']){
  vm.runInContext(fs.readFileSync(path.join(root,file),'utf8'),context,{filename:file})

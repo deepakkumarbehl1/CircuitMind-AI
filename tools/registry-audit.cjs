@@ -47,7 +47,7 @@ const sourceDetails = sourceReport.map(item => {
 })
 const runtimeContext={window:{addEventListener(){}},document:{getElementById(){return null}}}
 vm.createContext(runtimeContext)
-for(const file of ['coreLibrary.js','adafruitLibrary.js','kicadPackageLibrary.js','imported-library.js','electrical-profiles.js','module-electrical-evidence.js','package-art-evidence.js','package-art-manifest.js','shared-module-art-manifest.js','reference-modules.js','catalog.js'])
+for(const file of ['pin-agreement-signature.js','coreLibrary.js','adafruitLibrary.js','kicadPackageLibrary.js','imported-library.js','electrical-profiles.js','module-electrical-evidence.js','package-art-evidence.js','package-art-manifest.js','shared-module-art-manifest.js','reference-modules.js','catalog.js'])
  vm.runInContext(fs.readFileSync(path.join(root,file),'utf8'),runtimeContext,{filename:file})
 const runtime=runtimeContext.window.CircuitMindPhysicalLibrary.stats
 const report = {
