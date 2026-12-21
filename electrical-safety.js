@@ -472,6 +472,58 @@ function inspectElectricalSafety(circuit={}){
    add('CM-SENSE-003','Review','Sense common-mode voltage is outside the documented operating range.',
     {...extra,source:d.commonModeSource||d.source})
  }
+ // CMOS thresholds are only evaluated at documented supply test points.
+ for(const l of loads){
+  const e=l.electricalEvidence,g=e?.logicInputGuidance
+  if(!g?.source||e.conflicts?.length||!Array.isArray(g.pinIds))continue
+  const find=pin=>nets.find(n=>(n.terminals||[]).some(t=>t.component===l.id&&t.pin===pin))
+  const supply=find(g.supplyId),ground=find(g.groundId),eps=1e-9
+  for(const id of g.pinIds){
+   const input=find(id);if(!input?.terminals?.length)continue
+   const extra={affected:[l.name||l.id],terminals:input.terminals,source:g.source}
+   if(![input,supply,ground].every(n=>Number.isFinite(n?.actualVoltage)&&typeof n.reference==='string'&&n.reference&&n.reference===input.reference)||
+    supply.actualVoltage<=ground.actualVoltage){
+    add('CM-LOGIC-006','Unknown','Logic input review needs the signal and supply on one voltage reference.',{...extra,verification:'unknown'});continue
+   }
+   const v=input.actualVoltage-ground.actualVoltage,rail=supply.actualVoltage-ground.actualVoltage
+   if(v< -eps||v>rail+eps)add('CM-LOGIC-004','Review','Logic input is outside the recommended supply rails. Check clamp current and level translation.',extra)
+   const point=g.thresholds?.find(p=>Math.abs(p.supplyV-rail)<eps)
+   if(point&&((input.logicState==='high'&&v<point.highMin-eps)||(input.logicState==='low'&&v>point.lowMax+eps)))
+    add('CM-LOGIC-005','Review','Declared logic state does not meet the documented input threshold at this supply.',extra)
+  }
+ }
+ // Each amplifier has independent inputs. Use actual supply potentials and a
+ // common reference; nominal supplies and unwired inputs are insufficient.
+ for(const l of loads){
+  const e=l.electricalEvidence,a=e?.amplifierInputs
+  if(!a||e.conflicts?.length||!a.operatingSource||!a.absoluteSource||!Array.isArray(a.channels)||
+   ![a.commonModeMinOffset,a.commonModeMaxOffset,a.absoluteMinOffset,a.absoluteMaximumV,a.differentialMaximumV].every(Number.isFinite))continue
+  const find=pin=>nets.find(n=>(n.terminals||[]).some(t=>t.component===l.id&&t.pin===pin))
+  const high=find(a.positiveSupplyId),low=find(a.negativeSupplyId)
+  for(const channel of a.channels){
+   if(!channel.positiveId||!channel.negativeId)continue
+   const pos=find(channel.positiveId),neg=find(channel.negativeId)
+   if(!pos&&!neg)continue
+   const extra={affected:[l.name||l.id],terminals:[...(pos?.terminals||[]),...(neg?.terminals||[])]}
+   const known=n=>n&&Number.isFinite(n.actualVoltage)&&typeof n.reference==='string'&&n.reference&&n.reference===low?.reference
+   if(!known(low)){
+    add('CM-AMP-001','Unknown','Amplifier input limits need a documented common voltage reference.',{...extra,source:a.operatingSource,verification:'unknown'});continue
+   }
+   const eps=1e-9,inputs=[pos,neg].filter(known).map(n=>n.actualVoltage-low.actualVoltage)
+   if(inputs.some(v=>v<a.absoluteMinOffset-eps||v>a.absoluteMaximumV+eps)||
+    (inputs.length===2&&Math.abs(inputs[0]-inputs[1])>a.differentialMaximumV+eps))
+    add('CM-AMP-002','Critical','Amplifier input exceeds a documented absolute voltage limit.',{...extra,source:a.absoluteSource,
+     correction:'Limit the input voltage before powering the circuit.'})
+   if(!known(high)||!known(pos)||!known(neg)||high.actualVoltage<=low.actualVoltage){
+    add('CM-AMP-001','Unknown','Common-mode review needs both inputs and the actual supply rails on one reference.',
+     {...extra,source:a.operatingSource,verification:'unknown'});continue
+   }
+   const common=(inputs[0]+inputs[1])/2,span=high.actualVoltage-low.actualVoltage
+   if(common<a.commonModeMinOffset-eps||common>span+a.commonModeMaxOffset+eps)
+    add('CM-AMP-003','Review','Amplifier common-mode voltage is outside the documented operating range.',
+     {...extra,source:a.operatingSource,correction:'Check the input common-mode voltage against the actual supply rails.'})
+  }
+ }
  // ADC input limits are relative to the actual supply and return, never
  // the nominal board voltage or the programmed gain/full-scale setting.
  for(const l of loads){

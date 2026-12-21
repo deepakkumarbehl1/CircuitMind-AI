@@ -39,3 +39,57 @@ test('signed gate and drain limits use actual wired potentials and preserve unkn
  load.stressOperating.terminalVoltages['2'].reference='other'
  assert.equal(scan().filter(f=>f.rule==='CM-DEVICE-VOLT-001').length,2)
 })
+test('LM358 common mode and absolute limits use actual rails, both channels and common references',()=>{
+ const p=registry().search('LM358P').find(p=>p.id==='physical:bd0aa1b8cce05bb495cc')
+ const load={name:p.name,definition:p,electricalEvidence:p.libraryElectricalEvidence,
+  stressOperating:{terminalVoltages:{}}}
+ const pins=['8','4','3','2','5','6'],values=[5,0,3,3,2,2]
+ pins.forEach((pin,i)=>load.stressOperating.terminalVoltages[pin]={volts:values[i],reference:'bench'})
+ const other={definition:{pads:pins.map(id=>({id,label:id}))}}
+ const wires=pins.map(pin=>[{i:0,pad:pin},{i:1,pad:pin}])
+ const resolve=n=>[load,other][n.i].definition.pads.find(q=>q.id===n.pad)
+ const scan=()=>inspectElectricalSafety(studioSafetyTopology({loads:[load,other]},wires,resolve)).findings
+ const set=(pin,volts,reference='bench')=>load.stressOperating.terminalVoltages[pin]={volts,reference}
+ assert.ok(!scan().some(f=>f.rule.startsWith('CM-AMP-')),'inclusive 3 V common-mode boundary')
+ set('3',4);set('2',4)
+ assert.ok(scan().some(f=>f.rule==='CM-AMP-003'&&f.source.includes('lm358')))
+ set('5',33);set('6',-30)
+ assert.ok(scan().some(f=>f.rule==='CM-AMP-002'),'absolute limit on the other channel')
+ set('3',3);set('2',3)
+ assert.ok(!scan().some(f=>f.rule==='CM-AMP-003'),'correcting one channel preserves the other channel fault')
+ assert.ok(scan().some(f=>f.rule==='CM-AMP-002'))
+ set('5',2,'different')
+ assert.ok(scan().some(f=>f.rule==='CM-AMP-001'&&f.verification==='unknown'))
+ load.electricalEvidence={...load.electricalEvidence,conflicts:['unresolved']}
+ assert.ok(!scan().some(f=>f.rule.startsWith('CM-AMP-')),'conflicting evidence cannot authorize a limit')
+})
+test('TI NAND and ST regulator bind exact packages and enforce sourced electrical limits',()=>{
+ const c={window:{addEventListener(){}},document:{getElementById(){return null}}};vm.createContext(c)
+ for(const f of ['pin-agreement-signature.js','coreLibrary.js','adafruitLibrary.js','kicadPackageLibrary.js','imported-library.js',
+  'electrical-profiles.js','module-electrical-evidence.js','device-electrical-evidence.js','board-pin-evidence.js','board-layouts.js',
+  'board-pullups.js','source-pin-repairs.js','source-internal-buses.js','source-label-repairs.js','package-art-evidence.js',
+  'package-art-manifest.js','shared-module-art-manifest.js','reference-modules.js','catalog.js'])vm.runInContext(fs.readFileSync(f,'utf8'),c,{filename:f})
+ const lib=c.window.CircuitMindPhysicalLibrary
+ const nand=lib.search('SN74HC00N').find(p=>p.id==='physical:d5e7f4ce2226a50a4fa5')
+ const regulator=lib.search('L7805CV').find(p=>p.id==='physical:571bdb2d54b03a5749f6')
+ for(const p of [nand,regulator]){
+  assert.equal(summarize(p).packagePinoutMatches,p.pads.length)
+  assert.equal(evidenceFor({...p,variant:'unrelated'}),null)
+  assert.equal(evidenceFor({...p,pads:p.pads.map((q,i)=>i?q:{...q,x:q.x+1})}),null)
+ }
+ assert.equal(regulator.libraryElectricalEvidence.fields.outputVoltage.ratingType,'characterized-range')
+ const load={name:nand.name,definition:nand,electricalEvidence:nand.libraryElectricalEvidence,
+  stressOperating:{terminalVoltages:{'14':{volts:4.5,reference:'bench'},'7':{volts:0,reference:'bench'},
+   '1':{volts:3.15,reference:'bench',logicState:'high'}}}}
+ const other={definition:{pads:['a','b','c'].map(id=>({id,label:id}))}}
+ const wires=['14','7','1'].map((pad,i)=>[{i:0,pad},{i:1,pad:['a','b','c'][i]}])
+ const resolve=n=>[load,other][n.i].definition.pads.find(q=>q.id===n.pad)
+ const scan=()=>inspectElectricalSafety(studioSafetyTopology({loads:[load,other]},wires,resolve)).findings
+ assert.ok(!scan().some(f=>f.rule.startsWith('CM-LOGIC-00')))
+ load.stressOperating.terminalVoltages['1'].volts=3.1
+ assert.ok(scan().some(f=>f.rule==='CM-LOGIC-005'))
+ load.stressOperating.terminalVoltages['1'].volts=5
+ assert.ok(scan().some(f=>f.rule==='CM-LOGIC-004'))
+ load.stressOperating.terminalVoltages['1'].reference='different'
+ assert.ok(scan().some(f=>f.rule==='CM-LOGIC-006'&&f.verification==='unknown'))
+})

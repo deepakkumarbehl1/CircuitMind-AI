@@ -401,3 +401,11 @@ body[data-wire-motion="off"] #map .wire-preview{animation:none}
 #dependencies{display:flex;flex-wrap:wrap;gap:6px;align-items:flex-start}
 .dependency-chip{display:inline-flex;align-items:center;max-width:100%;padding:4px 8px;border:1px solid var(--line);border-radius:7px;background:var(--surface);font-size:.78rem;line-height:1.35;overflow-wrap:anywhere}
 #targetName{overflow-wrap:anywhere}
+
+/* Keep electrical evidence inputs legible in the review workspace. */
+#stressInspector form{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr));gap:12px;align-items:start;margin:12px 0;min-width:0}
+#stressInspector form>label,#stressInspector fieldset>label{display:grid;gap:5px;min-width:0;font-size:12px;line-height:1.4;color:var(--muted);overflow-wrap:anywhere}
+#stressInspector form input:not([type=checkbox]),#stressInspector form select{width:100%;min-width:0;box-sizing:border-box;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--text)}
+#stressInspector form>details,#stressInspector form>fieldset,#stressInspector form>button,#stressInspector form>p,#stressInspector form>small{grid-column:1/-1;min-width:0}
+#stressInspector fieldset{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr));gap:10px;border:1px solid var(--line);border-radius:8px;padding:10px}
+#stressInspector form>button{justify-self:start}

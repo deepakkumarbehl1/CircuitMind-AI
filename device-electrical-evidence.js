@@ -2,6 +2,53 @@
 // device ratings from a package name or a similar symbol.
 (function(root){
  const source='https://ww1.microchip.com/downloads/en/DeviceDoc/ATmega48A-PA-88A-PA-168A-PA-328-P-DS-DS40002061B.pdf'
+ const logicAndRegulator={
+  'physical:d5e7f4ce2226a50a4fa5':{name:'SN74HC00N',variant:'digikey-kicad:Texas Instruments:SN74HC00N:digikey-footprints:DIP-14_W3mm',
+   asset:'59f0a9cd7525845b230a2878f260744ae205894be31c28786c5c24ae22beb5e4',signature:'4e5ae6f4c5f7d0e6',
+   source:'https://www.ti.com/lit/ds/symlink/sn74hc00.pdf',package:'PDIP-14',
+   names:['1A','1B','1Y','2A','2B','2Y','GND','3Y','3A','3B','4Y','4A','4B','VCC']},
+  'physical:571bdb2d54b03a5749f6':{name:'L7805CV',variant:'digikey-kicad:STMicroelectronics:L7805CV:digikey-footprints:TO-220-3',
+   asset:'99111b97c2edb081296369995ea5c2a4060720b62b7b04a1c710b10b3e4b5ea8',signature:'a5bff386de748e3a',
+   source:'https://www.st.com/resource/en/datasheet/l78.pdf',package:'TO-220',names:['IN','GND','OUT']}
+ }
+ function logicOrRegulatorEvidence(p){
+  const b=logicAndRegulator[p?.id],signature=root.CircuitMindPinSignature||(typeof require==='function'?require('./pin-agreement-signature'):null)
+  if(!b||p.name!==b.name||p.variant!==b.variant||p.assetStatus!=='generated-package'||p.asset!=='/assets/parts/'+b.asset+'.svg'||
+   !signature||p.pads.length!==b.names.length||signature(p.pads.map(q=>[q.id,q.label,q.x,q.y]))!==b.signature||
+   b.names.some((name,i)=>p.pads.find(q=>String(q.number)===String(i+1))?.label!==name))return null
+  const pins=Object.fromEntries(b.names.map((name,i)=>[String(i+1),name])),pinSource=b.source+(b.names.length===14?'#page=3':'#page=3')
+  const limits=b.source+(b.names.length===14?'#page=4':'#page=13')
+  const field=(value,source,ratingType,condition,normalized)=>({value,source,ratingType,condition,...(normalized?{normalized}:{})})
+  const result={identity:p.name,variant:p.variant,source:pinSource,sources:[pinSource,limits],status:'partial',conflicts:[],
+   fields:{packagePinout:field(b.names.length+' of '+b.names.length+' '+b.package+' pins match the manufacturer pinout',pinSource,'manufacturer-pinout'),
+    pinFunctions:field(pins,pinSource,'manufacturer-pinout')},
+   packagePinout:{scope:'manufacturer-package-pinout',source:pinSource,matchedPins:b.names.length,totalPins:b.names.length,signature:b.signature},
+   unknownFields:['land-pattern manufacturing validation','actual operating conditions','complete thermal model'],
+   conditions:['Generated package projection. Verify the land pattern and circuit conditions separately.']}
+  if(b.names.length===14){
+   result.fields.operatingVoltage=field('2–6 V',limits,'recommended-operating','SN74HC00 supply.',{minimum:2,maximum:6,unit:'V'})
+   result.fields.inputRange=field('0 V to VCC',limits,'recommended-operating','Input voltage relative to GND.')
+   result.fields.logicThresholds=field('At VCC = 2 / 4.5 / 6 V: VIH ≥ 1.5 / 3.15 / 4.2 V; VIL ≤ 0.5 / 1.35 / 1.8 V',limits,'recommended-operating','Use only the specified supply test points.')
+   result.fields.supplyAbsolute=field('−0.5 to 7 V',b.source+'#page=4','absolute-maximum','Stress limits only.')
+   result.fields.ambientRange=field('−40 to 85 °C',limits,'recommended-operating')
+   result.fields.supportingCircuitry=field('Terminate unused inputs to VCC or GND',b.source+'#page=12','application-guidance')
+   result.supplyRails=[{pinIds:['14'],groundIds:['7'],minimum:2,maximum:6,source:limits}]
+   result.logicInputGuidance={pinIds:['1','2','4','5','9','10','12','13'],supplyId:'14',groundId:'7',source:limits,
+    thresholds:[{supplyV:2,highMin:1.5,lowMax:.5},{supplyV:4.5,highMin:3.15,lowMax:1.35},
+     {supplyV:6,highMin:4.2,lowMax:1.8}]}
+   result.requiredConnections={pinIds:['14','7'],source:pinSource}
+   result.terminalVoltageLimits=[{positiveId:'14',negativeId:'7',minimum:-0.5,maximum:7,source:b.source+'#page=4'}]
+  }else{
+   result.fields.outputVoltage=field('4.75–5.25 V',limits,'characterized-range','5 mA to 1 A, 7–18 V input, junction 0–125 °C.')
+   result.fields.inputVoltage=field('7–18 V',limits,'characterization-conditions','Output regulation characterization at 5 mA to 1 A; other conditions differ.')
+   result.fields.inputAbsolute=field('35 V maximum',b.source+'#page=4','absolute-maximum','L7805 input stress limit only.')
+   result.fields.thermalResistance=field('50 °C/W θJA; 5 °C/W θJC',b.source+'#page=4','thermal-metric','TO-220 reference values; actual cooling differs.')
+   result.fields.supportingCircuitry=field('CI = 0.33 µF, CO = 0.1 µF in test circuits',limits,'application-guidance')
+   result.requiredConnections={pinIds:['1','2','3'],source:pinSource}
+   result.terminalVoltageLimits=[{positiveId:'1',negativeId:'2',maximum:35,source:b.source+'#page=4'}]
+  }
+  return result
+ }
  // Exact manufacturer order codes and generated package projections. These
  // bindings never authorize other manufacturers' similarly named parts.
  const otherDevices={
@@ -59,6 +106,12 @@
    result.supplyRails=[{pinIds:['8'],groundIds:['4'],minimum:3,maximum:30,source:limits}]
    result.requiredConnections={pinIds:['8','4'],source:pinSource}
    result.terminalVoltageLimits=[{positiveId:'8',negativeId:'4',maximum:32,source:doc+'#page=4'}]
+   // TI SLOS068AB sections 5.1 and 5.3 apply to the original LM358P.
+   // Common-mode limits are relative to the actual supply rails.
+   result.amplifierInputs={channels:[{positiveId:'3',negativeId:'2'},{positiveId:'5',negativeId:'6'}],
+    positiveSupplyId:'8',negativeSupplyId:'4',commonModeMinOffset:0,commonModeMaxOffset:-2,
+    absoluteMinOffset:-0.3,absoluteMaximumV:32,differentialMaximumV:32,
+    operatingSource:limits,absoluteSource:doc+'#page=4'}
   }else{
    const rating=(value,maximum,unit,condition)=>field(value,limits,'absolute-maximum',condition,{minimum:null,maximum,unit})
    fields.drainVoltageMax=rating('50 V',50,'V','Drain to source.')
@@ -91,6 +144,7 @@
   10:'OC0A / AIN0',11:'AIN1',12:'ICP1 / CLKO',13:'OC1A',14:'SS / OC1B',15:'MOSI / OC2A',16:'MISO',17:'SCK',
   23:'ADC1',24:'ADC0',25:'ADC2',26:'ADC3',27:'ADC4 / SDA',28:'ADC5 / SCL',29:'RESET',30:'RXD',31:'TXD',32:'INT0'}
  function evidenceFor(p){
+  if(logicAndRegulator[p?.id])return logicOrRegulatorEvidence(p)
   if(otherDevices[p?.id])return otherEvidence(p)
   const binding=bindings[p?.id]
   const names=binding?.package==='DIP'?dip:tqfp

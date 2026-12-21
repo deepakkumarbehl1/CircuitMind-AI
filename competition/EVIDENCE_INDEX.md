@@ -10,6 +10,7 @@ This is the central additive index for the final Evidence Pack. Detailed records
 
 | Evidence | Location | State |
 |---|---|---|
+| Logic and analog manufacturer evidence | [Session](sessions/logic-regulator-manufacturer-evidence.md) | Exact package evidence and wired input checks |
 | Wire motion and PCB pad follow-up | [Session](sessions/wire-motion-and-pcb-pad-followup.md) | Chrome pointer replay, repeated ground labels and source-derived PCB pad views; assembled positions remain partly unverified |
 | Competition pack and implementation checkpoints | [`CODEX_EVIDENCE_PACK.md`](CODEX_EVIDENCE_PACK.md) | Preserved; update at milestone boundaries |
 | Original prompts and directives | [`prompts/`](prompts/) | Available records are preserved; later chat prompts remain available only through the conversation where no exported record exists |

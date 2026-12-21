@@ -565,3 +565,7 @@ The [production verification](../competition/verification/visual-usability/final
 [Regulator evidence](../competition/verification/visual-usability/regulator-evidence/README.md) binds two pinned breakout regulators to manufacturer limits and checks wired rails and optional thermal estimates. Full board verification remains open.
 
 [Board signal paths](../competition/verification/visual-usability/board-signal-paths/README.md) records four source-traced signal paths and regulator output capacitors on two exact variants.
+
+## Logic and analog manufacturer evidence
+
+[The latest follow-up](../competition/sessions/logic-regulator-manufacturer-evidence.md) adds exact SN74HC00N and L7805CV package evidence and wired LM358 input checks. The registry now has 45 partial source-backed profiles, 10 manufacturer package pinout matches and zero fully verified profiles. Continue exact-variant manufacturer and physical evidence review; full verification remains open.
