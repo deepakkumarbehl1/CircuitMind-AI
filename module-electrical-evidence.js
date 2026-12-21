@@ -878,6 +878,17 @@
  tca.addressStraps={bits:['A0','A1','A2'],high:'VCC',low:'GND',base:0x70}
  tca.extraFields={addressSelection:{value:'0x70–0x77 with A0, A1 and A2',
   ratingType:'board-guidance',condition:'Address pins default low. Tie to VIN for high.'}}
+ const dac=guides['adafruit_e6170f79b5327d9a7ed4b993bd01d983_1']
+ dac.addressStraps={bits:['A0'],high:'VDD',low:'GND',base:0x62}
+ dac.extraFields={addressSelection:{value:'0x62 or 0x63',ratingType:'board-guidance',
+  condition:'A0 high or the address jumper selects 0x63. Jumper state must be confirmed separately.'}}
+ const rtc=guides['adafruit_2733c17b59ee58d6fb19255d43d47d62_1']
+ rtc.rails=[{pin:'VIN',ground:'GND',minimum:2.3,maximum:5.5},
+  {pin:'BAT',ground:'GND',minimum:2.3,maximum:5.5}]
+ rtc.voltageRole='Main supply VIN; backup supply BAT is checked separately'
+ rtc.extraFields={backupSupply:{value:'2.3–5.5 V',ratingType:'recommended-operating',
+  condition:'BAT is connected to the backup battery positive pad. Use a compatible battery.'},
+  squareWaveOutput:{value:'Open drain',ratingType:'board-guidance',condition:'32K and SQW require pull-ups to read their outputs.'}}
  guides['adafruit_b21ee4c5056f980ff4c35523d2cbe416_1'].deviceLimits={
   source:'https://www.ti.com/lit/ds/symlink/ina219.pdf#page=4',
   supply:{pin:'VCC',ground:'GND',minimum:3,maximum:5.5},

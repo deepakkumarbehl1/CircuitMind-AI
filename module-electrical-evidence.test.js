@@ -3,6 +3,28 @@ const {evidenceFor}=require('./module-electrical-evidence')
 const {applyElectricalEvidence}=require('./electrical-bridge')
 const {inspectElectricalSafety,studioSafetyTopology}=require('./electrical-safety')
 
+test('DS3231 backup supply and MCP4725 address strap use documented independent roles',()=>{
+ const w=registry(),lib=w.CircuitMindPhysicalLibrary
+ const rtc=lib.search('Adafruit DS3231').find(p=>p.libraryElectricalEvidence)
+ const dac=lib.search('MCP4725').find(p=>p.libraryElectricalEvidence)
+ assert.ok(rtc&&dac)
+ const load=w.CircuitMindParts.peripheral(rtc),pin=(p,label)=>p.pads.find(a=>a.label.toUpperCase()===label).id
+ const ids=['VIN','BAT','GND'].map(label=>pin(rtc,label))
+ load.stressOperating={terminalVoltages:Object.fromEntries(ids.map((id,i)=>[id,{volts:[3.3,6,0][i],reference:'bench'}]))}
+ const wires=ids.map((id,i)=>[{i:0,pad:id},{i:i+1,pad:'test'}])
+ const resolve=e=>e.i===0?{pad:rtc.pads.find(a=>a.id===e.pad)}:{pad:{kind:'unknown'}}
+ const findings=()=>inspectElectricalSafety(studioSafetyTopology({loads:[load,{},{},{}]},wires,resolve)).findings.filter(f=>f.rule==='CM-RAIL-001')
+ assert.equal(findings().length,1)
+ load.stressOperating.terminalVoltages[ids[1]].volts=2.3
+ assert.equal(findings().length,0)
+ const probe=require('./i2c-probe'),Parts=require('./components'),loads=[0,1].map(()=>w.CircuitMindParts.peripheral(dac))
+ const wire=(a,pa,b,pb)=>[{i:a,pad:pin(dac,pa)},{i:b,pad:pin(dac,pb)}]
+ const bus=[wire(0,'SDA',1,'SDA'),wire(0,'SCL',1,'SCL')]
+ assert.equal(probe.scan({loads,wires:bus},Parts,0,{assumeDefaults:true}).conflicts[0].address,0x62)
+ bus.push(wire(1,'A0',1,'VDD'))
+ assert.equal(probe.scan({loads,wires:bus},Parts,0,{assumeDefaults:true}).devices[1].address,0x63)
+})
+
 test('PCA9685 separates optional servo power from logic and checks the wired logic rail',()=>{
  const w=registry(),p=w.CircuitMindPhysicalLibrary.search('PCA9685').find(p=>p.libraryElectricalEvidence)
  assert.ok(p)

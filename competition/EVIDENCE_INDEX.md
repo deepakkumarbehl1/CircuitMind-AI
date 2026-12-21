@@ -123,3 +123,5 @@ The previous assistant response and the current thread’s prior prompts are par
 [INA219 manufacturer limits](verification/visual-usability/ina219-manufacturer-limits/README.md) records separate supply and sense checks in Studio.
 
 [PCA9685 and TCA9548A checks](verification/visual-usability/tca9548a-pca9685-limits/README.md) records source-backed rail and address checks.
+
+[RTC and DAC checks](verification/visual-usability/rtc-dac-limits/README.md) records backup supply and address strap limits.
