@@ -1,0 +1,10 @@
+{
+  "variant": "Adafruit-_023e7e818b9f1f4a25bc7b8b8475500e_1",
+  "eepromVariant": "Adafruit-_27b538861d63abeb1c99b0d55958a79f_1",
+  "wires": 3,
+  "logicV": 3.3,
+  "motorV": 36,
+  "groundV": 0,
+  "persisted": true,
+  "errors": []
+}

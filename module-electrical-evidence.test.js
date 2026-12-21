@@ -71,18 +71,20 @@ test('all reviewed variants expose bound, source-backed partial profiles and rej
   for(const p of page.items)if(p.libraryElectricalEvidence)found.push(p)
   if(offset+500>=page.total)break
  }
- assert.equal(found.length,28)
- assert.equal(new Set(found.map(p=>p.variant)).size,28)
+ assert.equal(found.length,32)
+ assert.equal(new Set(found.map(p=>p.variant)).size,32)
  for(const p of found){
   const e=p.libraryElectricalEvidence
   assert.equal(e.status,'partial')
   assert.match(e.source,/^https:\/\/learn\.adafruit\.com\//)
-  assert.ok(e.fields.operatingVoltage.normalized.minimum<=e.fields.operatingVoltage.normalized.maximum)
+  if(e.fields.operatingVoltage)assert.ok(e.fields.operatingVoltage.normalized.minimum<=e.fields.operatingVoltage.normalized.maximum)
+  else assert.ok(e.supplyRails.length>0)
   assert.equal(Object.keys(e.fields.pinFunctions.value).length,p.pads.length)
   assert.equal(evidenceFor({...p,sourcePinSignature:'changed'}),null)
   assert.equal(evidenceFor({...p,asset:'/assets/parts/wrong.svg'}),null)
   const load=w.CircuitMindParts.peripheral(p)
   applyElectricalEvidence(load)
+  if(!e.fields.operatingVoltage)continue
   assert.equal(load.minimumVoltage,e.fields.operatingVoltage.normalized.minimum)
   assert.equal(load.maximumVoltage,e.fields.operatingVoltage.normalized.maximum)
   load.actualVoltage=load.maximumVoltage+0.1
@@ -105,4 +107,26 @@ test('unknown addresses and unreviewed address straps cannot create false bus co
  assert.deepEqual(result.devices.map(d=>d.address),[0x48,null,null,null])
  assert.equal(result.conflicts.length,0)
  assert.equal(probe.scan({loads,wires},Parts,1,{assumeDefaults:true}).ok,false)
+})
+
+test('A4988 logic and motor supplies are checked independently against the wired return',()=>{
+ const w=registry(),p=w.CircuitMindPhysicalLibrary.search('Adafruit A4988').find(p=>p.libraryElectricalEvidence)
+ assert.ok(p)
+ const load=w.CircuitMindParts.peripheral(p),pin=name=>p.pads.find(a=>a.label===name).id
+ assert.equal(load.electricalEvidence.fields.operatingVoltage,undefined)
+ assert.equal(load.electricalEvidence.supplyRails.length,2)
+ const ids=['VDD','VMOTOR','GND'].map(pin)
+ load.stressOperating={reference:'bench',terminalVoltages:Object.fromEntries(ids.map((id,i)=>[id,{volts:[3.3,35,0][i],reference:'bench'}]))}
+ const wires=ids.map((id,i)=>[{i:0,pad:id},{i:i+1,pad:'test'}])
+ const resolve=e=>e.i===0?p.pads.find(a=>a.id===e.pad)&&{pad:p.pads.find(a=>a.id===e.pad)}:{pad:{kind:'unknown'}}
+ const findings=()=>inspectElectricalSafety(studioSafetyTopology({loads:[load,{},{},{}]},wires,resolve)).findings.filter(f=>f.rule==='CM-RAIL-001')
+ assert.equal(findings().length,0)
+ load.stressOperating.terminalVoltages[ids[1]].volts=36
+ assert.equal(findings().length,1)
+ assert.match(findings()[0].message,/8–35/)
+ load.stressOperating.terminalVoltages[ids[1]].volts=8
+ assert.equal(findings().length,0)
+ load.stressOperating.terminalVoltages[ids[2]].reference='other'
+ assert.ok(findings().every(f=>f.severity==='Unknown'))
+ assert.equal(findings().length,2)
 })

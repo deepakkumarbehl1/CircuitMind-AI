@@ -29,6 +29,38 @@
   'adafruit_f744bdce577b81d3e9eea180f60030cf_7':['637fd60a98d158d65ae7c8cf974fbe1321771f564ac55e2d5b1386df50dbefee',['5a8d8a897eebc08d','53fa540294d5e58e']],
   'adafruit_b5f9951570be0e9678775cd7193acf99_1':['d796365a05f9021f031576eae39d9601805a40baa6781b46cada178ee500a604',['29f9526c1401a2f4','5a0871103fe504b2']]
  }
+ // The driver has separate logic and motor supplies. Do not flatten them
+ // into a single operating-voltage range.
+ for(const variant of ['Adafruit-_023e7e818b9f1f4a25bc7b8b8475500e_1','Adafruit-_023e7e818b9f1f4a25bc7b8b8475500e_1_8E']){
+  guides[variant]={
+   name:'Adafruit A4988 Stepper Motor Driver Breakout',
+   source:'https://learn.adafruit.com/adafruit-a4988-stepper-motor-driver-breakout-board?view=all',
+   pins:{VMOTOR:'Motor supply input',VDD:'Logic supply input',OUT1A:'Motor coil 1 output A',OUT1B:'Motor coil 1 output B',
+    OUT2A:'Motor coil 2 output A',OUT2B:'Motor coil 2 output B',DIR:'Direction input',STEP:'Step input',
+    MS1:'Microstep selection input 1',MS2:'Microstep selection input 2',MS3:'Microstep selection input 3',
+    RESET:'Reset input, active low',SLEEP:'Sleep input, active low',ENABLE:'Enable input, active low',GND:'Power and logic ground'},
+   interfaces:['STEP/DIR'],rails:[{pin:'VDD',ground:'GND',minimum:3.3,maximum:5},{pin:'VMOTOR',ground:'GND',minimum:8,maximum:35}],
+   notes:['The pinout guide specifies 3.3–5 V for VDD and 8–35 V for motor power.',
+    'Set the motor current limit for the motor and cooling conditions. The advertised peak is not a continuous rating.']
+  }
+ }
+ Object.assign(bindings,{
+  'Adafruit-_023e7e818b9f1f4a25bc7b8b8475500e_1':['a93f56135f0452fbf4817b53a29c0572f8df6d83d495760c9975ecfb68f02065',['4fde5544cd17f5ee']],
+  'Adafruit-_023e7e818b9f1f4a25bc7b8b8475500e_1_8E':['b84aff3baa05fd1603dcbc800d38bac168b7f22f52d4d6a95163d63304239e90',['cd7875f9bd1caf41']],
+  'Adafruit-_27b538861d63abeb1c99b0d55958a79f_1':['56d30224f2dacf7214e2c0f55762b52e2c901cd6ae77c4a7218950d184182e5f',['1a0dc5772e794deb']],
+  'Adafruit-_27b538861d63abeb1c99b0d55958a79f_1_DB':['3729be316332da60f83e4820a01f7d75b9d71a20c573b5df8a7dfbd3d2e9d63e',['23ea4876c0382804']]
+ })
+ for(const variant of ['Adafruit-_27b538861d63abeb1c99b0d55958a79f_1','Adafruit-_27b538861d63abeb1c99b0d55958a79f_1_DB']){
+  guides[variant]={
+   name:'Adafruit 24LC32 I2C EEPROM Breakout - 32Kbit / 4 KB - Stemma QT',
+   source:'https://learn.adafruit.com/adafruit-24lc32-i2c-eeprom-breakout-32kbit-4-kb/pinouts',
+   pins:{VCC:'Board supply input (VIN in the guide)','3.3V':'Regulated 3.3 V output',GND:'Power and logic ground',
+    SDA:'I2C data',SCL:'I2C clock',A0:'Address selection bit 0',A1:'Address selection bit 1',A2:'Address selection bit 2',
+    WP:'Write protect input'},
+   voltage:[3,5],interfaces:['I2C'],address:0x50,
+   notes:['The guide specifies level-shifted I2C lines with onboard pull-ups.','Address selection changes the default 0x50 address.']
+  }
+ }
  // Additional source-reviewed manufacturer guides, bound to artwork and pin signatures.
  Object.assign(guides,{
  "adafruit_42d5b33c5bec07b4d095001feeca45a1_7": {
@@ -826,11 +858,14 @@
   if(expected.some(label=>!labels.has(label))||[...labels].some(label=>!Object.hasOwn(guide.pins,label)&&!Object.hasOwn(aliases,label)))return null
   const source=guide.source
   const fields={
-   operatingVoltage:{value:guide.voltage.join('–')+' V',source,ratingType:'recommended-operating',normalized:{minimum:guide.voltage[0],typical:null,maximum:guide.voltage[1],unit:'V'}},
+   ...(guide.voltage?{operatingVoltage:{value:guide.voltage.join('–')+' V',source,ratingType:'recommended-operating',normalized:{minimum:guide.voltage[0],typical:null,maximum:guide.voltage[1],unit:'V'}}}:{}),
+   ...(guide.rails?{supplyRails:{value:guide.rails.map(r=>r.pin+': '+r.minimum+'–'+r.maximum+' V'),source}}:{}),
    interfaces:{value:guide.interfaces,source},
    pinFunctions:{value:Object.fromEntries(pads.map(p=>[p.id,guide.pins[String(p.label).toUpperCase()]])),source}
   }
-  return {identity:profile.name,variant:profile.variant,source,sources:[source],status:'partial',fields,
+  const supplyRails=(guide.rails||[]).map(r=>({pinIds:pads.filter(p=>String(p.label).toUpperCase()===r.pin).map(p=>p.id),
+   groundIds:pads.filter(p=>String(p.label).toUpperCase()===r.ground).map(p=>p.id),minimum:r.minimum,maximum:r.maximum,source}))
+  return {identity:profile.name,variant:profile.variant,source,sources:[source],status:'partial',fields,supplyRails,
    conditions:guide.notes,conflicts:[],evidence:[],unknownFields:['absoluteMaximum','current','thermal limits','physical revision'],
    document:{name:'Adafruit manufacturer pinout guide',variant:profile.variant},i2cDefaultAddress:guide.address??null}
  }

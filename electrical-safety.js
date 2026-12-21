@@ -186,6 +186,30 @@ function inspectElectricalSafety(circuit={}){
  }
  for(const n of nets){const terms=n.terminals||n.connections||[],types=terms.map(t=>t.role||t.kind||'unknown'),sources=terms.filter(t=>['power-source','supply','output'].includes(t.role||t.kind)),grounds=terms.filter(t=>['ground','gnd'].includes(String(t.role||t.kind).toLowerCase()));if(sources.length>1&&new Set(sources.map(t=>t.voltage)).size>1)add('CM-POWER-001','Critical','Conflicting voltage sources share one electrical net.',{affected:terms.map(t=>t.component||t.id),terminals:terms});if(sources.length&&grounds.length)add('CM-POWER-002','Critical','Supply-to-ground short detected on one net.',{affected:terms.map(t=>t.component||t.id),terminals:terms});if(types.filter(x=>['output','power-source'].includes(x)).length>1&&!n.openDrain)add('CM-SIGNAL-001','Critical','Multiple driven outputs are connected together.',{affected:terms.map(t=>t.component||t.id),terminals:terms})}
  for(const l of loads){const name=l.name||l.id||'component',terms=Array.isArray(l.terminals)?l.terminals:[];const power=terms.filter(t=>['power','supply','vcc','vin'].includes(String(t.role||t.kind).toLowerCase())),ground=terms.filter(t=>['ground','gnd'].includes(String(t.role||t.kind).toLowerCase()));if(power.some(t=>t.required!==false&&!t.connected))add('CM-POWER-003','Critical',name+' has an unconnected mandatory power terminal.',{affected:[name],terminals:power,correction:'Connect to a documented compatible supply.'});if(power.length&&!ground.some(t=>t.connected))add('CM-POWER-004','Critical',name+' has no verified ground reference.',{affected:[name],terminals:ground,correction:'Connect the documented return/reference net.'});for(const t of terms){if(t.direction==='input'&&t.floating&&!t.pull) add('CM-SIGNAL-002','Review',name+' has a floating input without a documented bias.',{affected:[name],terminals:[t],correction:'Add the documented pull-up, pull-down or driven source.'});if(t.reserved&&t.connected)add('CM-GPIO-001','Critical',name+' connects to a reserved or unavailable terminal.',{affected:[name],terminals:[t]})}if(Number.isFinite(l.actualVoltage)&&Number.isFinite(l.minimumVoltage)&&l.actualVoltage<l.minimumVoltage)add('CM-VOLT-001','Critical',name+' is below its documented minimum operating voltage.',{affected:[name],terminals:power});if(Number.isFinite(l.actualVoltage)&&Number.isFinite(l.absoluteMaximum)&&l.actualVoltage>l.absoluteMaximum)add('CM-VOLT-002','Critical',name+' exceeds its documented absolute maximum voltage.',{affected:[name],terminals:power});if(Number.isFinite(l.actualCurrent)&&Number.isFinite(l.maxCurrent)&&l.actualCurrent>l.maxCurrent)add('CM-CURRENT-001','Critical',name+' exceeds its documented current capacity.',{affected:[name]});if(l.unknownElectrical)add('CM-COVERAGE-001','Unknown',name+' has unknown electrical ratings; compatibility is not established.',{affected:[name],verification:'unknown'})}
+ // Compare each documented supply to its own return. A motor supply and a
+ // logic supply may have different limits even on the same module.
+ for(const l of loads){
+  const evidence=l.electricalEvidence
+  if(evidence?.conflicts?.length)continue
+  const findNet=pin=>nets.find(n=>(n.terminals||[]).some(t=>t.component===l.id&&t.pin===pin))
+  for(const rail of evidence?.supplyRails||[]){
+   if(!rail.source||!Number.isFinite(rail.minimum)||!Number.isFinite(rail.maximum)||rail.minimum>rail.maximum)continue
+   const supply=(rail.pinIds||[]).map(findNet).find(Boolean)
+   if(!supply)continue
+   const returns=(rail.groundIds||[]).map(findNet).filter(Boolean)
+   const ground=returns.find(n=>n.reference&&n.reference===supply.reference&&Number.isFinite(n.actualVoltage))
+   const extra={affected:[l.name||l.id],source:rail.source,terminals:supply.terminals}
+   if(!ground||!Number.isFinite(supply.actualVoltage)){
+    add('CM-RAIL-001','Unknown','Supply voltage requires a documented operating value and a common return reference.',
+     {...extra,verification:'unknown'})
+   }else{
+    const volts=supply.actualVoltage-ground.actualVoltage
+    if(volts<rail.minimum||volts>rail.maximum)
+     add('CM-RAIL-001','Review','Supply is outside the documented operating range of '+rail.minimum+'–'+rail.maximum+' V.',
+      {...extra,correction:'Check the supply and its return against the manufacturer guide.'})
+   }
+  }
+ }
  // A documented operating ceiling is distinct from an absolute maximum.
  for(const l of loads){
   const rating=l.electricalEvidence?.fields?.operatingVoltage,maximum=rating?.normalized?.maximum

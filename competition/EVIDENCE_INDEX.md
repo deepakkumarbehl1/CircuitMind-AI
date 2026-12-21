@@ -89,3 +89,5 @@ The previous assistant response and the current thread’s prior prompts are par
 [Board simulation expansion](sessions/board-simulation-expansion.md) documents four source-backed partial board models and browser measurements.
 
 [Production verification follow-up](verification/visual-usability/goal-verification/README.md) records fresh Studio and release journeys, registry-wide geometry checks, real passive wiring, label fixes and supported ideal simulation tests.
+
+[Supply-rail follow-up](verification/visual-usability/rail-evidence/README.md) records the additional A4988 and 24LC32 profiles, actual Studio wiring, CircuitGuard findings and verification limits.

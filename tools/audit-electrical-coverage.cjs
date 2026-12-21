@@ -9,11 +9,12 @@ for(let offset=0;;offset+=500){
  for(const p of page.items)if(p.libraryElectricalEvidence){
   const e=p.libraryElectricalEvidence
   profiles.push({id:p.id,variant:p.variant,name:p.name,status:e.status,source:e.source,
-   voltage:e.fields.operatingVoltage.normalized,interfaces:e.fields.interfaces.value,pinCount:p.pads.length})
+   voltage:e.fields.operatingVoltage?.normalized??null,supplyRails:e.supplyRails||[],interfaces:e.fields.interfaces.value,pinCount:p.pads.length})
  }
  if(offset+500>=total)break
 }
-const out=path.join(root,'competition/verification/visual-usability/production-followup/electrical-expansion')
+const out=process.env.CIRCUITMIND_EVIDENCE_DIR?path.resolve(process.env.CIRCUITMIND_EVIDENCE_DIR):
+ path.join(root,'competition/verification/visual-usability/production-followup/electrical-expansion')
 fs.mkdirSync(out,{recursive:true})
 const report={searchableRecords:total,sourceBackedPartialProfiles:profiles.length,distinctVariants:new Set(profiles.map(p=>p.variant)).size,
  fullyVerifiedProfiles:0,scope:'Manufacturer guide evidence for supply ranges, interfaces and mapped pin functions. Full electrical safety, revision, current and thermal verification remain incomplete.',profiles}

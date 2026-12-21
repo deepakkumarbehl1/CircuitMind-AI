@@ -496,3 +496,7 @@ Three whitespace-only source pin reviews were recovered after replaying pinned a
 ## Production verification follow-up
 
 The [current production verification](../competition/verification/visual-usability/goal-verification/README.md) records the reconciled registry audit, source agreement, real-pointer journeys and simulation limits. The broader manufacturer-verified module and full simulation objective remains open.
+
+## Supply-rail follow-up
+
+The live Studio and CircuitGuard now support source-bound A4988 logic and motor rail checks, with 32 partial electrical profiles across the registry. [Evidence](../competition/verification/visual-usability/rail-evidence/README.md) records the browser and regression results. Full hardware verification remains open.
