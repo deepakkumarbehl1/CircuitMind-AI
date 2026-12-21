@@ -5,8 +5,25 @@
  function layout(part){
   const pins=part.pads||[],scale=Math.min(440/Math.max(part.w,1),300/Math.max(part.h,1))
   const sides=[[],[],[],[]],label=p=>globalThis.CircuitMindPinLabel?.format(p.label).text||String(p.label||'Name unknown')
+  // Interior rows on display modules and connectors often run across the
+  // artwork. Route their labels vertically instead of across neighboring pins.
+  const interiorRows=[]
+  for(const pin of [...pins].sort((a,b)=>a.y-b.y)){
+   let row=interiorRows.find(r=>Math.abs(r[0].y-pin.y)<=part.h*.015)
+   if(!row){row=[];interiorRows.push(row)}
+   row.push(pin)
+  }
+  const rowSides=new Map()
+  for(const row of interiorRows){
+   const ordered=[...row].sort((a,b)=>a.x-b.x)
+   if(row.length<4||ordered.at(-1).x-ordered[0].x<part.w*.55)continue
+   ordered.forEach((pin,i)=>{
+    const ratio=pin.y/Math.max(part.h,1)
+    if(ratio>.18&&ratio<.82)rowSides.set(pin,ratio<.35?2:ratio>.65?3:i%2?3:2)
+   })
+  }
   for(const pin of pins){
-   const edge=pin.y<=part.h*.18?2:pin.y>=part.h*.82?3:pin.x<part.w/2?0:1
+   const edge=rowSides.get(pin)??(pin.y<=part.h*.18?2:pin.y>=part.h*.82?3:pin.x<part.w/2?0:1)
    sides[edge].push(pin)
   }
   for(let i=0;i<4;i++)sides[i].sort((a,b)=>i<2?a.y-b.y||a.x-b.x:a.x-b.x||a.y-b.y)

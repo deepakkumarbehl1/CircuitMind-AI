@@ -30,9 +30,15 @@ Fritzing part definitions may reference artwork in another source folder. The re
 
 These categories describe artwork status, not verified hardware. Inspectors retain explicit uncertainty. Source agreement does not certify electrical ratings, actual assembled hardware or full simulation.
 
+## Dense pin-map readability
+
+Interior rows on display modules now route labels toward the top and bottom of the map. The terminal coordinates remain unchanged. The [updated browser capture](../verification/visual-usability/production-followup/active-low-pin-map.png) shows the result for OLED_0.66in. This is a KiCad package projection, not a photograph of an assembled module.
+
 ## Verification
 
-- Full `node --test`: 414 passed, 0 failed.
+- Full `node --test`: 415 passed, 0 failed.
 - `node tools/browser-pin-agreement.cjs`: production browser journey over loopback HTTP passed with no errors; it audits the full default searchable registry and samples six categories for inspector interaction.
 - [Browser results](../verification/visual-usability/production-followup/source-pin-browser.json) and [per-record results](../verification/visual-usability/production-followup/source-pin-records.jsonl).
 - The source replay uses pinned local archives. Hardware-level verification remains limited to the separately documented manufacturer evidence.
+
+The acceptance validator passed 40 gates and 41 focused checks. The pin-map regression covers dense interior rows and unchanged terminal coordinates.

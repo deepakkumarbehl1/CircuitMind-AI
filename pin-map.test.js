@@ -17,3 +17,16 @@ test('expanded pin maps retain every physical coordinate and separate labels',()
  }
  assert.match(plan.entries.find(e=>e.pin.id==='4').label,/Name unknown/)
 })
+
+test('dense interior display rows route labels vertically without moving terminals',()=>{
+ const part={w:100,h:80,pads:Array.from({length:30},(_,i)=>({id:String(i),label:'D'+i,x:4+i*3.1,y:44}))}
+ const plan=layout(part)
+ assert.equal(plan.entries.length,30)
+ assert.ok(plan.entries.every(e=>e.side===2||e.side===3))
+ assert.ok(plan.entries.some(e=>e.side===2)&&plan.entries.some(e=>e.side===3))
+ for(const e of plan.entries){
+  assert.equal(e.x,plan.left+e.pin.x*plan.scale)
+  assert.equal(e.y,plan.top+e.pin.y*plan.scale)
+  assert.equal(e.labelX,e.x)
+ }
+})
