@@ -5,7 +5,7 @@ On codex/visual-usability, the production topology now incorporates source-decla
 Verification
 
 - `node --test internal-topology.test.js` passed three tests for transitive connections, independent nets, invalid references, persistence and an analytical 5 mA resistor circuit.
-- `node tools/browser-internal-topology.cjs` passed actual mouse connections on the Arduino Nano Rev3 shared source board view and a resistor. The two source-declared terminals share a net; the canvas retains two drawn wires. [Screenshot and result](../verification/visual-usability/internal-topology/).
+- `node tools/browser-internal-topology.cjs` passed actual mouse connections on the Arduino Nano Rev3 shared source board view and a resistor. The two source-declared terminals share a net; the canvas retains two drawn wires. The browser also rotates the board and verifies displayed pin labels remain upright. [Screenshot and result](../verification/visual-usability/internal-topology/).
 - `node --test` passed 373 tests.
 - `node tools/verify-acceptance-gates.cjs` passed 38 gates and 41 focused tests.
 

@@ -8,5 +8,9 @@
   "drawn": 2,
   "joined": true,
   "busJoined": true,
+  "rotated": {
+    "count": 13,
+    "upright": true
+  },
   "errors": []
 }

@@ -292,7 +292,13 @@ function canvasLabelPlans(all,scale,showLegacy){
    const label=labels.get(pin.id),text=String(label.text||(o.p.type==='board'&&pin.kind==='gpio'?'IO'+pin.label:pin.label||pin.id))
    if(!detail){label.visible=false;continue}
    const width=text.length*label.fontSize*.68
+   label.angle=o.angle||0
    const boxAt=y=>{
+    if(label.angle){
+     const centerX=label.anchor==='end'?label.x-width/2:label.anchor==='middle'?label.x:label.x+width/2
+     const center=world(o,o.p,{x:centerX,y:y-label.fontSize*.3},o.angle)
+     return {left:center.x-width/2-2,right:center.x+width/2+2,top:center.y-label.fontSize*.65-2,bottom:center.y+label.fontSize*.65+2}
+    }
     const x=label.anchor==='end'?label.x-width:label.anchor==='middle'?label.x-width/2:label.x
     const corners=[]
     for(const u of [x,x+width])for(const v of [y-label.fontSize,y+label.fontSize*.25])corners.push(world(o,o.p,{x:u,y:v},o.angle))

@@ -85,7 +85,11 @@ const HardwareArt=(()=>{
   const icon=p.assetStatus==='source-package-adapter'?'<circle cx="'+x+'" cy="'+y+'" r="'+(radius*.62)+'" fill="none" stroke="'+(connected?color:'#e5b774')+'" stroke-width="'+Math.max(.35,radius*.15)+'"/>':top?circle(x,y,radius,metal)+box(x-radius*.8,y-radius*.16,radius*1.6,radius*.32,'#383940'):circle(x,y,radius,'#e5b774')+circle(x,y,radius*.62,connected?color:'#121723')
   const lx=labelInfo.x??(p.art==='p4'?(x===15?-13:67):rtc||top?x:x+(x<p.w/2?1:-1)*(p.art==='symbol'?54:24)),ly=labelInfo.y??(y+(rtc?-15:top?24:4)),anchor=labelInfo.anchor||'middle'
   const leader=labelInfo.leader?'<path class="terminal-leader" d="M'+x+' '+y+' L'+lx+' '+(ly-(labelInfo.fontSize||10)*.3)+'" fill="none" stroke="#879cad" stroke-width="0.8" opacity=".7"/>':''
-  const labelMarkup=labelInfo.visible===false?'':leader+'<text class="terminal-label" x="'+lx+'" y="'+ly+'" font-size="'+(labelInfo.fontSize||10)+'" text-anchor="'+anchor+'" fill="'+(a.locked?'#bd9e9f':'#fff')+'">'+esc(p.art==='symbol'?(a.number+' '+label):label)+'</text>'
+  const font=labelInfo.fontSize||10,angle=labelInfo.angle||0
+  const width=String(p.art==='symbol'?(a.number+' '+label):label).length*font*.68
+  const cx=anchor==='end'?lx-width/2:anchor==='middle'?lx:lx+width/2,cy=ly-font*.3
+  const textTransform=angle?' transform="rotate('+(-angle)+' '+cx+' '+cy+')"':''
+  const labelMarkup=labelInfo.visible===false?'':leader+'<text class="terminal-label" x="'+(angle?cx:lx)+'" y="'+ly+'"'+textTransform+' font-size="'+font+'" text-anchor="'+(angle?'middle':anchor)+'" fill="'+(a.locked?'#bd9e9f':'#fff')+'">'+esc(p.art==='symbol'?(a.number+' '+label):label)+'</text>'
   return '<g class="terminal-indicator" pointer-events="none">'+icon+labelMarkup+'</g>'+
   '<circle class="contact-hit" tabindex="0" role="button" aria-label="'+desc+'" cx="'+x+'" cy="'+y+'" r="'+hitRadius+'" '+attr+'><title>'+desc+'</title></circle>'
  }

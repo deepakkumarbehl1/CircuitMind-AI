@@ -29,6 +29,15 @@ async function main(){
    return id
   }
   const board=await place('Arduino Nano Rev3','bus')
+  const boardIndex=await page.evaluate(id=>window.CircuitMindStudio.getCircuit().loads.findIndex(l=>l.profile===id),board)
+  await page.getByText('Edit tools',{exact:true}).click()
+  await page.locator('#rotatePart').click()
+  await page.waitForFunction(i=>window.CircuitMindStudio.getCircuit().loads[i].angle===90,boardIndex,{timeout:5000})
+  const rotated=await page.evaluate(i=>{
+   const labels=[...document.querySelectorAll('#map [data-terminal-group="'+i+'"] .terminal-label')]
+   return {count:labels.length,upright:labels.every(el=>{const m=el.getScreenCTM();return m.a>0&&Math.abs(m.b)<.001})}
+  },boardIndex)
+  assert.ok(rotated.count>0);assert.equal(rotated.upright,true)
   const resistor=await place('Resistor','resistor')
   await page.locator('#fit').click()
   const info=await page.evaluate(({board,resistor})=>{
@@ -54,7 +63,7 @@ async function main(){
   assert.equal(result.drawn,2);assert.equal(result.joined,true);assert.equal(result.busJoined,true);assert.deepEqual(errors,[])
   const out=path.resolve('.review/internal-topology-browser');fs.mkdirSync(out,{recursive:true})
   await page.screenshot({path:path.join(out,'canvas.png')})
-  fs.writeFileSync(path.join(out,'report.json'),JSON.stringify({board,resistor,group:info.group,...result,errors},null,2))
+  fs.writeFileSync(path.join(out,'report.json'),JSON.stringify({board,resistor,group:info.group,...result,rotated,errors},null,2))
  }finally{if(browser)await browser.close();await new Promise(ok=>server.close(ok))}
 }
 main().catch(e=>{console.error(e);process.exitCode=1})
