@@ -51,3 +51,35 @@ test('conflicting functions are locked and a different variant is not certified'
  const other={...board,name:'Different revision'}
  assert.equal(docs.apply(other),other)
 })
+test('documented controller module rails drive physical CircuitGuard checks without certifying USB or other variants',()=>{
+ const {studioSafetyTopology,inspectElectricalSafety}=require('./electrical-safety')
+ for(const id of ['c3@1','c6@1','s3-N8@1','s3-N8R2@1','s3-N16R8@1']){
+  const part=parts.get(id),load=parts.peripheral(part),e=load.electricalEvidence
+  assert.equal(e.status,'partial');assert.equal(e.supplyRails.length,1)
+  const rail=e.supplyRails[0],pin=rail.pinIds[0],ground=rail.groundIds[0]
+  assert.ok(rail.source.startsWith('https://documentation.espressif.com/'))
+  assert.ok(rail.pinIds.every(p=>part.pads.find(x=>x.id===p).label==='3V3'))
+  load.stressOperating={terminalVoltages:{[pin]:{volts:3.7,reference:'bench'},[ground]:{volts:0,reference:'bench'}}}
+  const other={definition:{pads:[{id:'p',label:'P'},{id:'n',label:'N'}]}}
+  const wires=[[{i:0,pad:pin},{i:1,pad:'p'}],[{i:0,pad:ground},{i:1,pad:'n'}]]
+  const resolve=n=>[load,other][n.i].definition.pads.find(p=>p.id===n.pad)
+  const findings=()=>inspectElectricalSafety(studioSafetyTopology({loads:[load,other]},wires,resolve)).findings.filter(f=>f.rule==='CM-RAIL-001')
+  assert.equal(findings()[0].severity,'Review',id)
+  load.stressOperating.terminalVoltages[pin].volts=3.3
+  assert.equal(findings().length,0,id)
+  delete load.stressOperating.terminalVoltages[ground]
+  assert.equal(findings()[0].severity,'Unknown',id)
+ }
+ assert.equal(parts.get('s3-N8R8@1').libraryElectricalEvidence,undefined)
+ assert.equal(parts.get('p4@1').libraryElectricalEvidence,undefined)
+})
+test('older exact controller snapshots gain rail guidance without replacing custom evidence',()=>{
+ const part=parts.get('s3-N8@1'),snapshot=()=>JSON.parse(JSON.stringify(part))
+ const old={profile:part.id,definition:snapshot()},changed={profile:part.id,definition:snapshot()}
+ changed.definition.pads[0].x+=1
+ const custom={profile:part.id,definition:snapshot(),electricalEvidence:{source:'user evidence'}}
+ parts.migrateCircuit({loads:[old,changed,custom]})
+ assert.equal(old.electricalEvidence.status,'partial')
+ assert.equal(changed.electricalEvidence,undefined)
+ assert.deepEqual(custom.electricalEvidence,{source:'user evidence'})
+})

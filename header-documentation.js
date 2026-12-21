@@ -42,6 +42,14 @@
      'J3.11':'Reserved for octal memory','J3.12':'Reserved for octal memory','J3.13':'Reserved for octal memory'}:{})}
   }
  }
+ // The board guides identify the 3V3 header as a supply option. The range
+ // below belongs to the fitted radio module, not the 5V/USB input or regulator.
+ const moduleSupplies={
+  'c3@1':'https://documentation.espressif.com/esp32-c3-mini-1_datasheet_en.pdf#page=21',
+  'c6@1':'https://documentation.espressif.com/esp32-c6-wroom-1_datasheet_en.pdf#page=3',
+  ...Object.fromEntries(['N8','N8R2','N16R8'].map(sku=>['s3-'+sku+'@1',
+   'https://documentation.espressif.com/esp32-s3-wroom-1_wroom-1u_datasheet_en.pdf#page=2']))
+ }
  function apply(part){
   const record=records[part?.id]
   if(!record||record.name!==part.name)return part
@@ -63,7 +71,18 @@
     pin:pin.id,documentedName:typeof name==='number'?'GPIO'+name:label,note:record.notes?.[pin.id]||record.notes?.[number]||null
    }}
   })
-  return {...part,pads,...(record.geometryStatus?{geometryStatus:record.geometryStatus}:{}),headerDocumentation:{
+  const moduleSource=moduleSupplies[part.id]
+  const powerPins=pads.filter(p=>p.label==='3V3'&&p.headerDocumentation.status==='function-matched').map(p=>p.id)
+  const groundPins=pads.filter(p=>p.label==='GND'&&p.headerDocumentation.status==='function-matched').map(p=>p.id)
+  const boardEvidence=moduleSource&&matches===count&&!expected.size&&powerPins.length&&groundPins.length?{
+   identity:part.name,variant:part.id,source:record.source,sources:[record.source,moduleSource],status:'partial',conflicts:[],
+   fields:{moduleSupply:{value:'3.0–3.6 V at the 3V3 header',source:moduleSource,ratingType:'recommended-operating',
+    condition:'Module supply range. Board regulator, current capacity and external loads require separate verification.'},
+    boardPowerOptions:{value:'USB, 5V/GND or 3V3/GND; use one supply option at a time',source:record.source,ratingType:'board-guidance'}},
+   supplyRails:[{pinIds:powerPins,groundIds:groundPins,minimum:3,maximum:3.6,source:moduleSource}],
+   unknownFields:['5V input tolerance','board current capacity','thermal limits','complete electrical pin limits']
+  }:null
+  return {...part,pads,...(boardEvidence?{libraryElectricalEvidence:boardEvidence}:{}),...(record.geometryStatus?{geometryStatus:record.geometryStatus}:{}),headerDocumentation:{
    source:record.source,revision:record.revision,matched:matches,expected:count,missing:[...expected.keys()]
   }}
  }

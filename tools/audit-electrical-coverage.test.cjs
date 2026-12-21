@@ -1,5 +1,5 @@
 const test=require('node:test'),assert=require('node:assert/strict')
-const {summarize,requiredChecks}=require('./audit-electrical-coverage.cjs')
+const {summarize,requiredChecks,verificationWorkItem}=require('./audit-electrical-coverage.cjs')
 test('coverage requires all reviewed checks and exact PCB terminal matches',()=>{
  const source='https://manufacturer.example/datasheet'
  const profile={id:'p',variant:'v',name:'board',pads:[{id:'a',label:'A'}],
@@ -16,4 +16,17 @@ test('coverage requires all reviewed checks and exact PCB terminal matches',()=>
  assert.equal(summarize(profile,[{...proof,pins:[{...proof.pins[0],label:'B'}]}]).status,'partial')
  profile.libraryElectricalEvidence.conflicts=['conflicting limits']
  assert.equal(summarize(profile,[proof]).status,'partial')
+})
+test('verification queue distinguishes missing evidence, incomplete reviews and conflicts',()=>{
+ const p={id:'physical:a',variant:'v',name:'module',pads:[{id:'p',label:'P'}],assetStatus:'ambiguous-source-artwork'}
+ const missing=verificationWorkItem(p)
+ assert.equal(missing.status,'unverified')
+ assert.deepEqual(missing.blockers,['no-source-backed-electrical-profile','no-exact-manufacturer-physical-proof','artwork-identity-review'])
+ assert.ok(verificationWorkItem({...p,profileKind:'bare-ic'}).blockers.includes('no-exact-manufacturer-package-proof'))
+ assert.ok(verificationWorkItem({...p,profileKind:'footprint-template'}).blockers.includes('no-component-identity'))
+ p.libraryElectricalEvidence={source:'https://example.org/board',status:'partial',conflicts:['different limits']}
+ const partial=verificationWorkItem(p)
+ assert.equal(partial.status,'partial');assert.ok(partial.blockers.includes('conflicting-evidence'))
+ assert.ok(partial.blockers.includes('electrical-review-incomplete'))
+ assert.equal(partial.source,'https://example.org/board')
 })

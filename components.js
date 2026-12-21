@@ -119,7 +119,20 @@ const Parts=(()=>{
  }
  function migrateCircuit(c){
   if(!c||!Array.isArray(c.loads))return c
-  c.loads.forEach((item,index)=>{if(!item.instanceId)item.instanceId=componentId(item,index)})
+  c.loads.forEach((item,index)=>{
+   if(!item.instanceId)item.instanceId=componentId(item,index)
+   // Add new reviewed guidance to older projects only when the saved board
+   // still matches the exact reference geometry. Preserve existing evidence.
+   const current=get(item.profile),saved=item.definition
+   if(item.electricalEvidence||!current?.libraryElectricalEvidence||!saved||
+      saved.id!==current.id||saved.name!==current.name||saved.asset!==current.asset||
+      saved.w!==current.w||saved.h!==current.h||saved.pads?.length!==current.pads.length)return
+   const pins=new Map(saved.pads.map(p=>[p.id,p]))
+   if(pins.size!==current.pads.length||!current.pads.every(p=>{
+    const q=pins.get(p.id);return q&&['label','gpio','kind','x','y','locked'].every(k=>q[k]===p[k])
+   }))return
+   item.electricalEvidence=JSON.parse(JSON.stringify(current.libraryElectricalEvidence))
+  })
   let controller=c.loads.find(isController)
   if(!controller&&c.board){
    const text=String(c.board).toLowerCase(),profile=definitions.find(p=>p.type==='board'&&(p.name?.toLowerCase()===text||p.name?.toLowerCase().includes(text)||p.target?.toLowerCase()===text))

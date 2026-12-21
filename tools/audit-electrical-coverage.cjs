@@ -33,6 +33,24 @@ function summarize(profile,proofs=boardProofs){
   pcbNetOnlyMatches:matching.filter(p=>p.status==='port-net-matched-location-unverified').length,
   pcbSource:proof?.source||null,unknownFields:e.unknownFields||[],conflicts:e.conflicts||[]}
 }
+// A source-backed field or a matching drawing alone cannot certify hardware.
+// Keep the missing evidence attached to each exact searchable record.
+function verificationWorkItem(profile,summary=summarize(profile)){
+ const e=profile.libraryElectricalEvidence,proof=boardProofs.find(p=>p.variant===profile.variant&&p.name===profile.name)
+ const blockers=[]
+ if(!e)blockers.push('no-source-backed-electrical-profile')
+ else if(summary?.status!=='verified')blockers.push('electrical-review-incomplete')
+ if(e?.conflicts?.length)blockers.push('conflicting-evidence')
+ if(!proof)blockers.push(profile.profileKind==='footprint-template'?'no-component-identity':
+  ['bare-ic','discrete-component'].includes(profile.profileKind)?'no-exact-manufacturer-package-proof':
+  ['complete-module','controller'].includes(profile.profileKind)?'no-exact-manufacturer-pcb-proof':'no-exact-manufacturer-physical-proof')
+ else if(!summary?.completePcbPositionCoverage)blockers.push('pcb-terminal-coverage-incomplete')
+ if(profile.sourceReview||profile.assetStatus==='ambiguous-source-artwork')blockers.push('artwork-identity-review')
+ return {id:profile.id,variant:profile.variant,name:profile.name,
+  status:summary?.status==='verified'?'verified':e?'partial':'unverified',
+  category:profile.category||profile.type||'unknown',kind:profile.profileKind||'unclassified',artwork:profile.assetStatus||'unknown',
+  source:e?.source||null,blockers}
+}
 function run(){
  const c={window:{addEventListener(){}},document:{getElementById(){return null}}}
  vm.createContext(c)
@@ -41,12 +59,18 @@ function run(){
   'source-pin-repairs.js','source-internal-buses.js','source-label-repairs.js','package-art-evidence.js',
   'package-art-manifest.js','shared-module-art-manifest.js','reference-modules.js','catalog.js'])
   vm.runInContext(fs.readFileSync(path.join(root,f),'utf8'),c,{filename:f})
- const lib=c.window.CircuitMindPhysicalLibrary,profiles=[];let total=0
+ const lib=c.window.CircuitMindPhysicalLibrary,profiles=[],verificationQueue=[];let total=0
  for(let offset=0;;offset+=500){
   const page=lib.page('',{offset,limit:500});total=page.total
-  for(const p of page.items){const result=summarize(p);if(result)profiles.push(result)}
+  for(const p of page.items){const result=summarize(p);if(result)profiles.push(result)
+   verificationQueue.push(verificationWorkItem(p,result))}
   if(offset+500>=total)break
  }
+ const referenceControllers=require('../components').definitions.filter(p=>p.type==='board'&&p.libraryElectricalEvidence).map(p=>({
+  id:p.id,name:p.name,status:p.libraryElectricalEvidence.status,source:p.libraryElectricalEvidence.source,
+  railSources:p.libraryElectricalEvidence.supplyRails.map(r=>r.source),
+  matchedHeaderFunctions:p.headerDocumentation?.matched||0,geometryStatus:p.geometryStatus||null
+ }))
  return {searchableRecords:total,sourceBackedProfiles:profiles.length,
   distinctVariants:new Set(profiles.map(p=>p.variant)).size,
   fullyVerifiedProfiles:profiles.filter(p=>p.status==='verified').length,
@@ -56,11 +80,16 @@ function run(){
   partialPcbLayoutViews:profiles.filter(p=>p.pcbLayoutView==='partial').length,
   profilesWithDocumentedOnboardPullups:profiles.filter(p=>p.documentedOnboardPullups>0).length,
   scope:'Runtime manufacturer-guide fields and separately matched PCB terminal evidence. Partial evidence does not certify complete electrical safety.',
-  profiles}
+  verificationQueueCounts:verificationQueue.reduce((a,r)=>(a[r.status]=(a[r.status]||0)+1,a),{}),
+  verificationQueueKinds:verificationQueue.reduce((a,r)=>(a[r.kind]=(a[r.kind]||0)+1,a),{}),
+  referenceControllerProfiles:referenceControllers.length,referenceControllers,profiles,verificationQueue}
 }
 if(require.main===module){
  const report=run(),out=process.env.CIRCUITMIND_EVIDENCE_DIR||path.join(root,'.review','electrical-coverage-current')
- fs.mkdirSync(out,{recursive:true});fs.writeFileSync(path.join(out,'coverage.json'),JSON.stringify(report,null,2)+'\n')
- console.log(JSON.stringify({...report,profiles:undefined}))
+ fs.mkdirSync(out,{recursive:true})
+ const {verificationQueue,...coverage}=report
+ fs.writeFileSync(path.join(out,'coverage.json'),JSON.stringify(coverage,null,2)+'\n')
+ fs.writeFileSync(path.join(out,'verification-queue.jsonl'),verificationQueue.map(r=>JSON.stringify(r)).join('\n')+'\n')
+ console.log(JSON.stringify({...coverage,profiles:undefined,referenceControllers:undefined}))
 }
-module.exports={summarize,run,requiredChecks}
+module.exports={summarize,run,requiredChecks,verificationWorkItem}
