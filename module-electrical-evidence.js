@@ -861,6 +861,23 @@
   ]
  ]
 })
+ // VCC powers logic and bus pull-ups. The servo rail is optional and its
+ // permissible operating voltage depends on the connected servos.
+ const pca=guides['adafruit_85cecdd9791ec52b2a29adf1da2a7753_1']
+ pca.voltageRole='Logic supply VCC, including I2C pull-ups'
+ pca.rails=[{pin:'VCC',ground:'GND',minimum:3,maximum:5}]
+ pca.separateRails=[{logic:'VCC',load:['PWRIN','5.0V']}]
+ pca.extraFields={
+  servoSupplyGuidance:{value:'5–6 V typical for servos; check the servo rating',
+   ratingType:'application-guidance',condition:'V+ is optional and separate from VCC. Higher board voltages require compatible loads.'},
+  pwmOutputLogic:{value:'Output logic follows VCC; 25 mA maximum per pin',
+   ratingType:'board-guidance',condition:'The guide notes 220 Ω series resistors on PWM outputs.'}
+ }
+ const tca=guides['adafruit_6220ddee62398d885fd79aedffc82196_1']
+ tca.i2cPins={sda:'INPUTSDA',scl:'INPUTSCL'}
+ tca.addressStraps={bits:['A0','A1','A2'],high:'VCC',low:'GND',base:0x70}
+ tca.extraFields={addressSelection:{value:'0x70–0x77 with A0, A1 and A2',
+  ratingType:'board-guidance',condition:'Address pins default low. Tie to VIN for high.'}}
  guides['adafruit_b21ee4c5056f980ff4c35523d2cbe416_1'].deviceLimits={
   source:'https://www.ti.com/lit/ds/symlink/ina219.pdf#page=4',
   supply:{pin:'VCC',ground:'GND',minimum:3,maximum:5.5},
@@ -879,11 +896,12 @@
   if(expected.some(label=>!labels.has(label))||[...labels].some(label=>!Object.hasOwn(guide.pins,label)&&!Object.hasOwn(aliases,label)))return null
   const source=guide.source
   const fields={
-   ...(guide.voltage?{operatingVoltage:{value:guide.voltage.join('–')+' V',source,ratingType:'recommended-operating',normalized:{minimum:guide.voltage[0],typical:null,maximum:guide.voltage[1],unit:'V'}}}:{}),
+   ...(guide.voltage?{operatingVoltage:{value:guide.voltage.join('–')+' V',source,ratingType:'recommended-operating',condition:guide.voltageRole,normalized:{minimum:guide.voltage[0],typical:null,maximum:guide.voltage[1],unit:'V'}}}:{}),
    ...(guide.rails?{supplyRails:{value:guide.rails.map(r=>r.pin+': '+r.minimum+'–'+r.maximum+' V'),source}}:{}),
    interfaces:{value:guide.interfaces,source},
    pinFunctions:{value:Object.fromEntries(pads.map(p=>[p.id,guide.pins[String(p.label).toUpperCase()]])),source}
   }
+  for(const [key,field] of Object.entries(guide.extraFields||{}))fields[key]={...field,source}
   if(guide.adcInputs){
    const a=guide.adcInputs
    fields.adcInputOperating={value:'GND to VDD',source:a.source,ratingType:'recommended-operating',condition:a.condition}
@@ -911,6 +929,8 @@
    groundIds:pads.filter(p=>String(p.label).toUpperCase()===r.ground).map(p=>p.id),minimum:r.minimum,maximum:r.maximum,source}))
   const d=guide.deviceLimits,pinIds=label=>pads.filter(p=>String(p.label).toUpperCase()===label).map(p=>p.id)
   const pinId=label=>pinIds(label)[0]
+  const separateRails=(guide.separateRails||[]).map(r=>({logicIds:pinIds(r.logic),
+   loadIds:r.load.flatMap(pinIds),source}))
   if(d){
    const r=d.supply
    supplyRails.push({pinIds:pinIds(r.pin),groundIds:pinIds(r.ground),minimum:r.minimum,maximum:r.maximum,source:d.source})
@@ -919,7 +939,8 @@
    negativeId:pinId(d.differential.negative),groundId:pinId(d.differential.ground),source:d.source,
    positiveIds:pinIds(d.differential.positive),negativeIds:pinIds(d.differential.negative),groundIds:pinIds(d.differential.ground),
    commonModeSource:'https://www.ti.com/product/INA219'}:null
-  return {identity:profile.name,variant:profile.variant,source,sources:[source,...(guide.adcInputs?[guide.adcInputs.source]:[]),...(d?[d.source,'https://www.ti.com/product/INA219']:[])],status:'partial',fields,supplyRails,adcInputs,differentialInputs,
+  return {identity:profile.name,variant:profile.variant,source,sources:[source,...(guide.adcInputs?[guide.adcInputs.source]:[]),...(d?[d.source,'https://www.ti.com/product/INA219']:[])],status:'partial',fields,supplyRails,separateRails,adcInputs,differentialInputs,
+   i2cPins:guide.i2cPins||null,addressStraps:guide.addressStraps||null,
    conditions:guide.notes,conflicts:[],evidence:[],unknownFields:['absoluteMaximum','current','thermal limits','physical revision'],
    document:{name:'Adafruit manufacturer pinout guide',variant:profile.variant},i2cDefaultAddress:guide.address??null}
  }

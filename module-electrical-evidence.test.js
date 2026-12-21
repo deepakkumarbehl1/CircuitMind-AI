@@ -3,6 +3,43 @@ const {evidenceFor}=require('./module-electrical-evidence')
 const {applyElectricalEvidence}=require('./electrical-bridge')
 const {inspectElectricalSafety,studioSafetyTopology}=require('./electrical-safety')
 
+test('PCA9685 separates optional servo power from logic and checks the wired logic rail',()=>{
+ const w=registry(),p=w.CircuitMindPhysicalLibrary.search('PCA9685').find(p=>p.libraryElectricalEvidence)
+ assert.ok(p)
+ const load=w.CircuitMindParts.peripheral(p),pin=label=>p.pads.find(p=>p.label===label).id
+ const [v,g,servo]=['VCC','GND','PWRIN'].map(pin)
+ assert.equal(load.electricalEvidence.supplyRails[0].minimum,3)
+ assert.match(load.electricalEvidence.fields.servoSupplyGuidance.source,/adafruit\.com/)
+ load.stressOperating={terminalVoltages:{[v]:{volts:3.3,reference:'bench'},[g]:{volts:0,reference:'bench'},
+  [servo]:{volts:3.3,reference:'bench'}}}
+ const resolve=e=>e.i===0?{pad:p.pads.find(p=>p.id===e.pad)}:{pad:{kind:'unknown'}}
+ const audit=wires=>inspectElectricalSafety(studioSafetyTopology({loads:[load,{},{},{}]},wires,resolve)).findings
+ const wires=[v,g,servo].map((pad,i)=>[{i:0,pad},{i:i+1,pad:'test'}])
+ assert.ok(!audit(wires).some(f=>f.rule==='CM-RAIL-002'))
+ assert.ok(audit([...wires,[{i:0,pad:v},{i:0,pad:servo}]]).some(f=>f.rule==='CM-RAIL-002'))
+ load.stressOperating.terminalVoltages[v].volts=5.5
+ assert.ok(audit(wires).some(f=>f.rule==='CM-RAIL-001'))
+})
+
+test('TCA9548A upstream bus and documented address straps reach Studio and the I2C probe',()=>{
+ const w=registry(),p=w.CircuitMindPhysicalLibrary.search('TCA9548A').find(p=>p.libraryElectricalEvidence)
+ assert.ok(p)
+ const loads=[0,1].map(()=>w.CircuitMindParts.peripheral(p))
+ const pin=label=>p.pads.filter(p=>p.label===label).at(-1).id
+ const wire=(a,pa,b,pb)=>[{i:a,pad:pin(pa)},{i:b,pad:pin(pb)}]
+ const wires=[wire(0,'INPUTSDA',1,'INPUTSDA'),wire(0,'INPUTSCL',1,'INPUTSCL')]
+ const Parts=require('./components'),probe=require('./i2c-probe')
+ const resolve=e=>({pad:p.pads.find(p=>p.id===e.pad)})
+ const audit=()=>inspectElectricalSafety(studioSafetyTopology({loads},wires,resolve)).findings
+ assert.ok(audit().some(f=>f.rule==='CM-I2C-002'))
+ assert.equal(probe.scan({loads,wires},Parts,0,{assumeDefaults:true}).conflicts[0].address,0x70)
+ wires.push(wire(1,'A0',1,'VCC'),wire(1,'A2',1,'VCC'))
+ assert.ok(!audit().some(f=>f.rule==='CM-I2C-002'))
+ assert.equal(probe.scan({loads,wires},Parts,0,{assumeDefaults:true}).devices[1].address,0x75)
+ wires.push(wire(1,'A0',1,'GND'))
+ assert.equal(probe.scan({loads,wires},Parts,0,{assumeDefaults:true}).devices[1].address,null)
+})
+
 test('INA219 separates supply and sense limits using actual wired potentials',()=>{
  const w=registry(),p=w.CircuitMindPhysicalLibrary.search('Adafruit INA219').find(p=>p.libraryElectricalEvidence)
  assert.ok(p)

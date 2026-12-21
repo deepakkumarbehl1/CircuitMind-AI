@@ -77,14 +77,15 @@ function studioSafetyTopology(circuit, edges, resolvePad) {
   const pads=load.definition?.pads||[]
   // A wired chip-select on a dual-interface device may select SPI.
   if(interfaces.includes('SPI')&&pads.some(p=>p.label==='CS'&&endpoints.has(key({i,pad:p.id}))))continue
-  const sda=pads.find(p=>['SDA','SDI/SDA'].includes(p.label)),scl=pads.find(p=>['SCL','SCK/SCL'].includes(p.label))
+  const sda=pads.find(p=>(evidence.i2cPins?[evidence.i2cPins.sda]:['SDA','SDI/SDA']).includes(p.label)&&endpoints.has(key({i,pad:p.id})))
+  const scl=pads.find(p=>(evidence.i2cPins?[evidence.i2cPins.scl]:['SCL','SCK/SCL']).includes(p.label)&&endpoints.has(key({i,pad:p.id})))
   if(!sda||!scl)continue
   const pinFunctions=evidence.fields?.pinFunctions?.value||{}
-  const pin=label=>pads.find(p=>String(p.label).toUpperCase()===label)
-  const connected=label=>!!pin(label)&&endpoints.has(key({i,pad:pin(label).id}))
-  const same=(a,b)=>connected(a)&&connected(b)&&root(key({i,pad:pin(a).id}))===root(key({i,pad:pin(b).id}))
+  const pins=label=>pads.filter(p=>String(p.label).toUpperCase()===label&&endpoints.has(key({i,pad:p.id})))
+  const connected=label=>pins(label).length>0
+  const same=(a,b)=>pins(a).some(x=>pins(b).some(y=>root(key({i,pad:x.id}))===root(key({i,pad:y.id}))))
   const strapped=pads.some(p=>/address selection/i.test(pinFunctions[p.id]||'')&&endpoints.has(key({i,pad:p.id})))
-  const address=addressResolver?addressResolver(load.definition?.variant,evidence.i2cDefaultAddress,connected,same):
+  const address=addressResolver?addressResolver(load.definition?.variant,evidence.i2cDefaultAddress,connected,same,evidence.addressStraps):
    (strapped?null:evidence.i2cDefaultAddress)
   if(address===null)continue
   const a=key({i,pad:sda.id}),b=key({i,pad:scl.id})
@@ -192,6 +193,15 @@ function inspectElectricalSafety(circuit={}){
   const evidence=l.electricalEvidence
   if(evidence?.conflicts?.length)continue
   const findNet=pin=>nets.find(n=>(n.terminals||[]).some(t=>t.component===l.id&&t.pin===pin))
+  for(const pair of evidence?.separateRails||[]){
+   if(!pair.source)continue
+   const logic=(pair.logicIds||[]).map(findNet).filter(Boolean)
+   const load=(pair.loadIds||[]).map(findNet).filter(Boolean)
+   const shared=logic.find(net=>load.includes(net))
+   if(shared)add('CM-RAIL-002','Review','Logic and load supply rails are joined. Verify that the shared supply is compatible with both.',
+    {affected:[l.name||l.id],source:pair.source,terminals:shared.terminals,
+     correction:'Keep the load supply separate when its voltage or current requirements differ from the logic supply.'})
+  }
   for(const rail of evidence?.supplyRails||[]){
    if(!rail.source||!Number.isFinite(rail.minimum)||!Number.isFinite(rail.maximum)||rail.minimum>rail.maximum)continue
    const supplies=[...new Set((rail.pinIds||[]).map(findNet).filter(Boolean))]
