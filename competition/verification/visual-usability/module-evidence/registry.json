@@ -1,0 +1,107 @@
+{
+  "scope": "Production registry and search API; geometry and file checks do not verify manufacturer pinouts.",
+  "stats": {
+    "sourceDefinitions": 13036,
+    "importedDefinitions": 13037,
+    "rejectedDefinitions": 0,
+    "searchIndexedDefinitions": 6092,
+    "allIndexedDefinitions": 11644,
+    "footprintTemplateDefinitions": 5552,
+    "searchablePhysicalDefinitions": 6092,
+    "validPhysicalGraphics": 5606,
+    "allValidPhysicalGraphics": 11158,
+    "validTerminalMappings": 6092,
+    "allValidTerminalMappings": 11644,
+    "placementEligibleDefinitions": 6092,
+    "allPlacementEligibleDefinitions": 11644,
+    "electricallyDocumentedDefinitions": 6,
+    "distinctDocumentedElectricalProfiles": 6,
+    "sourceIllustrationDefinitions": 46,
+    "generatedPackageDefinitions": 2840,
+    "sourceArtworkDefinitions": 2719,
+    "uniqueComponentVariants": 6092,
+    "uniquePhysicalArtwork": 3516,
+    "allUniqueArtwork": 8749,
+    "ambiguousArtworkDefinitions": 416
+  },
+  "searchableItems": 11644,
+  "distinctIds": 11644,
+  "searchVerified": 11644,
+  "terminalMappings": 11644,
+  "localArtwork": 11158,
+  "uniqueArtworkPaths": 8749,
+  "hashVerified": 8746,
+  "legacySourceAddressed": 2,
+  "statuses": {
+    "ambiguous-source-artwork": 416,
+    "source-backed-physical-artwork": 2719,
+    "generated-package": 8392,
+    "source-review-required": 70,
+    "source-backed-illustration": 46,
+    "illustrated-provisional": 1
+  },
+  "kinds": {
+    "complete-module": 867,
+    "discrete-component": 2383,
+    "physical-component": 1179,
+    "bare-ic": 1448,
+    "module-package": 100,
+    "controller": 115,
+    "footprint-template": 5552
+  },
+  "pinEvidence": {
+    "named": 91212,
+    "numberOnly": 78815,
+    "unknownRole": 137307,
+    "componentNamed": 87137,
+    "componentNumberOnly": 10136,
+    "componentUnknownRole": 64553,
+    "coincidentPositionDefinitions": 549,
+    "componentCoincidentPositionDefinitions": 45
+  },
+  "reviewCounts": {
+    "unknownRoles": {
+      "all": 8792,
+      "components": 3240
+    },
+    "missingElectricalTypes": {
+      "all": 8804,
+      "components": 3252
+    },
+    "artworkNeedsReview": {
+      "all": 486,
+      "components": 486
+    },
+    "numberOnlyPins": {
+      "all": 7000,
+      "components": 1511
+    },
+    "generatedPackageView": {
+      "all": 8392,
+      "components": 2840
+    },
+    "sourceReview": {
+      "all": 70,
+      "components": 70
+    },
+    "coincidentPositions": {
+      "all": 549,
+      "components": 45
+    },
+    "footprintTemplate": {
+      "all": 5552,
+      "components": 0
+    },
+    "identityConflict": {
+      "all": 2,
+      "components": 2
+    }
+  },
+  "qualityLimits": {
+    "quarantinedArtworkDefinitions": 416,
+    "manufacturerPinoutVerification": "Not established by this structural audit",
+    "coincidentPositions": "Review required; repeated physical pads can be legitimate"
+  },
+  "elapsedMs": 54044,
+  "issues": []
+}

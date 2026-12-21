@@ -4,7 +4,7 @@ const {reviewDefinition}=require('./registry-quality-review.cjs')
 const root=path.resolve(__dirname,'..'),context={window:{addEventListener(){}},document:{getElementById(){return null}}}
 vm.createContext(context)
 for(const file of ['coreLibrary.js','adafruitLibrary.js','kicadPackageLibrary.js','imported-library.js',
- 'electrical-profiles.js','reference-modules.js','catalog.js'])vm.runInContext(fs.readFileSync(path.join(root,file),'utf8'),context,{filename:file})
+ 'electrical-profiles.js','module-electrical-evidence.js','reference-modules.js','catalog.js'])vm.runInContext(fs.readFileSync(path.join(root,file),'utf8'),context,{filename:file})
 const library=context.window.CircuitMindPhysicalLibrary,items=[]
 for(let offset=0;offset<library.stats.allIndexedDefinitions;offset+=500)items.push(...library.page('',{offset,limit:500,includeTemplates:true}).items)
 const issues=[],ids=new Set(),assets=new Set(),statuses={},kinds={},pinEvidence={named:0,numberOnly:0,unknownRole:0,componentNamed:0,componentNumberOnly:0,componentUnknownRole:0,coincidentPositionDefinitions:0,componentCoincidentPositionDefinitions:0},start=Date.now()

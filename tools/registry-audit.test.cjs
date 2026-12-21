@@ -12,4 +12,6 @@ test('registry audit covers every available source and reports user-facing integ
   assert.ok(report.sourceReport.some(item => item.label === 'Fritzing core' && item.available))
   assert.ok(report.sourceReport.some(item => item.label === 'Adafruit Fritzing' && item.available))
   assert.ok(report.sourceReport.some(item => item.label === 'Local imported archives' && item.available))
+  assert.equal(report.electricallyDocumentedDefinitions,report.runtimeElectricalCoverage.documentedDefinitions)
+  assert.ok(report.runtimeElectricalCoverage.distinctPartialProfiles>=6)
 })

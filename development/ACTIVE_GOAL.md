@@ -1,5 +1,10 @@
 # Active Goal
 
+## Module electrical evidence follow-up
+
+Three exact Adafruit Fritzing variants now have partial manufacturer-guide evidence connected to the Studio inspector and electrical bridge. Physical I2C wiring can trigger a default-address review. The full visual and manufacturer-verification goal remains active. See [the follow-up](../competition/sessions/module-electrical-evidence-followup.md) for actual results and limits.
+
+
 ## Current visual and library verification follow-up
 
 On `codex/visual-usability`, source replay repaired 652 legacy physical maps and withheld 70 unresolved records. The module filter and pin-location inspector are integrated. The latest local run passed 365 Node tests, 41 focused acceptance checks and six source-repair browser journeys. See [the verification report](../competition/VISUAL_USABILITY_VERIFICATION.md) and [session evidence](../competition/sessions/visual-source-repair-followup.md). The full goal remains open: the requested 10,000 verified full modules and manufacturer-level pin verification are not achieved. Registry geometry and sampled browser placement do not establish electrical correctness.

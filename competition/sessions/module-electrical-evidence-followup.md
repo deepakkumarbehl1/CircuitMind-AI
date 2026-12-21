@@ -1,0 +1,7 @@
+# Module electrical evidence follow-up
+
+Three exact imported Adafruit Fritzing variants now carry partial manufacturer-guide evidence for board supply ranges, interfaces and terminal functions. The [BME280 guide](https://learn.adafruit.com/adafruit-bme280-humidity-barometric-pressure-temperature-sensor-breakout/pinouts), [VL53L0X guide](https://learn.adafruit.com/adafruit-vl53l0x-micro-lidar-distance-sensor-breakout/pinouts) and [ADS1115 guide](https://learn.adafruit.com/adafruit-4-channel-adc-breakouts/pinouts) support the recorded fields. The source definition and its full pin-label set must match. Hardware revision and absolute limits remain unknown.
+
+The Studio inspector exposes the evidence and links to its source. The electrical bridge maps recommended supply bounds without inventing actual operating voltage. CircuitGuard reviews a possible default I2C address collision only when the physical SDA and SCL nets match and the address-select terminal is unconnected. Configured addresses and software changes still require review.
+
+Same-name variants are now independently selectable in search. The browser exercised all three placements, visible evidence and a mouse-wired shared bus. [Browser screenshots and registry audit](../verification/visual-usability/module-evidence/) are retained. The latest suite passed 368 tests and 41 focused checks. The runtime audit reports six distinct partial electrical profiles, including three earlier reference profiles. Full manufacturer pinout and hardware certification remain unverified.

@@ -64,9 +64,24 @@ function studioSafetyTopology(circuit, edges, resolvePad) {
     pinCapabilities:part.stressRatings?.pinCapabilities?.[pin]}]})
   }
  }
+ // Infer only a possible default-address collision on the actual shared
+ // SDA/SCL nets. Configurable address pins invalidate the default assumption.
+ const i2cDevices=[]
+ for(const [i,load] of circuit.loads.entries()){
+  const evidence=load.electricalEvidence,interfaces=evidence?.fields?.interfaces?.value
+  if(!Array.isArray(interfaces)||interfaces.length!==1||interfaces[0]!=='I2C'||
+     !Number.isInteger(evidence.i2cDefaultAddress)||evidence.conflicts?.length)continue
+  const pads=load.definition?.pads||[],sda=pads.find(p=>p.label==='SDA'),scl=pads.find(p=>p.label==='SCL')
+  if(!sda||!scl)continue
+  const pinFunctions=evidence.fields?.pinFunctions?.value||{}
+  if(pads.some(p=>/address selection/i.test(pinFunctions[p.id]||'')&&endpoints.has(key({i,pad:p.id}))))continue
+  const a=key({i,pad:sda.id}),b=key({i,pad:scl.id})
+  if(!endpoints.has(a)||!endpoints.has(b)||root(a)===root(b))continue
+  i2cDevices.push({name:load.name,address:evidence.i2cDefaultAddress,sda:root(a),scl:root(b),source:evidence.source})
+ }
  return {loads:circuit.loads.map((load,index) => ({
   ...load,id:'instance:' + index,stressRatings:componentStressBinding(load)
- })),nets,powerTree:circuit.powerTree,powerSources:circuit.powerSources,regulators:circuit.regulators}
+ })),nets,i2cDevices,powerTree:circuit.powerTree,powerSources:circuit.powerSources,regulators:circuit.regulators}
 }
 
 function inspectWiredInterfaces(nets,add){
@@ -151,8 +166,20 @@ function inspectSharedPwmTimers(nets,add){
 function inspectElectricalSafety(circuit={}){
  const findings=[],loads=Array.isArray(circuit.loads)?circuit.loads:[],nets=Array.isArray(circuit.nets)?circuit.nets:Array.isArray(circuit.wires)?circuit.wires:[]
  const add=(rule,severity,message,extra={})=>{const verification=extra.verification||'deterministic';const classification=extra.classification||(verification==='unknown'?'missing-specification':extra.calculation?.method==='bracketed-conservative'?'conservative-estimate':extra.calculation?'calculated-risk':'deterministic-incompatibility');const consequence=extra.consequence||(severity==='Critical'?'Continuing with this condition may damage hardware or create an unsafe operating state.':severity==='Unknown'?'Safety cannot be established until the missing specification or operating evidence is supplied.':'This condition may cause unreliable operation and requires engineering review.');findings.push({rule,severity,message,verification,classification,affected:extra.affected||[],terminals:extra.terminals||[],source:extra.source||null,correction:extra.correction||null,recommendation:extra.recommendation||null,calculation:extra.calculation||null,consequence,missingComponent:extra.missingComponent||null})}
+ const defaultBuses=new Map()
+ for(const device of circuit.i2cDevices||[]){
+  const key=JSON.stringify([device.sda,device.scl,device.address]),prior=defaultBuses.get(key)
+  if(prior)add('CM-I2C-002','Review',device.name+' shares a documented default I2C address with '+prior.name+'.',{affected:[prior.name,device.name],source:device.source,correction:'Confirm the configured addresses and change one or isolate the buses.'})
+  else defaultBuses.set(key,device)
+ }
  for(const n of nets){const terms=n.terminals||n.connections||[],types=terms.map(t=>t.role||t.kind||'unknown'),sources=terms.filter(t=>['power-source','supply','output'].includes(t.role||t.kind)),grounds=terms.filter(t=>['ground','gnd'].includes(String(t.role||t.kind).toLowerCase()));if(sources.length>1&&new Set(sources.map(t=>t.voltage)).size>1)add('CM-POWER-001','Critical','Conflicting voltage sources share one electrical net.',{affected:terms.map(t=>t.component||t.id),terminals:terms});if(sources.length&&grounds.length)add('CM-POWER-002','Critical','Supply-to-ground short detected on one net.',{affected:terms.map(t=>t.component||t.id),terminals:terms});if(types.filter(x=>['output','power-source'].includes(x)).length>1&&!n.openDrain)add('CM-SIGNAL-001','Critical','Multiple driven outputs are connected together.',{affected:terms.map(t=>t.component||t.id),terminals:terms})}
  for(const l of loads){const name=l.name||l.id||'component',terms=Array.isArray(l.terminals)?l.terminals:[];const power=terms.filter(t=>['power','supply','vcc','vin'].includes(String(t.role||t.kind).toLowerCase())),ground=terms.filter(t=>['ground','gnd'].includes(String(t.role||t.kind).toLowerCase()));if(power.some(t=>t.required!==false&&!t.connected))add('CM-POWER-003','Critical',name+' has an unconnected mandatory power terminal.',{affected:[name],terminals:power,correction:'Connect to a documented compatible supply.'});if(power.length&&!ground.some(t=>t.connected))add('CM-POWER-004','Critical',name+' has no verified ground reference.',{affected:[name],terminals:ground,correction:'Connect the documented return/reference net.'});for(const t of terms){if(t.direction==='input'&&t.floating&&!t.pull) add('CM-SIGNAL-002','Review',name+' has a floating input without a documented bias.',{affected:[name],terminals:[t],correction:'Add the documented pull-up, pull-down or driven source.'});if(t.reserved&&t.connected)add('CM-GPIO-001','Critical',name+' connects to a reserved or unavailable terminal.',{affected:[name],terminals:[t]})}if(Number.isFinite(l.actualVoltage)&&Number.isFinite(l.minimumVoltage)&&l.actualVoltage<l.minimumVoltage)add('CM-VOLT-001','Critical',name+' is below its documented minimum operating voltage.',{affected:[name],terminals:power});if(Number.isFinite(l.actualVoltage)&&Number.isFinite(l.absoluteMaximum)&&l.actualVoltage>l.absoluteMaximum)add('CM-VOLT-002','Critical',name+' exceeds its documented absolute maximum voltage.',{affected:[name],terminals:power});if(Number.isFinite(l.actualCurrent)&&Number.isFinite(l.maxCurrent)&&l.actualCurrent>l.maxCurrent)add('CM-CURRENT-001','Critical',name+' exceeds its documented current capacity.',{affected:[name]});if(l.unknownElectrical)add('CM-COVERAGE-001','Unknown',name+' has unknown electrical ratings; compatibility is not established.',{affected:[name],verification:'unknown'})}
+ // A documented operating ceiling is distinct from an absolute maximum.
+ for(const l of loads){
+  const rating=l.electricalEvidence?.fields?.operatingVoltage,maximum=rating?.normalized?.maximum
+  if(rating?.source&&!l.electricalEvidence.conflicts?.length&&!rating.conflict&&rating.status!=='conflicting'&&rating.confidence!=='conflicting'&&rating.normalized?.unit==='V'&&Number.isFinite(maximum)&&Number.isFinite(l.actualVoltage)&&l.actualVoltage>maximum&&!(Number.isFinite(l.absoluteMaximum)&&l.actualVoltage>l.absoluteMaximum))
+   add('CM-VOLT-003','Review',(l.name||l.id||'Component')+' is above its documented recommended operating voltage.',{affected:[l.name||l.id],source:rating.source,correction:'Use a supply within the documented operating range.'})
+ }
  for(const l of loads){const name=l.name||l.id||'component';if(l.polarity==='reversed')add('CM-POWER-005','Critical',name+' has reversed supply polarity.',{affected:[name],correction:'Correct positive and return terminals before energizing.'});if(l.requiresBatteryProtection&&!l.batteryProtection)add('CM-BATTERY-001','Critical',name+' lacks verified battery protection.',{affected:[name],correction:'Add documented over-charge, over-discharge and over-current protection.'})}
  const buses=new Map();for(const l of loads){if(l.bus&&l.address!=null){const key=String(l.sda)+'/'+String(l.scl),list=buses.get(key)||[];if(list.some(x=>x.address===l.address))add('CM-I2C-001','Critical',(l.name||l.id||'I2C device')+' conflicts at address '+l.address+' on bus '+key,{affected:[l.name||l.id],correction:'Change the documented address or isolate the device on another bus.'});list.push(l);buses.set(key,list)}if(l.adcInput&&Number.isFinite(l.actualVoltage)&&Number.isFinite(l.adcMaximum)&&l.actualVoltage>l.adcMaximum)add('CM-ADC-001','Critical',(l.name||l.id||'ADC input')+' exceeds the documented ADC input limit.',{affected:[l.name||l.id]});if(l.uart&&l.txConnectedTo&&l.txConnectedTo.direction==='tx')add('CM-UART-001','Critical',(l.name||l.id||'UART')+' TX is connected to another TX instead of RX.',{affected:[l.name||l.id]});if(l.spi&&l.requiresChipSelect&&!l.chipSelectConnected)add('CM-SPI-001','Critical',(l.name||l.id||'SPI device')+' has no connected chip-select.',{affected:[l.name||l.id]});if(l.pwmRequired&&l.pwmCapable===false)add('CM-GPIO-002','Critical',(l.name||l.id||'PWM device')+' is assigned to a pin without documented hardware PWM.',{affected:[l.name||l.id]})}
  for (const load of loads) componentStressCheck(load, nets, add, loads)

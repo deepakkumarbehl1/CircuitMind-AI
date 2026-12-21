@@ -33,8 +33,15 @@
   if(evidence){
    const identity=document.createElement('p');identity.textContent='Selected variant: '+selectedName(load)+(evidence.identityRecord?.componentKind&&evidence.identityRecord.componentKind!=='unknown'?' · '+evidence.identityRecord.componentKind:'');host.append(identity)
    if(evidence.document?.revision||evidence.documentRevision){const p=document.createElement('p');p.textContent='Document revision: '+(evidence.document?.revision||evidence.documentRevision);host.append(p)}
-   if(evidence.sourceUrl){const p=document.createElement('p'),a=document.createElement('a');a.href=evidence.sourceUrl;a.target='_blank';a.rel='noopener noreferrer';a.textContent='Source document ↗';p.append(a);host.append(p)}
-   for(const[k,v]of Object.entries(evidence.fields||{})){const p=document.createElement('p');p.textContent=k+': '+textValue(v?.value??v)+' · '+(v?.confidence||v?.status||'unknown')+(v?.source?' · '+v.source:'');host.append(p)}
+   if(/^https:\/\//i.test(evidence.sourceUrl||evidence.source||'')){const p=document.createElement('p'),a=document.createElement('a');a.href=evidence.sourceUrl||evidence.source;a.target='_blank';a.rel='noopener noreferrer';a.textContent='Source document ↗';p.append(a);host.append(p)}
+   for(const[k,v]of Object.entries(evidence.fields||{})){
+    if(k==='pinFunctions'&&v?.value&&typeof v.value==='object'){
+     const details=document.createElement('details'),summary=document.createElement('summary');summary.textContent='Documented terminal functions';details.append(summary)
+     for(const pad of (load.definition?.pads||[])){if(!v.value[pad.id])continue;const row=document.createElement('p');row.textContent=pad.label+' · '+v.value[pad.id];details.append(row)}host.append(details);continue
+    }
+    const p=document.createElement('p');p.textContent=k+': '+textValue(v?.value??v)+' · '+(v?.confidence||v?.status||(v?.source?'source-backed':'unknown'))+(v?.source?' · '+v.source:'');host.append(p)
+   }
+   if(evidence.conditions?.length){const p=document.createElement('p');p.textContent='Conditions: '+evidence.conditions.join(' · ');host.append(p)}
    if(evidence.conflicts?.length){const p=document.createElement('p');p.textContent='Conflicting evidence: '+evidence.conflicts.map(x=>x.field||'unknown field').join(', ');host.append(p)}
    if(evidence.validation?.findings?.length){const p=document.createElement('p');p.textContent='Validation requires review: '+evidence.validation.findings.map(x=>x.detail||x.kind).join(' · ');host.append(p)}
    if(evidence.unknownFields?.length){const p=document.createElement('p');p.textContent='Unknown fields: '+evidence.unknownFields.join(', ');host.append(p)}

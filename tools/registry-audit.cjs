@@ -1,6 +1,6 @@
 #!/usr/bin/env node
-// Offline registry-wide integrity audit. It reads the exact legacy tuples that
-// feed catalog.js, so reported counts describe the same records offered to UI.
+// Legacy source-tuple audit. Runtime search and placement counts are reported
+// separately because the production catalog quarantines and deduplicates rows.
 const fs = require('node:fs')
 const path = require('node:path')
 const vm = require('node:vm')
@@ -45,6 +45,11 @@ const sourceDetails = sourceReport.map(item => {
   if(!licenses.length&&sourceRows.length)licenses.push(item.label==='KiCad packages'?'CC BY-SA 4.0 with KiCad exception':'CC BY-SA 3.0')
   return {...item, imported: sourceRows.length, rejected: sourceRows.length-valid.length, physicalGraphics: graphicRows.length, documentedTerminals: valid.reduce((n,r)=>n+r.row[9].length,0), uniqueVariants:new Set(sourceRows.map(key)).size, licenses}
 })
+const runtimeContext={window:{addEventListener(){}},document:{getElementById(){return null}}}
+vm.createContext(runtimeContext)
+for(const file of ['coreLibrary.js','adafruitLibrary.js','kicadPackageLibrary.js','imported-library.js','electrical-profiles.js','module-electrical-evidence.js','reference-modules.js','catalog.js'])
+ vm.runInContext(fs.readFileSync(path.join(root,file),'utf8'),runtimeContext,{filename:file})
+const runtime=runtimeContext.window.CircuitMindPhysicalLibrary.stats
 const report = {
   generatedAt: new Date().toISOString(),
   sourceDefinitions: records.length,
@@ -56,13 +61,15 @@ const report = {
   validPhysicalGraphics: records.filter(validGraphics).length,
   validTerminalMappings: records.filter(validTerminals).length,
   placementEligibleDefinitions: records.filter(r => validTerminals(r) && validGraphics(r)).length,
-  electricallyDocumentedDefinitions: new Set(records.map(r => key(r)).filter(id => electricalProfiles[id])).size,
+  electricallyDocumentedDefinitions: runtime.electricallyDocumentedDefinitions,
+  runtimeElectricalCoverage:{documentedDefinitions:runtime.electricallyDocumentedDefinitions,distinctPartialProfiles:runtime.distinctDocumentedElectricalProfiles,defaultSearch:runtime.searchIndexedDefinitions},
+  legacyTupleElectricalMatches:new Set(records.map(r => key(r)).filter(id => electricalProfiles[id])).size,
   uniqueComponentVariants: variants.size,
   duplicateRecords: records.length - variants.size,
   duplicateKeys: [...duplicateGroups].filter(([, count]) => count > 1).map(([id, count]) => ({ id, count })),
   sourceReport: sourceDetails,
   uniquePhysicalArtwork: new Set(records.map(r => r.row[6]).filter(h => typeof h === 'string' && /^[a-f0-9]{64}$/.test(h))).size,
-  limitations: ['Electrical profiles are not inferred from artwork; zero means no source-backed profile is attached to these legacy tuples.', 'Search/placement counts exclude only definitions with unusable terminal mappings.']
+  limitations: ['Most counts describe raw legacy source tuples. Electrical coverage is calculated from the production registry and remains partial; use audit-studio-registry.cjs for runtime geometry and search counts.', 'Search/placement counts exclude only definitions with unusable terminal mappings.']
 }
 if (require.main === module) {
   const output = process.argv.includes('--json') ? JSON.stringify(report, null, 2) : [
@@ -72,7 +79,7 @@ if (require.main === module) {
     `physical graphics: ${report.validPhysicalGraphics}`,
     `terminal mappings: ${report.validTerminalMappings}`,
     `placement eligible: ${report.placementEligibleDefinitions}`,
-    `electrical profiles: ${report.electricallyDocumentedDefinitions}`,
+    `runtime documented definitions: ${report.electricallyDocumentedDefinitions}; distinct partial profiles: ${report.runtimeElectricalCoverage.distinctPartialProfiles}`,
     `unique variants: ${report.uniqueComponentVariants}; duplicates: ${report.duplicateRecords}`
   ].join('\n')
   process.stdout.write(output + '\n')

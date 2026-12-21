@@ -11,14 +11,14 @@
  }
  function sourceField(fields,key,options={}){
   const field=fields?.[key]
-  if(!field||field.status==='unknown'||field.conflict===true||field.confidence==='conflicting'||(options.requireSource!==false&&!field.source))return null
+  if(!field||['unknown','conflicting'].includes(field.status)||field.conflict===true||field.confidence==='conflicting'||(options.requireSource!==false&&!field.source))return null
   if(options.units&&(!field.normalized||!options.units.includes(field.normalized.unit)))return null
   const value=evidenceNumber(field)
   return Number.isFinite(value)?{value,source:field.source,condition:field.condition}:null
  }
  function sourceRange(fields,key){
   const field=fields?.[key]
-  if(!field||field.status==='unknown'||field.conflict===true||field.confidence==='conflicting'||!field.source||!field.normalized)return null
+  if(!field||['unknown','conflicting'].includes(field.status)||field.conflict===true||field.confidence==='conflicting'||!field.source||!field.normalized)return null
   const n=field.normalized,min=Number.isFinite(n.minimum)?n.minimum:Number.isFinite(n.typical)?n.typical:null,max=Number.isFinite(n.maximum)?n.maximum:Number.isFinite(n.typical)?n.typical:null
   return min===null&&max===null?null:{minimum:min,maximum:max,source:field.source}
  }

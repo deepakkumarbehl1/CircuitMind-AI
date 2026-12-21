@@ -99,7 +99,7 @@ const Parts=(()=>{
   return {schema:1,type:'module',art:'symbol',name,category,origin,w:238,h:66+25*rows,pads,note:origin+' · '+category+' · generated symbol, verify physical layout and electrical limits'}
  }
  function peripheral(p){
-  const common={...(p.id?{profile:p.id,definition:p}:{definition:p}),name:p.chip||p.name,variant:p.variant||p.name,manufacturer:p.manufacturer||null,componentKind:p.componentKind||'unknown',ma:NaN,volts:NaN,count:1}
+  const common={...(p.id?{profile:p.id,definition:p}:{definition:p}),name:p.chip||p.name,variant:p.variant||p.name,manufacturer:p.manufacturer||null,...(p.libraryElectricalEvidence?{electricalEvidence:JSON.parse(JSON.stringify(p.libraryElectricalEvidence))}:{}),componentKind:p.componentKind||'unknown',ma:NaN,volts:NaN,count:1}
   if(p.type==='board')return {...common,controller:true,componentKind:'controller',board:p.name,ports:ports(p),signals:[],inputLimit:3.3,outputHigh:3.3}
   if(p.bus)return {...common,bus:true,addr:p.address,pin:NaN,clock:NaN}
   return {...common,signals:p.pads.filter(a=>a.kind==='gpio').map(a=>({name:a.label,id:a.id,pin:NaN}))}

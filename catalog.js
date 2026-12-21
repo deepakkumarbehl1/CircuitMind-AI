@@ -103,6 +103,8 @@
   const p=profiles[i],hash=p.asset?.split('/').pop().replace(/\.(?:png|svg)$/,'')
   if(hash&&p.assetStatus!=='generated-package'&&ambiguousArtwork.has(hash))profiles[i]={...p,asset:null,thumbnail:null,assetStatus:'ambiguous-source-artwork',artworkIssue:'The source hash is shared by unrelated component identities; artwork is quarantined.'}
  }
+ // Attach evidence after artwork quarantine so ambiguous visuals cannot acquire ratings.
+ for(const p of profiles){const evidence=window.CircuitMindModuleEvidence?.evidenceFor(p);if(evidence){p.libraryElectricalEvidence=evidence;p.electricalProfileKey=p.variant;p.documentedElectricalProfile=evidence}}
  // Keep every source row for provenance and audit, but expose one deterministic
  // variant in Studio search so repeated community copies do not clutter results.
  // If the same exact identity/name has genuinely different terminal counts, do

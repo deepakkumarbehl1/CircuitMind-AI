@@ -107,7 +107,7 @@ function constructIdeShell(){
  selectedCard.id='studioSelectedCard'
  selectedCard.className='card studio-selection'
  selectedCard.hidden=true
- selectedCard.innerHTML='<header><h2 id="studioSelectedName"></h2><button type="button" id="studioInspectorClose" aria-label="Close component inspector">×</button></header><p id="studioSelectedPins"></p><details><summary>Pin names and mapping</summary><p>Point to a pin or focus its wire button to locate it on the canvas.</p><ul id="studioPinList"></ul></details><div><button type="button" id="studioSelectedRemove">Delete component</button><button type="button" id="studioSelectedReview">Engineering Review</button></div>'
+ selectedCard.innerHTML='<header><h2 id="studioSelectedName"></h2><button type="button" id="studioInspectorClose" aria-label="Close component inspector">×</button></header><p id="studioSelectedPins"></p><details><summary>Pin names and mapping</summary><p>Point to a pin or focus its wire button to locate it on the canvas.</p><ul id="studioPinList"></ul></details><details id="studioSelectedEvidence" hidden><summary>Electrical intelligence</summary><div id="studioSelectedEvidenceBody"></div></details><div><button type="button" id="studioSelectedRemove">Delete component</button><button type="button" id="studioSelectedReview">Engineering Review</button></div>'
  inspector.prepend(selectedCard)
  selectedCard.querySelector('#studioInspectorClose').onclick=()=>{main.dataset.inspector='collapsed'}
  selectedCard.querySelector('#studioSelectedRemove').onclick=()=>document.getElementById('remove').click()
@@ -886,6 +886,24 @@ function edit(){
  }
  const main=document.querySelector('main')
  if(main&&l)main.dataset.inspector='open'
+ const evidencePanel=$('studioSelectedEvidence'),evidenceBody=$('studioSelectedEvidenceBody')
+ if(evidencePanel&&evidenceBody){
+  const evidence=l?.electricalEvidence
+  evidencePanel.hidden=!evidence
+  evidenceBody.replaceChildren()
+  if(evidence){
+   for(const [key,field] of Object.entries(evidence.fields||{})){
+    if(key==='pinFunctions')continue
+    const row=document.createElement('p')
+    row.textContent=key+': '+(Array.isArray(field.value)?field.value.join(', '):String(field.value??'Unknown'))
+    evidenceBody.append(row)
+   }
+   for(const condition of evidence.conditions||[]){const row=document.createElement('p');row.textContent=condition;evidenceBody.append(row)}
+   if(/^https:\/\//i.test(evidence.source||'')){
+    const link=document.createElement('a');link.href=evidence.source;link.target='_blank';link.rel='noopener noreferrer';link.textContent='Manufacturer guide ↗';evidenceBody.append(link)
+   }
+  }
+ }
  renderStressInspector(l)
  if(typeof window.setElectricalInspectorLoad==='function')window.setElectricalInspectorLoad(l);else window.__circuitmindPendingLoad=l
  $('fields').replaceChildren();$('rail').replaceChildren()
@@ -1310,7 +1328,7 @@ function library(){
    const result=physical.page?physical.page(query,{source,offset,limit:pageSize,includeTemplates,modulesOnly}):{items:physical.search(query,{source,offset,limit:pageSize,includeTemplates,modulesOnly}),total:physical.count?physical.count(query,{source,includeTemplates,modulesOnly}):0}
    const boardQuery=norm(query)
    const builtinBoards=(!source||source==='')?(Parts?.definitions||[]).filter(p=>p.type==='board'&&(!boardQuery||norm(p.name+' '+(p.target||'')+' '+(p.sku||'')).includes(boardQuery))):[]
-   const batch=[...builtinBoards,...result.items].filter((part,index,all)=>all.findIndex(other=>(other.id&&part.id&&other.id===part.id)||other.name===part.name)===index)
+   const batch=[...builtinBoards,...result.items].filter((part,index,all)=>all.findIndex(other=>other.id&&part.id?other.id===part.id:other.name===part.name)===index)
    batch.forEach(p=>{
     const btn=document.createElement('button');btn.className='hardwareCard physical-card';btn.type='button';btn.draggable=true
     // Only request assets that the application server can actually serve. A
@@ -1329,7 +1347,8 @@ function library(){
     const kindLabels={'complete-module':'Complete module','bare-ic':'Bare IC/package','controller':'Controller','schematic-symbol':'Schematic symbol','supplier-reference':'Supplier reference','discrete-component':'Discrete component','footprint-template':'Footprint template','module-package':'Module footprint','physical-component':'Physical component'}
     const profileKind=p.profileKind||(p.type==='board'?'controller':'physical')
     const dimension=Number.isFinite(p.widthMM)&&Number.isFinite(p.heightMM)?' · '+p.widthMM.toFixed(1)+'×'+p.heightMM.toFixed(1)+' mm':''
-    btn.querySelector('small').textContent=p.pads.length+' terminals · '+(kindLabels[profileKind]||'Physical component')+' · '+(p.manufacturer||'CircuitMind registry')+' · '+(p.sourceName||'CircuitMind verified board registry')
+    const sameName=result.items.filter(other=>other.name===p.name).length>1
+    btn.querySelector('small').textContent=p.pads.length+' terminals · '+(kindLabels[profileKind]||'Physical component')+' · '+(p.manufacturer||'CircuitMind registry')+' · '+(p.sourceName||'CircuitMind board registry')+(sameName?' · ID '+p.id.replace(/^physical:/,'').slice(0,12):'')
     const evidenceBadge=btn.querySelector('.physical-evidence-badge')
     const incomplete=profileKind==='bare-ic'||profileKind==='schematic-symbol'||String(p.license||'').toUpperCase().includes('UNVERIFIED')||p.electricalStatus==='incomplete'
     evidenceBadge.textContent=profileKind==='module-package'?'Module footprint · generated view, verify board':profileKind==='footprint-template'?'Package geometry only · no device pin functions':profileKind==='bare-ic'?'Bare IC/package · module not included':incomplete?'Evidence incomplete':p.assetStatus==='source-backed-illustration'?'Source illustration · verify board revision':p.assetStatus==='generated-package'?'Generated package view · verify pinout':p.asset?'Source artwork · electrical limits require evidence':p.type==='board'?'Illustrated board · verify layout':'Artwork unavailable'

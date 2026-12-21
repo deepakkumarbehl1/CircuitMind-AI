@@ -1,0 +1,30 @@
+{
+  "results": [
+    {
+      "query": "BME280",
+      "id": "physical:adafruit_136a07ae8aa",
+      "source": "https://learn.adafruit.com/adafruit-bme280-humidity-barometric-pressure-temperature-sensor-breakout/pinouts",
+      "minimumVoltage": 3,
+      "maximumVoltage": 5,
+      "inspector": true
+    },
+    {
+      "query": "VL53L0X",
+      "id": "physical:adafruit_f744bdce577",
+      "source": "https://learn.adafruit.com/adafruit-vl53l0x-micro-lidar-distance-sensor-breakout/pinouts",
+      "minimumVoltage": 3,
+      "maximumVoltage": 5,
+      "inspector": true
+    },
+    {
+      "query": "ADS1115",
+      "id": "physical:adafruit_b5f9951570b",
+      "source": "https://learn.adafruit.com/adafruit-4-channel-adc-breakouts/pinouts",
+      "minimumVoltage": 2,
+      "maximumVoltage": 5,
+      "inspector": true
+    }
+  ],
+  "mouseWiredDefaultAddressReview": true,
+  "errors": []
+}
