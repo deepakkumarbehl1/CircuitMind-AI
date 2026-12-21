@@ -67,6 +67,43 @@ test('shared artwork hashes are quarantined without losing physical placement', 
  assert.equal(context.window.CircuitMindPhysicalLibrary.stats.placementEligibleDefinitions,2)
 })
 
+test('unclassified source pin names do not become GPIO capabilities',()=>{
+ const context={window:{addEventListener(){}},document:{getElementById(){return null}},
+  coreLibrary:[['fixture','Unknown device','fixture.fzp','source','Maker','fixture','a'.repeat(64),50,30,
+   [['1','ANALOG_OUT',5,10],['2','GPIO12',15,10],['3','GND',25,10],['4','VIN',35,10]]]],
+  adafruitLibrary:[],kicadPackageLibrary:[],importedLibrary:[]}
+ vm.createContext(context);vm.runInContext(fs.readFileSync('catalog.js','utf8'),context)
+ const pins=context.window.CircuitMindPhysicalLibrary.search('Unknown device')[0].pads
+ assert.deepEqual(Array.from(pins,p=>p.kind),['unknown','gpio','ground','power'])
+ assert.ok(pins.every(p=>p.electricalType===null))
+})
+
+test('source conflicts withhold artwork and electrical claims',()=>{
+ const context={window:{addEventListener(){}},document:{getElementById(){return null}},
+  coreLibrary:[['fixture','Review board','fixture.fzp','source','Maker','fixture','a'.repeat(64),50,30,
+   [['1','GPIO12',5,10]],[],null,null,[],null,'CC',{sourceReview:'Pin name differs'}]],
+  adafruitLibrary:[],kicadPackageLibrary:[],importedLibrary:[]}
+ vm.createContext(context);vm.runInContext(fs.readFileSync('catalog.js','utf8'),context)
+ const profile=context.window.CircuitMindPhysicalLibrary.search('Review board')[0]
+ assert.equal(profile.asset,null)
+ assert.equal(profile.assetStatus,'source-review-required')
+ assert.equal(profile.sourceReview,'Pin name differs')
+ assert.equal(profile.pads[0].kind,'unknown')
+ assert.equal(profile.pads[0].electricalType,null)
+})
+
+test('chip identity and power boards are not inferred to be controller boards',()=>{
+ const context={window:{addEventListener(){}},document:{getElementById(){return null}}}
+ vm.createContext(context)
+ for(const file of ['coreLibrary.js','adafruitLibrary.js','kicadPackageLibrary.js','imported-library.js','reference-modules.js','catalog.js'])
+  vm.runInContext(fs.readFileSync(file,'utf8'),context)
+ const lib=context.window.CircuitMindPhysicalLibrary
+ assert.equal(lib.search('ATMEGA128').find(p=>p.name==='ATMEGA128').profileKind,'bare-ic')
+ assert.notEqual(lib.search('Adafruit PermaProto Mint Tin Size Breadboard').find(p=>p.name==='Adafruit PermaProto Mint Tin Size Breadboard').profileKind,'controller')
+ assert.notEqual(lib.search('Breadboard Power Supply Board SMD').find(p=>p.name==='Breadboard Power Supply Board SMD').profileKind,'controller')
+ assert.equal(lib.search('Arduino Uno').find(p=>p.name==='Arduino Uno (Rev3)').profileKind,'controller')
+})
+
 test('truncated legacy IDs resolve to the selected variant after reload', () => {
  const hash='a'.repeat(64),context={window:{addEventListener(){}},document:{getElementById(){return null}},
   coreLibrary:[
@@ -139,4 +176,15 @@ test('legacy KiCad drawings are identified as generated packages',()=>{
  const library=context.window.CircuitMindPhysicalLibrary
  assert.equal(library.search('R_0603_1608Metric',{templatesOnly:true})[0].assetStatus,'generated-package')
  assert.equal(library.search('SOIC-8_3.9x4.9mm_P1.27mm',{templatesOnly:true})[0].assetStatus,'generated-package')
+})
+
+test('module-only search excludes bare ICs and footprint templates',()=>{
+ const context={window:{addEventListener(){}},document:{getElementById(){return null}}}
+ vm.createContext(context)
+ for(const file of ['coreLibrary.js','adafruitLibrary.js','kicadPackageLibrary.js','imported-library.js','reference-modules.js','catalog.js'])vm.runInContext(fs.readFileSync(file,'utf8'),context)
+ const library=context.window.CircuitMindPhysicalLibrary
+ assert.equal(library.search('XL6009',{modulesOnly:true}).length,1)
+ assert.equal(library.search('XL6009',{modulesOnly:true})[0].profileKind,'complete-module')
+ assert.ok(library.search('XL6009').length>1)
+ assert.ok(library.search('',{modulesOnly:true,includeTemplates:true,limit:500}).every(p=>['complete-module','controller'].includes(p.profileKind)))
 })

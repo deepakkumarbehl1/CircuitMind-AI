@@ -1,5 +1,6 @@
 // Audit the same registry and search API used by Circuit Studio.
 const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),crypto=require('node:crypto')
+const {reviewDefinition}=require('./registry-quality-review.cjs')
 const root=path.resolve(__dirname,'..'),context={window:{addEventListener(){}},document:{getElementById(){return null}}}
 vm.createContext(context)
 for(const file of ['coreLibrary.js','adafruitLibrary.js','kicadPackageLibrary.js','imported-library.js',
@@ -7,6 +8,7 @@ for(const file of ['coreLibrary.js','adafruitLibrary.js','kicadPackageLibrary.js
 const library=context.window.CircuitMindPhysicalLibrary,items=[]
 for(let offset=0;offset<library.stats.allIndexedDefinitions;offset+=500)items.push(...library.page('',{offset,limit:500,includeTemplates:true}).items)
 const issues=[],ids=new Set(),assets=new Set(),statuses={},kinds={},pinEvidence={named:0,numberOnly:0,unknownRole:0,componentNamed:0,componentNumberOnly:0,componentUnknownRole:0,coincidentPositionDefinitions:0,componentCoincidentPositionDefinitions:0},start=Date.now()
+const reviewRows=[],reviewCounts={}
 // The original two KiCad package drawings were named by source identity, not content.
 const legacyDigests={
  d9d90e4232e4b96b67d55a5565e32b35f8347becd7af40e25354eca95d713d50:'b800763dd8df728e74f88d7e5c6fc4bc5ce2ce4c467b5f8b5e9f91d5a506717f',
@@ -14,6 +16,15 @@ const legacyDigests={
 }
 let searchVerified=0,terminalMappings=0,localArtwork=0,hashVerified=0,legacySourceAddressed=0
 for(const p of items){
+ const review=reviewDefinition(p)
+ if(review){
+  reviewRows.push(review)
+  for(const flag of Object.keys(review.flags)){
+   const count=reviewCounts[flag]||{all:0,components:0}
+   count.all++;if(p.profileKind!=='footprint-template')count.components++
+   reviewCounts[flag]=count
+  }
+ }
  if(ids.has(p.id))issues.push({id:p.id,reason:'duplicate searchable ID'})
  ids.add(p.id);statuses[p.assetStatus]=(statuses[p.assetStatus]||0)+1
  kinds[p.profileKind]=(kinds[p.profileKind]||0)+1
@@ -54,8 +65,9 @@ const defaultTemplates=library.page('',{limit:500}).items.filter(p=>p.profileKin
 if(defaultTemplates||library.page('',{templatesOnly:true,limit:1}).items.some(p=>p.profileKind!=='footprint-template'))issues.push({reason:'template search separation failed'})
 const report={scope:'Production registry and search API; geometry and file checks do not verify manufacturer pinouts.',
  stats:{...library.stats},searchableItems:items.length,distinctIds:ids.size,searchVerified,terminalMappings,localArtwork,
- uniqueArtworkPaths:assets.size,hashVerified,legacySourceAddressed,statuses,kinds,pinEvidence,qualityLimits:{quarantinedArtworkDefinitions:statuses['ambiguous-source-artwork']||0,manufacturerPinoutVerification:'Not established by this structural audit',coincidentPositions:'Review required; repeated physical pads can be legitimate'},elapsedMs:Date.now()-start,issues}
+ uniqueArtworkPaths:assets.size,hashVerified,legacySourceAddressed,statuses,kinds,pinEvidence,reviewCounts,qualityLimits:{quarantinedArtworkDefinitions:statuses['ambiguous-source-artwork']||0,manufacturerPinoutVerification:'Not established by this structural audit',coincidentPositions:'Review required; repeated physical pads can be legitimate'},elapsedMs:Date.now()-start,issues}
 const output=process.argv[2]
 if(output)fs.writeFileSync(path.resolve(output),JSON.stringify(report,null,2)+'\n')
+if(process.argv[3])fs.writeFileSync(path.resolve(process.argv[3]),reviewRows.map(row=>JSON.stringify(row)).join('\n')+'\n')
 console.log(JSON.stringify({...report,issues:issues.length},null,2))
 if(issues.length)process.exitCode=1

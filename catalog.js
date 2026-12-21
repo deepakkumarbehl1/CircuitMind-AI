@@ -25,7 +25,13 @@
  }
  const classify=(text,category,name)=>{
   const value=String(text||'').toLowerCase()
-  if(/^[a-z]{1,5}\d{3,}$/i.test(String(name||''))&&!/esp32|rp2040/i.test(name))return 'bare-ic'
+  const identity=String(name||'').trim()
+  // A chip family name is not evidence of a development board. Check the
+  // product identity before broader descriptions that mention its host board.
+  const boardWords=/dev.?kit|development board|breakout|feather|shield|module|board|raspberry pi|arduino|pico|wemos|lolin/i
+  if(!boardWords.test(identity)&&/^(?:atmega|attiny|stm32|esp32|rp2040|pic\d|picaxe|nrf\d)[a-z0-9-]*$/i.test(identity))return 'bare-ic'
+  if(/breadboard|protoboard|power supply/i.test(identity)&&!/dev.?kit|development|microcontroller/i.test(identity))return 'complete-module'
+  if(/\b(?:adc|sensor|driver|regulator|converter|timer|amplifier)\b/i.test(identity)&&!boardWords.test(identity)&&/^[a-z0-9-]+\s/i.test(identity))return 'physical-component'
   if(/\b(?:oled|lcd|led matrix)\b/i.test(value)&&/i2c|spi|serial interface|featherwing|display|matrix/i.test(value))return 'complete-module'
   if(/schematic|symbol|logic symbol/.test(value))return 'schematic-symbol'
   if(/supplier|catalog|product listing|reference only/.test(value))return 'supplier-reference'
@@ -48,7 +54,7 @@
   const template=metadata?.profileKind==='footprint-template'||(String(moduleId).endsWith('.kicad_mod')&&/kicad/i.test(String(author)))
   const variant=template&&metadata?.footprint?String(metadata.footprint).replace(/^.*\/([^/]+)\.pretty\/([^/]+)\.kicad_mod$/,'$1:$2'):moduleId||name||key
   const referenceProfiles=window.CircuitMindElectricalProfiles||{}
-  const electricalProfileKey=[key,variant].find(id=>Object.hasOwn(referenceProfiles,id))||null
+  const electricalProfileKey=metadata?.sourceReview?null:([key,variant].find(id=>Object.hasOwn(referenceProfiles,id))||null)
   const safePads=(Array.isArray(pads)?pads:[]).map((pad,i)=>{
    const [id,label,x,y,kind,detail]=Array.isArray(pad)?pad:[]
    const labelText=String(label||id||i+1)
@@ -57,7 +63,7 @@
     electrical.electrical==='no_connect'?'nc':/^(?:GND|VSS|AGND|DGND|VEE)$/i.test(labelText)?'ground':
     /^power_(?:in|out)$/.test(electrical.electrical)?'power':electrical.electrical==='passive'?'passive':
     electrical.electrical==='input'?'input':electrical.electrical==='output'?'output':'signal'):null
-   return {id:String(id||'pad'+i),label:labelText,number:String(electrical.number??(template?labelText:id)??i+1),electricalType:electrical.electrical||null,x:Number(x),y:Number(y),kind:template?'unknown':kind||mappedKind||(/gnd|0v|vss|agnd/i.test(labelText)?'ground':/vcc|vin|\+v|5v|3v3|vdd/i.test(labelText)?'power':'gpio'),locked:electrical.electrical==='no_connect'||/n\/c|reserved/i.test(labelText),detail:detail||'Physical terminal mapped from source definition'}
+   return {id:String(id||'pad'+i),label:labelText,number:String(electrical.number??(template?labelText:id)??i+1),electricalType:metadata?.sourceReview?null:electrical.electrical||null,x:Number(x),y:Number(y),kind:template||metadata?.sourceReview?'unknown':kind||mappedKind||(/^(?:GND|AGND|DGND|0V|VSS)$/i.test(labelText)?'ground':/^(?:VCC|VIN|VDD|\+V|5V|3V3)$/i.test(labelText)?'power':/^(?:GPIO|IO)\d+$/i.test(labelText)?'gpio':'unknown'),locked:electrical.electrical==='no_connect'||/n\/c|reserved/i.test(labelText),detail:detail||'Physical terminal mapped from source definition'}
   })
   // Opaque Fritzing module IDs are identity keys, not product categories;
   // classify from human-readable metadata so a 5BandResistorModuleID is not
@@ -65,7 +71,7 @@
   const text=[name,author,...evidenceProps].join(' ')
   const categoryText=[name,author,...evidenceProps].join(' ')
   const category=metadata?.category||String(evidenceProps.find?.(v=>/resistor|capac|diode|sensor|motor|battery|connector|display|led|module|board|ic|driver|regulator|converter/i.test(String(v)))||categoryText.match(/regulator|converter|sensor|motor|battery|connector|display|resistor|capacitor|diode|transistor|mosfet|led|board|module|driver|ic/i)?.[0]||'electronic component')
-  const profileKind=template?'footprint-template':metadata?.profileKind|| (metadata?.kind==='generated-package'&&metadata?.reference==='U'?'bare-ic':metadata?.kind==='generated-package'&&/^[RCLDQ]$/.test(metadata?.reference||'')?'discrete-component':classify(text,category))
+  const profileKind=template?'footprint-template':metadata?.profileKind|| (metadata?.kind==='generated-package'&&metadata?.reference==='U'?'bare-ic':metadata?.kind==='generated-package'&&/^[RCLDQ]$/.test(metadata?.reference||'')?'discrete-component':classify(text,category,name))
   const rawWidth=Number(sourceW)||180,rawHeight=Number(sourceH)||120
   // Metric-backed artwork gets one consistent physical scale. If the source
   // omitted dimensions, preserve its own coordinate system explicitly.
@@ -83,7 +89,7 @@
   const displayScale=Math.max(1,96/Math.max(w,h))
   if(displayScale>1){w=+(w*displayScale).toFixed(3);h=+(h*displayScale).toFixed(3);geometryScaleX*=displayScale;geometryScaleY*=displayScale}
   const scaledPads=safePads.map(pad=>({...pad,x:+(pad.x*geometryScaleX).toFixed(3),y:+(pad.y*geometryScaleY).toFixed(3)}))
-  return {schema:1,id:'physical:'+key,electricalProfileKey,documentedElectricalProfile:electricalProfileKey?referenceProfiles[electricalProfileKey]:null,type:'module',name:name||variant,manufacturer:metadata?.manufacturer||(['generated-package','illustrative-visual'].includes(metadata?.kind)?null:author||null),variant,legacyVariant:template?moduleId:null,revision:revision||null,category,profileKind,aliases:[file,moduleId,name].filter(Boolean),asset:hash?'/assets/parts/'+hash+'.svg':null,thumbnail:hash?'/assets/parts/'+hash+'.svg':null,art:'physical',w,h,sourceW:rawWidth,sourceH:rawHeight,pads:scaledPads,internal,widthMM,heightMM,dimensionSource,displayScale,props:evidenceProps,source:source.url,sourceName:source.name,license:source.license,footprint:metadata?.footprint||null,datasheet:metadata?.datasheet||null,assetStatus:(metadata?.kind==='generated-package'||(String(moduleId).endsWith('.kicad_mod')&&/kicad/i.test(String(author))))?'generated-package':metadata?.kind==='illustrative-visual'?'source-backed-illustration':hash?'source-backed-physical-artwork':'missing-artwork'}
+  return {schema:1,id:'physical:'+key,electricalProfileKey,documentedElectricalProfile:electricalProfileKey?referenceProfiles[electricalProfileKey]:null,type:'module',name:name||variant,manufacturer:metadata?.manufacturer||(['generated-package','illustrative-visual'].includes(metadata?.kind)?null:author||null),variant,legacyVariant:template?moduleId:null,sourceReview:metadata?.sourceReview||null,revision:revision||null,category,profileKind,aliases:[file,moduleId,name].filter(Boolean),asset:hash&&!metadata?.sourceReview?'/assets/parts/'+hash+'.svg':null,thumbnail:hash&&!metadata?.sourceReview?'/assets/parts/'+hash+'.svg':null,art:'physical',w,h,sourceW:rawWidth,sourceH:rawHeight,pads:scaledPads,internal,widthMM,heightMM,dimensionSource,displayScale,props:evidenceProps,source:source.url,sourceName:source.name,license:source.license,footprint:metadata?.footprint||null,datasheet:metadata?.datasheet||null,assetStatus:metadata?.sourceReview?'source-review-required':(metadata?.kind==='generated-package'||(String(moduleId).endsWith('.kicad_mod')&&/kicad/i.test(String(author))))?'generated-package':metadata?.kind==='illustrative-visual'?'source-backed-illustration':hash?'source-backed-physical-artwork':'missing-artwork'}
  }
  const profiles=rows.map(profile)
  // A physical asset hash is only safe when every source definition using it
@@ -140,14 +146,14 @@
   return words.some((_,i)=>words.slice(i).join('').startsWith(q))
  }
  const matching=(query,options={})=>{
-  const q=normalize(query),source=normalize(options.source||''),key=q+'\u0000'+source+'\u0000'+Boolean(options.includeTemplates)+'\u0000'+Boolean(options.templatesOnly)
+  const q=normalize(query),source=normalize(options.source||''),key=q+'\u0000'+source+'\u0000'+Boolean(options.includeTemplates)+'\u0000'+Boolean(options.templatesOnly)+'\u0000'+Boolean(options.modulesOnly)
   const cached=resultCache.get(key)
   if(cached)return cached
-  const result=indexedProfiles.filter(item=>(options.includeTemplates||options.templatesOnly||item.profile.profileKind!=='footprint-template')&&(!options.templatesOnly||item.profile.profileKind==='footprint-template')&&(!q||item.text.includes(q))&&(!source||item.source.includes(source))).map(item=>{
+  const result=indexedProfiles.filter(item=>(options.includeTemplates||options.templatesOnly||item.profile.profileKind!=='footprint-template')&&(!options.modulesOnly||['complete-module','controller'].includes(item.profile.profileKind))&&(!options.templatesOnly||item.profile.profileKind==='footprint-template')&&(!q||item.text.includes(q))&&(!source||item.source.includes(source))).map(item=>{
    let score=0
    if(q){if(item.name===q||item.variant===q)score+=item.profile.profileKind==='bare-ic'?1000:5000;else if(item.name.startsWith(q)||item.variant.startsWith(q))score+=700;else if(item.aliases.some(alias=>alias===q))score+=600;else if(item.aliases.some(alias=>alias.startsWith(q)))score+=350;else if(item.name.includes(q)||item.variant.includes(q))score+=220;if(q&&item.profile.profileKind==='complete-module'&&(startsAtWord(item.profile.name,q)||startsAtWord(item.profile.variant,q)||item.profile.aliases.some(alias=>startsAtWord(alias,q))))score+=/\d/.test(q)?5000:1100;if(item.profile.profileKind==='bare-ic')score+=20
     if(item.profile.assetStatus==='source-backed-physical-artwork'||item.profile.assetStatus==='source-backed-illustration')score+=200
-    if(item.profile.assetStatus==='ambiguous-source-artwork')score-=500}
+    if(item.profile.assetStatus==='ambiguous-source-artwork'||item.profile.sourceReview)score-=500}
    return {profile:item.profile,score}
   }).sort((a,b)=>b.score-a.score||a.profile.name.localeCompare(b.profile.name)).map(item=>item.profile)
   resultCache.set(key,result)

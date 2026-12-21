@@ -1,0 +1,452 @@
+{
+  "scope": "Legacy imported Fritzing maps compared with pinned source files. Source agreement is not manufacturer certification.",
+  "applied": false,
+  "definitions": 2284,
+  "results": [
+    {
+      "source": "core.zip",
+      "sha256": "7e556f4b8efb3c2210e39c7d5061e84a39673bbb5814ddc81f812da43f9da13b",
+      "checked": 820,
+      "pins": 7507
+    },
+    {
+      "source": "adafruit.zip",
+      "sha256": "82e9cc450944b40a0a202f44c30d6fdcaacfb48ac0c62a9049d3af19a6f6e829",
+      "checked": 987,
+      "pins": 27937
+    },
+    {
+      "source": "Fritzing_Parts-main.zip",
+      "sha256": "ada9888bb0914ac099547a36204875f0cc2ae731f12dd0cfbb4166b095690165",
+      "checked": 286,
+      "pins": 5292
+    },
+    {
+      "source": "Fritzing-master.zip",
+      "sha256": "1ce649ca55956410f2587ea24524d528de5973c00ee748b4300488efc6391508",
+      "checked": 54,
+      "pins": 677
+    },
+    {
+      "source": "fritzing-parts-main.zip",
+      "sha256": "0ddb2722b946b7e591cb0594f045f80842ee3dd9d999aa1537e60741dc240544",
+      "checked": 21,
+      "pins": 122
+    },
+    {
+      "source": "fritzing_parts-master.zip",
+      "sha256": "28009341d78bd5f3851bb42accb265381bf77e16015a5793283c9c2050da8300",
+      "checked": 36,
+      "pins": 923
+    },
+    {
+      "source": "requested-sources/GreenShoeGarage--Fritzing-Parts-Modern-Arduino-Boards-65e4695c74728fb2cd41ecfc7ce55f5aea28b849.zip",
+      "sha256": "50fb714c98e5f823b37381c211ad9e48ccee5181714e20fa7a3df98dbecc489e",
+      "checked": 6,
+      "pins": 306
+    },
+    {
+      "source": "requested-sources/OgreTransporter--fritzing-parts-extra-d2b6cd12f8b231a97ab975f715358e4212efd0df.zip",
+      "sha256": "462f8664aca4530c86a5861c5d1953ec11231b7c7477c3c83aebd6616e1f9b7f",
+      "checked": 4,
+      "pins": 41
+    },
+    {
+      "source": "requested-sources/MatsRobot--Fritzing_Part_Catalogue-9e02881669420e177a9a0958e5f01fc75f609154.zip",
+      "sha256": "abbd6690c09bc5ff2d90ffeec31308f5a8586a4223f60800b70ffa173b56efa2",
+      "checked": 0,
+      "pins": 0
+    }
+  ],
+  "repairs": [],
+  "unmatched": [
+    {
+      "id": "LuaNode32_ESP32_f7c9",
+      "name": "LuaNode32 / ESP32",
+      "file": "fritzing-parts-master/LuaNode32_ESP32/LuaNode32_ESP32.fzpz"
+    },
+    {
+      "id": "MH-Z19_CO2_a37d490e3",
+      "name": "MH-Z19 CO2 sensor",
+      "file": "fritzing-parts-master/MH-Z19_CO2/MH-Z19 CO2 sensor.fzpz"
+    },
+    {
+      "id": "OLED_SSD1306_I2C_GND",
+      "name": "OLED 0.91\" 128x32 I2C SSD1306 (GND/VCC)",
+      "file": "fritzing-parts-master/OLED_SSD1306_I2C_128x32/OLED_091_128x32_I2C_GND_VCC_SSD1306.fzpz"
+    },
+    {
+      "id": "OLED_SSD1306_I2C_GND",
+      "name": "OLED 0.96\" 128x64 I2C SSD1306 (GND/VCC)",
+      "file": "fritzing-parts-master/OLED_SSD1306_I2C_128x64/OLED_096_128x64_I2C_GND_VCC_SSD1306.fzpz"
+    },
+    {
+      "id": "OLED_SSD1306_I2C_128",
+      "name": "OLED 0.96\" 128x64 I2C SSD1306",
+      "file": "fritzing-parts-master/OLED_SSD1306_I2C_128x64/OLED_096_128x64_I2C_SSD1306.fzpz"
+    },
+    {
+      "id": "OLED_130_SSH1106_I2C",
+      "name": "OLED 1.3\" 128x64 I2C SSH1106 (GND/VCC)",
+      "file": "fritzing-parts-master/OLED_SSH1106_I2C_128x64/OLED_130_128x64_I2C_SSH1106.fzpz"
+    },
+    {
+      "id": "NodeMCU v1.0_affe85f",
+      "name": "NodeMCU V1.0",
+      "file": "fritzing-parts-master/nodemcu-v1.0/NodeMCUV1.0.fzpz"
+    },
+    {
+      "id": "Battery_Earth_1",
+      "name": "Battery_Earth",
+      "file": "Fritzing_Part_Catalogue-main/assets/parts-files/Battery_Earth.fzpz"
+    },
+    {
+      "id": "Battery_switch__1",
+      "name": "Battery_Switch",
+      "file": "Fritzing_Part_Catalogue-main/assets/parts-files/Battery_Switch.fzpz"
+    },
+    {
+      "id": "Car_Relay_1",
+      "name": "CAR RELAY",
+      "file": "Fritzing_Part_Catalogue-main/assets/parts-files/Car Relay.fzpz"
+    },
+    {
+      "id": "Car_Battery_1",
+      "name": "12 battery",
+      "file": "Fritzing_Part_Catalogue-main/assets/parts-files/Car_Battery.fzpz"
+    },
+    {
+      "id": "Car_Fuse_1",
+      "name": "Car_Fuse",
+      "file": "Fritzing_Part_Catalogue-main/assets/parts-files/Car_Fuse.fzpz"
+    },
+    {
+      "id": "ITC3780_Module_1",
+      "name": "ITC3780_Module",
+      "file": "Fritzing_Part_Catalogue-main/assets/parts-files/ITC3780_Module_1.fzpz"
+    },
+    {
+      "id": "JST-XH-4A-F_1",
+      "name": "JST-XH-4A-F",
+      "file": "Fritzing_Part_Catalogue-main/assets/parts-files/JST-XH-4A-F.fzpz"
+    },
+    {
+      "id": "JST-XH-4A-M_1",
+      "name": "JST-XH-4A-M",
+      "file": "Fritzing_Part_Catalogue-main/assets/parts-files/JST-XH-4A-M.fzpz"
+    },
+    {
+      "id": "KSD301_Thermal_Switc",
+      "name": "KSD301_Thermal_Switch",
+      "file": "Fritzing_Part_Catalogue-main/assets/parts-files/KSD301_Thermal_Switch.fzpz"
+    },
+    {
+      "id": "MT6701_Module_1",
+      "name": "MT6701",
+      "file": "Fritzing_Part_Catalogue-main/assets/parts-files/MT6701_Module.fzpz"
+    },
+    {
+      "id": "Shunt_Resistor_1",
+      "name": "Shunt_Resistor",
+      "file": "Fritzing_Part_Catalogue-main/assets/parts-files/Shunt_Resistor_0.01_Ohms.fzpz"
+    },
+    {
+      "id": "Speed_Switch_1",
+      "name": "Speed_Switch",
+      "file": "Fritzing_Part_Catalogue-main/assets/parts-files/Speed_Switch.fzpz"
+    },
+    {
+      "id": "Split_Charge_Relay__",
+      "name": "Battery_Switch",
+      "file": "Fritzing_Part_Catalogue-main/assets/parts-files/Split_Charge_Relay.fzpz"
+    },
+    {
+      "id": "VL53L1X_Module_1",
+      "name": "VL53L1X",
+      "file": "Fritzing_Part_Catalogue-main/assets/parts-files/VL53L1X_Module_1.fzpz"
+    },
+    {
+      "id": "14997_sfe_lte_cat_m1",
+      "name": "SparkFun LTE Cat M1 Shield Sara R4",
+      "file": "Fritzing_Parts-main/SparkFun Plus.fzbz/part.14997_sfe_lte_cat_m1_shield_sara_r4_eb4b0a6a9cca61b466d8e62f80132864_1.fzp"
+    },
+    {
+      "id": "15442_SparkFun_RedBo",
+      "name": "SparkFun RedBoard Artemis ATP",
+      "file": "Fritzing_Parts-main/SparkFun Plus.fzbz/part.15442_SparkFun_RedBoard_Artemis_ATP_f2528508d4bc00103f9b33dc8cbdc2b7_1.fzp"
+    },
+    {
+      "id": "15443_sfe_redboard_a",
+      "name": "RedBoard Artemis Nano",
+      "file": "Fritzing_Parts-main/SparkFun Plus.fzbz/part.15443_sfe_redboard_artemis_nano_fbf1ca8cca159e1c438a901081bc6f08_3.fzp"
+    },
+    {
+      "id": "15444_SparkFun_RedBo",
+      "name": "SparkFun RedBoard Artemis",
+      "file": "Fritzing_Parts-main/SparkFun Plus.fzbz/part.15444_SparkFun_RedBoard_Artemis_53f908f56f888eda7e890f176515d6fc_1.fzp"
+    },
+    {
+      "id": "TMP102_0236d405bab45",
+      "name": "Digital Temperature Sensor Breakout - TMP102",
+      "file": "Fritzing_Parts-main/SparkFun Plus.fzbz/part.TMP102_0236d405bab45be0dce2a8198d00689a_1.fzp"
+    },
+    {
+      "id": "prefix0000_f9797888a",
+      "name": "SparkFun LiPo Charger Booster-5V1A",
+      "file": "Fritzing_Parts-main/SparkFun Plus.fzbz/part.prefix0000_f9797888ab9b62a5d86429d73a023d66_2.fzp"
+    },
+    {
+      "id": "sparkfun-samd21-mini",
+      "name": "sparkfun-samd21-mini-breakout",
+      "file": "Fritzing_Parts-main/SparkFun Plus.fzbz/part.sparkfun-samd21-mini-breakout.fzp"
+    },
+    {
+      "id": "arch_pro_v1",
+      "name": "Arch Pro V1.0",
+      "file": "fritzing_parts-master/seeed_fritzing_parts.fzbz/part.arch_pro_v1.fzp"
+    },
+    {
+      "id": "arch_v1.1",
+      "name": "Arch V1.1",
+      "file": "fritzing_parts-master/seeed_fritzing_parts.fzbz/part.arch_v1.1.fzp"
+    },
+    {
+      "id": "grove_chainable_rgb_",
+      "name": "Grove Chainable RGB LED",
+      "file": "fritzing_parts-master/seeed_fritzing_parts.fzbz/part.grove_chainable_rgb_led_274e57ac0b7cbfe5c9225af54fbb68b5_15.fzp"
+    },
+    {
+      "id": "grove_potentiometer_",
+      "name": "Grove Rotary Angle Sensor",
+      "file": "fritzing_parts-master/seeed_fritzing_parts.fzbz/part.grove_potentiometer_c62032f7ee35ddfe7b9a0e6976db948f_3.fzp"
+    },
+    {
+      "id": "seeeduino_v3",
+      "name": "Seeeduino V3.0",
+      "file": "fritzing_parts-master/seeed_fritzing_parts.fzbz/part.seeeduino_v3.fzp"
+    },
+    {
+      "id": "tiny_ble_25bbf3726c1",
+      "name": "SEEED Tiny BLE",
+      "file": "fritzing_parts-master/seeed_fritzing_parts.fzbz/part.tiny_ble_25bbf3726c16cf5e50695e3048eac21f_1.fzp"
+    }
+  ],
+  "issues": [
+    {
+      "source": "core.zip",
+      "id": "Adafruit-_30431b9c2f",
+      "name": "Adafruit 3.5in Capacitive Touch TFT FeatherWing",
+      "reason": "Unsupported XML"
+    },
+    {
+      "source": "core.zip",
+      "id": "Adafruit-_791b70cb34",
+      "name": "Adafruit TFT FeatherWing - 3.5 inch 480x320 - V2",
+      "reason": "Unsupported XML"
+    },
+    {
+      "source": "core.zip",
+      "id": "Adafruit-_8ec7a38182",
+      "name": "Adafruit IS31FL3731 STEMMA QT",
+      "reason": "Ambiguous or missing breadboard"
+    },
+    {
+      "source": "core.zip",
+      "id": "Adafruit-_f46de9ae1b",
+      "name": "Adafruit OV5640 Camera Breakout",
+      "reason": "Unsupported XML"
+    },
+    {
+      "source": "core.zip",
+      "id": "Adafruit-_fe3009c1b3",
+      "name": "Adafruit GPIO Expander Bonnet with STEMMA QT",
+      "reason": "Unsupported XML"
+    },
+    {
+      "source": "core.zip",
+      "id": "SparkFun-Connectors-",
+      "name": "Header 1",
+      "reason": "Ambiguous or missing breadboard"
+    },
+    {
+      "source": "core.zip",
+      "id": "SparkFun-AnalogIC-LM",
+      "name": "LM358",
+      "reason": "Ambiguous or missing breadboard"
+    },
+    {
+      "source": "core.zip",
+      "id": "SparkFun-AnalogIC-LM",
+      "name": "LM386",
+      "reason": "Ambiguous or missing breadboard"
+    },
+    {
+      "source": "core.zip",
+      "id": "SparkFun-AnalogIC-NE",
+      "name": "General purpose bipolar Timer",
+      "reason": "Ambiguous or missing breadboard"
+    },
+    {
+      "source": "core.zip",
+      "id": "SparkFun-AnalogIC-OP",
+      "name": "Dual Op-Amp",
+      "reason": "Ambiguous or missing breadboard"
+    },
+    {
+      "source": "core.zip",
+      "id": "SparkFun-DigitalIC-A",
+      "name": "ATTINY13",
+      "reason": "Ambiguous or missing breadboard"
+    },
+    {
+      "source": "core.zip",
+      "id": "SparkFun-DigitalIC-A",
+      "name": "ATTINY45",
+      "reason": "Ambiguous or missing breadboard"
+    },
+    {
+      "source": "core.zip",
+      "id": "SparkFun-DigitalIC-A",
+      "name": "MICROCONTROLLER",
+      "reason": "Ambiguous or missing breadboard"
+    },
+    {
+      "source": "core.zip",
+      "id": "SparkFun-DigitalIC-A",
+      "name": "MICROCONTROLLER",
+      "reason": "Ambiguous or missing breadboard"
+    },
+    {
+      "source": "core.zip",
+      "id": "SparkFun-DigitalIC-A",
+      "name": "MICROCONTROLLER",
+      "reason": "Ambiguous or missing breadboard"
+    },
+    {
+      "source": "core.zip",
+      "id": "SparkFun-DigitalIC-A",
+      "name": "MICROCONTROLLER",
+      "reason": "Ambiguous or missing breadboard"
+    },
+    {
+      "source": "core.zip",
+      "id": "SparkFun-DigitalIC-H",
+      "name": "HEF4543",
+      "reason": "Ambiguous or missing breadboard"
+    },
+    {
+      "source": "core.zip",
+      "id": "SparkFun-DigitalIC-I",
+      "name": "ICL3232",
+      "reason": "Ambiguous or missing breadboard"
+    },
+    {
+      "source": "core.zip",
+      "id": "SparkFun-DigitalIC-M",
+      "name": "M74HC238",
+      "reason": "Ambiguous or missing breadboard"
+    },
+    {
+      "source": "core.zip",
+      "id": "SparkFun-DigitalIC-M",
+      "name": "RS232 Transceiver",
+      "reason": "Ambiguous or missing breadboard"
+    },
+    {
+      "source": "core.zip",
+      "id": "SparkFun-DigitalIC-M",
+      "name": "MAX485",
+      "reason": "Ambiguous or missing breadboard"
+    },
+    {
+      "source": "core.zip",
+      "id": "SparkFun-DigitalIC-M",
+      "name": "MAX7219",
+      "reason": "Ambiguous or missing breadboard"
+    },
+    {
+      "source": "core.zip",
+      "id": "SparkFun-DigitalIC-M",
+      "name": "MBED_NXP_LPC1768",
+      "reason": "Ambiguous or missing breadboard"
+    },
+    {
+      "source": "core.zip",
+      "id": "SparkFun-DigitalIC-P",
+      "name": "PIC16F88-DIP",
+      "reason": "Ambiguous or missing breadboard"
+    },
+    {
+      "source": "core.zip",
+      "id": "SparkFun-DigitalIC-P",
+      "name": "PIC18F2550",
+      "reason": "Ambiguous or missing breadboard"
+    },
+    {
+      "source": "core.zip",
+      "id": "SparkFun-DigitalIC-P",
+      "name": "PIC24HJ32GP202",
+      "reason": "Ambiguous or missing breadboard"
+    },
+    {
+      "source": "core.zip",
+      "id": "SparkFun-DigitalIC-S",
+      "name": "SPEAKJET",
+      "reason": "Ambiguous or missing breadboard"
+    },
+    {
+      "source": "core.zip",
+      "id": "SparkFun-DigitalIC-T",
+      "name": "Packages:",
+      "reason": "Ambiguous or missing breadboard"
+    },
+    {
+      "source": "core.zip",
+      "id": "SparkFun-DigitalIC-U",
+      "name": "UM-FPU_V3_1",
+      "reason": "Ambiguous or missing breadboard"
+    },
+    {
+      "source": "core.zip",
+      "id": "SparkFun-DigitalIC-X",
+      "name": "XR2206",
+      "reason": "Ambiguous or missing breadboard"
+    },
+    {
+      "source": "core.zip",
+      "id": "SparkFun-DiscreteSem",
+      "name": "MOC3031-M",
+      "reason": "Ambiguous or missing breadboard"
+    },
+    {
+      "source": "core.zip",
+      "id": "SparkFun-PowerIC-ULN",
+      "name": "Darlington Driver",
+      "reason": "Ambiguous or missing breadboard"
+    },
+    {
+      "source": "Fritzing_Parts-main.zip",
+      "id": "prefix0000_WRL-12820",
+      "name": "WiFi SMD Module - CC3000",
+      "reason": "Pin name differs: connector1"
+    },
+    {
+      "source": "Fritzing_Parts-main.zip",
+      "id": "SparkFun_CAN-Bus_Shi",
+      "name": "CAN-Bus Shield",
+      "reason": "Reporting fatalError \"Error constructing the DOM: NamespaceError: prefix is non-null and namespace is null\" caused Error: Error constructing the DOM: NamespaceError: prefix is non-null and namespace is null"
+    },
+    {
+      "source": "Fritzing-master.zip",
+      "id": "HM-11_303c85db9a6c7a",
+      "name": "Bluetooth HM-11",
+      "reason": "Pin name differs: connector12"
+    },
+    {
+      "source": "fritzing_parts-master.zip",
+      "id": "base_shield_v2_cd2b6",
+      "name": "Base Shield V2",
+      "reason": "Pin name differs: connector53"
+    }
+  ]
+}

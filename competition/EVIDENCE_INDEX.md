@@ -61,3 +61,4 @@ The previous assistant response and the current thread’s prior prompts are par
 ## Visual usability follow-up
 
 [Verification and root causes](sessions/2026-12-20-visual-usability.md) records the work on `codex/visual-usability` after security checkpoint `6e619b5`. [Screenshots](visual-usability/) preserve the desktop before/after comparison. Browser release results are in [the acceptance report](../browser-release-acceptance.json).
+[Source mapping repair and verification](sessions/visual-source-repair-followup.md) records the latest browser and registry evidence.

@@ -7,10 +7,10 @@
       "added": 3908,
       "duplicates": 0,
       "after": 10000,
-      "searchMs": 12.6,
-      "broadSearchMs": 6.3,
+      "searchMs": 15.6,
+      "broadSearchMs": 7.9,
       "exactHit": true,
-      "importMs": 202.4,
+      "importMs": 254.3,
       "base": {
         "id": "physical:a50bb2108a84edc7191d",
         "pads": 1,
@@ -23,10 +23,10 @@
       "added": 18908,
       "duplicates": 0,
       "after": 25000,
-      "searchMs": 18,
-      "broadSearchMs": 16.5,
+      "searchMs": 21.1,
+      "broadSearchMs": 19.5,
       "exactHit": true,
-      "importMs": 300.5,
+      "importMs": 381.3,
       "base": {
         "id": "physical:a50bb2108a84edc7191d",
         "pads": 1,
@@ -37,39 +37,39 @@
   "placed": [
     {
       "count": 25,
-      "importMs": 107.1,
-      "serializedBytes": 36487,
+      "importMs": 65,
+      "serializedBytes": 35762,
       "renderedParts": 25,
       "errors": 0
     },
     {
       "count": 50,
-      "importMs": 111.4,
-      "serializedBytes": 72904,
+      "importMs": 89.9,
+      "serializedBytes": 71454,
       "renderedParts": 50,
       "errors": 0
     },
     {
       "count": 100,
-      "importMs": 89.3,
-      "serializedBytes": 145756,
+      "importMs": 110.7,
+      "serializedBytes": 142856,
       "renderedParts": 100,
       "errors": 0
     }
   ],
   "longSession": {
     "cycles": 20,
-    "elapsedMs": 1851.5,
+    "elapsedMs": 1184.8,
     "before": {
-      "used": 135892772,
-      "total": 187364148
+      "used": 127215028,
+      "total": 188970544
     },
     "after": {
-      "used": 226361969,
-      "total": 280234329
+      "used": 225913818,
+      "total": 279441354
     },
-    "heapDelta": 90469197,
-    "maxHeap": 232697498,
+    "heapDelta": 98698790,
+    "maxHeap": 232302827,
     "residualParts": 0,
     "residualCards": 27
   },

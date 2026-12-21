@@ -60,7 +60,7 @@
     {
       "query": "capacitor",
       "name": "Capacitor",
-      "id": "physical:SparkFun-Passives-CA:vfa7290e4ef1f1fe0",
+      "id": "physical:SparkFun-Passives-CA:vd2b0b7230c11b8b7",
       "source": "www.fritzing.org",
       "terminals": 2
     },
@@ -87,10 +87,10 @@
     },
     {
       "query": "DRV8833",
-      "name": "Adafruit DRV8833 DC/Stepper Motor Driver",
-      "id": "physical:adafruit_b1b54e5f689",
-      "source": "Adafruit Fritzing Library",
-      "terminals": 16
+      "name": "DRV8833PWPR",
+      "id": "physical:1251a85c67ef09e4e056",
+      "source": "Texas Instruments",
+      "terminals": 25
     },
     {
       "query": "ESP32-S3",
@@ -101,7 +101,7 @@
     }
   ],
   "visualLabelMetrics": {
-    "visibleLabels": 38,
+    "visibleLabels": 40,
     "artworkObstructions": 0,
     "terminalObstructions": 0,
     "visibleComponentNames": 0,
@@ -137,7 +137,7 @@
   },
   "visibleParts": 8,
   "reopenedVisible": true,
-  "terminals": 36,
+  "terminals": 45,
   "wires": 1,
   "persistedLoads": 7,
   "rotation": 90,

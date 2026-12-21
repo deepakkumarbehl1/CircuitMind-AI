@@ -107,7 +107,7 @@ function constructIdeShell(){
  selectedCard.id='studioSelectedCard'
  selectedCard.className='card studio-selection'
  selectedCard.hidden=true
- selectedCard.innerHTML='<header><h2 id="studioSelectedName"></h2><button type="button" id="studioInspectorClose" aria-label="Close component inspector">×</button></header><p id="studioSelectedPins"></p><details><summary>Pin names and mapping</summary><ul id="studioPinList"></ul></details><div><button type="button" id="studioSelectedRemove">Delete component</button><button type="button" id="studioSelectedReview">Engineering Review</button></div>'
+ selectedCard.innerHTML='<header><h2 id="studioSelectedName"></h2><button type="button" id="studioInspectorClose" aria-label="Close component inspector">×</button></header><p id="studioSelectedPins"></p><details><summary>Pin names and mapping</summary><p>Point to a pin or focus its wire button to locate it on the canvas.</p><ul id="studioPinList"></ul></details><div><button type="button" id="studioSelectedRemove">Delete component</button><button type="button" id="studioSelectedReview">Engineering Review</button></div>'
  inspector.prepend(selectedCard)
  selectedCard.querySelector('#studioInspectorClose').onclick=()=>{main.dataset.inspector='collapsed'}
  selectedCard.querySelector('#studioSelectedRemove').onclick=()=>document.getElementById('remove').click()
@@ -865,14 +865,19 @@ function edit(){
   if(l){
    const physical=Parts.model(l),terminals=physical?.pads?.length||0
    $('studioSelectedName').textContent=l.name
-   $('studioSelectedPins').textContent=(Parts.isController(l)?'Controller':'Component')+' · '+(terminals?terminals+' physical terminals':'Terminal mapping unavailable')+(physical?.profileKind==='module-package'?' · Module footprint — generated view, verify board':physical?.profileKind==='footprint-template'?' · Footprint template — pad numbers only; no device functions':physical?.assetStatus==='illustrated-provisional'?' · Provisional illustration — verify pin locations':!physical?.asset&&physical?.art!=='physical'?' · Illustrated artwork':'')
+   $('studioSelectedPins').textContent=(Parts.isController(l)?'Controller':'Component')+' · '+(terminals?terminals+' physical terminals':'Terminal mapping unavailable')+(physical?.sourceReview?' · Source mapping requires review: '+physical.sourceReview:'')+(physical?.identityConflict?' · Conflicting source pin counts — verify exact variant':'')+(physical?.profileKind==='module-package'?' · Module footprint — generated view, verify board':physical?.profileKind==='footprint-template'?' · Footprint template — pad numbers only; no device functions':physical?.assetStatus==='illustrated-provisional'?' · Provisional illustration — verify pin locations':!physical?.asset&&physical?.art!=='physical'?' · Illustrated artwork':'')
    $('studioPinList').replaceChildren(...(physical?.pads||[]).map(pin=>{
     const item=document.createElement('li')
-    const label=document.createElement('span'),select=document.createElement('button'),componentIndex=idx
-    label.textContent=pin.id+' · '+(pin.label||'Name unknown')+' · '+(pin.kind||'role unknown')+' '
+    const label=document.createElement('span'),select=document.createElement('button'),locate=document.createElement('button'),componentIndex=idx
+    label.textContent=pin.id+' · '+(pin.label||'Name unknown')+' · '+(pin.electricalType||'electrical role unverified')+' '
     select.type='button';select.textContent='Wire from pin'
     select.onclick=()=>window.CircuitMindSelectTerminal?.(componentIndex,pin.id)
-    item.append(label,select)
+    locate.type='button';locate.textContent='Locate'
+    locate.setAttribute('aria-label','Locate '+pin.id+' '+(pin.label||'unknown pin'))
+    locate.onclick=()=>window.CircuitMindLocateTerminal?.(componentIndex,pin.id)
+    for(const event of ['pointerenter','focusin'])item.addEventListener(event,()=>window.CircuitMindSpotlightTerminal?.(componentIndex,pin.id))
+    for(const event of ['pointerleave','focusout'])item.addEventListener(event,()=>window.CircuitMindSpotlightTerminal?.(componentIndex,null))
+    item.append(label,locate,select)
     return item
    }))
    $('studioSelectedRemove').textContent=Parts.isController(l)?'Delete controller':'Delete component'
@@ -1298,10 +1303,11 @@ function library(){
   if($('size'))$('size').textContent=(counts.searchIndexedDefinitions||0)+' components · '+(counts.footprintTemplateDefinitions||0)+' footprint templates'
   const query=$('filter').value||'', source=$('vendor').value==='built'?'':$('vendor').value
   const includeTemplates=Boolean($('includeFootprintTemplates')?.checked)
+  const modulesOnly=Boolean($('onlyModuleBoards')?.checked)
   let offset=0
   const pageSize=30
   const renderPhysical=()=>{
-   const result=physical.page?physical.page(query,{source,offset,limit:pageSize,includeTemplates}):{items:physical.search(query,{source,offset,limit:pageSize,includeTemplates}),total:physical.count?physical.count(query,{source,includeTemplates}):0}
+   const result=physical.page?physical.page(query,{source,offset,limit:pageSize,includeTemplates,modulesOnly}):{items:physical.search(query,{source,offset,limit:pageSize,includeTemplates,modulesOnly}),total:physical.count?physical.count(query,{source,includeTemplates,modulesOnly}):0}
    const boardQuery=norm(query)
    const builtinBoards=(!source||source==='')?(Parts?.definitions||[]).filter(p=>p.type==='board'&&(!boardQuery||norm(p.name+' '+(p.target||'')+' '+(p.sku||'')).includes(boardQuery))):[]
    const batch=[...builtinBoards,...result.items].filter((part,index,all)=>all.findIndex(other=>(other.id&&part.id&&other.id===part.id)||other.name===part.name)===index)
@@ -1327,6 +1333,8 @@ function library(){
     const evidenceBadge=btn.querySelector('.physical-evidence-badge')
     const incomplete=profileKind==='bare-ic'||profileKind==='schematic-symbol'||String(p.license||'').toUpperCase().includes('UNVERIFIED')||p.electricalStatus==='incomplete'
     evidenceBadge.textContent=profileKind==='module-package'?'Module footprint · generated view, verify board':profileKind==='footprint-template'?'Package geometry only · no device pin functions':profileKind==='bare-ic'?'Bare IC/package · module not included':incomplete?'Evidence incomplete':p.assetStatus==='source-backed-illustration'?'Source illustration · verify board revision':p.assetStatus==='generated-package'?'Generated package view · verify pinout':p.asset?'Source artwork · electrical limits require evidence':p.type==='board'?'Illustrated board · verify layout':'Artwork unavailable'
+    if(p.sourceReview)evidenceBadge.textContent='Source mapping requires review · artwork withheld'
+    if(p.identityConflict)evidenceBadge.textContent='Conflicting source pin counts · verify exact variant'
     evidenceBadge.dataset.status=incomplete||p.assetStatus!=='source-backed-physical-artwork'?'incomplete':'documented-artwork'
     btn.title=(p.variant||p.name)+' · '+(p.license||'source tracked')+dimension+(profileKind==='bare-ic'?' · bare package, not a complete converter/module':'')
     btn.dataset.profileId=p.id
@@ -1344,7 +1352,7 @@ function library(){
   }
   renderPhysical()
  }
- catalog.forEach((name,i)=>{
+ if(!$('onlyModuleBoards')?.checked)catalog.forEach((name,i)=>{
  if(!['','built'].includes($('vendor').value)||!matchesPart(name,$('filter').value))return
  const btn=document.createElement('button')
  btn.textContent=(i>=18?'I²C · ':i<12?'← ':'→ ')+name
@@ -1361,7 +1369,8 @@ let libraryRefreshTimer
 // Coalesce bursts of keystrokes without rebuilding sixty cards for each
 // character. A bounded delay keeps deliberate searches responsive while
 // making keyboard entry one registry repaint rather than one per key.
-if($('includeFootprintTemplates'))$('includeFootprintTemplates').onchange=library
+if($('includeFootprintTemplates'))$('includeFootprintTemplates').onchange=()=>{if($('includeFootprintTemplates').checked&&$('onlyModuleBoards'))$('onlyModuleBoards').checked=false;library()}
+if($('onlyModuleBoards'))$('onlyModuleBoards').onchange=()=>{if($('onlyModuleBoards').checked&&$('includeFootprintTemplates'))$('includeFootprintTemplates').checked=false;library()}
 $('filter').oninput=()=>{clearTimeout(libraryRefreshTimer);libraryRefreshTimer=setTimeout(library,80)}
 map.ondragover=e=>e.preventDefault()
 map.ondrop=e=>{

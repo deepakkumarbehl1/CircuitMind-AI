@@ -6,6 +6,7 @@
     "03-xl6009-placed.png",
     "04-seven-components.png",
     "05-selected-controller.png",
+    "08-pin-locate.png",
     "06-firmware-studio.png",
     "07-circuitguard-findings.png"
   ],
@@ -19,7 +20,7 @@
     },
     {
       "query": "Capacitor",
-      "id": "physical:SparkFun-Passives-CA:vfa7290e4ef1f1fe0",
+      "id": "physical:SparkFun-Passives-CA:vd2b0b7230c11b8b7",
       "name": "Capacitor",
       "artwork": "source-backed-physical-artwork",
       "terminals": 2
@@ -40,10 +41,10 @@
     },
     {
       "query": "DRV8833",
-      "id": "physical:adafruit_b1b54e5f689",
-      "name": "Adafruit DRV8833 DC/Stepper Motor Driver",
-      "artwork": "source-backed-physical-artwork",
-      "terminals": 16
+      "id": "physical:1251a85c67ef09e4e056",
+      "name": "DRV8833PWPR",
+      "artwork": "generated-package",
+      "terminals": 25
     },
     {
       "query": "ESP32-S3",
@@ -56,15 +57,17 @@
   "checks": {
     "fit": true,
     "fitLabelsInView": true,
+    "pinLocate": true,
     "zoom": true,
     "wiring": true,
     "deletion": true,
     "undo": true,
-    "redo": true
+    "redo": true,
+    "identityConflictWarning": true
   },
   "errors": [],
   "artworkFrame": {
-    "width": 0.7173382331585062,
-    "height": 0.736313281102483
+    "width": 0.7244439289487642,
+    "height": 0.7436069361752974
   }
 }

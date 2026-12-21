@@ -1,0 +1,67 @@
+{
+  "transport": "real loopback HTTP",
+  "results": [
+    {
+      "id": "physical:c7c8e292b3beec531de0",
+      "name": "4 x AAA Battery Mount",
+      "category": "Battery",
+      "pins": 2,
+      "aligned": true,
+      "mouseWiring": true,
+      "reloaded": true,
+      "errors": []
+    },
+    {
+      "id": "physical:amplifiec282e3357605",
+      "name": "Breakout Board for Electret Microphone",
+      "category": "Board",
+      "pins": 3,
+      "aligned": true,
+      "mouseWiring": true,
+      "reloaded": true,
+      "errors": []
+    },
+    {
+      "id": "physical:Joystick-Breakout-v1",
+      "name": "Thumb Joystick",
+      "category": "ic",
+      "pins": 5,
+      "aligned": true,
+      "mouseWiring": true,
+      "reloaded": true,
+      "errors": []
+    },
+    {
+      "id": "physical:JST-JQ-BT",
+      "name": "JST-03JQ-BT",
+      "category": "electronic component",
+      "pins": 3,
+      "aligned": true,
+      "mouseWiring": true,
+      "reloaded": true,
+      "errors": []
+    },
+    {
+      "id": "physical:KA78R05L035700a2cdcd",
+      "name": "KA78R05 Low Dropout Voltage Regulator",
+      "category": "Regulator",
+      "pins": 4,
+      "aligned": true,
+      "mouseWiring": true,
+      "reloaded": true,
+      "errors": []
+    },
+    {
+      "id": "physical:Button-LED-Breakout-",
+      "name": "LED Tactile Button Breakout v10",
+      "category": "LED",
+      "pins": 4,
+      "aligned": true,
+      "mouseWiring": true,
+      "reloaded": true,
+      "errors": []
+    }
+  ],
+  "moduleFilterVerified": true,
+  "sourceReviewWithheld": true
+}

@@ -1,0 +1,18 @@
+{
+  "scope": "Pinned source replay of legacy terminal names and positions, within source display rounding. Hardware verification remains separate.",
+  "results": [
+    {
+      "source": "core",
+      "sha256": "7e556f4b8efb3c2210e39c7d5061e84a39673bbb5814ddc81f812da43f9da13b",
+      "verified": 1452,
+      "pins": 23285
+    },
+    {
+      "source": "adafruit",
+      "sha256": "82e9cc450944b40a0a202f44c30d6fdcaacfb48ac0c62a9049d3af19a6f6e829",
+      "verified": 862,
+      "pins": 25314
+    }
+  ],
+  "issues": []
+}

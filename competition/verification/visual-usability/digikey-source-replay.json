@@ -1,0 +1,22 @@
+{
+  "scope": "Pinned source replay against stored and runtime pin mappings and artwork hashes. Does not certify manufacturer pinouts.",
+  "results": [
+    {
+      "source": "primary",
+      "sha256": "31b3380aa1a57d91d117fdf91db169465755bcf1679b81400a7a120c6d016c77",
+      "accepted": 2126,
+      "rejected": 24,
+      "verified": 2126,
+      "pins": 23793
+    },
+    {
+      "source": "partner",
+      "sha256": "8522df923421be3c077b42e3650c023d1ccc82bc5ce13bbf6b525554bada43d4",
+      "accepted": 45,
+      "rejected": 90,
+      "verified": 45,
+      "pins": 1834
+    }
+  ],
+  "issues": []
+}

@@ -1,5 +1,10 @@
 # Active Goal
 
+## Current visual and library verification follow-up
+
+On `codex/visual-usability`, source replay repaired 652 legacy physical maps and withheld 70 unresolved records. The module filter and pin-location inspector are integrated. The latest local run passed 365 Node tests, 41 focused acceptance checks and six source-repair browser journeys. See [the verification report](../competition/VISUAL_USABILITY_VERIFICATION.md) and [session evidence](../competition/sessions/visual-source-repair-followup.md). The full goal remains open: the requested 10,000 verified full modules and manufacturer-level pin verification are not achieved. Registry geometry and sampled browser placement do not establish electrical correctness.
+
+
 ## Video-directed UI transformation progress (codex/ui-transformation)
 
 The approved design video remains the visual target. The current branch now gives Academy its own route and moves the actual lesson evaluator out of Home. Engineering Review presents live CircuitGuard findings in a central reading column; electrical intelligence, system review, datasheets and Mentor remain accessible through contextual disclosures. These controls reuse their original application nodes and state. The handler-routed visual browser journey exercised Academy evaluation, Home separation, Review disclosures, physical component placement, theme switching and desktop/tablet/mobile captures; `node --test` passed 335 tests. Production screenshots and a recorded browser journey are under `.review/visual/` (local, untracked review artifacts). This is a progress checkpoint. Full frame-by-frame visual parity and all-workspace acceptance remain open.

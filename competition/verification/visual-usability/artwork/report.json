@@ -57,7 +57,7 @@
           "name": "OLED 0.91\" 128x32 I2C SSD1306 (GND/VCC)",
           "variant": "OLED_SSD1306_I2C_GND_VCC_128x32_878c92faf2a60e3a2a4624369ad26902_8",
           "kind": "complete-module",
-          "artwork": "source-backed-physical-artwork",
+          "artwork": "source-review-required",
           "terminals": 4
         },
         {
@@ -65,7 +65,7 @@
           "name": "OLED 0.96\" 128x64 I2C SSD1306",
           "variant": "OLED_SSD1306_I2C_128x64_dade152380b6d1002d673a280599cee6_1",
           "kind": "complete-module",
-          "artwork": "source-backed-physical-artwork",
+          "artwork": "source-review-required",
           "terminals": 4
         },
         {
@@ -73,7 +73,7 @@
           "name": "OLED 0.96\" 128x64 I2C SSD1306 (GND/VCC)",
           "variant": "OLED_SSD1306_I2C_GND_VCC_128x64_878c92faf2a60e3a2a4624369ad26902_3",
           "kind": "complete-module",
-          "artwork": "source-backed-physical-artwork",
+          "artwork": "source-review-required",
           "terminals": 4
         }
       ],
@@ -101,41 +101,17 @@
       "query": "OLED",
       "matches": [
         {
-          "id": "physical:OLED_SSD1306_I2C_GND:ve4f538cac2c8a8d6",
-          "name": "OLED 0.91\" 128x32 I2C SSD1306 (GND/VCC)",
-          "variant": "OLED_SSD1306_I2C_GND_VCC_128x32_878c92faf2a60e3a2a4624369ad26902_8",
-          "kind": "complete-module",
-          "artwork": "source-backed-physical-artwork",
-          "terminals": 4
-        },
-        {
-          "id": "physical:OLED_SSD1306_I2C_128",
-          "name": "OLED 0.96\" 128x64 I2C SSD1306",
-          "variant": "OLED_SSD1306_I2C_128x64_dade152380b6d1002d673a280599cee6_1",
-          "kind": "complete-module",
-          "artwork": "source-backed-physical-artwork",
-          "terminals": 4
-        },
-        {
-          "id": "physical:OLED_SSD1306_I2C_GND:va59427122c5badb6",
-          "name": "OLED 0.96\" 128x64 I2C SSD1306 (GND/VCC)",
-          "variant": "OLED_SSD1306_I2C_GND_VCC_128x64_878c92faf2a60e3a2a4624369ad26902_3",
-          "kind": "complete-module",
-          "artwork": "source-backed-physical-artwork",
-          "terminals": 4
-        },
-        {
-          "id": "physical:OLED_130_SSH1106_I2C",
-          "name": "OLED 1.3\" 128x64 I2C SSH1106 (GND/VCC)",
-          "variant": "OLED_130_SSH1106_I2C_GND_VCC_128x64_0eb4932d551feb09dc3fae834493e81d_5",
-          "kind": "complete-module",
-          "artwork": "source-backed-physical-artwork",
-          "terminals": 4
-        },
-        {
           "id": "physical:adafruit_60542663bce:v7ea843a8994bbad4",
           "name": "OLED Monochrome 128x32 I2C",
           "variant": "adafruit_60542663bce230ec7006806d5c50bc86_1",
+          "kind": "complete-module",
+          "artwork": "source-backed-physical-artwork",
+          "terminals": 6
+        },
+        {
+          "id": "physical:adafruit_60542663bce:v4b12b4262219f876",
+          "name": "OLED Monochrome 128x32 I2C",
+          "variant": "adafruit_60542663bce230ec7006806d5c50bc86_1_DA",
           "kind": "complete-module",
           "artwork": "source-backed-physical-artwork",
           "terminals": 6
@@ -253,26 +229,50 @@
           "terminals": 16
         },
         {
-          "id": "physical:adafruit_60542663bce:v4b12b4262219f876",
-          "name": "OLED Monochrome 128x32 I2C",
-          "variant": "adafruit_60542663bce230ec7006806d5c50bc86_1_DA",
+          "id": "physical:OLED_SSD1306_I2C_GND:ve4f538cac2c8a8d6",
+          "name": "OLED 0.91\" 128x32 I2C SSD1306 (GND/VCC)",
+          "variant": "OLED_SSD1306_I2C_GND_VCC_128x32_878c92faf2a60e3a2a4624369ad26902_8",
           "kind": "complete-module",
-          "artwork": "ambiguous-source-artwork",
-          "terminals": 6
+          "artwork": "source-review-required",
+          "terminals": 4
+        },
+        {
+          "id": "physical:OLED_SSD1306_I2C_128",
+          "name": "OLED 0.96\" 128x64 I2C SSD1306",
+          "variant": "OLED_SSD1306_I2C_128x64_dade152380b6d1002d673a280599cee6_1",
+          "kind": "complete-module",
+          "artwork": "source-review-required",
+          "terminals": 4
+        },
+        {
+          "id": "physical:OLED_SSD1306_I2C_GND:va59427122c5badb6",
+          "name": "OLED 0.96\" 128x64 I2C SSD1306 (GND/VCC)",
+          "variant": "OLED_SSD1306_I2C_GND_VCC_128x64_878c92faf2a60e3a2a4624369ad26902_3",
+          "kind": "complete-module",
+          "artwork": "source-review-required",
+          "terminals": 4
+        },
+        {
+          "id": "physical:OLED_130_SSH1106_I2C",
+          "name": "OLED 1.3\" 128x64 I2C SSH1106 (GND/VCC)",
+          "variant": "OLED_130_SSH1106_I2C_GND_VCC_128x64_0eb4932d551feb09dc3fae834493e81d_5",
+          "kind": "complete-module",
+          "artwork": "source-review-required",
+          "terminals": 4
         }
       ],
       "thumbnail": {
-        "name": "OLED 0.91\" 128x32 I2C SSD1306 (GND/VCC)",
-        "src": "/assets/parts/7a6cb580c8f1ae64825735dee4752b1d0e8901ac57c39d38c65cad59cb9999a3.svg",
+        "name": "OLED Monochrome 128x32 I2C",
+        "src": "/assets/parts/0b8eda9e314d8a6c8155718ff220de5cc13ece4319e8637dfe2f20ca1ce76c0e.svg",
         "loaded": true
       },
       "placement": {
-        "id": "physical:OLED_SSD1306_I2C_GND:ve4f538cac2c8a8d6",
-        "name": "OLED 0.91\" 128x32 I2C SSD1306 (GND/VCC)",
+        "id": "physical:adafruit_60542663bce:v7ea843a8994bbad4",
+        "name": "OLED Monochrome 128x32 I2C",
         "kind": "complete-module",
-        "asset": "/assets/parts/7a6cb580c8f1ae64825735dee4752b1d0e8901ac57c39d38c65cad59cb9999a3.svg",
-        "expectedTerminals": 4,
-        "renderedTerminals": 4,
+        "asset": "/assets/parts/0b8eda9e314d8a6c8155718ff220de5cc13ece4319e8637dfe2f20ca1ce76c0e.svg",
+        "expectedTerminals": 6,
+        "renderedTerminals": 6,
         "coordinatesMatch": true,
         "imagePresent": true,
         "artworkLoaded": true,
@@ -341,6 +341,38 @@
           "terminals": 4
         },
         {
+          "id": "physical:adafruit_8a92c281f47:vee47e512e9bbac6e",
+          "name": "1.2 Inch 8x8 LED Matrix Backpack",
+          "variant": "adafruit_8a92c281f47d73ac8b1ca5c3207a2bd0_3_7C",
+          "kind": "complete-module",
+          "artwork": "source-backed-physical-artwork",
+          "terminals": 4
+        },
+        {
+          "id": "physical:adafruit_94fae75b7bb:v14b167b412b8616c",
+          "name": "1.2 Inch 8x8 LED Matrix Backpack",
+          "variant": "adafruit_94fae75b7bbf8b106a254488cb2e45f6_2_6B",
+          "kind": "complete-module",
+          "artwork": "source-backed-physical-artwork",
+          "terminals": 4
+        },
+        {
+          "id": "physical:adafruit_9ad7aedd1d7:v1cb52107b822019f",
+          "name": "1.2 Inch 8x8 LED Matrix Backpack",
+          "variant": "adafruit_9ad7aedd1d7c75c40d8e8d61117ae86e_3_6C",
+          "kind": "complete-module",
+          "artwork": "source-backed-physical-artwork",
+          "terminals": 4
+        },
+        {
+          "id": "physical:adafruit_ad0bd3821a1:v7dd91b3cc90abbd6",
+          "name": "1.2 Inch 8x8 LED Matrix Backpack",
+          "variant": "adafruit_ad0bd3821a1c69080327ac892f9a1e35_3_7B",
+          "kind": "complete-module",
+          "artwork": "source-backed-physical-artwork",
+          "terminals": 4
+        },
+        {
           "id": "physical:adafruit_e1078e5a38e:v7a9bfced3faf727f",
           "name": "16x8 LED Matrix Backpack",
           "variant": "adafruit_e1078e5a38e4f6e4da9adaa980bf189b_3",
@@ -389,60 +421,28 @@
           "terminals": 4
         },
         {
-          "id": "physical:59a1abba4a95e8accac3",
-          "name": "8x8 LED Matrix (blue)",
-          "variant": "59a1abba4a95e8accac32240cad6d976",
+          "id": "physical:adafruit_5ee35b060de:vd386e0f797273537",
+          "name": "16x8 LED Matrix Backpack",
+          "variant": "adafruit_5ee35b060de3ea5b68d0a9a80ccde3bb_5_A4",
           "kind": "complete-module",
           "artwork": "source-backed-physical-artwork",
           "terminals": 4
         },
         {
-          "id": "physical:779aa53abe241a0f9c9b",
-          "name": "8x8 LED Matrix (green)",
-          "variant": "779aa53abe241a0f9c9b9c1b322808c3",
+          "id": "physical:adafruit_8842142a0bb:vb316b434020633e2",
+          "name": "16x8 LED Matrix Backpack",
+          "variant": "adafruit_8842142a0bb2f4614ba4c8a54500b228_4_CA",
           "kind": "complete-module",
           "artwork": "source-backed-physical-artwork",
           "terminals": 4
         },
         {
-          "id": "physical:d08d8fb72094ef93eb01",
-          "name": "8x8 LED Matrix (red)",
-          "variant": "d08d8fb72094ef93eb01b25b3230c413",
+          "id": "physical:adafruit_b4c060a3cb5:v22819d2041482a6e",
+          "name": "16x8 LED Matrix Backpack",
+          "variant": "adafruit_b4c060a3cb5092d85ad825ebe1cc2471_3_F9",
           "kind": "complete-module",
           "artwork": "source-backed-physical-artwork",
           "terminals": 4
-        },
-        {
-          "id": "physical:71be36327f6bce44601a",
-          "name": "8x8 LED Matrix (yellow)",
-          "variant": "71be36327f6bce44601aea5c672b3c4a",
-          "kind": "complete-module",
-          "artwork": "source-backed-physical-artwork",
-          "terminals": 4
-        },
-        {
-          "id": "physical:adafruit_f8fa0434274",
-          "name": "Adafruit 8x16 LED Matrix FeatherWing - Blue",
-          "variant": "adafruit_f8fa043427487952472de24190942c1f_1",
-          "kind": "complete-module",
-          "artwork": "source-backed-physical-artwork",
-          "terminals": 28
-        },
-        {
-          "id": "physical:adafruit_8a23caf1571",
-          "name": "Adafruit 8x16 LED Matrix FeatherWing - Pure Green",
-          "variant": "adafruit_8a23caf1571e68b3623f0559b00d1c1b_1",
-          "kind": "complete-module",
-          "artwork": "source-backed-physical-artwork",
-          "terminals": 28
-        },
-        {
-          "id": "physical:adafruit_6a354f2e356",
-          "name": "Adafruit 8x16 LED Matrix FeatherWing - Red",
-          "variant": "adafruit_6a354f2e35654e02f62553ea2f8d19b2_1",
-          "kind": "complete-module",
-          "artwork": "source-backed-physical-artwork",
-          "terminals": 28
         }
       ],
       "thumbnail": {
@@ -481,7 +481,7 @@
           "name": "MAX7219",
           "variant": "SparkFun-DigitalIC-MAX7219-DIP",
           "kind": "discrete-component",
-          "artwork": "ambiguous-source-artwork",
+          "artwork": "source-review-required",
           "terminals": 24
         },
         {
@@ -685,14 +685,6 @@
           "terminals": 4
         },
         {
-          "id": "physical:d8f1f3a1ef3d990af2c8",
-          "name": "HC-SR04 Ultrasonic Distance Sensor",
-          "variant": "hc-sr0489a24442a28f4051a3a8757dd4825d87",
-          "kind": "complete-module",
-          "artwork": "source-backed-physical-artwork",
-          "terminals": 4
-        },
-        {
           "id": "physical:13959_HC-SR04_TopVie",
           "name": "HC-SR04",
           "variant": "13959_HC-SR04_TopView_9267501b49355ea243ab03c892e650bf_3",
@@ -705,6 +697,14 @@
           "name": "HC-SR04",
           "variant": "HC-SR04 ultrasonic distance sensor_833917b6a1ab6dc57ad08a1d6458c0c5_3",
           "kind": "discrete-component",
+          "artwork": "source-backed-physical-artwork",
+          "terminals": 4
+        },
+        {
+          "id": "physical:d8f1f3a1ef3d990af2c8",
+          "name": "HC-SR04 Ultrasonic Distance Sensor",
+          "variant": "hc-sr0489a24442a28f4051a3a8757dd4825d87",
+          "kind": "physical-component",
           "artwork": "source-backed-physical-artwork",
           "terminals": 4
         }
@@ -773,6 +773,14 @@
           "terminals": 2
         },
         {
+          "id": "physical:SparkFun-Passives-RE:v1f0dbbba7e5a678a",
+          "name": "Array Chip Resistor",
+          "variant": "SparkFun-Passives-RESISTOR-ARRAY-0603-ARV",
+          "kind": "discrete-component",
+          "artwork": "source-backed-physical-artwork",
+          "terminals": 8
+        },
+        {
           "id": "physical:9ef368ca4f907c222008",
           "name": "Basic Flex Resistor",
           "variant": "force_sensor_resistor_025in_6in_5_FsrModuleID",
@@ -795,14 +803,6 @@
           "kind": "complete-module",
           "artwork": "source-backed-illustration",
           "terminals": 4
-        },
-        {
-          "id": "physical:Shunt_Resistor_1",
-          "name": "Shunt_Resistor",
-          "variant": "Shunt_Resistor_1",
-          "kind": "discrete-component",
-          "artwork": "source-backed-physical-artwork",
-          "terminals": 2
         },
         {
           "id": "physical:fda3a06d011cd722f05b",

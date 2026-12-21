@@ -429,6 +429,53 @@ function terminalWorld(n){
  const item=n.i<0?d:d.loads[n.i],p=Parts.model(item,n.i<0),o=layout()[n.i+1],a=p.pads.find(pad=>pad.id===n.pad)
  return o&&a?world(o,p,a,o.angle):null
 }
+// Overview labels can be suppressed when they would overlap. A focused pin
+// always has a readable callout at its actual electrical attachment point.
+window.CircuitMindSpotlightTerminal=(i,pad)=>{
+ const svg=map.querySelector('svg')
+ if(!svg)return
+ svg.querySelector('[data-pin-spotlight]')?.remove()
+ if(pad===null||pad===undefined)return
+ const item=i<0?d:d.loads[i]
+ if(!item)return
+ const p=Parts.model(item,i<0),pin=p.pads.find(a=>a.id===pad),point=terminalWorld({i,pad})
+ if(!pin||!point)return
+ const ns='http://www.w3.org/2000/svg',make=(tag,attrs)=>{
+  const el=document.createElementNS(ns,tag)
+  for(const [key,value] of Object.entries(attrs))el.setAttribute(key,String(value))
+  return el
+ }
+ const scale=Math.max(.1,map.clientWidth/view.w),font=13/scale
+ const name=pin.id+' · '+(pin.label||'Name unknown'),width=Math.min(view.w-12/scale,(name.length*7.9+20)/scale),height=25/scale
+ let x=point.x+14/scale
+ if(x+width>view.x+view.w-4/scale)x=point.x-width-14/scale
+ x=Math.max(view.x+4/scale,Math.min(x,view.x+view.w-width-4/scale))
+ const y=Math.max(view.y+4/scale,Math.min(point.y-height/2,view.y+view.h-height-4/scale))
+ const group=make('g',{'data-pin-spotlight':'true','pointer-events':'none'})
+ group.append(make('circle',{cx:point.x,cy:point.y,r:7/scale,fill:'none',stroke:'#e75838','stroke-width':2/scale}))
+ group.append(make('path',{d:'M'+point.x+' '+point.y+' L'+Math.max(x,Math.min(point.x,x+width))+' '+(y+height/2),stroke:'#e75838','stroke-width':1.5/scale}))
+ group.append(make('rect',{x,y,width,height,rx:4/scale,fill:'#183445',stroke:'#e75838','stroke-width':1/scale}))
+ const label=make('text',{x:x+8/scale,y:y+17/scale,'font-size':font,fill:'#fff','font-family':'monospace'})
+ label.textContent=name;group.append(label);svg.append(group)
+}
+window.CircuitMindLocateTerminal=(i,pad)=>{
+ const point=terminalWorld({i,pad})
+ if(!point)return false
+ autoFrame=false
+ const scale=Math.max(.1,map.clientWidth/view.w),factor=Math.min(1,scale/1.5)
+ const w=view.w*factor,h=view.h*factor
+ Object.assign(view,{x:point.x-w/2,y:point.y-h/2,w,h})
+ renderCanvas()
+ window.CircuitMindSpotlightTerminal(i,pad)
+ return true
+}
+for(const event of ['pointerover','focusin'])map.addEventListener(event,e=>{
+ const hit=e.target.closest?.('[data-node]')
+ if(hit){const node=padNode(hit);if(node)window.CircuitMindSpotlightTerminal(node.i,node.pad)}
+})
+for(const event of ['pointerout','focusout'])map.addEventListener(event,e=>{
+ if(e.target.closest?.('[data-node]'))window.CircuitMindSpotlightTerminal(0,null)
+})
 function describe(n){
  const r=Parts.ref(d,n)
  return r.item.name+' · '+r.pad.id+' · '+r.pad.label+' · '+(r.pad.detail||r.pad.kind)
