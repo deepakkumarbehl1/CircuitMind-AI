@@ -13,7 +13,8 @@
   }
  }
  const drivers={
-  'adafruit_136a07ae8aaf30250653a8807cd44496_1':{name:'BME280',sda:'SDI/SDA',scl:'SCK/SCL',sdaId:'connector11',sclId:'connector9'}
+  'adafruit_136a07ae8aaf30250653a8807cd44496_1':{name:'BME280',sda:'SDI/SDA',scl:'SCK/SCL',sdaId:'connector11',sclId:'connector9'},
+  'adafruit_42d5b33c5bec07b4d095001feeca45a1_7':{name:'SHT31-D',sda:'SDA',scl:'SCL',sdaId:'connector7',sclId:'connector6',resetId:'connector9'}
  }
  function controllerFor(p){
   const record=controllers[p?.variant]
@@ -50,8 +51,10 @@
     const sda=pinFor(i,driver.sdaId),scl=pinFor(i,driver.sclId)
     const scan=bus.scan(c,Parts,i,{assumeDefaults:true}),device=scan.devices?.find(d=>d.i===i)
     const pinLabelsMatch=p.pads.some(a=>a.id===driver.sdaId&&a.label===driver.sda)&&p.pads.some(a=>a.id===driver.sclId&&a.label===driver.scl)
-    const valid=!invalid&&pinLabelsMatch&&scan.ok&&device&&Number.isInteger(device.address)&&!scan.conflicts.some(x=>x.devices.some(d=>d.i===i))&&sda&&scl&&sda.ci===scl.ci&&sda.gpio!==scl.gpio
-    return {name:driver.name,bus:true,addr:valid?'0x'+device.address.toString(16):null,pin:valid?sda.gpio:NaN,clock:valid?scl.gpio:NaN}
+    const resetWired=driver.resetId&&edges.some(pair=>pair.some(n=>n.i===i&&n.pad===driver.resetId))
+    const valid=!invalid&&!resetWired&&pinLabelsMatch&&scan.ok&&device&&Number.isInteger(device.address)&&!scan.conflicts.some(x=>x.devices.some(d=>d.i===i))&&sda&&scl&&sda.ci===scl.ci&&sda.gpio!==scl.gpio
+    const issue=invalid?'Repair invalid physical wire terminals.':resetWired?'SHT31-D reset is wired. Verify its state before generating firmware.':!pinLabelsMatch?'The sensor pin mapping differs from its documented variant.':!scan.ok?'Verify the sensor I²C mode and separate SDA/SCL connections.':scan.conflicts?.length?'Resolve the I²C address conflict.':!valid?'Connect SDA and SCL to distinct documented pins on the same controller.':null
+    return {name:driver.name,bus:true,addr:valid?'0x'+device.address.toString(16):null,pin:valid?sda.gpio:NaN,clock:valid?scl.gpio:NaN,firmwareIssue:issue}
    }
    if(driver)return {name:driver.name,bus:true,addr:null,pin:NaN,clock:NaN}
    if(l.simulation?.model==='dc-supply')return {name:p?.name||l.name,firmwarePassive:true}

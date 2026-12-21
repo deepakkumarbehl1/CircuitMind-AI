@@ -50,10 +50,24 @@ async function main(){
    await click(...a);await click(...b)
   }
   await page.waitForFunction(()=>window.CircuitMindStudio.getCircuit().wires.length===4)
+  const withSht=process.env.CIRCUITMIND_DEMO_SHT31==='1'
+  if(withSht){
+   const sht=await page.evaluate(()=>window.CircuitMindPhysicalLibrary.search('Adafruit SHT31-D',{limit:100}).find(p=>window.CircuitMindModuleEvidence.evidenceFor(p)))
+   assert.ok(sht,'Documented SHT31-D variant must be available')
+   if(!(await page.locator('#filter').isVisible()))await page.locator('#studioAdd').click()
+   await page.locator('#filter').fill(sht.name);await page.locator('[data-profile-id="'+sht.id+'"][role], [data-profile-id="'+sht.id+'"]:visible').first().click()
+   if(await page.locator('#filter').isVisible())await page.locator('.component-drawer-heading button').click()
+   await page.locator('#fit').click()
+   for(const [a,b] of [[[3,'VIN'],[2,'positive']],[[3,'GND'],[2,'negative']],[[3,'SDA'],[1,'D5']],[[3,'SCL'],[1,'D6']]]){
+    await click(...a);await click(...b)
+   }
+   await page.waitForFunction(()=>window.CircuitMindStudio.getCircuit().wires.length===8)
+   parts.push({id:sht.id,name:sht.name})
+  }
   await capture('02-wired-studio')
   await page.getByText('Edit tools',{exact:true}).click()
   await page.locator('#replayWires').click()
-  await page.waitForFunction(()=>document.querySelectorAll('#map .wire-replaying').length===4)
+  await page.waitForFunction(n=>document.querySelectorAll('#map .wire-replaying').length===n,withSht?8:4)
   const animation=await page.locator('#map .wire-replaying').first().evaluate(el=>getComputedStyle(el).animationName)
   assert.equal(animation,'wire-draw')
   await capture('02b-wire-drawing')
@@ -79,6 +93,7 @@ async function main(){
   const sketch=await page.locator('#sketch').inputValue(),target=await page.locator('#targetName').innerText()
   if(!sketch)throw Error('Firmware generation blocked: '+target+' · '+await page.locator('#codeWarnings').innerText()+' · '+errors.join(' | '))
   assert.match(sketch,/Adafruit_BME280/);assert.match(sketch,/Wire\.begin\(5, 6\)/)
+  if(withSht){assert.match(sketch,/Adafruit_SHT31/);assert.match(sketch,/\.begin\(0x44\)/)}
   assert.match(target,/adafruit_feather_esp32s3_reversetft/)
   await capture('06-firmware-studio')
   const sketchDownload=page.waitForEvent('download');await page.locator('#downloadCode').click()
@@ -92,7 +107,7 @@ async function main(){
   assert.equal(serverSketch.code,sketch,'Browser and server must generate identical firmware')
   await page.reload();await page.waitForFunction(()=>document.documentElement.dataset.startup==='ready')
   const state=await page.evaluate(()=>({name:window.CircuitMindStudio.getProject().name,parts:window.CircuitMindStudio.getCircuit().loads.length,wires:window.CircuitMindStudio.getCircuit().wires.length}))
-  assert.equal(state.name,'BME280 environmental monitor');assert.equal(state.parts,3);assert.equal(state.wires,4)
+  assert.equal(state.name,'BME280 environmental monitor');assert.equal(state.parts,withSht?4:3);assert.equal(state.wires,withSht?8:4)
   await go('Architect');await capture('07-reopened-studio');assert.deepEqual(errors,[])
   fs.writeFileSync(out+'/report.json',JSON.stringify({parts,state,review,reading,wireReplay:animation,firmware:{target,generated:true},exported:download.suggestedFilename(),errors,scope:'Ideal BME280 register probe with virtual supply; no firmware compilation or physical hardware test.'},null,2)+'\n')
   console.log('Production project, wiring, review, probe, firmware view, export and reload passed')

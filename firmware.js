@@ -50,6 +50,7 @@ function firmwarePreflight(c,links=[]){
  const used=new Set((Array.isArray(links)?links:[]))
  for(const [i,load] of (Array.isArray(c?.loads)?c.loads:[]).entries()){
   if(load?.controller===true||load?.componentKind==='controller'||load?.firmwarePassive===true)continue
+  if(load?.firmwareIssue)errors.push(String(load.firmwareIssue))
   if(load?.requiresElectrical===true&&!load.electricalProfile)errors.push('Unresolved electrical requirements on '+String(load.name||'component')+' #'+(i+1)+'.')
   if(Array.isArray(load?.firmware?.libraries))for(const library of load.firmware.libraries){if(typeof library==='string'&&/^[A-Za-z0-9_.+ -]{1,100}$/.test(library))libraries.add(library);else errors.push('Invalid declared firmware library on '+String(load.name||'component')+'.')}
   if(Array.isArray(load?.firmware?.headers))for(const header of load.firmware.headers){if(typeof header==='string'&&/^[A-Za-z0-9_.-]{1,100}$/.test(header))headers.add(header);else errors.push('Invalid declared firmware header on '+String(load.name||'component')+'.')}
@@ -61,7 +62,7 @@ function firmwarePreflight(c,links=[]){
    if(!validPin(pin)||!validPin(clock)||pin===clock)errors.push('Missing distinct I2C assignment on '+String(load.name||'component')+' #'+(i+1)+'.')
    else if(!adapter?.validatePair(pin,clock))errors.push('Unsupported I2C pin pair '+pin+'/'+clock+' for '+c.board+'.')
    if(load.addr==null)errors.push('Missing I2C address on '+String(load.name||'component')+' #'+(i+1)+'.')
-   const supported=adapter?.libraries?.[load.name]
+   const supported=adapter?.libraries?.[load.name==='SHT31-D'?'SHT31':load.name]
    if(!supported)errors.push('No verified firmware adapter for '+String(load.name||'I2C component')+'.')
    else for(const library of supported)libraries.add(library)
    if(Number.isInteger(pin))used.add(pin);if(Number.isInteger(clock))used.add(clock)

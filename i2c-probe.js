@@ -5,8 +5,13 @@
  function addressFor(variant,defaultAddress,connected,same){
   const ads=variant==='adafruit_b5f9951570be0e9678775cd7193acf99_1'
   const bme=variant==='adafruit_136a07ae8aaf30250653a8807cd44496_1'
+  const sht=variant==='adafruit_42d5b33c5bec07b4d095001feeca45a1_7'
   if(!connected('ADDR')&&!connected('SDO/ADR'))return defaultAddress
   if(bme)return same('SDO/ADR','GND')?0x76:null
+  if(sht){
+   const low=same('ADDR','GND'),high=same('ADDR','VIN')
+   return low===high?null:high?0x45:0x44
+  }
   if(ads){
    const choices=[['GND',0x48],['VDD',0x49],['SDA',0x4a],['SCL',0x4b]]
    const matches=choices.filter(([pin])=>same('ADDR',pin))
@@ -26,7 +31,7 @@
    return sda&&scl?{i,name:p.name,sda,scl,address:e.i2cDefaultAddress??null,source:e.source,addressPins,
     chipSelect: e.fields.interfaces.value.includes('SPI')?pin('CS'):null,
     addressPin:pin('ADDR')||pin('SDO/ADR'),ground:pin('GND'),supply:pin('VDD')||pin('VIN'),
-    family:p.variant.startsWith('adafruit_b5f995')?'ads1115':p.variant.startsWith('adafruit_136a07')?'bme280':null}:null
+    family:p.variant.startsWith('adafruit_b5f995')?'ads1115':p.variant.startsWith('adafruit_136a07')?'bme280':p.variant==='adafruit_42d5b33c5bec07b4d095001feeca45a1_7'?'sht31':null}:null
   }
   const target=device(index)
   if(!target||!Number.isInteger(target.address))return {ok:false,error:'No documented I²C address for this device.'}
@@ -53,7 +58,7 @@
    const p=Parts.model(c.loads[d.i]),id=label=>p.pads.find(a=>String(a.label).toUpperCase()===label)?.id
    d.address=addressFor(p.variant,d.address,label=>!!id(label)&&touched.has(endpoint(d.i,id(label))),
     (a,b)=>!!id(a)&&!!id(b)&&find(endpoint(d.i,id(a)))===find(endpoint(d.i,id(b))))
-   d.addressSource=d.family==='ads1115'?'https://learn.adafruit.com/adafruit-4-channel-adc-breakouts/assembly-and-wiring':'https://learn.adafruit.com/working-with-multiple-i2c-devices/two-devices-using-alternate-address'
+   d.addressSource=d.family==='sht31'?'https://learn.adafruit.com/adafruit-sht31-d-temperature-and-humidity-sensor-breakout/pinouts':d.family==='ads1115'?'https://learn.adafruit.com/adafruit-4-channel-adc-breakouts/assembly-and-wiring':'https://learn.adafruit.com/working-with-multiple-i2c-devices/two-devices-using-alternate-address'
   }
   const addresses={}
   for(const d of devices)if(Number.isInteger(d.address))(addresses[d.address]??=[]).push(d)

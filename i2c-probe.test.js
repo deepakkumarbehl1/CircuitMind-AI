@@ -29,3 +29,12 @@ test('documented ADS1115 straps change addresses and ambiguous straps stay unkno
  r=probe.scan(unknown,Parts,0,{assumeDefaults:true})
  assert.equal(r.devices[1].address,null)
 })
+test('SHT31 address straps require a documented connection to VIN or ground',()=>{
+ const variant='adafruit_42d5b33c5bec07b4d095001feeca45a1_7'
+ const resolve=(connected,pairs)=>probe.addressFor(variant,0x44,p=>connected.includes(p),(a,b)=>pairs.includes(a+':'+b))
+ assert.equal(resolve([],[]),0x44)
+ assert.equal(resolve(['ADDR'],['ADDR:VIN']),0x45)
+ assert.equal(resolve(['ADDR'],['ADDR:GND']),0x44)
+ assert.equal(resolve(['ADDR'],[]),null)
+ assert.equal(resolve(['ADDR'],['ADDR:VIN','ADDR:GND']),null)
+})

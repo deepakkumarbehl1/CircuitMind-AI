@@ -7,7 +7,7 @@ function parts(){
  for(const f of ['pin-agreement-signature.js','coreLibrary.js','adafruitLibrary.js','kicadPackageLibrary.js','imported-library.js','electrical-profiles.js','module-electrical-evidence.js','board-pin-evidence.js','source-pin-repairs.js','source-internal-buses.js','source-label-repairs.js','package-art-evidence.js','package-art-manifest.js','shared-module-art-manifest.js','shared-source-illustrations.js','reference-modules.js','catalog.js'])
   vm.runInContext(fs.readFileSync(f,'utf8'),context,{filename:f})
  const lib=context.window.CircuitMindPhysicalLibrary
- profiles=[lib.search('Adafruit BME280').find(p=>context.window.CircuitMindModuleEvidence.evidenceFor(p)),lib.search('ESP32-S3 Reverse TFT Feather',{limit:100}).find(p=>p.name==='Adafruit ESP32-S3 Reverse TFT Feather')]
+ profiles=[lib.search('Adafruit BME280').find(p=>context.window.CircuitMindModuleEvidence.evidenceFor(p)),lib.search('ESP32-S3 Reverse TFT Feather',{limit:100}).find(p=>p.name==='Adafruit ESP32-S3 Reverse TFT Feather'),lib.search('Adafruit SHT31-D').find(p=>context.window.CircuitMindModuleEvidence.evidenceFor(p))]
  assert.ok(profiles.every(Boolean));return profiles
 }
 function fixture(){
@@ -44,4 +44,15 @@ test('documented address straps and multiple controller ambiguity are preserved'
  assert.match(firmware.generateSketch(c).code,/sensor1\.begin\(0x76\)/)
  c.loads.push({...c.loads[1]})
  assert.ok(firmware.generateSketch(c).errors.some(e=>e.includes('ownership')))
+})
+test('second documented sensor shares the physical bus and resolves its address strap',()=>{
+ const c=fixture(),[,,sht]=parts(),board=c.loads[1].definition,id=(p,label)=>p.pads.find(x=>x.label===label).id
+ c.loads.push({name:sht.name,definition:sht})
+ c.wires.push([{i:2,pad:id(sht,'SDA')},{i:1,pad:id(board,'D5')}],[{i:2,pad:id(sht,'SCL')},{i:1,pad:id(board,'D6')}])
+ let result=firmware.generateSketch(c)
+ assert.deepEqual(result.errors,[]);assert.match(result.code,/Adafruit_SHT31/);assert.match(result.code,/sensor2\.begin\(0x44\)/)
+ c.wires.push([{i:2,pad:id(sht,'ADDR')},{i:2,pad:id(sht,'VIN')}])
+ result=firmware.generateSketch(c);assert.match(result.code,/sensor2\.begin\(0x45\)/)
+ c.wires.push([{i:2,pad:id(sht,'RST')},{i:2,pad:id(sht,'GND')}])
+ result=firmware.generateSketch(c);assert.equal(result.code,'');assert.ok(result.errors.some(e=>e.includes('reset is wired')))
 })
