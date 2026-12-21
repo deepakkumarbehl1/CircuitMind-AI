@@ -525,3 +525,12 @@ The live Studio and CircuitGuard now support source-bound A4988 logic and motor 
 
 ## ADS1115 manufacturer limits
 [Source-backed ADS1115 limits](../competition/verification/visual-usability/ads1115-manufacturer-limits/README.md) now participate in CircuitGuard. Full manufacturer verification of all variants remains open.
+
+## Manufacturer verification follow-up
+
+The [current source-evidence report](../competition/verification/visual-usability/bosch-st-sensor-limits/README.md)
+records regulated-rail checks, display SPI checks, readable inspector evidence
+and reusable PCB matching. The runtime registry contains 34 partial source-backed
+profiles among 6,104 searchable records. Three profiles have matched PCB
+positions. No profile has complete manufacturer verification. Continue with
+pinned, licensed board files and exact revision evidence as they become available.

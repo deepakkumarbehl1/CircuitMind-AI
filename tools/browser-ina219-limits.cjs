@@ -43,7 +43,7 @@ async function main(){
   await page.locator('#pick').selectOption('0')
   const evidence=page.locator('#studioSelectedEvidence')
   if(!(await evidence.evaluate(el=>el.open)))await evidence.locator('summary').click()
-  assert.match(await evidence.getByRole('link',{name:'senseAbsolute source ↗'}).getAttribute('href'),/ti\.com/)
+  assert.match(await evidence.getByRole('link',{name:'Sense absolute source ↗'}).getAttribute('href'),/ti\.com/)
   await page.locator('#nav [data-go="Review"]').click()
   const advanced=page.locator('#reviewAdvanced')
   if(!(await advanced.evaluate(el=>el.open)))await advanced.locator('summary').first().click()

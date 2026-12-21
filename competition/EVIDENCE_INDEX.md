@@ -125,3 +125,5 @@ The previous assistant response and the current thread’s prior prompts are par
 [PCA9685 and TCA9548A checks](verification/visual-usability/tca9548a-pca9685-limits/README.md) records source-backed rail and address checks.
 
 [RTC and DAC checks](verification/visual-usability/rtc-dac-limits/README.md) records backup supply and address strap limits.
+
+[Bosch and ST sensor limits](verification/visual-usability/bosch-st-sensor-limits/README.md) records regulated-rail checks and current evidence coverage.

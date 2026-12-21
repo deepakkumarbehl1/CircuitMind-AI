@@ -3,6 +3,57 @@ const {evidenceFor}=require('./module-electrical-evidence')
 const {applyElectricalEvidence}=require('./electrical-bridge')
 const {inspectElectricalSafety,studioSafetyTopology}=require('./electrical-safety')
 
+test('documented display SPI roles detect missing and shared chip selects on physical nets',()=>{
+ const w=registry(),lib=w.CircuitMindPhysicalLibrary
+ const parts=['Mini TFT Display','2.13in eInk Breakout Rev D'].map(q=>lib.search(q).find(p=>p.libraryElectricalEvidence))
+ const loads=parts.map(p=>w.CircuitMindParts.peripheral(p))
+ const pin=(i,label)=>parts[i].pads.find(p=>p.label===label).id
+ const wire=(a,pa,b,pb)=>[{i:a,pad:pin(a,pa)},{i:b,pad:pin(b,pb)}]
+ const wires=[wire(0,'SCK',1,'SCLK')]
+ const resolve=e=>({pad:parts[e.i].pads.find(p=>p.id===e.pad)})
+ const audit=()=>inspectElectricalSafety(studioSafetyTopology({loads},wires,resolve)).findings
+ assert.equal(audit().filter(f=>f.rule==='CM-SPI-007').length,2)
+ wires.push(wire(0,'TFTCS',1,'DISPCS'))
+ assert.ok(!audit().some(f=>f.rule==='CM-SPI-007'))
+ assert.ok(audit().some(f=>f.rule==='CM-SPI-005'))
+})
+
+test('display profiles distinguish SPI chip selects, SD output and power requirements',()=>{
+ const w=registry(),lib=w.CircuitMindPhysicalLibrary
+ for(const [query,select] of [['Mini TFT Display','TFTCS'],['2.13in eInk Breakout Rev D','DISPCS']]){
+  const p=lib.search(query).find(p=>p.libraryElectricalEvidence)
+  assert.ok(p,query)
+  const e=p.libraryElectricalEvidence,functions=e.fields.pinFunctions.value
+  const label=name=>functions[p.pads.find(a=>a.label===name).id]
+  assert.deepEqual(Array.from(e.fields.interfaces.value),['SPI'])
+  assert.match(label(select),/chip select/)
+  assert.match(label('SDCS'),/chip select/)
+  assert.match(label('MISO'),/output/)
+  assert.equal(e.fields.operatingVoltage.normalized.maximum,5)
+ }
+})
+
+test('Bosch and ST IC supply checks use the regulated breakout pin, not board VIN',()=>{
+ const w=registry(),lib=w.CircuitMindPhysicalLibrary
+ for(const [query,regulated,nominal,limit,source] of [
+  ['BME280','3.3V',3.3,3.6,/bosch-sensortec/],['VL53L0X','2.8V',2.8,3.5,/st\.com/]]){
+  const p=lib.search(query).find(p=>p.libraryElectricalEvidence),load=w.CircuitMindParts.peripheral(p)
+  const pin=label=>p.pads.find(a=>a.label.toUpperCase()===label).id
+  const ids=['VIN',regulated,'GND'].map(pin)
+  load.stressOperating={terminalVoltages:Object.fromEntries(ids.map((id,i)=>[id,{volts:[5,nominal,0][i],reference:'bench'}]))}
+  const wires=ids.map((pad,i)=>[{i:0,pad},{i:i+1,pad:'test'}])
+  const resolve=e=>e.i===0?{pad:p.pads.find(a=>a.id===e.pad)}:{pad:{kind:'unknown'}}
+  const findings=()=>inspectElectricalSafety(studioSafetyTopology({loads:[load,{},{},{}]},wires,resolve)).findings
+  assert.ok(load.electricalEvidence.supplyRails.some(r=>source.test(r.source)))
+  assert.ok(!findings().some(f=>f.rule==='CM-RAIL-001'))
+  load.stressOperating.terminalVoltages[ids[1]].volts=limit+0.01
+  const fault=findings().find(f=>f.rule==='CM-RAIL-001')
+  assert.ok(fault);assert.match(fault.source,source)
+  load.stressOperating.terminalVoltages[ids[1]].volts=limit
+  assert.ok(!findings().some(f=>f.rule==='CM-RAIL-001'))
+ }
+})
+
 test('DS3231 backup supply and MCP4725 address strap use documented independent roles',()=>{
  const w=registry(),lib=w.CircuitMindPhysicalLibrary
  const rtc=lib.search('Adafruit DS3231').find(p=>p.libraryElectricalEvidence)
@@ -185,8 +236,8 @@ test('all reviewed variants expose bound, source-backed partial profiles and rej
   for(const p of page.items)if(p.libraryElectricalEvidence)found.push(p)
   if(offset+500>=page.total)break
  }
- assert.equal(found.length,32)
- assert.equal(new Set(found.map(p=>p.variant)).size,32)
+ assert.equal(found.length,34)
+ assert.equal(new Set(found.map(p=>p.variant)).size,34)
  for(const p of found){
   const e=p.libraryElectricalEvidence
   assert.equal(e.status,'partial')

@@ -15,6 +15,13 @@ if(!row)throw Error('Exact Fritzing variant not found')
 const repair=require('../source-pin-repairs.js').find(r=>r.id===row[0]&&r.variant===row[5]&&r.previousArtwork===row[6])
 if(repair){row=row.slice();row[6]=repair.artwork;row[7]=repair.w;row[8]=repair.h;row[9]=repair.pads}
 const pads=new Map(row[9].map(([id,label,x,y])=>[id,{id,label,x,y}]))
+if(process.argv.includes('--suggest')){
+ const {matchBoardTerminals}=require('./match-board-terminals.cjs')
+ const candidates=matchBoardTerminals(board,[...pads.values()],{aliases:config.netAliases||{}})
+ console.log(JSON.stringify({variant:config.variant,boardSha256:board.sha256,
+  status:'review-required',candidates},null,2))
+ process.exit(0)
+}
 const boardPads=new Map(board.elements.flatMap(e=>e.pads.map(p=>[e.name+':'+p.id,p])))
 const elements=new Map(board.elements.map(element=>[element.name,element]))
 const mapping=new Map(config.mappings.map(([key,id,kind,expectedNet])=>{

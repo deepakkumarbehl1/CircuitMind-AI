@@ -1031,19 +1031,38 @@ function edit(){
   evidencePanel.hidden=!evidence
   evidenceBody.replaceChildren()
   if(evidence){
+     const status=document.createElement('p')
+     status.textContent=evidence.status==='verified'?'Reviewed manufacturer evidence':'Partial manufacturer evidence · Check the exact hardware revision.'
+     evidenceBody.append(status)
    const fieldLinks=[]
+     const fieldLabel=key=>{
+      const words=String(key).replace(/([a-z0-9])([A-Z])/g,'$1 $2').split(' ')
+      const acronyms={adc:'ADC',io:'I/O',i2c:'I²C',spi:'SPI',gpio:'GPIO',pwm:'PWM'}
+      return words.map((word,i)=>acronyms[word.toLowerCase()]||(i===0?word[0].toUpperCase()+word.slice(1):word.toLowerCase())).join(' ')
+     }
    for(const [key,field] of Object.entries(evidence.fields||{})){
     if(key==='pinFunctions')continue
     const row=document.createElement('p')
-    row.textContent=key+': '+(Array.isArray(field.value)?field.value.join(', '):String(field.value??'Unknown'))
+      row.textContent=fieldLabel(key)+': '+(Array.isArray(field.value)?field.value.join(', '):String(field.value??'Unknown'))
     evidenceBody.append(row)
+      if(field.ratingType){const rating=document.createElement('small');rating.textContent=fieldLabel(field.ratingType.replaceAll('-',' '));evidenceBody.append(rating)}
     if(field.condition){const condition=document.createElement('small');condition.textContent=field.condition;evidenceBody.append(condition)}
     if(/^https:\/\//i.test(field.source||'')&&field.source!==evidence.source){
      const link=document.createElement('a');link.href=field.source;link.target='_blank';link.rel='noopener noreferrer'
-     link.textContent=key+' source ↗';fieldLinks.push(link)
+       link.textContent=fieldLabel(key)+' source ↗';fieldLinks.push(link)
     }
    }
    for(const condition of evidence.conditions||[]){const row=document.createElement('p');row.textContent=condition;evidenceBody.append(row)}
+     if(evidence.unknownFields?.length){
+      const unknown=document.createElement('p')
+      unknown.textContent='Still unverified: '+evidence.unknownFields.join(', ')
+      evidenceBody.append(unknown)
+     }
+     if(evidence.conflicts?.length){
+      const conflict=document.createElement('p')
+      conflict.textContent='Conflicting evidence requires review: '+evidence.conflicts.map(String).join(', ')
+      evidenceBody.append(conflict)
+     }
    if(/^https:\/\//i.test(evidence.source||'')){
     const link=document.createElement('a');link.href=evidence.source;link.target='_blank';link.rel='noopener noreferrer';link.textContent='Manufacturer guide ↗';evidenceBody.append(link)
    }

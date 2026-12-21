@@ -73,7 +73,7 @@ async function main(){
   const eeprom=await place('Adafruit 24LC32',true)
   const memoryPanel=page.locator('#studioSelectedEvidence')
   if(!(await memoryPanel.evaluate(el=>el.open)))await memoryPanel.locator('summary').click()
-  assert.match(await memoryPanel.innerText(),/operatingVoltage: 3–5 V/)
+  assert.match(await memoryPanel.innerText(),/Operating voltage: 3–5 V/)
   assert.equal(await memoryPanel.locator('a').getAttribute('href'),eeprom.libraryElectricalEvidence.source)
   assert.deepEqual(errors,[])
   fs.writeFileSync(out+'/browser.json',JSON.stringify({variant:driver.variant,eepromVariant:eeprom.variant,

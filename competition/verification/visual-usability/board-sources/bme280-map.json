@@ -9,6 +9,15 @@
   "source": "https://github.com/adafruit/Adafruit-BME280-Breakout-PCB/blob/93e2b97928ba906ba19b265e9f2d0024d29472f0/Adafruit%20BME280.brd",
   "license": "CC BY-SA 3.0",
   "attribution": "Adafruit Industries, Adafruit BME280 PCB. Extracted pad coordinates and net names.",
+  "netAliases": {
+    "VIN": "5.0V",
+    "3.3V": "3.3V",
+    "GND": "GND",
+    "SCK/SCL": "SCK/SCL_5V",
+    "SDO/ADR": "SDO/ADR_3V",
+    "SDI/SDA": "SDI/SDA_5V",
+    "CS": "CS_5V"
+  },
   "anchors": [
     "JP2:1",
     "JP2:7"

@@ -889,6 +889,60 @@
  rtc.extraFields={backupSupply:{value:'2.3–5.5 V',ratingType:'recommended-operating',
   condition:'BAT is connected to the backup battery positive pad. Use a compatible battery.'},
   squareWaveOutput:{value:'Open drain',ratingType:'board-guidance',condition:'32K and SQW require pull-ups to read their outputs.'}}
+ // These are IC limits. The pinned breakout PCB connects the exposed regulated
+ // output to the IC supply. Never apply the IC limits directly to board VIN.
+ const bme=guides['adafruit_136a07ae8aaf30250653a8807cd44496_1']
+ const bosch='https://www.bosch-sensortec.com/media/boschsensortec/downloads/datasheets/bst-bme280-ds002.pdf#page=2'
+ bme.rails=[{pin:'3.3V',ground:'GND',minimum:1.71,maximum:3.6,source:bosch}]
+ bme.manufacturerSpecs={
+  dieIoSupply:{value:'1.2–3.6 V',ratingType:'recommended-operating',source:bosch,condition:'BME280 VDDIO at the IC.'},
+  dieHumidityPressureTemperatureCurrent:{value:'3.6 µA at 1 Hz',ratingType:'typical',source:bosch,condition:'BME280 IC, humidity, pressure and temperature enabled. Board current is additional.'},
+  dieInterfaceRates:{value:'I²C up to 3.4 MHz; SPI up to 10 MHz',ratingType:'device-guidance',source:bosch,condition:'IC limits. Board wiring and level shifters may impose lower limits.'}}
+ const tof=guides['adafruit_f744bdce577b81d3e9eea180f60030cf_7']
+ const st='https://www.st.com/resource/en/datasheet/vl53l0x.pdf#page=19'
+ tof.rails=[{pin:'2.8V',ground:'GND',minimum:2.6,maximum:3.5,source:st}]
+ tof.manufacturerSpecs={
+  dieSupplyAbsolute:{value:'−0.5 to 3.6 V',ratingType:'absolute-maximum',source:st,condition:'VL53L0X AVDD stress limits, not operating limits.'},
+  dieIoAbsolute:{value:'−0.5 to 3.6 V',ratingType:'absolute-maximum',source:st,condition:'VL53L0X SCL, SDA, XSHUT and GPIO1 at the IC. Board level shifting may differ.'},
+  dieIoModes:{value:'1.6–1.9 V standard; 2.6–3.5 V in 2V8 mode',ratingType:'recommended-operating',source:st,condition:'IC IOVDD. The 2V8 mode requires configuration; XSHUT high requires AVDD on.'},
+  dieTemperature:{value:'−20 to 70 °C',ratingType:'recommended-operating',source:st,condition:'VL53L0X IC operating temperature.'}}
+ const miniTft='adafruit_18b408b6e281d5087d000f80dab50556_7'
+ const epaper='Adafruit-_ab6b07bd4f92b09f7ceef6e7d1176f23_1'
+ guides[miniTft]={
+  name:'Adafruit Mini TFT Display - 0.96in 160x80',
+  source:'https://learn.adafruit.com/adafruit-mini-tft-0-dot-96-inch-180x60-breakout?view=all',
+  voltage:[3,5],interfaces:['SPI'],
+  pins:{VIN:'Board supply input','3.3V':'Regulated output',GND:'Power and signal ground',
+   SCK:'SPI clock input',MISO:'SD card data output, 3.3 V logic',MOSI:'SPI data input',
+   TFTCS:'Display chip select',TFTRST:'Display reset input',DC:'Display data or command select',
+   SDCS:'SD card chip select',BACKLIGHT:'Backlight PWM control'},
+  notes:['The TFT is write-only. MISO is used for the SD card.',
+   'Display revisions can require different initialization code.'],
+  spiSignals:{SCK:'spi-sck-in',MOSI:'spi-mosi-in',MISO:'spi-miso-out',TFTCS:'spi-cs-in',SDCS:'spi-cs-in'},
+  requiredSpiSelects:[{signal:'SCK',select:'TFTCS'}],
+  extraFields:{backlightCurrent:{value:'About 25 mA with full backlight',ratingType:'typical',
+   condition:'Board current varies with backlight use. This is not a maximum rating.'},
+   regulator:{value:'3.3 V, 150 mA onboard LDO',ratingType:'board-guidance',
+    condition:'Regulator rating is not the available external load current.'}}
+ }
+ guides[epaper]={
+  name:'Adafruit 2.13in eInk Breakout Rev D',
+  source:'https://learn.adafruit.com/adafruit-2-13-eink-display-breakouts-and-featherwings?view=all',
+  voltage:[3,5],interfaces:['SPI'],
+  pins:{VIN:'Board supply input','3.3V':'Regulated output',GND:'Power and signal ground',
+   SCLK:'SPI clock input',MISO:'SD or SRAM data output',MOSI:'SPI data input',
+   DISPCS:'Display chip select',DC:'Display data or command select',SRAMCS:'SRAM chip select',
+   SDCS:'SD card chip select',RESET:'Display reset input',BUSY:'Display busy output',ENABLE:'Regulator enable input, active high'},
+  notes:['The display is write-only. MISO is used for SD and SRAM.',
+   'Pulling ENABLE low removes power from the display, SRAM and SD card. Reinitialize after power returns.'],
+  spiSignals:{SCLK:'spi-sck-in',MOSI:'spi-mosi-in',MISO:'spi-miso-out',
+   DISPCS:'spi-cs-in',SRAMCS:'spi-cs-in',SDCS:'spi-cs-in'},
+  requiredSpiSelects:[{signal:'SCLK',select:'DISPCS'}]
+ }
+ Object.assign(bindings,{
+  [miniTft]:['6a0dc8f3dee97bf5350b2ce6a858e6da2c37579e91049961d859193cf7703e2a',['ec7efb71d6e30a49']],
+  [epaper]:['b675022f4ed7f05246cea65234328a89a9a74143e258123744039db84eb97a4b',['810d3ef7e6a5fe0f']]
+ })
  guides['adafruit_b21ee4c5056f980ff4c35523d2cbe416_1'].deviceLimits={
   source:'https://www.ti.com/lit/ds/symlink/ina219.pdf#page=4',
   supply:{pin:'VCC',ground:'GND',minimum:3,maximum:5.5},
@@ -913,6 +967,7 @@
    pinFunctions:{value:Object.fromEntries(pads.map(p=>[p.id,guide.pins[String(p.label).toUpperCase()]])),source}
   }
   for(const [key,field] of Object.entries(guide.extraFields||{}))fields[key]={...field,source}
+  for(const [key,field] of Object.entries(guide.manufacturerSpecs||{}))fields[key]=field
   if(guide.adcInputs){
    const a=guide.adcInputs
    fields.adcInputOperating={value:'GND to VDD',source:a.source,ratingType:'recommended-operating',condition:a.condition}
@@ -937,11 +992,14 @@
    supplyId:pads.find(p=>String(p.label).toUpperCase()===guide.adcInputs.supply)?.id,
    groundId:pads.find(p=>String(p.label).toUpperCase()===guide.adcInputs.ground)?.id}:null
   const supplyRails=(guide.rails||[]).map(r=>({pinIds:pads.filter(p=>String(p.label).toUpperCase()===r.pin).map(p=>p.id),
-   groundIds:pads.filter(p=>String(p.label).toUpperCase()===r.ground).map(p=>p.id),minimum:r.minimum,maximum:r.maximum,source}))
+   groundIds:pads.filter(p=>String(p.label).toUpperCase()===r.ground).map(p=>p.id),minimum:r.minimum,maximum:r.maximum,source:r.source||source}))
   const d=guide.deviceLimits,pinIds=label=>pads.filter(p=>String(p.label).toUpperCase()===label).map(p=>p.id)
   const pinId=label=>pinIds(label)[0]
   const separateRails=(guide.separateRails||[]).map(r=>({logicIds:pinIds(r.logic),
    loadIds:r.load.flatMap(pinIds),source}))
+  const spiSignals=Object.fromEntries(Object.entries(guide.spiSignals||{}).flatMap(([label,role])=>
+   pinIds(label).map(id=>[id,role])))
+  const requiredSpiSelects=(guide.requiredSpiSelects||[]).map(r=>({signalIds:pinIds(r.signal),selectIds:pinIds(r.select),source}))
   if(d){
    const r=d.supply
    supplyRails.push({pinIds:pinIds(r.pin),groundIds:pinIds(r.ground),minimum:r.minimum,maximum:r.maximum,source:d.source})
@@ -950,9 +1008,9 @@
    negativeId:pinId(d.differential.negative),groundId:pinId(d.differential.ground),source:d.source,
    positiveIds:pinIds(d.differential.positive),negativeIds:pinIds(d.differential.negative),groundIds:pinIds(d.differential.ground),
    commonModeSource:'https://www.ti.com/product/INA219'}:null
-  return {identity:profile.name,variant:profile.variant,source,sources:[source,...(guide.adcInputs?[guide.adcInputs.source]:[]),...(d?[d.source,'https://www.ti.com/product/INA219']:[])],status:'partial',fields,supplyRails,separateRails,adcInputs,differentialInputs,
+  return {identity:profile.name,variant:profile.variant,source,sources:[...new Set([source,...Object.values(guide.manufacturerSpecs||{}).map(s=>s.source),...(guide.adcInputs?[guide.adcInputs.source]:[]),...(d?[d.source,'https://www.ti.com/product/INA219']:[])])],status:'partial',fields,supplyRails,separateRails,adcInputs,differentialInputs,spiSignals,requiredSpiSelects,
    i2cPins:guide.i2cPins||null,addressStraps:guide.addressStraps||null,
-   conditions:guide.notes,conflicts:[],evidence:[],unknownFields:['absoluteMaximum','current','thermal limits','physical revision'],
+   conditions:guide.notes,conflicts:[],evidence:[],unknownFields:['complete board absolute limits','total board current','board thermal limits','physical revision'],
    document:{name:'Adafruit manufacturer pinout guide',variant:profile.variant},i2cDefaultAddress:guide.address??null}
  }
  const api={evidenceFor}

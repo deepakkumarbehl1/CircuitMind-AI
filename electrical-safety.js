@@ -43,7 +43,8 @@ function studioSafetyTopology(circuit, edges, resolvePad) {
     role:resolvePad(endpoint).kind==='ground'?'ground':'unknown',
     powerState:part?.stressOperating?.powerState,
     reserved:resolvePad(endpoint).locked===true,
-    activeFunctions:part?.stressOperating?.pinFunctions?.[endpoint.pad],
+    activeFunctions:part?.stressOperating?.pinFunctions?.[endpoint.pad]||
+     (part?.electricalEvidence?.spiSignals?.[endpoint.pad]?[part.electricalEvidence.spiSignals[endpoint.pad]]:undefined),
     frequencyHz:part?.stressOperating?.pinFrequencyHz?.[endpoint.pad],
     pinCapabilities:part?.stressRatings?.pinCapabilities?.[endpoint.pad],
     inputLimit:part?.stressRatings?.inputLimits?.[endpoint.pad],
@@ -92,9 +93,17 @@ function studioSafetyTopology(circuit, edges, resolvePad) {
   if(!endpoints.has(a)||!endpoints.has(b)||root(a)===root(b))continue
   i2cDevices.push({name:load.name,address,sda:root(a),scl:root(b),source:evidence.source})
  }
+ const spiDevices=[]
+ for(const [i,load] of circuit.loads.entries()){
+  for(const group of load.electricalEvidence?.requiredSpiSelects||[]){
+   const wired=ids=>ids.some(pad=>endpoints.has(key({i,pad})))
+   if(group.source&&wired(group.signalIds)&&!wired(group.selectIds))
+    spiDevices.push({name:load.name,source:group.source})
+  }
+ }
  return {loads:circuit.loads.map((load,index) => ({
   ...load,id:'instance:' + index,stressRatings:componentStressBinding(load)
- })),nets,i2cDevices,powerTree:circuit.powerTree,powerSources:circuit.powerSources,regulators:circuit.regulators}
+ })),nets,i2cDevices,spiDevices,powerTree:circuit.powerTree,powerSources:circuit.powerSources,regulators:circuit.regulators}
 }
 
 function inspectWiredInterfaces(nets,add){
@@ -137,13 +146,13 @@ function inspectWiredInterfaces(nets,add){
    add('CM-SPI-003','Review','Shared MISO outputs require verified chip-select isolation and tri-state behavior.',extra)
   }else if(outputs>1){
    add('CM-SPI-003','Critical','Multiple SPI outputs drive this wire net.',extra)
+  }else if(spi[0].line==='cs'&&inputs>1){
+   add('CM-SPI-005','Review','Multiple SPI devices share chip-select. Verify that simultaneous selection is intentional and supported.',extra)
   }else if(!outputs||!inputs){
    const missingSelect=spi[0].line==='cs'&&terminals.length===1&&inputs>0
    add('CM-SPI-004',missingSelect?'Critical':'Unknown',
     'Verify a corresponding SPI '+spi[0].line.toUpperCase()+' endpoint on this wire net.',
     {...extra,verification:missingSelect?'deterministic':'unknown'})
-  }else if(spi[0].line==='cs'&&inputs>1){
-   add('CM-SPI-005','Review','Multiple SPI devices share chip-select. Verify that simultaneous selection is intentional and supported.',extra)
   }
  }
 }
@@ -180,6 +189,9 @@ function inspectElectricalSafety(circuit={}){
  const findings=[],loads=Array.isArray(circuit.loads)?circuit.loads:[],nets=Array.isArray(circuit.nets)?circuit.nets:Array.isArray(circuit.wires)?circuit.wires:[]
  const add=(rule,severity,message,extra={})=>{const verification=extra.verification||'deterministic';const classification=extra.classification||(verification==='unknown'?'missing-specification':extra.calculation?.method==='bracketed-conservative'?'conservative-estimate':extra.calculation?'calculated-risk':'deterministic-incompatibility');const consequence=extra.consequence||(severity==='Critical'?'Continuing with this condition may damage hardware or create an unsafe operating state.':severity==='Unknown'?'Safety cannot be established until the missing specification or operating evidence is supplied.':'This condition may cause unreliable operation and requires engineering review.');findings.push({rule,severity,message,verification,classification,affected:extra.affected||[],terminals:extra.terminals||[],source:extra.source||null,correction:extra.correction||null,recommendation:extra.recommendation||null,calculation:extra.calculation||null,consequence,missingComponent:extra.missingComponent||null})}
  const defaultBuses=new Map()
+ for(const device of circuit.spiDevices||[])
+  add('CM-SPI-007','Review',device.name+' has a wired SPI clock but no verified display chip-select connection.',
+   {affected:[device.name],source:device.source,correction:'Connect the documented chip-select to a controller or verify its hardware bias.'})
  for(const device of circuit.i2cDevices||[]){
   const key=JSON.stringify([device.sda,device.scl,device.address]),prior=defaultBuses.get(key)
   if(prior)add('CM-I2C-002','Review',device.name+' may share a documented I2C address with '+prior.name+'.',{affected:[prior.name,device.name],source:device.source,correction:'Confirm the configured addresses and change one or isolate the buses.'})
