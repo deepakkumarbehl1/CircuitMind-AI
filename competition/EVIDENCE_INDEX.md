@@ -64,3 +64,4 @@ The previous assistant response and the current thread’s prior prompts are par
 [Source mapping repair and verification](sessions/visual-source-repair-followup.md) records the latest browser and registry evidence.
 [Module electrical evidence follow-up](sessions/module-electrical-evidence-followup.md) records source-backed partial profiles and real browser verification.
 [Shared adapter artwork follow-up](sessions/shared-adapter-art-followup.md) records source matching and browser evidence.
+[Internal topology follow-up](sessions/internal-topology-followup.md) records source-declared bus integration and real canvas verification.

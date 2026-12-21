@@ -424,7 +424,7 @@ function auditStudioCircuit(circuit,index,result=verifyCircuit(project,index,cir
  let topology
  if(typeof inspectElectricalSafety==='function'){
   try{
-   topology=studioSafetyTopology(circuit,Parts.edges(circuit),endpoint=>Parts.ref(circuit,endpoint)?.pad)
+   topology=studioSafetyTopology(circuit,Parts.electricalEdges(circuit),endpoint=>Parts.ref(circuit,endpoint)?.pad)
    result.safety=inspectElectricalSafety(topology)
    result.issues.push(...result.safety.findings.map(f=>[f.severity,f.message,f]))
   }catch(error){

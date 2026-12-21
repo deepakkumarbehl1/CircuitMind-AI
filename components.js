@@ -179,6 +179,34 @@ const Parts=(()=>{
   }
   return out
  }
+ // Source-declared internal buses join electrical nets without adding visible wires.
+ function electricalEdges(c){
+  const out=edges(c), touched=new Map(), emitted=new Set(out.map(edgeKey))
+  const touch=n=>{if(!touched.has(n.i))touched.set(n.i,new Set());touched.get(n.i).add(n.pad)}
+  for(const pair of out)for(const n of pair)touch(n)
+  for(const [i,seen] of touched){
+   const item=i<0?c:c.loads[i]
+   if(!item)continue
+   const m=model(item,i<0),valid=new Set(m.pads.map(p=>p.id))
+   const groups=(Array.isArray(m.internal)?m.internal:[]).filter(g=>Array.isArray(g))
+    .map(g=>[...new Set(g.filter(id=>typeof id==='string'&&valid.has(id)))])
+   let changed=true
+   while(changed){
+    changed=false
+    for(const group of groups){
+     if(group.length<2||!group.some(id=>seen.has(id)))continue
+     const a={i,pad:group[0]}
+     for(const id of group){
+      if(!seen.has(id)){seen.add(id);changed=true}
+      if(id===a.pad)continue
+      const pair=[a,{i,pad:id}],key=edgeKey(pair)
+      if(!emitted.has(key)){emitted.add(key);out.push(pair)}
+     }
+    }
+   }
+  }
+  return out
+ }
  const same=(a,b)=>a.i===b.i&&a.pad===b.pad
  function connect(c,a,b,remove=false){
   if(a.i>b.i)return connect(c,b,a,remove)
@@ -208,7 +236,7 @@ const Parts=(()=>{
  function inspect(c){
   const b=model(c,true),issues=[],nets=new Map()
   const key=n=>n.i+':'+n.pad
-  for(const [a,z] of edges(c)){
+  for(const [a,z] of electricalEdges(c)){
    const group=new Set([...(nets.get(key(a))||[key(a)]),...(nets.get(key(z))||[key(z)])])
    for(const id of group)nets.set(id,group)
   }
@@ -244,7 +272,7 @@ const Parts=(()=>{
   if(c.wires?.length)issues.push(['Review','Additional wire nets are checked for board rail conflicts. Indirect GPIO routing and output direction require manual review.'])
   return issues
  }
- return {definitions,get,ports,board,peripheral,model,symbol,edges,edgeKey,toggleCrossing,connect,detach,inspect,ref,isController,componentId,syncControllerMetadata,migrateCircuit}
+ return {definitions,get,ports,board,peripheral,model,symbol,edges,electricalEdges,edgeKey,toggleCrossing,connect,detach,inspect,ref,isController,componentId,syncControllerMetadata,migrateCircuit}
 })()
 if(typeof module!=='undefined')module.exports=Parts
 if(typeof window!=='undefined')window.CircuitMindParts=Parts

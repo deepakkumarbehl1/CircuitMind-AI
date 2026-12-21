@@ -1,5 +1,9 @@
 # Active Goal
 
+## Internal topology follow-up
+
+Source-declared internal buses now participate in CircuitGuard and simulation netlists. Real mouse wiring and 373 regression tests passed. [Evidence](../competition/sessions/internal-topology-followup.md). Full manufacturer-verified module coverage remains open.
+
 ## Shared adapter artwork follow-up
 
 Thirty-five source-matched SO08 adapter views and four shared Arduino board views are now labelled separately from exact artwork; 377 ambiguous records remain quarantined. See [the follow-up](../competition/sessions/shared-adapter-art-followup.md). The full verified-module objective remains open.

@@ -29,7 +29,7 @@ registry.add('dc-supply',{kind:'source',terminals:2,validate:p=>finite(p.voltage
 registry.add('function-generator',{kind:'source-transient',terminals:2,validate:p=>finite(p.offsetV)&&finite(p.amplitudeV)&&finite(p.frequencyHz)&&p.amplitudeV>=0&&p.frequencyHz>0?null:'Generator offset, amplitude or frequency is invalid.'})
 function endpointKey(node){return String(node.i)+':'+String(node.pad)}
 function buildNetlist(circuit,Parts,models=registry){
- const issues=[],warnings=[],unsupportedLoads=[],edges=Parts.edges(circuit),nodes=[],index=new Map(),parent=[]
+ const issues=[],warnings=[],unsupportedLoads=[],edges=Parts.electricalEdges?Parts.electricalEdges(circuit):Parts.edges(circuit),nodes=[],index=new Map(),parent=[]
  const add=node=>{const key=endpointKey(node);if(!index.has(key)){index.set(key,parent.length);parent.push(parent.length);nodes.push(node)}return index.get(key)}
  const find=i=>{while(parent[i]!==i){parent[i]=parent[parent[i]];i=parent[i]}return i}
  const join=(a,b)=>{const x=find(add(a)),y=find(add(b));if(x!==y)parent[y]=x}

@@ -1,0 +1,12 @@
+{
+  "board": "physical:6b995b65d0d5e3fbde54",
+  "resistor": "physical:5BandResistorModuleI",
+  "group": [
+    "connector19",
+    "connector32"
+  ],
+  "drawn": 2,
+  "joined": true,
+  "busJoined": true,
+  "errors": []
+}
