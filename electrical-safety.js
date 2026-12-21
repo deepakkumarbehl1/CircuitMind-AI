@@ -36,7 +36,7 @@ function studioSafetyTopology(circuit, edges, resolvePad) {
   if (!grouped.has(group)) grouped.set(group,[])
   grouped.get(group).push(endpoint)
  }
- const nets = Array.from(grouped.values(), group => {
+ const nets = Array.from(grouped.entries(), ([id,group]) => {
   const terminals = group.map(endpoint => {
    const part=endpoint.i<0?circuit:circuit.loads[endpoint.i]
    return {component:'instance:' + endpoint.i,pin:endpoint.pad,
@@ -56,8 +56,36 @@ function studioSafetyTopology(circuit, edges, resolvePad) {
   const consistent = first && values.every(value => value.volts === first.volts && value.reference === first.reference)
   const states=values.map(value=>value.logicState).filter(state=>state==='high'||state==='low')
   const logicState=states.length && states.every(state=>state===states[0])?states[0]:undefined
-  return consistent ? {terminals, actualVoltage:first.volts, reference:first.reference,logicState} : {terminals}
+  return consistent ? {id,terminals, actualVoltage:first.volts, reference:first.reference,logicState} : {id,terminals}
  })
+ const netById=new Map(nets.map(net=>[net.id,net]))
+ const endpointNet=(i,pad)=>{
+  const k=key({i,pad})
+  return endpoints.has(k)?netById.get(root(k)):null
+ }
+ const potential=(i,pad)=>{
+  const net=endpointNet(i,pad)
+  // A connected net with contradictory readings must not fall back to a
+  // single terminal's reading.
+  if(net)return Number.isFinite(net.actualVoltage)&&net.reference?{volts:net.actualVoltage,reference:net.reference}:null
+  const value=circuit.loads[i]?.stressOperating?.terminalVoltages?.[pad]
+  return Number.isFinite(value?.volts)&&typeof value.reference==='string'&&value.reference?value:null
+ }
+ const boardSignalChecks=[]
+ for(const [i,load] of circuit.loads.entries()){
+  const evidence=load.electricalEvidence
+  for(const [pin,guidance] of Object.entries(evidence?.signalGuidance||{})){
+   const signal=endpointNet(i,pin)
+   if(!signal||guidance.direction!=='input'||!/^https:\/\//i.test(guidance.source||''))continue
+   const grounds=(load.definition?.pads||[]).filter(p=>p.kind==='ground'||
+    /^(GND|GROUND)$/i.test(p.label)&&/ground/i.test(evidence.fields?.pinFunctions?.value?.[p.id]||''))
+   const readings=grounds.map(p=>({connected:Boolean(endpointNet(i,p.id)),value:potential(i,p.id)}))
+   const values=readings.map(r=>r.value).filter(Boolean),first=values[0]
+   const ground=first&&!readings.some(r=>r.connected&&!r.value)&&
+    values.every(v=>v.volts===first.volts&&v.reference===first.reference)?first:null
+   boardSignalChecks.push({component:'instance:'+i,pin,guidance,ground,signal})
+  }
+ }
  for (const [i,part] of [[-1,circuit],...circuit.loads.entries()]) {
   const {inputLimits={},pinLimits={}}=part.stressRatings||{}
   const functions=part.stressOperating?.pinFunctions||{}
@@ -103,7 +131,7 @@ function studioSafetyTopology(circuit, edges, resolvePad) {
  }
  return {loads:circuit.loads.map((load,index) => ({
   ...load,id:'instance:' + index,stressRatings:componentStressBinding(load)
- })),nets,i2cDevices,spiDevices,powerTree:circuit.powerTree,powerSources:circuit.powerSources,regulators:circuit.regulators}
+ })),nets,i2cDevices,spiDevices,boardSignalChecks,powerTree:circuit.powerTree,powerSources:circuit.powerSources,regulators:circuit.regulators}
 }
 
 function inspectWiredInterfaces(nets,add){
@@ -188,6 +216,21 @@ function inspectSharedPwmTimers(nets,add){
 function inspectElectricalSafety(circuit={}){
  const findings=[],loads=Array.isArray(circuit.loads)?circuit.loads:[],nets=Array.isArray(circuit.nets)?circuit.nets:Array.isArray(circuit.wires)?circuit.wires:[]
  const add=(rule,severity,message,extra={})=>{const verification=extra.verification||'deterministic';const classification=extra.classification||(verification==='unknown'?'missing-specification':extra.calculation?.method==='bracketed-conservative'?'conservative-estimate':extra.calculation?'calculated-risk':'deterministic-incompatibility');const consequence=extra.consequence||(severity==='Critical'?'Continuing with this condition may damage hardware or create an unsafe operating state.':severity==='Unknown'?'Safety cannot be established until the missing specification or operating evidence is supplied.':'This condition may cause unreliable operation and requires engineering review.');findings.push({rule,severity,message,verification,classification,affected:extra.affected||[],terminals:extra.terminals||[],source:extra.source||null,correction:extra.correction||null,recommendation:extra.recommendation||null,calculation:extra.calculation||null,consequence,missingComponent:extra.missingComponent||null})}
+ for(const check of circuit.boardSignalChecks||[]){
+  const {guidance:g,signal,ground}=check
+  if(g?.direction!=='input'||!/^https:\/\//i.test(g.source||'')||
+   !Number.isFinite(g.highMinimum)||!Number.isFinite(g.highMaximum)||g.highMinimum>g.highMaximum)continue
+  const extra={affected:[check.component],terminals:[{component:check.component,pin:check.pin}],source:g.source}
+  if(!Number.isFinite(signal?.actualVoltage)||!Number.isFinite(ground?.volts)||
+   !signal.reference||signal.reference!==ground.reference){
+   add('CM-BOARD-SIGNAL-001','Unknown','Board input guidance needs a signal voltage and a common return.',{...extra,verification:'unknown'})
+   continue
+  }
+  const volts=signal.actualVoltage-ground.volts,epsilon=1e-9
+  if(volts>g.highMaximum+epsilon||(signal.logicState==='high'&&volts<g.highMinimum-epsilon))
+   add('CM-BOARD-SIGNAL-001','Review','Input is outside the manufacturer’s documented high-level guidance.',{
+    ...extra,classification:'operating-guidance-review',correction:'Check the board-level signal and translation requirements. This guidance is not an absolute rating.'})
+ }
  const defaultBuses=new Map()
  for(const device of circuit.spiDevices||[])
   add('CM-SPI-007','Review',device.name+' has a wired SPI clock but no verified display chip-select connection.',

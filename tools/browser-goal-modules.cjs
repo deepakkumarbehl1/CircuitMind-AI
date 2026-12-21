@@ -16,8 +16,14 @@ async function main(){
    await page.locator('#nav [data-go="Architect"]').click()
    if(!(await page.locator('#filter').isVisible()))await page.locator('#studioAdd').click()
    await page.locator('#filter').fill(query)
-   const profile=await page.evaluate(({query,match})=>window.CircuitMindPhysicalLibrary.search(query,{limit:50}).find(p=>p.name.includes(match)&&p.profileKind==='complete-module')&&(({id,name,variant,assetStatus,pads})=>({id,name,variant,assetStatus,pads}))(window.CircuitMindPhysicalLibrary.search(query,{limit:50}).find(p=>p.name.includes(match)&&p.profileKind==='complete-module')),{query,match})
+   // A broad family query can be paginated before the requested exact variant.
+   // Search the documented identity, then exercise that exact result in the UI.
+   const profile=await page.evaluate(({match})=>{
+    const p=window.CircuitMindPhysicalLibrary.search(match,{limit:50}).find(p=>p.name.includes(match)&&['complete-module','controller'].includes(p.profileKind))
+    return p?{id:p.id,name:p.name,variant:p.variant,assetStatus:p.assetStatus,pads:p.pads}:null
+   },{match})
    assert.ok(profile,'Missing exact module '+query)
+   await page.locator('#filter').fill(profile.name)
    const card=page.locator('[data-profile-id="'+profile.id+'"]:visible').first();await card.waitFor();await card.locator('img').evaluate(img=>img.decode())
    const stem=query.toLowerCase().replace(/[^a-z0-9]+/g,'-')
    await page.screenshot({path:path.join(out,stem+'-search.png')});await card.click();await page.locator('#fit').click()

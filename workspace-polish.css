@@ -232,6 +232,22 @@ main>header .project-menu>summary{font-size:0!important}
 
 /* Keep open canvas tools above the component drawer. */
 #Studio #tools{z-index:20}
+/* The floating toolbar is centered once within the canvas. Sticky positioning
+   plus auto margins and a transform previously shifted it under the sidebar. */
+main[data-route=Architect] #Studio #tools{
+ position:absolute!important;top:10px!important;left:50%!important;
+ transform:translateX(-50%)!important;margin:0!important;
+ width:max-content;max-width:calc(100% - 12px);padding:4px;gap:2px
+}
+main[data-route=Architect] #Studio #tools button,
+main[data-route=Architect] #Studio #tools summary{padding:6px;font-size:11px}
+/* Center the open tools panel under the toolbar so its left edge stays clear
+   of the navigation rail on narrow desktop and tablet layouts. */
+#Studio #tools .canvas-more{position:static}
+#Studio #tools .canvas-more .canvas-menu-panel{
+ left:50%;right:auto;transform:translateX(-50%);width:min(264px,calc(100vw - 24px));
+ z-index:30
+}
 
 @media(max-width:760px){
  main[data-route=Architect] #ideFrame[data-library=open] .component-rail{z-index:30;top:8px;left:8px;right:8px;width:auto;max-height:calc(100% - 16px)}

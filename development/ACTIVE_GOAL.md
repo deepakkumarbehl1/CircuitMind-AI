@@ -542,3 +542,7 @@ pinned, licensed board files and exact revision evidence as they become availabl
 ## Manufacturer PCB pull-up follow-up
 
 [Source-backed pull-ups](../competition/verification/visual-usability/board-pullups/README.md) now expose exact resistor nets for three breakout variants and inform supporting-component review. The Feather has a partial PCB view with six port positions omitted. The coverage audit reports 35 partial electrical profiles, three complete PCB position sets, one partial set and zero fully verified profiles. The broad goal remains open.
+
+## Production visual and signal follow-up
+
+The [production verification](../competition/verification/visual-usability/final-visual-203b137/README.md) records fresh browser journeys, reconciled registry counts and a tablet toolbar fix. [VL53L0X guidance](../competition/verification/visual-usability/vl53-shutdown-guidance/README.md) now reaches the inspector and wired safety review. This adds field-level evidence, not a fully verified profile. Continue exact-variant manufacturer evidence and physical pin-position verification; 35 profiles remain partial and zero fully verified.

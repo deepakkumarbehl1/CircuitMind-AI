@@ -13,6 +13,10 @@
    name:'Adafruit VL53L0X Time of Flight Distance Sensor',source:'https://learn.adafruit.com/adafruit-vl53l0x-micro-lidar-distance-sensor-breakout/pinouts',
    pins:{VIN:'Board supply input','2.8V':'Regulated 2.8 V output',GND:'Power and logic ground',GPIO:'Data-ready output, 2.8 V logic',XSHUT:'Shutdown input, active low',SCL:'I2C clock',SDA:'I2C data'},
    voltage:[3,5],interfaces:['I2C'],address:0x29,
+   signalGuidance:{XSHUT:{direction:'input',highMinimum:3,highMaximum:5,
+    description:'Shutdown accepts 3–5 V logic through a level-shifting diode. This is board guidance, not an absolute maximum.'},
+    GPIO:{direction:'output',nominalHigh:2.8,
+    description:'Data-ready output uses 2.8 V logic without level shifting. Verify the receiver high threshold.'}},
    notes:['The data-ready output is not level shifted.','Multiple devices need separate shutdown control during address configuration.']
   },
   'adafruit_b5f9951570be0e9678775cd7193acf99_1':{
@@ -995,6 +999,10 @@
   }
   for(const [key,field] of Object.entries(guide.extraFields||{}))fields[key]={...field,source}
   for(const [key,field] of Object.entries(guide.manufacturerSpecs||{}))fields[key]=field
+  const signalGuidance=Object.fromEntries(Object.entries(guide.signalGuidance||{}).flatMap(([label,spec])=>
+   pads.filter(p=>String(p.label).toUpperCase()===label).map(p=>[p.id,{...spec,source}])) )
+  if(Object.keys(signalGuidance).length)fields.boardSignalGuidance={source,ratingType:'board-guidance',
+   value:Object.fromEntries(Object.entries(signalGuidance).map(([id,s])=>[pads.find(p=>p.id===id).label,s.description]))}
   if(guide.adcInputs){
    const a=guide.adcInputs
    fields.adcInputOperating={value:'GND to VDD',source:a.source,ratingType:'recommended-operating',condition:a.condition}
@@ -1036,7 +1044,7 @@
    positiveIds:pinIds(d.differential.positive),negativeIds:pinIds(d.differential.negative),groundIds:pinIds(d.differential.ground),
    commonModeSource:'https://www.ti.com/product/INA219'}:null
   if(guide.controllerGpios)fields.controllerGpios={value:{...guide.controllerGpios},source:guide.controllerGpioSource,condition:'Arduino board aliases; other pin numbers are unverified.'}
-  return {identity:profile.name,variant:profile.variant,source,sources:[...new Set([source,...Object.values(guide.manufacturerSpecs||{}).map(s=>s.source),...(guide.controllerGpioSource?[guide.controllerGpioSource]:[]),...(guide.adcInputs?[guide.adcInputs.source]:[]),...(d?[d.source,'https://www.ti.com/product/INA219']:[])])],status:'partial',fields,supplyRails,separateRails,adcInputs,differentialInputs,spiSignals,requiredSpiSelects,controllerTarget:guide.controllerTarget||null,
+  return {identity:profile.name,variant:profile.variant,source,sources:[...new Set([source,...Object.values(guide.manufacturerSpecs||{}).map(s=>s.source),...(guide.controllerGpioSource?[guide.controllerGpioSource]:[]),...(guide.adcInputs?[guide.adcInputs.source]:[]),...(d?[d.source,'https://www.ti.com/product/INA219']:[])])],status:'partial',fields,supplyRails,separateRails,adcInputs,differentialInputs,spiSignals,requiredSpiSelects,signalGuidance,controllerTarget:guide.controllerTarget||null,
    i2cPins:guide.i2cPins||null,addressStraps:guide.addressStraps||null,
    conditions:guide.notes,conflicts:[],evidence:[],unknownFields:['complete board absolute limits','total board current','board thermal limits','physical revision'],
    document:{name:'Adafruit manufacturer pinout guide',variant:profile.variant},i2cDefaultAddress:guide.address??null}

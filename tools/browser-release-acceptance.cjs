@@ -164,6 +164,11 @@ async function main() {
       await page.waitForFunction(() => document.querySelectorAll('#map [data-wire]').length >= 1)
       await page.locator('.canvas-more>summary').click()
       await page.locator('#pick').selectOption('1')
+      const rotateReachable=await page.locator('#rotatePart').evaluate(el=>{
+        const r=el.getBoundingClientRect(),hit=document.elementFromPoint(r.x+r.width/2,r.y+r.height/2)
+        return r.left>=0&&r.right<=innerWidth&&Boolean(hit&&(hit===el||el.contains(hit)))
+      })
+      assert.ok(rotateReachable,`Canvas edit controls must be reachable at ${viewport.width}px`)
       await page.locator('#rotatePart').click()
       if (viewport.width === 1920) {
         const journeyParts = await page.locator('#map [data-part]').count()

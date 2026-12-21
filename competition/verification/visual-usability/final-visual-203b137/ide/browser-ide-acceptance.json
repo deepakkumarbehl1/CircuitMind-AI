@@ -1,0 +1,148 @@
+{
+  "viewports": [
+    {
+      "width": 1366,
+      "height": 768
+    },
+    {
+      "width": 1920,
+      "height": 1080
+    }
+  ],
+  "shell": true,
+  "appearance": {
+    "theme": "Engineering Blueprint",
+    "pattern": "dots",
+    "visible": "false",
+    "spacing": "32px",
+    "stored": {
+      "theme": "Engineering Blueprint",
+      "pattern": "dots",
+      "spacing": 32,
+      "opacity": 0.35,
+      "thickness": 1,
+      "visible": false,
+      "colors": {
+        "app": "#182028",
+        "sidebar": "#0a3150",
+        "canvas": "#104365",
+        "accent": "#65d5ff",
+        "text": "#effaff",
+        "line": "#286183",
+        "grid": "#286183",
+        "wire": "#65d5ff",
+        "terminal": "#65d5ff"
+      }
+    }
+  },
+  "persistedAppearance": {
+    "theme": "Engineering Blueprint",
+    "pattern": "dots",
+    "visible": "false",
+    "spacing": "32px"
+  },
+  "libraryVisible": true,
+  "selected": [
+    {
+      "query": "resistor",
+      "name": "Resistor",
+      "id": "physical:5BandResistorModuleI",
+      "source": "Brendan Howell",
+      "terminals": 2
+    },
+    {
+      "query": "resistor",
+      "name": "Resistor",
+      "id": "physical:5BandResistorModuleI",
+      "source": "Brendan Howell",
+      "terminals": 2
+    },
+    {
+      "query": "capacitor",
+      "name": "Capacitor",
+      "id": "physical:SparkFun-Passives-CA:vd2b0b7230c11b8b7",
+      "source": "www.fritzing.org",
+      "terminals": 2
+    },
+    {
+      "query": "HC-SR04",
+      "name": "HC-SR04 Ultrasonic Distance Sensor",
+      "id": "physical:d8f1f3a1ef3d990af2c8",
+      "source": "Fritzing core",
+      "terminals": 4
+    },
+    {
+      "query": "XL6009",
+      "name": "XL6009 Flying Fish boost module",
+      "id": "reference:xl6009-flying-fish",
+      "source": "ANE XL6009 manual reference",
+      "terminals": 4
+    },
+    {
+      "query": "battery",
+      "name": "Battery",
+      "id": "physical:1000AFDF10011leg",
+      "source": "Brendan Howell/Dirk van Osterbosch/Lionel Michel",
+      "terminals": 2
+    },
+    {
+      "query": "DRV8833",
+      "name": "Adafruit DRV8833 DC/Stepper Motor Driver",
+      "id": "physical:adafruit_b1b54e5f689",
+      "source": "Adafruit Fritzing Library",
+      "terminals": 16
+    },
+    {
+      "query": "ESP32-S3",
+      "name": "Adafruit ESP32-S3 TFT Feather",
+      "id": "physical:adafruit_d99da72bd9a",
+      "source": "Adafruit Fritzing Library",
+      "terminals": 34
+    }
+  ],
+  "visualLabelMetrics": {
+    "visibleLabels": 43,
+    "artworkObstructions": 0,
+    "terminalObstructions": 0,
+    "visibleComponentNames": 0,
+    "componentNameObstructions": 0,
+    "artworkDetails": [],
+    "terminalDetails": []
+  },
+  "editing": {
+    "multiSelected": 2,
+    "duplicated": 10,
+    "duplicateUndo": true,
+    "groupNudge": true,
+    "alignment": true,
+    "distribution": true,
+    "locked": true,
+    "lockedPositionPreserved": true,
+    "snapPersistence": true,
+    "pointerSnap": true,
+    "netHighlight": true
+  },
+  "placement": {
+    "before": 0,
+    "after": 8,
+    "afterRemoval": 7,
+    "afterUndo": 8,
+    "afterRedo": 8
+  },
+  "lazyReload": {
+    "query": "XL6009",
+    "placedAfterReload": 8,
+    "lazyReloadedParts": 8,
+    "searchableAfterReload": true
+  },
+  "visibleParts": 8,
+  "reopenedVisible": true,
+  "terminals": 36,
+  "wires": 1,
+  "persistedLoads": 7,
+  "rotation": 90,
+  "zoomPan": true,
+  "undoRedo": true,
+  "reloaded": true,
+  "pageErrors": []
+}

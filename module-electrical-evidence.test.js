@@ -326,3 +326,22 @@ test('A4988 logic and motor supplies are checked independently against the wired
  assert.ok(findings().every(f=>f.severity==='Unknown'))
  assert.equal(findings().length,2)
 })
+test('VL53L0X board shutdown guidance is tied to the physical pin and common return',()=>{
+ const w=registry(),p=w.CircuitMindPhysicalLibrary.search('VL53L0X').find(p=>p.libraryElectricalEvidence?.signalGuidance&&p.pads.some(x=>x.label==='XSHUT'))
+ assert.ok(p)
+ const board=w.CircuitMindParts.peripheral(p),pin=label=>p.pads.find(x=>x.label===label).id
+ const input=pin('XSHUT'),ground=pin('GND')
+ assert.equal(board.electricalEvidence.signalGuidance[pin('GPIO')].nominalHigh,2.8)
+ assert.match(board.electricalEvidence.signalGuidance[input].source,/adafruit-vl53l0x/)
+ const source={stressOperating:{terminalVoltages:{out:{volts:5,reference:'bench',logicState:'high'},g:{volts:0,reference:'bench'}}}}
+ const wires=[[{i:0,pad:input},{i:1,pad:'out'}],[{i:0,pad:ground},{i:1,pad:'g'}]]
+ const resolve=e=>e.i===0?{pad:p.pads.find(x=>x.id===e.pad)}:{pad:{kind:'unknown'}}
+ const findings=()=>inspectElectricalSafety(studioSafetyTopology({loads:[board,source]},wires,resolve)).findings.filter(f=>f.rule==='CM-BOARD-SIGNAL-001')
+ assert.equal(findings().length,0)
+ source.stressOperating.terminalVoltages.out.volts=5.1
+ assert.equal(findings()[0].severity,'Review')
+ source.stressOperating.terminalVoltages.out.volts=2.8
+ assert.equal(findings()[0].severity,'Review')
+ source.stressOperating.terminalVoltages.g.reference='isolated'
+ assert.equal(findings()[0].severity,'Unknown')
+})

@@ -1,0 +1,13 @@
+{
+  "modules": [
+    "BME280",
+    "VL53L0X"
+  ],
+  "sourceLinks": true,
+  "shutdownGuidance": true,
+  "dataReadyGuidance": true,
+  "physicalWires": 2,
+  "signalReview": true,
+  "persisted": true,
+  "errors": []
+}
