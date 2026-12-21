@@ -27,7 +27,7 @@ function readBoard(bytes){
   const angle=Number(match[2])*Math.PI/180,mirror=match[1].includes('M'),cos=Math.cos(angle),sin=Math.sin(angle)
   const x=number(el,'x'),y=number(el,'y'),pkg=a(el,'package')
   const pads=packages.get(a(el,'library')+':'+pkg)||[]
-  elements.push({name,package:pkg,pads:pads.map(p=>{
+  elements.push({name,package:pkg,value:a(el,'value')||null,pads:pads.map(p=>{
    const px=mirror?-p.x:p.x
    return {id:p.id,x:+(x+px*cos-p.y*sin).toFixed(5),y:+(y+px*sin+p.y*cos).toFixed(5),net:nets.get(name+':'+p.id)||null}
   })})

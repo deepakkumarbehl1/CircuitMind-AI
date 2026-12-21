@@ -1,0 +1,33 @@
+{
+  "transport": "real loopback HTTP, production UI and mouse wiring",
+  "limitation": "Ideal test supply is injected. Active board circuitry and unmapped passives are not simulated.",
+  "results": [
+    {
+      "variant": "adafruit_136a07ae8aaf30250653a8807cd44496_1",
+      "wires": 3,
+      "modeledPassives": 2,
+      "checkedElement": "Adafruit BME280 · R7",
+      "currentA": -0.0005,
+      "status": "partial",
+      "screenshot": "board-0.png"
+    },
+    {
+      "variant": "adafruit_f744bdce577b81d3e9eea180f60030cf_7",
+      "wires": 3,
+      "modeledPassives": 2,
+      "checkedElement": "Adafruit VL53L0X Time of Flight Distance Sensor · R3",
+      "currentA": -0.0005,
+      "status": "partial",
+      "screenshot": "board-1.png"
+    },
+    {
+      "variant": "adafruit_b5f9951570be0e9678775cd7193acf99_1",
+      "wires": 2,
+      "modeledPassives": 1,
+      "checkedElement": "Adafruit ADS1115 16Bit I2C ADC · C2",
+      "currentA": 0,
+      "status": "partial",
+      "screenshot": "board-2.png"
+    }
+  ]
+}

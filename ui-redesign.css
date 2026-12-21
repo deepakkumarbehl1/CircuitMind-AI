@@ -364,3 +364,14 @@ body[data-wire-motion="off"] #map .wire-flow{display:none}
 .workspace-guide li button{width:100%;display:grid;gap:3px;text-align:left;padding:12px 14px;border:1px solid var(--border,#9eafb3);border-radius:10px;background:transparent;color:inherit;cursor:pointer}
 .workspace-guide li button:hover,.workspace-guide li button:focus-visible{background:#238d7719;border-color:#238d77}
 .workspace-guide li span{font-size:13px;color:var(--muted,inherit)}
+
+.pulse-echo-lab{margin-top:14px;padding:12px;border:1px solid var(--line,#bbc9ce);border-radius:12px;background:var(--surface,#fff);color:var(--text,#172b30)}
+.pulse-echo-lab[open]{display:grid;gap:10px}
+.pulse-echo-lab p{font-size:13px;line-height:1.45;margin:0;color:var(--muted,inherit)}
+.pulse-echo-lab label{display:grid;gap:5px;font-size:13px;font-weight:600}
+.pulse-echo-lab label:has(input[type=checkbox]){display:flex;align-items:center;font-weight:500}
+.pulse-echo-lab input:not([type=checkbox]),.pulse-echo-lab select{width:100%;min-width:0;padding:8px;border:1px solid var(--line,#bbc9ce);border-radius:8px;background:var(--surface,#fff);color:inherit}
+.pulse-echo-lab button{justify-self:start}
+#pulseEchoResult:not(:empty){padding:10px;border-radius:8px;background:#238d7719;line-height:1.5}
+.pulse-traces{display:grid;gap:4px;color:var(--accent,#238d77);margin:8px 0}
+.pulse-traces svg{width:100%;height:auto;display:block}

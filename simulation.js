@@ -3,6 +3,10 @@
 const MODEL_VERSION=1
 const finite=n=>Number.isFinite(n)
 const clamp=(n,min,max)=>Math.max(min,Math.min(max,n))
+const boardPassiveLookup=typeof module!=='undefined'?require('./board-passive-lookup'):window.CircuitMindBoardPassiveLookup
+// Bind a partial model only to the exact documented board and its mapped pins.
+// A matching family name or a user-provided simulation property is insufficient.
+function boardPassiveFor(definition){return boardPassiveLookup?.find(definition)||null}
 function createModelRegistry(initial=[]){
  const models=new Map()
  const add=(name,model)=>{
@@ -34,6 +38,20 @@ function buildNetlist(circuit,Parts,models=registry){
  const find=i=>{while(parent[i]!==i){parent[i]=parent[parent[i]];i=parent[i]}return i}
  const join=(a,b)=>{const x=find(add(a)),y=find(add(b));if(x!==y)parent[y]=x}
  for(const [a,b] of edges)join(a,b)
+ const touched=new Set(edges.flatMap(pair=>pair.map(endpointKey))),passiveBoards=new Map()
+ circuit.loads.forEach((load,i)=>{
+  if(load.simulation)return
+  const model=boardPassiveFor(Parts.model(load))
+  if(!model)return
+  const nets=new Map()
+  for(const pin of model.pins){
+   const node={i,pad:pin.id}
+   if(!touched.has(endpointKey(node)))continue
+   if(nets.has(pin.net))join(nets.get(pin.net),node)
+   else nets.set(pin.net,node)
+  }
+  passiveBoards.set(i,{model,nets})
+ })
  const rootToNet=new Map(),netOf=new Map(),netNames=[]
  const netId=root=>{const r=find(root);if(!rootToNet.has(r)){const id=rootToNet.size;rootToNet.set(r,id);netNames[id]='N'+(id+1)}return rootToNet.get(r)}
  const ground=[]
@@ -47,6 +65,22 @@ function buildNetlist(circuit,Parts,models=registry){
  const elements=[]
  circuit.loads.forEach((load,i)=>{
   const spec=load.simulation
+  const partial=passiveBoards.get(i)
+  if(partial){
+   let modeled=0
+   for(const part of partial.model.elements){
+    const [a,b]=part.nets.map(net=>partial.nets.get(net))
+    if(!a||!b)continue
+    const terminals=[netOf.get(endpointKey(a)),netOf.get(endpointKey(b))]
+    if(terminals.some(n=>n===undefined))continue
+    elements.push({id:'E'+elements.length,name:(load.name||'Board')+' · '+part.name,model:part.model,
+     params:{...part,source:partial.model.source,sourceSha256:partial.model.sha256},terminals})
+    modeled++
+   }
+   unsupportedLoads.push({index:i,name:load.name||'component',modeledPassives:modeled,
+    reason:'Source-backed external passive connections only; active circuitry and unmapped connections remain unmodeled.'})
+   return
+  }
   if(!spec||typeof spec.model!=='string'){unsupportedLoads.push({index:i,name:load.name||'component',reason:'No validated simulation model declared.'});return}
   const model=models.get(spec.model)
   if(!model){issues.push('Unknown simulation model '+spec.model+' on '+(load.name||'component')+'.');return}
@@ -69,7 +103,7 @@ function gaussian(matrix,vector){
  const x=Array(n).fill(0);for(let row=n-1;row>=0;row--){let sum=a[row][n];for(let col=row+1;col<n;col++)sum-=a[row][col]*x[col];x[row]=sum/a[row][row]}return {values:x}
 }
 function sourceValue(e,timeS=0,override){const params=override&&typeof override==='object'?{...e.params,...override}:e.params;if(e.model!=='function-generator')return params.voltageV;const phase=2*Math.PI*params.frequencyHz*timeS,shape=params.waveform||'sine',duty=clamp(params.dutyCycle??50,1,99)/100,fraction=((phase/(2*Math.PI))%1+1)%1;const normalized=shape==='square'?(fraction<duty?1:-1):shape==='triangle'?(2/Math.PI*Math.asin(Math.sin(phase))):Math.sin(phase);return params.offsetV+params.amplitudeV*normalized}
-function solveDC(netlist,{timeStep=0.001,timeS=0,previousCapacitors=new Map(),sourceOverrides={}}={}){
+function solveDC(netlist,{timeStep=0.001,timeS=0,previousCapacitors=new Map(),sourceOverrides={},steadyState=true}={}){
  const active=netlist.nets.filter(n=>n.id!==netlist.reference),nodeIndex=new Map(active.map((n,i)=>[n.id,i]))
  const voltageSources=netlist.elements.filter(e=>['voltage-source','dc-supply','function-generator'].includes(e.model)),size=active.length+voltageSources.length
  if(!size)return {ok:false,error:'No non-reference simulation nodes.'}
@@ -80,12 +114,12 @@ function solveDC(netlist,{timeStep=0.001,timeS=0,previousCapacitors=new Map(),so
  for(const e of netlist.elements){const [p,n]=e.terminals
   if(e.model==='resistor')stampG(p,n,1/e.params.resistanceOhm)
   else if(e.model==='current-source')stampG(p,n,0,e.params.currentA)
-  else if(e.model==='capacitor'){const g=e.params.capacitanceF/timeStep,old=previousCapacitors.get(e.id)||0;stampG(p,n,g,g*old)}
+  else if(e.model==='capacitor'&&!steadyState){const g=e.params.capacitanceF/timeStep,old=previousCapacitors.get(e.id)||0;stampG(p,n,g,g*old)}
   else if(['voltage-source','dc-supply','function-generator'].includes(e.model)){const row=sourceIndex++,pi=nodeIndex.get(p),ni=nodeIndex.get(n);sourceRows.set(e.id,row);if(pi!==undefined){A[pi][row]++;A[row][pi]++}if(ni!==undefined){A[ni][row]--;A[row][ni]--}b[row]=sourceValue(e,timeS,sourceOverrides[e.id])}
  }
  const solved=gaussian(A,b);if(solved.error)return {ok:false,error:solved.error}
  const voltages=Object.fromEntries(netlist.nets.map(net=>[net.name,net.id===netlist.reference?0:solved.values[nodeIndex.get(net.id)]]))
- const branches=Object.fromEntries(netlist.elements.map(e=>{const [p,n]=e.terminals,delta=(voltages[netlist.nets[p].name]||0)-(voltages[netlist.nets[n].name]||0);let current=0;if(e.model==='resistor')current=delta/e.params.resistanceOhm;else if(e.model==='current-source')current=e.params.currentA;else if(sourceRows.has(e.id))current=solved.values[sourceRows.get(e.id)];return [e.id,{voltageV:delta,currentA:current,powerW:delta*current,model:e.model,name:e.name}]}))
+ const branches=Object.fromEntries(netlist.elements.map(e=>{const [p,n]=e.terminals,delta=(voltages[netlist.nets[p].name]||0)-(voltages[netlist.nets[n].name]||0);let current=0;if(e.model==='resistor')current=delta/e.params.resistanceOhm;else if(e.model==='capacitor'&&!steadyState)current=e.params.capacitanceF*(delta-(previousCapacitors.get(e.id)||0))/timeStep;else if(e.model==='current-source')current=e.params.currentA;else if(sourceRows.has(e.id))current=solved.values[sourceRows.get(e.id)];return [e.id,{voltageV:delta,currentA:current,powerW:delta*current,model:e.model,name:e.name}]}))
  const energized=netlist.elements.some(e=>['voltage-source','dc-supply','function-generator'].includes(e.model)&&Math.abs(sourceValue(e,timeS,sourceOverrides[e.id])||0)>1e-12)
  return {ok:true,analysis:'dc',voltages,branches,energized}
 }
@@ -94,7 +128,7 @@ function simulateDC(circuit,Parts,models=registry,options={}){if(!models?.get&&m
 function simulateTransient(circuit,Parts,{steps=100,timeStep=0.001,maxHistory=5000,models=registry,onStep,shouldCancel,sourceOverrides={},elementOverrides={}}={}){
  if(!Number.isInteger(steps)||steps<1||steps>100000||!Number.isInteger(maxHistory)||maxHistory<1||maxHistory>10000||!finite(timeStep)||timeStep<=0)return {ok:false,analysis:'transient',error:'Invalid bounded transient settings.'}
  const netlist=applyElementOverrides(buildNetlist(circuit,Parts,models),elementOverrides);if(netlist.issues.length)return {ok:false,analysis:'transient',netlist,error:netlist.issues.join(' ')}
- const history=[],previous=new Map();for(let step=0;step<steps;step++){if(shouldCancel?.())return {ok:false,analysis:'transient',cancelled:true,netlist,history};const timeS=(step+1)*timeStep,solved=solveDC(netlist,{timeStep,timeS,previousCapacitors:previous,sourceOverrides});if(!solved.ok)return {...solved,analysis:'transient',netlist,step};history.push({timeS,voltages:solved.voltages,branches:solved.branches});while(history.length>maxHistory)history.shift();for(const e of netlist.elements)if(e.model==='capacitor'){const p=e.terminals[0],n=e.terminals[1];previous.set(e.id,(solved.voltages[netlist.nets[p].name]||0)-(solved.voltages[netlist.nets[n].name]||0))}if(onStep)onStep(history[history.length-1],step+1,steps)}
+ const history=[],previous=new Map();for(let step=0;step<steps;step++){if(shouldCancel?.())return {ok:false,analysis:'transient',cancelled:true,netlist,history};const timeS=(step+1)*timeStep,solved=solveDC(netlist,{timeStep,timeS,previousCapacitors:previous,sourceOverrides,steadyState:false});if(!solved.ok)return {...solved,analysis:'transient',netlist,step};history.push({timeS,voltages:solved.voltages,branches:solved.branches});while(history.length>maxHistory)history.shift();for(const e of netlist.elements)if(e.model==='capacitor'){const p=e.terminals[0],n=e.terminals[1];previous.set(e.id,(solved.voltages[netlist.nets[p].name]||0)-(solved.voltages[netlist.nets[n].name]||0))}if(onStep)onStep(history[history.length-1],step+1,steps)}
  return {ok:true,analysis:'transient',netlist,history,state:history.at(-1)}
 }
 function simulateDigital(circuit,Parts,models=registry){const netlist=buildNetlist(circuit,Parts,models);if(netlist.issues.length)return {ok:false,analysis:'digital',netlist,error:netlist.issues.join(' ')};const levels={};for(const e of netlist.elements){if(e.model==='digital-input'||e.model==='digital-output')levels[e.terminals[0]]=e.params.state==='high'?1:0}for(const e of netlist.elements.filter(x=>x.model==='logic-gate')){const inputs=e.params.inputs||[];if(!inputs.every(n=>levels[n]===0||levels[n]===1))return {ok:false,analysis:'digital',netlist,error:'Logic gate '+e.name+' has an unknown input.'};const value=e.params.operation==='and'?inputs.every(n=>levels[n]===1):e.params.operation==='or'?inputs.some(n=>levels[n]===1):inputs.length===1?levels[inputs[0]]===0:null;if(value===null)return {ok:false,analysis:'digital',netlist,error:'NOT gate requires one input.'};levels[e.terminals[e.terminals.length-1]]=value?1:0}return {ok:true,analysis:'digital',netlist,levels}}
@@ -144,5 +178,5 @@ function measure(result,instrument){
  if(instrument.kind==='frequency-counter'){const frequency=instrument.frequencyHz;return finite(frequency)&&frequency>0?{ok:true,value:frequency,unit:'Hz'}:{ok:false,error:'Frequency counter requires a validated frequency.'}}
  return {ok:false,error:'Unsupported instrument.'}
 }
-if(typeof module!=='undefined')module.exports={MODEL_VERSION,createModelRegistry,registry,buildNetlist,solveDC,simulateDC,simulateTransient,simulateDigital,frequencyResponse,createInstrument,createFirmwareSimulationPort,createSimulationSession,serializeSimulationState,deserializeSimulationState,measure,measureMultimeter,measureOscilloscope,waveformStats,diagnoseMeasurement}
+if(typeof module!=='undefined')module.exports={MODEL_VERSION,createModelRegistry,registry,boardPassiveFor,buildNetlist,solveDC,simulateDC,simulateTransient,simulateDigital,frequencyResponse,createInstrument,createFirmwareSimulationPort,createSimulationSession,serializeSimulationState,deserializeSimulationState,measure,measureMultimeter,measureOscilloscope,waveformStats,diagnoseMeasurement}
 if(typeof window!=='undefined')window.CircuitMindSimulation={MODEL_VERSION,registry,buildNetlist,solveDC,simulateDC,simulateTransient,simulateDigital,frequencyResponse,createInstrument,createFirmwareSimulationPort,createSimulationSession,serializeSimulationState,deserializeSimulationState,measure,measureMultimeter,measureOscilloscope,waveformStats,diagnoseMeasurement}

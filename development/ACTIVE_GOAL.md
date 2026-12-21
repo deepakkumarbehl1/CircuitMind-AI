@@ -1,5 +1,10 @@
 # Active Goal
 
+## Source-backed simulation follow-up
+
+The [simulation evidence](../competition/sessions/source-backed-signal-simulation.md) records partial manufacturer-PCB passive models and an ideal pulse-echo test integrated into Simulation Lab. Full manufacturer verification and module simulation remain open.
+
+
 ## Internal topology follow-up
 
 Source-declared internal buses now participate in CircuitGuard and simulation netlists. Real mouse wiring and 373 regression tests passed. [Evidence](../competition/sessions/internal-topology-followup.md). Full manufacturer-verified module coverage remains open.

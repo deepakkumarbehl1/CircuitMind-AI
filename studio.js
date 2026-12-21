@@ -114,6 +114,9 @@ function constructIdeShell(){
  const agreementNote=document.createElement('p')
  agreementNote.id='studioPinAgreement';agreementNote.setAttribute('role','status')
  selectedCard.querySelector('details').prepend(agreementNote)
+ const passiveNote=document.createElement('p')
+ passiveNote.id='studioBoardPassiveNote';passiveNote.hidden=true
+ selectedCard.querySelector('details').append(passiveNote)
  let agreementRequest=0
  function refreshPinAgreement(){
   const request=++agreementRequest,load=d.loads[idx]
@@ -906,6 +909,14 @@ function edit(){
   selection.hidden=!l
   if(l){
    const physical=Parts.model(l),terminals=physical?.pads?.length||0
+   const passiveNote=$('studioBoardPassiveNote'),passive=window.CircuitMindBoardPassiveLookup?.find(physical)
+   passiveNote.hidden=!passive
+   passiveNote.replaceChildren()
+   if(passive){
+    const link=document.createElement('a')
+    link.href=passive.source;link.target='_blank';link.rel='noopener noreferrer';link.textContent='Manufacturer PCB source'
+    passiveNote.append('Partial simulation · '+passive.elements.length+' documented passive connections. Active circuitry remains unmodeled. ',link)
+   }
    if(selection.querySelector('details').open)selection.dispatchEvent(new Event('pin-agreement-refresh'))
    const pinMapIndex=idx
    $('studioFullPinMap').onclick=()=>window.CircuitMindPinMap?.open(physical,{art:p=>HardwareArt.art(p),locate:pad=>window.CircuitMindLocateTerminal?.(pinMapIndex,pad)})
@@ -1082,6 +1093,7 @@ function draw(){
  $('gauge').value=d.budget>0&&Number.isFinite(total)?Math.min(total/d.budget,1):0
  renderCanvas()
  evaluateWarnings('final-review')
+ window.dispatchEvent(new Event('circuitmind:project-changed'))
 }
 $('pick').onchange=e=>{idx=e.target.selectedIndex;edit()}
 $('add').onclick=()=>{go('Studio');$('library').open=true;$('filter').focus()}

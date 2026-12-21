@@ -81,3 +81,5 @@ The previous assistant response and the current thread’s prior prompts are par
 [Production design, screenshots and verification](verification/visual-usability/approved-production/README.md) records the approved UI integration, registry audit, source-declared internal connection repair and browser journeys. Manufacturer-level verification remains incomplete.
 
 [Registry and production follow-up](verification/visual-usability/registry-followup/README.md) records the pinned source-label corrections, dense-header zoom behavior, complete canvas geometry audit, passive mouse wiring and current limitations.
+
+[Source-backed signal simulation](sessions/source-backed-signal-simulation.md) records the partial board models, pulse-echo browser journey and limitations.
