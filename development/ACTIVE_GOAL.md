@@ -559,3 +559,5 @@ The [production verification](../competition/verification/visual-usability/final
 ## Manufacturer PCB power paths
 
 [Three board paths](../competition/verification/visual-usability/board-power-paths/README.md) are reproducible from pinned PCB nets and participate in physical rail-short checks. Full board verification remains open.
+
+[Semiconductor source evidence](../competition/verification/visual-usability/semiconductor-evidence/README.md) records four additional exact package matches, physical Studio wiring and the current 43 partial / zero fully verified profiles. Full manufacturer verification remains open.

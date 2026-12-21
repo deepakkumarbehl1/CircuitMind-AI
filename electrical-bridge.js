@@ -42,6 +42,7 @@
    copy('forwardCurrentMaxA');copy('reverseVoltageMax');copy('surgeCurrentMaxA','surgeCurrentMaxA')
   }else if(kind==='mosfet'){
    copy('drainVoltageMax');copy('drainCurrentMaxA');copy('onResistanceOhms');copy('powerWatts');copy('junctionMaximumC')
+   copy('thermalResistanceCPerW')
   }else if(kind==='motor'){
    copy('motorOperatingVoltageMax');copy('continuousCurrentMaxA');copy('peakCurrentMaxA')
   }else if(kind==='motor-driver'){

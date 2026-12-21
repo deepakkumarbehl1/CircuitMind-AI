@@ -141,3 +141,5 @@ The previous assistant response and the current thread’s prior prompts are par
 [ATmega328P package pinouts](verification/visual-usability/atmega328p-pinout/README.md) records exact package matches, physical wiring and source-backed supply checks.
 
 [Manufacturer PCB power paths](verification/visual-usability/board-power-paths/README.md) records three traced boards and the Studio rail-short check.
+
+[Semiconductor source evidence](verification/visual-usability/semiconductor-evidence/README.md) records exact package pinouts, electrical checks and browser evidence.

@@ -30,7 +30,8 @@ const HardwareArt=(()=>{
    // request must never turn a valid placed component into an empty, invisible
    // record; the fallback is intentionally distinct from source-backed art.
    const fallback='<g class="asset-fallback" display="none" data-artwork-status="missing-artwork" pointer-events="none" opacity=".9">'+box(0,0,p.w,p.h,'#263746',8)+box(12,12,Math.max(20,p.w-24),Math.max(20,p.h-40),'#17232f',5)+txt(p.w/2,Math.max(24,p.h-12),String(p.name||'physical component').slice(0,28),Math.min(13,Math.max(8,p.w/16)),'#d9e3ea')+'</g>'
-   return fallback+'<image data-artwork-image="true" href="'+esc(p.asset)+'" x="0" y="0" width="'+p.w+'" height="'+p.h+'" preserveAspectRatio="xMidYMid meet" pointer-events="none"/>'
+   const packageLabel=p.profileKind==='bare-ic'&&p.assetStatus==='generated-package'?' data-package-label="'+esc(p.name)+'"':''
+   return fallback+'<image data-artwork-image="true"'+packageLabel+' href="'+esc(p.asset)+'" x="0" y="0" width="'+p.w+'" height="'+p.h+'" preserveAspectRatio="xMidYMid meet" pointer-events="none"/>'
   }
   let body=box(0,0,p.w,p.h,p.type==='board'?'#142d32':p.art==='rtc'?'#165d87':'#4b327d',10)
   const hole=(x,y)=>circle(x,y,10,'#e4ba79')+circle(x,y,7,'#151d2b')
@@ -95,11 +96,41 @@ const HardwareArt=(()=>{
   '<circle class="contact-hit" tabindex="0" role="button" aria-label="'+desc+'" cx="'+x+'" cy="'+y+'" r="'+hitRadius+'" '+attr+'><title>'+desc+'</title></circle>'
  }
  const imageChecks=new Map()
+ const packageOutlines=new Map()
+ function bindPackage(image,url){
+  if(!image.hasAttribute('data-package-label')||!globalThis.CircuitMindPackageBody||typeof fetch==='undefined'||image.dataset.packageBound)return
+  image.dataset.packageBound='true'
+  let result=packageOutlines.get(url)
+  if(!result){
+   result=fetch(url).then(r=>r.ok?r.text():null).then(svg=>globalThis.CircuitMindPackageBody.outline(svg)).catch(()=>null)
+   packageOutlines.set(url,result)
+   if(packageOutlines.size>512)packageOutlines.delete(packageOutlines.keys().next().value)
+  }
+  result.then(shape=>{
+   if(!shape||!image.isConnected)return
+   const ns='http://www.w3.org/2000/svg',doc=image.ownerDocument,make=(tag,attrs)=>{
+    const el=doc.createElementNS(ns,tag);for(const [k,v] of Object.entries(attrs))el.setAttribute(k,String(v));return el
+   }
+   const layer=make('svg',{x:0,y:0,width:image.getAttribute('width'),height:image.getAttribute('height'),viewBox:shape.viewBox,
+    preserveAspectRatio:'xMidYMid meet','pointer-events':'none','data-generated-package-body':'true'})
+   const defs=make('defs',{}),gradient=make('linearGradient',{id:'circuitmind-mould',x2:'1',y2:'1'})
+   gradient.append(make('stop',{offset:'0','stop-color':'#414b56'}),make('stop',{offset:'1','stop-color':'#222a33'}));defs.append(gradient);layer.append(defs)
+   layer.append(make('polygon',{points:shape.points.map(p=>p.join(',')).join(' '),fill:'url(#circuitmind-mould)',stroke:'#536171','stroke-width':'.6'}))
+   const [cx,cy]=shape.center,label=String(image.getAttribute('data-package-label')||'').slice(0,24),vertical=shape.height>shape.width*1.3
+   const length=vertical?shape.height:shape.width,cross=vertical?shape.width:shape.height,size=Math.min(cross*.24,length/Math.max(1,label.length*.64),12)
+   if(label&&size>=2){
+    const text=make('text',{x:cx,y:cy,'text-anchor':'middle','dominant-baseline':'central','font-size':size,fill:'#d3dbe1',
+     ...(vertical?{transform:'rotate(-90 '+cx+' '+cy+')'}:{})});text.textContent=label;layer.append(text)
+   }
+   image.parentNode.insertBefore(layer,image)
+  })
+ }
  function bind(root){
   if(!root?.querySelectorAll||typeof Image==='undefined')return
   for(const svgImage of root.querySelectorAll('image[data-artwork-image]')){
    const url=svgImage.getAttribute('href')
    if(!url)continue
+   bindPackage(svgImage,url)
    let check=imageChecks.get(url)
    if(!check){
     check=new Promise(resolve=>{

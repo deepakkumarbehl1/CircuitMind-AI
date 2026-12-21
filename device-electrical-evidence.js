@@ -2,6 +2,76 @@
 // device ratings from a package name or a similar symbol.
 (function(root){
  const source='https://ww1.microchip.com/downloads/en/DeviceDoc/ATmega48A-PA-88A-PA-168A-PA-328-P-DS-DS40002061B.pdf'
+ // Exact manufacturer order codes and generated package projections. These
+ // bindings never authorize other manufacturers' similarly named parts.
+ const otherDevices={
+  'physical:1b4755cdaa52afb7e323':{name:'NE555DR',variant:'digikey-kicad:Texas Instruments:NE555DR:digikey-footprints:SOIC-8_W3.9mm',
+   asset:'e984a5cf214ce58e3a6d5c8b7a1dba43979946c2790a46586f557d694650b5de',signature:'c4997c9848269daa',family:'timer',package:'SOIC-8'},
+  'physical:27d764b6a757a2c36ca2':{name:'NE555P',variant:'digikey-kicad:Texas Instruments:NE555P:digikey-footprints:DIP-8_W7.62mm',
+   asset:'27223de69b07ad1f56719e176efa896f8e93b681c57554ddcf77d0e008a827a1',signature:'5dcc7f9adf2d0aae',family:'timer',package:'PDIP-8'},
+  'physical:682b9066ec68d40682ee':{name:'BSS138LT1G',variant:'digikey-kicad:ON Semiconductor:BSS138LT1G:digikey-footprints:SOT-23-3',
+   asset:'a7f1ee57add7b28d0730983050beb53cc8923a89b8dac6a0d749481c3d27470b',signature:'ddec1e45f69c45ef',family:'mosfet',package:'SOT-23'},
+  'physical:bd0aa1b8cce05bb495cc':{name:'LM358P',variant:'digikey-kicad:Texas Instruments:LM358P:digikey-footprints:DIP-8_W7.62mm',
+   asset:'27223de69b07ad1f56719e176efa896f8e93b681c57554ddcf77d0e008a827a1',signature:'3f9741ac8970e186',family:'opamp',package:'PDIP-8'}
+ }
+ function otherEvidence(p){
+  const b=otherDevices[p?.id],signature=root.CircuitMindPinSignature||(typeof require==='function'?require('./pin-agreement-signature'):null)
+  if(!b||p.name!==b.name||p.variant!==b.variant||p.assetStatus!=='generated-package'||p.asset!=='/assets/parts/'+b.asset+'.svg'||
+   !signature||signature(p.pads.map(q=>[q.id,q.label,q.x,q.y]))!==b.signature)return null
+  const timer=b.family==='timer',opamp=b.family==='opamp'
+  const names=timer?['GND','TRIG','OUT','RESET','CONT','THRES','DISCH','VCC']:
+   opamp?['Pin 1','Pin 2','Pin 3','GND','Pin 5','Pin 6','Pin 7','VCC']:['G','S','D']
+  const byNumber=new Map(p.pads.map(q=>[String(q.number),q]))
+  if(byNumber.size!==names.length||names.some((name,i)=>byNumber.get(String(i+1))?.label!==name))return null
+  const doc=timer?'https://www.ti.com/lit/ds/symlink/ne555.pdf':opamp?'https://www.ti.com/lit/ds/symlink/lm358.pdf':'https://www.onsemi.com/download/data-sheet/pdf/bss138lt1-d.pdf'
+  const pinSource=doc+(timer||opamp?'#page=3':'#page=6'),limits=doc+(timer?'#page=4':opamp?'#page=5':'#page=1')
+  const functions=timer?['Ground','Trigger input','Timer output','Active-low reset input','Control voltage input/output',
+   'Threshold input','Open-collector discharge output','Positive supply']:
+   opamp?['Amplifier 1 output','Amplifier 1 inverting input','Amplifier 1 non-inverting input','Negative supply',
+    'Amplifier 2 non-inverting input','Amplifier 2 inverting input','Amplifier 2 output','Positive supply']:['Gate','Source','Drain']
+  const pinFunctions=Object.fromEntries(names.map((_,i)=>[byNumber.get(String(i+1)).id,functions[i]]))
+  const field=(value,source,ratingType,condition,normalized)=>({value,source,ratingType,condition,...(normalized?{normalized}:{})})
+  const fields={packagePinout:field(names.length+' of '+names.length+' '+b.package+' pin numbers and names match the manufacturer pinout',pinSource,'manufacturer-pinout'),
+   pinFunctions:field(pinFunctions,pinSource,'manufacturer-pinout')}
+  const result={identity:p.name,variant:p.variant,source:pinSource,sources:[pinSource,limits],status:'partial',fields,conflicts:[],
+   packagePinout:{scope:'manufacturer-package-pinout',source:pinSource,matchedPins:names.length,totalPins:names.length,signature:b.signature},
+   unknownFields:['land-pattern manufacturing validation','actual operating conditions','complete thermal model'],
+   conditions:['Generated package projection. Verify the land pattern and circuit conditions separately.']}
+  if(timer){
+   fields.operatingVoltage=field('4.5–16 V',limits,'recommended-operating','NE555 supply only.',{minimum:4.5,maximum:16,unit:'V'})
+   fields.supplyAbsolute=field('18 V maximum',limits,'absolute-maximum','Stress limit only.')
+   fields.outputCurrent=field('±200 mA maximum',limits,'recommended-operating','Output capability depends on dissipation and output voltage.')
+   fields.ambientRange=field('0–70 °C',limits,'recommended-operating')
+   fields.thermalResistance=field((b.package==='SOIC-8'?125.4:98.5)+' °C/W θJA',doc+'#page=5','thermal-metric','TI test board metric; actual layout changes thermal performance.')
+   result.supplyRails=[{pinIds:['8'],groundIds:['1'],minimum:4.5,maximum:16,source:limits}]
+   result.requiredConnections={pinIds:['8','1'],source:pinSource}
+   result.terminalVoltageLimits=[{positiveId:'8',negativeId:'1',maximum:18,source:limits}]
+  }else if(opamp){
+   const labels=['OUT1','IN1−','IN1+','V−','IN2+','IN2−','OUT2','V+']
+   result.documentedLabels=Object.fromEntries(labels.map((label,i)=>[String(i+1),label]))
+   result.documentedKinds=Object.fromEntries(['output','input','input','power','input','input','output','power'].map((kind,i)=>[String(i+1),kind]))
+   result.packagePinout.signature=signature(p.pads.map(q=>[q.id,result.documentedLabels[q.id],q.x,q.y]))
+   fields.operatingVoltage=field('3–30 V',limits,'recommended-operating','Voltage between V+ and V− for LM358, not LM358B.',{minimum:3,maximum:30,unit:'V'})
+   fields.supplyAbsolute=field('32 V maximum',doc+'#page=4','absolute-maximum','Supply difference stress limit only.')
+   fields.commonMode=field('V− to V+ − 2 V',limits,'recommended-operating','Input common-mode range.')
+   fields.ambientRange=field('0–70 °C',limits,'recommended-operating')
+   fields.supportingCircuitry=field('0.1 µF supply bypass',doc+'#page=24','application-guidance','Place near the supply pins.')
+   result.supplyRails=[{pinIds:['8'],groundIds:['4'],minimum:3,maximum:30,source:limits}]
+   result.requiredConnections={pinIds:['8','4'],source:pinSource}
+   result.terminalVoltageLimits=[{positiveId:'8',negativeId:'4',maximum:32,source:doc+'#page=4'}]
+  }else{
+   const rating=(value,maximum,unit,condition)=>field(value,limits,'absolute-maximum',condition,{minimum:null,maximum,unit})
+   fields.drainVoltageMax=rating('50 V',50,'V','Drain to source.')
+   fields.drainCurrentMaxA=rating('0.2 A',0.2,'A','Continuous at 25 °C ambient; derate for temperature and layout.')
+   fields.powerWatts=rating('0.225 W',0.225,'W','At 25 °C ambient under datasheet conditions.')
+   fields.junctionMaximumC=rating('150 °C',150,'°C','Maximum junction temperature.')
+   fields.thermalResistanceCPerW=field('556 °C/W',limits,'thermal-metric','Datasheet junction-to-ambient metric.',{minimum:null,maximum:556,unit:'°C/W'})
+   fields.onResistanceOhms=field('3.5 Ω maximum',doc+'#page=2','maximum-characteristic','VGS=5 V, ID=200 mA, TA=25 °C.',{minimum:null,maximum:3.5,unit:'Ω'})
+   result.terminalVoltageLimits=[{positiveId:'3',negativeId:'2',maximum:50,source:limits},{positiveId:'1',negativeId:'2',minimum:-20,maximum:20,source:limits}]
+   fields.gateVoltage=field('±20 V',limits,'absolute-maximum','Continuous gate-to-source stress limit.')
+  }
+  return result
+ }
  const bindings={
   'physical:8506ddf8c265148b3267':{variant:'sparkfun-kicad:ATmega328P-AU:SparkFun-Semiconductor-Standard:TQFP-32_7x7mm_P0.8mm',
    asset:'/assets/parts/a3446bff39e98d89aeddadf7cfcf1c2983d605e42a391693e2fbd9f953266934.svg',signature:'10e5ae52acd94cda'},
@@ -21,6 +91,7 @@
   10:'OC0A / AIN0',11:'AIN1',12:'ICP1 / CLKO',13:'OC1A',14:'SS / OC1B',15:'MOSI / OC2A',16:'MISO',17:'SCK',
   23:'ADC1',24:'ADC0',25:'ADC2',26:'ADC3',27:'ADC4 / SDA',28:'ADC5 / SCL',29:'RESET',30:'RXD',31:'TXD',32:'INT0'}
  function evidenceFor(p){
+  if(otherDevices[p?.id])return otherEvidence(p)
   const binding=bindings[p?.id]
   const names=binding?.package==='DIP'?dip:tqfp
   if(!binding||String(p.name).toUpperCase()!==(binding.name||'ATMEGA328P-AU')||p.variant!==binding.variant||

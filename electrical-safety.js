@@ -316,6 +316,23 @@ function inspectElectricalSafety(circuit={}){
   const evidence=l.electricalEvidence
   if(evidence?.conflicts?.length)continue
   const findNet=pin=>nets.find(n=>(n.terminals||[]).some(t=>t.component===l.id&&t.pin===pin))
+  for(const limit of evidence?.terminalVoltageLimits||[]){
+   if(!/^https:\/\//i.test(limit.source||'')||!Number.isFinite(limit.maximum)||
+      (limit.minimum!==undefined&&(!Number.isFinite(limit.minimum)||limit.minimum>limit.maximum)))continue
+   const positive=findNet(limit.positiveId),negative=findNet(limit.negativeId)
+   if(!positive&&!negative)continue
+   const extra={affected:[l.name||l.id],source:limit.source,terminals:[...(positive?.terminals||[]),...(negative?.terminals||[])]}
+   if(!positive||!negative||!Number.isFinite(positive.actualVoltage)||!Number.isFinite(negative.actualVoltage)||
+      !positive.reference||positive.reference!==negative.reference){
+    add('CM-DEVICE-VOLT-001','Unknown','Device terminal voltage needs consistent operating potentials.',{...extra,verification:'unknown'})
+    continue
+   }
+   const volts=positive.actualVoltage-negative.actualVoltage
+   if(volts>limit.maximum+1e-9||(Number.isFinite(limit.minimum)&&volts<limit.minimum-1e-9))
+    add('CM-DEVICE-VOLT-002','Critical','Device terminal voltage exceeds a documented absolute limit.',{
+     ...extra,calculation:{volts,minimum:limit.minimum??null,maximum:limit.maximum},
+     correction:'Check the voltage between the documented terminals before powering the device.'})
+  }
   const boardPath=evidence?.boardPowerPath
   if(/^https:\/\//i.test(boardPath?.source||''))for(const group of boardPath.isolated||[]){
    const connected=group.map(pin=>({pin,net:findNet(pin)})).filter(p=>p.net)
