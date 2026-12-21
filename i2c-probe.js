@@ -8,7 +8,9 @@
    if(!e||!e.fields.interfaces.value.includes('I2C'))return null
    const pin=label=>p.pads.find(a=>String(a.label).toUpperCase()===label)?.id
    const sda=pin('SDA')||pin('SDI/SDA'),scl=pin('SCL')||pin('SCK/SCL')
-   return sda&&scl?{i,name:p.name,sda,scl,address:e.i2cDefaultAddress,source:e.source}:null
+   return sda&&scl?{i,name:p.name,sda,scl,address:e.i2cDefaultAddress,source:e.source,
+    addressPin:pin('ADDR')||pin('SDO/ADR'),ground:pin('GND'),supply:pin('VDD')||pin('VIN'),
+    family:p.variant.startsWith('adafruit_b5f995')?'ads1115':p.variant.startsWith('adafruit_136a07')?'bme280':null}:null
   }
   const target=device(index)
   if(!target)return {ok:false,error:'No documented I²C address for this device.'}
@@ -25,10 +27,23 @@
   if(sda===scl||![endpoint(index,target.sda),endpoint(index,target.scl)].every(k=>touched.has(k)))
    return {ok:false,error:'Connect separate SDA and SCL nets first.'}
   const devices=c.loads.flatMap((_,i)=>{const d=device(i);return d&&find(endpoint(i,d.sda))===sda&&find(endpoint(i,d.scl))===scl?[d]:[]})
+  for(const d of devices){
+   if(!d.addressPin||!d.family)continue
+   const strap=endpoint(d.i,d.addressPin)
+   if(!touched.has(strap))continue
+   const same=pin=>pin&&find(strap)===find(endpoint(d.i,pin))
+   if(d.family==='bme280'&&same(d.ground))d.address=0x76
+   else if(d.family==='ads1115'){
+    const choices=[[d.ground,0x48],[d.supply,0x49],[d.sda,0x4a],[d.scl,0x4b]]
+    const matches=choices.filter(([pin])=>same(pin))
+    d.address=matches.length===1?matches[0][1]:null
+   }else d.address=null
+   d.addressSource=d.family==='ads1115'?'https://learn.adafruit.com/adafruit-4-channel-adc-breakouts/assembly-and-wiring':'https://learn.adafruit.com/working-with-multiple-i2c-devices/two-devices-using-alternate-address'
+  }
   const addresses={}
-  for(const d of devices)(addresses[d.address]??=[]).push(d)
+  for(const d of devices)if(d.address!==null)(addresses[d.address]??=[]).push(d)
   return {ok:true,devices,conflicts:Object.entries(addresses).filter(([,d])=>d.length>1).map(([address,devices])=>({address:Number(address),devices})),
-   limitation:'Ideal default-address comparison only. Verify address straps, power, pull-ups, voltage and controller configuration.'}
+   limitation:'Ideal address comparison only. Open straps use documented defaults. Unknown straps require review. Verify power, pull-ups, voltage and controller configuration.'}
  }
  const api={scan}
  if(typeof module!=='undefined')module.exports=api

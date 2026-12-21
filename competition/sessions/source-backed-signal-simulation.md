@@ -42,3 +42,5 @@ Pulse tests reject dangling and reserved wire endpoints and invalid sensor indic
 ## I²C address probe
 
 Simulation Lab now compares documented default addresses for supported devices sharing actual SDA and SCL nets. The probe requires an explicit powered/default-strap assumption and reports conflicts. It does not simulate electrical signaling or controller firmware. Two physically wired ADS1115 boards produced a 0x48 conflict in the browser test. Run `node tools/browser-i2c-probe.cjs`. Full regression passed 420 tests.
+
+The probe also resolves documented ADS1115 address connections and the BME280 grounded SDO address. Unknown connected straps remain unknown. Sources include [ADS1115 addressing](https://learn.adafruit.com/adafruit-4-channel-adc-breakouts/assembly-and-wiring) and [BME280 alternate address](https://learn.adafruit.com/working-with-multiple-i2c-devices/two-devices-using-alternate-address). The full suite passed 421 tests.

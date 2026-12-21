@@ -3,7 +3,7 @@
   const panel=document.getElementById('simulationPanel'),api=root.CircuitMindI2CProbe
   if(!panel||!api)return
   const box=document.createElement('details')
-  box.innerHTML='<summary>I²C address probe</summary><p>Compare documented default addresses on a physically connected bus.</p><label>Device <select></select></label><label><input type="checkbox"> Assume powered devices and default address straps</label><button type="button">Probe bus</button><div role="status" aria-live="polite"></div>'
+  box.innerHTML='<summary>I²C address probe</summary><p>Compare documented addresses on a physically connected bus.</p><label>Device <select></select></label><label><input type="checkbox"> Assume powered devices and default addresses when straps are open</label><button type="button">Probe bus</button><div role="status" aria-live="polite"></div>'
   panel.append(box)
   const select=box.querySelector('select'),assume=box.querySelector('input'),result=box.querySelector('[role=status]')
   function refresh(){
@@ -25,8 +25,8 @@
    if(!r.ok){result.textContent=r.error;return}
    for(const d of r.devices){
     const row=document.createElement('p'),link=document.createElement('a')
-    link.href=d.source;link.target='_blank';link.rel='noopener noreferrer';link.textContent='Source'
-    row.append(d.name+' · 0x'+d.address.toString(16)+' · ',link);result.append(row)
+    link.href=d.addressSource||d.source;link.target='_blank';link.rel='noopener noreferrer';link.textContent='Source'
+    row.append(d.name+' · '+(d.address===null?'Address unknown':'0x'+d.address.toString(16))+' · ',link);result.append(row)
    }
    const note=document.createElement('p')
    note.textContent=(r.conflicts.length?'Address conflicts: '+r.conflicts.map(c=>'0x'+c.address.toString(16)).join(', ')+'. ':'No duplicate documented default addresses. ')+r.limitation

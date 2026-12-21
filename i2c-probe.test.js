@@ -19,3 +19,13 @@ test('probe rejects dangling wires and unknown variants',()=>{
  const d=fixture();d.loads[0].definition.variant='other'
  assert.match(probe.scan(d,Parts,0,{assumeDefaults:true}).error,/No documented/)
 })
+test('documented ADS1115 straps change addresses and ambiguous straps stay unknown',()=>{
+ const c=fixture()
+ c.wires.push([{i:1,pad:'ADDR'},{i:1,pad:'SDA'}])
+ let r=probe.scan(c,Parts,0,{assumeDefaults:true})
+ assert.equal(r.devices[1].address,0x4a);assert.equal(r.conflicts.length,0)
+ const unknown=fixture()
+ unknown.wires.push([{i:1,pad:'ADDR'},{i:1,pad:'AIN0'}])
+ r=probe.scan(unknown,Parts,0,{assumeDefaults:true})
+ assert.equal(r.devices[1].address,null)
+})
