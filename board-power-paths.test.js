@@ -17,7 +17,7 @@ test('direct BME280 interface follows the actual internal I/O rail',()=>{
  const wires=ids.map(pad=>[{i:0,pad},{i:1,pad}])
  const scan=()=>inspectElectricalSafety(studioSafetyTopology({loads:[board,other]},wires,
   n=>[board,other][n.i].definition.pads.find(p=>p.id===n.pad))).findings
- assert.ok(!scan().some(f=>f.rule.startsWith('CM-BOARD-DIRECT')))
+ assert.ok(!scan().some(f=>f.rule.startsWith('CM-ADC-')||f.rule.startsWith('CM-BOARD-DIRECT')))
  board.stressOperating.terminalVoltages[limit.signalId].volts=3.6
  assert.ok(!scan().some(f=>f.rule==='CM-BOARD-DIRECT-002'))
  board.stressOperating.terminalVoltages[limit.signalId].volts=-.31
@@ -40,7 +40,9 @@ test('ADS1115 analog limits retain ferrite uncertainty and operating-range disti
  assert.deepEqual(limit.seriesParts,['FB1','FB2'])
  const ids=[limit.signalId,limit.supplyId,limit.groundId]
  const board={name:path.name,definition:{pads:ids.map(id=>({id,kind:'passive'}))},
-  electricalEvidence:{boardPowerPath:path},stressOperating:{terminalVoltages:{
+  electricalEvidence:{boardPowerPath:path,adcInputs:{source:limit.source,pinIds:[limit.signalId],
+   supplyId:limit.supplyId,groundId:limit.groundId,operatingMinOffset:0,operatingMaxOffset:0,
+   absoluteMinOffset:-.3,absoluteMaxOffset:.3}},stressOperating:{terminalVoltages:{
    [limit.signalId]:{volts:3.3,reference:'bench'},[limit.supplyId]:{volts:3.3,reference:'bench'},
    [limit.groundId]:{volts:0,reference:'bench'}}}}
  const wires=ids.map(pad=>[{i:0,pad},{i:1,pad}])
@@ -48,11 +50,15 @@ test('ADS1115 analog limits retain ferrite uncertainty and operating-range disti
   n=>board.definition.pads.find(p=>p.id===n.pad))).findings
  assert.ok(!scan().some(f=>f.rule.startsWith('CM-BOARD-DIRECT')))
  board.stressOperating.terminalVoltages[limit.signalId].volts=3.5
- assert.ok(scan().some(f=>f.rule==='CM-BOARD-DIRECT-003'&&f.severity==='Review'))
+ assert.ok(scan().some(f=>f.rule==='CM-ADC-003'&&f.severity==='Review'))
  board.stressOperating.terminalVoltages[limit.signalId].volts=5
- assert.ok(scan().some(f=>f.rule==='CM-BOARD-DIRECT-002'&&f.severity==='Review'&&f.calculation.basis==='external-series-ferrites'))
+ const findings=scan()
+ assert.equal(findings.filter(f=>f.rule==='CM-ADC-004').length,1)
+ assert.ok(findings.some(f=>f.rule==='CM-ADC-004'&&f.severity==='Review'&&f.classification==='calculated-risk'&&
+  f.calculation.basis==='external-series-ferrites'))
+ assert.ok(!findings.some(f=>f.rule.startsWith('CM-BOARD-DIRECT')))
  board.stressOperating.terminalVoltages[limit.supplyId].reference='other'
- assert.ok(scan().some(f=>f.rule==='CM-BOARD-DIRECT-001'&&f.severity==='Unknown'))
+ assert.ok(scan().some(f=>f.rule==='CM-ADC-003'&&f.severity==='Unknown'))
 })
 test('exact board records expose power paths and shorted external rails remain independently detectable',()=>{
  const c={window:{addEventListener(){}},document:{getElementById(){return null}}};vm.createContext(c)

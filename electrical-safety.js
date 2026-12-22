@@ -432,6 +432,8 @@ function inspectElectricalSafety(circuit={}){
    // diode-isolated paths require separate analysis.
    for(const limit of boardPath.directInterfaceLimits||[]){
     if(!String(limit.source||'').startsWith('https://')||![limit.minimumOffsetV,limit.maximumOffsetV].every(Number.isFinite))continue
+    // The ADC validator owns these pins and applies the traced rail basis.
+    if(l.electricalEvidence?.adcInputs?.pinIds?.includes(limit.signalId))continue
     const signal=findNet(limit.signalId),supply=findNet(limit.supplyId),ground=findNet(limit.groundId)
     if(!signal)continue
     const extra={affected:[l.name||l.id],source:limit.source,terminals:[...(signal.terminals||[]),...(supply?.terminals||[]),...(ground?.terminals||[])]}
@@ -759,6 +761,9 @@ function inspectElectricalSafety(circuit={}){
   for(const pin of bounds.pinIds){
    const signal=find(pin)
    if(!signal)continue
+   const traced=l.electricalEvidence?.boardPowerPath?.directInterfaceLimits?.find(p=>p.signalId===pin&&
+    p.supplyId===bounds.supplyId&&p.groundId===bounds.groundId&&/^https:\/\//i.test(p.source||''))
+   const estimated=traced?.railBasis==='external-series-ferrites'
    const extra={affected:[l.name||l.id],terminals:signal.terminals,source:bounds.source}
    const values=[signal,supply,ground,absoluteSupply]
    if(!values.every(n=>n&&Number.isFinite(n.actualVoltage)&&typeof n.reference==='string'&&n.reference)||
@@ -769,11 +774,17 @@ function inspectElectricalSafety(circuit={}){
    const input=signal.actualVoltage-ground.actualVoltage,rail=supply.actualVoltage-ground.actualVoltage,epsilon=1e-9
    const min=bounds.absoluteMinOffset,max=absoluteSupply.actualVoltage-ground.actualVoltage+bounds.absoluteMaxOffset
    if(input<min-epsilon||input>max+epsilon)
-    add('CM-ADC-004','Critical','ADC input exceeds the documented absolute voltage limits.',{
-     ...extra,correction:'Limit the input voltage and current before powering the circuit.'})
+    add('CM-ADC-004',estimated?'Review':'Critical',estimated?
+     'ADC input exceeds the absolute limit estimated from external rails.':
+     'ADC input exceeds the documented absolute voltage limits.',{
+     ...extra,...(estimated?{classification:'calculated-risk',calculation:{inputV:input,externalRailV:rail,
+      estimatedMaximumV:max,basis:'external-series-ferrites'}}:{}),
+     correction:estimated?'Check internal rail voltage and ferrite drops, and limit input voltage and current.':
+      'Limit the input voltage and current before powering the circuit.'})
    else if(input<bounds.operatingMinOffset-epsilon||input>rail+bounds.operatingMaxOffset+epsilon)
     add('CM-ADC-003','Review','ADC input is outside the recommended operating range. Absolute limits do not establish normal operation.',{
-     ...extra,correction:'Keep the signal between the ADC ground and supply rails.'})
+     ...extra,...(estimated?{classification:'calculated-risk',calculation:{inputV:input,externalRailV:rail,
+      basis:'external-series-ferrites'}}:{}),correction:'Keep the signal between the ADC ground and supply rails.'})
   }
  }
  // A documented operating ceiling is distinct from an absolute maximum.

@@ -35,7 +35,7 @@ async function main(){
   for(const [label,v] of [['AIN3',5],['VDD',3.3],['GND',0]])
    await stress.getByLabel(label+' operating voltage (V)',{exact:true}).first().fill(String(v))
   await stress.getByRole('button',{name:'Save electrical inputs'}).click()
-  const finding=page.locator('#findings').getByText('A board signal exceeds the internal interface limit estimated from the external rails.',{exact:false}).first()
+  const finding=page.locator('#findings').getByText('ADC input exceeds the absolute limit estimated from external rails.',{exact:false}).first()
   await finding.waitFor({state:'visible'})
   const out=process.env.CIRCUITMIND_EVIDENCE_DIR||'.review/ads1115-interface';fs.mkdirSync(out,{recursive:true})
   await finding.scrollIntoViewIfNeeded();await page.screenshot({path:out+'/finding.png'})
