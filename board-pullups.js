@@ -86,5 +86,63 @@
         "railLabel": "VDD"
       }
     ]
+  },
+  {
+    "variant": "adafruit_700d5a4a02a3a52cece25300cec6ed45_1",
+    "name": "Adafruit DS3231 STEMMA QT",
+    "source": "https://github.com/adafruit/Adafruit-DS3231-Precision-RTC-Breakout-PCB/blob/1d60495b54bd6ff8fa4d5acca7a6e1c1a317cfe1/Adafruit%20DS3231%20STEMMA%20QT.brd",
+    "revision": "1d60495b54bd6ff8fa4d5acca7a6e1c1a317cfe1",
+    "sha256": "01c08bf96b77df0f2d026300c720540c41a7fdcb7ada94f49740bf9476c94a7d",
+    "pullups": [
+      {
+        "signalPin": "connector43",
+        "role": "SCL",
+        "signalNet": "SCL",
+        "resistor": "R1",
+        "resistanceOhm": 10000,
+        "railNet": "VCC",
+        "railPin": "connector41",
+        "railLabel": "VCC"
+      },
+      {
+        "signalPin": "connector44",
+        "role": "SDA",
+        "signalNet": "SDA",
+        "resistor": "R2",
+        "resistanceOhm": 10000,
+        "railNet": "VCC",
+        "railPin": "connector41",
+        "railLabel": "VCC"
+      }
+    ]
+  },
+  {
+    "variant": "adafruit_cc5b3ba21102141e0b29d49141454cc8_1",
+    "name": "Adafruit TSL2561",
+    "source": "https://github.com/adafruit/TSL2561-breakout-board-PCB/blob/d949119f096adcdd69122fa0ae8a410190f3239d/TSL2561_5V_REV-A.brd",
+    "revision": "d949119f096adcdd69122fa0ae8a410190f3239d",
+    "sha256": "7b58e07b516ff58216e4a6e0be0a8f03706f08fb1bcd988d6525091bd79e2103",
+    "pullups": [
+      {
+        "signalPin": "connector11",
+        "role": "SDA",
+        "signalNet": "SDA_5V",
+        "resistor": "R4",
+        "resistanceOhm": 10000,
+        "railNet": "VIN",
+        "railPin": "connector6",
+        "railLabel": "VIN"
+      },
+      {
+        "signalPin": "connector12",
+        "role": "SCL",
+        "signalNet": "SCL_5V",
+        "resistor": "R5",
+        "resistanceOhm": 10000,
+        "railNet": "VIN",
+        "railPin": "connector6",
+        "railLabel": "VIN"
+      }
+    ]
   }
 ];if(typeof module!=='undefined')module.exports=data;else window.CircuitMindBoardPullups=data})()

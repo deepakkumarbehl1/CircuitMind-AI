@@ -955,5 +955,305 @@
     "positionErrorMm": null
    }
   ]
+ },
+ {
+  "name": "Adafruit DS3231 STEMMA QT",
+  "variant": "adafruit_700d5a4a02a3a52cece25300cec6ed45_1",
+  "libraryRow": "adafruit_700d5a4a02a",
+  "source": "https://github.com/adafruit/Adafruit-DS3231-Precision-RTC-Breakout-PCB/blob/1d60495b54bd6ff8fa4d5acca7a6e1c1a317cfe1/Adafruit%20DS3231%20STEMMA%20QT.brd",
+  "revision": "1d60495b54bd6ff8fa4d5acca7a6e1c1a317cfe1",
+  "sha256": "01c08bf96b77df0f2d026300c720540c41a7fdcb7ada94f49740bf9476c94a7d",
+  "license": "CC BY-SA 3.0; upstream license retained",
+  "attribution": "Adafruit Industries, Limor Fried/Ladyada. Upstream README and license retained.",
+  "pins": [
+   {
+    "id": "connector41",
+    "label": "VCC",
+    "boardPad": "JP1:1",
+    "net": "VCC",
+    "boardMm": {
+     "x": 3.81,
+     "y": 2.54
+    },
+    "status": "board-position-matched",
+    "positionErrorMm": 0
+   },
+   {
+    "id": "connector42",
+    "label": "GND",
+    "boardPad": "JP1:2",
+    "net": "GND",
+    "boardMm": {
+     "x": 6.35,
+     "y": 2.54
+    },
+    "status": "board-position-matched",
+    "positionErrorMm": 0
+   },
+   {
+    "id": "connector43",
+    "label": "SCL",
+    "boardPad": "JP1:3",
+    "net": "SCL",
+    "boardMm": {
+     "x": 8.89,
+     "y": 2.54
+    },
+    "status": "board-position-matched",
+    "positionErrorMm": 0
+   },
+   {
+    "id": "connector44",
+    "label": "SDA",
+    "boardPad": "JP1:4",
+    "net": "SDA",
+    "boardMm": {
+     "x": 11.43,
+     "y": 2.54
+    },
+    "status": "board-position-matched",
+    "positionErrorMm": 0
+   },
+   {
+    "id": "connector45",
+    "label": "VBAT",
+    "boardPad": "JP1:5",
+    "net": "VBAT",
+    "boardMm": {
+     "x": 13.97,
+     "y": 2.54
+    },
+    "status": "board-position-matched",
+    "positionErrorMm": 0
+   },
+   {
+    "id": "connector46",
+    "label": "32KHZ",
+    "boardPad": "JP1:6",
+    "net": "32KHZ",
+    "boardMm": {
+     "x": 16.51,
+     "y": 2.54
+    },
+    "status": "board-position-matched",
+    "positionErrorMm": 0
+   },
+   {
+    "id": "connector47",
+    "label": "SQW",
+    "boardPad": "JP1:7",
+    "net": "SQW",
+    "boardMm": {
+     "x": 19.05,
+     "y": 2.54
+    },
+    "status": "board-position-matched",
+    "positionErrorMm": 0
+   },
+   {
+    "id": "connector48",
+    "label": "!RTC_RST",
+    "boardPad": "JP1:8",
+    "net": "!RTC_RST",
+    "boardMm": {
+     "x": 21.59,
+     "y": 2.54
+    },
+    "status": "board-position-matched",
+    "positionErrorMm": 0
+   },
+   {
+    "id": "connector15",
+    "label": "GND",
+    "boardPad": "CONN4:1",
+    "net": "GND",
+    "boardMm": {
+     "x": 5.054,
+     "y": 10.39
+    },
+    "status": "port-net-matched-location-unverified",
+    "positionErrorMm": null
+   },
+   {
+    "id": "connector16",
+    "label": "VCC",
+    "boardPad": "CONN4:2",
+    "net": "VCC",
+    "boardMm": {
+     "x": 5.054,
+     "y": 9.39
+    },
+    "status": "port-net-matched-location-unverified",
+    "positionErrorMm": null
+   },
+   {
+    "id": "connector17",
+    "label": "SDA",
+    "boardPad": "CONN4:3",
+    "net": "SDA",
+    "boardMm": {
+     "x": 5.054,
+     "y": 8.39
+    },
+    "status": "port-net-matched-location-unverified",
+    "positionErrorMm": null
+   },
+   {
+    "id": "connector18",
+    "label": "SCL",
+    "boardPad": "CONN4:4",
+    "net": "SCL",
+    "boardMm": {
+     "x": 5.054,
+     "y": 7.39
+    },
+    "status": "port-net-matched-location-unverified",
+    "positionErrorMm": null
+   },
+   {
+    "id": "connector9",
+    "label": "GND",
+    "boardPad": "CONN3:1",
+    "net": "GND",
+    "boardMm": {
+     "x": 20.346,
+     "y": 7.39
+    },
+    "status": "port-net-matched-location-unverified",
+    "positionErrorMm": null
+   },
+   {
+    "id": "connector10",
+    "label": "VCC",
+    "boardPad": "CONN3:2",
+    "net": "VCC",
+    "boardMm": {
+     "x": 20.346,
+     "y": 8.39
+    },
+    "status": "port-net-matched-location-unverified",
+    "positionErrorMm": null
+   },
+   {
+    "id": "connector11",
+    "label": "SDA",
+    "boardPad": "CONN3:3",
+    "net": "SDA",
+    "boardMm": {
+     "x": 20.346,
+     "y": 9.39
+    },
+    "status": "port-net-matched-location-unverified",
+    "positionErrorMm": null
+   },
+   {
+    "id": "connector12",
+    "label": "SCL",
+    "boardPad": "CONN3:4",
+    "net": "SCL",
+    "boardMm": {
+     "x": 20.346,
+     "y": 10.39
+    },
+    "status": "port-net-matched-location-unverified",
+    "positionErrorMm": null
+   }
+  ]
+ },
+ {
+  "name": "Adafruit TSL2561",
+  "variant": "adafruit_cc5b3ba21102141e0b29d49141454cc8_1",
+  "libraryRow": "adafruit_cc5b3ba2110",
+  "source": "https://github.com/adafruit/TSL2561-breakout-board-PCB/blob/d949119f096adcdd69122fa0ae8a410190f3239d/TSL2561_5V_REV-A.brd",
+  "revision": "d949119f096adcdd69122fa0ae8a410190f3239d",
+  "sha256": "7b58e07b516ff58216e4a6e0be0a8f03706f08fb1bcd988d6525091bd79e2103",
+  "license": "CC BY-SA 3.0; upstream license retained",
+  "attribution": "Adafruit Industries. Upstream README and license retained.",
+  "pins": [
+   {
+    "id": "connector6",
+    "label": "VIN",
+    "boardPad": "JP1:1",
+    "net": "VIN",
+    "boardMm": {
+     "x": 1.905,
+     "y": 2.54
+    },
+    "status": "board-position-matched",
+    "positionErrorMm": 0
+   },
+   {
+    "id": "connector7",
+    "label": "GND",
+    "boardPad": "JP1:2",
+    "net": "GND",
+    "boardMm": {
+     "x": 4.445,
+     "y": 2.54
+    },
+    "status": "board-position-matched",
+    "positionErrorMm": 0
+   },
+   {
+    "id": "connector8",
+    "label": "3.3V",
+    "boardPad": "JP1:3",
+    "net": "3.3V",
+    "boardMm": {
+     "x": 6.985,
+     "y": 2.54
+    },
+    "status": "board-position-matched",
+    "positionErrorMm": 0
+   },
+   {
+    "id": "connector9",
+    "label": "ADDR",
+    "boardPad": "JP1:4",
+    "net": "ADDR",
+    "boardMm": {
+     "x": 9.525,
+     "y": 2.54
+    },
+    "status": "board-position-matched",
+    "positionErrorMm": 0
+   },
+   {
+    "id": "connector10",
+    "label": "INT",
+    "boardPad": "JP1:5",
+    "net": "INT",
+    "boardMm": {
+     "x": 12.065,
+     "y": 2.54
+    },
+    "status": "board-position-matched",
+    "positionErrorMm": 0
+   },
+   {
+    "id": "connector11",
+    "label": "SDA",
+    "boardPad": "JP1:6",
+    "net": "SDA_5V",
+    "boardMm": {
+     "x": 14.605,
+     "y": 2.54
+    },
+    "status": "board-position-matched",
+    "positionErrorMm": 0
+   },
+   {
+    "id": "connector12",
+    "label": "SCL",
+    "boardPad": "JP1:7",
+    "net": "SCL_5V",
+    "boardMm": {
+     "x": 17.145,
+     "y": 2.54
+    },
+    "status": "board-position-matched",
+    "positionErrorMm": 0
+   }
+  ]
  }
 ];if(typeof module!=='undefined')module.exports=evidence;else window.CircuitMindBoardPinEvidence=evidence})()

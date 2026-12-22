@@ -602,5 +602,202 @@
   "revision": "f7ef6a540648572549d64ff2b9b1932f17173e40",
   "license": "CC BY-SA; upstream README retained",
   "sha256": "2a114d101bf924a550649b8eadee45d16584debab93e88410f6f2ab86a05fb45"
+ },
+ {
+  "variant": "adafruit_700d5a4a02a3a52cece25300cec6ed45_1",
+  "libraryRow": "adafruit_700d5a4a02a",
+  "asset": "assets/components/pcb-adafruit_700d5a4a02a3a52cece25300cec6ed45_1.svg",
+  "width": 25.4,
+  "height": 17.78,
+  "pins": [
+   {
+    "id": "connector41",
+    "label": "VCC",
+    "x": 0.15000000000000002,
+    "y": 0.8571428571428572,
+    "positionBasis": "pcb-pad"
+   },
+   {
+    "id": "connector42",
+    "label": "GND",
+    "x": 0.25,
+    "y": 0.8571428571428572,
+    "positionBasis": "pcb-pad"
+   },
+   {
+    "id": "connector43",
+    "label": "SCL",
+    "x": 0.35000000000000003,
+    "y": 0.8571428571428572,
+    "positionBasis": "pcb-pad"
+   },
+   {
+    "id": "connector44",
+    "label": "SDA",
+    "x": 0.45,
+    "y": 0.8571428571428572,
+    "positionBasis": "pcb-pad"
+   },
+   {
+    "id": "connector45",
+    "label": "VBAT",
+    "x": 0.55,
+    "y": 0.8571428571428572,
+    "positionBasis": "pcb-pad"
+   },
+   {
+    "id": "connector46",
+    "label": "32KHZ",
+    "x": 0.6500000000000001,
+    "y": 0.8571428571428572,
+    "positionBasis": "pcb-pad"
+   },
+   {
+    "id": "connector47",
+    "label": "SQW",
+    "x": 0.7500000000000001,
+    "y": 0.8571428571428572,
+    "positionBasis": "pcb-pad"
+   },
+   {
+    "id": "connector48",
+    "label": "!RTC_RST",
+    "x": 0.8500000000000001,
+    "y": 0.8571428571428572,
+    "positionBasis": "pcb-pad"
+   },
+   {
+    "id": "connector15",
+    "label": "GND",
+    "x": 0.19897637795275594,
+    "y": 0.41563554555680543,
+    "positionBasis": "pcb-pad"
+   },
+   {
+    "id": "connector16",
+    "label": "VCC",
+    "x": 0.19897637795275594,
+    "y": 0.4718785151856018,
+    "positionBasis": "pcb-pad"
+   },
+   {
+    "id": "connector17",
+    "label": "SDA",
+    "x": 0.19897637795275594,
+    "y": 0.5281214848143982,
+    "positionBasis": "pcb-pad"
+   },
+   {
+    "id": "connector18",
+    "label": "SCL",
+    "x": 0.19897637795275594,
+    "y": 0.5843644544431946,
+    "positionBasis": "pcb-pad"
+   },
+   {
+    "id": "connector9",
+    "label": "GND",
+    "x": 0.8010236220472441,
+    "y": 0.5843644544431946,
+    "positionBasis": "pcb-pad"
+   },
+   {
+    "id": "connector10",
+    "label": "VCC",
+    "x": 0.8010236220472441,
+    "y": 0.5281214848143982,
+    "positionBasis": "pcb-pad"
+   },
+   {
+    "id": "connector11",
+    "label": "SDA",
+    "x": 0.8010236220472441,
+    "y": 0.4718785151856018,
+    "positionBasis": "pcb-pad"
+   },
+   {
+    "id": "connector12",
+    "label": "SCL",
+    "x": 0.8010236220472441,
+    "y": 0.41563554555680543,
+    "positionBasis": "pcb-pad"
+   }
+  ],
+  "assembledUnverifiedPinIds": [
+   "connector15",
+   "connector16",
+   "connector17",
+   "connector18",
+   "connector9",
+   "connector10",
+   "connector11",
+   "connector12"
+  ],
+  "source": "https://github.com/adafruit/Adafruit-DS3231-Precision-RTC-Breakout-PCB/blob/1d60495b54bd6ff8fa4d5acca7a6e1c1a317cfe1/Adafruit%20DS3231%20STEMMA%20QT.brd",
+  "revision": "1d60495b54bd6ff8fa4d5acca7a6e1c1a317cfe1",
+  "license": "CC BY-SA 3.0; upstream license retained",
+  "sha256": "01c08bf96b77df0f2d026300c720540c41a7fdcb7ada94f49740bf9476c94a7d"
+ },
+ {
+  "variant": "adafruit_cc5b3ba21102141e0b29d49141454cc8_1",
+  "libraryRow": "adafruit_cc5b3ba2110",
+  "asset": "assets/components/pcb-adafruit_cc5b3ba21102141e0b29d49141454cc8_1.svg",
+  "width": 19.05,
+  "height": 16.51,
+  "pins": [
+   {
+    "id": "connector6",
+    "label": "VIN",
+    "x": 0.09999999999999999,
+    "y": 0.8461538461538463,
+    "positionBasis": "pcb-pad"
+   },
+   {
+    "id": "connector7",
+    "label": "GND",
+    "x": 0.23333333333333334,
+    "y": 0.8461538461538463,
+    "positionBasis": "pcb-pad"
+   },
+   {
+    "id": "connector8",
+    "label": "3.3V",
+    "x": 0.3666666666666667,
+    "y": 0.8461538461538463,
+    "positionBasis": "pcb-pad"
+   },
+   {
+    "id": "connector9",
+    "label": "ADDR",
+    "x": 0.5,
+    "y": 0.8461538461538463,
+    "positionBasis": "pcb-pad"
+   },
+   {
+    "id": "connector10",
+    "label": "INT",
+    "x": 0.6333333333333333,
+    "y": 0.8461538461538463,
+    "positionBasis": "pcb-pad"
+   },
+   {
+    "id": "connector11",
+    "label": "SDA",
+    "x": 0.7666666666666666,
+    "y": 0.8461538461538463,
+    "positionBasis": "pcb-pad"
+   },
+   {
+    "id": "connector12",
+    "label": "SCL",
+    "x": 0.8999999999999999,
+    "y": 0.8461538461538463,
+    "positionBasis": "pcb-pad"
+   }
+  ],
+  "source": "https://github.com/adafruit/TSL2561-breakout-board-PCB/blob/d949119f096adcdd69122fa0ae8a410190f3239d/TSL2561_5V_REV-A.brd",
+  "revision": "d949119f096adcdd69122fa0ae8a410190f3239d",
+  "license": "CC BY-SA 3.0; upstream license retained",
+  "sha256": "7b58e07b516ff58216e4a6e0be0a8f03706f08fb1bcd988d6525091bd79e2103"
  }
 ];if(typeof module!=='undefined')module.exports=layouts;else window.CircuitMindBoardLayouts=layouts})()

@@ -322,6 +322,288 @@
   "series": []
  },
  {
+  "name": "Adafruit DS3231 STEMMA QT",
+  "variant": "adafruit_700d5a4a02a3a52cece25300cec6ed45_1",
+  "source": "https://github.com/adafruit/Adafruit-DS3231-Precision-RTC-Breakout-PCB/blob/1d60495b54bd6ff8fa4d5acca7a6e1c1a317cfe1/Adafruit%20DS3231%20STEMMA%20QT.brd",
+  "revision": "1d60495b54bd6ff8fa4d5acca7a6e1c1a317cfe1",
+  "sha256": "01c08bf96b77df0f2d026300c720540c41a7fdcb7ada94f49740bf9476c94a7d",
+  "parts": {
+   "IC2": "DS3231/SO",
+   "B1": "CR1220"
+  },
+  "paths": [
+   {
+    "pads": [
+     "JP1:1",
+     "IC2:2"
+    ],
+    "net": "VCC"
+   },
+   {
+    "pads": [
+     "JP1:2",
+     "IC2:13",
+     "B1:-"
+    ],
+    "net": "GND"
+   },
+   {
+    "pads": [
+     "JP1:3",
+     "IC2:16"
+    ],
+    "net": "SCL"
+   },
+   {
+    "pads": [
+     "JP1:4",
+     "IC2:15"
+    ],
+    "net": "SDA"
+   },
+   {
+    "pads": [
+     "JP1:5",
+     "IC2:14",
+     "B1:+$1"
+    ],
+    "net": "VBAT"
+   },
+   {
+    "pads": [
+     "JP1:6",
+     "IC2:1"
+    ],
+    "net": "32KHZ"
+   },
+   {
+    "pads": [
+     "JP1:7",
+     "IC2:3"
+    ],
+    "net": "SQW"
+   },
+   {
+    "pads": [
+     "JP1:8",
+     "IC2:4"
+    ],
+    "net": "!RTC_RST"
+   }
+  ],
+  "isolated": [
+   [
+    "connector41",
+    "connector42"
+   ]
+  ],
+  "regulator": null,
+  "regulatorLimits": null,
+  "signalChannels": [],
+  "directInterfaceLimits": [],
+  "fixedInterfaceLimits": [
+   {
+    "signalId": "connector43",
+    "groundId": "connector42",
+    "dieSignal": "IC2:16",
+    "minimumV": -0.3,
+    "maximumV": 6,
+    "source": "https://www.analog.com/media/en/technical-documentation/data-sheets/ds3231.pdf#page=2"
+   },
+   {
+    "signalId": "connector44",
+    "groundId": "connector42",
+    "dieSignal": "IC2:15",
+    "minimumV": -0.3,
+    "maximumV": 6,
+    "source": "https://www.analog.com/media/en/technical-documentation/data-sheets/ds3231.pdf#page=2"
+   },
+   {
+    "signalId": "connector46",
+    "groundId": "connector42",
+    "dieSignal": "IC2:1",
+    "minimumV": -0.3,
+    "maximumV": 6,
+    "source": "https://www.analog.com/media/en/technical-documentation/data-sheets/ds3231.pdf#page=2"
+   },
+   {
+    "signalId": "connector47",
+    "groundId": "connector42",
+    "dieSignal": "IC2:3",
+    "minimumV": -0.3,
+    "maximumV": 6,
+    "source": "https://www.analog.com/media/en/technical-documentation/data-sheets/ds3231.pdf#page=2"
+   },
+   {
+    "signalId": "connector48",
+    "groundId": "connector42",
+    "dieSignal": "IC2:4",
+    "minimumV": -0.3,
+    "maximumV": 6,
+    "source": "https://www.analog.com/media/en/technical-documentation/data-sheets/ds3231.pdf#page=2"
+   }
+  ],
+  "shunts": [],
+  "series": []
+ },
+ {
+  "name": "Adafruit TSL2561",
+  "variant": "adafruit_cc5b3ba21102141e0b29d49141454cc8_1",
+  "source": "https://github.com/adafruit/TSL2561-breakout-board-PCB/blob/d949119f096adcdd69122fa0ae8a410190f3239d/TSL2561_5V_REV-A.brd",
+  "revision": "d949119f096adcdd69122fa0ae8a410190f3239d",
+  "sha256": "7b58e07b516ff58216e4a6e0be0a8f03706f08fb1bcd988d6525091bd79e2103",
+  "parts": {
+   "U1": null,
+   "U2": "MIC5225-3.3",
+   "Q1": "BSS138",
+   "Q2": "BSS138"
+  },
+  "paths": [
+   {
+    "pads": [
+     "JP1:1",
+     "U2:1",
+     "U2:3"
+    ],
+    "net": "VIN"
+   },
+   {
+    "pads": [
+     "U2:5",
+     "U1:VDD",
+     "JP1:3"
+    ],
+    "net": "3.3V"
+   },
+   {
+    "pads": [
+     "JP1:2",
+     "U2:2",
+     "U1:VSS"
+    ],
+    "net": "GND"
+   },
+   {
+    "pads": [
+     "JP1:5",
+     "U1:INT"
+    ],
+    "net": "INT"
+   }
+  ],
+  "isolated": [
+   [
+    "connector6",
+    "connector7",
+    "connector8"
+   ]
+  ],
+  "regulator": "MIC5225-3.3",
+  "regulatorLimits": {
+   "inputId": "connector6",
+   "outputId": "connector8",
+   "groundId": "connector7",
+   "nominalOutputV": 3.3,
+   "inputMinimumV": 2.3,
+   "inputMaximumV": 16,
+   "outputCurrentMaximumA": 0.15,
+   "dropoutMaximumAt150mAV": 0.45,
+   "junctionMaximumC": 125,
+   "referenceThetaCPerW": 235,
+   "internalSupplyRequirements": [
+    {
+     "part": "U1",
+     "supplyPads": [
+      "VDD"
+     ],
+     "groundPads": [
+      "VSS"
+     ],
+     "minimumV": 2.7,
+     "maximumV": 3.6,
+     "source": "https://look.ams-osram.com/m/6ecb086edd840d9f/original/TSL2561-DS000110.pdf#page=8",
+     "condition": "TSL2561 recommended supply range. Board VIN passes through the regulator."
+    }
+   ],
+   "outputCapacitors": [
+    {
+     "name": "C3",
+     "value": "10uF",
+     "capacitanceF": 0.000009999999999999999
+    }
+   ],
+   "outputCapacitorGuidance": {
+    "minimumF": 0.000001,
+    "source": "https://ww1.microchip.com/downloads/aemDocuments/documents/APID/ProductDocuments/DataSheets/MIC5225-Ultra-Low-Quiescent-Current-150mA-MicroCap-Low-Dropout-Regulator-DS20006683.pdf#page=9"
+   },
+   "source": "https://ww1.microchip.com/downloads/aemDocuments/documents/APID/ProductDocuments/DataSheets/MIC5225-Ultra-Low-Quiescent-Current-150mA-MicroCap-Low-Dropout-Regulator-DS20006683.pdf#page=4",
+   "thermalSource": "https://ww1.microchip.com/downloads/aemDocuments/documents/APID/ProductDocuments/DataSheets/MIC5225-Ultra-Low-Quiescent-Current-150mA-MicroCap-Low-Dropout-Regulator-DS20006683.pdf#page=9"
+  },
+  "signalChannels": [
+   {
+    "role": "SDA",
+    "externalId": "connector11",
+    "transistor": "Q1",
+    "package": "SOT23-WIDE",
+    "sensorPads": [
+     "DATA"
+    ],
+    "gateNet": "3.3V",
+    "lowNet": "SDA",
+    "highNet": "SDA_5V",
+    "lowPullups": [
+     {
+      "name": "R2",
+      "resistanceOhm": 10000
+     }
+    ],
+    "highPullups": [
+     {
+      "name": "R4",
+      "resistanceOhm": 10000
+     }
+    ]
+   },
+   {
+    "role": "SCL",
+    "externalId": "connector12",
+    "transistor": "Q2",
+    "package": "SOT23-WIDE",
+    "sensorPads": [
+     "CLK"
+    ],
+    "gateNet": "3.3V",
+    "lowNet": "SCL",
+    "highNet": "SCL_5V",
+    "lowPullups": [
+     {
+      "name": "R3",
+      "resistanceOhm": 10000
+     }
+    ],
+    "highPullups": [
+     {
+      "name": "R5",
+      "resistanceOhm": 10000
+     }
+    ]
+   }
+  ],
+  "directInterfaceLimits": [],
+  "fixedInterfaceLimits": [
+   {
+    "signalId": "connector10",
+    "groundId": "connector7",
+    "dieSignal": "U1:INT",
+    "minimumV": -0.5,
+    "maximumV": 3.8,
+    "source": "https://look.ams-osram.com/m/6ecb086edd840d9f/original/TSL2561-DS000110.pdf#page=7"
+   }
+  ],
+  "shunts": [],
+  "series": []
+ },
+ {
   "name": "Adafruit INA219",
   "variant": "adafruit_b21ee4c5056f980ff4c35523d2cbe416_1",
   "source": "https://github.com/adafruit/Adafruit-INA219-Current-Sensor-PCB/blob/f7ef6a540648572549d64ff2b9b1932f17173e40/Adafruit%20INA219%20STEMMA%20QT.brd",

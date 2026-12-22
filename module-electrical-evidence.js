@@ -1127,6 +1127,19 @@
  dac.addressStraps={bits:['A0'],high:'VDD',low:'GND',base:0x62}
  dac.extraFields={addressSelection:{value:'0x62 or 0x63',ratingType:'board-guidance',
   condition:'A0 high or the address jumper selects 0x63. Jumper state must be confirmed separately.'}}
+ const rtcQt='adafruit_700d5a4a02a3a52cece25300cec6ed45_1'
+ guides[rtcQt]={name:'Adafruit DS3231 STEMMA QT',
+  source:'https://learn.adafruit.com/adafruit-ds3231-precision-rtc-breakout/pinouts',
+  voltage:[2.3,5.5],voltageRole:'Main VCC; backup VBAT is checked separately',interfaces:['I2C'],address:0x68,
+  pins:{VCC:'Main supply input',GND:'Power and logic ground',SCL:'I2C clock',SDA:'I2C data',
+   VBAT:'Backup battery positive', '32KHZ':'32 kHz open-drain output',SQW:'Interrupt or square-wave output',
+   '!RTC_RST':'Active-low reset'},rails:[{pin:'VCC',ground:'GND',minimum:2.3,maximum:5.5},
+    {pin:'VBAT',ground:'GND',minimum:2.3,maximum:5.5}],
+  notes:['Match the main supply to controller logic. Use a compatible backup cell.']}
+ bindings[rtcQt]=['6a96544f6807d6b167e793f99e388207b8532b1305be74ea1e7096f0290616ca',['32322ad628f9d4a0']]
+ const light=guides['adafruit_cc5b3ba21102141e0b29d49141454cc8_1']
+ light.rails=[{pin:'VIN',ground:'GND',minimum:3.3,maximum:5}]
+ light.voltageRole='Board VIN guidance; the sensor is powered by the on-board regulator.'
  const rtc=guides['adafruit_2733c17b59ee58d6fb19255d43d47d62_1']
  rtc.rails=[{pin:'VIN',ground:'GND',minimum:2.3,maximum:5.5},
   {pin:'BAT',ground:'GND',minimum:2.3,maximum:5.5}]

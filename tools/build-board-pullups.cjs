@@ -20,6 +20,9 @@ function compile(board,proof){
    if(spec?.model!=='resistor'||nets.length!==2||!nets.includes(signal.net)||nets[0]===nets[1])continue
    const other=nets.find(n=>n!==signal.net),rail=rails.find(r=>r.net&&r.net===other)
    if(!rail)continue
+   // Multiple headers can expose the same bus. One physical resistor is
+   // one pull-up, regardless of how many connector aliases share its net.
+   if(found.some(p=>p.resistor===element.name&&p.signalNet===signal.net))continue
    found.push({signalPin:signal.id,role,signalNet:signal.net,resistor:element.name,resistanceOhm:spec.resistanceOhm,
     railNet:other,railPin:rail.pin,railLabel:rail.label})
   }

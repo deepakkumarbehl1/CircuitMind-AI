@@ -104,6 +104,18 @@ test('INA219 shunt bypass and clock overvoltage are independently detected',()=>
  board.stressOperating.terminalVoltages[clock.signalId].volts=3.3
  assert.ok(!scan().some(f=>f.rule==='CM-BOARD-DIRECT-002'))
 })
+
+test('RTC backup and light-sensor regulated rails retain separate PCB paths',()=>{
+ const paths=require('./board-power-paths')
+ const rtc=paths.find(p=>p.name==='Adafruit DS3231 STEMMA QT')
+ const tsl=paths.find(p=>p.name==='Adafruit TSL2561')
+ assert.equal(rtc.fixedInterfaceLimits.length,5)
+ assert.ok(rtc.paths.some(p=>p.pads.includes('IC2:14')&&p.pads.includes('B1:+$1')))
+ assert.equal(tsl.regulatorLimits.nominalOutputV,3.3)
+ assert.deepEqual(tsl.regulatorLimits.internalSupplyRequirements[0].supplyPads,['VDD'])
+ assert.deepEqual(tsl.signalChannels.map(c=>c.role).sort(),['SCL','SDA'])
+ assert.equal(tsl.fixedInterfaceLimits[0].dieSignal,'U1:INT')
+})
 test('exact board records expose power paths and shorted external rails remain independently detectable',()=>{
  const c={window:{addEventListener(){}},document:{getElementById(){return null}}};vm.createContext(c)
  for(const f of ['pin-agreement-signature.js','coreLibrary.js','adafruitLibrary.js','kicadPackageLibrary.js','imported-library.js',
@@ -113,9 +125,18 @@ test('exact board records expose power paths and shorted external rails remain i
   vm.runInContext(fs.readFileSync(f,'utf8'),c,{filename:f})
  const lib=c.window.CircuitMindPhysicalLibrary
  for(const [query,variant] of [['Adafruit BME280','adafruit_136a07ae8aaf30250653a8807cd44496_1'],
-  ['Adafruit VL53L0X','adafruit_f744bdce577b81d3e9eea180f60030cf_7'],['Adafruit ADS1115','adafruit_b5f9951570be0e9678775cd7193acf99_1']]){
+  ['Adafruit VL53L0X','adafruit_f744bdce577b81d3e9eea180f60030cf_7'],['Adafruit ADS1115','adafruit_b5f9951570be0e9678775cd7193acf99_1'],
+  ['Adafruit DS3231 STEMMA QT','adafruit_700d5a4a02a3a52cece25300cec6ed45_1'],['Adafruit TSL2561','adafruit_cc5b3ba21102141e0b29d49141454cc8_1']]){
   const p=lib.search(query).find(p=>p.variant===variant);assert.ok(p?.libraryElectricalEvidence?.boardPowerPath)
   const path=p.libraryElectricalEvidence.boardPowerPath,ids=path.isolated[0]
+  if(p.name==='Adafruit DS3231 STEMMA QT'){
+   assert.equal(p.libraryElectricalEvidence.supplyRails.length,2)
+   assert.equal(p.libraryElectricalEvidence.onboardPullups.connections.length,2)
+  }
+  if(p.name==='Adafruit TSL2561'){
+   assert.equal(p.libraryElectricalEvidence.supplyRails[0].minimum,3.3)
+   assert.equal(p.libraryElectricalEvidence.boardPowerPath.signalChannels.length,2)
+  }
   const load={name:p.name,definition:p,electricalEvidence:p.libraryElectricalEvidence}
   const wires=[[{i:0,pad:ids[0]},{i:0,pad:ids[1]}]]
   const scan=()=>inspectElectricalSafety(studioSafetyTopology({loads:[load]},wires,n=>p.pads.find(q=>q.id===n.pad))).findings

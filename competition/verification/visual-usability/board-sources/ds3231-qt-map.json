@@ -1,0 +1,32 @@
+{
+  "name": "Adafruit DS3231 STEMMA QT",
+  "variant": "adafruit_700d5a4a02a3a52cece25300cec6ed45_1",
+  "libraryRow": "adafruit_700d5a4a02a",
+  "libraryFile": "imported-library.js",
+  "libraryVariable": "importedLibrary",
+  "boardFile": "ds3231-qt.brd",
+  "boardSha256": "01c08bf96b77df0f2d026300c720540c41a7fdcb7ada94f49740bf9476c94a7d",
+  "revision": "1d60495b54bd6ff8fa4d5acca7a6e1c1a317cfe1",
+  "source": "https://github.com/adafruit/Adafruit-DS3231-Precision-RTC-Breakout-PCB/blob/1d60495b54bd6ff8fa4d5acca7a6e1c1a317cfe1/Adafruit%20DS3231%20STEMMA%20QT.brd",
+  "license": "CC BY-SA 3.0; upstream license retained",
+  "attribution": "Adafruit Industries, Limor Fried/Ladyada. Upstream README and license retained.",
+  "anchors": ["JP1:1", "JP1:8"],
+  "mappings": [
+    ["JP1:1", "connector41", "header", "VCC"],
+    ["JP1:2", "connector42", "header", "GND"],
+    ["JP1:3", "connector43", "header", "SCL"],
+    ["JP1:4", "connector44", "header", "SDA"],
+    ["JP1:5", "connector45", "header", "VBAT"],
+    ["JP1:6", "connector46", "header", "32KHZ"],
+    ["JP1:7", "connector47", "header", "SQW"],
+    ["JP1:8", "connector48", "header", "!RTC_RST"],
+    ["CONN4:1", "connector15", "port", "GND"],
+    ["CONN4:2", "connector16", "port", "VCC"],
+    ["CONN4:3", "connector17", "port", "SDA"],
+    ["CONN4:4", "connector18", "port", "SCL"],
+    ["CONN3:1", "connector9", "port", "GND"],
+    ["CONN3:2", "connector10", "port", "VCC"],
+    ["CONN3:3", "connector11", "port", "SDA"],
+    ["CONN3:4", "connector12", "port", "SCL"]
+  ]
+}

@@ -646,3 +646,5 @@ The [production verification](../competition/verification/visual-usability/final
 [Fixed digital interface review](../competition/sessions/fixed-digital-interface-review.md) adds traced VL53L0X and ADS1115 digital pin limits. Full board verification remains open.
 
 [INA219 board review](../competition/sessions/ina219-board-review.md) adds a pinned PCB trace, six matched header positions, ten net-only port contacts and CircuitGuard shunt bypass detection. Full assembled-board verification remains open.
+
+[RTC and light sensor review](../competition/sessions/rtc-light-board-review.md) adds two traced variants, deduplicated pull-ups and review-only header suggestions. Seven PCB layouts now have source evidence; complete board verification remains open.

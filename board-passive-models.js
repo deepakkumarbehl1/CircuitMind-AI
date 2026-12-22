@@ -316,6 +316,261 @@
     }
   },
   {
+    "name": "Adafruit DS3231 STEMMA QT",
+    "variant": "adafruit_700d5a4a02a3a52cece25300cec6ed45_1",
+    "source": "https://github.com/adafruit/Adafruit-DS3231-Precision-RTC-Breakout-PCB/blob/1d60495b54bd6ff8fa4d5acca7a6e1c1a317cfe1/Adafruit%20DS3231%20STEMMA%20QT.brd",
+    "sha256": "01c08bf96b77df0f2d026300c720540c41a7fdcb7ada94f49740bf9476c94a7d",
+    "revision": "1d60495b54bd6ff8fa4d5acca7a6e1c1a317cfe1",
+    "license": "CC BY-SA 3.0; upstream license retained",
+    "attribution": "Adafruit Industries, Limor Fried/Ladyada. Upstream README and license retained.",
+    "pins": [
+      {
+        "id": "connector41",
+        "label": "VCC",
+        "net": "VCC",
+        "status": "board-position-matched"
+      },
+      {
+        "id": "connector42",
+        "label": "GND",
+        "net": "GND",
+        "status": "board-position-matched"
+      },
+      {
+        "id": "connector43",
+        "label": "SCL",
+        "net": "SCL",
+        "status": "board-position-matched"
+      },
+      {
+        "id": "connector44",
+        "label": "SDA",
+        "net": "SDA",
+        "status": "board-position-matched"
+      },
+      {
+        "id": "connector45",
+        "label": "VBAT",
+        "net": "VBAT",
+        "status": "board-position-matched"
+      },
+      {
+        "id": "connector46",
+        "label": "32KHZ",
+        "net": "32KHZ",
+        "status": "board-position-matched"
+      },
+      {
+        "id": "connector47",
+        "label": "SQW",
+        "net": "SQW",
+        "status": "board-position-matched"
+      },
+      {
+        "id": "connector48",
+        "label": "!RTC_RST",
+        "net": "!RTC_RST",
+        "status": "board-position-matched"
+      },
+      {
+        "id": "connector15",
+        "label": "GND",
+        "net": "GND",
+        "status": "port-net-matched-location-unverified"
+      },
+      {
+        "id": "connector16",
+        "label": "VCC",
+        "net": "VCC",
+        "status": "port-net-matched-location-unverified"
+      },
+      {
+        "id": "connector17",
+        "label": "SDA",
+        "net": "SDA",
+        "status": "port-net-matched-location-unverified"
+      },
+      {
+        "id": "connector18",
+        "label": "SCL",
+        "net": "SCL",
+        "status": "port-net-matched-location-unverified"
+      },
+      {
+        "id": "connector9",
+        "label": "GND",
+        "net": "GND",
+        "status": "port-net-matched-location-unverified"
+      },
+      {
+        "id": "connector10",
+        "label": "VCC",
+        "net": "VCC",
+        "status": "port-net-matched-location-unverified"
+      },
+      {
+        "id": "connector11",
+        "label": "SDA",
+        "net": "SDA",
+        "status": "port-net-matched-location-unverified"
+      },
+      {
+        "id": "connector12",
+        "label": "SCL",
+        "net": "SCL",
+        "status": "port-net-matched-location-unverified"
+      }
+    ],
+    "elements": [
+      {
+        "name": "C3",
+        "value": "10uF",
+        "nets": [
+          "VCC",
+          "GND"
+        ],
+        "model": "capacitor",
+        "capacitanceF": 0.000009999999999999999
+      },
+      {
+        "name": "C5",
+        "value": "0.1uF",
+        "nets": [
+          "VCC",
+          "GND"
+        ],
+        "model": "capacitor",
+        "capacitanceF": 1e-7
+      },
+      {
+        "name": "R1",
+        "value": "10k",
+        "nets": [
+          "SCL",
+          "VCC"
+        ],
+        "model": "resistor",
+        "resistanceOhm": 10000
+      },
+      {
+        "name": "R2",
+        "value": "10k",
+        "nets": [
+          "SDA",
+          "VCC"
+        ],
+        "model": "resistor",
+        "resistanceOhm": 10000
+      }
+    ],
+    "excluded": [
+      "R3"
+    ],
+    "geometry": {
+      "asset": "/assets/parts/6a96544f6807d6b167e793f99e388207b8532b1305be74ea1e7096f0290616ca.svg",
+      "w": 110.369,
+      "h": 71.12,
+      "pads": [
+        [
+          "connector41",
+          "VCC",
+          19.476,
+          60.96
+        ],
+        [
+          "connector45",
+          "VBAT",
+          60.115,
+          60.96
+        ],
+        [
+          "connector10",
+          "VCC",
+          107.231,
+          38.4
+        ],
+        [
+          "connector16",
+          "VCC",
+          2.84,
+          32.72
+        ],
+        [
+          "connector43",
+          "SCL",
+          39.796,
+          60.96
+        ],
+        [
+          "connector44",
+          "SDA",
+          49.955,
+          60.96
+        ],
+        [
+          "connector11",
+          "SDA",
+          107.231,
+          32
+        ],
+        [
+          "connector12",
+          "SCL",
+          107.231,
+          25.6
+        ],
+        [
+          "connector17",
+          "SDA",
+          2.84,
+          39.12
+        ],
+        [
+          "connector18",
+          "SCL",
+          2.84,
+          45.52
+        ],
+        [
+          "connector46",
+          "32KHZ",
+          70.275,
+          60.96
+        ],
+        [
+          "connector47",
+          "SQW",
+          80.435,
+          60.96
+        ],
+        [
+          "connector48",
+          "!RTC_RST",
+          90.595,
+          60.96
+        ],
+        [
+          "connector42",
+          "GND",
+          29.636,
+          60.96
+        ],
+        [
+          "connector9",
+          "GND",
+          107.231,
+          44.8
+        ],
+        [
+          "connector15",
+          "GND",
+          2.84,
+          26.32
+        ]
+      ]
+    }
+  },
+  {
     "name": "Adafruit INA219",
     "variant": "adafruit_b21ee4c5056f980ff4c35523d2cbe416_1",
     "source": "https://github.com/adafruit/Adafruit-INA219-Current-Sensor-PCB/blob/f7ef6a540648572549d64ff2b9b1932f17173e40/Adafruit%20INA219%20STEMMA%20QT.brd",
@@ -1109,6 +1364,154 @@
           "GND",
           160.606,
           3.851
+        ]
+      ]
+    }
+  },
+  {
+    "name": "Adafruit TSL2561",
+    "variant": "adafruit_cc5b3ba21102141e0b29d49141454cc8_1",
+    "source": "https://github.com/adafruit/TSL2561-breakout-board-PCB/blob/d949119f096adcdd69122fa0ae8a410190f3239d/TSL2561_5V_REV-A.brd",
+    "sha256": "7b58e07b516ff58216e4a6e0be0a8f03706f08fb1bcd988d6525091bd79e2103",
+    "revision": "d949119f096adcdd69122fa0ae8a410190f3239d",
+    "license": "CC BY-SA 3.0; upstream license retained",
+    "attribution": "Adafruit Industries. Upstream README and license retained.",
+    "pins": [
+      {
+        "id": "connector6",
+        "label": "VIN",
+        "net": "VIN",
+        "status": "board-position-matched"
+      },
+      {
+        "id": "connector7",
+        "label": "GND",
+        "net": "GND",
+        "status": "board-position-matched"
+      },
+      {
+        "id": "connector8",
+        "label": "3.3V",
+        "net": "3.3V",
+        "status": "board-position-matched"
+      },
+      {
+        "id": "connector9",
+        "label": "ADDR",
+        "net": "ADDR",
+        "status": "board-position-matched"
+      },
+      {
+        "id": "connector10",
+        "label": "INT",
+        "net": "INT",
+        "status": "board-position-matched"
+      },
+      {
+        "id": "connector11",
+        "label": "SDA",
+        "net": "SDA_5V",
+        "status": "board-position-matched"
+      },
+      {
+        "id": "connector12",
+        "label": "SCL",
+        "net": "SCL_5V",
+        "status": "board-position-matched"
+      }
+    ],
+    "elements": [
+      {
+        "name": "R4",
+        "value": "10K",
+        "nets": [
+          "SDA_5V",
+          "VIN"
+        ],
+        "model": "resistor",
+        "resistanceOhm": 10000
+      },
+      {
+        "name": "R5",
+        "value": "10K",
+        "nets": [
+          "SCL_5V",
+          "VIN"
+        ],
+        "model": "resistor",
+        "resistanceOhm": 10000
+      },
+      {
+        "name": "C2",
+        "value": "10uF",
+        "nets": [
+          "VIN",
+          "GND"
+        ],
+        "model": "capacitor",
+        "capacitanceF": 0.000009999999999999999
+      },
+      {
+        "name": "C3",
+        "value": "10uF",
+        "nets": [
+          "3.3V",
+          "GND"
+        ],
+        "model": "capacitor",
+        "capacitanceF": 0.000009999999999999999
+      }
+    ],
+    "excluded": [
+      "R2",
+      "R3"
+    ],
+    "geometry": {
+      "asset": "/assets/parts/b50dfa1801e4deea87192e6c3b0549e733ca4554b44bd129f8c5787a6932678f.svg",
+      "w": 96,
+      "h": 83.2,
+      "pads": [
+        [
+          "connector6",
+          "VIN",
+          9.6,
+          70.4
+        ],
+        [
+          "connector7",
+          "GND",
+          22.4,
+          70.4
+        ],
+        [
+          "connector8",
+          "3.3V",
+          35.2,
+          70.4
+        ],
+        [
+          "connector9",
+          "ADDR",
+          48,
+          70.4
+        ],
+        [
+          "connector10",
+          "INT",
+          60.8,
+          70.4
+        ],
+        [
+          "connector11",
+          "SDA",
+          73.6,
+          70.4
+        ],
+        [
+          "connector12",
+          "SCL",
+          86.4,
+          70.4
         ]
       ]
     }

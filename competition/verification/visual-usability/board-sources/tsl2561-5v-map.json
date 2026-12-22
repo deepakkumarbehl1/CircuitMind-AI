@@ -1,0 +1,24 @@
+{
+  "name": "Adafruit TSL2561",
+  "variant": "adafruit_cc5b3ba21102141e0b29d49141454cc8_1",
+  "libraryRow": "adafruit_cc5b3ba2110",
+  "libraryFile": "imported-library.js",
+  "libraryVariable": "importedLibrary",
+  "boardFile": "tsl2561-5v.brd",
+  "boardSha256": "7b58e07b516ff58216e4a6e0be0a8f03706f08fb1bcd988d6525091bd79e2103",
+  "revision": "d949119f096adcdd69122fa0ae8a410190f3239d",
+  "source": "https://github.com/adafruit/TSL2561-breakout-board-PCB/blob/d949119f096adcdd69122fa0ae8a410190f3239d/TSL2561_5V_REV-A.brd",
+  "license": "CC BY-SA 3.0; upstream license retained",
+  "attribution": "Adafruit Industries. Upstream README and license retained.",
+  "anchors": ["JP1:1", "JP1:7"],
+  "netAliases": {"SDA": "SDA_5V", "SCL": "SCL_5V"},
+  "mappings": [
+    ["JP1:1", "connector6", "header", "VIN"],
+    ["JP1:2", "connector7", "header", "GND"],
+    ["JP1:3", "connector8", "header", "3.3V"],
+    ["JP1:4", "connector9", "header", "ADDR"],
+    ["JP1:5", "connector10", "header", "INT"],
+    ["JP1:6", "connector11", "header", "SDA_5V"],
+    ["JP1:7", "connector12", "header", "SCL_5V"]
+  ]
+}
