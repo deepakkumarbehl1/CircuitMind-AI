@@ -267,8 +267,8 @@ test('all reviewed variants expose bound, source-backed partial profiles and rej
   for(const p of page.items)if(p.libraryElectricalEvidence)found.push(p)
   if(offset+500>=page.total)break
  }
- assert.equal(found.length,41)
- assert.equal(new Set(found.map(p=>p.variant)).size,41)
+ assert.equal(found.length,44)
+ assert.equal(new Set(found.map(p=>p.variant)).size,44)
  for(const p of found){
   const e=p.libraryElectricalEvidence
   assert.equal(e.status,'partial')
@@ -414,4 +414,28 @@ test('SPI storage breakout guidance distinguishes input, output and chip select'
   assert.equal(e.requiredSpiSelects[0].selectIds[0],pin('SS'))
   assert.equal(evidenceFor({...p,variant:'other'}),null)
  }
+})
+
+test('motor, audio and proximity guides preserve separate operating conditions',()=>{
+ const w=registry(),lib=w.CircuitMindPhysicalLibrary
+ const find=q=>lib.search(q).find(p=>p.libraryElectricalEvidence)
+ const motor=find('Adafruit DRV8871'),audio=find('MAX98357A I2S 3W Class D Amplifier'),sensor=find('Adafruit APDS-9960')
+ assert.ok(motor&&audio&&sensor)
+ const me=motor.libraryElectricalEvidence,ae=audio.libraryElectricalEvidence,se=sensor.libraryElectricalEvidence
+ assert.equal(me.fields.operatingVoltage,undefined)
+ assert.equal(me.supplyRails[0].pinIds.length,2);assert.equal(me.supplyRails[0].groundIds.length,2)
+ assert.equal(me.supplyRails[0].minimum,6.5);assert.equal(me.supplyRails[0].maximum,45)
+ assert.match(ae.fields.speakerLoad.condition,/Do not connect either speaker terminal to ground/)
+ assert.equal(ae.fields.operatingVoltage.normalized.maximum,5.5)
+ assert.equal(se.i2cDefaultAddress,0x39)
+ assert.equal(evidenceFor({...motor,sourcePinSignature:'changed'}),null)
+ const board=w.CircuitMindParts.peripheral(motor)
+ const pin=label=>motor.pads.find(p=>p.label===label).id
+ const source={stressOperating:{terminalVoltages:{p:{volts:45,reference:'bench'},g:{volts:0,reference:'bench'}}}}
+ const wires=[[{i:0,pad:pin('VMOTOR')},{i:1,pad:'p'}],[{i:0,pad:pin('GND')},{i:1,pad:'g'}]]
+ const resolve=e=>e.i===0?{pad:motor.pads.find(p=>p.id===e.pad)}:{pad:{kind:'unknown'}}
+ const findings=()=>inspectElectricalSafety(studioSafetyTopology({loads:[board,source]},wires,resolve)).findings.filter(f=>f.rule==='CM-RAIL-001')
+ assert.equal(findings().length,0)
+ source.stressOperating.terminalVoltages.p.volts=46
+ assert.equal(findings().length,1)
 })

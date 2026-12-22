@@ -587,3 +587,5 @@ The [production verification](../competition/verification/visual-usability/final
 [Land-pattern comparison](../competition/sessions/land-pattern-comparison.md) records three manufacturer example comparisons. Full verification remains open.
 
 [Trinamic package evidence](../competition/sessions/trinamic-manufacturer-evidence.md) records 55 partial profiles and 20 package pinout matches. Full verification remains open.
+
+[Audio, motor and proximity evidence](../competition/sessions/audio-motor-proximity-evidence.md) adds three exact breakout profiles. Coverage is 64 partial and zero fully verified. Full manufacturer verification remains open.

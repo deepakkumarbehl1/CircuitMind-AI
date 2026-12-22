@@ -122,6 +122,38 @@
    notes:['Match VIN to the controller logic supply. Verify the fitted memory and current requirements.',
     'The 3.3 V output is regulated. Available current depends on board loading.']}
  }
+ // Reviewed board guides. Device stress limits and load currents remain separate.
+ const reviewedBoards=[
+  ['adafruit_6ad55439a849653b80f903b9ffc61d39_8','Adafruit APDS-9960',
+   'cdd15ff5dcb87d1f90185fee77a8fb7c8cfd91a751be014bea8191c37cca42ce','841209e118cf14f9',{
+   source:'https://learn.adafruit.com/adafruit-apds9960-breakout/pinouts',voltage:[3,5],interfaces:['I2C'],address:0x39,
+   voltageRole:'Match VIN to the controller logic supply.',
+   pins:{VIN:'Board supply input','3.3V':'Regulated 3.3 V output',GND:'Power and logic ground',
+    SCL:'I2C clock, level shifted',SDA:'I2C data, level shifted',INT:'Interrupt output, 3 V logic'},
+   notes:['The interrupt output uses 3 V logic.','The I2C address is fixed at 0x39.']}],
+  ['adafruit_0da394d8aad5dc82ddc58a7b38fd4427_7','Adafruit DRV8871',
+   'e10a221772f4b065ea54530135b31adea2615329b3283e9c7865707d109ed2d5','ca93e020b1e3fc9c',{
+   source:'https://learn.adafruit.com/adafruit-drv8871-brushed-dc-motor-driver-breakout/pinouts',
+   interfaces:['PWM','GPIO'],rails:[{pin:'VMOTOR',ground:'GND',minimum:6.5,maximum:45}],
+   pins:{VMOTOR:'Motor and driver supply input',GND:'Power and logic ground',IN1:'Motor control input 1',
+    IN2:'Motor control input 2',OUT1:'Motor bridge output 1',OUT2:'Motor bridge output 2'},
+   extraFields:{logicInput:{value:'Up to 5.5 V logic input',ratingType:'board-guidance',
+    condition:'IN1 and IN2 accept PWM. Motor supply is a separate rail.'}},
+   notes:['The duplicate motor supply and ground pads are internally connected.',
+    'Do not connect an external motor supply to the controller VIN. Check motor stall current and thermal conditions.']}],
+  ['adafruit_9a4ae3187ff9cf8dabbd6d3535bb2380_7','Adafruit  MAX98357A I2S 3W Class D Amplifier',
+   '3396a793b9b7bfc7033fcf4addd6bf14772f8f91459d8003ff9b0452209d784b','47114f75f29ad433',{
+   source:'https://learn.adafruit.com/adafruit-max98357-i2s-class-d-mono-amp/pinouts',voltage:[2.5,5.5],interfaces:['I2S'],
+   pins:{VIN:'Amplifier supply input',GND:'Power ground',SD_MODE:'Shutdown or channel selection',
+    GAIN:'Gain selection',DIN:'I2S data input',BCLK:'I2S bit clock input',LRCLK:'I2S left/right clock input',
+    'VO-':'Bridge-tied speaker output negative','VO+':'Bridge-tied speaker output positive'},
+   extraFields:{speakerLoad:{value:'4 Ω minimum speaker impedance',ratingType:'board-guidance',
+    condition:'Bridge-tied output. Do not connect either speaker terminal to ground.'}},
+   notes:['I2S audio input; no MCLK required.','At 5 V and high output, the guide recommends a supply rated at least 800 mA. This is supply guidance, not measured draw.']}]
+ ]
+ for(const [variant,name,artwork,signature,guide] of reviewedBoards){
+  bindings[variant]=[artwork,[signature]];guides[variant]={...guide,name}
+ }
  bindings[reverseFeather]=['91c12b0ba7cdbe565e321a959aa1b3f7d8a221b29886a41ef32850dab509ed98',['1847b4be1ee08864']]
  // The driver has separate logic and motor supplies. Do not flatten them
  // into a single operating-voltage range.
