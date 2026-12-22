@@ -1,3 +1,7 @@
+# Current drawing projection and storage follow-up
+
+All 635 pinned Adafruit drawings now match searchable terminal geometry. Two SPI storage profiles bring partial electrical coverage to 61; fully verified profiles remain zero. [Evidence](../competition/sessions/drawing-projection-storage-evidence.md). Full manufacturer verification remains open.
+
 # Current electrical follow-up
 
 Four EYESPI variants add source-backed signal guidance without assuming the attached display supply. The audit reports 59 partial electrical profiles and zero fully verified profiles. [Evidence](../competition/sessions/eyespi-electrical-evidence.md). The complete manufacturer-verification goal remains open.

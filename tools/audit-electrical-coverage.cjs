@@ -66,12 +66,12 @@ function run(){
  vm.createContext(c)
  for(const f of ['pin-agreement-signature.js','coreLibrary.js','adafruitLibrary.js','kicadPackageLibrary.js',
   'imported-library.js','electrical-profiles.js','module-electrical-evidence.js','device-electrical-evidence.js','board-pin-evidence.js','board-power-paths.js','board-layouts.js','board-pullups.js',
-  'source-pin-repairs.js','source-internal-buses.js','source-label-repairs.js','package-art-evidence.js',
+  'manufacturer-drawing-geometry.js','drawing-projection.js','source-pin-repairs.js','source-internal-buses.js','source-label-repairs.js','package-art-evidence.js',
   'package-art-manifest.js','shared-module-art-manifest.js','reference-modules.js','catalog.js'])
   vm.runInContext(fs.readFileSync(path.join(root,f),'utf8'),c,{filename:f})
  const lib=c.window.CircuitMindPhysicalLibrary,profiles=[],verificationQueue=[];let total=0
  const drawingRecords=require('../manufacturer-drawing-evidence.json').records
- const drawingIndex={manufacturerDrawings:new Map(drawingRecords.map(r=>[r.variant+'|'+r.artwork,r]))}
+ const drawingIndex={drawingGeometry:require('../manufacturer-drawing-geometry'),manufacturerDrawings:new Map(drawingRecords.map(r=>[r.variant+'|'+r.artwork,r]))}
  const drawingMatch=require('../pin-agreement').manufacturerDrawingMatch,drawingMatches=[],drawingCandidates=new Map()
  for(let offset=0;;offset+=500){
   const page=lib.page('',{offset,limit:500});total=page.total

@@ -7,3 +7,7 @@ The source replay checks the FZP identity, SVG content hash, terminal identifier
 These are drawing matches, not measured PCB pin positions, electrical ratings or complete hardware verification. The independent electrical audit still reports 59 partial profiles and zero fully verified profiles across 6,104 searchable records.
 
 Replay with the pinned archive supplied locally using `node tools/build-manufacturer-drawings.cjs <archive>`. Add `--write` to regenerate the manifest. Run `node --test manufacturer-drawing.test.js`, `node tools/audit-electrical-coverage.cjs` and `node tools/browser-manufacturer-drawing.cjs` for runtime checks. The browser report and screenshot here cover actual Studio search, placement, source link and reload for one variant.
+
+## Subsequent correction
+
+The three withheld mappings were corrected in the drawing projection follow-up. The current count is 635 usable matches. See [the follow-up](../../../sessions/drawing-projection-storage-evidence.md).

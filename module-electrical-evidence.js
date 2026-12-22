@@ -102,6 +102,26 @@
     condition:'Supply and required pins depend on the attached display. Verify its own specifications.'}},
    notes:['The display determines which connections are required.','MISO is used for SD and is 3.3 V logic according to the guide.']}
  }
+ // Board-level guidance is shared by the documented SPI breakout variants.
+ // Flash capacity and chip-specific limits are intentionally not inferred.
+ const storageBoards=[
+  ['adafruit_ca17d53e038ec883d67bbb22b597470a_1','Adafruit SPI Flash SD Card',
+   '044293c7704520a4db9f5a5669b083bb4089a73dbbabc67e2fc1edb39cd7cbc3','c58ffdf07737a6c6',
+   'https://learn.adafruit.com/adafruit-spi-flash-sd-card/pinouts'],
+  ['Adafruit-_d247236d7b900100b7a6788512286c77_1','Adafruit SPI FLASH Breakout',
+   '6c196a8ba3601da1f0fe2b4fb7e3e6e80732575b58082176597a01c661a03454','00d89bc8e00f53a6','https://learn.adafruit.com/adafruit-spi-flash-breakouts/pinouts']
+ ]
+ for(const [variant,name,artwork,signature,source] of storageBoards){
+  bindings[variant]=[artwork,[signature]]
+  guides[variant]={name,source,voltage:[3,5],interfaces:['SPI'],
+   voltageRole:'Use the same supply voltage as the controller logic. Board guidance, not an absolute maximum.',
+   pins:{VIN:'Board supply input','3.3V':'Regulated 3.3 V output',GND:'Power and logic ground',
+    SCK:'SPI clock input','MISO_3.3V':'SPI data output, 3.3 V logic',MOSI:'SPI data input',SS:'SPI chip select, active low'},
+   spiSignals:{SCK:'spi-sck-in',MOSI:'spi-mosi-in','MISO_3.3V':'spi-miso-out',SS:'spi-cs-in'},
+   requiredSpiSelects:[{signal:'SCK',select:'SS'}],
+   notes:['Match VIN to the controller logic supply. Verify the fitted memory and current requirements.',
+    'The 3.3 V output is regulated. Available current depends on board loading.']}
+ }
  bindings[reverseFeather]=['91c12b0ba7cdbe565e321a959aa1b3f7d8a221b29886a41ef32850dab509ed98',['1847b4be1ee08864']]
  // The driver has separate logic and motor supplies. Do not flatten them
  // into a single operating-voltage range.

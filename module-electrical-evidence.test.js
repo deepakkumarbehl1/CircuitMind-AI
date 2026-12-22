@@ -267,8 +267,8 @@ test('all reviewed variants expose bound, source-backed partial profiles and rej
   for(const p of page.items)if(p.libraryElectricalEvidence)found.push(p)
   if(offset+500>=page.total)break
  }
- assert.equal(found.length,39)
- assert.equal(new Set(found.map(p=>p.variant)).size,39)
+ assert.equal(found.length,41)
+ assert.equal(new Set(found.map(p=>p.variant)).size,41)
  for(const p of found){
   const e=p.libraryElectricalEvidence
   assert.equal(e.status,'partial')
@@ -399,5 +399,19 @@ test('EYESPI passthrough documents signals without inventing a supply range',()=
   assert.match(e.fields.passThrough.condition,/attached display/)
   assert.equal(e.spiSignals[p.pads.find(pin=>pin.label==='MISO').id],'spi-miso-out')
   assert.equal(e.requiredSpiSelects.length,0,'The required select depends on the attached display')
+ }
+})
+
+test('SPI storage breakout guidance distinguishes input, output and chip select',()=>{
+ const lib=registry().CircuitMindPhysicalLibrary
+ for(const query of ['Adafruit SPI Flash SD Card','Adafruit SPI FLASH Breakout']){
+  const p=lib.search(query).find(p=>p.name===query&&p.libraryElectricalEvidence)
+  assert.ok(p,query)
+  const e=p.libraryElectricalEvidence,pin=label=>p.pads.find(p=>p.label===label).id
+  assert.equal(e.fields.operatingVoltage.normalized.minimum,3)
+  assert.equal(e.fields.operatingVoltage.normalized.maximum,5)
+  assert.equal(e.spiSignals[pin('MISO_3.3V')],'spi-miso-out')
+  assert.equal(e.requiredSpiSelects[0].selectIds[0],pin('SS'))
+  assert.equal(evidenceFor({...p,variant:'other'}),null)
  }
 })

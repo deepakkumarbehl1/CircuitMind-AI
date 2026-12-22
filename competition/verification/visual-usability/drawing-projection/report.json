@@ -1,0 +1,21 @@
+{
+  "results": [
+    {
+      "name": "Adafruit Feather HUZZAH ESP8266",
+      "variant": "adafruit_ceb6f7a0aec978943cfd80b6d2bd5b63_7",
+      "mouseConnected": true
+    },
+    {
+      "name": "Adafruit Ultimate GPS USB",
+      "variant": "adafruit_b2daf4048af1b95f4b0aaa7fa9291ccc_1",
+      "mouseConnected": true
+    },
+    {
+      "name": "Adafruit Mini TFT Display - 0.96in 160x80",
+      "variant": "adafruit_18b408b6e281d5087d000f80dab50556_7",
+      "mouseConnected": true
+    }
+  ],
+  "persisted": true,
+  "errors": []
+}

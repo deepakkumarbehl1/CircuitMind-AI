@@ -52,8 +52,12 @@
   if(!record)return null
   const current=registry?.get(part.id,part.variant)
   const check=match({records:new Map([[id+'|'+record.variant+'|'+artwork,{...record,signature:current?.sourcePinSignature,source:'manufacturer-drawing'}]]),sources:new Map()},part,registry)
+  const projection=root.CircuitMindDrawingProjection||(typeof require==='function'?require('./drawing-projection'):null)
+  const geometry=projection?.find(part.variant,part.name,artwork,index.drawingGeometry||root.CircuitMindDrawingGeometry)
+  const projected=geometry&&projection.project(geometry,part.pads,part.w,part.h)
+  if(geometry&&!projected)return null
   const pins=new Map((part.pads||[]).map(p=>[p.id,p]))
-  const positionsMatch=Array.isArray(record.pins)&&part.w>0&&part.h>0&&record.pins.every(([id,label,x,y])=>{
+  const positionsMatch=projected?projected.every(p=>Math.abs(p.x-pins.get(p.id).x)<0.002&&Math.abs(p.y-pins.get(p.id).y)<0.002):Array.isArray(record.pins)&&part.w>0&&part.h>0&&record.pins.every(([id,label,x,y])=>{
    const p=pins.get(id);return p&&p.label===label&&Math.abs(p.x/part.w-x)<0.0001&&Math.abs(p.y/part.h-y)<0.0001
   })
   return check&&positionsMatch&&record.title===part.name&&record.terminalCount===part.pads?.length?record:null

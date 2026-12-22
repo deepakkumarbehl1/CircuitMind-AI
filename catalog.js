@@ -105,11 +105,13 @@
   const displayScale=Math.max(1,96/Math.max(w,h))
   if(displayScale>1){w=+(w*displayScale).toFixed(3);h=+(h*displayScale).toFixed(3);geometryScaleX*=displayScale;geometryScaleY*=displayScale}
   const boardEvidence=window.CircuitMindBoardPinEvidence?.find(e=>e.variant===variant&&e.libraryRow===key)
-  const scaledPads=safePads.map(pad=>{
+  let scaledPads=safePads.map(pad=>{
    const evidence=boardEvidence?.pins.find(p=>p.id===pad.id&&p.label===pad.label)
    return {...pad,x:+(pad.x*geometryScaleX).toFixed(3),y:+(pad.y*geometryScaleY).toFixed(3),
     ...(evidence?{positionEvidence:evidence}:{})}
   })
+  const drawingGeometry=window.CircuitMindDrawingProjection?.find(variant,name,hash)
+  if(drawingGeometry)scaledPads=window.CircuitMindDrawingProjection.project(drawingGeometry,scaledPads,w,h)||scaledPads
   return {schema:1,id:'physical:'+key,sourcePinSignature:hash?window.CircuitMindPinSignature?.(pads,metadata?.kind==='generated-package'?metadata.pinFunctions:null):null,electricalProfileKey,documentedElectricalProfile:electricalProfileKey?referenceProfiles[electricalProfileKey]:null,type:'module',name:name||variant,manufacturer:metadata?.manufacturer||(['generated-package','illustrative-visual'].includes(metadata?.kind)?null:author||null),variant,legacyVariant:template?moduleId:null,internalBusEvidence:busEvidence?{source:busEvidence.source,sha256:busEvidence.sourceSha256,status:"source-declared"}:null,boardPinEvidence:boardEvidence?{source:boardEvidence.source,revision:boardEvidence.revision,license:boardEvidence.license,attribution:boardEvidence.attribution}:null,sourceReview:metadata?.sourceReview||null,moduleClassificationSource:moduleClassification,preferredModuleArtwork:!!window.CircuitMindPreferredModuleArtwork?.[variant],revision:revision||null,category,profileKind,aliases:[file,moduleId,name].filter(Boolean),asset:hash&&!metadata?.sourceReview?'/assets/parts/'+hash+'.svg':null,thumbnail:hash&&!metadata?.sourceReview?'/assets/parts/'+hash+'.svg':null,art:'physical',w,h,sourceW:rawWidth,sourceH:rawHeight,pads:scaledPads,internal,widthMM,heightMM,dimensionSource,displayScale,props:evidenceProps,source:source.url,sourceName:source.name,license:source.license,footprint:metadata?.footprint||null,datasheet:metadata?.datasheet||null,assetStatus:metadata?.sourceReview?'source-review-required':(metadata?.kind==='generated-package'||(String(moduleId).endsWith('.kicad_mod')&&/kicad/i.test(String(author))))?'generated-package':metadata?.kind==='illustrative-visual'?'source-backed-illustration':hash?'source-backed-physical-artwork':'missing-artwork'}
  }
  const profiles=rows.map(profile)
