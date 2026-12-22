@@ -11,7 +11,8 @@ async function main(){
   const out=process.env.CIRCUITMIND_EVIDENCE_DIR||'.review/onsemi-regulator';fs.mkdirSync(out,{recursive:true})
   const cases=[['LM317T','physical:5fa343bb2965478a404f'],['LM317TG','physical:9bfaf587a80d6dfa8861'],
    ['LM339N','physical:f20d430acade15ebb919'],['CD4093BE','physical:7f611698f36b5e5a2f1e'],
-   ['LM358AN','physical:2a5a80e113d5e4b4ba3e'],['LM358N','physical:94801988b058dc6993e9']]
+   ['LM358AN','physical:2a5a80e113d5e4b4ba3e'],['LM358N','physical:94801988b058dc6993e9'],
+   ['LM393N','physical:8bb13c395ee3105f51e7'],['LM324N','physical:591eabb9d64858da14a8']]
    .filter(([name])=>!process.argv[2]||process.argv.slice(2).includes(name))
   assert.ok(cases.length)
   for(const [name,id] of cases){

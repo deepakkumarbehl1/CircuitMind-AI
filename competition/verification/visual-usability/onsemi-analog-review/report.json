@@ -1,0 +1,9 @@
+{
+  "profiles": [
+    "LM393N",
+    "LM324N"
+  ],
+  "checksPerProfile": 10,
+  "persisted": true,
+  "errors": []
+}

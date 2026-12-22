@@ -623,7 +623,64 @@
    unknownFields:['actual circuit operating conditions','assembled board cooling and manufacturing suitability'],
    conditions:['Generated package projection. Verify actual loading, cooling and assembly separately.']}
  }
+ // The Fairchild/onsemi DIP order codes have different ratings from similarly
+ // named TI devices. Bind the original imported labels before replacing them.
+ const onsemiDipDevices={
+  'physical:8bb13c395ee3105f51e7':{
+   name:'LM393N',count:8,signature:'3f9741ac8970e186',runtimeSignature:'db2200cdc12730dd',
+   labels:['1OUT','1IN−','1IN+','GND','2IN+','2IN−','2OUT','VCC'],
+   source:'https://www.onsemi.com/download/data-sheet/pdf/lm393-d.pdf',
+   revision:'LM393/D Rev 35; LM393NG, PDIP-8',
+   powerDissipation:{source:'https://www.onsemi.com/download/data-sheet/pdf/lm393-d.pdf#page=2',
+    value:'570 mW at 25 °C; derate 5.7 mW/°C',absoluteMaximumW:.57,maximumW:.57,
+    derateWPerC:.0057,derateAboveC:25,minimumAmbientC:0,maximumAmbientC:70,
+    condition:'Maximum ratings table; actual board cooling and load must be evaluated.'},
+   minimum:2,maximum:36,absolute:36,ground:'4',supply:'8',comparator:true
+  },
+  'physical:591eabb9d64858da14a8':{
+   name:'LM324N',count:14,signature:'7fc6c5be699d4876',runtimeSignature:'6ab882de7b4faaac',
+   nameSuffix:'N',
+   labels:['1OUT','1IN−','1IN+','VCC+','2IN+','2IN−','2OUT','3OUT','3IN−','3IN+','VCC−','4IN+','4IN−','4OUT'],
+   source:'https://www.onsemi.com/download/data-sheet/pdf/lm2902a-d.pdf',
+   revision:'LM324/LM324A, LM2902/LM2902A Rev 1.0.9; LM324N, 14-DIP',
+   thermal:[95],minimum:3,maximum:32,absolute:32,ground:'11',supply:'4'
+  }
+ }
+ function onsemiDipEvidence(p){
+  const b=onsemiDipDevices[p?.id],sig=root.CircuitMindPinSignature||(typeof require==='function'?require('./pin-agreement-signature'):null)
+  const asset=b?.count===8?'27223de69b07ad1f56719e176efa896f8e93b681c57554ddcf77d0e008a827a1':'59f0a9cd7525845b230a2878f260744ae205894be31c28786c5c24ae22beb5e4'
+  if(!b||!sig||p.name!==b.name||p.variant!=='digikey-kicad:ON Semiconductor:'+b.name+':digikey-footprints:DIP-'+b.count+'_W'+(b.count===8?'7.62mm':'3mm')||
+   p.assetStatus!=='generated-package'||p.asset!=='/assets/parts/'+asset+'.svg'||p.pads.length!==b.count||
+   sig(p.pads.map(q=>[q.id,q.label,q.x,q.y]))!==b.signature)return null
+  const pins=b.source+'#page='+(b.comparator?1:2),limits=b.source+'#page='+(b.comparator?1:2),
+   characteristics=b.source+'#page='+(b.comparator?3:5)
+  const labels=Object.fromEntries(b.labels.map((n,i)=>[String(i+1),n]))
+  const field=(value,source,ratingType,condition,normalized)=>({value,source,ratingType,condition,...(normalized?{normalized}:{})})
+  const result={identity:b.name,variant:p.variant,componentKind:'bare-ic',source:pins,sources:[pins,limits,characteristics],status:'partial',conflicts:[],
+   documentedLabels:labels,documentedKinds:Object.fromEntries(b.labels.map((n,i)=>[String(i+1),
+    [b.supply,b.ground].includes(String(i+1))?'power':n.includes('OUT')?'output':'input'])),
+   packagePinout:{scope:'manufacturer-package-pinout',source:pins,matchedPins:b.count,totalPins:b.count,
+    signature:sig(p.pads.map(q=>[q.id,labels[q.id],q.x,q.y]))},
+   fields:{pinFunctions:field(labels,pins,'manufacturer-pinout'),
+    operatingVoltage:field(b.minimum+'–'+b.maximum+' V',pins,'recommended-operating','Supply difference for the non-A grade.',
+     {minimum:b.minimum,maximum:b.maximum,unit:'V'}),
+    supplyAbsolute:field(b.absolute+' V maximum',limits,'absolute-maximum','Stress limit only.'),
+    ambientRange:field('0–70 °C',limits,'recommended-operating')},
+   supplyRails:[{pinIds:[b.supply],groundIds:[b.ground],minimum:b.minimum,maximum:b.maximum,source:pins}],
+   requiredConnections:{pinIds:[b.supply,b.ground],source:pins},
+   terminalVoltageLimits:[{positiveId:b.supply,negativeId:b.ground,maximum:b.absolute,source:limits}],
+   amplifierInputs:{channels:(b.comparator?[['3','2'],['5','6']]:[['3','2'],['5','6'],['10','9'],['12','13']])
+    .map(([positiveId,negativeId])=>({positiveId,negativeId})),positiveSupplyId:b.supply,negativeSupplyId:b.ground,
+    commonModeMinOffset:0,commonModeMaxOffset:-2,commonModeSupplyV:30,absoluteMinOffset:-.3,absoluteMaximumV:b.absolute,
+    differentialMaximumV:b.comparator?36:32,operatingSource:characteristics,absoluteSource:limits},
+   unknownFields:['actual circuit loading and cooling','assembled land-pattern suitability'],
+   conditions:['Generated package projection. Supply and thermal limits do not certify an assembled circuit.']}
+  if(b.comparator)result.fields.outputType=field('Open collector; provide a suitable pull-up',pins,'manufacturer-function')
+  else result.fields.supportingCircuitry=field('Internally compensated amplifiers; external feedback depends on the circuit',pins,'application-guidance')
+  return result
+ }
  function evidenceFor(p){
+  if(onsemiDipDevices[p?.id])return onsemiDipEvidence(p)
   if(['physical:2a5a80e113d5e4b4ba3e','physical:94801988b058dc6993e9'].includes(p?.id))return onsemiDualAmplifierEvidence(p)
   if(stAnalog[p?.id])return stAnalogEvidence(p)
   if(fetAmplifiers[p?.id])return fetAmplifierEvidence(p)
@@ -1317,6 +1374,30 @@
    drawing:'https://www.ti.com/lit/ds/symlink/lm324.pdf#page=49',
    geometry:{first:'1',next:'2',opposite:'14',last:'7',pitchMm:1.27,rowSpacingMm:5.4,count:14}})
  })
+ Object.assign(manufacturerReviews,Object.fromEntries(Object.entries(onsemiDipDevices).map(([id,b])=>[id,{
+  name:b.name,variant:'digikey-kicad:ON Semiconductor:'+b.name+':digikey-footprints:DIP-'+b.count+'_W'+(b.count===8?'7.62mm':'3mm'),
+  asset:'/assets/parts/'+(b.count===8?'27223de69b07ad1f56719e176efa896f8e93b681c57554ddcf77d0e008a827a1':'59f0a9cd7525845b230a2878f260744ae205894be31c28786c5c24ae22beb5e4')+'.svg',
+  signature:b.signature,runtimeSignature:b.runtimeSignature,source:b.source,manufacturerHost:'www.onsemi.com',
+  revision:b.revision,thermal:b.thermal,powerDissipation:b.powerDissipation,
+  thermalPage:3,functionText:b.comparator?'Two independent open-collector comparators':'Four independent operational amplifiers',
+  functionPage:b.comparator?1:2,currentField:'currentGuidance',currentPage:b.comparator?2:5,
+  currentText:b.comparator?'20 mA output sink absolute limit; verify pull-up and temperature':
+   'At 15 V and 2 V output, source and sink currents are characterized separately; check actual loading',
+  supplyPins:[b.supply,b.ground],support:[],supportField:'supportingCircuitry',bypassSource:b.source+'#page=2',
+  bypassText:b.comparator?'Provide suitable output pull-ups':'Internally compensated amplifiers; use external feedback as required',
+  bypassCondition:'Check loading, stability and supply bypass for the application.',
+  geometry:{kind:'dip',first:'1',next:'2',opposite:String(b.count),last:String(b.count/2),pitchMm:2.54,rowSpacingMm:7.62,count:b.count},
+  checks:{identity:{section:'Ordering information',detail:b.name+', '+b.count+'-DIP'},
+   revision:{section:'Document identification',detail:b.revision},
+   artwork:{section:'DIP mechanical outline',detail:'Generated package projection; nominal 2.54 mm pitch and 7.62 mm row spacing'},
+   pinout:{section:'Pin connections / internal block diagram',detail:'All numbered terminals match the manufacturer diagram'},
+   operatingLimits:{section:'Features and electrical characteristics',detail:b.minimum+'–'+b.maximum+' V supply; common mode depends on supply and temperature'},
+   absoluteLimits:{section:'Maximum ratings',detail:b.absolute+' V supply stress limit; differential and input limits also apply'},
+   current:{section:'Electrical characteristics',detail:'Output current depends on the stated test conditions and loading'},
+   thermal:{section:'Maximum ratings / thermal data',detail:b.comparator?'570 mW at 25 °C, 5.7 mW/°C derating':'95 °C/W junction-to-ambient for 14-DIP reference'},
+   interfaces:{section:'Internal block diagram',detail:b.comparator?'Two open-collector comparators':'Four analog amplifiers'},
+   supportingCircuitry:{section:'Description and application guidance',detail:'External circuitry depends on the application and load'}}
+ }])))
  // A centered gull-wing lead must overlap its land even at the documented
  // dimensional extremes. This checks nominal alignment only, not solderability.
  function reviewLandOverlap(p,g){

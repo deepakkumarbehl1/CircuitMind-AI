@@ -558,6 +558,41 @@ test('TI FET amplifiers preserve variants and assess actual rail-relative input 
  }
 })
 
+test('onsemi LM393N and LM324N retain exact DIP evidence and thermal limits',()=>{
+ const lib=registry()
+ for(const [name,id,supply,ground,maximum,channels] of [
+  ['LM393N','physical:8bb13c395ee3105f51e7','8','4',36,2],
+  ['LM324N','physical:591eabb9d64858da14a8','4','11',32,4]]){
+  const p=lib.search(name,{limit:100}).find(p=>p.id===id),e=p.libraryElectricalEvidence
+  assert.equal(summarize(p).status,'verified')
+  assert.equal(e.fields.operatingVoltage.normalized.maximum,maximum)
+  assert.equal(e.amplifierInputs.channels.length,channels)
+  assert.equal(e.amplifierInputs.positiveSupplyId,supply)
+  assert.equal(e.amplifierInputs.negativeSupplyId,ground)
+  assert.equal(evidenceFor({...p,variant:'other'}),null)
+  const load={name,definition:p,electricalEvidence:e,stressOperating:{terminalVoltages:{
+   [supply]:{volts:30,reference:'bench'},[ground]:{volts:0,reference:'bench'},
+   '3':{volts:29,reference:'bench'},'2':{volts:29,reference:'bench'}}}}
+  const other={definition:{pads:['1','2','3','4','5','6','7','8','11'].map(id=>({id}))}}
+  const wires=[supply,ground,'3','2'].map(pad=>[{i:0,pad},{i:1,pad}])
+  const scan=()=>inspectElectricalSafety(studioSafetyTopology({loads:[load,other]},wires,
+   n=>[load,other][n.i].definition.pads.find(q=>q.id===n.pad))).findings
+  assert.ok(scan().some(f=>f.rule==='CM-AMP-003'))
+  load.stressOperating.terminalVoltages['3'].volts=15
+  load.stressOperating.terminalVoltages['2'].volts=15
+  assert.ok(!scan().some(f=>f.rule==='CM-AMP-003'))
+  if(name==='LM393N'){
+   assert.equal(e.packageDissipationLimits.derateWPerC,.0057)
+   assert.match(e.fields.packageDissipation.value,/570 mW/)
+   const thermal=(ambientC,totalDissipationW)=>inspectElectricalSafety({loads:[{name,electricalEvidence:e,
+    stressOperating:{ambientC,totalDissipationW}}]}).findings
+   assert.ok(!thermal(50,.4275).some(f=>f.rule==='CM-PACKAGE-THERMAL-002'))
+   assert.ok(thermal(50,.43).some(f=>f.rule==='CM-PACKAGE-THERMAL-002'))
+   assert.ok(thermal(71,.1).some(f=>f.rule==='CM-PACKAGE-THERMAL-001'))
+  }else assert.match(e.fields.thermalResistance.value,/95 °C\/W/)
+ }
+})
+
 test('ST analog variants use their own pinouts, ratings and evidence',()=>{
  const lib=registry()
  for(const [name,id,high,low,expected,maximum] of [
