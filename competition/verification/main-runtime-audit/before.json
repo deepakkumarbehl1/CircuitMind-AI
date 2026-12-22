@@ -1,0 +1,57 @@
+{
+  "samples": [
+    {
+      "readyMs": 2089,
+      "transferredBytes": 20074201,
+      "decodedBytes": 20019255,
+      "scripts": 85
+    },
+    {
+      "readyMs": 3151,
+      "transferredBytes": 20073899,
+      "decodedBytes": 20019253,
+      "scripts": 85
+    },
+    {
+      "readyMs": 3821,
+      "transferredBytes": 20073899,
+      "decodedBytes": 20019253,
+      "scripts": 85
+    }
+  ],
+  "warmSamples": [
+    {
+      "readyMs": 897,
+      "transferredBytes": 20070574,
+      "decodedBytes": 20016828,
+      "scripts": 82
+    },
+    {
+      "readyMs": 1677,
+      "transferredBytes": 20073899,
+      "decodedBytes": 20019253,
+      "scripts": 85
+    },
+    {
+      "readyMs": 2300,
+      "transferredBytes": 20073899,
+      "decodedBytes": 20019253,
+      "scripts": 85
+    }
+  ],
+  "checks": [
+    {
+      "name": "appearance dialog",
+      "passed": true
+    },
+    {
+      "name": "component search and placement",
+      "passed": true
+    },
+    {
+      "name": "scan dialog",
+      "passed": true
+    }
+  ],
+  "errors": []
+}

@@ -1,0 +1,383 @@
+{
+  "artwork": {
+    "placed": 10,
+    "targets": [
+      {
+        "name": "Grove OLED 128x96",
+        "variant": "grove_oled_128x96",
+        "expected": "source image",
+        "actual": "source image",
+        "terminals": 4
+      },
+      {
+        "name": "Basic Servo",
+        "variant": "3234DBDC80leg",
+        "expected": "source image",
+        "actual": "source image",
+        "terminals": 3
+      },
+      {
+        "name": "SIM800L",
+        "variant": "SIM800L_ffc8b43381ee538161803713ee68337c_5",
+        "expected": "source image",
+        "actual": "source image",
+        "terminals": 7
+      },
+      {
+        "name": "4 x AAA Battery Mount",
+        "variant": "c7c8e292b3beec531de0c51f2576d329",
+        "expected": "source image",
+        "actual": "source image",
+        "terminals": 2
+      },
+      {
+        "name": "SparkFun Spectral Sensor Breakout - AS7262 Visible (Qwiic)",
+        "variant": "14347_sfe_spectral_sensor_breakout_as7262_visible_qwiic_90389f349a1eafb0c00680ec160851ad_1",
+        "expected": "source image",
+        "actual": "source image",
+        "terminals": 14
+      },
+      {
+        "name": "Flora Lux Sensor",
+        "variant": "e7916acabb1e701177ed9e4c382de3bb",
+        "expected": "source image",
+        "actual": "source image",
+        "terminals": 6
+      },
+      {
+        "name": "Qwiic Connector",
+        "variant": "prefix0000_0d482c20e6b326bc01bd24653a41220f_3",
+        "expected": "source image",
+        "actual": "source image",
+        "terminals": 4
+      },
+      {
+        "name": "HC-SR04 Ultrasonic Distance Sensor",
+        "variant": "hc-sr0489a24442a28f4051a3a8757dd4825d87",
+        "expected": "source image",
+        "actual": "source image",
+        "terminals": 4
+      },
+      {
+        "name": "Adafruit AS7262 Visible Spetral Sensor",
+        "variant": "adafruit_cec6088d20df28e9da929f428b88501e_1",
+        "expected": "source image",
+        "actual": "source image",
+        "terminals": 14
+      },
+      {
+        "name": "CAN-Bus Shield",
+        "variant": "SparkFun_CAN-Bus_Shield · Fritzing core · SparkFun contribution · 36 terminals",
+        "expected": "source image",
+        "actual": "source image",
+        "terminals": 36
+      }
+    ],
+    "errors": []
+  },
+  "studio": {
+    "viewports": [
+      {
+        "width": 1366,
+        "height": 768
+      },
+      {
+        "width": 1920,
+        "height": 1080
+      }
+    ],
+    "placement": {
+      "before": 0,
+      "after": 8,
+      "afterRemoval": 7,
+      "afterUndo": 8,
+      "afterRedo": 8
+    },
+    "lazyReload": {
+      "query": "XL6009",
+      "placedAfterReload": 8,
+      "lazyReloadedParts": 8,
+      "searchableAfterReload": true
+    },
+    "wires": 1,
+    "rotation": 90,
+    "zoomPan": true,
+    "undoRedo": true,
+    "reloaded": true,
+    "pageErrors": []
+  },
+  "release": {
+    "transport": "server-handler",
+    "viewports": [
+      {
+        "viewport": {
+          "width": 1920,
+          "height": 1080
+        },
+        "workspaces": [
+          {
+            "name": "Learn",
+            "visibleAnchor": true,
+            "visibleContent": true
+          },
+          {
+            "name": "Academy",
+            "visibleAnchor": true,
+            "visibleContent": true
+          },
+          {
+            "name": "Architect",
+            "visibleAnchor": true,
+            "visibleContent": true
+          },
+          {
+            "name": "Build",
+            "visibleAnchor": true,
+            "visibleContent": true
+          },
+          {
+            "name": "Simulate",
+            "visibleAnchor": true,
+            "visibleContent": true
+          },
+          {
+            "name": "Code",
+            "visibleAnchor": true,
+            "visibleContent": true
+          },
+          {
+            "name": "Review",
+            "visibleAnchor": true,
+            "visibleContent": true
+          }
+        ]
+      },
+      {
+        "viewport": {
+          "width": 1366,
+          "height": 768
+        },
+        "workspaces": [
+          {
+            "name": "Learn",
+            "visibleAnchor": true,
+            "visibleContent": true
+          },
+          {
+            "name": "Academy",
+            "visibleAnchor": true,
+            "visibleContent": true
+          },
+          {
+            "name": "Architect",
+            "visibleAnchor": true,
+            "visibleContent": true
+          },
+          {
+            "name": "Build",
+            "visibleAnchor": true,
+            "visibleContent": true
+          },
+          {
+            "name": "Simulate",
+            "visibleAnchor": true,
+            "visibleContent": true
+          },
+          {
+            "name": "Code",
+            "visibleAnchor": true,
+            "visibleContent": true
+          },
+          {
+            "name": "Review",
+            "visibleAnchor": true,
+            "visibleContent": true
+          }
+        ]
+      },
+      {
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "workspaces": [
+          {
+            "name": "Learn",
+            "visibleAnchor": true,
+            "visibleContent": true
+          },
+          {
+            "name": "Academy",
+            "visibleAnchor": true,
+            "visibleContent": true
+          },
+          {
+            "name": "Architect",
+            "visibleAnchor": true,
+            "visibleContent": true
+          },
+          {
+            "name": "Build",
+            "visibleAnchor": true,
+            "visibleContent": true
+          },
+          {
+            "name": "Simulate",
+            "visibleAnchor": true,
+            "visibleContent": true
+          },
+          {
+            "name": "Code",
+            "visibleAnchor": true,
+            "visibleContent": true
+          },
+          {
+            "name": "Review",
+            "visibleAnchor": true,
+            "visibleContent": true
+          }
+        ]
+      },
+      {
+        "viewport": {
+          "width": 768,
+          "height": 1024
+        },
+        "workspaces": [
+          {
+            "name": "Learn",
+            "visibleAnchor": true,
+            "visibleContent": true
+          },
+          {
+            "name": "Academy",
+            "visibleAnchor": true,
+            "visibleContent": true
+          },
+          {
+            "name": "Architect",
+            "visibleAnchor": true,
+            "visibleContent": true
+          },
+          {
+            "name": "Build",
+            "visibleAnchor": true,
+            "visibleContent": true
+          },
+          {
+            "name": "Simulate",
+            "visibleAnchor": true,
+            "visibleContent": true
+          },
+          {
+            "name": "Code",
+            "visibleAnchor": true,
+            "visibleContent": true
+          },
+          {
+            "name": "Review",
+            "visibleAnchor": true,
+            "visibleContent": true
+          }
+        ]
+      },
+      {
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "workspaces": [
+          {
+            "name": "Learn",
+            "visibleAnchor": true,
+            "visibleContent": true
+          },
+          {
+            "name": "Academy",
+            "visibleAnchor": true,
+            "visibleContent": true
+          },
+          {
+            "name": "Architect",
+            "visibleAnchor": true,
+            "visibleContent": true
+          },
+          {
+            "name": "Build",
+            "visibleAnchor": true,
+            "visibleContent": true
+          },
+          {
+            "name": "Simulate",
+            "visibleAnchor": true,
+            "visibleContent": true
+          },
+          {
+            "name": "Code",
+            "visibleAnchor": true,
+            "visibleContent": true
+          },
+          {
+            "name": "Review",
+            "visibleAnchor": true,
+            "visibleContent": true
+          }
+        ]
+      }
+    ],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  "prePurchase": {
+    "result": {
+      "transport": "server-handler",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "report": {
+        "mode": "pre-purchase",
+        "components": 3,
+        "findings": 3,
+        "requirements": 1,
+        "gaps": 2,
+        "unknowns": 0
+      },
+      "prePurchaseVisible": true,
+      "mentorShoppingVisible": true,
+      "pageErrors": [],
+      "failedRequests": []
+    }
+  },
+  "demo": {
+    "parts": [
+      {
+        "id": "physical:adafruit_136a07ae8aa",
+        "name": "Adafruit BME280"
+      },
+      {
+        "id": "physical:adafruit_b2adbcfe96d",
+        "name": "Adafruit ESP32-S3 Reverse TFT Feather"
+      },
+      {
+        "id": "physical:adafruit_42d5b33c5be",
+        "name": "Adafruit SHT31-D Sensirion Temperature/Humidity Sensor"
+      }
+    ],
+    "state": {
+      "name": "BME280 environmental monitor",
+      "parts": 4,
+      "wires": 8
+    },
+    "review": "1 circuits reviewed · 8 dependency checks. Ratings and return paths are user inputs. Battery protection, transients and actual wiring remain unverified.",
+    "reading": "25.08 °C · 1006.53 hPa · 50.73% RH\n\nChip ID 0x60 · I²C 0x77 · 3.30 V. Ideal I²C register transaction with synthetic calibration and user-supplied raw counts. Timing, noise, current, pull-ups and firmware execution are not simulated.\n\nBosch BME280 datasheet",
+    "wireReplay": "wire-draw",
+    "firmware": {
+      "target": "Adafruit ESP32-S3 Reverse TFT Feather · esp32:esp32:adafruit_feather_esp32s3_reversetft",
+      "generated": true
+    },
+    "exported": "BME280-environmental-monitor.json",
+    "errors": [],
+    "scope": "Ideal BME280 register probe with virtual supply; no firmware compilation or physical hardware test."
+  }
+}

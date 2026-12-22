@@ -1627,7 +1627,8 @@ function library(){
  const physical=window.CircuitMindPhysicalLibrary
  if(!physical&&typeof window.loadCircuitMindScript==='function'){
   if($('partNote'))$('partNote').textContent='Loading the physical component registry…'
-  window.loadCircuitMindScript('catalog.js').then(()=>{if($('library').open)library()}).catch(()=>{if($('partNote'))$('partNote').textContent='Physical registry unavailable. Built-in profiles remain available.'})
+  const load=window.loadCircuitMindCatalog||(()=>window.loadCircuitMindScript('catalog.js'))
+  load().then(()=>{if($('library').open)library()}).catch(()=>{if($('partNote'))$('partNote').textContent='Physical registry unavailable. Reopen the library to retry.'})
   return
  }
  if(physical){

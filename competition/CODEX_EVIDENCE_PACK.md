@@ -1,4 +1,8 @@
 # Codex evidence
+
+## Main runtime and external audit follow-up
+
+Starting from `be8696fb`, the production-only dependency failure was reproduced and `fflate` moved into runtime dependencies. Physical library data now loads on demand; static responses support gzip and ETag revalidation while private API responses remain uncached. Three local Chrome cold/warm samples gave median dashboard times of 3,151 / 1,677 ms before and 974 / 467 ms after. The full suite passed 537 tests, and Studio, release, purchasing and demo journeys passed. The historical audit's 968 source rows matched identity and terminal counts; ten priority artwork cases were browser checked. This does not certify all artwork or electrical specifications. The [audit record](verification/main-runtime-audit/README.md) contains measured results, reproduction details and the clean-checkout disk limitation.
 [Central evidence index](EVIDENCE_INDEX.md) is the authoritative map for additive session, thread, technical and human-contribution records. It includes this current thread and the parallel-thread metadata boundary without inventing unavailable transcript or session data.
 
 ## Independent security, accessibility and code-quality audit (2026-12-20)

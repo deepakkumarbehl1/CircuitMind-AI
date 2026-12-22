@@ -1,5 +1,7 @@
 # Competition Evidence Index
 
+[Main runtime and external audit follow-up](verification/main-runtime-audit/README.md) records startup measurements, dependency and cache fixes, browser journeys and remaining coverage limits.
+
 [Analog, thermal and ADC modules](sessions/analog-thermal-adc-evidence.md) records five source-bound variants and the ADS1015 wired simulation journey.
 
 [Breakout input rails](sessions/breakout-input-rails-evidence.md) records the exact board supply checks, Chrome correction journey and separate device/board verification counts.

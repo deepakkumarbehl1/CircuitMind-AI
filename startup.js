@@ -1,6 +1,7 @@
 const startupResources=new Map()
 window.loadCircuitMindScript=(name,timeoutMs=6000)=>{
- if(!startupResources.has(name))startupResources.set(name,new Promise((resolve,reject)=>{
+ if(!startupResources.has(name)){
+ const resource=new Promise((resolve,reject)=>{
   const script=document.createElement('script')
   const finish=error=>{
    clearTimeout(timer)
@@ -12,8 +13,21 @@ window.loadCircuitMindScript=(name,timeoutMs=6000)=>{
   script.onerror=()=>finish(Error('Optional resource unavailable'))
   script.src=name
   document.head.append(script)
- }))
+ })
+ startupResources.set(name,resource)
+ resource.catch(()=>{if(startupResources.get(name)===resource)startupResources.delete(name)})
+ }
  return startupResources.get(name)
+}
+
+// The large physical definitions are only needed when the library is opened.
+// These data files are independent; catalog.js consumes them after all load.
+window.loadCircuitMindCatalog=()=>{
+ const data=['coreLibrary.js','adafruitLibrary.js','kicadPackageLibrary.js','imported-library.js',
+  'source-pin-repairs.js','source-internal-buses.js','source-label-repairs.js',
+  'package-art-manifest.js','shared-module-art-manifest.js','shared-source-illustrations.js']
+ return Promise.all(data.map(name=>window.loadCircuitMindScript(name,30000)))
+  .then(()=>window.loadCircuitMindScript('catalog.js',30000))
 }
 
 function startCircuitMind(){

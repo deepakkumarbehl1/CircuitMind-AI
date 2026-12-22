@@ -51,6 +51,9 @@ async function main(){
  await page.locator('#nav [data-go="Architect"]').click()
  if(!(await page.locator('#filter').isVisible()))await page.locator('#studioAdd').click()
  await page.waitForFunction(()=>document.getElementById('library')?.open&&document.getElementById('filter')?.getClientRects().length>0)
+ // The production library is loaded on first opening. A visible drawer can
+ // precede the completion of its data and catalog scripts.
+ await page.waitForFunction(()=>Boolean(window.CircuitMindPhysicalLibrary),null,{timeout:60000})
  const queries=['resistor','resistor','capacitor','HC-SR04','XL6009','battery','DRV8833','ESP32-S3']
  const selected=[]
  async function placeQuery(query){

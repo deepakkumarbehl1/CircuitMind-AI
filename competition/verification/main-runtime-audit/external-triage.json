@@ -1,0 +1,16 @@
+{
+  "inputSha256": "4fdf2a2c3d5eb37c539ca5da4abe55f02dff5b01d06cb1ce0c3f0f4415f85195",
+  "candidates": 968,
+  "flags": {
+    "IMAGE_DIFF": 888,
+    "COUNT_CONFLICT": 2,
+    "SENSOR_REVIEW": 6,
+    "IC8_IMAGE_COUNT_DIFF": 29,
+    "PROFILE_JOIN_CHECK": 5,
+    "LOW_INK": 62
+  },
+  "exactSourceIdentityAndCount": 968,
+  "terminalCountMismatches": 0,
+  "unresolved": [],
+  "scope": "Raw source identity and terminal-count comparison only; artwork and pin function require separate verification."
+}
