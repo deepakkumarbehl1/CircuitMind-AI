@@ -1061,6 +1061,22 @@ function edit(){
      const status=document.createElement('p')
      status.textContent=evidence.status==='verified'?'Reviewed manufacturer evidence':'Partial manufacturer evidence · Check the exact hardware revision.'
      evidenceBody.append(status)
+     if(evidence.verification?.reviewed&&evidence.verification.scope==='manufacturer-device-profile'){
+      const review=document.createElement('details'),title=document.createElement('summary'),list=document.createElement('ul')
+      title.textContent='Manufacturer profile review · '+evidence.verification.revision
+      review.append(title,list)
+      for(const [key,check] of Object.entries(evidence.verification.checks||{})){
+       const item=document.createElement('li')
+       item.textContent=key.replace(/([a-z])([A-Z])/g,'$1 $2')+' · '+check.section+' · '+check.detail
+       if(/^https:\/\//i.test(check.source||'')){
+        const link=document.createElement('a');link.href=check.source;link.target='_blank';link.rel='noopener noreferrer';link.textContent=' Source ↗';item.append(link)
+       }
+       list.append(item)
+      }
+      const scope=document.createElement('p');scope.textContent='This review covers the documented device and generated package projection. Verify the actual circuit, assembly and cooling separately.'
+      review.append(scope);evidenceBody.append(review)
+     }
+
    const fieldLinks=[]
      const fieldLabel=key=>{
       const words=String(key).replace(/([a-z0-9])([A-Z])/g,'$1 $2').split(' ')

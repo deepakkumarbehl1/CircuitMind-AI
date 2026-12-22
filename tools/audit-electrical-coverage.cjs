@@ -2,6 +2,7 @@
 const fs=require('node:fs'),vm=require('node:vm'),path=require('node:path')
 const boardProofs=require('../board-pin-evidence')
 const pinSignature=require('../pin-agreement-signature')
+const {manufacturerReviews,reviewGeometry}=require('../device-electrical-evidence')
 const root=path.resolve(__dirname,'..')
 function publicSource(value){
  try{return new URL(value).protocol==='https:'}catch{return false}
@@ -24,13 +25,21 @@ function summarize(profile,proofs=boardProofs){
  const fields=Object.entries(e.fields||{}).filter(([,v])=>publicSource(v.source))
  // A partial profile, even with a PCB match, cannot certify the full device.
  const checks=e.verification?.checks||{}
- const complete=e.status==='verified'&&e.verification?.reviewed===true&&!e.conflicts?.length&&
+ const review=manufacturerReviews[profile.id]
+ const deviceReview=e.verification?.scope==='manufacturer-device-profile'&&review&&
+  review.name===profile.name&&review.variant===profile.variant&&review.asset===profile.asset&&
+  review.source===e.verification.source&&
+  pinSignature((profile.pads||[]).map(p=>[p.id,p.label,p.x,p.y]))===review.signature&&!!reviewGeometry(profile,review.geometry)
+ const boardReview=e.verification?.scope==='manufacturer-board-profile'&&!!pcbMatched
+ const complete=e.status==='verified'&&e.verification?.reviewed===true&&!!e.verification.revision&&
+  e.identity===profile.name&&e.variant===profile.variant&&(deviceReview||boardReview)&&!e.conflicts?.length&&
   publicSource(e.verification.source)&&requiredChecks.every(key=>{
    const c=checks[key]
-   return c&&publicSource(c.source)&&(c.result==='verified'||
+   return c&&publicSource(c.source)&&typeof c.section==='string'&&c.section.trim()&&typeof c.detail==='string'&&c.detail.trim()&&(c.result==='verified'||
     (!mandatory.has(key)&&c.result==='not-applicable'&&typeof c.reason==='string'&&c.reason.trim()))
   })&&(pcbMatched||packageMatched)
  return {id:profile.id,variant:profile.variant,name:profile.name,status:complete?'verified':'partial',
+  verification:complete?{scope:e.verification.scope,revision:e.verification.revision,source:e.verification.source}:null,
   source:e.source,fieldSources:Object.fromEntries(fields.map(([k,v])=>[k,v.source])),
   documentedBoardPowerPath:!!e.boardPowerPath,
   manufacturerLandPatternComparison:e.landPatternComparison||null,
@@ -95,6 +104,7 @@ function run(){
   pinnedManufacturerDrawingRecords:drawingRecords.length,usableManufacturerDrawingMatches:drawingMatches.length,manufacturerDrawingExclusions:drawingExclusions,manufacturerDrawingExclusionRecords:drawingExclusionRecords,
   manufacturerDrawingScope:'Adafruit source drawing agreement only; not physical PCB or electrical verification.',
   fullyVerifiedProfiles:profiles.filter(p=>p.status==='verified').length,
+  verifiedProfileRecords:profiles.filter(p=>p.status==='verified').map(({id,name,variant,verification})=>({id,name,variant,...verification})),
   profilesWithPcbPositionEvidence:profiles.filter(p=>p.pcbPositionMatches>0).length,
   profilesWithCompletePcbPositionCoverage:profiles.filter(p=>p.completePcbPositionCoverage).length,
   profilesWithManufacturerPackagePinout:profiles.filter(p=>p.packagePinoutMatches===p.terminalCount&&p.terminalCount>0).length,

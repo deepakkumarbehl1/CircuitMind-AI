@@ -593,3 +593,5 @@ The [production verification](../competition/verification/visual-usability/final
 [Bridge speaker verification](../competition/verification/visual-usability/bridge-speaker/README.md) adds physical-net short detection. Speaker impedance and full board verification remain open.
 
 [Sensor guide evidence](../competition/sessions/sensor-guide-evidence.md) brings coverage to 66 partial profiles and zero fully verified. Complete manufacturer verification remains open.
+
+[Manufacturer device-profile review](../competition/sessions/manufacturer-device-profile-review.md) establishes three source-bound reviewed TI profiles. The audit reports 3 verified device profiles, 63 partial and 6038 unverified. Complete library manufacturer verification remains open.

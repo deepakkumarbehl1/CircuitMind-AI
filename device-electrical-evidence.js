@@ -334,6 +334,118 @@
   return {scope:'manufacturer-example-land-pattern-comparison',package:pattern.package,deltasMm:deltas,
    matchesExample:keys.every(k=>Math.abs(deltas[k])<1e-4)}
  }
+
+ // Manufacturer-profile reviews describe the orderable device and its generated
+ // package projection. They do not certify a particular assembled circuit.
+ const manufacturerReviews={
+  'physical:d5e7f4ce2226a50a4fa5':{
+   name:'SN74HC00N',variant:'digikey-kicad:Texas Instruments:SN74HC00N:digikey-footprints:DIP-14_W3mm',
+   asset:'/assets/parts/59f0a9cd7525845b230a2878f260744ae205894be31c28786c5c24ae22beb5e4.svg',
+   signature:'4e5ae6f4c5f7d0e6',manufacturerHost:'www.ti.com',source:'https://www.ti.com/lit/ds/symlink/sn74hc00.pdf',
+   revision:'SCLS181H, August 2021; orderable SN74HC00N, PDIP-14',
+   thermal:[57.5,45.1],functionText:'Four 2-input NAND gates',currentText:'±25 mA per output; ±50 mA through VCC or GND',supplyPins:['14','7'],
+   geometry:{first:'1',next:'2',opposite:'14',last:'7',pitchMm:2.54,rowSpacingMm:7.62,count:14},
+   checks:{
+    identity:{section:'Device information and orderable addendum',detail:'SN74HC00N, N PDIP-14'},
+    revision:{section:'Document revision history',detail:'SCLS181H; document revision, not a silicon lot revision'},
+    artwork:{section:'Mechanical data N (R-PDIP-T14), drawing 4040049/E',detail:'Generated package projection; nominal lead pitch and row spacing checked against the TI drawing'},
+    pinout:{section:'Section 5, pin configuration',detail:'All 14 pin numbers and functions match'},
+    operatingLimits:{section:'Section 6.3, recommended operating conditions',detail:'2–6 V, −40 to 85 °C; logic thresholds at documented test voltages'},
+    absoluteLimits:{section:'Section 6.1, absolute maximum ratings',detail:'VCC −0.5 to 7 V, output ±25 mA, supply/ground ±50 mA, junction 150 °C; stress limits only'},
+    current:{section:'Sections 6.1 and 6.5, current and output characterization',detail:'Absolute current limits and characterized drive conditions are distinct'},
+    thermal:{section:'Section 6.4, thermal information',detail:'PDIP RθJA 57.5 °C/W, RθJC(top) 45.1 °C/W; actual cooling varies'},
+    interfaces:{section:'Sections 5 and 8, functions',detail:'Four independent two-input NAND gates'},
+    supportingCircuitry:{section:'Sections 10 and 11, supply and layout',detail:'0.1 µF local bypass recommended; tie unused inputs to a defined level'}
+   }
+  },
+  'physical:1cecf9e6aa1a5f7998f5':{
+   name:'SN74HC04N',variant:'digikey-kicad:Texas Instruments:SN74HC04N:digikey-footprints:DIP-14_W3mm',
+   asset:'/assets/parts/59f0a9cd7525845b230a2878f260744ae205894be31c28786c5c24ae22beb5e4.svg',
+   signature:'60cbfb1683ee73de',manufacturerHost:'www.ti.com',source:'https://www.ti.com/lit/ds/symlink/sn74hc04.pdf',
+   revision:'SCLS078H, April 2021; orderable SN74HC04N, PDIP-14',
+   thermal:[60.7,47.8],functionText:'Six inverters',currentText:'±25 mA per output; ±50 mA through VCC or GND',supplyPins:['14','7'],
+   geometry:{first:'1',next:'2',opposite:'14',last:'7',pitchMm:2.54,rowSpacingMm:7.62,count:14},
+   checks:{
+    identity:{section:'Device information and orderable addendum',detail:'SN74HC04N, N PDIP-14'},
+    revision:{section:'Document revision history',detail:'SCLS078H; document revision, not a silicon lot revision'},
+    artwork:{section:'Mechanical data N (R-PDIP-T14), plastic dual-in-line mechanical data',detail:'Generated package projection; nominal lead pitch and row spacing checked against the TI drawing'},
+    pinout:{section:'Section 5, pin configuration',detail:'All 14 pin numbers and functions match'},
+    operatingLimits:{section:'Section 6.3, recommended operating conditions',detail:'2–6 V, −40 to 85 °C; logic thresholds at documented test voltages'},
+    absoluteLimits:{section:'Section 6.1, absolute maximum ratings',detail:'VCC −0.5 to 7 V, output ±25 mA, supply/ground ±50 mA, junction 150 °C; stress limits only'},
+    current:{section:'Sections 6.1 and 6.5, current and output characterization',detail:'Absolute current limits and characterized drive conditions are distinct'},
+    thermal:{section:'Section 6.4, thermal information',detail:'PDIP RθJA 60.7 °C/W, RθJC(top) 47.8 °C/W; actual cooling varies'},
+    interfaces:{section:'Sections 5 and 8, functions',detail:'Six independent inverters'},
+    supportingCircuitry:{section:'Sections 10 and 11, supply and layout',detail:'0.1 µF local bypass recommended; tie unused inputs to a defined level'}
+   }
+  },
+  'physical:27d764b6a757a2c36ca2':{
+   name:'NE555P',variant:'digikey-kicad:Texas Instruments:NE555P:digikey-footprints:DIP-8_W7.62mm',
+   asset:'/assets/parts/27223de69b07ad1f56719e176efa896f8e93b681c57554ddcf77d0e008a827a1.svg',
+   signature:'5dcc7f9adf2d0aae',manufacturerHost:'www.ti.com',source:'https://www.ti.com/lit/ds/symlink/ne555.pdf',
+   revision:'SLFS022K, Rev K; orderable NE555P, PDIP-8',
+   thermal:[98.5,77.8],functionText:'Precision timer',currentText:'±225 mA absolute output current; ±200 mA recommended maximum',supplyPins:['8','1'],
+   geometry:{first:'1',next:'2',opposite:'8',last:'4',pitchMm:2.54,rowSpacingMm:7.62,count:8},
+   checks:{
+    identity:{section:'Device information and orderable addendum',detail:'NE555P, P PDIP-8'},
+    revision:{section:'Document revision history',detail:'Rev K; document revision, not a silicon lot revision'},
+    artwork:{section:'Mechanical data, P (R-PDIP-T8)',detail:'Generated package projection; 2.54 mm pitch and 7.62 mm nominal row spacing'},
+    pinout:{section:'Table 4-1, pin functions',detail:'All 8 pin numbers and functions match'},
+    operatingLimits:{section:'Section 5.3, recommended operating conditions',detail:'4.5–16 V, 0 to 70 °C for NE555'},
+    absoluteLimits:{section:'Section 5.1, absolute maximum ratings',detail:'18 V supply, ±225 mA output, 150 °C junction; stress limits only'},
+    current:{section:'Sections 5.1, 5.3 and 5.5',detail:'±200 mA recommended output maximum, subject to voltage and dissipation'},
+    thermal:{section:'Section 5.4, thermal information',detail:'PDIP RθJA 98.5 °C/W, RθJC(top) 77.8 °C/W; actual cooling varies'},
+    interfaces:{section:'Pin functions and detailed description',detail:'Analog timing inputs, reset, discharge and output'},
+    supportingCircuitry:{section:'Section 7.3, power supply recommendations',detail:'0.1 µF ceramic bypass highly recommended; timing components depend on operating mode'}
+   }
+  }
+ }
+ const reviewKeys=['identity','revision','artwork','pinout','operatingLimits','absoluteLimits','current','thermal','interfaces','supportingCircuitry']
+ function reviewGeometry(p,g){
+  if(!g||p.pads?.length!==g.count||![p.widthMM,p.heightMM,p.w,p.h].every(n=>Number.isFinite(n)&&n>0))return null
+  if(p.pads.some(q=>!Number.isFinite(q.x)||!Number.isFinite(q.y)))return null
+  const pad=id=>p.pads.find(q=>q.id===id)
+  const distance=(a,b)=>a&&b?Math.hypot((a.x-b.x)*p.widthMM/p.w,(a.y-b.y)*p.heightMM/p.h):NaN
+  const measured={pitchMm:distance(pad(g.first),pad(g.next)),rowSpacingMm:distance(pad(g.first),pad(g.opposite)),
+   rowLengthMm:distance(pad(g.first),pad(g.last))}
+  const expected={pitchMm:g.pitchMm,rowSpacingMm:g.rowSpacingMm,rowLengthMm:g.pitchMm*(g.count/2-1)}
+  if(Object.keys(expected).some(k=>!Number.isFinite(measured[k])||Math.abs(measured[k]-expected[k])>.02))return null
+  for(let i=0;i<g.count;i++)if(!pad(String(i+1)))return null
+  for(let i=1;i<g.count/2;i++){
+   if(Math.abs(distance(pad(String(i)),pad(String(i+1)))-g.pitchMm)>.02||
+      Math.abs(distance(pad(String(g.count-i+1)),pad(String(g.count-i)))-g.pitchMm)>.02||
+      Math.abs(distance(pad(String(i)),pad(String(g.count-i+1)))-g.rowSpacingMm)>.02)return null
+  }
+  return measured
+ }
+ function validManufacturerSource(source,host){
+  const prefix='https://'+String(host||'').toLowerCase()
+  return Boolean(host&&typeof source==='string'&&(source.toLowerCase()===prefix||source.toLowerCase().startsWith(prefix+'/')))
+ }
+ function applyManufacturerReview(p,e,r,signature){
+  if(!r||!e||p.name!==r.name||p.variant!==r.variant||p.asset!==r.asset||p.assetStatus!=='generated-package'||
+   e.conflicts?.length||!signature||signature(p.pads.map(q=>[q.id,q.label,q.x,q.y]))!==r.signature||
+   e.packagePinout?.matchedPins!==p.pads.length||e.packagePinout?.totalPins!==p.pads.length||
+   !validManufacturerSource(r.source,r.manufacturerHost))return e
+  const geometry=reviewGeometry(p,r.geometry)
+  if(!geometry||reviewKeys.some(k=>!r.checks?.[k]?.section||!r.checks[k].detail))return e
+  const checks=Object.fromEntries(reviewKeys.map(k=>[k,{result:'verified',source:r.source,
+   section:r.checks[k].section,detail:r.checks[k].detail}]))
+  if(!Array.isArray(r.thermal)||r.thermal.length!==2||!r.thermal.every(n=>Number.isFinite(n)&&n>0)||
+     !Array.isArray(r.supplyPins)||r.supplyPins.length!==2||!r.functionText||!r.currentText)return e
+  const field=(value,source,ratingType,condition)=>({value,source,ratingType,condition})
+  e.fields.thermalResistance=field(r.thermal[0]+' °C/W θJA; '+r.thermal[1]+' °C/W θJC(top)',r.source+'#page=5',
+   'thermal-metric','PDIP reference metrics. Actual board cooling and ambient conditions must be evaluated separately.')
+  e.fields.outputCurrentAbsolute=field(r.currentText,r.source+'#page=4',
+   'current-guidance','Check absolute limits and characterized operating conditions separately.')
+  e.fields.function=field(r.functionText,r.source+'#page=3','manufacturer-function','Device function.')
+  e.fields.bypass=field('0.1 µF local VCC bypass recommended',r.source,'application-guidance','Place near VCC and return.')
+  e.supportingRequirements=[{kind:'decoupling-capacitor',classification:'recommended',value:'100 nF',
+   requiredPads:r.supplyPins.slice(),nonpolar:true,source:r.source,specification:'Local 0.1 µF bypass capacitor'}]
+  e.status='verified'
+  e.verification={reviewed:true,source:r.source,scope:'manufacturer-device-profile',revision:r.revision,checks,geometry}
+  e.unknownFields=['actual circuit operating conditions','assembled board cooling and manufacturing suitability','silicon lot revision']
+  return e
+ }
  const deviceEvidenceFor=evidenceFor
  function reviewedEvidenceFor(p){
   const e=deviceEvidenceFor(p)
@@ -350,9 +462,11 @@
     condition:'Example land pattern only. Alternate land patterns may be valid; assembly suitability remains unverified.'}
    e.sources.push(source)
   }
-  return e
+  const review=manufacturerReviews[p.id]
+  const signature=root.CircuitMindPinSignature||(typeof require==='function'?require('./pin-agreement-signature'):null)
+  return applyManufacturerReview(p,e,review,signature)
  }
- const api={evidenceFor:reviewedEvidenceFor,landPatterns,compareLandPattern}
+ const api={evidenceFor:reviewedEvidenceFor,landPatterns,compareLandPattern,manufacturerReviews,reviewGeometry,applyManufacturerReview}
  if(typeof module!=='undefined')module.exports=api
  else root.CircuitMindDeviceEvidence=api
 })(typeof window!=='undefined'?window:globalThis)

@@ -17,7 +17,7 @@ test('exact timer and MOSFET packages match source pinouts, with drift rejected'
   ['BSS138LT1G','physical:682b9066ec68d40682ee',3],['LM358P','physical:bd0aa1b8cce05bb495cc',8]]){
   const p=lib.search(name).find(p=>p.id===id),e=p.libraryElectricalEvidence
   assert.equal(e.packagePinout.matchedPins,count);assert.equal(summarize(p).packagePinoutMatches,count)
-  assert.equal(summarize(p).status,'partial');assert.equal(evidenceFor({...p,variant:'other'}),null)
+  assert.equal(summarize(p).status,name==='NE555P'?'verified':'partial');assert.equal(evidenceFor({...p,variant:'other'}),null)
   assert.equal(evidenceFor({...p,pads:p.pads.map((q,i)=>i?q:{...q,x:q.x+1})}),null)
   if(name==='LM358P'){
    assert.equal(p.pads.find(q=>q.id==='4').label,'V−');assert.equal(p.pads.find(q=>q.id==='4').kind,'power')
@@ -99,7 +99,7 @@ test('additional TI logic and amplifier packages retain exact pin functions and 
   ['LM358DR','eac06cbdea6286bafb5a',8],['LM324AN','2175694b7550da13504c',14],['LM324ADR','83b05c89de74fa622035',14]]){
   const p=lib.search(name).find(p=>p.id==='physical:'+id)
   assert.ok(p,name);assert.equal(summarize(p).packagePinoutMatches,count,name)
-  assert.equal(summarize(p).status,'partial');assert.equal(evidenceFor({...p,variant:'different'}),null)
+  assert.equal(summarize(p).status,name==='SN74HC04N'?'verified':'partial');assert.equal(evidenceFor({...p,variant:'different'}),null)
   if(name==='SN74HC04N')assert.deepEqual(Array.from(p.libraryElectricalEvidence.logicInputGuidance.pinIds),['1','3','5','9','11','13'])
   if(name.startsWith('LM324')){
    assert.equal(p.pads.find(q=>q.id==='11').label,'VCC−')
@@ -166,4 +166,26 @@ test('Trinamic exact package tables bind independent motor and logic supply chec
  assert.ok(scan().some(f=>f.rule==='CM-INPUT-REL-001'&&f.severity==='Critical'))
  load.stressOperating.terminalVoltages['16'].reference='other'
  assert.ok(scan().some(f=>f.rule==='CM-INPUT-REL-001'&&f.verification==='unknown'))
+})
+
+test('manufacturer reviews verify exact device profiles and reject incomplete or changed evidence',()=>{
+ const lib=registry(),{manufacturerReviews,reviewGeometry,applyManufacturerReview}=require('./device-electrical-evidence')
+ const signature=require('./pin-agreement-signature')
+ for(const [name,id,thermal] of [['SN74HC00N','physical:d5e7f4ce2226a50a4fa5','57.5'],['SN74HC04N','physical:1cecf9e6aa1a5f7998f5','60.7'],['NE555P','physical:27d764b6a757a2c36ca2','98.5']]){
+  const p=lib.search(name).find(p=>p.id===id),e=p.libraryElectricalEvidence,r=manufacturerReviews[id]
+  assert.equal(e.status,'verified');assert.equal(summarize(p).status,'verified')
+  assert.equal(e.verification.scope,'manufacturer-device-profile')
+  assert.equal(Object.keys(e.verification.checks).length,10)
+  assert.ok(Object.values(e.verification.checks).every(c=>c.result==='verified'&&c.source===r.source&&c.section))
+  assert.ok(e.fields.thermalResistance.value.startsWith(thermal))
+  assert.equal(e.supportingRequirements[0].value,'100 nF')
+  assert.ok(reviewGeometry(p,r.geometry))
+  const copy=()=>({...e,status:'partial',verification:undefined})
+  assert.equal(applyManufacturerReview(p,copy(),{...r,checks:{...r.checks,thermal:null}},signature).status,'partial')
+  assert.equal(applyManufacturerReview(p,copy(),{...r,source:'https://www.ti.com.evil.example/'},signature).status,'partial')
+  assert.equal(applyManufacturerReview(p,copy(),{...r,geometry:{...r.geometry,pitchMm:2}},signature).status,'partial')
+  assert.equal(applyManufacturerReview(p,{...copy(),conflicts:['disputed']},r,signature).status,'partial')
+  assert.equal(evidenceFor({...p,asset:'/changed.svg'}),null)
+  assert.equal(summarize({...p,libraryElectricalEvidence:{...e,conflicts:['disputed']}}).status,'partial')
+ }
 })
