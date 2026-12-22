@@ -751,5 +751,209 @@
     }
    }
   ]
+ },
+ {
+  "name": "Adafruit INA219",
+  "variant": "adafruit_b21ee4c5056f980ff4c35523d2cbe416_1",
+  "libraryRow": "adafruit_b21ee4c5056",
+  "source": "https://github.com/adafruit/Adafruit-INA219-Current-Sensor-PCB/blob/f7ef6a540648572549d64ff2b9b1932f17173e40/Adafruit%20INA219%20STEMMA%20QT.brd",
+  "revision": "f7ef6a540648572549d64ff2b9b1932f17173e40",
+  "sha256": "2a114d101bf924a550649b8eadee45d16584debab93e88410f6f2ab86a05fb45",
+  "license": "CC BY-SA; upstream README retained",
+  "attribution": "Designed by Limor Fried/Ladyada for Adafruit Industries. Upstream README retained in ina219-upstream-README.md.",
+  "pins": [
+   {
+    "id": "connector27",
+    "label": "VCC",
+    "boardPad": "JP1:1",
+    "net": "VCC",
+    "boardMm": {
+     "x": 6.35,
+     "y": 2.54
+    },
+    "status": "board-position-matched",
+    "positionErrorMm": 0
+   },
+   {
+    "id": "connector28",
+    "label": "GND",
+    "boardPad": "JP1:2",
+    "net": "GND",
+    "boardMm": {
+     "x": 8.89,
+     "y": 2.54
+    },
+    "status": "board-position-matched",
+    "positionErrorMm": 0
+   },
+   {
+    "id": "connector29",
+    "label": "SCL",
+    "boardPad": "JP1:3",
+    "net": "SCL",
+    "boardMm": {
+     "x": 11.43,
+     "y": 2.54
+    },
+    "status": "board-position-matched",
+    "positionErrorMm": 0
+   },
+   {
+    "id": "connector30",
+    "label": "SDA",
+    "boardPad": "JP1:4",
+    "net": "SDA",
+    "boardMm": {
+     "x": 13.97,
+     "y": 2.54
+    },
+    "status": "board-position-matched",
+    "positionErrorMm": 0
+   },
+   {
+    "id": "connector31",
+    "label": "VIN-",
+    "boardPad": "JP1:5",
+    "net": "VIN-",
+    "boardMm": {
+     "x": 16.51,
+     "y": 2.54
+    },
+    "status": "board-position-matched",
+    "positionErrorMm": 0
+   },
+   {
+    "id": "connector32",
+    "label": "VIN+",
+    "boardPad": "JP1:6",
+    "net": "VIN+",
+    "boardMm": {
+     "x": 19.05,
+     "y": 2.54
+    },
+    "status": "board-position-matched",
+    "positionErrorMm": 0
+   },
+   {
+    "id": "connector25",
+    "label": "VIN-",
+    "boardPad": "J1:1",
+    "net": "VIN-",
+    "boardMm": {
+     "x": 10.9,
+     "y": 16.51
+    },
+    "status": "port-net-matched-location-unverified",
+    "positionErrorMm": null
+   },
+   {
+    "id": "connector26",
+    "label": "VIN+",
+    "boardPad": "J1:2",
+    "net": "VIN+",
+    "boardMm": {
+     "x": 14.4,
+     "y": 16.51
+    },
+    "status": "port-net-matched-location-unverified",
+    "positionErrorMm": null
+   },
+   {
+    "id": "connector15",
+    "label": "GND",
+    "boardPad": "CONN4:1",
+    "net": "GND",
+    "boardMm": {
+     "x": 5.054,
+     "y": 11.66
+    },
+    "status": "port-net-matched-location-unverified",
+    "positionErrorMm": null
+   },
+   {
+    "id": "connector16",
+    "label": "VCC",
+    "boardPad": "CONN4:2",
+    "net": "VCC",
+    "boardMm": {
+     "x": 5.054,
+     "y": 10.66
+    },
+    "status": "port-net-matched-location-unverified",
+    "positionErrorMm": null
+   },
+   {
+    "id": "connector17",
+    "label": "SDA",
+    "boardPad": "CONN4:3",
+    "net": "SDA",
+    "boardMm": {
+     "x": 5.054,
+     "y": 9.66
+    },
+    "status": "port-net-matched-location-unverified",
+    "positionErrorMm": null
+   },
+   {
+    "id": "connector18",
+    "label": "SCL",
+    "boardPad": "CONN4:4",
+    "net": "SCL",
+    "boardMm": {
+     "x": 5.054,
+     "y": 8.66
+    },
+    "status": "port-net-matched-location-unverified",
+    "positionErrorMm": null
+   },
+   {
+    "id": "connector9",
+    "label": "GND",
+    "boardPad": "CONN3:1",
+    "net": "GND",
+    "boardMm": {
+     "x": 20.346,
+     "y": 8.66
+    },
+    "status": "port-net-matched-location-unverified",
+    "positionErrorMm": null
+   },
+   {
+    "id": "connector10",
+    "label": "VCC",
+    "boardPad": "CONN3:2",
+    "net": "VCC",
+    "boardMm": {
+     "x": 20.346,
+     "y": 9.66
+    },
+    "status": "port-net-matched-location-unverified",
+    "positionErrorMm": null
+   },
+   {
+    "id": "connector11",
+    "label": "SDA",
+    "boardPad": "CONN3:3",
+    "net": "SDA",
+    "boardMm": {
+     "x": 20.346,
+     "y": 10.66
+    },
+    "status": "port-net-matched-location-unverified",
+    "positionErrorMm": null
+   },
+   {
+    "id": "connector12",
+    "label": "SCL",
+    "boardPad": "CONN3:4",
+    "net": "SCL",
+    "boardMm": {
+     "x": 20.346,
+     "y": 11.66
+    },
+    "status": "port-net-matched-location-unverified",
+    "positionErrorMm": null
+   }
+  ]
  }
 ];if(typeof module!=='undefined')module.exports=evidence;else window.CircuitMindBoardPinEvidence=evidence})()

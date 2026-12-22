@@ -1,0 +1,32 @@
+{
+  "name": "Adafruit INA219",
+  "variant": "adafruit_b21ee4c5056f980ff4c35523d2cbe416_1",
+  "libraryRow": "adafruit_b21ee4c5056",
+  "libraryFile": "imported-library.js",
+  "libraryVariable": "importedLibrary",
+  "boardFile": "ina219-stemma-qt.brd",
+  "boardSha256": "2a114d101bf924a550649b8eadee45d16584debab93e88410f6f2ab86a05fb45",
+  "revision": "f7ef6a540648572549d64ff2b9b1932f17173e40",
+  "source": "https://github.com/adafruit/Adafruit-INA219-Current-Sensor-PCB/blob/f7ef6a540648572549d64ff2b9b1932f17173e40/Adafruit%20INA219%20STEMMA%20QT.brd",
+  "license": "CC BY-SA; upstream README retained",
+  "attribution": "Designed by Limor Fried/Ladyada for Adafruit Industries. Upstream README retained in ina219-upstream-README.md.",
+  "anchors": ["JP1:1", "JP1:6"],
+  "mappings": [
+    ["JP1:1", "connector27", "header", "VCC"],
+    ["JP1:2", "connector28", "header", "GND"],
+    ["JP1:3", "connector29", "header", "SCL"],
+    ["JP1:4", "connector30", "header", "SDA"],
+    ["JP1:5", "connector31", "header", "VIN-"],
+    ["JP1:6", "connector32", "header", "VIN+"],
+    ["J1:1", "connector25", "port", "VIN-"],
+    ["J1:2", "connector26", "port", "VIN+"],
+    ["CONN4:1", "connector15", "port", "GND"],
+    ["CONN4:2", "connector16", "port", "VCC"],
+    ["CONN4:3", "connector17", "port", "SDA"],
+    ["CONN4:4", "connector18", "port", "SCL"],
+    ["CONN3:1", "connector9", "port", "GND"],
+    ["CONN3:2", "connector10", "port", "VCC"],
+    ["CONN3:3", "connector11", "port", "SDA"],
+    ["CONN3:4", "connector12", "port", "SCL"]
+  ]
+}

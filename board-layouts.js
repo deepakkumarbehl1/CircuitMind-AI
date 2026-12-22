@@ -465,5 +465,142 @@
   "revision": "5aa7dbfdd92692a7751740b0f622606c2ff9ca55",
   "license": "Public domain as stated in board description; disclaimer retained",
   "sha256": "e19603443535fb9a989f4caa97034500353cf259599081b7bb3c008128a8e6fa"
+ },
+ {
+  "variant": "adafruit_b21ee4c5056f980ff4c35523d2cbe416_1",
+  "libraryRow": "adafruit_b21ee4c5056",
+  "asset": "assets/components/pcb-adafruit_b21ee4c5056f980ff4c35523d2cbe416_1.svg",
+  "width": 25.4,
+  "height": 20.32,
+  "pins": [
+   {
+    "id": "connector27",
+    "label": "VCC",
+    "x": 0.25,
+    "y": 0.875,
+    "positionBasis": "pcb-pad"
+   },
+   {
+    "id": "connector28",
+    "label": "GND",
+    "x": 0.35000000000000003,
+    "y": 0.875,
+    "positionBasis": "pcb-pad"
+   },
+   {
+    "id": "connector29",
+    "label": "SCL",
+    "x": 0.45,
+    "y": 0.875,
+    "positionBasis": "pcb-pad"
+   },
+   {
+    "id": "connector30",
+    "label": "SDA",
+    "x": 0.55,
+    "y": 0.875,
+    "positionBasis": "pcb-pad"
+   },
+   {
+    "id": "connector31",
+    "label": "VIN-",
+    "x": 0.6500000000000001,
+    "y": 0.875,
+    "positionBasis": "pcb-pad"
+   },
+   {
+    "id": "connector32",
+    "label": "VIN+",
+    "x": 0.7500000000000001,
+    "y": 0.875,
+    "positionBasis": "pcb-pad"
+   },
+   {
+    "id": "connector25",
+    "label": "VIN-",
+    "x": 0.42913385826771655,
+    "y": 0.18749999999999994,
+    "positionBasis": "pcb-pad"
+   },
+   {
+    "id": "connector26",
+    "label": "VIN+",
+    "x": 0.5669291338582677,
+    "y": 0.18749999999999994,
+    "positionBasis": "pcb-pad"
+   },
+   {
+    "id": "connector15",
+    "label": "GND",
+    "x": 0.19897637795275594,
+    "y": 0.42618110236220474,
+    "positionBasis": "pcb-pad"
+   },
+   {
+    "id": "connector16",
+    "label": "VCC",
+    "x": 0.19897637795275594,
+    "y": 0.47539370078740156,
+    "positionBasis": "pcb-pad"
+   },
+   {
+    "id": "connector17",
+    "label": "SDA",
+    "x": 0.19897637795275594,
+    "y": 0.5246062992125984,
+    "positionBasis": "pcb-pad"
+   },
+   {
+    "id": "connector18",
+    "label": "SCL",
+    "x": 0.19897637795275594,
+    "y": 0.5738188976377953,
+    "positionBasis": "pcb-pad"
+   },
+   {
+    "id": "connector9",
+    "label": "GND",
+    "x": 0.8010236220472441,
+    "y": 0.5738188976377953,
+    "positionBasis": "pcb-pad"
+   },
+   {
+    "id": "connector10",
+    "label": "VCC",
+    "x": 0.8010236220472441,
+    "y": 0.5246062992125984,
+    "positionBasis": "pcb-pad"
+   },
+   {
+    "id": "connector11",
+    "label": "SDA",
+    "x": 0.8010236220472441,
+    "y": 0.47539370078740156,
+    "positionBasis": "pcb-pad"
+   },
+   {
+    "id": "connector12",
+    "label": "SCL",
+    "x": 0.8010236220472441,
+    "y": 0.42618110236220474,
+    "positionBasis": "pcb-pad"
+   }
+  ],
+  "assembledUnverifiedPinIds": [
+   "connector25",
+   "connector26",
+   "connector15",
+   "connector16",
+   "connector17",
+   "connector18",
+   "connector9",
+   "connector10",
+   "connector11",
+   "connector12"
+  ],
+  "source": "https://github.com/adafruit/Adafruit-INA219-Current-Sensor-PCB/blob/f7ef6a540648572549d64ff2b9b1932f17173e40/Adafruit%20INA219%20STEMMA%20QT.brd",
+  "revision": "f7ef6a540648572549d64ff2b9b1932f17173e40",
+  "license": "CC BY-SA; upstream README retained",
+  "sha256": "2a114d101bf924a550649b8eadee45d16584debab93e88410f6f2ab86a05fb45"
  }
 ];if(typeof module!=='undefined')module.exports=layouts;else window.CircuitMindBoardLayouts=layouts})()

@@ -12,8 +12,8 @@ test('board source parser resolves rotated pads and refuses unsafe XML',()=>{
  assert.throws(()=>readBoard(xml.replace(' x="1"','')),/Invalid x/)
 })
 test('pinned board mapping reproduces every declared position and keeps port uncertainty',()=>{
- assert.equal(evidence.length,4)
- const maps=['reverse-tft-feather-map.json','bme280-map.json','vl53l0x-map.json','ads1115-map.json']
+ assert.equal(evidence.length,5)
+ const maps=['reverse-tft-feather-map.json','bme280-map.json','vl53l0x-map.json','ads1115-map.json','ina219-map.json']
  let headers=0,ports=0
  for(const file of maps){
   const result=JSON.parse(execFileSync(process.execPath,['tools/verify-board-mapping.cjs',path.join(dir,file)],{encoding:'utf8'}))
@@ -22,7 +22,7 @@ test('pinned board mapping reproduces every declared position and keeps port unc
   headers+=result.headerPositions;ports+=result.portNets
   assert.equal(entry.pins.length,new Set(entry.pins.map(p=>p.id)).size)
  }
- assert.equal(headers,52);assert.equal(ports,6)
+ assert.equal(headers,58);assert.equal(ports,16)
  const feather=evidence.find(e=>e.name.includes('Reverse TFT'))
  const d11=feather.pins.find(p=>p.label==='D11')
  assert.equal(d11.id,'connector45');assert.equal(d11.status,'board-position-matched')

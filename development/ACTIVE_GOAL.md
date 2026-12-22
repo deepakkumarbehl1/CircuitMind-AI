@@ -644,3 +644,5 @@ The [production verification](../competition/verification/visual-usability/final
 [ADS1115 analog interface review](../competition/sessions/ads1115-analog-interface-review.md) adds source-traced analog input checks with explicit ferrite rail uncertainty. Full board verification remains open.
 
 [Fixed digital interface review](../competition/sessions/fixed-digital-interface-review.md) adds traced VL53L0X and ADS1115 digital pin limits. Full board verification remains open.
+
+[INA219 board review](../competition/sessions/ina219-board-review.md) adds a pinned PCB trace, six matched header positions, ten net-only port contacts and CircuitGuard shunt bypass detection. Full assembled-board verification remains open.

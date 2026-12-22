@@ -316,6 +316,243 @@
     }
   },
   {
+    "name": "Adafruit INA219",
+    "variant": "adafruit_b21ee4c5056f980ff4c35523d2cbe416_1",
+    "source": "https://github.com/adafruit/Adafruit-INA219-Current-Sensor-PCB/blob/f7ef6a540648572549d64ff2b9b1932f17173e40/Adafruit%20INA219%20STEMMA%20QT.brd",
+    "sha256": "2a114d101bf924a550649b8eadee45d16584debab93e88410f6f2ab86a05fb45",
+    "revision": "f7ef6a540648572549d64ff2b9b1932f17173e40",
+    "license": "CC BY-SA; upstream README retained",
+    "attribution": "Designed by Limor Fried/Ladyada for Adafruit Industries. Upstream README retained in ina219-upstream-README.md.",
+    "pins": [
+      {
+        "id": "connector27",
+        "label": "VCC",
+        "net": "VCC",
+        "status": "board-position-matched"
+      },
+      {
+        "id": "connector28",
+        "label": "GND",
+        "net": "GND",
+        "status": "board-position-matched"
+      },
+      {
+        "id": "connector29",
+        "label": "SCL",
+        "net": "SCL",
+        "status": "board-position-matched"
+      },
+      {
+        "id": "connector30",
+        "label": "SDA",
+        "net": "SDA",
+        "status": "board-position-matched"
+      },
+      {
+        "id": "connector31",
+        "label": "VIN-",
+        "net": "VIN-",
+        "status": "board-position-matched"
+      },
+      {
+        "id": "connector32",
+        "label": "VIN+",
+        "net": "VIN+",
+        "status": "board-position-matched"
+      },
+      {
+        "id": "connector25",
+        "label": "VIN-",
+        "net": "VIN-",
+        "status": "port-net-matched-location-unverified"
+      },
+      {
+        "id": "connector26",
+        "label": "VIN+",
+        "net": "VIN+",
+        "status": "port-net-matched-location-unverified"
+      },
+      {
+        "id": "connector15",
+        "label": "GND",
+        "net": "GND",
+        "status": "port-net-matched-location-unverified"
+      },
+      {
+        "id": "connector16",
+        "label": "VCC",
+        "net": "VCC",
+        "status": "port-net-matched-location-unverified"
+      },
+      {
+        "id": "connector17",
+        "label": "SDA",
+        "net": "SDA",
+        "status": "port-net-matched-location-unverified"
+      },
+      {
+        "id": "connector18",
+        "label": "SCL",
+        "net": "SCL",
+        "status": "port-net-matched-location-unverified"
+      },
+      {
+        "id": "connector9",
+        "label": "GND",
+        "net": "GND",
+        "status": "port-net-matched-location-unverified"
+      },
+      {
+        "id": "connector10",
+        "label": "VCC",
+        "net": "VCC",
+        "status": "port-net-matched-location-unverified"
+      },
+      {
+        "id": "connector11",
+        "label": "SDA",
+        "net": "SDA",
+        "status": "port-net-matched-location-unverified"
+      },
+      {
+        "id": "connector12",
+        "label": "SCL",
+        "net": "SCL",
+        "status": "port-net-matched-location-unverified"
+      }
+    ],
+    "elements": [
+      {
+        "name": "C1",
+        "value": "0.1µF",
+        "nets": [
+          "VCC",
+          "GND"
+        ],
+        "model": "capacitor",
+        "capacitanceF": 1e-7
+      },
+      {
+        "name": "C2",
+        "value": "10uF",
+        "nets": [
+          "VCC",
+          "GND"
+        ],
+        "model": "capacitor",
+        "capacitanceF": 0.000009999999999999999
+      }
+    ],
+    "excluded": [
+      "R5",
+      "R6",
+      "R7"
+    ],
+    "geometry": {
+      "asset": "/assets/parts/05e4a594b16654af129f76102653e270be119b8f67e8f133b867571ce7afdf19.svg",
+      "w": 109.834,
+      "h": 81.28,
+      "pads": [
+        [
+          "connector25",
+          "VIN-",
+          47.636,
+          2.516
+        ],
+        [
+          "connector26",
+          "VIN+",
+          61.636,
+          2.516
+        ],
+        [
+          "connector27",
+          "VCC",
+          29.636,
+          71.12
+        ],
+        [
+          "connector10",
+          "VCC",
+          106.994,
+          43.48
+        ],
+        [
+          "connector16",
+          "VCC",
+          2.84,
+          37.8
+        ],
+        [
+          "connector31",
+          "VIN-",
+          70.276,
+          71.12
+        ],
+        [
+          "connector32",
+          "VIN+",
+          80.436,
+          71.12
+        ],
+        [
+          "connector29",
+          "SCL",
+          49.956,
+          71.12
+        ],
+        [
+          "connector12",
+          "SCL",
+          106.994,
+          30.68
+        ],
+        [
+          "connector18",
+          "SCL",
+          2.84,
+          50.6
+        ],
+        [
+          "connector30",
+          "SDA",
+          60.116,
+          71.12
+        ],
+        [
+          "connector11",
+          "SDA",
+          106.994,
+          37.08
+        ],
+        [
+          "connector17",
+          "SDA",
+          2.84,
+          44.2
+        ],
+        [
+          "connector28",
+          "GND",
+          39.796,
+          71.12
+        ],
+        [
+          "connector9",
+          "GND",
+          106.994,
+          49.88
+        ],
+        [
+          "connector15",
+          "GND",
+          2.84,
+          31.4
+        ]
+      ]
+    }
+  },
+  {
     "name": "Adafruit ESP32-S3 Reverse TFT Feather",
     "variant": "adafruit_b2adbcfe96d0f97ca6979475a8838735_1",
     "source": "https://github.com/adafruit/Adafruit-ESP32-S3-Reverse-TFT-Feather-PCB/blob/633459d74623227a18f7c4b1594db0840ba5592d/Adafruit%20ESP32-S3%20Reverse%20TFT%20Feather.brd",

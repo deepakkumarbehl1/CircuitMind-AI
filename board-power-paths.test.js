@@ -83,6 +83,27 @@ test('fixed digital pin limits follow the documented ground path and retain unce
   assert.ok(scan().some(f=>f.rule==='CM-BOARD-FIXED-001'&&f.severity==='Unknown'))
  }
 })
+
+test('INA219 shunt bypass and clock overvoltage are independently detected',()=>{
+ const path=require('./board-power-paths').find(p=>p.name==='Adafruit INA219')
+ const [positive,negative]=path.shunts[0].terminalIds,clock=path.directInterfaceLimits[0]
+ assert.equal(path.shunts[0].part,'R5')
+ const ids=[positive,negative,clock.signalId,clock.supplyId,clock.groundId]
+ const definition={pads:ids.map(id=>({id,kind:'passive'}))}
+ const board={name:path.name,definition,electricalEvidence:{boardPowerPath:path},stressOperating:{terminalVoltages:{
+  [clock.signalId]:{volts:5,reference:'bench'},[clock.supplyId]:{volts:3.3,reference:'bench'},
+  [clock.groundId]:{volts:0,reference:'bench'}}}}
+ const wires=[...ids.map(pad=>[{i:0,pad},{i:1,pad}]),[{i:0,pad:positive},{i:0,pad:negative}]]
+ const scan=()=>inspectElectricalSafety(studioSafetyTopology({loads:[board,{definition}]},wires,
+  n=>definition.pads.find(p=>p.id===n.pad))).findings
+ assert.ok(scan().some(f=>f.rule==='CM-BOARD-SHUNT-001'))
+ assert.ok(scan().some(f=>f.rule==='CM-BOARD-DIRECT-002'))
+ wires.pop()
+ assert.ok(!scan().some(f=>f.rule==='CM-BOARD-SHUNT-001'))
+ assert.ok(scan().some(f=>f.rule==='CM-BOARD-DIRECT-002'))
+ board.stressOperating.terminalVoltages[clock.signalId].volts=3.3
+ assert.ok(!scan().some(f=>f.rule==='CM-BOARD-DIRECT-002'))
+})
 test('exact board records expose power paths and shorted external rails remain independently detectable',()=>{
  const c={window:{addEventListener(){}},document:{getElementById(){return null}}};vm.createContext(c)
  for(const f of ['pin-agreement-signature.js','coreLibrary.js','adafruitLibrary.js','kicadPackageLibrary.js','imported-library.js',

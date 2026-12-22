@@ -428,6 +428,13 @@ function inspectElectricalSafety(circuit={}){
   }
   const boardPath=evidence?.boardPowerPath
   if(/^https:\/\//i.test(boardPath?.source||'')){
+   for(const shunt of boardPath.shunts||[]){
+    if(!/^https:\/\//i.test(shunt.source||'')||!Array.isArray(shunt.terminalIds)||shunt.terminalIds.length!==2)continue
+    const [a,b]=shunt.terminalIds.map(findNet)
+    if(a&&a===b)add('CM-BOARD-SHUNT-001','Review','The current-sense shunt is bypassed by a direct connection.',{
+     affected:[l.name||l.id],source:shunt.source,terminals:shunt.terminalIds.map(pin=>({component:l.id,pin})),
+     correction:'Route the measured current through the shunt and keep its two terminals on separate nets.'})
+   }
    for(const limit of boardPath.fixedInterfaceLimits||[]){
     if(!/^https:\/\//i.test(limit.source||'')||![limit.minimumV,limit.maximumV].every(Number.isFinite)||
        limit.minimumV>=limit.maximumV)continue

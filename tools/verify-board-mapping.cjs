@@ -10,7 +10,7 @@ const config=JSON.parse(fs.readFileSync(configFile,'utf8'))
 const board=readBoard(fs.readFileSync(path.join(path.dirname(configFile),config.boardFile)))
 if(board.sha256!==config.boardSha256)throw Error('Board source hash differs')
 const rows=loadRows(config.libraryFile||'adafruitLibrary.js',config.libraryVariable||(config.libraryFile?'importedLibrary':'adafruitLibrary'))
-const row=rows.find(r=>r[0]===config.libraryRow&&r[5]===config.variant&&r[1]===config.name)
+let row=rows.find(r=>r[0]===config.libraryRow&&r[5]===config.variant&&r[1]===config.name)
 if(!row)throw Error('Exact Fritzing variant not found')
 const repair=require('../source-pin-repairs.js').find(r=>r.id===row[0]&&r.variant===row[5]&&r.previousArtwork===row[6])
 if(repair){row=row.slice();row[6]=repair.artwork;row[7]=repair.w;row[8]=repair.h;row[9]=repair.pads}

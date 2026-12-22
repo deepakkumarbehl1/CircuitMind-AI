@@ -23,6 +23,18 @@ const recipes=[
    source:'https://www.st.com/resource/en/datasheet/vl53l0x.pdf#page=19',
    condition:'ST table 8: AVDD operating range 2.6–3.5 V. AVDDVCSEL connects to main supply per table 3. I/O mode limits remain separate.'}],
   isolated:[['JP1:1','JP1:2','JP1:3']],regulator:'MIC5225-2.8'},
+ {file:'ina219-stemma-qt.brd',variant:'adafruit_b21ee4c5056f980ff4c35523d2cbe416_1',
+  parts:{U1:'INA219BIDCNT',R5:'0.1/1% (PT2512FK-070R1L)'},
+  paths:[['JP1:1','U1:4'],['JP1:2','U1:3'],['JP1:3','U1:5'],['JP1:4','U1:6'],
+   ['JP1:5','U1:2','R5:1','J1:1'],['JP1:6','U1:1','R5:2','J1:2']],
+  isolated:[['JP1:1','JP1:2']],series:['R5'],
+  shunts:[{part:'R5',terminals:['JP1:6','JP1:5'],
+   source:'https://github.com/adafruit/Adafruit-INA219-Current-Sensor-PCB/blob/f7ef6a540648572549d64ff2b9b1932f17173e40/README.md'}],
+  fixedInterfaces:[{signal:'JP1:4',dieSignal:'U1:6',dieGround:'U1:3',externalGround:'JP1:2',
+   minimumV:-.3,maximumV:6,source:'https://www.ti.com/lit/ds/symlink/ina219.pdf#page=4'}],
+  directInterfaces:[{signal:'JP1:3',dieSignal:'U1:5',supply:'U1:4',returnPad:'U1:3',
+   externalSupply:'JP1:1',externalReturn:'JP1:2',minimumOffsetV:-.3,maximumOffsetV:.3,
+   source:'https://www.ti.com/lit/ds/symlink/ina219.pdf#page=4'}]},
  {file:'ads1115.brd',variant:'adafruit_b5f9951570be0e9678775cd7193acf99_1',
   parts:{U1:'ADS1115IDGST',FB1:'MMZ2012Y152B',FB2:'MMZ2012Y152B'},
   fixedInterfaces:[['JP1:5','U1:2'],['JP1:6','U1:1'],['JP1:7','U1:9'],['JP1:8','U1:10']].map(([signal,dieSignal])=>({
@@ -46,8 +58,14 @@ function build(){return recipes.map(r=>{
  for(const group of r.paths){const n=net(group[0]);if(!n||group.some(k=>net(k)!==n))throw Error('Path mismatch '+group)}
  for(const group of r.isolated){const nets=group.map(net);if(nets.some(n=>!n)||new Set(nets).size!==nets.length)throw Error('Rail isolation mismatch')}
  for(const part of r.series||[])if(new Set(elements.get(part).pads.map(p=>p.net)).size!==2)throw Error('Invalid series part')
+ const external=key=>{const pin=proof.pins.find(p=>p.boardPad===key&&p.status==='board-position-matched');if(!pin)throw Error('Unmatched board terminal '+key);return pin.id}
+ const shunts=(r.shunts||[]).map(s=>{
+  const pads=elements.get(s.part)?.pads||[],nets=s.terminals.map(net)
+  if(pads.length!==2||nets.some(n=>!n)||nets[0]===nets[1]||!nets.every(n=>pads.some(p=>p.net===n)))
+   throw Error('Shunt path mismatch '+s.part)
+  return {part:s.part,terminalIds:s.terminals.map(external),source:s.source}
+ })
  const isolated=r.isolated.map(group=>group.map(key=>{const pin=proof.pins.find(p=>p.boardPad===key);if(!pin||pin.status!=='board-position-matched')throw Error('Unmatched external pin '+key);return pin.id}))
- const external=key=>{const pin=proof.pins.find(p=>p.boardPad===key&&p.status==='board-position-matched');if(!pin)throw Error('Unmatched regulator terminal '+key);return pin.id}
  // Trace actual capacitors across the regulator output and return. Nominal
  // capacitance alone cannot establish effective capacitance, ESR or voltage rating.
  const outputCapacitors=r.regulator?board.elements.flatMap(e=>{
@@ -114,7 +132,7 @@ function build(){return recipes.map(r=>{
  })
  return {name:proof.name,variant:r.variant,source:proof.source,revision:proof.revision,sha256:proof.sha256,
   parts:r.parts,paths:r.paths.map(group=>({pads:group,net:net(group[0])})),isolated,
-  regulator:r.regulator||null,regulatorLimits,signalChannels,directInterfaceLimits,fixedInterfaceLimits,series:r.series||[]}
+  regulator:r.regulator||null,regulatorLimits,signalChannels,directInterfaceLimits,fixedInterfaceLimits,shunts,series:r.series||[]}
 })}
 function render(){return '// Generated from pinned manufacturer PCB sources. Run node tools/build-board-power-paths.cjs --write\n'+
  '(function(root){const data='+JSON.stringify(build(),null,1)+';if(typeof module!==\'undefined\')module.exports=data;else root.CircuitMindBoardPowerPaths=data})(typeof window!==\'undefined\'?window:globalThis)\n'}

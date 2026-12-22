@@ -155,6 +155,7 @@
    }
   ],
   "fixedInterfaceLimits": [],
+  "shunts": [],
   "series": []
  },
  {
@@ -317,7 +318,111 @@
     "source": "https://www.st.com/resource/en/datasheet/vl53l0x.pdf#page=19"
    }
   ],
+  "shunts": [],
   "series": []
+ },
+ {
+  "name": "Adafruit INA219",
+  "variant": "adafruit_b21ee4c5056f980ff4c35523d2cbe416_1",
+  "source": "https://github.com/adafruit/Adafruit-INA219-Current-Sensor-PCB/blob/f7ef6a540648572549d64ff2b9b1932f17173e40/Adafruit%20INA219%20STEMMA%20QT.brd",
+  "revision": "f7ef6a540648572549d64ff2b9b1932f17173e40",
+  "sha256": "2a114d101bf924a550649b8eadee45d16584debab93e88410f6f2ab86a05fb45",
+  "parts": {
+   "U1": "INA219BIDCNT",
+   "R5": "0.1/1% (PT2512FK-070R1L)"
+  },
+  "paths": [
+   {
+    "pads": [
+     "JP1:1",
+     "U1:4"
+    ],
+    "net": "VCC"
+   },
+   {
+    "pads": [
+     "JP1:2",
+     "U1:3"
+    ],
+    "net": "GND"
+   },
+   {
+    "pads": [
+     "JP1:3",
+     "U1:5"
+    ],
+    "net": "SCL"
+   },
+   {
+    "pads": [
+     "JP1:4",
+     "U1:6"
+    ],
+    "net": "SDA"
+   },
+   {
+    "pads": [
+     "JP1:5",
+     "U1:2",
+     "R5:1",
+     "J1:1"
+    ],
+    "net": "VIN-"
+   },
+   {
+    "pads": [
+     "JP1:6",
+     "U1:1",
+     "R5:2",
+     "J1:2"
+    ],
+    "net": "VIN+"
+   }
+  ],
+  "isolated": [
+   [
+    "connector27",
+    "connector28"
+   ]
+  ],
+  "regulator": null,
+  "regulatorLimits": null,
+  "signalChannels": [],
+  "directInterfaceLimits": [
+   {
+    "signalId": "connector29",
+    "supplyId": "connector27",
+    "groundId": "connector28",
+    "dieSignal": "U1:5",
+    "dieSupply": "U1:4",
+    "minimumOffsetV": -0.3,
+    "maximumOffsetV": 0.3,
+    "source": "https://www.ti.com/lit/ds/symlink/ina219.pdf#page=4"
+   }
+  ],
+  "fixedInterfaceLimits": [
+   {
+    "signalId": "connector30",
+    "groundId": "connector28",
+    "dieSignal": "U1:6",
+    "minimumV": -0.3,
+    "maximumV": 6,
+    "source": "https://www.ti.com/lit/ds/symlink/ina219.pdf#page=4"
+   }
+  ],
+  "shunts": [
+   {
+    "part": "R5",
+    "terminalIds": [
+     "connector32",
+     "connector31"
+    ],
+    "source": "https://github.com/adafruit/Adafruit-INA219-Current-Sensor-PCB/blob/f7ef6a540648572549d64ff2b9b1932f17173e40/README.md"
+   }
+  ],
+  "series": [
+   "R5"
+  ]
  },
  {
   "name": "Adafruit ADS1115 16Bit I2C ADC",
@@ -493,6 +598,7 @@
     "railBasis": "external-series-ferrite"
    }
   ],
+  "shunts": [],
   "series": [
    "FB1",
    "FB2"
