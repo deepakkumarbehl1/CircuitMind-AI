@@ -460,7 +460,22 @@ function persistWorkspace(reason='edit'){
  if(!storageOK)throw Error('Local storage unavailable')
  const encoded=encodeWorkspace(workspace)
  if(encoded.length>maxWorkspaceBytes)throw Error('Project is larger than the local 5 MB safety limit.')
- writeWorkspaceSnapshot(lastPersistedWorkspace,reason);localStorage.cmWorkspace=encoded;lastPersistedWorkspace=encoded
+ // Recovery snapshots must never prevent saving the current project. Storage
+ // writes are atomic, so the previous project remains intact if this fails.
+ const snapshots=readSnapshots()
+ try{localStorage.cmWorkspace=encoded}catch(error){
+  let saved=false
+  for(let count=snapshots.length-1;count>=0;count--){
+   try{
+    if(count)localStorage.cmWorkspaceSnapshots=JSON.stringify(snapshots.slice(0,count))
+    else localStorage.removeItem('cmWorkspaceSnapshots')
+    localStorage.cmWorkspace=encoded;saved=true;break
+   }catch{}
+  }
+  if(!saved){try{if(snapshots.length)localStorage.cmWorkspaceSnapshots=JSON.stringify(snapshots)}catch{};throw error}
+ }
+ const previous=lastPersistedWorkspace;lastPersistedWorkspace=encoded
+ writeWorkspaceSnapshot(previous,reason)
 }
 function workspaceDirty(){
  if(!storageOK)return true

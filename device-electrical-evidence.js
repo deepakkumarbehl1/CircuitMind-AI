@@ -82,6 +82,8 @@
  }
  const source='https://ww1.microchip.com/downloads/aemDocuments/documents/MCU08/ProductDocuments/DataSheets/ATmega48A-PA-88A-PA-168A-PA-328-P-DS-DS40002061B.pdf'
  const quadAmplifiers={
+  'physical:6bc2079098053836bd90':{name:'LM324N',variant:'digikey-kicad:Texas Instruments:LM324N:digikey-footprints:DIP-14_W3mm',
+   asset:'59f0a9cd7525845b230a2878f260744ae205894be31c28786c5c24ae22beb5e4',signature:'7fc6c5be699d4876',package:'PDIP-14'},
   'physical:2175694b7550da13504c':{name:'LM324AN',variant:'digikey-kicad:Texas Instruments:LM324AN:digikey-footprints:DIP-14_W3mm',
    asset:'59f0a9cd7525845b230a2878f260744ae205894be31c28786c5c24ae22beb5e4',signature:'7fc6c5be699d4876',package:'PDIP-14'},
   'physical:83b05c89de74fa622035':{name:'LM324ADR',variant:'digikey-kicad:Texas Instruments:LM324ADR:digikey-footprints:SOIC-14_W3.9mm',
@@ -104,7 +106,7 @@
     signature:signature(p.pads.map(q=>[q.id,documentedLabels[q.id],q.x,q.y]))},
    fields:{packagePinout:field('14 of 14 '+b.package+' pins match the manufacturer pinout',pinSource,'manufacturer-pinout'),
     pinFunctions:field(documentedLabels,pinSource,'manufacturer-pinout'),
-    operatingVoltage:field('3–30 V',limits,'recommended-operating','Original LM324A supply difference.',{minimum:3,maximum:30,unit:'V'}),
+    operatingVoltage:field('3–30 V',limits,'recommended-operating','Supply difference for '+b.name+'; excludes B versions.',{minimum:3,maximum:30,unit:'V'}),
     commonMode:field('VCC− to VCC+ − 2 V',limits,'recommended-operating','Common-mode voltage.'),
     supplyAbsolute:field('32 V maximum',absolute,'absolute-maximum','Stress limit only.'),
     ambientRange:field('0–70 °C',limits,'recommended-operating')},
@@ -485,7 +487,51 @@
    unknownFields:['actual circuit operating conditions','land-pattern manufacturing suitability','application thermal conditions'],
    conditions:['Define unused inputs and verify logic thresholds at the actual supply voltage.']}
  }
+ // Legacy FET-input amplifiers. The H and M grades have different limits.
+ const fetAmplifiers={
+  'physical:2a1b3331b794b8c60f79':['TL072IP','3ee8093fc1428caf','dbc0161d2c1e481b'],
+  'physical:01f39e5f520c33e10518':['TL072CP','3ee8093fc1428caf','dbc0161d2c1e481b'],
+  'physical:61eb3c901f2398bb04e1':['TL082IP','3ee8093fc1428caf','dbc0161d2c1e481b'],
+  'physical:1304cf6990b906a10d71':['TL074CN','5a5b6a496a86d2d7','6ab882de7b4faaac'],
+  'physical:23debbd95dd905287946':['TL084CN','5a5b6a496a86d2d7','6ab882de7b4faaac']
+ }
+ function fetAmplifierEvidence(p){
+  const b=fetAmplifiers[p?.id],sig=root.CircuitMindPinSignature||(typeof require==='function'?require('./pin-agreement-signature'):null)
+  if(!b||!sig)return null
+  const quad=b[0][4]==='4',count=quad?14:8,packageName=quad?'DIP-14_W3mm':'DIP-8_W7.62mm'
+  const asset=quad?'59f0a9cd7525845b230a2878f260744ae205894be31c28786c5c24ae22beb5e4':'27223de69b07ad1f56719e176efa896f8e93b681c57554ddcf77d0e008a827a1'
+  if(p.name!==b[0]||p.variant!=='digikey-kicad:Texas Instruments:'+b[0]+':digikey-footprints:'+packageName||
+   p.assetStatus!=='generated-package'||p.asset!=='/assets/parts/'+asset+'.svg'||p.pads.length!==count||
+   sig(p.pads.map(q=>[q.id,q.label,q.x,q.y]))!==b[1])return null
+  const labels=quad?['1OUT','1IN−','1IN+','VCC+','2IN+','2IN−','2OUT','3OUT','3IN−','3IN+','VCC−','4IN+','4IN−','4OUT']:
+   ['1OUT','1IN−','1IN+','VCC−','2IN+','2IN−','2OUT','VCC+']
+  const documentedLabels=Object.fromEntries(labels.map((v,i)=>[String(i+1),v]))
+  const documentedKinds=Object.fromEntries(labels.map((v,i)=>[String(i+1),v.startsWith('VCC')?'power':v.includes('OUT')?'output':'input']))
+  const source='https://www.ti.com/lit/ds/symlink/'+b[0].slice(0,5).toLowerCase()+'.pdf'
+  const pins=source+'#page='+(quad?(b[0].startsWith('TL07')?8:7):5)
+  const specPage=b[0].startsWith('TL07')?10:9,limits=source+'#page='+specPage,operating=source+'#page='+(specPage+1)
+  const field=(value,source,ratingType,condition,normalized)=>({value,source,ratingType,condition,...(normalized?{normalized}:{})})
+  return {identity:p.name,variant:p.variant,componentKind:'bare-ic',source:pins,sources:[pins,limits,operating],status:'partial',conflicts:[],
+   documentedLabels,documentedKinds,packagePinout:{scope:'manufacturer-package-pinout',source:pins,matchedPins:count,totalPins:count,signature:b[2]},
+   fields:{pinFunctions:field(documentedLabels,pins,'manufacturer-pinout'),
+    operatingVoltage:field('4.5–40 V',operating,'recommended-operating','Total supply difference for this PDIP grade.',{minimum:4.5,maximum:40,unit:'V'}),
+    supplyAbsolute:field('42 V maximum',limits,'absolute-maximum','Stress limit only.'),
+    inputAbsolute:field('VCC− − 0.5 V to VCC+ + 0.5 V',limits,'absolute-maximum','Limit input clamp current to 10 mA or less for excursions.'),
+    commonMode:field('±11 V at ±15 V supply',source+'#page='+(b[0].startsWith('TL07')?15:14),'characterized','Legacy device, 25 °C test point; other supply conditions require review.'),
+    ambientRange:field(b[0].includes('I')?'−40 to 85 °C':'0–70 °C',operating,'recommended-operating')},
+   supplyRails:[{pinIds:[quad?'4':'8'],groundIds:[quad?'11':'4'],minimum:4.5,maximum:40,source:operating}],
+   requiredConnections:{pinIds:quad?['4','11']:['8','4'],source:pins},
+   terminalVoltageLimits:[{positiveId:quad?'4':'8',negativeId:quad?'11':'4',maximum:42,source:limits}],
+   amplifierInputs:{channels:[{positiveId:'3',negativeId:'2'},{positiveId:'5',negativeId:'6'},
+    ...(quad?[{positiveId:'10',negativeId:'9'},{positiveId:'12',negativeId:'13'}]:[])],
+    positiveSupplyId:quad?'4':'8',negativeSupplyId:quad?'11':'4',commonModeMinOffset:4,commonModeMaxOffset:-4,
+    commonModeSupplyV:30,absoluteMinOffset:-.5,absoluteMaximumV:42.5,differentialMaximumV:42.2,
+    absoluteMaxFromSupplyOffset:.5,differentialFromSupplyOffset:.2,operatingSource:operating,absoluteSource:limits},
+   unknownFields:['land-pattern manufacturing validation','actual cooling and load','common-mode performance away from the characterized supply point'],
+   conditions:['Legacy C/I grade. Verify input common-mode range and output swing at the actual supply and load.']}
+ }
  function evidenceFor(p){
+  if(fetAmplifiers[p?.id])return fetAmplifierEvidence(p)
   if(p?.id==='physical:694ca40e4e81542fa25e')return cmosNandEvidence(p)
   if(sequentialLogic[p?.id])return sequentialEvidence(p)
   if(p?.id==='physical:654e9334071f1139d6e7')return adjustableRegulatorEvidence(p)
@@ -852,7 +898,41 @@
     supportingCircuitry:{section:'Power supply and layout guidance',detail:'Local bypass and defined unused inputs'}
    }}
  }
+ function fetReview(id,b){
+  const quad=b[0][4]==='4',tl07=b[0].startsWith('TL07'),count=quad?14:8
+  const source='https://www.ti.com/lit/ds/symlink/'+b[0].slice(0,5).toLowerCase()+'.pdf'
+  const revision=tl07?'SLOS080W, July 2025':'SLOS081O, September 2025'
+  return {name:b[0],variant:'digikey-kicad:Texas Instruments:'+b[0]+':digikey-footprints:'+(quad?'DIP-14_W3mm':'DIP-8_W7.62mm'),
+   asset:'/assets/parts/'+(quad?'59f0a9cd7525845b230a2878f260744ae205894be31c28786c5c24ae22beb5e4':'27223de69b07ad1f56719e176efa896f8e93b681c57554ddcf77d0e008a827a1')+'.svg',
+   signature:b[1],runtimeSignature:b[2],source,manufacturerHost:'www.ti.com',revision:revision+'; '+b[0]+' PDIP',
+   thermal:[quad?80:85],thermalPage:(tl07?11:10)+(quad?1:0),supplyPins:quad?['4','11']:['8','4'],
+   functionText:(quad?'Four':'Two')+' independent FET-input operational amplifiers',functionPage:1,
+   currentField:'currentGuidance',currentPage:tl07?10:9,
+   currentText:'Input excursions beyond supply rails require limiting clamp current to 10 mA or less; output short-circuit guidance applies to one amplifier to ground.',
+   bypassSource:source+'#page='+(tl07?32:26),bypassText:'0.1 µF low-ESR ceramic bypass per supply to ground',
+   bypassCondition:'Place near supply pins; single-supply operation uses one positive-supply bypass.',
+   geometry:{first:'1',next:'2',opposite:String(count),last:String(count/2),pitchMm:2.54,rowSpacingMm:7.62,count},
+   checks:{
+    identity:{section:'Orderable addendum',detail:b[0]+' PDIP grade'},revision:{section:'Document revision',detail:revision},
+    artwork:{section:'P PDIP mechanical data',detail:'Generated package projection, 2.54 mm pitch and 7.62 mm row spacing'},
+    pinout:{section:quad?'Pin configuration and functions, quad PDIP':'Table 4-3, pin functions',detail:'All '+count+' physical pin functions mapped'},
+    operatingLimits:{section:'Section 5.3, recommended operating conditions',detail:'4.5–40 V total supply; input range depends on supply'},
+    absoluteLimits:{section:'Section 5.1, absolute maximum ratings',detail:'42 V supply, input rails ±0.5 V, differential VS + 0.2 V; stress limits only'},
+    current:{section:'Section 5.1 and input clamp footnote',detail:'Limit input clamp current to 10 mA or less'},
+    thermal:{section:'Thermal information, PDIP',detail:(quad?80:85)+' °C/W θJA; actual cooling varies'},
+    interfaces:{section:'Pin functions',detail:'Independent analog inverting and noninverting inputs and outputs'},
+    supportingCircuitry:{section:'Power supply recommendations',detail:'0.1 µF local ceramic bypass per supply to ground'}
+   }}
+ }
  Object.assign(manufacturerReviews,{
+  ...Object.fromEntries(Object.entries(fetAmplifiers).map(([id,b])=>[id,fetReview(id,b)])),
+  'physical:6bc2079098053836bd90':{
+   ...manufacturerReviews['physical:2175694b7550da13504c'],name:'LM324N',
+   variant:quadAmplifiers['physical:6bc2079098053836bd90'].variant,
+   revision:'SLOS066AE, September 2025; orderable LM324N, PDIP-14',
+   checks:{...manufacturerReviews['physical:2175694b7550da13504c'].checks,
+    identity:{section:'Device information and orderable addendum',detail:'LM324N, N PDIP-14; non-A and non-B grade'},
+    current:{section:'Sections 6.1 and 6.7, output characteristics',detail:'Output short-circuit duration is conditional on one amplifier, TA ≤ 25 °C and VCC ≤ 15 V'}}},
   ...Object.fromEntries(Object.entries(sequentialLogic).map(([id,b])=>[id,sequentialReview(b)])),
   'physical:654e9334071f1139d6e7':{
    name:'LM317T',variant:'digikey-kicad:STMicroelectronics:LM317T:digikey-footprints:TO-220-3',

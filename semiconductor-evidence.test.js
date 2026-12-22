@@ -428,3 +428,35 @@ test('TI LM2903 and LM339 variants retain package identity, temperature and chan
   assert.ok(!scan().some(f=>f.rule==='CM-AMP-003'))
  }
 })
+
+test('TI FET amplifiers preserve variants and assess actual rail-relative input limits',()=>{
+ const lib=registry()
+ for(const [name,id,high,low,channels] of [
+  ['TL072IP','physical:2a1b3331b794b8c60f79','8','4',2],
+  ['TL072CP','physical:01f39e5f520c33e10518','8','4',2],
+  ['TL082IP','physical:61eb3c901f2398bb04e1','8','4',2],
+  ['TL074CN','physical:1304cf6990b906a10d71','4','11',4],
+  ['TL084CN','physical:23debbd95dd905287946','4','11',4]]){
+  const p=lib.search(name).find(p=>p.id===id),e=p.libraryElectricalEvidence
+  assert.equal(summarize(p).status,'verified')
+  assert.equal(e.amplifierInputs.channels.length,channels)
+  assert.equal(e.fields.ambientRange.value,name.includes('I')?'−40 to 85 °C':'0–70 °C')
+  assert.equal(evidenceFor({...p,variant:'other'}),null)
+  const ids=[high,low,'3','2'],load={name,definition:p,electricalEvidence:e,stressOperating:{terminalVoltages:{
+   [high]:{volts:5,reference:'bench'},[low]:{volts:0,reference:'bench'},
+   '3':{volts:2,reference:'bench'},'2':{volts:2,reference:'bench'}}}}
+  const other={definition:{pads:ids.map(id=>({id}))}},wires=ids.map(pad=>[{i:0,pad},{i:1,pad}])
+  const scan=()=>inspectElectricalSafety(studioSafetyTopology({loads:[load,other]},wires,
+   n=>[load,other][n.i].definition.pads.find(q=>q.id===n.pad))).findings
+  assert.ok(scan().some(f=>f.rule==='CM-AMP-001'&&f.severity==='Unknown'))
+  load.stressOperating.terminalVoltages['3'].volts=5.6
+  assert.ok(scan().some(f=>f.rule==='CM-AMP-002'&&f.severity==='Critical'))
+  load.stressOperating.terminalVoltages[high].volts=30
+  load.stressOperating.terminalVoltages['3'].volts=27
+  load.stressOperating.terminalVoltages['2'].volts=27
+  assert.ok(scan().some(f=>f.rule==='CM-AMP-003'))
+  load.stressOperating.terminalVoltages['3'].volts=15
+  load.stressOperating.terminalVoltages['2'].volts=15
+  assert.ok(!scan().some(f=>f.rule==='CM-AMP-002'||f.rule==='CM-AMP-003'))
+ }
+})

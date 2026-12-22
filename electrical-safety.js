@@ -625,8 +625,13 @@ function inspectElectricalSafety(circuit={}){
     add('CM-AMP-001','Unknown','Amplifier input limits need a documented common voltage reference.',{...extra,source:a.operatingSource,verification:'unknown'});continue
    }
    const eps=1e-9,inputs=[pos,neg].filter(known).map(n=>n.actualVoltage-low.actualVoltage)
-   if(inputs.some(v=>v<a.absoluteMinOffset-eps||v>a.absoluteMaximumV+eps)||
-    (inputs.length===2&&Math.abs(inputs[0]-inputs[1])>a.differentialMaximumV+eps))
+   const knownSpan=known(high)&&high.actualVoltage>low.actualVoltage?high.actualVoltage-low.actualVoltage:null
+   const absoluteMax=Number.isFinite(a.absoluteMaxFromSupplyOffset)&&knownSpan!==null
+    ?knownSpan+a.absoluteMaxFromSupplyOffset:a.absoluteMaximumV
+   const differentialMax=Number.isFinite(a.differentialFromSupplyOffset)&&knownSpan!==null
+    ?knownSpan+a.differentialFromSupplyOffset:a.differentialMaximumV
+   if(inputs.some(v=>v<a.absoluteMinOffset-eps||v>absoluteMax+eps)||
+    (inputs.length===2&&Math.abs(inputs[0]-inputs[1])>differentialMax+eps))
     add('CM-AMP-002','Critical','Amplifier input exceeds a documented absolute voltage limit.',{...extra,source:a.absoluteSource,
      correction:'Limit the input voltage before powering the circuit.'})
    if(!known(high)||!known(pos)||!known(neg)||high.actualVoltage<=low.actualVoltage){
@@ -634,6 +639,10 @@ function inspectElectricalSafety(circuit={}){
      {...extra,source:a.operatingSource,verification:'unknown'});continue
    }
    const common=(inputs[0]+inputs[1])/2,span=high.actualVoltage-low.actualVoltage
+   if(Number.isFinite(a.commonModeSupplyV)&&Math.abs(span-a.commonModeSupplyV)>eps){
+    add('CM-AMP-001','Unknown','Common-mode limits are characterized at a different supply voltage.',
+     {...extra,source:a.operatingSource,verification:'unknown'});continue
+   }
    // Comparator documentation permits one input up to VCC when the other
    // remains in range. An average alone can conceal two out-of-range inputs.
    const outside=a.oneInputInRange===true

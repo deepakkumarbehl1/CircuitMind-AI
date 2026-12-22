@@ -608,3 +608,5 @@ The [production verification](../competition/verification/visual-usability/final
 [CD4011BE pin correction](../competition/sessions/manufacturer-device-profile-review.md) adds a partial TI profile with supply-relative input checks. Audit: 21 reviewed, 57 partial, 6,026 unverified. Full manufacturer verification remains open.
 
 [Comparator variant review](../competition/sessions/manufacturer-device-profile-review.md) adds LM2903DR, LM339ADR and LM339N. Audit: 24 reviewed, 57 partial, 6,023 unverified. Full manufacturer verification remains open.
+
+[TI FET amplifier review](../competition/sessions/manufacturer-device-profile-review.md) brings the audit to 30 reviewed, 57 partial and 6,017 unverified profiles. Full manufacturer verification remains open. Large-project snapshot quota handling was corrected and verified in Chrome.
