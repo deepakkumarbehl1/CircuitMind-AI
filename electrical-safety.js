@@ -316,6 +316,43 @@ function inspectElectricalSafety(circuit={}){
   const evidence=l.electricalEvidence
   if(evidence?.conflicts?.length)continue
   const findNet=pin=>nets.find(n=>(n.terminals||[]).some(t=>t.component===l.id&&t.pin===pin))
+  // Adjustable regulators float. Check differentials between their own pins,
+  // without assuming a ground pin or a fixed output voltage.
+  const adjustable=evidence?.adjustableRegulator
+  if(/^https:\/\//i.test(adjustable?.source||'')){
+   const input=findNet(adjustable.inputId),output=findNet(adjustable.outputId),adjust=findNet(adjustable.adjustId)
+   const difference=(a,b)=>Number.isFinite(a?.actualVoltage)&&Number.isFinite(b?.actualVoltage)&&
+    typeof a.reference==='string'&&a.reference&&a.reference===b.reference?a.actualVoltage-b.actualVoltage:null
+   const headroom=difference(input,output),reference=difference(output,adjust)
+   const extra={affected:[l.name||l.id],source:adjustable.source}
+   if(headroom!==null&&headroom<adjustable.minimumCharacterizedHeadroom-1e-9)
+    add('CM-ADJUSTABLE-001','Review','Input-to-output headroom is below the characterized regulator conditions.',{
+     ...extra,calculation:{headroomV:headroom},correction:'Check dropout at the actual load and temperature.'})
+   if(reference!==null&&(reference<adjustable.referenceMinimum-1e-9||reference>adjustable.referenceMaximum+1e-9))
+    add('CM-ADJUSTABLE-002','Review','Output-to-adjust voltage is outside the characterized reference range.',{
+     ...extra,calculation:{referenceV:reference},correction:'Check the feedback network, load and regulator operating mode.'})
+   if((input&&output&&headroom===null)||(output&&adjust&&reference===null))
+    add('CM-ADJUSTABLE-003','Unknown','Regulator differential voltages need consistent operating references.',{
+     ...extra,verification:'unknown'})
+  }
+  const shunt=evidence?.shuntReference
+  if(/^https:\/\//i.test(shunt?.source||'')){
+   const cathode=findNet(shunt.cathodeId),anode=findNet(shunt.anodeId)
+   const current=l.stressOperating?.shuntCathodeCurrentA
+   const extra={affected:[l.name||l.id],source:shunt.source}
+   if(cathode&&anode&&Number.isFinite(current)){
+    if(current>shunt.maximumCathodeA+1e-12||current<0)
+     add('CM-SHUNT-001','Review','Declared shunt current is outside the continuous operating range.',{
+      ...extra,calculation:{currentA:current},correction:'Check the series resistor, load current and device dissipation.'})
+    else if(l.stressOperating?.shuntRegulating===true&&current<shunt.minimumCathodeA-1e-12)
+     add('CM-SHUNT-002','Review','Declared cathode current is below the regulation requirement.',{
+      ...extra,calculation:{currentA:current},correction:'Check current available after the load is supplied.'})
+   }
+   if(Number.isFinite(cathode?.actualVoltage)&&Number.isFinite(anode?.actualVoltage)&&
+    cathode.reference&&cathode.reference===anode.reference&&cathode.actualVoltage-anode.actualVoltage>shunt.maximumOperatingV+1e-9)
+    add('CM-SHUNT-003','Review','Shunt voltage exceeds the recommended operating range.',{
+     ...extra,calculation:{volts:cathode.actualVoltage-anode.actualVoltage}})
+  }
   // A documented bridge output must never be shorted to its return or its other output.
   const bridge=evidence?.speakerOutput
   if(typeof bridge?.source==='string'&&bridge.source.toLowerCase().startsWith('https://')&&Array.isArray(bridge.positiveIds)&&Array.isArray(bridge.negativeIds)&&Array.isArray(bridge.groundIds)){

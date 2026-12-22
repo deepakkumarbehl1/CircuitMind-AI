@@ -308,3 +308,48 @@ test('TI comparators retain exact pin functions, common-mode limits and open-col
   assert.ok(!scan().some(inputFault),'Disconnected input is not assigned a voltage')
  }
 })
+
+test('ST LM317T checks floating regulator differentials without assuming ground',()=>{
+ const p=registry().search('LM317T').find(p=>p.id==='physical:654e9334071f1139d6e7'),e=p.libraryElectricalEvidence
+ assert.equal(summarize(p).status,'verified')
+ assert.equal(e.adjustableRegulator.adjustId,'1')
+ assert.equal(evidenceFor({...p,variant:'other'}),null)
+ const load={name:p.name,definition:p,electricalEvidence:e,stressOperating:{terminalVoltages:{
+  '1':{volts:3.75,reference:'bench'},'2':{volts:5,reference:'bench'},'3':{volts:8,reference:'bench'}}}}
+ const other={definition:{pads:['1','2','3'].map(id=>({id}))}}
+ const wires=['1','2','3'].map(pad=>[{i:0,pad},{i:1,pad}])
+ const scan=()=>inspectElectricalSafety(studioSafetyTopology({loads:[load,other]},wires,
+  n=>[load,other][n.i].definition.pads.find(q=>q.id===n.pad))).findings
+ assert.ok(!scan().some(f=>f.rule.startsWith('CM-ADJUSTABLE-')))
+ load.stressOperating.terminalVoltages['3'].volts=6
+ load.stressOperating.terminalVoltages['1'].volts=4
+ assert.ok(scan().some(f=>f.rule==='CM-ADJUSTABLE-001'))
+ assert.ok(scan().some(f=>f.rule==='CM-ADJUSTABLE-002'))
+ load.stressOperating.terminalVoltages['3'].volts=8
+ assert.ok(!scan().some(f=>f.rule==='CM-ADJUSTABLE-001'))
+ assert.ok(scan().some(f=>f.rule==='CM-ADJUSTABLE-002'))
+ load.stressOperating.terminalVoltages['1'].reference='other'
+ assert.ok(scan().some(f=>f.rule==='CM-ADJUSTABLE-003'))
+})
+
+test('TI TL431AIDBZR keeps package review partial and checks declared shunt operation',()=>{
+ const p=registry().search('TL431AIDBZR').find(p=>p.id==='physical:ffdb58865877848c2df2'),e=p.libraryElectricalEvidence
+ assert.equal(summarize(p).status,'partial')
+ assert.equal(e.fields.pinFunctions.value['2'],'Reference')
+ assert.equal(evidenceFor({...p,variant:'TL432'}),null)
+ const load={name:p.name,definition:p,electricalEvidence:e,stressOperating:{shuntRegulating:true,shuntCathodeCurrentA:.001,
+  terminalVoltages:{'1':{volts:5,reference:'bench'},'3':{volts:0,reference:'bench'}}}}
+ const other={definition:{pads:['1','3'].map(id=>({id}))}}
+ const wires=['1','3'].map(pad=>[{i:0,pad},{i:1,pad}])
+ const scan=()=>inspectElectricalSafety(studioSafetyTopology({loads:[load,other]},wires,
+  n=>[load,other][n.i].definition.pads.find(q=>q.id===n.pad))).findings
+ assert.ok(!scan().some(f=>f.rule.startsWith('CM-SHUNT-')))
+ load.stressOperating.shuntCathodeCurrentA=.0005
+ assert.ok(scan().some(f=>f.rule==='CM-SHUNT-002'))
+ load.stressOperating.shuntCathodeCurrentA=.11
+ load.stressOperating.terminalVoltages['1'].volts=36.5
+ assert.ok(scan().some(f=>f.rule==='CM-SHUNT-001'))
+ assert.ok(scan().some(f=>f.rule==='CM-SHUNT-003'))
+ wires.pop()
+ assert.ok(!scan().some(f=>f.rule.startsWith('CM-SHUNT-')))
+})

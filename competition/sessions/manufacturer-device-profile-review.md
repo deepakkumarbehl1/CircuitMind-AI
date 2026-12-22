@@ -29,3 +29,10 @@ The [16-profile browser report](../verification/visual-usability/manufacturer-pr
 For LM339AN the normalized channel labels follow the pin-function descriptions. TI's table uses differing channel numbers in some name and description entries and notes that manufacturers transpose channels 1 and 2. Physical pin numbers and input polarity are preserved. The audit reports 16 reviewed device profiles, 55 partial and 6,033 unverified records. Full library verification remains open.
 
 Verification for the comparator follow-up: 496 regression tests passed, 80 acceptance gates validated, and Chrome inspector selection and reload passed for 16 profiles. Focused tests cover one valid comparator input, two invalid inputs, and disconnected inputs.
+
+
+The [17-profile browser report](../verification/visual-usability/manufacturer-profile-review-17/report.json) adds the ST LM317T TO-220 review. CircuitGuard checks input-to-output headroom and output-to-adjust reference voltage without assuming a ground pin. Characterized limits depend on load and dissipation. [ST datasheet](https://www.st.com/resource/en/datasheet/lm217.pdf).
+
+The TI TL431AIDBZR profile remains partial because physical lead overlap is unverified. Its documented cathode current and voltage limits are available in Studio, with optional declared operating current and regulating mode. CircuitGuard checks these when the corresponding terminals are wired. [TI datasheet](https://www.ti.com/lit/ds/symlink/tl431.pdf). The audit reports 17 reviewed, 56 partial and 6,031 unverified records. Actual load, thermal conditions and feedback stability remain unverified.
+
+Verification passed 498 regression tests and 81 acceptance gates. Chrome verified the reviewed profiles, the partial TL431 inspector and persistence of its declared operating input. Focused topology tests cover independent regulator findings and shunt limits.

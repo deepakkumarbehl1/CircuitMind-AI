@@ -376,6 +376,8 @@
    conditions:['Open-collector outputs require a suitable pull-up to produce a high level.']}
  }
  function evidenceFor(p){
+  if(p?.id==='physical:654e9334071f1139d6e7')return adjustableRegulatorEvidence(p)
+  if(p?.id==='physical:ffdb58865877848c2df2')return shuntReferenceEvidence(p)
   if(comparators[p?.id])return comparatorEvidence(p)
   if(p?.id==='physical:80a8d1584da038b0e9e9')return l293dEvidence(p)
   if(trinamic[p?.id])return trinamicEvidence(p)
@@ -420,6 +422,56 @@
    packagePinout:{scope:'manufacturer-package-pinout',source:pinSource,matchedPins:names.length,totalPins:names.length,signature:binding.signature},
    unknownFields:['land-pattern manufacturing validation','complete thermal model','actual clock configuration','total application current'],
    conditions:['Generated KiCad package projection. Verify land pattern and board wiring separately.']}
+ }
+ function shuntReferenceEvidence(p){
+  const sig=root.CircuitMindPinSignature||(typeof require==='function'?require('./pin-agreement-signature'):null)
+  if(p.name!=='TL431AIDBZR'||p.variant!=='digikey-kicad:Texas Instruments:TL431AIDBZR:digikey-footprints:SOT-23-3'||
+   p.assetStatus!=='generated-package'||p.asset!=='/assets/parts/a7f1ee57add7b28d0730983050beb53cc8923a89b8dac6a0d749481c3d27470b.svg'||
+   !sig||sig(p.pads.map(q=>[q.id,q.label,q.x,q.y]))!=='8c08c98479d97610'||
+   ['K','REF','A'].some((label,i)=>p.pads.find(q=>q.id===String(i+1))?.label!==label))return null
+  const doc='https://www.ti.com/lit/ds/symlink/tl431.pdf',pins=doc+'#page=4',limits=doc+'#page=5'
+  const field=(value,source,ratingType,condition)=>({value,source,ratingType,condition})
+  return {identity:p.name,variant:p.variant,componentKind:'bare-ic',source:pins,sources:[pins,limits,doc+'#page=10',doc+'#page=62'],
+   status:'partial',conflicts:[],packagePinout:{scope:'manufacturer-package-pinout',source:pins,matchedPins:3,totalPins:3,signature:'8c08c98479d97610'},
+   fields:{pinFunctions:field({'1':'Cathode','2':'Reference','3':'Anode'},pins,'manufacturer-pinout'),
+    referenceVoltage:field('2.470–2.520 V at 25 °C',doc+'#page=10','characterized-range','A grade; VKA = Vref, IKA = 10 mA.'),
+    cathodeCurrent:field('1–100 mA',limits,'recommended-operating','Continuous cathode current; thermal limits also apply.'),
+    cathodeAbsolute:field('37 V, −100 to 150 mA',limits,'absolute-maximum','Stress limits only.'),
+    ambientRange:field('−40 to 85 °C',limits,'recommended-operating','I temperature grade.'),
+    thermalResistance:field('206 °C/W θJA; 76 °C/W θJC(top)',limits,'thermal-metric','DBZ reference metrics; actual cooling varies.'),
+    supportingCircuitry:field('Series current limiting and feedback for adjustable shunt operation',doc+'#page=23','application-guidance',
+     'Size the series resistor for supply, load and cathode current. Check capacitive-load stability.')},
+   terminalVoltageLimits:[{positiveId:'1',negativeId:'3',maximum:37,source:limits}],
+   shuntReference:{cathodeId:'1',anodeId:'3',referenceId:'2',maximumOperatingV:36,
+    minimumCathodeA:.001,maximumCathodeA:.1,source:limits},
+   unknownFields:['physical lead overlap and assembly suitability','actual cathode current and thermal conditions','feedback and stability under load'],
+   conditions:['Package pinout is documented. Physical lead overlap has not been independently verified.']}
+ }
+ function adjustableRegulatorEvidence(p){
+  const sig=root.CircuitMindPinSignature||(typeof require==='function'?require('./pin-agreement-signature'):null)
+  const asset='/assets/parts/99111b97c2edb081296369995ea5c2a4060720b62b7b04a1c710b10b3e4b5ea8.svg'
+  if(p.name!=='LM317T'||p.variant!=='digikey-kicad:STMicroelectronics:LM317T:digikey-footprints:TO-220-3'||
+   p.asset!==asset||p.assetStatus!=='generated-package'||!sig||
+   sig(p.pads.map(q=>[q.id,q.label,q.x,q.y]))!=='65cf1e5610cf672c'||
+   ['ADJ','OUT','IN'].some((label,i)=>p.pads.find(q=>q.id===String(i+1))?.label!==label))return null
+  const doc='https://www.st.com/resource/en/datasheet/lm217.pdf',pins=doc+'#page=2',limits=doc+'#page=6',absolute=doc+'#page=3'
+  const field=(value,source,ratingType,condition,normalized)=>({value,source,ratingType,condition,...(normalized?{normalized}:{})})
+  return {identity:p.name,variant:p.variant,componentKind:'bare-ic',source:pins,sources:[pins,limits,absolute,doc+'#page=10'],
+   status:'partial',conflicts:[],packagePinout:{scope:'manufacturer-package-pinout',source:pins,matchedPins:3,totalPins:3,signature:'65cf1e5610cf672c'},
+   fields:{pinFunctions:field({'1':'Adjust','2':'Output and metal tab','3':'Input'},pins,'manufacturer-pinout'),
+    operatingVoltage:field('1.2–37 V adjustable output',doc+'#page=1','application-range','Requires external setting resistors and sufficient headroom.'),
+    supplyAbsolute:field('40 V maximum input-to-output differential',absolute,'absolute-maximum','The device floats; this is not an input-to-ground rating.'),
+    referenceVoltage:field('1.2–1.3 V output to adjust',limits,'characterized-range','VI−VO = 2.5–40 V, IO = 10 mA to IMAX, PD ≤ PMAX.',{minimum:1.2,maximum:1.3,unit:'V'}),
+    currentGuidance:field('1.5 A at VI−VO ≤ 15 V and PD < PMAX',limits,'characterized-range','Available current depends on differential voltage and cooling.'),
+    thermalResistance:field('50 °C/W θJA; 5 °C/W θJC',absolute,'thermal-metric','TO-220 reference metrics; actual cooling varies.'),
+    supportingCircuitry:field('Two output-setting resistors in voltage-regulator mode',doc+'#page=10','application-guidance',
+     'R1 connects OUT to ADJ; R2 connects ADJ to the return. Bypass and protection depend on the circuit.')},
+   requiredConnections:{pinIds:['1','2','3'],source:pins},
+   terminalVoltageLimits:[{positiveId:'3',negativeId:'2',maximum:40,source:absolute}],
+   adjustableRegulator:{inputId:'3',outputId:'2',adjustId:'1',referenceMinimum:1.2,referenceMaximum:1.3,
+    minimumCharacterizedHeadroom:2.5,source:limits,absoluteSource:absolute},
+   unknownFields:['actual output load and cooling','feedback network and operating mode','assembled board suitability'],
+   conditions:['TO-220 metal tab is electrically connected to OUT. Current-regulator operation is also possible.']}
  }
  // TI example land patterns are reference layouts, not mandatory dimensions.
  // Measurements of these exact assets are replayed by the audit tool.
@@ -662,6 +714,31 @@
    }}
  }
  Object.assign(manufacturerReviews,{
+  'physical:654e9334071f1139d6e7':{
+   name:'LM317T',variant:'digikey-kicad:STMicroelectronics:LM317T:digikey-footprints:TO-220-3',
+   asset:'/assets/parts/99111b97c2edb081296369995ea5c2a4060720b62b7b04a1c710b10b3e4b5ea8.svg',
+   signature:'65cf1e5610cf672c',manufacturerHost:'www.st.com',source:'https://www.st.com/resource/en/datasheet/lm217.pdf',
+   revision:'DS0433 Rev 22, December 2021; LM317T, TO-220',thermal:[50,5],thermalMetric:'θJC',thermalPage:3,
+   functionText:'Positive adjustable linear regulator; output tab connected to pin 2',functionPage:2,
+   currentText:'1.5 A characterized at VI − VO ≤ 15 V with power dissipation below PMAX; current is internally limited',
+   currentPage:6,currentField:'currentGuidance',supplyPins:['3','2'],support:[],supportField:'supportingCircuitry',
+   bypassText:'Voltage mode uses OUT–ADJ and ADJ–return resistors; see application circuit',
+   bypassSource:'https://www.st.com/resource/en/datasheet/lm217.pdf#page=10',
+   bypassCondition:'Current-regulator mode uses a different network. Bypass and protection depend on the application.',
+   geometry:{kind:'linear',first:'1',next:'2',last:'3',pitchMm:2.54,count:3},
+   checks:{
+    identity:{section:'Table 6, device summary',detail:'LM317T, TO-220 single gauge'},
+    revision:{section:'Document revision',detail:'DS0433 Rev 22, December 2021'},
+    artwork:{section:'Section 8.1, TO-220 outline',detail:'Generated projection, nominal 2.54 mm pin pitch'},
+    pinout:{section:'Figure 1, top view',detail:'Pin 1 adjust, pin 2 output, pin 3 input; tab output'},
+    operatingLimits:{section:'Table 4, LM317 characteristics',detail:'1.2–1.3 V output-to-adjust under specified conditions'},
+    absoluteLimits:{section:'Table 1',detail:'40 V input-to-output differential; operating junction 0–125 °C'},
+    current:{section:'Table 4',detail:'1.5 A with differential ≤ 15 V and power dissipation below PMAX'},
+    thermal:{section:'Table 2',detail:'TO-220 θJA 50 °C/W and θJC 5 °C/W'},
+    interfaces:{section:'Figure 1',detail:'Three-terminal adjustable linear regulator'},
+    supportingCircuitry:{section:'Figure 6, basic adjustable regulator',detail:'R1 OUT to ADJ, R2 ADJ to return; application-dependent protection'}
+   }
+  },
   'physical:514ff8c457020aaed4bf':comparatorReview(comparators['physical:514ff8c457020aaed4bf']),
   'physical:b7e6826ab292ea9b7f99':comparatorReview(comparators['physical:b7e6826ab292ea9b7f99']),
   'physical:80a8d1584da038b0e9e9':{

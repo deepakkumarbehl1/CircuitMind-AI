@@ -794,6 +794,13 @@ function renderStressInspector(load){
     field(group,'Documented balancing tap index (0 = pack negative)','number',profile.balanceTaps?.byPad?.[pad.id])]
   })
   const conditions={}
+  let shuntRegulating=null
+  if(load.electricalEvidence?.shuntReference){
+   const section=document.createElement('details'),title=document.createElement('summary')
+   title.textContent='Optional shunt operating conditions';section.append(title);form.append(section)
+   conditions.shuntCathodeCurrentA=field(section,'Actual cathode current (A)','number',operating.shuntCathodeCurrentA)
+   shuntRegulating=option(section,'Operating mode',[['yes','Regulating']],operating.shuntRegulating?'yes':'')
+  }
   const regulatorLabels={boardExternalOutputCurrentA:'External load on board output (A)',regulatorOutputCurrentA:'Total regulator output current (A)',regulatorGroundCurrentA:'Regulator ground current (A)',
    regulatorThermalResistanceCPerW:'Effective regulator thermal resistance (°C/W)',regulatorThermalCondition:'Regulator thermal model conditions'}
   let regulatorDetails=null
@@ -934,6 +941,12 @@ function renderStressInspector(load){
     protectionStatus:protectionStatus.value,balancingStatus:balancingStatus.value,switchState:switchState?.value,
     terminalVoltages:Object.create(null)}
    for(const [key,input] of Object.entries(conditions))scenario[key]=value(input)
+   if(shuntRegulating){
+    scenario.shuntRegulating=shuntRegulating.value==='yes'
+    if(scenario.shuntCathodeCurrentA!==undefined&&scenario.shuntCathodeCurrentA<0){
+     message.textContent='Cathode current must be nonnegative.';return
+    }
+   }
    if(scenario.boardExternalOutputCurrentA!==undefined&&(!Number.isFinite(scenario.boardExternalOutputCurrentA)||scenario.boardExternalOutputCurrentA<0)){
     message.textContent='External output load must be a nonnegative current.';return
    }

@@ -598,3 +598,6 @@ The [production verification](../competition/verification/visual-usability/final
 
 
 [Comparator review](../competition/sessions/manufacturer-device-profile-review.md) adds exact TI LM393DR and LM339AN profiles and source-backed comparator input checks. Current audit: 16 reviewed device profiles, 55 partial and 6,033 unverified. Full library verification remains open.
+
+
+[Adjustable and shunt review](../competition/sessions/manufacturer-device-profile-review.md) adds ST LM317T and partial TI TL431AIDBZR evidence. Audit: 17 reviewed, 56 partial, 6,031 unverified. Full library verification remains open.
