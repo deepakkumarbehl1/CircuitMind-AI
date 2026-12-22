@@ -2,3 +2,4 @@ specifications/*.md -text
 .agents/skills/** -text
 assets/parts/*.svg -text
 competition/verification/visual-usability/board-sources/*.brd -text
+third_party/npm-notices/** -text whitespace=cr-at-eol

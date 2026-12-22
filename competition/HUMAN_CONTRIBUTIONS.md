@@ -15,3 +15,8 @@ The owner also supplied the consolidated platform-matrix transcript: `esp32:esp3
 ## Final Windows firmware acceptance contribution (2026-12-18)
 
 The owner supplied `C:\Users\darsh\Desktop\firmware-final-acceptance.json`, generated with the Arduino IDE Arduino CLI, `ARDUINO_DIRECTORIES_DATA=R:\` and the extended bounded deadline. It records successful fresh standalone ESP32-S3 and ESP32-P4 compilation, plus successful Arduino Uno and ESP32-S3 multi-controller compilation. Reported utilization is ESP32-S3 343037/1310720 flash and 24304/327680 RAM; ESP32-P4 367986/1310720 flash and 23656/327680 RAM; multi-controller Uno 12452/32256 flash and 491/2048 RAM. The report contains no elapsed-time measurements. Standalone Uno, RP2040 and RP2350 were selective `not-selected`; earlier RP acceptance remains preserved without a fresh-run claim. This is genuine human-supplied compiler evidence and does not establish physical upload, hardware operation or telemetry.
+
+
+## 2026-12-22 release preparation
+
+The owner requested final integration, a private repository push, a submission evidence PDF and a portable source archive. No new owner hardware test or competition submission was supplied for this run.

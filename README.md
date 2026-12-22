@@ -32,3 +32,8 @@ Run `node --test` for regression tests and `node tools/verify-acceptance-gates.c
 For licensed local component archives, use `node tools/import-physical-archive.cjs path/to/library.zip "Source name" "revision" imported-library.js`. See [asset credits](ASSET_CREDITS.md) for source licensing and attribution.
 
 Project storage is browser-origin specific. Export a project to move it between computers. Do not enter secrets into shared project data.
+
+
+## Release evidence
+
+The [integration audit](competition/RELEASE_INTEGRATION_AUDIT.md) links the verified production demonstration, security checks and current limitations. To render the evidence PDF locally, run `node tools/build-submission-evidence.cjs OUTPUT.pdf` with Chrome installed.

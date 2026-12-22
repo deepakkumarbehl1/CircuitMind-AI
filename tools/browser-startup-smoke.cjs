@@ -123,12 +123,19 @@ async function main(){
     for(const [label,value] of Object.entries(inputs))await page.getByLabel(label,{exact:true}).fill(value)
     await page.getByLabel('Confirmed unidirectional push-pull signal, nonnegative levels and common return').check()
     await page.getByLabel('Documented power sequence keeps both devices within their input limits').check()
+    const capture=async name=>{
+     if(!process.env.CIRCUITMIND_CORRECTION_EVIDENCE_DIR)return
+     const fs=require('node:fs'),path=require('node:path'),dir=process.env.CIRCUITMIND_CORRECTION_EVIDENCE_DIR
+     fs.mkdirSync(dir,{recursive:true});await page.screenshot({path:path.join(dir,name+'.png')})
+    }
+    await capture('01-documented-preview')
     await approve.click({timeout:5000})
     const corrected=await stored()
     assert.equal(corrected.loads.length,original.loads.length+2)
     assert.deepEqual(corrected.wires[0],original.wires[1])
     assert.match(await page.locator('#findings').textContent(),/wiring bypasses this fuse/)
     assert.doesNotMatch(await page.locator('#findings').textContent(),/Terminal voltage falls outside/)
+    await capture('02-approved-findings')
     await page.locator('#nav [data-go="Architect"]').click()
     if(await page.locator('#componentRail').isVisible())await page.getByRole('button',{name:'Close component library'}).click()
     await page.locator('.canvas-more>summary').click()
@@ -137,6 +144,7 @@ async function main(){
     assert.match(await page.locator('#findings').textContent(),/Terminal voltage falls outside/)
     await page.locator('#redo').click()
     assert.deepEqual((await stored()).wires,corrected.wires)
+    await capture('03-redone-circuit')
     await page.reload({waitUntil:'domcontentloaded'})
     await page.waitForFunction(()=>document.documentElement.dataset.startup==='ready')
     assert.deepEqual((await stored()).wires,corrected.wires)

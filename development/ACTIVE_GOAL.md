@@ -655,3 +655,8 @@ The [production verification](../competition/verification/visual-usability/final
 [Instrumentation amplifier review](../competition/sessions/instrumentation-amplifier-review.md) adds AD620ANZ and AD623ANZ device profiles and browser correction evidence. Assembled circuit suitability remains unverified.
 
 [Axial Schottky review](../competition/sessions/axial-schottky-review.md) adds two reviewed device profiles and fixes conditioned-rating saves. Actual cooling remains unverified.
+
+
+## Release integration follow-up
+
+The release audit and demonstration are recorded in [the competition audit](../competition/RELEASE_INTEGRATION_AUDIT.md). Preserve the separate outstanding manufacturer, hardware and competition checks. Release packaging and remote verification are recorded with the final deliverables.

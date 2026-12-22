@@ -161,3 +161,8 @@ The previous assistant response and the current thread’s prior prompts are par
 [CD4011BE and TL431AIDBZR manufacturer review](sessions/cd4011-tl431-manufacturer-review.md) records the source and browser evidence.
 
 [AVR clock guidance](sessions/avr-clock-guidance.md) records focused electrical and browser evidence.
+
+
+## Final release reconciliation
+
+[Release integration audit](RELEASE_INTEGRATION_AUDIT.md) records branch and worktree preservation, security checks and the final browser demonstration. [Visual and manufacturer report](FINAL_VISUAL_AND_MANUFACTURER_CHECK.md) records 534 passing tests, fresh screenshots, scoped source checks and remaining limitations. [Demo artifacts](verification/final-release-demo/report.json) include the project, generated sketch, wire animation and correction evidence.

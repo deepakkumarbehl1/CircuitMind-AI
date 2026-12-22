@@ -11,6 +11,6 @@ This descriptive inventory records only evidenced terms; it does not choose a Ci
 
 ## Unresolved
 
-Seeed Studio, DFRobot, any separate DigiKey Fritzing collection and mixed community definitions require per-source license or written permission. Runtime npm packages require authentic notices from the exact shipped dependency tree. CircuitMind has no owner-approved project license. Do not publish unresolved material without clearance; preserve it as evidence.
+The pinned Seeed archive has CC BY-SA 4.0 attribution in THIRD_PARTY_NOTICES.md. DFRobot, separate DigiKey Fritzing collections and mixed community definitions require per-source license or written permission and were excluded when permission was unclear. Runtime npm packages require authentic notices from the exact shipped dependency tree. CircuitMind has no owner-approved project license. Do not publish unresolved material without clearance; preserve it as evidence.
 
 Reviewed archive hashes and official links remain in the prior release records and `THIRD_PARTY_NOTICES.md`.

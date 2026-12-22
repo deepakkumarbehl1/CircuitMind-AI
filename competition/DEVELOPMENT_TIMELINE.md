@@ -14,3 +14,8 @@ The reconstructed frontend was checked as the production `CircuitMind-AI` applic
 ## 2026-12-15 — Professional canvas interaction
 
 The shared physical canvas now uses universal zoom/density-aware label planning with occupied-box collision checks, compact visible terminal indicators and separate larger hit targets. Generic wire rendering keeps a visible path independent from its interaction path and shows a snapped drag preview with a crosshair. Cursor-centred zoom, fit, selection/reset view, bounded pan, movement, rotation, wire editing and synchronized counts are available without native canvas scrollbars. Handler-routed Chromium verified data-selected resistor, capacitor, HC-SR04, XL6009, battery, DRV8833 and ESP32-S3 variants: nine visible parts, 82 terminals, one wire, zero label collisions, zoom/selection/reset/wheel/pan, move/rotate, remove, undo/redo, reload persistence and zero page errors at 1366×768 and 1920×1080. Build opens the construction canvas while power analysis remains contextual. Direct localhost sockets remain externally blocked.
+
+
+## 2026-12-22 — Release integration
+
+Codex reconciled the current branch with local main and preserved both instances' evidence. The final regression passed 534 tests. Fresh browser evidence covers the production interface, an exported sensor project, supported simulation and a separate synthetic correction approval/undo/redo scenario. See [release audit](RELEASE_INTEGRATION_AUDIT.md).

@@ -286,3 +286,14 @@ The [production journey](verification/visual-usability/final-end-to-end/README.m
 The [physical firmware follow-up](verification/visual-usability/physical-firmware/README.md) connects documented physical nets to the exact Feather target. Chrome generated and downloaded the BME280 sketch and matched it to server generation from the exported project. The local compilation attempt failed at the Windows Xtensa compiler launch.
 
 The [shared I²C journey](verification/visual-usability/physical-firmware/dual-sensor/README.md) extends this to the SHT31-D and checks address straps and reset restrictions. Chrome verified the two generated drivers and export parity. Physical operation remains unverified.
+
+
+## Final integration and verification — 2026-12-22
+
+The release candidate at `aaae16c2` retained the two instances' earlier evidence and the subsequently extended virtual lab. The historical UI audit from `54b9361d` is preserved in [the audit record](COMPONENT_AUDIT_8bcdb49.md); its fixed historical counts do not describe the current registry. Original and cherry-picked work are not counted twice.
+
+Codex checked all worktree statuses, preserved uncommitted files, compared branch patches, repaired an exact-variant test selection and the documented MCP4725 address default, and recorded scoped HTML-flow reviews. The application passed 534/534 regression tests. [Visual verification](FINAL_VISUAL_AND_MANUFACTURER_CHECK.md) and [release audit](RELEASE_INTEGRATION_AUDIT.md) link the actual browser results and limitations.
+
+The [production demo](verification/final-release-demo/report.json) created and wired the BME280/SHT31-D/ESP32-S3 project, replayed wires, reviewed it, ran the ideal register probe, generated firmware and exported/reloaded the project. A separate [correction preview](verification/final-release-demo/correction/01-documented-preview.png) used a synthetic documented fixture and verified approval, unrelated finding retention, undo, redo and reload. No physical operation is claimed.
+
+The npm audit reported zero known vulnerabilities. The high-confidence secret-pattern scan found no matches in its stated scope. Full assembled-board manufacturer verification remains incomplete, and competition eligibility and physical hardware remain owner checks. No additional model identity, reasoning configuration or token usage was independently available for this session.
