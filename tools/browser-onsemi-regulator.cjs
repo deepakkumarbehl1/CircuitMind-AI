@@ -10,7 +10,9 @@ async function main(){
   await page.waitForFunction(()=>document.documentElement.dataset.startup==='ready');await page.locator('#nav [data-go="Architect"]').click()
   const out=process.env.CIRCUITMIND_EVIDENCE_DIR||'.review/onsemi-regulator';fs.mkdirSync(out,{recursive:true})
   const cases=[['LM317T','physical:5fa343bb2965478a404f'],['LM317TG','physical:9bfaf587a80d6dfa8861'],
-   ['LM339N','physical:f20d430acade15ebb919']].filter(([name])=>!process.argv[2]||name===process.argv[2])
+   ['LM339N','physical:f20d430acade15ebb919'],['CD4093BE','physical:7f611698f36b5e5a2f1e'],
+   ['LM358AN','physical:2a5a80e113d5e4b4ba3e'],['LM358N','physical:94801988b058dc6993e9']]
+   .filter(([name])=>!process.argv[2]||process.argv.slice(2).includes(name))
   assert.ok(cases.length)
   for(const [name,id] of cases){
    if(!(await page.locator('#filter').isVisible()))await page.locator('#studioAdd').click()
@@ -20,12 +22,12 @@ async function main(){
    const review=panel.locator('details').filter({hasText:'Manufacturer profile review'}).first()
    if(!(await review.evaluate(el=>el.open)))await review.locator('summary').click()
    assert.equal(await review.locator('li').count(),10)
-   assert.ok((await review.locator('a').first().getAttribute('href')).startsWith('https://www.onsemi.com/'))
+   assert.ok((await review.locator('a').first().getAttribute('href')).startsWith(name==='CD4093BE'?'https://www.ti.com/':'https://www.onsemi.com/'))
    await page.screenshot({path:out+'/'+name+'.png'})
   }
   assert.ok(await page.evaluate(()=>window.CircuitMindStudio.save()))
   await page.reload();await page.waitForFunction(()=>document.documentElement.dataset.startup==='ready')
-  assert.equal(await page.evaluate(()=>window.CircuitMindStudio.getCircuit().loads.filter(l=>l.electricalEvidence?.verification?.source?.includes('onsemi.com')&&l.electricalEvidence.status==='verified').length),cases.length)
+  assert.equal(await page.evaluate(ids=>window.CircuitMindStudio.getCircuit().loads.filter(l=>ids.includes(l.definition.id)&&l.electricalEvidence?.status==='verified').length,cases.map(c=>c[1])),cases.length)
   assert.deepEqual(errors,[]);fs.writeFileSync(out+'/report.json',JSON.stringify({profiles:cases.map(c=>c[0]),checksPerProfile:10,persisted:true,errors},null,2)+'\n')
  }finally{await browser?.close();await new Promise(ok=>server.close(ok))}
 }

@@ -89,6 +89,33 @@
   'physical:83b05c89de74fa622035':{name:'LM324ADR',variant:'digikey-kicad:Texas Instruments:LM324ADR:digikey-footprints:SOIC-14_W3.9mm',
    asset:'25f440447634a6f2bc6a595a49ce136f5ca546e058daec823ba68b62d01df1bd',signature:'7ab3bb8b3c589679',package:'SOIC-14'}
  }
+ function onsemiDualAmplifierEvidence(p){
+  const names={'physical:2a5a80e113d5e4b4ba3e':'LM358AN','physical:94801988b058dc6993e9':'LM358N'},name=names[p?.id]
+  const sig=root.CircuitMindPinSignature||(typeof require==='function'?require('./pin-agreement-signature'):null)
+  if(!name||p.name!==name||p.variant!=='digikey-kicad:ON Semiconductor:'+name+':digikey-footprints:DIP-8_W7.62mm'||
+   p.assetStatus!=='generated-package'||p.asset!=='/assets/parts/27223de69b07ad1f56719e176efa896f8e93b681c57554ddcf77d0e008a827a1.svg'||
+   !sig||sig(p.pads.map(q=>[q.id,q.label,q.x,q.y]))!=='3f9741ac8970e186')return null
+  const doc='https://www.onsemi.com/download/data-sheet/pdf/lm358a-d.pdf',pins=doc+'#page=1',limits=doc+'#page=3',absolute=doc+'#page=2'
+  const labels=['1OUT','1IN−','1IN+','VCC−','2IN+','2IN−','2OUT','VCC+']
+  const documentedLabels=Object.fromEntries(labels.map((v,i)=>[String(i+1),v]))
+  const documentedKinds=Object.fromEntries(labels.map((v,i)=>[String(i+1),i===3||i===7?'power':v.includes('OUT')?'output':'input']))
+  const field=(value,source,ratingType,condition,normalized)=>({value,source,ratingType,condition,...(normalized?{normalized}:{})})
+  return {identity:name,variant:p.variant,componentKind:'bare-ic',source:pins,sources:[pins,limits,absolute],status:'partial',conflicts:[],
+   documentedLabels,documentedKinds,packagePinout:{scope:'manufacturer-package-pinout',source:pins,matchedPins:8,totalPins:8,
+    signature:sig(p.pads.map(q=>[q.id,documentedLabels[q.id],q.x,q.y]))},
+   fields:{pinFunctions:field(documentedLabels,pins,'manufacturer-pinout'),
+    operatingVoltage:field('3–32 V',pins,'recommended-operating','Supply difference; absolute maximum is also 32 V.',{minimum:3,maximum:32,unit:'V'}),
+    supplyAbsolute:field('32 V maximum',absolute,'absolute-maximum','Stress limit only.'),
+    ambientRange:field('0–70 °C',absolute,'recommended-operating'),
+    commonMode:field('VCC− to VCC+ − 2 V at VCC = 30 V over temperature',doc+'#page=7','characterized-range')},
+   supplyRails:[{pinIds:['8'],groundIds:['4'],minimum:3,maximum:32,source:pins}],
+   requiredConnections:{pinIds:['8','4'],source:pins},terminalVoltageLimits:[{positiveId:'8',negativeId:'4',maximum:32,source:absolute}],
+   amplifierInputs:{channels:[{positiveId:'3',negativeId:'2'},{positiveId:'5',negativeId:'6'}],positiveSupplyId:'8',negativeSupplyId:'4',
+    commonModeMinOffset:0,commonModeMaxOffset:-2,commonModeSupplyV:30,absoluteMinOffset:-.3,absoluteMaximumV:32,
+    differentialMaximumV:32,operatingSource:doc+'#page=7',absoluteSource:absolute},
+   unknownFields:['actual load and cooling','land-pattern manufacturing suitability','common-mode limits at other supply voltages'],
+   conditions:['Verify output swing and current at the actual load.']}
+ }
  function quadAmplifierEvidence(p){
   const b=quadAmplifiers[p?.id],signature=root.CircuitMindPinSignature||(typeof require==='function'?require('./pin-agreement-signature'):null)
   const original=Array.from({length:14},(_,i)=>i===3?'VCC':i===10?'GND':'Pin '+(i+1))
@@ -468,12 +495,13 @@
  // it as VSS. Bind the correction to the original geometry and identity.
  function cmosNandEvidence(p){
   const sig=root.CircuitMindPinSignature||(typeof require==='function'?require('./pin-agreement-signature'):null)
-  if(p?.id!=='physical:694ca40e4e81542fa25e'||p.name!=='CD4011BE'||
-   p.variant!=='digikey-kicad:Texas Instruments:CD4011BE:digikey-footprints:DIP-14_W3mm'||
+  const schmitt=p?.id==='physical:7f611698f36b5e5a2f1e',name=schmitt?'CD4093BE':'CD4011BE'
+  if(!['physical:694ca40e4e81542fa25e','physical:7f611698f36b5e5a2f1e'].includes(p?.id)||p.name!==name||
+   p.variant!=='digikey-kicad:Texas Instruments:'+name+':digikey-footprints:DIP-14_W3mm'||
    p.assetStatus!=='generated-package'||p.asset!=='/assets/parts/59f0a9cd7525845b230a2878f260744ae205894be31c28786c5c24ae22beb5e4.svg'||
    !sig||sig(p.pads.map(q=>[q.id,q.label,q.x,q.y]))!=='196125f15df8b34d')return null
-  const source='https://www.ti.com/lit/ds/symlink/cd4011b.pdf'
-  const pins=source+'#page=3',limits=source
+  const source='https://www.ti.com/lit/ds/symlink/'+(schmitt?'cd4093b':'cd4011b')+'.pdf'
+  const pins=source+'#page='+(schmitt?1:3),limits=source
   const labels=['A','B','J','K','C','D','VSS','E','F','L','M','G','H','VDD']
   const documentedLabels=Object.fromEntries(labels.map((label,i)=>[String(i+1),label]))
   const documentedKinds=Object.fromEntries(labels.map((label,i)=>[String(i+1),
@@ -487,14 +515,21 @@
     operatingVoltage:field('3–18 V',limits,'recommended-operating','VDD relative to VSS.',{minimum:3,maximum:18,unit:'V'}),
     supplyAbsolute:field('−0.5 to 20 V',limits,'absolute-maximum','Stress limit only.'),
     inputAbsolute:field('−0.5 V to VDD + 0.5 V',limits,'absolute-maximum','Input relative to VSS.'),
-    ambientRange:field('−55 to 125 °C',source+'#page=5','recommended-operating','CD4011BE orderable temperature range.')},
+    ...(schmitt?{schmittThresholds:field('Supply- and temperature-dependent switching thresholds',source+'#page=3',
+     'manufacturer-characteristics','Typical hysteresis is not a guaranteed logic threshold.'),
+     outputTransistorDissipation:field('100 mW per output transistor',source+'#page=1','absolute-maximum',
+      'Full package-temperature range; this is not total package dissipation.')} : {}),
+    ambientRange:field('−55 to 125 °C',schmitt?pins:source+'#page=5','recommended-operating',name+' orderable temperature range.')},
    supplyRails:[{pinIds:['14'],groundIds:['7'],minimum:3,maximum:18,source:limits}],
    requiredConnections:{pinIds:['14','7'],source:pins},
    terminalVoltageLimits:[{positiveId:'14',negativeId:'7',minimum:-.5,maximum:20,source:limits}],
    relativeInputLimits:{pinIds:['1','2','5','6','8','9','12','13'],supplyId:'14',groundIds:['7'],
     minimumOffset:-.5,maximumOffset:.5,source:limits},
    unknownFields:['actual circuit operating conditions','land-pattern manufacturing suitability','application thermal conditions'],
-   conditions:['Define unused inputs and verify logic thresholds at the actual supply voltage.']}
+   ...(schmitt?{logicInputGuidance:{pinIds:['1','2','5','6','8','9','12','13'],supplyId:'14',groundId:'7',
+    thresholdKind:'schmitt',source:source+'#page=3',thresholds:[]}}:{}),
+   conditions:[schmitt?'Schmitt thresholds depend on supply and temperature. Verify switching thresholds for the actual conditions.':
+    'Define unused inputs and verify logic thresholds at the actual supply voltage.']}
  }
  // Legacy FET-input amplifiers. The H and M grades have different limits.
  const fetAmplifiers={
@@ -589,9 +624,10 @@
    conditions:['Generated package projection. Verify actual loading, cooling and assembly separately.']}
  }
  function evidenceFor(p){
+  if(['physical:2a5a80e113d5e4b4ba3e','physical:94801988b058dc6993e9'].includes(p?.id))return onsemiDualAmplifierEvidence(p)
   if(stAnalog[p?.id])return stAnalogEvidence(p)
   if(fetAmplifiers[p?.id])return fetAmplifierEvidence(p)
-  if(p?.id==='physical:694ca40e4e81542fa25e')return cmosNandEvidence(p)
+  if(['physical:694ca40e4e81542fa25e','physical:7f611698f36b5e5a2f1e'].includes(p?.id))return cmosNandEvidence(p)
   if(sequentialLogic[p?.id])return sequentialEvidence(p)
   if(['physical:654e9334071f1139d6e7','physical:5fa343bb2965478a404f','physical:9bfaf587a80d6dfa8861'].includes(p?.id))return adjustableRegulatorEvidence(p)
   if(p?.id==='physical:ffdb58865877848c2df2')return shuntReferenceEvidence(p)
@@ -1036,6 +1072,51 @@
     supportingCircuitry:{section:'Typical applications',detail:comp?'Provide output pull-ups as required':'Application feedback and stability require review'}}}
  }
  Object.assign(manufacturerReviews,{
+  ...Object.fromEntries([['physical:2a5a80e113d5e4b4ba3e','LM358AN'],['physical:94801988b058dc6993e9','LM358N']].map(([id,name])=>[id,{
+   name,variant:'digikey-kicad:ON Semiconductor:'+name+':digikey-footprints:DIP-8_W7.62mm',
+   asset:'/assets/parts/27223de69b07ad1f56719e176efa896f8e93b681c57554ddcf77d0e008a827a1.svg',
+   signature:'3f9741ac8970e186',runtimeSignature:'dbc0161d2c1e481b',manufacturerHost:'www.onsemi.com',
+   source:'https://www.onsemi.com/download/data-sheet/pdf/lm358a-d.pdf',revision:'Fairchild Rev 1.0.3, 2010; '+name+' 8-DIP',
+   thermal:[161],thermalSource:'https://www.onsemi.com/download/data-sheet/pdf/lm358-d.pdf#page=3',
+   functionText:'Two internally compensated operational amplifiers',functionPage:1,currentField:'currentGuidance',currentPage:7,
+   currentText:'Output current is characterized at VCC = 15 V and VO = 2 V; actual load and temperature matter',
+   supplyPins:['8','4'],support:[],supportField:'supportingCircuitry',bypassSource:'https://www.onsemi.com/download/data-sheet/pdf/lm358a-d.pdf#page=1',
+   bypassText:'Internally compensated for unity gain; external feedback sets closed-loop gain',
+   bypassCondition:'Verify load stability and supply bypass in the application.',
+   geometry:{kind:'dip',first:'1',next:'2',opposite:'8',last:'4',pitchMm:2.54,rowSpacingMm:7.62,count:8},
+   checks:{identity:{section:'Ordering information',detail:name+', 8-DIP, 0–70 °C'},
+    revision:{section:'Document footer',detail:'Fairchild Rev 1.0.3'},
+    artwork:{section:'8-DIP mechanical dimensions',detail:'Generated projection at 2.54 mm pitch and 7.62 mm row spacing'},
+    pinout:{section:'Internal block diagram',detail:'Pins 1–8: OUT A, IN A−, IN A+, VEE, IN B+, IN B−, OUT B, VCC'},
+    operatingLimits:{section:'Features',detail:'3–32 V supply; common mode characterized at 30 V'},
+    absoluteLimits:{section:'Absolute maximum ratings',detail:'32 V supply and differential stress; 150 °C junction'},
+    current:{section:'Electrical characteristics',detail:'Output source and sink current depend on the test load'},
+    thermal:{section:'LM358/D thermal resistance, case 626',detail:'161 °C/W θJA on reference evaluation board; package metric'},
+    interfaces:{section:'Internal block diagram',detail:'Two analog amplifiers'},
+    supportingCircuitry:{section:'Features and description',detail:'Unity-gain compensated; external feedback and loading require review'}}
+  }])),
+  'physical:7f611698f36b5e5a2f1e':{
+   name:'CD4093BE',variant:'digikey-kicad:Texas Instruments:CD4093BE:digikey-footprints:DIP-14_W3mm',
+   asset:'/assets/parts/59f0a9cd7525845b230a2878f260744ae205894be31c28786c5c24ae22beb5e4.svg',
+   signature:'196125f15df8b34d',runtimeSignature:'171441b190c32e0d',manufacturerHost:'www.ti.com',
+   source:'https://www.ti.com/lit/ds/symlink/cd4093b.pdf',revision:'SCHS115D, September 2003; CD4093BE PDIP-14',
+   thermal:[80],thermalPage:1,functionText:'Four independent two-input Schmitt-trigger NAND gates',functionPage:1,
+   currentField:'currentGuidance',currentPage:1,currentText:'±10 mA per input is an absolute stress limit; output drive depends on supply and temperature',
+   supplyPins:['14','7'],support:[],supportField:'supportingCircuitry',
+   bypassSource:'https://www.ti.com/lit/ds/symlink/cd4093b.pdf#page=1',
+   bypassText:'Schmitt action is internal; define unused input levels',bypassCondition:'Verify load, supply and switching conditions for the application.',
+   geometry:{kind:'dip',first:'1',next:'2',opposite:'14',last:'7',pitchMm:2.54,rowSpacingMm:7.62,count:14},
+   checks:{identity:{section:'Orderable addendum',detail:'CD4093BE, N PDIP-14'},
+    revision:{section:'Document header',detail:'SCHS115D, September 2003'},
+    artwork:{section:'PDIP package outline',detail:'Generated projection at 2.54 mm pitch and 7.62 mm row spacing'},
+    pinout:{section:'Logic diagram and pin assignment',detail:'Four two-input NAND gates; VSS pin 7 and VDD pin 14'},
+    operatingLimits:{section:'Recommended operating conditions',detail:'3–18 V and −55 to 125 °C'},
+    absoluteLimits:{section:'Maximum ratings',detail:'−0.5 to 20 V supply and input −0.5 V to VDD + 0.5 V'},
+    current:{section:'Maximum ratings and static characteristics',detail:'±10 mA input stress; output drive varies with load and temperature'},
+    thermal:{section:'Package thermal impedance',detail:'80 °C/W θJA for E package, JESD 51-7 reference'},
+    interfaces:{section:'Figure 1',detail:'Schmitt-trigger NAND inputs have hysteresis'},
+    supportingCircuitry:{section:'Description',detail:'Internal Schmitt action; hold unused inputs at defined levels'}}
+  },
   'physical:ffdb58865877848c2df2':{
    name:'TL431AIDBZR',variant:'digikey-kicad:Texas Instruments:TL431AIDBZR:digikey-footprints:SOT-23-3',
    asset:'/assets/parts/a7f1ee57add7b28d0730983050beb53cc8923a89b8dac6a0d749481c3d27470b.svg',
@@ -1322,7 +1403,7 @@
   const field=(value,source,ratingType,condition)=>({value,source,ratingType,condition})
   // Bind the reviewed runtime labels after source-label repairs have been applied.
   e.packagePinout.signature=runtimeSignature
-  if(hasThermalMetric)e.fields.thermalResistance=field(r.thermal[0]+' °C/W θJA'+(r.thermal.length>1?'; '+r.thermal[1]+' °C/W '+(r.thermalMetric||'θJC(top)'):''),r.source+'#page='+(r.thermalPage||(r.name.startsWith('LM324')?6:5)),
+  if(hasThermalMetric)e.fields.thermalResistance=field(r.thermal[0]+' °C/W θJA'+(r.thermal.length>1?'; '+r.thermal[1]+' °C/W '+(r.thermalMetric||'θJC(top)'):''),r.thermalSource||r.source+'#page='+(r.thermalPage||(r.name.startsWith('LM324')?6:5)),
    'thermal-metric','Package reference metrics. Actual board cooling and ambient conditions must be evaluated separately.')
   if(hasPowerRating){
    e.fields.packageDissipation=field(r.powerDissipation.value,r.powerDissipation.source,'absolute-maximum',r.powerDissipation.condition)

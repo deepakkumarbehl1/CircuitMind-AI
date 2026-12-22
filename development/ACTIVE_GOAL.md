@@ -632,3 +632,5 @@ The [production verification](../competition/verification/visual-usability/final
 [onsemi LM317 review](../competition/sessions/onsemi-lm317-review.md) adds two exact regulator device profiles. The registry has 37 verified devices, 66 partial profiles and 6,001 unverified records. Full board verification remains open.
 
 [onsemi LM339N review](../competition/sessions/onsemi-lm339-review.md) adds a source-bound comparator profile and absolute package dissipation check. Current counts are 38 verified devices, 66 partial and 6,000 unverified. Complete boards remain unverified.
+
+[Schmitt and amplifier review](../competition/sessions/schmitt-dual-amplifier-review.md) adds CD4093BE, LM358AN and LM358N. Current counts are 41 verified devices, 66 partial and 5,997 unverified. Full board verification remains open.

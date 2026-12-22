@@ -11,6 +11,34 @@ function registry(){
   vm.runInContext(fs.readFileSync(f,'utf8'),c,{filename:f})
  return c.window.CircuitMindPhysicalLibrary
 }
+test('TI Schmitt NAND and onsemi dual amplifiers retain exact manufacturer evidence',()=>{
+ const lib=registry()
+ for(const [name,id] of [['CD4093BE','physical:7f611698f36b5e5a2f1e'],
+  ['LM358AN','physical:2a5a80e113d5e4b4ba3e'],['LM358N','physical:94801988b058dc6993e9']]){
+  const p=lib.search(name).find(p=>p.id===id),e=p.libraryElectricalEvidence
+  assert.equal(summarize(p).status,'verified');assert.equal(evidenceFor({...p,variant:'other'}),null)
+  if(name==='CD4093BE'){
+   assert.equal(p.pads.find(q=>q.id==='7').label,'VSS');assert.equal(e.logicInputGuidance.thresholdKind,'schmitt')
+   assert.match(e.fields.outputTransistorDissipation.value,/per output transistor/)
+   const load={name,definition:p,electricalEvidence:e,stressOperating:{terminalVoltages:{
+    '14':{volts:5,reference:'bench'},'7':{volts:0,reference:'bench'},'1':{volts:4,reference:'bench',logicState:'high'}}}}
+   const other={definition:{pads:['a','b','c'].map(id=>({id}))}},wires=['14','7','1'].map((pad,i)=>[{i:0,pad},{i:1,pad:['a','b','c'][i]}])
+   const findings=inspectElectricalSafety(studioSafetyTopology({loads:[load,other]},wires,
+    n=>[load,other][n.i].definition.pads.find(q=>q.id===n.pad))).findings
+   assert.ok(findings.some(f=>f.rule==='CM-LOGIC-006'&&f.severity==='Unknown'))
+  }else{
+   assert.equal(p.pads.find(q=>q.id==='3').label,'1IN+');assert.match(e.fields.thermalResistance.source,/lm358-d/)
+   const ids=['8','4','3','2'],load={name,definition:p,electricalEvidence:e,stressOperating:{terminalVoltages:{
+    '8':{volts:30,reference:'bench'},'4':{volts:0,reference:'bench'},'3':{volts:29,reference:'bench'},'2':{volts:29,reference:'bench'}}}}
+   const other={definition:{pads:ids.map(id=>({id}))}},wires=ids.map(pad=>[{i:0,pad},{i:1,pad}])
+   const scan=()=>inspectElectricalSafety(studioSafetyTopology({loads:[load,other]},wires,
+    n=>[load,other][n.i].definition.pads.find(q=>q.id===n.pad))).findings
+   assert.ok(scan().some(f=>f.rule==='CM-AMP-003'))
+   load.stressOperating.terminalVoltages['3'].volts=15;load.stressOperating.terminalVoltages['2'].volts=15
+   assert.ok(!scan().some(f=>f.rule==='CM-AMP-003'))
+  }
+ }
+})
 test('onsemi LM317 order codes retain manufacturer-specific thermal and headroom evidence',()=>{
  const lib=registry()
  for(const [name,id,theta] of [['LM317T','physical:5fa343bb2965478a404f',80],['LM317TG','physical:9bfaf587a80d6dfa8861',65]]){

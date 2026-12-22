@@ -1,0 +1,10 @@
+{
+  "profiles": [
+    "CD4093BE",
+    "LM358AN",
+    "LM358N"
+  ],
+  "checksPerProfile": 10,
+  "persisted": true,
+  "errors": []
+}
