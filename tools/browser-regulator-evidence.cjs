@@ -34,15 +34,23 @@ async function main(){
   for(const [label,value] of [['VIN','5'],['3.3V','3.3'],['GND','0']])await stress.getByLabel(label+' operating voltage (V)',{exact:true}).first().fill(value)
   await stress.getByText('Optional regulator operating estimates',{exact:true}).click()
   for(const [label,value] of [['Total regulator output current (A)','0.15'],['Regulator ground current (A)','0.003'],
+   ['External load on board output (A)','0.11'],
    ['Effective regulator thermal resistance (°C/W)','235'],['Regulator thermal model conditions','Reference footprint estimate'],['Ambient C (operating input)','70']])
    await stress.getByLabel(label,{exact:true}).fill(value)
   await stress.getByRole('button',{name:'Save electrical inputs'}).click()
   const finding=page.locator('#findings').getByText('Estimated regulator junction temperature exceeds its rating.',{exact:false}).first()
-  await finding.waitFor({state:'visible'});const out=process.env.CIRCUITMIND_EVIDENCE_DIR||'.review/regulator-evidence'
+  const boardFinding=page.locator('#findings').getByText('Declared external load exceeds the board output guidance.',{exact:false}).first()
+  await finding.waitFor({state:'visible'});await boardFinding.waitFor({state:'visible'})
+  await stress.getByText('Optional regulator operating estimates',{exact:true}).click()
+  await stress.getByLabel('External load on board output (A)',{exact:true}).fill('0.1')
+  await stress.getByRole('button',{name:'Save electrical inputs'}).click()
+  await boardFinding.waitFor({state:'hidden'});await finding.waitFor({state:'visible'})
+  const out=process.env.CIRCUITMIND_EVIDENCE_DIR||'.review/regulator-evidence'
   fs.mkdirSync(out,{recursive:true});await finding.scrollIntoViewIfNeeded();await page.screenshot({path:out+'/review.png'})
   await page.reload();await page.waitForFunction(()=>document.documentElement.dataset.startup==='ready')
   assert.equal(await page.evaluate(()=>window.CircuitMindStudio.getCircuit().loads[0].stressOperating.regulatorOutputCurrentA),.15)
-  assert.deepEqual(errors,[]);fs.writeFileSync(out+'/report.json',JSON.stringify({physicalWires:3,thermalFinding:true,persisted:true,errors},null,2)+'\n')
+  assert.equal(await page.evaluate(()=>window.CircuitMindStudio.getCircuit().loads[0].stressOperating.boardExternalOutputCurrentA),.1)
+  assert.deepEqual(errors,[]);fs.writeFileSync(out+'/report.json',JSON.stringify({physicalWires:3,thermalFinding:true,boardOutputLimitAndIsolation:true,persisted:true,errors},null,2)+'\n')
  }finally{await browser?.close();await new Promise(ok=>server.close(ok))}
 }
 main().catch(e=>{console.error(e);process.exitCode=1})

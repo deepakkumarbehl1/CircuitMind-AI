@@ -49,6 +49,19 @@ test('pinned regulator limits use actual wired rails and explicit operating cond
   assert.ok(!scan().some(f=>f.rule==='CM-REGULATOR-002'||f.rule==='CM-REGULATOR-004'))
   const allFindings=()=>inspectElectricalSafety(studioSafetyTopology({loads:[load,{},{},{}]},wires,
    n=>n.i===0?p.pads.find(q=>q.id===n.pad):{kind:'unknown'})).findings
+  assert.equal(Boolean(r.externalOutputGuidance),nominal===3.3)
+  load.stressOperating.boardExternalOutputCurrentA=.1
+  assert.ok(!allFindings().some(f=>f.rule==='CM-BOARD-OUTPUT-001'))
+  load.stressOperating.boardExternalOutputCurrentA=.101
+  assert.equal(allFindings().some(f=>f.rule==='CM-BOARD-OUTPUT-001'),nominal===3.3)
+  if(nominal===3.3){
+   const finding=allFindings().find(f=>f.rule==='CM-BOARD-OUTPUT-001')
+   assert.match(finding.source,/learn\.adafruit\.com/)
+   assert.equal(finding.calculation.maximumA,.1)
+   assert.ok(!allFindings().some(f=>f.rule==='CM-REGULATOR-001'),'External load is not the IC total')
+  }
+  delete load.stressOperating.boardExternalOutputCurrentA
+  assert.ok(!allFindings().some(f=>f.rule==='CM-BOARD-OUTPUT-001'))
   wires.push([{i:0,pad:channels[0].externalId},{i:0,pad:channels[1].externalId}],
    [{i:0,pad:channels[0].externalId},{i:0,pad:r.groundId}])
   assert.ok(allFindings().some(f=>f.rule==='CM-BOARD-SIGNAL-002'))

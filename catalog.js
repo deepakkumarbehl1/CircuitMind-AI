@@ -168,6 +168,8 @@
      evidence.supplyRails.push({pinIds:[r.inputId],groundIds:[r.groundId],minimum:boardRange.minimum,maximum:boardRange.maximum,source:evidence.fields.operatingVoltage.source})
     evidence.fields.regulatorLimits={value:'MIC5225: 2.3–16 V input, 150 mA IC output rating, 125 °C maximum junction',
      source:r.source,ratingType:'device-guidance',condition:'IC ratings only. Board input limits and thermal margins may be lower.'}
+    if(r.externalOutputGuidance)evidence.fields.boardExternalOutput={value:'Up to '+(r.externalOutputGuidance.maximumA*1000)+' mA from the board output',
+     source:r.externalOutputGuidance.source,ratingType:'board-guidance',condition:r.externalOutputGuidance.condition}
     evidence.fields.regulatorThermal={value:'235 °C/W reference θJA',source:r.thermalSource,ratingType:'thermal-metric',
      condition:'Reference footprint only. Actual board thermal resistance depends on layout and environment.'}
     evidence.fields.regulatorOutputCapacitors={value:r.outputCapacitors.map(c=>c.name+' · '+c.value).join(', ')||'None identified',

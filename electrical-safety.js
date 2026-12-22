@@ -366,6 +366,13 @@ function inspectElectricalSafety(circuit={}){
    const vin=potential(input),vout=potential(output),gnd=potential(ground)
    const operating=l.stressOperating||{},current=operating.regulatorOutputCurrentA
    const extra={affected:[l.name||l.id],source:regulator.source,terminals:[...(input?.terminals||[]),...(output?.terminals||[]),...(ground?.terminals||[])]}
+   const boardOutput=regulator.externalOutputGuidance,external=operating.boardExternalOutputCurrentA
+   // External board load is distinct from the total IC output current.
+   if(/^https:\/\//i.test(boardOutput?.source||'')&&Number.isFinite(boardOutput.maximumA)&&boardOutput.maximumA>0&&
+      Number.isFinite(external)&&external>=0&&external>boardOutput.maximumA+1e-9)
+    add('CM-BOARD-OUTPUT-001','Review','Declared external load exceeds the board output guidance.',{
+     ...extra,source:boardOutput.source,calculation:{externalCurrentA:external,maximumA:boardOutput.maximumA},
+     correction:'Reduce the external load or use a suitable separate supply. Check total regulator current and thermal headroom.'})
    const cap=regulator.outputCapacitorGuidance,capacitors=regulator.outputCapacitors
    if(/^https:\/\//i.test(cap?.source||'')&&Number.isFinite(cap.minimumF)&&cap.minimumF>0&&Array.isArray(capacitors)){
     const nominal=capacitors.reduce((sum,c)=>sum+(Number.isFinite(c.capacitanceF)&&c.capacitanceF>0?c.capacitanceF:0),0)

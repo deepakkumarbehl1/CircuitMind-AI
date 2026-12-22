@@ -6,7 +6,9 @@ const {valueOf}=require('./build-board-passives.cjs')
 const recipes=[
  {file:'bme280.brd',variant:'adafruit_136a07ae8aaf30250653a8807cd44496_1',
   parts:{U1:'BME280',U2:'MIC5225-3.3'},paths:[['JP2:1','U2:1'],['U2:5','U1:6','U1:8','JP2:2'],['JP2:3','U2:2','U1:1','U1:7']],
-  isolated:[['JP2:1','JP2:2','JP2:3']],regulator:'MIC5225-3.3'},
+  isolated:[['JP2:1','JP2:2','JP2:3']],regulator:'MIC5225-3.3',
+  externalOutputGuidance:{maximumA:0.1,source:'https://learn.adafruit.com/adafruit-bme280-humidity-barometric-pressure-temperature-sensor-breakout/pinouts',
+   condition:'Adafruit specifies up to 100 mA from 3Vo. Total regulator load and thermal headroom must also be checked.'}},
  {file:'vl53l0x.brd',variant:'adafruit_f744bdce577b81d3e9eea180f60030cf_7',
   parts:{U1:'VL53L0X',U2:'MIC5225_2.8V'},paths:[['JP1:1','U2:1','U2:3'],['U2:5','U1:1','U1:11','JP1:2'],['JP1:3','U2:2','U1:2','U1:3','U1:4','U1:6','U1:12']],
   isolated:[['JP1:1','JP1:2','JP1:3']],regulator:'MIC5225-2.8'},
@@ -53,7 +55,8 @@ function build(){return recipes.map(r=>{
   inputId:external(r.paths[0][0]),outputId:external(r.paths[1].at(-1)),groundId:external(r.paths[2][0]),
   nominalOutputV:r.regulator==='MIC5225-3.3'?3.3:2.8,inputMinimumV:2.3,inputMaximumV:16,
   outputCurrentMaximumA:0.15,dropoutMaximumAt150mAV:0.45,junctionMaximumC:125,referenceThetaCPerW:235,
-  outputCapacitors,outputCapacitorGuidance:{minimumF:1e-6,source:'https://ww1.microchip.com/downloads/aemDocuments/documents/APID/ProductDocuments/DataSheets/MIC5225-Ultra-Low-Quiescent-Current-150mA-MicroCap-Low-Dropout-Regulator-DS20006683.pdf#page=9'},
+    outputCapacitors,outputCapacitorGuidance:{minimumF:1e-6,source:'https://ww1.microchip.com/downloads/aemDocuments/documents/APID/ProductDocuments/DataSheets/MIC5225-Ultra-Low-Quiescent-Current-150mA-MicroCap-Low-Dropout-Regulator-DS20006683.pdf#page=9'},
+    ...(r.externalOutputGuidance?{externalOutputGuidance:r.externalOutputGuidance}:{}),
   source:'https://ww1.microchip.com/downloads/aemDocuments/documents/APID/ProductDocuments/DataSheets/MIC5225-Ultra-Low-Quiescent-Current-150mA-MicroCap-Low-Dropout-Regulator-DS20006683.pdf#page=4',
   thermalSource:'https://ww1.microchip.com/downloads/aemDocuments/documents/APID/ProductDocuments/DataSheets/MIC5225-Ultra-Low-Quiescent-Current-150mA-MicroCap-Low-Dropout-Regulator-DS20006683.pdf#page=9'
  }:null

@@ -1,0 +1,7 @@
+{
+  "physicalWires": 3,
+  "thermalFinding": true,
+  "boardOutputLimitAndIsolation": true,
+  "persisted": true,
+  "errors": []
+}

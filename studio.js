@@ -794,7 +794,7 @@ function renderStressInspector(load){
     field(group,'Documented balancing tap index (0 = pack negative)','number',profile.balanceTaps?.byPad?.[pad.id])]
   })
   const conditions={}
-  const regulatorLabels={regulatorOutputCurrentA:'Total regulator output current (A)',regulatorGroundCurrentA:'Regulator ground current (A)',
+  const regulatorLabels={boardExternalOutputCurrentA:'External load on board output (A)',regulatorOutputCurrentA:'Total regulator output current (A)',regulatorGroundCurrentA:'Regulator ground current (A)',
    regulatorThermalResistanceCPerW:'Effective regulator thermal resistance (°C/W)',regulatorThermalCondition:'Regulator thermal model conditions'}
   let regulatorDetails=null
   if(load.electricalEvidence?.boardPowerPath?.regulatorLimits){
@@ -806,7 +806,8 @@ function renderStressInspector(load){
   for(const key of [...(stressOperatingFields[kind.value]||[]),'ambientC','totalDissipationW','thermalCondition',
    'onResistanceCondition','thermalPulsePowerW','thermalPulseDurationS','initialJunctionC','thermalPulseCondition',
    ...(load.electricalEvidence?.boardPowerPath?.regulatorLimits?['regulatorOutputCurrentA','regulatorGroundCurrentA',
-    'regulatorThermalResistanceCPerW','regulatorThermalCondition']:[])]){
+    'regulatorThermalResistanceCPerW','regulatorThermalCondition',
+    ...(load.electricalEvidence.boardPowerPath.regulatorLimits.externalOutputGuidance?['boardExternalOutputCurrentA']:[])]:[])]){
    if(key==='gateDrivePolarity')conditions[key]=option(form,'Documented on-state gate drive polarity',
     [['positive','Positive VGS'],['negative','Negative VGS']],operating[key])
    else conditions[key]=field(regulatorLabels[key]?regulatorDetails:form,regulatorLabels[key]||labelFor(key)+' (operating input)',key.endsWith('Condition')||key.endsWith('Source')?'text':'number',operating[key])
@@ -933,6 +934,13 @@ function renderStressInspector(load){
     protectionStatus:protectionStatus.value,balancingStatus:balancingStatus.value,switchState:switchState?.value,
     terminalVoltages:Object.create(null)}
    for(const [key,input] of Object.entries(conditions))scenario[key]=value(input)
+   if(scenario.boardExternalOutputCurrentA!==undefined&&(!Number.isFinite(scenario.boardExternalOutputCurrentA)||scenario.boardExternalOutputCurrentA<0)){
+    message.textContent='External output load must be a nonnegative current.';return
+   }
+   if(Number.isFinite(scenario.boardExternalOutputCurrentA)&&Number.isFinite(scenario.regulatorOutputCurrentA)&&
+      scenario.boardExternalOutputCurrentA>scenario.regulatorOutputCurrentA){
+    message.textContent='External load cannot exceed the declared total regulator output current.';return
+   }
    for(const [pad,input] of voltages){
     const volts=value(input)
     if(volts===undefined)continue
