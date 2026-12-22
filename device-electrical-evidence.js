@@ -530,7 +530,57 @@
    unknownFields:['land-pattern manufacturing validation','actual cooling and load','common-mode performance away from the characterized supply point'],
    conditions:['Legacy C/I grade. Verify input common-mode range and output swing at the actual supply and load.']}
  }
+ // ST order codes are independently bound to their own datasheets. Shared
+ // package artwork does not imply shared electrical limits.
+ const stAnalog={
+  'physical:15a8f8e9bce7edc50cea':{name:'LM324DT',signature:'aa85ac8e5348a8bc',runtimeSignature:'a745dddf917c0bf3',family:'lm324',count:14},
+  'physical:d95e653910d29e5c3de7':{name:'LM358DT',signature:'ff92c5779a925e6f',runtimeSignature:'89837f87fd995edf',family:'lm358',count:8},
+  'physical:d1d4bbaea73e35fcb367':{name:'LM393DT',signature:'85bb6ad6739d224a',runtimeSignature:'747d44c1bff6a6d5',family:'lm393',count:8},
+  'physical:c1e8f96384b1cc5425ae':{name:'LM339DT',signature:'d32e2bf4ee367cb4',runtimeSignature:'aea5668d348ad759',family:'lm339',count:14}
+ }
+ function stAnalogEvidence(p){
+  const b=stAnalog[p?.id],sig=root.CircuitMindPinSignature||(typeof require==='function'?require('./pin-agreement-signature'):null)
+  if(!b||!sig)return null
+  const quad=b.count===14,comparator=b.family==='lm393'||b.family==='lm339'
+  const asset='/assets/parts/'+(quad?'25f440447634a6f2bc6a595a49ce136f5ca546e058daec823ba68b62d01df1bd':'e984a5cf214ce58e3a6d5c8b7a1dba43979946c2790a46586f557d694650b5de')+'.svg'
+  const variant='digikey-kicad:STMicroelectronics:'+b.name+':digikey-footprints:SOIC-'+b.count+'_W3.9mm'
+  if(p.name!==b.name||p.variant!==variant||p.asset!==asset||p.assetStatus!=='generated-package'||
+   p.pads.length!==b.count||sig(p.pads.map(q=>[q.id,q.label,q.x,q.y]))!==b.signature)return null
+  const labels=b.family==='lm324'?['1OUT','1IN−','1IN+','VCC+','2IN+','2IN−','2OUT','3OUT','3IN−','3IN+','VCC−','4IN+','4IN−','4OUT']:
+   b.family==='lm339'?['OUT2','OUT1','VCC','IN1−','IN1+','IN2−','IN2+','IN3−','IN3+','IN4−','IN4+','GND','OUT4','OUT3']:
+   ['1OUT','1IN−','1IN+','VCC−','2IN+','2IN−','2OUT','VCC+'].map(v=>comparator&&v==='VCC−'?'GND':comparator&&v==='VCC+'?'VCC':v)
+  const documentedLabels=Object.fromEntries(labels.map((n,i)=>[String(i+1),n]))
+  const documentedKinds=Object.fromEntries(labels.map((n,i)=>[String(i+1),n==='GND'?'ground':n.startsWith('VCC')?'power':n.includes('OUT')?'output':'input']))
+  const source='https://www.st.com/resource/en/datasheet/'+b.family+'.pdf',pin=source+'#page='+(quad&&!comparator?2:3)
+  const operating=source+'#page='+(b.family==='lm339'||b.family==='lm393'||!quad?5:5)
+  const absolute=source+'#page='+(b.family==='lm358'?5:4)
+  const supply=b.family==='lm324'?'4':b.family==='lm339'?'3':'8',ground=b.family==='lm339'?'12':quad?'11':'4'
+  const channels=b.family==='lm339'?[['5','4'],['7','6'],['9','8'],['11','10']]:
+   [['3','2'],['5','6'],...(quad?[['10','9'],['12','13']]:[])]
+  const minimum=comparator?2:3,maximum=b.family==='lm393'?36:b.family==='lm339'?32:30
+  const field=(value,source,ratingType,condition,normalized)=>({value,source,ratingType,condition,...(normalized?{normalized}:{})})
+  return {identity:p.name,variant:p.variant,componentKind:'bare-ic',source:pin,sources:[pin,operating,absolute],status:'partial',
+   conflicts:b.family==='lm339'?['ST LM339 Rev 4 lists 36 V in the feature summary and 32 V in Table 2; use the narrower operating range pending clarification. '+operating]:[],
+   documentedLabels,documentedKinds,packagePinout:{scope:'manufacturer-package-pinout',source:pin,matchedPins:b.count,totalPins:b.count,
+    signature:sig(p.pads.map(q=>[q.id,documentedLabels[q.id],q.x,q.y]))},
+   fields:{pinFunctions:field(documentedLabels,pin,'manufacturer-pinout'),
+    operatingVoltage:field(minimum+'–'+maximum+' V',operating,'recommended-operating',
+     b.family==='lm339'?'Table 2 specifies 2–32 V; feature summary lists up to 36 V. Use the narrower table range pending clarification.':'Supply difference for this order code.',{minimum,maximum,unit:'V'}),
+    supplyAbsolute:field((comparator?36:32)+' V maximum',absolute,'absolute-maximum','Stress limit only.'),
+    commonMode:field(comparator?'See manufacturer common-mode conditions':'VCC− to VCC+ − 2 V over temperature',operating,'recommended-operating'),
+    ambientRange:field('0–70 °C',operating,'recommended-operating'),
+    ...(comparator?{outputType:field('Open collector',pin,'manufacturer-function','A suitable pull-up is needed for a high output.')}:{})},
+   supplyRails:[{pinIds:[supply],groundIds:[ground],minimum,maximum,source:operating}],
+   requiredConnections:{pinIds:[supply,ground],source:pin},terminalVoltageLimits:[{positiveId:supply,negativeId:ground,maximum:comparator?36:32,source:absolute}],
+   amplifierInputs:{channels:channels.map(([positiveId,negativeId])=>({positiveId,negativeId})),positiveSupplyId:supply,negativeSupplyId:ground,
+    commonModeMinOffset:0,commonModeMaxOffset:-2,...(comparator?{commonModeSupplyV:30,oneInputInRange:true}:{}),
+    ...(b.family==='lm339'?{independentOfConflictingFields:true}:{}),
+    absoluteMinOffset:-.3,absoluteMaximumV:comparator?36:32,differentialMaximumV:comparator?36:32,operatingSource:operating,absoluteSource:absolute},
+   unknownFields:['actual circuit operating conditions','assembled board cooling and manufacturing suitability'],
+   conditions:['Generated package projection. Verify actual loading, cooling and assembly separately.']}
+ }
  function evidenceFor(p){
+  if(stAnalog[p?.id])return stAnalogEvidence(p)
   if(fetAmplifiers[p?.id])return fetAmplifierEvidence(p)
   if(p?.id==='physical:694ca40e4e81542fa25e')return cmosNandEvidence(p)
   if(sequentialLogic[p?.id])return sequentialEvidence(p)
@@ -924,7 +974,33 @@
     supportingCircuitry:{section:'Power supply recommendations',detail:'0.1 µF local ceramic bypass per supply to ground'}
    }}
  }
+ function stAnalogReview(b){
+  const quad=b.count===14,comp=b.family==='lm393',source='https://www.st.com/resource/en/datasheet/'+b.family+'.pdf'
+  const asset='/assets/parts/'+(quad?'25f440447634a6f2bc6a595a49ce136f5ca546e058daec823ba68b62d01df1bd':'e984a5cf214ce58e3a6d5c8b7a1dba43979946c2790a46586f557d694650b5de')+'.svg'
+  return {name:b.name,variant:'digikey-kicad:STMicroelectronics:'+b.name+':digikey-footprints:SOIC-'+b.count+'_W3.9mm',
+   asset,signature:b.signature,runtimeSignature:b.runtimeSignature,source,manufacturerHost:'www.st.com',
+   revision:(b.family==='lm324'?'DS0985 Rev 8, September 2019':comp?'DS0443 Rev 17, September 2022':'DocID2163 Rev 15, November 2017')+'; '+b.name+' SO package',
+   thermal:b.family==='lm324'?[103,31]:[125,40],thermalPage:b.family==='lm324'||comp?4:5,
+   functionText:comp?'Two independent open-collector comparators':(quad?'Four':'Two')+' independent operational amplifiers',functionPage:1,
+   currentField:'currentGuidance',currentPage:b.family==='lm324'||comp?4:5,
+   currentText:comp?'Output short to positive supply can cause heating; size pull-ups for the load.':'Output short circuits can cause excessive heating; assess load and package dissipation.',
+   supplyPins:comp?['8','4']:quad?['4','11']:['8','4'],support:[],supportField:'supportingCircuitry',
+   bypassText:comp?'Open-collector outputs need a suitable pull-up for a high level.':'Feedback and supply bypass depend on the application.',
+   bypassSource:source+'#page='+(comp?6:13),bypassCondition:'Verify actual output loading and circuit stability.',
+   geometry:{first:'1',next:'2',opposite:String(b.count),last:String(b.count/2),pitchMm:1.27,rowSpacingMm:quad?5.4:4.9,count:b.count,
+    leadEnvelope:{span:[5.8,6.2],length:[.4,1.27],width:quad?[.33,.51]:[.28,.48],source:source+'#page='+(quad?16:comp?15:17)}},
+   checks:{identity:{section:'Ordering information',detail:b.name+' SO package, 0–70 °C'},
+    revision:{section:'Document revision',detail:b.name},artwork:{section:'SO package mechanical data',detail:'Generated land projection with nominal centered lead overlap'},
+    pinout:{section:'Pin connections',detail:'All '+b.count+' pin functions mapped'},
+    operatingLimits:{section:'Operating conditions',detail:comp?'2–36 V supply; common-mode characterization at 30 V':'3–30 V supply, common mode to positive rail minus 2 V over temperature'},
+    absoluteLimits:{section:'Absolute maximum ratings',detail:(comp?'36':'32')+' V supply stress limit'},
+    current:{section:'Absolute maximum ratings and notes',detail:'Short-circuit heating depends on load and supply'},
+    thermal:{section:'Absolute maximum ratings, thermal metrics',detail:(b.family==='lm324'?'103 / 31':'125 / 40')+' °C/W θJA / θJC'},
+    interfaces:{section:'Pin connections and schematic',detail:comp?'Open-collector outputs':'Analog inputs and outputs'},
+    supportingCircuitry:{section:'Typical applications',detail:comp?'Provide output pull-ups as required':'Application feedback and stability require review'}}}
+ }
  Object.assign(manufacturerReviews,{
+  ...Object.fromEntries(Object.entries(stAnalog).filter(([,b])=>b.family!=='lm339').map(([id,b])=>[id,stAnalogReview(b)])),
   ...Object.fromEntries(Object.entries(fetAmplifiers).map(([id,b])=>[id,fetReview(id,b)])),
   'physical:6bc2079098053836bd90':{
    ...manufacturerReviews['physical:2175694b7550da13504c'],name:'LM324N',
@@ -1067,7 +1143,7 @@
   }
   if(!land||!lead||![lead.span,lead.length,lead.width].every(a=>Array.isArray(a)&&a.length===2&&
     a.every(n=>Number.isFinite(n)&&n>0)&&a[0]<=a[1])||land.count!==g.count||Math.abs(land.pitch-g.pitchMm)>.02||
-   Math.abs(land.rowSpacing-g.rowSpacingMm)>.02||!validManufacturerSource(lead.source,'www.ti.com'))return null
+   Math.abs(land.rowSpacing-g.rowSpacingMm)>.02||!['www.ti.com','www.st.com'].some(host=>validManufacturerSource(lead.source,host)))return null
   const inner=Math.max(0,land.rowSpacing/2-land.padAcrossRow/2),outer=land.rowSpacing/2+land.padAcrossRow/2
   const leadInnerMax=lead.span[1]/2-lead.length[0],leadOuterMin=lead.span[0]/2
   const across=Math.min(outer,leadOuterMin)-Math.max(inner,leadInnerMax)

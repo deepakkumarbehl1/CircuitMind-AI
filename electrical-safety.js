@@ -314,6 +314,8 @@ function inspectElectricalSafety(circuit={}){
  // logic supply may have different limits even on the same module.
  for(const l of loads){
   const evidence=l.electricalEvidence
+  if(evidence?.conflicts?.length)add('CM-EVIDENCE-001','Unknown','Conflicting manufacturer evidence requires review for '+(l.name||l.id)+'.',
+   {affected:[l.name||l.id],verification:'unknown',correction:'Resolve the conflicting specifications before relying on the affected limits.'})
   if(evidence?.conflicts?.length)continue
   const findNet=pin=>nets.find(n=>(n.terminals||[]).some(t=>t.component===l.id&&t.pin===pin))
   // Adjustable regulators float. Check differentials between their own pins,
@@ -611,7 +613,7 @@ function inspectElectricalSafety(circuit={}){
  // common reference; nominal supplies and unwired inputs are insufficient.
  for(const l of loads){
   const e=l.electricalEvidence,a=e?.amplifierInputs
-  if(!a||e.conflicts?.length||!a.operatingSource||!a.absoluteSource||!Array.isArray(a.channels)||
+  if(!a||(e.conflicts?.length&&!a.independentOfConflictingFields)||!a.operatingSource||!a.absoluteSource||!Array.isArray(a.channels)||
    ![a.commonModeMinOffset,a.commonModeMaxOffset,a.absoluteMinOffset,a.absoluteMaximumV,a.differentialMaximumV].every(Number.isFinite))continue
   const find=pin=>nets.find(n=>(n.terminals||[]).some(t=>t.component===l.id&&t.pin===pin))
   const high=find(a.positiveSupplyId),low=find(a.negativeSupplyId)

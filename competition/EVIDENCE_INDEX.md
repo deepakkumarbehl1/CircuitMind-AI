@@ -149,3 +149,5 @@ The previous assistant response and the current thread’s prior prompts are par
 [Regulator evidence](verification/visual-usability/regulator-evidence/README.md) records source-bound breakout regulator checks and browser verification.
 
 [Board signal paths](verification/visual-usability/board-signal-paths/README.md) records PCB signal and capacitor tracing with browser evidence.
+
+[ST analog and terminal review](sessions/st-analog-terminal-review.md) records source coverage, per-terminal evidence, browser journeys and remaining verification gaps.

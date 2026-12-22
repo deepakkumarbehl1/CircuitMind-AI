@@ -31,8 +31,8 @@
   const first=()=>{const card=results.querySelector('.physical-card');if(card&&$('filter')?.value.trim())show(card.dataset.profileId);else{current='';preview.hidden=true}}
   new MutationObserver(first).observe(results,{childList:true})
   for(const event of ['pointerover','focusin'])results.addEventListener(event,e=>{const card=e.target.closest('.physical-card');if(card)show(card.dataset.profileId)})
-  const sources=make('details','preview-more-sources');sources.append(make('summary','','Additional sources and discovery'))
-  for(const id of ['online','links']){const node=$(id);if(node)sources.append(node)}
+  const sources=make('details','preview-more-sources');sources.append(make('summary','','Supplier references and online discovery'))
+  for(const id of ['matches','online','links']){const node=$(id);if(node)sources.append(node)}
   library.append(sources)
  }
  const panel=$('simulationPanel')

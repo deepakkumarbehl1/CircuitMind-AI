@@ -1,0 +1,88 @@
+{
+  "totals": {
+    "components": 6104,
+    "terminals": 97309,
+    "functionMatched": 630,
+    "pcbMatched": 52,
+    "packageProjection": 572,
+    "sourceDrawingMatched": 21550,
+    "unknownFunctions": 96679,
+    "unknownPositions": 96685,
+    "conflicts": 0,
+    "invalid": 0
+  },
+  "categories": {
+    "complete-module": {
+      "components": 893,
+      "terminals": 25307,
+      "functionMatched": 24,
+      "pcbMatched": 24,
+      "packageProjection": 0,
+      "sourceDrawingMatched": 10509,
+      "unknownFunctions": 25283,
+      "unknownPositions": 25283,
+      "conflicts": 0,
+      "invalid": 0
+    },
+    "discrete-component": {
+      "components": 2367,
+      "terminals": 31823,
+      "functionMatched": 0,
+      "pcbMatched": 0,
+      "packageProjection": 0,
+      "sourceDrawingMatched": 9716,
+      "unknownFunctions": 31823,
+      "unknownPositions": 31823,
+      "conflicts": 0,
+      "invalid": 0
+    },
+    "physical-component": {
+      "components": 1170,
+      "terminals": 9351,
+      "functionMatched": 0,
+      "pcbMatched": 0,
+      "packageProjection": 0,
+      "sourceDrawingMatched": 1028,
+      "unknownFunctions": 9351,
+      "unknownPositions": 9351,
+      "conflicts": 0,
+      "invalid": 0
+    },
+    "bare-ic": {
+      "components": 1447,
+      "terminals": 23109,
+      "functionMatched": 572,
+      "pcbMatched": 0,
+      "packageProjection": 572,
+      "sourceDrawingMatched": 48,
+      "unknownFunctions": 22537,
+      "unknownPositions": 22537,
+      "conflicts": 0,
+      "invalid": 0
+    },
+    "module-package": {
+      "components": 108,
+      "terminals": 3344,
+      "functionMatched": 0,
+      "pcbMatched": 0,
+      "packageProjection": 0,
+      "sourceDrawingMatched": 0,
+      "unknownFunctions": 3344,
+      "unknownPositions": 3344,
+      "conflicts": 0,
+      "invalid": 0
+    },
+    "controller": {
+      "components": 119,
+      "terminals": 4375,
+      "functionMatched": 34,
+      "pcbMatched": 28,
+      "packageProjection": 0,
+      "sourceDrawingMatched": 249,
+      "unknownFunctions": 4341,
+      "unknownPositions": 4347,
+      "conflicts": 0,
+      "invalid": 0
+    }
+  }
+}

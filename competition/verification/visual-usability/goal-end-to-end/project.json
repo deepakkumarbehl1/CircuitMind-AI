@@ -1,0 +1,3366 @@
+{
+  "schemaVersion": 1,
+  "project": {
+    "name": "BME280 environmental monitor",
+    "current": 0,
+    "links": [],
+    "circuits": [
+      {
+        "name": "Main",
+        "budget": null,
+        "loads": [
+          {
+            "profile": "physical:adafruit_136a07ae8aa",
+            "definition": {
+              "schema": 1,
+              "id": "physical:adafruit_136a07ae8aa",
+              "sourcePinSignature": "8f9a4a7b8c990de9",
+              "electricalProfileKey": "adafruit_136a07ae8aaf30250653a8807cd44496_1",
+              "documentedElectricalProfile": {
+                "identity": "Adafruit BME280",
+                "variant": "adafruit_136a07ae8aaf30250653a8807cd44496_1",
+                "source": "https://learn.adafruit.com/adafruit-bme280-humidity-barometric-pressure-temperature-sensor-breakout/pinouts",
+                "sources": [
+                  "https://learn.adafruit.com/adafruit-bme280-humidity-barometric-pressure-temperature-sensor-breakout/pinouts",
+                  "https://www.bosch-sensortec.com/media/boschsensortec/downloads/datasheets/bst-bme280-ds002.pdf#page=2",
+                  "https://github.com/adafruit/Adafruit-BME280-Breakout-PCB/blob/93e2b97928ba906ba19b265e9f2d0024d29472f0/Adafruit%20BME280.brd",
+                  "https://ww1.microchip.com/downloads/aemDocuments/documents/APID/ProductDocuments/DataSheets/MIC5225-Ultra-Low-Quiescent-Current-150mA-MicroCap-Low-Dropout-Regulator-DS20006683.pdf#page=4",
+                  "https://ww1.microchip.com/downloads/aemDocuments/documents/APID/ProductDocuments/DataSheets/MIC5225-Ultra-Low-Quiescent-Current-150mA-MicroCap-Low-Dropout-Regulator-DS20006683.pdf#page=9",
+                  "https://github.com/adafruit/Adafruit-BME280-Breakout-PCB/blob/93e2b97928ba906ba19b265e9f2d0024d29472f0/Adafruit%20BME280.brd"
+                ],
+                "status": "partial",
+                "fields": {
+                  "operatingVoltage": {
+                    "value": "3–5 V",
+                    "source": "https://learn.adafruit.com/adafruit-bme280-humidity-barometric-pressure-temperature-sensor-breakout/pinouts",
+                    "ratingType": "recommended-operating",
+                    "normalized": {
+                      "minimum": 3,
+                      "typical": null,
+                      "maximum": 5,
+                      "unit": "V"
+                    }
+                  },
+                  "supplyRails": {
+                    "value": [
+                      "3.3V: 1.71–3.6 V"
+                    ],
+                    "source": "https://learn.adafruit.com/adafruit-bme280-humidity-barometric-pressure-temperature-sensor-breakout/pinouts"
+                  },
+                  "interfaces": {
+                    "value": [
+                      "I2C",
+                      "SPI"
+                    ],
+                    "source": "https://learn.adafruit.com/adafruit-bme280-humidity-barometric-pressure-temperature-sensor-breakout/pinouts"
+                  },
+                  "pinFunctions": {
+                    "value": {
+                      "connector6": "Board supply input",
+                      "connector7": "Regulated 3.3 V output",
+                      "connector8": "Power and logic ground",
+                      "connector9": "SPI clock or I2C clock",
+                      "connector10": "SPI data output or I2C address selection",
+                      "connector11": "SPI data input or I2C data",
+                      "connector12": "SPI chip select, active low"
+                    },
+                    "source": "https://learn.adafruit.com/adafruit-bme280-humidity-barometric-pressure-temperature-sensor-breakout/pinouts"
+                  },
+                  "dieIoSupply": {
+                    "value": "1.2–3.6 V",
+                    "ratingType": "recommended-operating",
+                    "source": "https://www.bosch-sensortec.com/media/boschsensortec/downloads/datasheets/bst-bme280-ds002.pdf#page=2",
+                    "condition": "BME280 VDDIO at the IC."
+                  },
+                  "dieHumidityPressureTemperatureCurrent": {
+                    "value": "3.6 µA at 1 Hz",
+                    "ratingType": "typical",
+                    "source": "https://www.bosch-sensortec.com/media/boschsensortec/downloads/datasheets/bst-bme280-ds002.pdf#page=2",
+                    "condition": "BME280 IC, humidity, pressure and temperature enabled. Board current is additional."
+                  },
+                  "dieInterfaceRates": {
+                    "value": "I²C up to 3.4 MHz; SPI up to 10 MHz",
+                    "ratingType": "device-guidance",
+                    "source": "https://www.bosch-sensortec.com/media/boschsensortec/downloads/datasheets/bst-bme280-ds002.pdf#page=2",
+                    "condition": "IC limits. Board wiring and level shifters may impose lower limits."
+                  },
+                  "boardPowerPath": {
+                    "value": [
+                      "JP2:1 ↔ U2:1 [5.0V]",
+                      "U2:5 ↔ U1:6 ↔ U1:8 ↔ JP2:2 [3.3V]",
+                      "JP2:3 ↔ U2:2 ↔ U1:1 ↔ U1:7 [GND]"
+                    ],
+                    "source": "https://github.com/adafruit/Adafruit-BME280-Breakout-PCB/blob/93e2b97928ba906ba19b265e9f2d0024d29472f0/Adafruit%20BME280.brd",
+                    "ratingType": "board-netlist",
+                    "condition": "Pinned manufacturer PCB nets. MIC5225-3.3 regulator. Board current and thermal capacity remain unverified."
+                  },
+                  "boardSignalPaths": {
+                    "value": [
+                      "SCL: Q3 · SCK/SCL_5V ↔ SCK_3V · pull-ups R7, R2",
+                      "SDA: Q4 · SDI/SDA_5V ↔ SDI_3V · pull-ups R8, R1"
+                    ],
+                    "source": "https://github.com/adafruit/Adafruit-BME280-Breakout-PCB/blob/93e2b97928ba906ba19b265e9f2d0024d29472f0/Adafruit%20BME280.brd",
+                    "ratingType": "board-netlist",
+                    "condition": "PCB connectivity only. Signal direction, speed, loading and voltage compatibility still require review."
+                  },
+                  "regulatorLimits": {
+                    "value": "MIC5225: 2.3–16 V input, 150 mA IC output rating, 125 °C maximum junction",
+                    "source": "https://ww1.microchip.com/downloads/aemDocuments/documents/APID/ProductDocuments/DataSheets/MIC5225-Ultra-Low-Quiescent-Current-150mA-MicroCap-Low-Dropout-Regulator-DS20006683.pdf#page=4",
+                    "ratingType": "device-guidance",
+                    "condition": "IC ratings only. Board input limits and thermal margins may be lower."
+                  },
+                  "boardExternalOutput": {
+                    "value": "Up to 100 mA from the board output",
+                    "source": "https://learn.adafruit.com/adafruit-bme280-humidity-barometric-pressure-temperature-sensor-breakout/pinouts",
+                    "ratingType": "board-guidance",
+                    "condition": "Adafruit specifies up to 100 mA from 3Vo. Total regulator load and thermal headroom must also be checked."
+                  },
+                  "regulatorThermal": {
+                    "value": "235 °C/W reference θJA",
+                    "source": "https://ww1.microchip.com/downloads/aemDocuments/documents/APID/ProductDocuments/DataSheets/MIC5225-Ultra-Low-Quiescent-Current-150mA-MicroCap-Low-Dropout-Regulator-DS20006683.pdf#page=9",
+                    "ratingType": "thermal-metric",
+                    "condition": "Reference footprint only. Actual board thermal resistance depends on layout and environment."
+                  },
+                  "regulatorOutputCapacitors": {
+                    "value": "C3 · 10uF",
+                    "source": "https://github.com/adafruit/Adafruit-BME280-Breakout-PCB/blob/93e2b97928ba906ba19b265e9f2d0024d29472f0/Adafruit%20BME280.brd",
+                    "ratingType": "board-netlist",
+                    "condition": "Capacitors traced across regulator output and ground. Effective capacitance, ESR and voltage rating require separate evidence."
+                  },
+                  "onboardPullups": {
+                    "value": "SCL: R7 10000 Ω to VIN · SDA: R8 10000 Ω to VIN",
+                    "source": "https://github.com/adafruit/Adafruit-BME280-Breakout-PCB/blob/93e2b97928ba906ba19b265e9f2d0024d29472f0/Adafruit%20BME280.brd",
+                    "ratingType": "board-netlist",
+                    "condition": "Physical PCB resistor values and nets. Check rail voltage and bus mode before use."
+                  }
+                },
+                "supplyRails": [
+                  {
+                    "pinIds": [
+                      "connector7"
+                    ],
+                    "groundIds": [
+                      "connector8"
+                    ],
+                    "minimum": 1.71,
+                    "maximum": 3.6,
+                    "source": "https://www.bosch-sensortec.com/media/boschsensortec/downloads/datasheets/bst-bme280-ds002.pdf#page=2"
+                  },
+                  {
+                    "pinIds": [
+                      "connector6"
+                    ],
+                    "groundIds": [
+                      "connector8"
+                    ],
+                    "minimum": 3,
+                    "maximum": 5,
+                    "source": "https://learn.adafruit.com/adafruit-bme280-humidity-barometric-pressure-temperature-sensor-breakout/pinouts"
+                  }
+                ],
+                "separateRails": [],
+                "adcInputs": null,
+                "differentialInputs": null,
+                "spiSignals": {},
+                "requiredSpiSelects": [],
+                "signalGuidance": {},
+                "digitalInputGuidance": null,
+                "speakerOutput": null,
+                "controllerTarget": null,
+                "i2cPins": null,
+                "addressStraps": null,
+                "conditions": [
+                  "I2C address changes to 0x76 when the address select is grounded.",
+                  "Use the board supply at the controller logic voltage."
+                ],
+                "conflicts": [],
+                "evidence": [],
+                "unknownFields": [
+                  "complete board absolute limits",
+                  "total board current",
+                  "board thermal limits",
+                  "physical revision"
+                ],
+                "document": {
+                  "name": "Adafruit manufacturer pinout guide",
+                  "variant": "adafruit_136a07ae8aaf30250653a8807cd44496_1"
+                },
+                "i2cDefaultAddress": 119,
+                "boardPowerPath": {
+                  "name": "Adafruit BME280",
+                  "variant": "adafruit_136a07ae8aaf30250653a8807cd44496_1",
+                  "source": "https://github.com/adafruit/Adafruit-BME280-Breakout-PCB/blob/93e2b97928ba906ba19b265e9f2d0024d29472f0/Adafruit%20BME280.brd",
+                  "revision": "93e2b97928ba906ba19b265e9f2d0024d29472f0",
+                  "sha256": "63b1e8a9b0b54b5bc9d352977e5ebe291e6f45c6409181c8db318636447edf64",
+                  "parts": {
+                    "U1": "BME280",
+                    "U2": "MIC5225-3.3"
+                  },
+                  "paths": [
+                    {
+                      "pads": [
+                        "JP2:1",
+                        "U2:1"
+                      ],
+                      "net": "5.0V"
+                    },
+                    {
+                      "pads": [
+                        "U2:5",
+                        "U1:6",
+                        "U1:8",
+                        "JP2:2"
+                      ],
+                      "net": "3.3V"
+                    },
+                    {
+                      "pads": [
+                        "JP2:3",
+                        "U2:2",
+                        "U1:1",
+                        "U1:7"
+                      ],
+                      "net": "GND"
+                    }
+                  ],
+                  "isolated": [
+                    [
+                      "connector6",
+                      "connector7",
+                      "connector8"
+                    ]
+                  ],
+                  "regulator": "MIC5225-3.3",
+                  "regulatorLimits": {
+                    "inputId": "connector6",
+                    "outputId": "connector7",
+                    "groundId": "connector8",
+                    "nominalOutputV": 3.3,
+                    "inputMinimumV": 2.3,
+                    "inputMaximumV": 16,
+                    "outputCurrentMaximumA": 0.15,
+                    "dropoutMaximumAt150mAV": 0.45,
+                    "junctionMaximumC": 125,
+                    "referenceThetaCPerW": 235,
+                    "outputCapacitors": [
+                      {
+                        "name": "C3",
+                        "value": "10uF",
+                        "capacitanceF": 0.000009999999999999999
+                      }
+                    ],
+                    "outputCapacitorGuidance": {
+                      "minimumF": 0.000001,
+                      "source": "https://ww1.microchip.com/downloads/aemDocuments/documents/APID/ProductDocuments/DataSheets/MIC5225-Ultra-Low-Quiescent-Current-150mA-MicroCap-Low-Dropout-Regulator-DS20006683.pdf#page=9"
+                    },
+                    "externalOutputGuidance": {
+                      "maximumA": 0.1,
+                      "source": "https://learn.adafruit.com/adafruit-bme280-humidity-barometric-pressure-temperature-sensor-breakout/pinouts",
+                      "condition": "Adafruit specifies up to 100 mA from 3Vo. Total regulator load and thermal headroom must also be checked."
+                    },
+                    "source": "https://ww1.microchip.com/downloads/aemDocuments/documents/APID/ProductDocuments/DataSheets/MIC5225-Ultra-Low-Quiescent-Current-150mA-MicroCap-Low-Dropout-Regulator-DS20006683.pdf#page=4",
+                    "thermalSource": "https://ww1.microchip.com/downloads/aemDocuments/documents/APID/ProductDocuments/DataSheets/MIC5225-Ultra-Low-Quiescent-Current-150mA-MicroCap-Low-Dropout-Regulator-DS20006683.pdf#page=9"
+                  },
+                  "signalChannels": [
+                    {
+                      "role": "SCL",
+                      "externalId": "connector9",
+                      "transistor": "Q3",
+                      "package": "SOT23-WIDE",
+                      "sensorPads": [
+                        "4"
+                      ],
+                      "gateNet": "3.3V",
+                      "lowNet": "SCK_3V",
+                      "highNet": "SCK/SCL_5V",
+                      "lowPullups": [
+                        {
+                          "name": "R2",
+                          "resistanceOhm": 10000
+                        }
+                      ],
+                      "highPullups": [
+                        {
+                          "name": "R7",
+                          "resistanceOhm": 10000
+                        }
+                      ]
+                    },
+                    {
+                      "role": "SDA",
+                      "externalId": "connector11",
+                      "transistor": "Q4",
+                      "package": "SOT23-WIDE",
+                      "sensorPads": [
+                        "3"
+                      ],
+                      "gateNet": "3.3V",
+                      "lowNet": "SDI_3V",
+                      "highNet": "SDI/SDA_5V",
+                      "lowPullups": [
+                        {
+                          "name": "R1",
+                          "resistanceOhm": 10000
+                        }
+                      ],
+                      "highPullups": [
+                        {
+                          "name": "R8",
+                          "resistanceOhm": 10000
+                        }
+                      ]
+                    }
+                  ],
+                  "series": []
+                },
+                "onboardPullups": {
+                  "source": "https://github.com/adafruit/Adafruit-BME280-Breakout-PCB/blob/93e2b97928ba906ba19b265e9f2d0024d29472f0/Adafruit%20BME280.brd",
+                  "revision": "93e2b97928ba906ba19b265e9f2d0024d29472f0",
+                  "connections": [
+                    {
+                      "signalPin": "connector9",
+                      "role": "SCL",
+                      "signalNet": "SCK/SCL_5V",
+                      "resistor": "R7",
+                      "resistanceOhm": 10000,
+                      "railNet": "5.0V",
+                      "railPin": "connector6",
+                      "railLabel": "VIN"
+                    },
+                    {
+                      "signalPin": "connector11",
+                      "role": "SDA",
+                      "signalNet": "SDI/SDA_5V",
+                      "resistor": "R8",
+                      "resistanceOhm": 10000,
+                      "railNet": "5.0V",
+                      "railPin": "connector6",
+                      "railLabel": "VIN"
+                    }
+                  ]
+                }
+              },
+              "type": "module",
+              "name": "Adafruit BME280",
+              "manufacturer": "ladyada",
+              "variant": "adafruit_136a07ae8aaf30250653a8807cd44496_1",
+              "legacyVariant": null,
+              "internalBusEvidence": null,
+              "boardPinEvidence": {
+                "source": "https://github.com/adafruit/Adafruit-BME280-Breakout-PCB/blob/93e2b97928ba906ba19b265e9f2d0024d29472f0/Adafruit%20BME280.brd",
+                "revision": "93e2b97928ba906ba19b265e9f2d0024d29472f0",
+                "license": "CC BY-SA 3.0",
+                "attribution": "Adafruit Industries, Adafruit BME280 PCB. Extracted pad coordinates and net names."
+              },
+              "sourceReview": null,
+              "moduleClassificationSource": "https://github.com/adafruit/Adafruit-BME280-Breakout-PCB/blob/93e2b97928ba906ba19b265e9f2d0024d29472f0/Adafruit%20BME280.brd",
+              "preferredModuleArtwork": false,
+              "revision": "4",
+              "category": "electronic component",
+              "profileKind": "complete-module",
+              "aliases": [
+                "Supplied physical collection adafruit.zip",
+                "adafruit_136a07ae8aaf30250653a8807cd44496_1",
+                "Adafruit BME280"
+              ],
+              "asset": "/assets/parts/ba1aad378a9b1d02e50aff3cbbf8f84f92285d8f4db3919e3c829f3777420533.svg",
+              "thumbnail": "/assets/parts/ba1aad378a9b1d02e50aff3cbbf8f84f92285d8f4db3919e3c829f3777420533.svg",
+              "art": "physical",
+              "w": 89.6,
+              "h": 96,
+              "sourceW": 50.4,
+              "sourceH": 54,
+              "pads": [
+                {
+                  "id": "connector6",
+                  "label": "VIN",
+                  "number": "connector6",
+                  "electricalType": null,
+                  "x": 6.4,
+                  "y": 83.2,
+                  "kind": "power",
+                  "locked": false,
+                  "detail": "Physical terminal mapped from source definition",
+                  "positionEvidence": {
+                    "id": "connector6",
+                    "label": "VIN",
+                    "boardPad": "JP2:1",
+                    "net": "5.0V",
+                    "boardMm": {
+                      "x": 1.27,
+                      "y": 2.54
+                    },
+                    "status": "board-position-matched",
+                    "positionErrorMm": 0
+                  }
+                },
+                {
+                  "id": "connector7",
+                  "label": "3.3V",
+                  "number": "connector7",
+                  "electricalType": null,
+                  "x": 19.2,
+                  "y": 83.2,
+                  "kind": "unknown",
+                  "locked": false,
+                  "detail": "Physical terminal mapped from source definition",
+                  "positionEvidence": {
+                    "id": "connector7",
+                    "label": "3.3V",
+                    "boardPad": "JP2:2",
+                    "net": "3.3V",
+                    "boardMm": {
+                      "x": 3.81,
+                      "y": 2.54
+                    },
+                    "status": "board-position-matched",
+                    "positionErrorMm": 0
+                  }
+                },
+                {
+                  "id": "connector8",
+                  "label": "GND",
+                  "number": "connector8",
+                  "electricalType": null,
+                  "x": 32,
+                  "y": 83.2,
+                  "kind": "ground",
+                  "locked": false,
+                  "detail": "Physical terminal mapped from source definition",
+                  "positionEvidence": {
+                    "id": "connector8",
+                    "label": "GND",
+                    "boardPad": "JP2:3",
+                    "net": "GND",
+                    "boardMm": {
+                      "x": 6.35,
+                      "y": 2.54
+                    },
+                    "status": "board-position-matched",
+                    "positionErrorMm": 0
+                  }
+                },
+                {
+                  "id": "connector9",
+                  "label": "SCK/SCL",
+                  "number": "connector9",
+                  "electricalType": null,
+                  "x": 44.8,
+                  "y": 83.2,
+                  "kind": "unknown",
+                  "locked": false,
+                  "detail": "Physical terminal mapped from source definition",
+                  "positionEvidence": {
+                    "id": "connector9",
+                    "label": "SCK/SCL",
+                    "boardPad": "JP2:4",
+                    "net": "SCK/SCL_5V",
+                    "boardMm": {
+                      "x": 8.89,
+                      "y": 2.54
+                    },
+                    "status": "board-position-matched",
+                    "positionErrorMm": 0
+                  }
+                },
+                {
+                  "id": "connector10",
+                  "label": "SDO/ADR",
+                  "number": "connector10",
+                  "electricalType": null,
+                  "x": 57.6,
+                  "y": 83.2,
+                  "kind": "unknown",
+                  "locked": false,
+                  "detail": "Physical terminal mapped from source definition",
+                  "positionEvidence": {
+                    "id": "connector10",
+                    "label": "SDO/ADR",
+                    "boardPad": "JP2:5",
+                    "net": "SDO/ADR_3V",
+                    "boardMm": {
+                      "x": 11.43,
+                      "y": 2.54
+                    },
+                    "status": "board-position-matched",
+                    "positionErrorMm": 0
+                  }
+                },
+                {
+                  "id": "connector11",
+                  "label": "SDI/SDA",
+                  "number": "connector11",
+                  "electricalType": null,
+                  "x": 70.4,
+                  "y": 83.2,
+                  "kind": "unknown",
+                  "locked": false,
+                  "detail": "Physical terminal mapped from source definition",
+                  "positionEvidence": {
+                    "id": "connector11",
+                    "label": "SDI/SDA",
+                    "boardPad": "JP2:6",
+                    "net": "SDI/SDA_5V",
+                    "boardMm": {
+                      "x": 13.97,
+                      "y": 2.54
+                    },
+                    "status": "board-position-matched",
+                    "positionErrorMm": 0
+                  }
+                },
+                {
+                  "id": "connector12",
+                  "label": "CS",
+                  "number": "connector12",
+                  "electricalType": null,
+                  "x": 83.2,
+                  "y": 83.2,
+                  "kind": "unknown",
+                  "locked": false,
+                  "detail": "Physical terminal mapped from source definition",
+                  "positionEvidence": {
+                    "id": "connector12",
+                    "label": "CS",
+                    "boardPad": "JP2:7",
+                    "net": "CS_5V",
+                    "boardMm": {
+                      "x": 16.51,
+                      "y": 2.54
+                    },
+                    "status": "board-position-matched",
+                    "positionErrorMm": 0
+                  }
+                }
+              ],
+              "internal": [],
+              "widthMM": 17.779999999999998,
+              "heightMM": 19.049999999999997,
+              "dimensionSource": "documented-mm",
+              "displayScale": 1.2598425196850394,
+              "props": [],
+              "source": "https://github.com/adafruit/Fritzing-Library",
+              "sourceName": "Adafruit Fritzing Library",
+              "license": "CC BY-SA 3.0",
+              "footprint": null,
+              "datasheet": null,
+              "assetStatus": "source-backed-physical-artwork",
+              "libraryElectricalEvidence": {
+                "identity": "Adafruit BME280",
+                "variant": "adafruit_136a07ae8aaf30250653a8807cd44496_1",
+                "source": "https://learn.adafruit.com/adafruit-bme280-humidity-barometric-pressure-temperature-sensor-breakout/pinouts",
+                "sources": [
+                  "https://learn.adafruit.com/adafruit-bme280-humidity-barometric-pressure-temperature-sensor-breakout/pinouts",
+                  "https://www.bosch-sensortec.com/media/boschsensortec/downloads/datasheets/bst-bme280-ds002.pdf#page=2",
+                  "https://github.com/adafruit/Adafruit-BME280-Breakout-PCB/blob/93e2b97928ba906ba19b265e9f2d0024d29472f0/Adafruit%20BME280.brd",
+                  "https://ww1.microchip.com/downloads/aemDocuments/documents/APID/ProductDocuments/DataSheets/MIC5225-Ultra-Low-Quiescent-Current-150mA-MicroCap-Low-Dropout-Regulator-DS20006683.pdf#page=4",
+                  "https://ww1.microchip.com/downloads/aemDocuments/documents/APID/ProductDocuments/DataSheets/MIC5225-Ultra-Low-Quiescent-Current-150mA-MicroCap-Low-Dropout-Regulator-DS20006683.pdf#page=9",
+                  "https://github.com/adafruit/Adafruit-BME280-Breakout-PCB/blob/93e2b97928ba906ba19b265e9f2d0024d29472f0/Adafruit%20BME280.brd"
+                ],
+                "status": "partial",
+                "fields": {
+                  "operatingVoltage": {
+                    "value": "3–5 V",
+                    "source": "https://learn.adafruit.com/adafruit-bme280-humidity-barometric-pressure-temperature-sensor-breakout/pinouts",
+                    "ratingType": "recommended-operating",
+                    "normalized": {
+                      "minimum": 3,
+                      "typical": null,
+                      "maximum": 5,
+                      "unit": "V"
+                    }
+                  },
+                  "supplyRails": {
+                    "value": [
+                      "3.3V: 1.71–3.6 V"
+                    ],
+                    "source": "https://learn.adafruit.com/adafruit-bme280-humidity-barometric-pressure-temperature-sensor-breakout/pinouts"
+                  },
+                  "interfaces": {
+                    "value": [
+                      "I2C",
+                      "SPI"
+                    ],
+                    "source": "https://learn.adafruit.com/adafruit-bme280-humidity-barometric-pressure-temperature-sensor-breakout/pinouts"
+                  },
+                  "pinFunctions": {
+                    "value": {
+                      "connector6": "Board supply input",
+                      "connector7": "Regulated 3.3 V output",
+                      "connector8": "Power and logic ground",
+                      "connector9": "SPI clock or I2C clock",
+                      "connector10": "SPI data output or I2C address selection",
+                      "connector11": "SPI data input or I2C data",
+                      "connector12": "SPI chip select, active low"
+                    },
+                    "source": "https://learn.adafruit.com/adafruit-bme280-humidity-barometric-pressure-temperature-sensor-breakout/pinouts"
+                  },
+                  "dieIoSupply": {
+                    "value": "1.2–3.6 V",
+                    "ratingType": "recommended-operating",
+                    "source": "https://www.bosch-sensortec.com/media/boschsensortec/downloads/datasheets/bst-bme280-ds002.pdf#page=2",
+                    "condition": "BME280 VDDIO at the IC."
+                  },
+                  "dieHumidityPressureTemperatureCurrent": {
+                    "value": "3.6 µA at 1 Hz",
+                    "ratingType": "typical",
+                    "source": "https://www.bosch-sensortec.com/media/boschsensortec/downloads/datasheets/bst-bme280-ds002.pdf#page=2",
+                    "condition": "BME280 IC, humidity, pressure and temperature enabled. Board current is additional."
+                  },
+                  "dieInterfaceRates": {
+                    "value": "I²C up to 3.4 MHz; SPI up to 10 MHz",
+                    "ratingType": "device-guidance",
+                    "source": "https://www.bosch-sensortec.com/media/boschsensortec/downloads/datasheets/bst-bme280-ds002.pdf#page=2",
+                    "condition": "IC limits. Board wiring and level shifters may impose lower limits."
+                  },
+                  "boardPowerPath": {
+                    "value": [
+                      "JP2:1 ↔ U2:1 [5.0V]",
+                      "U2:5 ↔ U1:6 ↔ U1:8 ↔ JP2:2 [3.3V]",
+                      "JP2:3 ↔ U2:2 ↔ U1:1 ↔ U1:7 [GND]"
+                    ],
+                    "source": "https://github.com/adafruit/Adafruit-BME280-Breakout-PCB/blob/93e2b97928ba906ba19b265e9f2d0024d29472f0/Adafruit%20BME280.brd",
+                    "ratingType": "board-netlist",
+                    "condition": "Pinned manufacturer PCB nets. MIC5225-3.3 regulator. Board current and thermal capacity remain unverified."
+                  },
+                  "boardSignalPaths": {
+                    "value": [
+                      "SCL: Q3 · SCK/SCL_5V ↔ SCK_3V · pull-ups R7, R2",
+                      "SDA: Q4 · SDI/SDA_5V ↔ SDI_3V · pull-ups R8, R1"
+                    ],
+                    "source": "https://github.com/adafruit/Adafruit-BME280-Breakout-PCB/blob/93e2b97928ba906ba19b265e9f2d0024d29472f0/Adafruit%20BME280.brd",
+                    "ratingType": "board-netlist",
+                    "condition": "PCB connectivity only. Signal direction, speed, loading and voltage compatibility still require review."
+                  },
+                  "regulatorLimits": {
+                    "value": "MIC5225: 2.3–16 V input, 150 mA IC output rating, 125 °C maximum junction",
+                    "source": "https://ww1.microchip.com/downloads/aemDocuments/documents/APID/ProductDocuments/DataSheets/MIC5225-Ultra-Low-Quiescent-Current-150mA-MicroCap-Low-Dropout-Regulator-DS20006683.pdf#page=4",
+                    "ratingType": "device-guidance",
+                    "condition": "IC ratings only. Board input limits and thermal margins may be lower."
+                  },
+                  "boardExternalOutput": {
+                    "value": "Up to 100 mA from the board output",
+                    "source": "https://learn.adafruit.com/adafruit-bme280-humidity-barometric-pressure-temperature-sensor-breakout/pinouts",
+                    "ratingType": "board-guidance",
+                    "condition": "Adafruit specifies up to 100 mA from 3Vo. Total regulator load and thermal headroom must also be checked."
+                  },
+                  "regulatorThermal": {
+                    "value": "235 °C/W reference θJA",
+                    "source": "https://ww1.microchip.com/downloads/aemDocuments/documents/APID/ProductDocuments/DataSheets/MIC5225-Ultra-Low-Quiescent-Current-150mA-MicroCap-Low-Dropout-Regulator-DS20006683.pdf#page=9",
+                    "ratingType": "thermal-metric",
+                    "condition": "Reference footprint only. Actual board thermal resistance depends on layout and environment."
+                  },
+                  "regulatorOutputCapacitors": {
+                    "value": "C3 · 10uF",
+                    "source": "https://github.com/adafruit/Adafruit-BME280-Breakout-PCB/blob/93e2b97928ba906ba19b265e9f2d0024d29472f0/Adafruit%20BME280.brd",
+                    "ratingType": "board-netlist",
+                    "condition": "Capacitors traced across regulator output and ground. Effective capacitance, ESR and voltage rating require separate evidence."
+                  },
+                  "onboardPullups": {
+                    "value": "SCL: R7 10000 Ω to VIN · SDA: R8 10000 Ω to VIN",
+                    "source": "https://github.com/adafruit/Adafruit-BME280-Breakout-PCB/blob/93e2b97928ba906ba19b265e9f2d0024d29472f0/Adafruit%20BME280.brd",
+                    "ratingType": "board-netlist",
+                    "condition": "Physical PCB resistor values and nets. Check rail voltage and bus mode before use."
+                  }
+                },
+                "supplyRails": [
+                  {
+                    "pinIds": [
+                      "connector7"
+                    ],
+                    "groundIds": [
+                      "connector8"
+                    ],
+                    "minimum": 1.71,
+                    "maximum": 3.6,
+                    "source": "https://www.bosch-sensortec.com/media/boschsensortec/downloads/datasheets/bst-bme280-ds002.pdf#page=2"
+                  },
+                  {
+                    "pinIds": [
+                      "connector6"
+                    ],
+                    "groundIds": [
+                      "connector8"
+                    ],
+                    "minimum": 3,
+                    "maximum": 5,
+                    "source": "https://learn.adafruit.com/adafruit-bme280-humidity-barometric-pressure-temperature-sensor-breakout/pinouts"
+                  }
+                ],
+                "separateRails": [],
+                "adcInputs": null,
+                "differentialInputs": null,
+                "spiSignals": {},
+                "requiredSpiSelects": [],
+                "signalGuidance": {},
+                "digitalInputGuidance": null,
+                "speakerOutput": null,
+                "controllerTarget": null,
+                "i2cPins": null,
+                "addressStraps": null,
+                "conditions": [
+                  "I2C address changes to 0x76 when the address select is grounded.",
+                  "Use the board supply at the controller logic voltage."
+                ],
+                "conflicts": [],
+                "evidence": [],
+                "unknownFields": [
+                  "complete board absolute limits",
+                  "total board current",
+                  "board thermal limits",
+                  "physical revision"
+                ],
+                "document": {
+                  "name": "Adafruit manufacturer pinout guide",
+                  "variant": "adafruit_136a07ae8aaf30250653a8807cd44496_1"
+                },
+                "i2cDefaultAddress": 119,
+                "boardPowerPath": {
+                  "name": "Adafruit BME280",
+                  "variant": "adafruit_136a07ae8aaf30250653a8807cd44496_1",
+                  "source": "https://github.com/adafruit/Adafruit-BME280-Breakout-PCB/blob/93e2b97928ba906ba19b265e9f2d0024d29472f0/Adafruit%20BME280.brd",
+                  "revision": "93e2b97928ba906ba19b265e9f2d0024d29472f0",
+                  "sha256": "63b1e8a9b0b54b5bc9d352977e5ebe291e6f45c6409181c8db318636447edf64",
+                  "parts": {
+                    "U1": "BME280",
+                    "U2": "MIC5225-3.3"
+                  },
+                  "paths": [
+                    {
+                      "pads": [
+                        "JP2:1",
+                        "U2:1"
+                      ],
+                      "net": "5.0V"
+                    },
+                    {
+                      "pads": [
+                        "U2:5",
+                        "U1:6",
+                        "U1:8",
+                        "JP2:2"
+                      ],
+                      "net": "3.3V"
+                    },
+                    {
+                      "pads": [
+                        "JP2:3",
+                        "U2:2",
+                        "U1:1",
+                        "U1:7"
+                      ],
+                      "net": "GND"
+                    }
+                  ],
+                  "isolated": [
+                    [
+                      "connector6",
+                      "connector7",
+                      "connector8"
+                    ]
+                  ],
+                  "regulator": "MIC5225-3.3",
+                  "regulatorLimits": {
+                    "inputId": "connector6",
+                    "outputId": "connector7",
+                    "groundId": "connector8",
+                    "nominalOutputV": 3.3,
+                    "inputMinimumV": 2.3,
+                    "inputMaximumV": 16,
+                    "outputCurrentMaximumA": 0.15,
+                    "dropoutMaximumAt150mAV": 0.45,
+                    "junctionMaximumC": 125,
+                    "referenceThetaCPerW": 235,
+                    "outputCapacitors": [
+                      {
+                        "name": "C3",
+                        "value": "10uF",
+                        "capacitanceF": 0.000009999999999999999
+                      }
+                    ],
+                    "outputCapacitorGuidance": {
+                      "minimumF": 0.000001,
+                      "source": "https://ww1.microchip.com/downloads/aemDocuments/documents/APID/ProductDocuments/DataSheets/MIC5225-Ultra-Low-Quiescent-Current-150mA-MicroCap-Low-Dropout-Regulator-DS20006683.pdf#page=9"
+                    },
+                    "externalOutputGuidance": {
+                      "maximumA": 0.1,
+                      "source": "https://learn.adafruit.com/adafruit-bme280-humidity-barometric-pressure-temperature-sensor-breakout/pinouts",
+                      "condition": "Adafruit specifies up to 100 mA from 3Vo. Total regulator load and thermal headroom must also be checked."
+                    },
+                    "source": "https://ww1.microchip.com/downloads/aemDocuments/documents/APID/ProductDocuments/DataSheets/MIC5225-Ultra-Low-Quiescent-Current-150mA-MicroCap-Low-Dropout-Regulator-DS20006683.pdf#page=4",
+                    "thermalSource": "https://ww1.microchip.com/downloads/aemDocuments/documents/APID/ProductDocuments/DataSheets/MIC5225-Ultra-Low-Quiescent-Current-150mA-MicroCap-Low-Dropout-Regulator-DS20006683.pdf#page=9"
+                  },
+                  "signalChannels": [
+                    {
+                      "role": "SCL",
+                      "externalId": "connector9",
+                      "transistor": "Q3",
+                      "package": "SOT23-WIDE",
+                      "sensorPads": [
+                        "4"
+                      ],
+                      "gateNet": "3.3V",
+                      "lowNet": "SCK_3V",
+                      "highNet": "SCK/SCL_5V",
+                      "lowPullups": [
+                        {
+                          "name": "R2",
+                          "resistanceOhm": 10000
+                        }
+                      ],
+                      "highPullups": [
+                        {
+                          "name": "R7",
+                          "resistanceOhm": 10000
+                        }
+                      ]
+                    },
+                    {
+                      "role": "SDA",
+                      "externalId": "connector11",
+                      "transistor": "Q4",
+                      "package": "SOT23-WIDE",
+                      "sensorPads": [
+                        "3"
+                      ],
+                      "gateNet": "3.3V",
+                      "lowNet": "SDI_3V",
+                      "highNet": "SDI/SDA_5V",
+                      "lowPullups": [
+                        {
+                          "name": "R1",
+                          "resistanceOhm": 10000
+                        }
+                      ],
+                      "highPullups": [
+                        {
+                          "name": "R8",
+                          "resistanceOhm": 10000
+                        }
+                      ]
+                    }
+                  ],
+                  "series": []
+                },
+                "onboardPullups": {
+                  "source": "https://github.com/adafruit/Adafruit-BME280-Breakout-PCB/blob/93e2b97928ba906ba19b265e9f2d0024d29472f0/Adafruit%20BME280.brd",
+                  "revision": "93e2b97928ba906ba19b265e9f2d0024d29472f0",
+                  "connections": [
+                    {
+                      "signalPin": "connector9",
+                      "role": "SCL",
+                      "signalNet": "SCK/SCL_5V",
+                      "resistor": "R7",
+                      "resistanceOhm": 10000,
+                      "railNet": "5.0V",
+                      "railPin": "connector6",
+                      "railLabel": "VIN"
+                    },
+                    {
+                      "signalPin": "connector11",
+                      "role": "SDA",
+                      "signalNet": "SDI/SDA_5V",
+                      "resistor": "R8",
+                      "resistanceOhm": 10000,
+                      "railNet": "5.0V",
+                      "railPin": "connector6",
+                      "railLabel": "VIN"
+                    }
+                  ]
+                }
+              },
+              "boardLayoutEvidence": {
+                "variant": "adafruit_136a07ae8aaf30250653a8807cd44496_1",
+                "libraryRow": "adafruit_136a07ae8aa",
+                "asset": "/assets/components/pcb-adafruit_136a07ae8aaf30250653a8807cd44496_1.svg",
+                "width": 17.78,
+                "height": 19.05,
+                "pins": [
+                  {
+                    "id": "connector6",
+                    "label": "VIN",
+                    "x": 0.07142857142857142,
+                    "y": 0.8666666666666667,
+                    "positionBasis": "pcb-pad"
+                  },
+                  {
+                    "id": "connector7",
+                    "label": "3.3V",
+                    "x": 0.21428571428571427,
+                    "y": 0.8666666666666667,
+                    "positionBasis": "pcb-pad"
+                  },
+                  {
+                    "id": "connector8",
+                    "label": "GND",
+                    "x": 0.3571428571428571,
+                    "y": 0.8666666666666667,
+                    "positionBasis": "pcb-pad"
+                  },
+                  {
+                    "id": "connector9",
+                    "label": "SCK/SCL",
+                    "x": 0.5,
+                    "y": 0.8666666666666667,
+                    "positionBasis": "pcb-pad"
+                  },
+                  {
+                    "id": "connector10",
+                    "label": "SDO/ADR",
+                    "x": 0.6428571428571428,
+                    "y": 0.8666666666666667,
+                    "positionBasis": "pcb-pad"
+                  },
+                  {
+                    "id": "connector11",
+                    "label": "SDI/SDA",
+                    "x": 0.7857142857142857,
+                    "y": 0.8666666666666667,
+                    "positionBasis": "pcb-pad"
+                  },
+                  {
+                    "id": "connector12",
+                    "label": "CS",
+                    "x": 0.9285714285714286,
+                    "y": 0.8666666666666667,
+                    "positionBasis": "pcb-pad"
+                  }
+                ],
+                "source": "https://github.com/adafruit/Adafruit-BME280-Breakout-PCB/blob/93e2b97928ba906ba19b265e9f2d0024d29472f0/Adafruit%20BME280.brd",
+                "revision": "93e2b97928ba906ba19b265e9f2d0024d29472f0",
+                "license": "CC BY-SA 3.0",
+                "sha256": "63b1e8a9b0b54b5bc9d352977e5ebe291e6f45c6409181c8db318636447edf64"
+              }
+            },
+            "name": "Adafruit BME280",
+            "variant": "adafruit_136a07ae8aaf30250653a8807cd44496_1",
+            "manufacturer": "ladyada",
+            "electricalEvidence": {
+              "identity": "Adafruit BME280",
+              "variant": "adafruit_136a07ae8aaf30250653a8807cd44496_1",
+              "source": "https://learn.adafruit.com/adafruit-bme280-humidity-barometric-pressure-temperature-sensor-breakout/pinouts",
+              "sources": [
+                "https://learn.adafruit.com/adafruit-bme280-humidity-barometric-pressure-temperature-sensor-breakout/pinouts",
+                "https://www.bosch-sensortec.com/media/boschsensortec/downloads/datasheets/bst-bme280-ds002.pdf#page=2",
+                "https://github.com/adafruit/Adafruit-BME280-Breakout-PCB/blob/93e2b97928ba906ba19b265e9f2d0024d29472f0/Adafruit%20BME280.brd",
+                "https://ww1.microchip.com/downloads/aemDocuments/documents/APID/ProductDocuments/DataSheets/MIC5225-Ultra-Low-Quiescent-Current-150mA-MicroCap-Low-Dropout-Regulator-DS20006683.pdf#page=4",
+                "https://ww1.microchip.com/downloads/aemDocuments/documents/APID/ProductDocuments/DataSheets/MIC5225-Ultra-Low-Quiescent-Current-150mA-MicroCap-Low-Dropout-Regulator-DS20006683.pdf#page=9",
+                "https://github.com/adafruit/Adafruit-BME280-Breakout-PCB/blob/93e2b97928ba906ba19b265e9f2d0024d29472f0/Adafruit%20BME280.brd"
+              ],
+              "status": "partial",
+              "fields": {
+                "operatingVoltage": {
+                  "value": "3–5 V",
+                  "source": "https://learn.adafruit.com/adafruit-bme280-humidity-barometric-pressure-temperature-sensor-breakout/pinouts",
+                  "ratingType": "recommended-operating",
+                  "normalized": {
+                    "minimum": 3,
+                    "typical": null,
+                    "maximum": 5,
+                    "unit": "V"
+                  }
+                },
+                "supplyRails": {
+                  "value": [
+                    "3.3V: 1.71–3.6 V"
+                  ],
+                  "source": "https://learn.adafruit.com/adafruit-bme280-humidity-barometric-pressure-temperature-sensor-breakout/pinouts"
+                },
+                "interfaces": {
+                  "value": [
+                    "I2C",
+                    "SPI"
+                  ],
+                  "source": "https://learn.adafruit.com/adafruit-bme280-humidity-barometric-pressure-temperature-sensor-breakout/pinouts"
+                },
+                "pinFunctions": {
+                  "value": {
+                    "connector6": "Board supply input",
+                    "connector7": "Regulated 3.3 V output",
+                    "connector8": "Power and logic ground",
+                    "connector9": "SPI clock or I2C clock",
+                    "connector10": "SPI data output or I2C address selection",
+                    "connector11": "SPI data input or I2C data",
+                    "connector12": "SPI chip select, active low"
+                  },
+                  "source": "https://learn.adafruit.com/adafruit-bme280-humidity-barometric-pressure-temperature-sensor-breakout/pinouts"
+                },
+                "dieIoSupply": {
+                  "value": "1.2–3.6 V",
+                  "ratingType": "recommended-operating",
+                  "source": "https://www.bosch-sensortec.com/media/boschsensortec/downloads/datasheets/bst-bme280-ds002.pdf#page=2",
+                  "condition": "BME280 VDDIO at the IC."
+                },
+                "dieHumidityPressureTemperatureCurrent": {
+                  "value": "3.6 µA at 1 Hz",
+                  "ratingType": "typical",
+                  "source": "https://www.bosch-sensortec.com/media/boschsensortec/downloads/datasheets/bst-bme280-ds002.pdf#page=2",
+                  "condition": "BME280 IC, humidity, pressure and temperature enabled. Board current is additional."
+                },
+                "dieInterfaceRates": {
+                  "value": "I²C up to 3.4 MHz; SPI up to 10 MHz",
+                  "ratingType": "device-guidance",
+                  "source": "https://www.bosch-sensortec.com/media/boschsensortec/downloads/datasheets/bst-bme280-ds002.pdf#page=2",
+                  "condition": "IC limits. Board wiring and level shifters may impose lower limits."
+                },
+                "boardPowerPath": {
+                  "value": [
+                    "JP2:1 ↔ U2:1 [5.0V]",
+                    "U2:5 ↔ U1:6 ↔ U1:8 ↔ JP2:2 [3.3V]",
+                    "JP2:3 ↔ U2:2 ↔ U1:1 ↔ U1:7 [GND]"
+                  ],
+                  "source": "https://github.com/adafruit/Adafruit-BME280-Breakout-PCB/blob/93e2b97928ba906ba19b265e9f2d0024d29472f0/Adafruit%20BME280.brd",
+                  "ratingType": "board-netlist",
+                  "condition": "Pinned manufacturer PCB nets. MIC5225-3.3 regulator. Board current and thermal capacity remain unverified."
+                },
+                "boardSignalPaths": {
+                  "value": [
+                    "SCL: Q3 · SCK/SCL_5V ↔ SCK_3V · pull-ups R7, R2",
+                    "SDA: Q4 · SDI/SDA_5V ↔ SDI_3V · pull-ups R8, R1"
+                  ],
+                  "source": "https://github.com/adafruit/Adafruit-BME280-Breakout-PCB/blob/93e2b97928ba906ba19b265e9f2d0024d29472f0/Adafruit%20BME280.brd",
+                  "ratingType": "board-netlist",
+                  "condition": "PCB connectivity only. Signal direction, speed, loading and voltage compatibility still require review."
+                },
+                "regulatorLimits": {
+                  "value": "MIC5225: 2.3–16 V input, 150 mA IC output rating, 125 °C maximum junction",
+                  "source": "https://ww1.microchip.com/downloads/aemDocuments/documents/APID/ProductDocuments/DataSheets/MIC5225-Ultra-Low-Quiescent-Current-150mA-MicroCap-Low-Dropout-Regulator-DS20006683.pdf#page=4",
+                  "ratingType": "device-guidance",
+                  "condition": "IC ratings only. Board input limits and thermal margins may be lower."
+                },
+                "boardExternalOutput": {
+                  "value": "Up to 100 mA from the board output",
+                  "source": "https://learn.adafruit.com/adafruit-bme280-humidity-barometric-pressure-temperature-sensor-breakout/pinouts",
+                  "ratingType": "board-guidance",
+                  "condition": "Adafruit specifies up to 100 mA from 3Vo. Total regulator load and thermal headroom must also be checked."
+                },
+                "regulatorThermal": {
+                  "value": "235 °C/W reference θJA",
+                  "source": "https://ww1.microchip.com/downloads/aemDocuments/documents/APID/ProductDocuments/DataSheets/MIC5225-Ultra-Low-Quiescent-Current-150mA-MicroCap-Low-Dropout-Regulator-DS20006683.pdf#page=9",
+                  "ratingType": "thermal-metric",
+                  "condition": "Reference footprint only. Actual board thermal resistance depends on layout and environment."
+                },
+                "regulatorOutputCapacitors": {
+                  "value": "C3 · 10uF",
+                  "source": "https://github.com/adafruit/Adafruit-BME280-Breakout-PCB/blob/93e2b97928ba906ba19b265e9f2d0024d29472f0/Adafruit%20BME280.brd",
+                  "ratingType": "board-netlist",
+                  "condition": "Capacitors traced across regulator output and ground. Effective capacitance, ESR and voltage rating require separate evidence."
+                },
+                "onboardPullups": {
+                  "value": "SCL: R7 10000 Ω to VIN · SDA: R8 10000 Ω to VIN",
+                  "source": "https://github.com/adafruit/Adafruit-BME280-Breakout-PCB/blob/93e2b97928ba906ba19b265e9f2d0024d29472f0/Adafruit%20BME280.brd",
+                  "ratingType": "board-netlist",
+                  "condition": "Physical PCB resistor values and nets. Check rail voltage and bus mode before use."
+                }
+              },
+              "supplyRails": [
+                {
+                  "pinIds": [
+                    "connector7"
+                  ],
+                  "groundIds": [
+                    "connector8"
+                  ],
+                  "minimum": 1.71,
+                  "maximum": 3.6,
+                  "source": "https://www.bosch-sensortec.com/media/boschsensortec/downloads/datasheets/bst-bme280-ds002.pdf#page=2"
+                },
+                {
+                  "pinIds": [
+                    "connector6"
+                  ],
+                  "groundIds": [
+                    "connector8"
+                  ],
+                  "minimum": 3,
+                  "maximum": 5,
+                  "source": "https://learn.adafruit.com/adafruit-bme280-humidity-barometric-pressure-temperature-sensor-breakout/pinouts"
+                }
+              ],
+              "separateRails": [],
+              "adcInputs": null,
+              "differentialInputs": null,
+              "spiSignals": {},
+              "requiredSpiSelects": [],
+              "signalGuidance": {},
+              "digitalInputGuidance": null,
+              "speakerOutput": null,
+              "controllerTarget": null,
+              "i2cPins": null,
+              "addressStraps": null,
+              "conditions": [
+                "I2C address changes to 0x76 when the address select is grounded.",
+                "Use the board supply at the controller logic voltage."
+              ],
+              "conflicts": [],
+              "evidence": [],
+              "unknownFields": [
+                "complete board absolute limits",
+                "total board current",
+                "board thermal limits",
+                "physical revision"
+              ],
+              "document": {
+                "name": "Adafruit manufacturer pinout guide",
+                "variant": "adafruit_136a07ae8aaf30250653a8807cd44496_1"
+              },
+              "i2cDefaultAddress": 119,
+              "boardPowerPath": {
+                "name": "Adafruit BME280",
+                "variant": "adafruit_136a07ae8aaf30250653a8807cd44496_1",
+                "source": "https://github.com/adafruit/Adafruit-BME280-Breakout-PCB/blob/93e2b97928ba906ba19b265e9f2d0024d29472f0/Adafruit%20BME280.brd",
+                "revision": "93e2b97928ba906ba19b265e9f2d0024d29472f0",
+                "sha256": "63b1e8a9b0b54b5bc9d352977e5ebe291e6f45c6409181c8db318636447edf64",
+                "parts": {
+                  "U1": "BME280",
+                  "U2": "MIC5225-3.3"
+                },
+                "paths": [
+                  {
+                    "pads": [
+                      "JP2:1",
+                      "U2:1"
+                    ],
+                    "net": "5.0V"
+                  },
+                  {
+                    "pads": [
+                      "U2:5",
+                      "U1:6",
+                      "U1:8",
+                      "JP2:2"
+                    ],
+                    "net": "3.3V"
+                  },
+                  {
+                    "pads": [
+                      "JP2:3",
+                      "U2:2",
+                      "U1:1",
+                      "U1:7"
+                    ],
+                    "net": "GND"
+                  }
+                ],
+                "isolated": [
+                  [
+                    "connector6",
+                    "connector7",
+                    "connector8"
+                  ]
+                ],
+                "regulator": "MIC5225-3.3",
+                "regulatorLimits": {
+                  "inputId": "connector6",
+                  "outputId": "connector7",
+                  "groundId": "connector8",
+                  "nominalOutputV": 3.3,
+                  "inputMinimumV": 2.3,
+                  "inputMaximumV": 16,
+                  "outputCurrentMaximumA": 0.15,
+                  "dropoutMaximumAt150mAV": 0.45,
+                  "junctionMaximumC": 125,
+                  "referenceThetaCPerW": 235,
+                  "outputCapacitors": [
+                    {
+                      "name": "C3",
+                      "value": "10uF",
+                      "capacitanceF": 0.000009999999999999999
+                    }
+                  ],
+                  "outputCapacitorGuidance": {
+                    "minimumF": 0.000001,
+                    "source": "https://ww1.microchip.com/downloads/aemDocuments/documents/APID/ProductDocuments/DataSheets/MIC5225-Ultra-Low-Quiescent-Current-150mA-MicroCap-Low-Dropout-Regulator-DS20006683.pdf#page=9"
+                  },
+                  "externalOutputGuidance": {
+                    "maximumA": 0.1,
+                    "source": "https://learn.adafruit.com/adafruit-bme280-humidity-barometric-pressure-temperature-sensor-breakout/pinouts",
+                    "condition": "Adafruit specifies up to 100 mA from 3Vo. Total regulator load and thermal headroom must also be checked."
+                  },
+                  "source": "https://ww1.microchip.com/downloads/aemDocuments/documents/APID/ProductDocuments/DataSheets/MIC5225-Ultra-Low-Quiescent-Current-150mA-MicroCap-Low-Dropout-Regulator-DS20006683.pdf#page=4",
+                  "thermalSource": "https://ww1.microchip.com/downloads/aemDocuments/documents/APID/ProductDocuments/DataSheets/MIC5225-Ultra-Low-Quiescent-Current-150mA-MicroCap-Low-Dropout-Regulator-DS20006683.pdf#page=9"
+                },
+                "signalChannels": [
+                  {
+                    "role": "SCL",
+                    "externalId": "connector9",
+                    "transistor": "Q3",
+                    "package": "SOT23-WIDE",
+                    "sensorPads": [
+                      "4"
+                    ],
+                    "gateNet": "3.3V",
+                    "lowNet": "SCK_3V",
+                    "highNet": "SCK/SCL_5V",
+                    "lowPullups": [
+                      {
+                        "name": "R2",
+                        "resistanceOhm": 10000
+                      }
+                    ],
+                    "highPullups": [
+                      {
+                        "name": "R7",
+                        "resistanceOhm": 10000
+                      }
+                    ]
+                  },
+                  {
+                    "role": "SDA",
+                    "externalId": "connector11",
+                    "transistor": "Q4",
+                    "package": "SOT23-WIDE",
+                    "sensorPads": [
+                      "3"
+                    ],
+                    "gateNet": "3.3V",
+                    "lowNet": "SDI_3V",
+                    "highNet": "SDI/SDA_5V",
+                    "lowPullups": [
+                      {
+                        "name": "R1",
+                        "resistanceOhm": 10000
+                      }
+                    ],
+                    "highPullups": [
+                      {
+                        "name": "R8",
+                        "resistanceOhm": 10000
+                      }
+                    ]
+                  }
+                ],
+                "series": []
+              },
+              "onboardPullups": {
+                "source": "https://github.com/adafruit/Adafruit-BME280-Breakout-PCB/blob/93e2b97928ba906ba19b265e9f2d0024d29472f0/Adafruit%20BME280.brd",
+                "revision": "93e2b97928ba906ba19b265e9f2d0024d29472f0",
+                "connections": [
+                  {
+                    "signalPin": "connector9",
+                    "role": "SCL",
+                    "signalNet": "SCK/SCL_5V",
+                    "resistor": "R7",
+                    "resistanceOhm": 10000,
+                    "railNet": "5.0V",
+                    "railPin": "connector6",
+                    "railLabel": "VIN"
+                  },
+                  {
+                    "signalPin": "connector11",
+                    "role": "SDA",
+                    "signalNet": "SDI/SDA_5V",
+                    "resistor": "R8",
+                    "resistanceOhm": 10000,
+                    "railNet": "5.0V",
+                    "railPin": "connector6",
+                    "railLabel": "VIN"
+                  }
+                ]
+              }
+            },
+            "componentKind": "unknown",
+            "ma": null,
+            "volts": null,
+            "count": 1,
+            "signals": [],
+            "x": 448,
+            "y": 48,
+            "instanceId": "physical:adafruit_136a07ae8aa",
+            "electricalProfile": {
+              "identity": "Adafruit BME280",
+              "variant": "adafruit_136a07ae8aaf30250653a8807cd44496_1",
+              "identityRecord": null,
+              "fields": {
+                "operatingVoltage": {
+                  "value": "3–5 V",
+                  "source": "https://learn.adafruit.com/adafruit-bme280-humidity-barometric-pressure-temperature-sensor-breakout/pinouts",
+                  "ratingType": "recommended-operating",
+                  "normalized": {
+                    "minimum": 3,
+                    "typical": null,
+                    "maximum": 5,
+                    "unit": "V"
+                  }
+                },
+                "supplyRails": {
+                  "value": [
+                    "3.3V: 1.71–3.6 V"
+                  ],
+                  "source": "https://learn.adafruit.com/adafruit-bme280-humidity-barometric-pressure-temperature-sensor-breakout/pinouts"
+                },
+                "interfaces": {
+                  "value": [
+                    "I2C",
+                    "SPI"
+                  ],
+                  "source": "https://learn.adafruit.com/adafruit-bme280-humidity-barometric-pressure-temperature-sensor-breakout/pinouts"
+                },
+                "pinFunctions": {
+                  "value": {
+                    "connector6": "Board supply input",
+                    "connector7": "Regulated 3.3 V output",
+                    "connector8": "Power and logic ground",
+                    "connector9": "SPI clock or I2C clock",
+                    "connector10": "SPI data output or I2C address selection",
+                    "connector11": "SPI data input or I2C data",
+                    "connector12": "SPI chip select, active low"
+                  },
+                  "source": "https://learn.adafruit.com/adafruit-bme280-humidity-barometric-pressure-temperature-sensor-breakout/pinouts"
+                },
+                "dieIoSupply": {
+                  "value": "1.2–3.6 V",
+                  "ratingType": "recommended-operating",
+                  "source": "https://www.bosch-sensortec.com/media/boschsensortec/downloads/datasheets/bst-bme280-ds002.pdf#page=2",
+                  "condition": "BME280 VDDIO at the IC."
+                },
+                "dieHumidityPressureTemperatureCurrent": {
+                  "value": "3.6 µA at 1 Hz",
+                  "ratingType": "typical",
+                  "source": "https://www.bosch-sensortec.com/media/boschsensortec/downloads/datasheets/bst-bme280-ds002.pdf#page=2",
+                  "condition": "BME280 IC, humidity, pressure and temperature enabled. Board current is additional."
+                },
+                "dieInterfaceRates": {
+                  "value": "I²C up to 3.4 MHz; SPI up to 10 MHz",
+                  "ratingType": "device-guidance",
+                  "source": "https://www.bosch-sensortec.com/media/boschsensortec/downloads/datasheets/bst-bme280-ds002.pdf#page=2",
+                  "condition": "IC limits. Board wiring and level shifters may impose lower limits."
+                },
+                "boardPowerPath": {
+                  "value": [
+                    "JP2:1 ↔ U2:1 [5.0V]",
+                    "U2:5 ↔ U1:6 ↔ U1:8 ↔ JP2:2 [3.3V]",
+                    "JP2:3 ↔ U2:2 ↔ U1:1 ↔ U1:7 [GND]"
+                  ],
+                  "source": "https://github.com/adafruit/Adafruit-BME280-Breakout-PCB/blob/93e2b97928ba906ba19b265e9f2d0024d29472f0/Adafruit%20BME280.brd",
+                  "ratingType": "board-netlist",
+                  "condition": "Pinned manufacturer PCB nets. MIC5225-3.3 regulator. Board current and thermal capacity remain unverified."
+                },
+                "boardSignalPaths": {
+                  "value": [
+                    "SCL: Q3 · SCK/SCL_5V ↔ SCK_3V · pull-ups R7, R2",
+                    "SDA: Q4 · SDI/SDA_5V ↔ SDI_3V · pull-ups R8, R1"
+                  ],
+                  "source": "https://github.com/adafruit/Adafruit-BME280-Breakout-PCB/blob/93e2b97928ba906ba19b265e9f2d0024d29472f0/Adafruit%20BME280.brd",
+                  "ratingType": "board-netlist",
+                  "condition": "PCB connectivity only. Signal direction, speed, loading and voltage compatibility still require review."
+                },
+                "regulatorLimits": {
+                  "value": "MIC5225: 2.3–16 V input, 150 mA IC output rating, 125 °C maximum junction",
+                  "source": "https://ww1.microchip.com/downloads/aemDocuments/documents/APID/ProductDocuments/DataSheets/MIC5225-Ultra-Low-Quiescent-Current-150mA-MicroCap-Low-Dropout-Regulator-DS20006683.pdf#page=4",
+                  "ratingType": "device-guidance",
+                  "condition": "IC ratings only. Board input limits and thermal margins may be lower."
+                },
+                "boardExternalOutput": {
+                  "value": "Up to 100 mA from the board output",
+                  "source": "https://learn.adafruit.com/adafruit-bme280-humidity-barometric-pressure-temperature-sensor-breakout/pinouts",
+                  "ratingType": "board-guidance",
+                  "condition": "Adafruit specifies up to 100 mA from 3Vo. Total regulator load and thermal headroom must also be checked."
+                },
+                "regulatorThermal": {
+                  "value": "235 °C/W reference θJA",
+                  "source": "https://ww1.microchip.com/downloads/aemDocuments/documents/APID/ProductDocuments/DataSheets/MIC5225-Ultra-Low-Quiescent-Current-150mA-MicroCap-Low-Dropout-Regulator-DS20006683.pdf#page=9",
+                  "ratingType": "thermal-metric",
+                  "condition": "Reference footprint only. Actual board thermal resistance depends on layout and environment."
+                },
+                "regulatorOutputCapacitors": {
+                  "value": "C3 · 10uF",
+                  "source": "https://github.com/adafruit/Adafruit-BME280-Breakout-PCB/blob/93e2b97928ba906ba19b265e9f2d0024d29472f0/Adafruit%20BME280.brd",
+                  "ratingType": "board-netlist",
+                  "condition": "Capacitors traced across regulator output and ground. Effective capacitance, ESR and voltage rating require separate evidence."
+                },
+                "onboardPullups": {
+                  "value": "SCL: R7 10000 Ω to VIN · SDA: R8 10000 Ω to VIN",
+                  "source": "https://github.com/adafruit/Adafruit-BME280-Breakout-PCB/blob/93e2b97928ba906ba19b265e9f2d0024d29472f0/Adafruit%20BME280.brd",
+                  "ratingType": "board-netlist",
+                  "condition": "Physical PCB resistor values and nets. Check rail voltage and bus mode before use."
+                }
+              },
+              "conditions": [
+                "I2C address changes to 0x76 when the address select is grounded.",
+                "Use the board supply at the controller logic voltage."
+              ],
+              "source": "https://learn.adafruit.com/adafruit-bme280-humidity-barometric-pressure-temperature-sensor-breakout/pinouts",
+              "sources": [
+                "https://learn.adafruit.com/adafruit-bme280-humidity-barometric-pressure-temperature-sensor-breakout/pinouts",
+                "https://www.bosch-sensortec.com/media/boschsensortec/downloads/datasheets/bst-bme280-ds002.pdf#page=2",
+                "https://github.com/adafruit/Adafruit-BME280-Breakout-PCB/blob/93e2b97928ba906ba19b265e9f2d0024d29472f0/Adafruit%20BME280.brd",
+                "https://ww1.microchip.com/downloads/aemDocuments/documents/APID/ProductDocuments/DataSheets/MIC5225-Ultra-Low-Quiescent-Current-150mA-MicroCap-Low-Dropout-Regulator-DS20006683.pdf#page=4",
+                "https://ww1.microchip.com/downloads/aemDocuments/documents/APID/ProductDocuments/DataSheets/MIC5225-Ultra-Low-Quiescent-Current-150mA-MicroCap-Low-Dropout-Regulator-DS20006683.pdf#page=9",
+                "https://github.com/adafruit/Adafruit-BME280-Breakout-PCB/blob/93e2b97928ba906ba19b265e9f2d0024d29472f0/Adafruit%20BME280.brd"
+              ],
+              "conflicts": [],
+              "validation": null,
+              "evidence": [],
+              "unknownFields": [
+                "complete board absolute limits",
+                "total board current",
+                "board thermal limits",
+                "physical revision"
+              ],
+              "document": {
+                "name": "Adafruit manufacturer pinout guide",
+                "variant": "adafruit_136a07ae8aaf30250653a8807cd44496_1"
+              },
+              "registryProfile": null,
+              "status": "partial"
+            },
+            "minimumVoltage": 3,
+            "maximumVoltage": 5,
+            "powerRequirements": {
+              "voltageMinV": {
+                "value": 3,
+                "status": "source-backed",
+                "source": "https://learn.adafruit.com/adafruit-bme280-humidity-barometric-pressure-temperature-sensor-breakout/pinouts"
+              },
+              "voltageMaxV": {
+                "value": 5,
+                "status": "source-backed",
+                "source": "https://learn.adafruit.com/adafruit-bme280-humidity-barometric-pressure-temperature-sensor-breakout/pinouts"
+              }
+            },
+            "bmeTest": {
+              "temperature": 519888,
+              "pressure": 415148,
+              "humidity": 30000
+            }
+          },
+          {
+            "profile": "physical:adafruit_b2adbcfe96d",
+            "definition": {
+              "schema": 1,
+              "id": "physical:adafruit_b2adbcfe96d",
+              "sourcePinSignature": "1847b4be1ee08864",
+              "electricalProfileKey": "adafruit_b2adbcfe96d0f97ca6979475a8838735_1",
+              "documentedElectricalProfile": {
+                "identity": "Adafruit ESP32-S3 Reverse TFT Feather",
+                "variant": "adafruit_b2adbcfe96d0f97ca6979475a8838735_1",
+                "source": "https://learn.adafruit.com/esp32-s3-reverse-tft-feather/pinouts",
+                "sources": [
+                  "https://learn.adafruit.com/esp32-s3-reverse-tft-feather/pinouts",
+                  "https://learn.adafruit.com/esp32-s3-reverse-tft-feather/power-management",
+                  "https://github.com/espressif/arduino-esp32/blob/master/variants/adafruit_feather_esp32s3_reversetft/pins_arduino.h",
+                  "https://documentation.espressif.com/esp32-s3_datasheet_en.pdf#page=65"
+                ],
+                "status": "partial",
+                "fields": {
+                  "interfaces": {
+                    "value": [
+                      "GPIO",
+                      "I2C",
+                      "SPI",
+                      "UART"
+                    ],
+                    "source": "https://learn.adafruit.com/esp32-s3-reverse-tft-feather/pinouts"
+                  },
+                  "pinFunctions": {
+                    "value": {
+                      "connector37": "Regulated 3.3 V output",
+                      "connector38": "Regulated 3.3 V output",
+                      "connector40": "Battery connection",
+                      "connector72": "Battery connection",
+                      "connector42": "USB 5 V when connected",
+                      "connector6": "Switched sensor supply; verify enable state",
+                      "connector24": "UART0 transmit",
+                      "connector25": "UART transmit",
+                      "connector26": "UART receive",
+                      "connector27": "SPI data input to controller",
+                      "connector28": "SPI data output from controller",
+                      "connector29": "SPI clock",
+                      "connector30": "Analog input A5",
+                      "connector31": "Analog input A4",
+                      "connector32": "Analog input A3",
+                      "connector33": "Analog input A2",
+                      "connector34": "Analog input A1",
+                      "connector35": "Analog input A0",
+                      "connector39": "Reset input",
+                      "connector7": "I2C data, shared with STEMMA QT",
+                      "connector51": "I2C data, shared with STEMMA QT",
+                      "connector50": "I2C clock, shared with STEMMA QT",
+                      "connector8": "I2C clock, shared with STEMMA QT",
+                      "connector49": "Digital I/O",
+                      "connector48": "Digital I/O",
+                      "connector47": "Digital I/O",
+                      "connector46": "Digital I/O",
+                      "connector45": "Digital I/O",
+                      "connector44": "Digital I/O",
+                      "connector43": "Digital I/O",
+                      "connector41": "Enable input",
+                      "connector36": "Power and logic ground",
+                      "connector5": "Power and logic ground",
+                      "connector71": "Power and logic ground"
+                    },
+                    "source": "https://learn.adafruit.com/esp32-s3-reverse-tft-feather/pinouts"
+                  },
+                  "regulator": {
+                    "value": "3.3 V, 500 mA peak",
+                    "ratingType": "board-guidance",
+                    "condition": "Adafruit warns that continuous 500 mA from 5 V can overheat the regulator.",
+                    "source": "https://learn.adafruit.com/esp32-s3-reverse-tft-feather/pinouts"
+                  },
+                  "powerManagement": {
+                    "value": "USB 5 V or single-cell LiPo; 3.3 V regulator output",
+                    "source": "https://learn.adafruit.com/esp32-s3-reverse-tft-feather/power-management",
+                    "ratingType": "board-guidance",
+                    "condition": "Check battery polarity and thermal limits before powering the board."
+                  },
+                  "controllerGpios": {
+                    "value": {
+                      "SDA": 3,
+                      "SCL": 4,
+                      "MOSI": 35,
+                      "SCK": 36,
+                      "MISO": 37,
+                      "A0": 18,
+                      "A1": 17,
+                      "A2": 16,
+                      "A3": 15,
+                      "A4": 14,
+                      "A5": 8,
+                      "TX": 39,
+                      "RX": 38
+                    },
+                    "source": "https://github.com/espressif/arduino-esp32/blob/master/variants/adafruit_feather_esp32s3_reversetft/pins_arduino.h",
+                    "condition": "Arduino board aliases; other pin numbers are unverified."
+                  },
+                  "digitalInputGuidance": {
+                    "value": "RTC-domain digital inputs: VDD + 0.3 V high ceiling",
+                    "source": "https://documentation.espressif.com/esp32-s3_datasheet_en.pdf#page=65",
+                    "ratingType": "recommended-operating",
+                    "condition": "ESP32-S3 DC characteristics at 3.3 V and 25 °C; VDD is the respective power domain. Board 3.3 V net supplies the module. Other GPIO domains remain unverified."
+                  }
+                },
+                "supplyRails": [],
+                "separateRails": [],
+                "adcInputs": null,
+                "differentialInputs": null,
+                "spiSignals": {},
+                "requiredSpiSelects": [],
+                "signalGuidance": {},
+                "digitalInputGuidance": {
+                  "gpioRange": [
+                    0,
+                    21
+                  ],
+                  "supply": "3.3V",
+                  "ground": "GND",
+                  "supplyRange": [
+                    3,
+                    3.6
+                  ],
+                  "characterizationVoltage": 3.3,
+                  "highMaximumOffset": 0.3,
+                  "highMinimumFactor": 0.75,
+                  "lowMaximumFactor": 0.25,
+                  "source": "https://documentation.espressif.com/esp32-s3_datasheet_en.pdf#page=65",
+                  "condition": "ESP32-S3 DC characteristics at 3.3 V and 25 °C; VDD is the respective power domain. Board 3.3 V net supplies the module. Other GPIO domains remain unverified.",
+                  "pinIds": [
+                    "connector30",
+                    "connector31",
+                    "connector32",
+                    "connector33",
+                    "connector34",
+                    "connector35",
+                    "connector7",
+                    "connector51",
+                    "connector50",
+                    "connector8"
+                  ],
+                  "supplyIds": [
+                    "connector37",
+                    "connector38"
+                  ],
+                  "groundIds": [
+                    "connector36",
+                    "connector5",
+                    "connector71"
+                  ]
+                },
+                "speakerOutput": null,
+                "controllerTarget": "ESP32-S3",
+                "i2cPins": null,
+                "addressStraps": null,
+                "conditions": [
+                  "SDA and SCL have 10 kΩ pull-ups and share the STEMMA QT interface.",
+                  "Enable TFT_I2C_POWER for the TFT and STEMMA QT connector. The onboard display uses SPI.",
+                  "Digital aliases without a documented GPIO number remain unavailable for automatic allocation.",
+                  "The onboard battery monitor may be MAX17048 at 0x36 or LC709203F at 0x0B. Verify the fitted device."
+                ],
+                "conflicts": [],
+                "evidence": [],
+                "unknownFields": [
+                  "complete board absolute limits",
+                  "total board current",
+                  "board thermal limits",
+                  "physical revision"
+                ],
+                "document": {
+                  "name": "Adafruit manufacturer pinout guide",
+                  "variant": "adafruit_b2adbcfe96d0f97ca6979475a8838735_1"
+                },
+                "i2cDefaultAddress": null
+              },
+              "type": "board",
+              "name": "Adafruit ESP32-S3 Reverse TFT Feather",
+              "manufacturer": "kattni",
+              "variant": "adafruit_b2adbcfe96d0f97ca6979475a8838735_1",
+              "legacyVariant": null,
+              "internalBusEvidence": {
+                "source": "https://github.com/adafruit/Adafruit-ESP32-S3-Reverse-TFT-Feather-PCB/blob/633459d74623227a18f7c4b1594db0840ba5592d/Adafruit%20ESP32-S3%20Reverse%20TFT%20Feather.brd",
+                "sha256": "af760d002fb4a645a7e40f48b2b1b82fc0b280c41e40fdbfc90ce77b189775ef",
+                "status": "board-net-matched"
+              },
+              "boardPinEvidence": {
+                "source": "https://github.com/adafruit/Adafruit-ESP32-S3-Reverse-TFT-Feather-PCB/blob/633459d74623227a18f7c4b1594db0840ba5592d/Adafruit%20ESP32-S3%20Reverse%20TFT%20Feather.brd",
+                "revision": "633459d74623227a18f7c4b1594db0840ba5592d",
+                "license": "CC BY-SA 3.0",
+                "attribution": "Adafruit Industries, ESP32-S3 Reverse TFT Feather PCB. Extracted pad coordinates and net names."
+              },
+              "sourceReview": null,
+              "moduleClassificationSource": "https://github.com/adafruit/Adafruit-ESP32-S3-Reverse-TFT-Feather-PCB/blob/633459d74623227a18f7c4b1594db0840ba5592d/Adafruit%20ESP32-S3%20Reverse%20TFT%20Feather.brd",
+              "preferredModuleArtwork": false,
+              "revision": "4",
+              "category": "electronic component",
+              "profileKind": "controller",
+              "aliases": [
+                "Supplied physical collection adafruit.zip",
+                "adafruit_b2adbcfe96d0f97ca6979475a8838735_1",
+                "Adafruit ESP32-S3 Reverse TFT Feather"
+              ],
+              "asset": "/assets/parts/91c12b0ba7cdbe565e321a959aa1b3f7d8a221b29886a41ef32850dab509ed98.svg",
+              "thumbnail": "/assets/parts/91c12b0ba7cdbe565e321a959aa1b3f7d8a221b29886a41ef32850dab509ed98.svg",
+              "art": "physical",
+              "w": 209.788,
+              "h": 98.751,
+              "sourceW": 148.6684,
+              "sourceH": 69.9813,
+              "pads": [
+                {
+                  "id": "connector37",
+                  "label": "3.3V",
+                  "number": "connector37",
+                  "electricalType": null,
+                  "x": 164.068,
+                  "y": 93.671,
+                  "kind": "unknown",
+                  "locked": false,
+                  "detail": "Regulated 3.3 V output",
+                  "positionEvidence": {
+                    "id": "connector37",
+                    "label": "3.3V",
+                    "boardPad": "JP1:14",
+                    "net": "3.3V",
+                    "boardMm": {
+                      "x": 11.43,
+                      "y": 1.27
+                    },
+                    "status": "board-position-matched",
+                    "positionErrorMm": 0
+                  }
+                },
+                {
+                  "id": "connector38",
+                  "label": "3.3V",
+                  "number": "connector38",
+                  "electricalType": null,
+                  "x": 174.228,
+                  "y": 93.671,
+                  "kind": "unknown",
+                  "locked": false,
+                  "detail": "Regulated 3.3 V output",
+                  "positionEvidence": {
+                    "id": "connector38",
+                    "label": "3.3V",
+                    "boardPad": "JP1:15",
+                    "net": "3.3V",
+                    "boardMm": {
+                      "x": 8.89,
+                      "y": 1.27
+                    },
+                    "status": "board-position-matched",
+                    "positionErrorMm": 0
+                  }
+                },
+                {
+                  "id": "connector40",
+                  "label": "VBAT",
+                  "number": "connector40",
+                  "electricalType": null,
+                  "x": 143.748,
+                  "y": 12.391,
+                  "kind": "unknown",
+                  "locked": false,
+                  "detail": "Battery connection",
+                  "positionEvidence": {
+                    "id": "connector40",
+                    "label": "VBAT",
+                    "boardPad": "JP3:1",
+                    "net": "VBAT",
+                    "boardMm": {
+                      "x": 16.51,
+                      "y": 21.59
+                    },
+                    "status": "board-position-matched",
+                    "positionErrorMm": 0
+                  }
+                },
+                {
+                  "id": "connector72",
+                  "label": "VBAT",
+                  "number": "connector72",
+                  "electricalType": null,
+                  "x": 172.606,
+                  "y": 3.851,
+                  "kind": "unknown",
+                  "locked": false,
+                  "detail": "Battery connection",
+                  "positionEvidence": {
+                    "id": "connector72",
+                    "label": "VBAT",
+                    "boardPad": "X1:2",
+                    "net": "VBAT",
+                    "boardMm": {
+                      "x": 11.795,
+                      "y": 15.604
+                    },
+                    "status": "port-net-matched-location-unverified",
+                    "positionErrorMm": null
+                  }
+                },
+                {
+                  "id": "connector42",
+                  "label": "VBUS",
+                  "number": "connector42",
+                  "electricalType": null,
+                  "x": 123.428,
+                  "y": 12.391,
+                  "kind": "unknown",
+                  "locked": false,
+                  "detail": "USB 5 V when connected",
+                  "positionEvidence": {
+                    "id": "connector42",
+                    "label": "VBUS",
+                    "boardPad": "JP3:3",
+                    "net": "VBUS",
+                    "boardMm": {
+                      "x": 21.59,
+                      "y": 21.59
+                    },
+                    "status": "board-position-matched",
+                    "positionErrorMm": 0
+                  }
+                },
+                {
+                  "id": "connector6",
+                  "label": "VSENSOR",
+                  "number": "connector6",
+                  "electricalType": null,
+                  "x": 3.347,
+                  "y": 55.819,
+                  "kind": "unknown",
+                  "locked": false,
+                  "detail": "Switched sensor supply; verify enable state",
+                  "positionEvidence": {
+                    "id": "connector6",
+                    "label": "VSENSOR",
+                    "boardPad": "CONN1:2",
+                    "net": "VSENSOR",
+                    "boardMm": {
+                      "x": 24.546,
+                      "y": 10.93
+                    },
+                    "status": "port-net-matched-location-unverified",
+                    "positionErrorMm": null
+                  }
+                },
+                {
+                  "id": "connector24",
+                  "label": "TXD0",
+                  "number": "connector24",
+                  "electricalType": null,
+                  "x": 31.988,
+                  "y": 93.671,
+                  "kind": "unknown",
+                  "locked": false,
+                  "detail": "UART0 transmit",
+                  "positionEvidence": {
+                    "id": "connector24",
+                    "label": "TXD0",
+                    "boardPad": "JP1:1",
+                    "net": "TXD0",
+                    "boardMm": {
+                      "x": 44.45,
+                      "y": 1.27
+                    },
+                    "status": "board-position-matched",
+                    "positionErrorMm": 0
+                  }
+                },
+                {
+                  "id": "connector25",
+                  "label": "TX",
+                  "number": "connector25",
+                  "electricalType": null,
+                  "x": 42.148,
+                  "y": 93.671,
+                  "kind": "gpio",
+                  "locked": false,
+                  "detail": "UART transmit",
+                  "positionEvidence": {
+                    "id": "connector25",
+                    "label": "TX",
+                    "boardPad": "JP1:2",
+                    "net": "TX",
+                    "boardMm": {
+                      "x": 41.91,
+                      "y": 1.27
+                    },
+                    "status": "board-position-matched",
+                    "positionErrorMm": 0
+                  },
+                  "gpio": 39
+                },
+                {
+                  "id": "connector26",
+                  "label": "RX",
+                  "number": "connector26",
+                  "electricalType": null,
+                  "x": 52.308,
+                  "y": 93.671,
+                  "kind": "gpio",
+                  "locked": false,
+                  "detail": "UART receive",
+                  "positionEvidence": {
+                    "id": "connector26",
+                    "label": "RX",
+                    "boardPad": "JP1:3",
+                    "net": "RX",
+                    "boardMm": {
+                      "x": 39.37,
+                      "y": 1.27
+                    },
+                    "status": "board-position-matched",
+                    "positionErrorMm": 0
+                  },
+                  "gpio": 38
+                },
+                {
+                  "id": "connector27",
+                  "label": "MISO",
+                  "number": "connector27",
+                  "electricalType": null,
+                  "x": 62.468,
+                  "y": 93.671,
+                  "kind": "gpio",
+                  "locked": false,
+                  "detail": "SPI data input to controller",
+                  "positionEvidence": {
+                    "id": "connector27",
+                    "label": "MISO",
+                    "boardPad": "JP1:4",
+                    "net": "MISO",
+                    "boardMm": {
+                      "x": 36.83,
+                      "y": 1.27
+                    },
+                    "status": "board-position-matched",
+                    "positionErrorMm": 0
+                  },
+                  "gpio": 37
+                },
+                {
+                  "id": "connector28",
+                  "label": "MOSI",
+                  "number": "connector28",
+                  "electricalType": null,
+                  "x": 72.628,
+                  "y": 93.671,
+                  "kind": "gpio",
+                  "locked": false,
+                  "detail": "SPI data output from controller",
+                  "positionEvidence": {
+                    "id": "connector28",
+                    "label": "MOSI",
+                    "boardPad": "JP1:5",
+                    "net": "MOSI",
+                    "boardMm": {
+                      "x": 34.29,
+                      "y": 1.27
+                    },
+                    "status": "board-position-matched",
+                    "positionErrorMm": 0
+                  },
+                  "gpio": 35
+                },
+                {
+                  "id": "connector29",
+                  "label": "SCK",
+                  "number": "connector29",
+                  "electricalType": null,
+                  "x": 82.788,
+                  "y": 93.671,
+                  "kind": "gpio",
+                  "locked": false,
+                  "detail": "SPI clock",
+                  "positionEvidence": {
+                    "id": "connector29",
+                    "label": "SCK",
+                    "boardPad": "JP1:6",
+                    "net": "SCK",
+                    "boardMm": {
+                      "x": 31.75,
+                      "y": 1.27
+                    },
+                    "status": "board-position-matched",
+                    "positionErrorMm": 0
+                  },
+                  "gpio": 36
+                },
+                {
+                  "id": "connector30",
+                  "label": "A5",
+                  "number": "connector30",
+                  "electricalType": null,
+                  "x": 92.948,
+                  "y": 93.671,
+                  "kind": "gpio",
+                  "locked": false,
+                  "detail": "Analog input A5",
+                  "positionEvidence": {
+                    "id": "connector30",
+                    "label": "A5",
+                    "boardPad": "JP1:7",
+                    "net": "A5",
+                    "boardMm": {
+                      "x": 29.21,
+                      "y": 1.27
+                    },
+                    "status": "board-position-matched",
+                    "positionErrorMm": 0
+                  },
+                  "gpio": 8
+                },
+                {
+                  "id": "connector31",
+                  "label": "A4",
+                  "number": "connector31",
+                  "electricalType": null,
+                  "x": 103.108,
+                  "y": 93.671,
+                  "kind": "gpio",
+                  "locked": false,
+                  "detail": "Analog input A4",
+                  "positionEvidence": {
+                    "id": "connector31",
+                    "label": "A4",
+                    "boardPad": "JP1:8",
+                    "net": "A4",
+                    "boardMm": {
+                      "x": 26.67,
+                      "y": 1.27
+                    },
+                    "status": "board-position-matched",
+                    "positionErrorMm": 0
+                  },
+                  "gpio": 14
+                },
+                {
+                  "id": "connector32",
+                  "label": "A3",
+                  "number": "connector32",
+                  "electricalType": null,
+                  "x": 113.268,
+                  "y": 93.671,
+                  "kind": "gpio",
+                  "locked": false,
+                  "detail": "Analog input A3",
+                  "positionEvidence": {
+                    "id": "connector32",
+                    "label": "A3",
+                    "boardPad": "JP1:9",
+                    "net": "A3",
+                    "boardMm": {
+                      "x": 24.13,
+                      "y": 1.27
+                    },
+                    "status": "board-position-matched",
+                    "positionErrorMm": 0
+                  },
+                  "gpio": 15
+                },
+                {
+                  "id": "connector33",
+                  "label": "A2",
+                  "number": "connector33",
+                  "electricalType": null,
+                  "x": 123.428,
+                  "y": 93.671,
+                  "kind": "gpio",
+                  "locked": false,
+                  "detail": "Analog input A2",
+                  "positionEvidence": {
+                    "id": "connector33",
+                    "label": "A2",
+                    "boardPad": "JP1:10",
+                    "net": "A2",
+                    "boardMm": {
+                      "x": 21.59,
+                      "y": 1.27
+                    },
+                    "status": "board-position-matched",
+                    "positionErrorMm": 0
+                  },
+                  "gpio": 16
+                },
+                {
+                  "id": "connector34",
+                  "label": "A1",
+                  "number": "connector34",
+                  "electricalType": null,
+                  "x": 133.588,
+                  "y": 93.671,
+                  "kind": "gpio",
+                  "locked": false,
+                  "detail": "Analog input A1",
+                  "positionEvidence": {
+                    "id": "connector34",
+                    "label": "A1",
+                    "boardPad": "JP1:11",
+                    "net": "A1",
+                    "boardMm": {
+                      "x": 19.05,
+                      "y": 1.27
+                    },
+                    "status": "board-position-matched",
+                    "positionErrorMm": 0
+                  },
+                  "gpio": 17
+                },
+                {
+                  "id": "connector35",
+                  "label": "A0",
+                  "number": "connector35",
+                  "electricalType": null,
+                  "x": 143.748,
+                  "y": 93.671,
+                  "kind": "gpio",
+                  "locked": false,
+                  "detail": "Analog input A0",
+                  "positionEvidence": {
+                    "id": "connector35",
+                    "label": "A0",
+                    "boardPad": "JP1:12",
+                    "net": "A0",
+                    "boardMm": {
+                      "x": 16.51,
+                      "y": 1.27
+                    },
+                    "status": "board-position-matched",
+                    "positionErrorMm": 0
+                  },
+                  "gpio": 18
+                },
+                {
+                  "id": "connector39",
+                  "label": "RESET",
+                  "number": "connector39",
+                  "electricalType": null,
+                  "x": 184.388,
+                  "y": 93.671,
+                  "kind": "reset",
+                  "locked": false,
+                  "detail": "Reset input",
+                  "positionEvidence": {
+                    "id": "connector39",
+                    "label": "RESET",
+                    "boardPad": "JP1:16",
+                    "net": "RESET",
+                    "boardMm": {
+                      "x": 6.35,
+                      "y": 1.27
+                    },
+                    "status": "board-position-matched",
+                    "positionErrorMm": 0
+                  }
+                },
+                {
+                  "id": "connector7",
+                  "label": "SDA",
+                  "number": "connector7",
+                  "electricalType": null,
+                  "x": 3.347,
+                  "y": 49.864,
+                  "kind": "gpio",
+                  "locked": false,
+                  "detail": "I2C data, shared with STEMMA QT",
+                  "positionEvidence": {
+                    "id": "connector7",
+                    "label": "SDA",
+                    "boardPad": "CONN1:3",
+                    "net": "SDA",
+                    "boardMm": {
+                      "x": 24.546,
+                      "y": 11.93
+                    },
+                    "status": "port-net-matched-location-unverified",
+                    "positionErrorMm": null
+                  },
+                  "gpio": 3
+                },
+                {
+                  "id": "connector51",
+                  "label": "SDA",
+                  "number": "connector51",
+                  "electricalType": null,
+                  "x": 31.988,
+                  "y": 12.391,
+                  "kind": "gpio",
+                  "locked": false,
+                  "detail": "I2C data, shared with STEMMA QT",
+                  "positionEvidence": {
+                    "id": "connector51",
+                    "label": "SDA",
+                    "boardPad": "JP3:12",
+                    "net": "SDA",
+                    "boardMm": {
+                      "x": 44.45,
+                      "y": 21.59
+                    },
+                    "status": "board-position-matched",
+                    "positionErrorMm": 0
+                  },
+                  "gpio": 3
+                },
+                {
+                  "id": "connector50",
+                  "label": "SCL",
+                  "number": "connector50",
+                  "electricalType": null,
+                  "x": 42.148,
+                  "y": 12.391,
+                  "kind": "gpio",
+                  "locked": false,
+                  "detail": "I2C clock, shared with STEMMA QT",
+                  "positionEvidence": {
+                    "id": "connector50",
+                    "label": "SCL",
+                    "boardPad": "JP3:11",
+                    "net": "SCL",
+                    "boardMm": {
+                      "x": 41.91,
+                      "y": 21.59
+                    },
+                    "status": "board-position-matched",
+                    "positionErrorMm": 0
+                  },
+                  "gpio": 4
+                },
+                {
+                  "id": "connector8",
+                  "label": "SCL",
+                  "number": "connector8",
+                  "electricalType": null,
+                  "x": 3.347,
+                  "y": 43.909,
+                  "kind": "gpio",
+                  "locked": false,
+                  "detail": "I2C clock, shared with STEMMA QT",
+                  "positionEvidence": {
+                    "id": "connector8",
+                    "label": "SCL",
+                    "boardPad": "CONN1:4",
+                    "net": "SCL",
+                    "boardMm": {
+                      "x": 24.546,
+                      "y": 12.93
+                    },
+                    "status": "port-net-matched-location-unverified",
+                    "positionErrorMm": null
+                  },
+                  "gpio": 4
+                },
+                {
+                  "id": "connector49",
+                  "label": "D5",
+                  "number": "connector49",
+                  "electricalType": null,
+                  "x": 52.308,
+                  "y": 12.391,
+                  "kind": "unknown",
+                  "locked": false,
+                  "detail": "Digital I/O",
+                  "positionEvidence": {
+                    "id": "connector49",
+                    "label": "D5",
+                    "boardPad": "JP3:10",
+                    "net": "D5",
+                    "boardMm": {
+                      "x": 39.37,
+                      "y": 21.59
+                    },
+                    "status": "board-position-matched",
+                    "positionErrorMm": 0
+                  }
+                },
+                {
+                  "id": "connector48",
+                  "label": "D6",
+                  "number": "connector48",
+                  "electricalType": null,
+                  "x": 62.468,
+                  "y": 12.391,
+                  "kind": "unknown",
+                  "locked": false,
+                  "detail": "Digital I/O",
+                  "positionEvidence": {
+                    "id": "connector48",
+                    "label": "D6",
+                    "boardPad": "JP3:9",
+                    "net": "D6",
+                    "boardMm": {
+                      "x": 36.83,
+                      "y": 21.59
+                    },
+                    "status": "board-position-matched",
+                    "positionErrorMm": 0
+                  }
+                },
+                {
+                  "id": "connector47",
+                  "label": "D9",
+                  "number": "connector47",
+                  "electricalType": null,
+                  "x": 72.628,
+                  "y": 12.391,
+                  "kind": "unknown",
+                  "locked": false,
+                  "detail": "Digital I/O",
+                  "positionEvidence": {
+                    "id": "connector47",
+                    "label": "D9",
+                    "boardPad": "JP3:8",
+                    "net": "D9",
+                    "boardMm": {
+                      "x": 34.29,
+                      "y": 21.59
+                    },
+                    "status": "board-position-matched",
+                    "positionErrorMm": 0
+                  }
+                },
+                {
+                  "id": "connector46",
+                  "label": "D10",
+                  "number": "connector46",
+                  "electricalType": null,
+                  "x": 82.788,
+                  "y": 12.391,
+                  "kind": "unknown",
+                  "locked": false,
+                  "detail": "Digital I/O",
+                  "positionEvidence": {
+                    "id": "connector46",
+                    "label": "D10",
+                    "boardPad": "JP3:7",
+                    "net": "D10",
+                    "boardMm": {
+                      "x": 31.75,
+                      "y": 21.59
+                    },
+                    "status": "board-position-matched",
+                    "positionErrorMm": 0
+                  }
+                },
+                {
+                  "id": "connector45",
+                  "label": "D11",
+                  "number": "connector45",
+                  "electricalType": null,
+                  "x": 92.948,
+                  "y": 12.391,
+                  "kind": "unknown",
+                  "locked": false,
+                  "detail": "Digital I/O",
+                  "positionEvidence": {
+                    "id": "connector45",
+                    "label": "D11",
+                    "boardPad": "JP3:6",
+                    "net": "D11",
+                    "boardMm": {
+                      "x": 29.21,
+                      "y": 21.59
+                    },
+                    "status": "board-position-matched",
+                    "positionErrorMm": 0
+                  }
+                },
+                {
+                  "id": "connector44",
+                  "label": "D12",
+                  "number": "connector44",
+                  "electricalType": null,
+                  "x": 103.108,
+                  "y": 12.391,
+                  "kind": "unknown",
+                  "locked": false,
+                  "detail": "Digital I/O",
+                  "positionEvidence": {
+                    "id": "connector44",
+                    "label": "D12",
+                    "boardPad": "JP3:5",
+                    "net": "D12",
+                    "boardMm": {
+                      "x": 26.67,
+                      "y": 21.59
+                    },
+                    "status": "board-position-matched",
+                    "positionErrorMm": 0
+                  }
+                },
+                {
+                  "id": "connector43",
+                  "label": "D13",
+                  "number": "connector43",
+                  "electricalType": null,
+                  "x": 113.268,
+                  "y": 12.391,
+                  "kind": "unknown",
+                  "locked": false,
+                  "detail": "Digital I/O",
+                  "positionEvidence": {
+                    "id": "connector43",
+                    "label": "D13",
+                    "boardPad": "JP3:4",
+                    "net": "D13",
+                    "boardMm": {
+                      "x": 24.13,
+                      "y": 21.59
+                    },
+                    "status": "board-position-matched",
+                    "positionErrorMm": 0
+                  }
+                },
+                {
+                  "id": "connector41",
+                  "label": "EN",
+                  "number": "connector41",
+                  "electricalType": null,
+                  "x": 133.588,
+                  "y": 12.391,
+                  "kind": "enable",
+                  "locked": false,
+                  "detail": "Enable input",
+                  "positionEvidence": {
+                    "id": "connector41",
+                    "label": "EN",
+                    "boardPad": "JP3:2",
+                    "net": "EN",
+                    "boardMm": {
+                      "x": 19.05,
+                      "y": 21.59
+                    },
+                    "status": "board-position-matched",
+                    "positionErrorMm": 0
+                  }
+                },
+                {
+                  "id": "connector36",
+                  "label": "GND",
+                  "number": "connector36",
+                  "electricalType": null,
+                  "x": 153.908,
+                  "y": 93.671,
+                  "kind": "ground",
+                  "locked": false,
+                  "detail": "Power and logic ground",
+                  "positionEvidence": {
+                    "id": "connector36",
+                    "label": "GND",
+                    "boardPad": "JP1:13",
+                    "net": "GND",
+                    "boardMm": {
+                      "x": 13.97,
+                      "y": 1.27
+                    },
+                    "status": "board-position-matched",
+                    "positionErrorMm": 0
+                  }
+                },
+                {
+                  "id": "connector5",
+                  "label": "GND",
+                  "number": "connector5",
+                  "electricalType": null,
+                  "x": 3.347,
+                  "y": 61.735,
+                  "kind": "ground",
+                  "locked": false,
+                  "detail": "Power and logic ground",
+                  "positionEvidence": {
+                    "id": "connector5",
+                    "label": "GND",
+                    "boardPad": "CONN1:1",
+                    "net": "GND",
+                    "boardMm": {
+                      "x": 24.546,
+                      "y": 9.93
+                    },
+                    "status": "port-net-matched-location-unverified",
+                    "positionErrorMm": null
+                  }
+                },
+                {
+                  "id": "connector71",
+                  "label": "GND",
+                  "number": "connector71",
+                  "electricalType": null,
+                  "x": 160.606,
+                  "y": 3.851,
+                  "kind": "ground",
+                  "locked": false,
+                  "detail": "Power and logic ground",
+                  "positionEvidence": {
+                    "id": "connector71",
+                    "label": "GND",
+                    "boardPad": "X1:1",
+                    "net": "GND",
+                    "boardMm": {
+                      "x": 9.795,
+                      "y": 15.604
+                    },
+                    "status": "port-net-matched-location-unverified",
+                    "positionErrorMm": null
+                  }
+                }
+              ],
+              "internal": [
+                [
+                  "connector36",
+                  "connector5",
+                  "connector71"
+                ],
+                [
+                  "connector37",
+                  "connector38"
+                ],
+                [
+                  "connector50",
+                  "connector8"
+                ],
+                [
+                  "connector7",
+                  "connector51"
+                ],
+                [
+                  "connector40",
+                  "connector72"
+                ],
+                [
+                  "connector36",
+                  "connector5",
+                  "connector71"
+                ],
+                [
+                  "connector37",
+                  "connector38"
+                ],
+                [
+                  "connector40",
+                  "connector72"
+                ],
+                [
+                  "connector50",
+                  "connector8"
+                ],
+                [
+                  "connector51",
+                  "connector7"
+                ]
+              ],
+              "widthMM": 52.446935999999994,
+              "heightMM": 24.6878602,
+              "dimensionSource": "documented-mm",
+              "displayScale": 1,
+              "props": [],
+              "source": "https://github.com/adafruit/Fritzing-Library",
+              "sourceName": "Adafruit Fritzing Library",
+              "license": "CC BY-SA 3.0",
+              "footprint": null,
+              "datasheet": null,
+              "assetStatus": "source-backed-physical-artwork",
+              "libraryElectricalEvidence": {
+                "identity": "Adafruit ESP32-S3 Reverse TFT Feather",
+                "variant": "adafruit_b2adbcfe96d0f97ca6979475a8838735_1",
+                "source": "https://learn.adafruit.com/esp32-s3-reverse-tft-feather/pinouts",
+                "sources": [
+                  "https://learn.adafruit.com/esp32-s3-reverse-tft-feather/pinouts",
+                  "https://learn.adafruit.com/esp32-s3-reverse-tft-feather/power-management",
+                  "https://github.com/espressif/arduino-esp32/blob/master/variants/adafruit_feather_esp32s3_reversetft/pins_arduino.h",
+                  "https://documentation.espressif.com/esp32-s3_datasheet_en.pdf#page=65"
+                ],
+                "status": "partial",
+                "fields": {
+                  "interfaces": {
+                    "value": [
+                      "GPIO",
+                      "I2C",
+                      "SPI",
+                      "UART"
+                    ],
+                    "source": "https://learn.adafruit.com/esp32-s3-reverse-tft-feather/pinouts"
+                  },
+                  "pinFunctions": {
+                    "value": {
+                      "connector37": "Regulated 3.3 V output",
+                      "connector38": "Regulated 3.3 V output",
+                      "connector40": "Battery connection",
+                      "connector72": "Battery connection",
+                      "connector42": "USB 5 V when connected",
+                      "connector6": "Switched sensor supply; verify enable state",
+                      "connector24": "UART0 transmit",
+                      "connector25": "UART transmit",
+                      "connector26": "UART receive",
+                      "connector27": "SPI data input to controller",
+                      "connector28": "SPI data output from controller",
+                      "connector29": "SPI clock",
+                      "connector30": "Analog input A5",
+                      "connector31": "Analog input A4",
+                      "connector32": "Analog input A3",
+                      "connector33": "Analog input A2",
+                      "connector34": "Analog input A1",
+                      "connector35": "Analog input A0",
+                      "connector39": "Reset input",
+                      "connector7": "I2C data, shared with STEMMA QT",
+                      "connector51": "I2C data, shared with STEMMA QT",
+                      "connector50": "I2C clock, shared with STEMMA QT",
+                      "connector8": "I2C clock, shared with STEMMA QT",
+                      "connector49": "Digital I/O",
+                      "connector48": "Digital I/O",
+                      "connector47": "Digital I/O",
+                      "connector46": "Digital I/O",
+                      "connector45": "Digital I/O",
+                      "connector44": "Digital I/O",
+                      "connector43": "Digital I/O",
+                      "connector41": "Enable input",
+                      "connector36": "Power and logic ground",
+                      "connector5": "Power and logic ground",
+                      "connector71": "Power and logic ground"
+                    },
+                    "source": "https://learn.adafruit.com/esp32-s3-reverse-tft-feather/pinouts"
+                  },
+                  "regulator": {
+                    "value": "3.3 V, 500 mA peak",
+                    "ratingType": "board-guidance",
+                    "condition": "Adafruit warns that continuous 500 mA from 5 V can overheat the regulator.",
+                    "source": "https://learn.adafruit.com/esp32-s3-reverse-tft-feather/pinouts"
+                  },
+                  "powerManagement": {
+                    "value": "USB 5 V or single-cell LiPo; 3.3 V regulator output",
+                    "source": "https://learn.adafruit.com/esp32-s3-reverse-tft-feather/power-management",
+                    "ratingType": "board-guidance",
+                    "condition": "Check battery polarity and thermal limits before powering the board."
+                  },
+                  "controllerGpios": {
+                    "value": {
+                      "SDA": 3,
+                      "SCL": 4,
+                      "MOSI": 35,
+                      "SCK": 36,
+                      "MISO": 37,
+                      "A0": 18,
+                      "A1": 17,
+                      "A2": 16,
+                      "A3": 15,
+                      "A4": 14,
+                      "A5": 8,
+                      "TX": 39,
+                      "RX": 38
+                    },
+                    "source": "https://github.com/espressif/arduino-esp32/blob/master/variants/adafruit_feather_esp32s3_reversetft/pins_arduino.h",
+                    "condition": "Arduino board aliases; other pin numbers are unverified."
+                  },
+                  "digitalInputGuidance": {
+                    "value": "RTC-domain digital inputs: VDD + 0.3 V high ceiling",
+                    "source": "https://documentation.espressif.com/esp32-s3_datasheet_en.pdf#page=65",
+                    "ratingType": "recommended-operating",
+                    "condition": "ESP32-S3 DC characteristics at 3.3 V and 25 °C; VDD is the respective power domain. Board 3.3 V net supplies the module. Other GPIO domains remain unverified."
+                  }
+                },
+                "supplyRails": [],
+                "separateRails": [],
+                "adcInputs": null,
+                "differentialInputs": null,
+                "spiSignals": {},
+                "requiredSpiSelects": [],
+                "signalGuidance": {},
+                "digitalInputGuidance": {
+                  "gpioRange": [
+                    0,
+                    21
+                  ],
+                  "supply": "3.3V",
+                  "ground": "GND",
+                  "supplyRange": [
+                    3,
+                    3.6
+                  ],
+                  "characterizationVoltage": 3.3,
+                  "highMaximumOffset": 0.3,
+                  "highMinimumFactor": 0.75,
+                  "lowMaximumFactor": 0.25,
+                  "source": "https://documentation.espressif.com/esp32-s3_datasheet_en.pdf#page=65",
+                  "condition": "ESP32-S3 DC characteristics at 3.3 V and 25 °C; VDD is the respective power domain. Board 3.3 V net supplies the module. Other GPIO domains remain unverified.",
+                  "pinIds": [
+                    "connector30",
+                    "connector31",
+                    "connector32",
+                    "connector33",
+                    "connector34",
+                    "connector35",
+                    "connector7",
+                    "connector51",
+                    "connector50",
+                    "connector8"
+                  ],
+                  "supplyIds": [
+                    "connector37",
+                    "connector38"
+                  ],
+                  "groundIds": [
+                    "connector36",
+                    "connector5",
+                    "connector71"
+                  ]
+                },
+                "speakerOutput": null,
+                "controllerTarget": "ESP32-S3",
+                "i2cPins": null,
+                "addressStraps": null,
+                "conditions": [
+                  "SDA and SCL have 10 kΩ pull-ups and share the STEMMA QT interface.",
+                  "Enable TFT_I2C_POWER for the TFT and STEMMA QT connector. The onboard display uses SPI.",
+                  "Digital aliases without a documented GPIO number remain unavailable for automatic allocation.",
+                  "The onboard battery monitor may be MAX17048 at 0x36 or LC709203F at 0x0B. Verify the fitted device."
+                ],
+                "conflicts": [],
+                "evidence": [],
+                "unknownFields": [
+                  "complete board absolute limits",
+                  "total board current",
+                  "board thermal limits",
+                  "physical revision"
+                ],
+                "document": {
+                  "name": "Adafruit manufacturer pinout guide",
+                  "variant": "adafruit_b2adbcfe96d0f97ca6979475a8838735_1"
+                },
+                "i2cDefaultAddress": null
+              },
+              "target": "ESP32-S3",
+              "boardLayoutEvidence": {
+                "variant": "adafruit_b2adbcfe96d0f97ca6979475a8838735_1",
+                "libraryRow": "adafruit_b2adbcfe96d",
+                "asset": "/assets/components/pcb-adafruit_b2adbcfe96d0f97ca6979475a8838735_1.svg",
+                "width": 50.8,
+                "height": 22.86,
+                "pins": [
+                  {
+                    "id": "connector24",
+                    "label": "TXD0",
+                    "x": 0.8750000000000001,
+                    "y": 0.9444444444444444,
+                    "positionBasis": "pcb-pad"
+                  },
+                  {
+                    "id": "connector25",
+                    "label": "TX",
+                    "x": 0.825,
+                    "y": 0.9444444444444444,
+                    "positionBasis": "pcb-pad"
+                  },
+                  {
+                    "id": "connector26",
+                    "label": "RX",
+                    "x": 0.775,
+                    "y": 0.9444444444444444,
+                    "positionBasis": "pcb-pad"
+                  },
+                  {
+                    "id": "connector27",
+                    "label": "MISO",
+                    "x": 0.725,
+                    "y": 0.9444444444444444,
+                    "positionBasis": "pcb-pad"
+                  },
+                  {
+                    "id": "connector28",
+                    "label": "MOSI",
+                    "x": 0.675,
+                    "y": 0.9444444444444444,
+                    "positionBasis": "pcb-pad"
+                  },
+                  {
+                    "id": "connector29",
+                    "label": "SCK",
+                    "x": 0.625,
+                    "y": 0.9444444444444444,
+                    "positionBasis": "pcb-pad"
+                  },
+                  {
+                    "id": "connector30",
+                    "label": "A5",
+                    "x": 0.5750000000000001,
+                    "y": 0.9444444444444444,
+                    "positionBasis": "pcb-pad"
+                  },
+                  {
+                    "id": "connector31",
+                    "label": "A4",
+                    "x": 0.525,
+                    "y": 0.9444444444444444,
+                    "positionBasis": "pcb-pad"
+                  },
+                  {
+                    "id": "connector32",
+                    "label": "A3",
+                    "x": 0.47500000000000003,
+                    "y": 0.9444444444444444,
+                    "positionBasis": "pcb-pad"
+                  },
+                  {
+                    "id": "connector33",
+                    "label": "A2",
+                    "x": 0.42500000000000004,
+                    "y": 0.9444444444444444,
+                    "positionBasis": "pcb-pad"
+                  },
+                  {
+                    "id": "connector34",
+                    "label": "A1",
+                    "x": 0.37500000000000006,
+                    "y": 0.9444444444444444,
+                    "positionBasis": "pcb-pad"
+                  },
+                  {
+                    "id": "connector35",
+                    "label": "A0",
+                    "x": 0.32500000000000007,
+                    "y": 0.9444444444444444,
+                    "positionBasis": "pcb-pad"
+                  },
+                  {
+                    "id": "connector36",
+                    "label": "GND",
+                    "x": 0.275,
+                    "y": 0.9444444444444444,
+                    "positionBasis": "pcb-pad"
+                  },
+                  {
+                    "id": "connector37",
+                    "label": "3.3V",
+                    "x": 0.225,
+                    "y": 0.9444444444444444,
+                    "positionBasis": "pcb-pad"
+                  },
+                  {
+                    "id": "connector38",
+                    "label": "3.3V",
+                    "x": 0.17500000000000002,
+                    "y": 0.9444444444444444,
+                    "positionBasis": "pcb-pad"
+                  },
+                  {
+                    "id": "connector39",
+                    "label": "RESET",
+                    "x": 0.125,
+                    "y": 0.9444444444444444,
+                    "positionBasis": "pcb-pad"
+                  },
+                  {
+                    "id": "connector40",
+                    "label": "VBAT",
+                    "x": 0.32500000000000007,
+                    "y": 0.05555555555555554,
+                    "positionBasis": "pcb-pad"
+                  },
+                  {
+                    "id": "connector41",
+                    "label": "EN",
+                    "x": 0.37500000000000006,
+                    "y": 0.05555555555555554,
+                    "positionBasis": "pcb-pad"
+                  },
+                  {
+                    "id": "connector42",
+                    "label": "VBUS",
+                    "x": 0.42500000000000004,
+                    "y": 0.05555555555555554,
+                    "positionBasis": "pcb-pad"
+                  },
+                  {
+                    "id": "connector43",
+                    "label": "D13",
+                    "x": 0.47500000000000003,
+                    "y": 0.05555555555555554,
+                    "positionBasis": "pcb-pad"
+                  },
+                  {
+                    "id": "connector44",
+                    "label": "D12",
+                    "x": 0.525,
+                    "y": 0.05555555555555554,
+                    "positionBasis": "pcb-pad"
+                  },
+                  {
+                    "id": "connector45",
+                    "label": "D11",
+                    "x": 0.5750000000000001,
+                    "y": 0.05555555555555554,
+                    "positionBasis": "pcb-pad"
+                  },
+                  {
+                    "id": "connector46",
+                    "label": "D10",
+                    "x": 0.625,
+                    "y": 0.05555555555555554,
+                    "positionBasis": "pcb-pad"
+                  },
+                  {
+                    "id": "connector47",
+                    "label": "D9",
+                    "x": 0.675,
+                    "y": 0.05555555555555554,
+                    "positionBasis": "pcb-pad"
+                  },
+                  {
+                    "id": "connector48",
+                    "label": "D6",
+                    "x": 0.725,
+                    "y": 0.05555555555555554,
+                    "positionBasis": "pcb-pad"
+                  },
+                  {
+                    "id": "connector49",
+                    "label": "D5",
+                    "x": 0.775,
+                    "y": 0.05555555555555554,
+                    "positionBasis": "pcb-pad"
+                  },
+                  {
+                    "id": "connector50",
+                    "label": "SCL",
+                    "x": 0.825,
+                    "y": 0.05555555555555554,
+                    "positionBasis": "pcb-pad"
+                  },
+                  {
+                    "id": "connector51",
+                    "label": "SDA",
+                    "x": 0.8750000000000001,
+                    "y": 0.05555555555555554,
+                    "positionBasis": "pcb-pad"
+                  },
+                  {
+                    "id": "connector5",
+                    "label": "GND",
+                    "x": 0.4831889763779528,
+                    "y": 0.5656167979002624,
+                    "positionBasis": "pcb-pad"
+                  },
+                  {
+                    "id": "connector6",
+                    "label": "VSENSOR",
+                    "x": 0.4831889763779528,
+                    "y": 0.5218722659667542,
+                    "positionBasis": "pcb-pad"
+                  },
+                  {
+                    "id": "connector7",
+                    "label": "SDA",
+                    "x": 0.4831889763779528,
+                    "y": 0.4781277340332458,
+                    "positionBasis": "pcb-pad"
+                  },
+                  {
+                    "id": "connector8",
+                    "label": "SCL",
+                    "x": 0.4831889763779528,
+                    "y": 0.4343832020997375,
+                    "positionBasis": "pcb-pad"
+                  },
+                  {
+                    "id": "connector71",
+                    "label": "GND",
+                    "x": 0.19281496062992126,
+                    "y": 0.3174103237095363,
+                    "positionBasis": "pcb-pad"
+                  },
+                  {
+                    "id": "connector72",
+                    "label": "VBAT",
+                    "x": 0.23218503937007876,
+                    "y": 0.3174103237095363,
+                    "positionBasis": "pcb-pad"
+                  }
+                ],
+                "assembledUnverifiedPinIds": [
+                  "connector5",
+                  "connector6",
+                  "connector7",
+                  "connector8",
+                  "connector71",
+                  "connector72"
+                ],
+                "source": "https://github.com/adafruit/Adafruit-ESP32-S3-Reverse-TFT-Feather-PCB/blob/633459d74623227a18f7c4b1594db0840ba5592d/Adafruit%20ESP32-S3%20Reverse%20TFT%20Feather.brd",
+                "revision": "633459d74623227a18f7c4b1594db0840ba5592d",
+                "license": "CC BY-SA 3.0",
+                "sha256": "af760d002fb4a645a7e40f48b2b1b82fc0b280c41e40fdbfc90ce77b189775ef"
+              }
+            },
+            "name": "Adafruit ESP32-S3 Reverse TFT Feather",
+            "variant": "adafruit_b2adbcfe96d0f97ca6979475a8838735_1",
+            "manufacturer": "kattni",
+            "electricalEvidence": {
+              "identity": "Adafruit ESP32-S3 Reverse TFT Feather",
+              "variant": "adafruit_b2adbcfe96d0f97ca6979475a8838735_1",
+              "source": "https://learn.adafruit.com/esp32-s3-reverse-tft-feather/pinouts",
+              "sources": [
+                "https://learn.adafruit.com/esp32-s3-reverse-tft-feather/pinouts",
+                "https://learn.adafruit.com/esp32-s3-reverse-tft-feather/power-management",
+                "https://github.com/espressif/arduino-esp32/blob/master/variants/adafruit_feather_esp32s3_reversetft/pins_arduino.h",
+                "https://documentation.espressif.com/esp32-s3_datasheet_en.pdf#page=65"
+              ],
+              "status": "partial",
+              "fields": {
+                "interfaces": {
+                  "value": [
+                    "GPIO",
+                    "I2C",
+                    "SPI",
+                    "UART"
+                  ],
+                  "source": "https://learn.adafruit.com/esp32-s3-reverse-tft-feather/pinouts"
+                },
+                "pinFunctions": {
+                  "value": {
+                    "connector37": "Regulated 3.3 V output",
+                    "connector38": "Regulated 3.3 V output",
+                    "connector40": "Battery connection",
+                    "connector72": "Battery connection",
+                    "connector42": "USB 5 V when connected",
+                    "connector6": "Switched sensor supply; verify enable state",
+                    "connector24": "UART0 transmit",
+                    "connector25": "UART transmit",
+                    "connector26": "UART receive",
+                    "connector27": "SPI data input to controller",
+                    "connector28": "SPI data output from controller",
+                    "connector29": "SPI clock",
+                    "connector30": "Analog input A5",
+                    "connector31": "Analog input A4",
+                    "connector32": "Analog input A3",
+                    "connector33": "Analog input A2",
+                    "connector34": "Analog input A1",
+                    "connector35": "Analog input A0",
+                    "connector39": "Reset input",
+                    "connector7": "I2C data, shared with STEMMA QT",
+                    "connector51": "I2C data, shared with STEMMA QT",
+                    "connector50": "I2C clock, shared with STEMMA QT",
+                    "connector8": "I2C clock, shared with STEMMA QT",
+                    "connector49": "Digital I/O",
+                    "connector48": "Digital I/O",
+                    "connector47": "Digital I/O",
+                    "connector46": "Digital I/O",
+                    "connector45": "Digital I/O",
+                    "connector44": "Digital I/O",
+                    "connector43": "Digital I/O",
+                    "connector41": "Enable input",
+                    "connector36": "Power and logic ground",
+                    "connector5": "Power and logic ground",
+                    "connector71": "Power and logic ground"
+                  },
+                  "source": "https://learn.adafruit.com/esp32-s3-reverse-tft-feather/pinouts"
+                },
+                "regulator": {
+                  "value": "3.3 V, 500 mA peak",
+                  "ratingType": "board-guidance",
+                  "condition": "Adafruit warns that continuous 500 mA from 5 V can overheat the regulator.",
+                  "source": "https://learn.adafruit.com/esp32-s3-reverse-tft-feather/pinouts"
+                },
+                "powerManagement": {
+                  "value": "USB 5 V or single-cell LiPo; 3.3 V regulator output",
+                  "source": "https://learn.adafruit.com/esp32-s3-reverse-tft-feather/power-management",
+                  "ratingType": "board-guidance",
+                  "condition": "Check battery polarity and thermal limits before powering the board."
+                },
+                "controllerGpios": {
+                  "value": {
+                    "SDA": 3,
+                    "SCL": 4,
+                    "MOSI": 35,
+                    "SCK": 36,
+                    "MISO": 37,
+                    "A0": 18,
+                    "A1": 17,
+                    "A2": 16,
+                    "A3": 15,
+                    "A4": 14,
+                    "A5": 8,
+                    "TX": 39,
+                    "RX": 38
+                  },
+                  "source": "https://github.com/espressif/arduino-esp32/blob/master/variants/adafruit_feather_esp32s3_reversetft/pins_arduino.h",
+                  "condition": "Arduino board aliases; other pin numbers are unverified."
+                },
+                "digitalInputGuidance": {
+                  "value": "RTC-domain digital inputs: VDD + 0.3 V high ceiling",
+                  "source": "https://documentation.espressif.com/esp32-s3_datasheet_en.pdf#page=65",
+                  "ratingType": "recommended-operating",
+                  "condition": "ESP32-S3 DC characteristics at 3.3 V and 25 °C; VDD is the respective power domain. Board 3.3 V net supplies the module. Other GPIO domains remain unverified."
+                }
+              },
+              "supplyRails": [],
+              "separateRails": [],
+              "adcInputs": null,
+              "differentialInputs": null,
+              "spiSignals": {},
+              "requiredSpiSelects": [],
+              "signalGuidance": {},
+              "digitalInputGuidance": {
+                "gpioRange": [
+                  0,
+                  21
+                ],
+                "supply": "3.3V",
+                "ground": "GND",
+                "supplyRange": [
+                  3,
+                  3.6
+                ],
+                "characterizationVoltage": 3.3,
+                "highMaximumOffset": 0.3,
+                "highMinimumFactor": 0.75,
+                "lowMaximumFactor": 0.25,
+                "source": "https://documentation.espressif.com/esp32-s3_datasheet_en.pdf#page=65",
+                "condition": "ESP32-S3 DC characteristics at 3.3 V and 25 °C; VDD is the respective power domain. Board 3.3 V net supplies the module. Other GPIO domains remain unverified.",
+                "pinIds": [
+                  "connector30",
+                  "connector31",
+                  "connector32",
+                  "connector33",
+                  "connector34",
+                  "connector35",
+                  "connector7",
+                  "connector51",
+                  "connector50",
+                  "connector8"
+                ],
+                "supplyIds": [
+                  "connector37",
+                  "connector38"
+                ],
+                "groundIds": [
+                  "connector36",
+                  "connector5",
+                  "connector71"
+                ]
+              },
+              "speakerOutput": null,
+              "controllerTarget": "ESP32-S3",
+              "i2cPins": null,
+              "addressStraps": null,
+              "conditions": [
+                "SDA and SCL have 10 kΩ pull-ups and share the STEMMA QT interface.",
+                "Enable TFT_I2C_POWER for the TFT and STEMMA QT connector. The onboard display uses SPI.",
+                "Digital aliases without a documented GPIO number remain unavailable for automatic allocation.",
+                "The onboard battery monitor may be MAX17048 at 0x36 or LC709203F at 0x0B. Verify the fitted device."
+              ],
+              "conflicts": [],
+              "evidence": [],
+              "unknownFields": [
+                "complete board absolute limits",
+                "total board current",
+                "board thermal limits",
+                "physical revision"
+              ],
+              "document": {
+                "name": "Adafruit manufacturer pinout guide",
+                "variant": "adafruit_b2adbcfe96d0f97ca6979475a8838735_1"
+              },
+              "i2cDefaultAddress": null
+            },
+            "componentKind": "controller",
+            "ma": null,
+            "volts": null,
+            "count": 1,
+            "controller": true,
+            "board": "Adafruit ESP32-S3 Reverse TFT Feather",
+            "ports": [
+              39,
+              38,
+              37,
+              35,
+              36,
+              8,
+              14,
+              15,
+              16,
+              17,
+              18,
+              3,
+              4
+            ],
+            "signals": [],
+            "inputLimit": 3.3,
+            "outputHigh": 3.3,
+            "x": 448,
+            "y": 224,
+            "instanceId": "physical:adafruit_b2adbcfe96d",
+            "controllerId": "physical:adafruit_b2adbcfe96d",
+            "limit": 3.3,
+            "electricalProfile": {
+              "identity": "Adafruit ESP32-S3 Reverse TFT Feather",
+              "variant": "adafruit_b2adbcfe96d0f97ca6979475a8838735_1",
+              "identityRecord": null,
+              "fields": {
+                "interfaces": {
+                  "value": [
+                    "GPIO",
+                    "I2C",
+                    "SPI",
+                    "UART"
+                  ],
+                  "source": "https://learn.adafruit.com/esp32-s3-reverse-tft-feather/pinouts"
+                },
+                "pinFunctions": {
+                  "value": {
+                    "connector37": "Regulated 3.3 V output",
+                    "connector38": "Regulated 3.3 V output",
+                    "connector40": "Battery connection",
+                    "connector72": "Battery connection",
+                    "connector42": "USB 5 V when connected",
+                    "connector6": "Switched sensor supply; verify enable state",
+                    "connector24": "UART0 transmit",
+                    "connector25": "UART transmit",
+                    "connector26": "UART receive",
+                    "connector27": "SPI data input to controller",
+                    "connector28": "SPI data output from controller",
+                    "connector29": "SPI clock",
+                    "connector30": "Analog input A5",
+                    "connector31": "Analog input A4",
+                    "connector32": "Analog input A3",
+                    "connector33": "Analog input A2",
+                    "connector34": "Analog input A1",
+                    "connector35": "Analog input A0",
+                    "connector39": "Reset input",
+                    "connector7": "I2C data, shared with STEMMA QT",
+                    "connector51": "I2C data, shared with STEMMA QT",
+                    "connector50": "I2C clock, shared with STEMMA QT",
+                    "connector8": "I2C clock, shared with STEMMA QT",
+                    "connector49": "Digital I/O",
+                    "connector48": "Digital I/O",
+                    "connector47": "Digital I/O",
+                    "connector46": "Digital I/O",
+                    "connector45": "Digital I/O",
+                    "connector44": "Digital I/O",
+                    "connector43": "Digital I/O",
+                    "connector41": "Enable input",
+                    "connector36": "Power and logic ground",
+                    "connector5": "Power and logic ground",
+                    "connector71": "Power and logic ground"
+                  },
+                  "source": "https://learn.adafruit.com/esp32-s3-reverse-tft-feather/pinouts"
+                },
+                "regulator": {
+                  "value": "3.3 V, 500 mA peak",
+                  "ratingType": "board-guidance",
+                  "condition": "Adafruit warns that continuous 500 mA from 5 V can overheat the regulator.",
+                  "source": "https://learn.adafruit.com/esp32-s3-reverse-tft-feather/pinouts"
+                },
+                "powerManagement": {
+                  "value": "USB 5 V or single-cell LiPo; 3.3 V regulator output",
+                  "source": "https://learn.adafruit.com/esp32-s3-reverse-tft-feather/power-management",
+                  "ratingType": "board-guidance",
+                  "condition": "Check battery polarity and thermal limits before powering the board."
+                },
+                "controllerGpios": {
+                  "value": {
+                    "SDA": 3,
+                    "SCL": 4,
+                    "MOSI": 35,
+                    "SCK": 36,
+                    "MISO": 37,
+                    "A0": 18,
+                    "A1": 17,
+                    "A2": 16,
+                    "A3": 15,
+                    "A4": 14,
+                    "A5": 8,
+                    "TX": 39,
+                    "RX": 38
+                  },
+                  "source": "https://github.com/espressif/arduino-esp32/blob/master/variants/adafruit_feather_esp32s3_reversetft/pins_arduino.h",
+                  "condition": "Arduino board aliases; other pin numbers are unverified."
+                },
+                "digitalInputGuidance": {
+                  "value": "RTC-domain digital inputs: VDD + 0.3 V high ceiling",
+                  "source": "https://documentation.espressif.com/esp32-s3_datasheet_en.pdf#page=65",
+                  "ratingType": "recommended-operating",
+                  "condition": "ESP32-S3 DC characteristics at 3.3 V and 25 °C; VDD is the respective power domain. Board 3.3 V net supplies the module. Other GPIO domains remain unverified."
+                }
+              },
+              "conditions": [
+                "SDA and SCL have 10 kΩ pull-ups and share the STEMMA QT interface.",
+                "Enable TFT_I2C_POWER for the TFT and STEMMA QT connector. The onboard display uses SPI.",
+                "Digital aliases without a documented GPIO number remain unavailable for automatic allocation.",
+                "The onboard battery monitor may be MAX17048 at 0x36 or LC709203F at 0x0B. Verify the fitted device."
+              ],
+              "source": "https://learn.adafruit.com/esp32-s3-reverse-tft-feather/pinouts",
+              "sources": [
+                "https://learn.adafruit.com/esp32-s3-reverse-tft-feather/pinouts",
+                "https://learn.adafruit.com/esp32-s3-reverse-tft-feather/power-management",
+                "https://github.com/espressif/arduino-esp32/blob/master/variants/adafruit_feather_esp32s3_reversetft/pins_arduino.h",
+                "https://documentation.espressif.com/esp32-s3_datasheet_en.pdf#page=65"
+              ],
+              "conflicts": [],
+              "validation": null,
+              "evidence": [],
+              "unknownFields": [
+                "complete board absolute limits",
+                "total board current",
+                "board thermal limits",
+                "physical revision"
+              ],
+              "document": {
+                "name": "Adafruit manufacturer pinout guide",
+                "variant": "adafruit_b2adbcfe96d0f97ca6979475a8838735_1"
+              },
+              "registryProfile": null,
+              "status": "partial"
+            }
+          },
+          {
+            "definition": {
+              "name": "Virtual DC supply",
+              "type": "module",
+              "art": "physical",
+              "asset": "/assets/components/virtual-dc-supply.svg",
+              "w": 160,
+              "h": 100,
+              "assetStatus": "virtual-instrument",
+              "note": "Ideal virtual instrument · simulation only",
+              "pads": [
+                {
+                  "id": "positive",
+                  "label": "+",
+                  "kind": "power",
+                  "x": 20,
+                  "y": 76
+                },
+                {
+                  "id": "negative",
+                  "label": "GND",
+                  "kind": "ground",
+                  "x": 140,
+                  "y": 76
+                }
+              ]
+            },
+            "name": "Virtual DC supply",
+            "variant": "Virtual DC supply",
+            "manufacturer": null,
+            "componentKind": "unknown",
+            "ma": null,
+            "volts": null,
+            "count": 1,
+            "signals": [],
+            "x": 624,
+            "y": 48,
+            "instanceId": "component-2",
+            "electricalEvidence": null,
+            "simulation": {
+              "model": "dc-supply",
+              "voltageV": 3.3,
+              "currentLimitA": 0.5,
+              "terminals": [
+                "positive",
+                "negative"
+              ],
+              "provenance": "User-configured virtual instrument"
+            }
+          }
+        ],
+        "board": "Adafruit ESP32-S3 Reverse TFT Feather",
+        "ports": [
+          39,
+          38,
+          37,
+          35,
+          36,
+          8,
+          14,
+          15,
+          16,
+          17,
+          18,
+          3,
+          4
+        ],
+        "limit": 3.3,
+        "outputHigh": 3.3,
+        "wires": [
+          [
+            {
+              "i": 0,
+              "pad": "connector6"
+            },
+            {
+              "i": 2,
+              "pad": "positive"
+            }
+          ],
+          [
+            {
+              "i": 0,
+              "pad": "connector8"
+            },
+            {
+              "i": 2,
+              "pad": "negative"
+            }
+          ],
+          [
+            {
+              "i": 0,
+              "pad": "connector11"
+            },
+            {
+              "i": 1,
+              "pad": "connector49"
+            }
+          ],
+          [
+            {
+              "i": 0,
+              "pad": "connector9"
+            },
+            {
+              "i": 1,
+              "pad": "connector48"
+            }
+          ]
+        ]
+      }
+    ],
+    "architecture": {
+      "version": 1,
+      "nodes": [],
+      "edges": [],
+      "groups": [],
+      "camera": {
+        "x": 0,
+        "y": 0,
+        "scale": 1
+      }
+    }
+  }
+}

@@ -28,10 +28,15 @@ async function main(){
     const info=await page.evaluate(b=>{
      const lib=window.CircuitMindPhysicalLibrary,p=lib.profiles.find(p=>p.variant===b.variant&&p.boardPinEvidence)
      const anchor=lib.search('Resistor').find(p=>p.pads.length===2&&p.pads.every(a=>!a.locked))
-     return {id:p.id,name:p.name,assetStatus:p.assetStatus,layout:!!p.boardLayoutEvidence,anchor:{id:anchor.id,name:anchor.name,pin:anchor.pads[0].id},pins:p.pads}
+     return {id:p.id,name:p.name,assetStatus:p.assetStatus,layout:!!p.boardLayoutEvidence,
+      layoutUnverified:p.boardLayoutEvidence?.assembledUnverifiedPinIds||[],anchor:{id:anchor.id,name:anchor.name,pin:anchor.pads[0].id},pins:p.pads}
     },board)
     const complete=board.pins.every(p=>p.status==='board-position-matched')
-    assert.equal(info.layout,complete,'Only fully position-matched boards may use the PCB layout')
+    if(complete)assert.equal(info.layout,true,'Fully matched boards expose the PCB layout')
+    if(info.layout&&!complete){
+     assert.deepEqual([...info.layoutUnverified].sort(),board.pins.filter(p=>p.status!=='board-position-matched').map(p=>p.id).sort(),
+      'Every assembled position without proof must be explicitly marked unverified')
+    }
     await place(info.anchor.name,info.anchor.id);await place(info.name,info.id)
     await page.locator('#fit').click()
     await page.waitForFunction(()=>[...document.querySelectorAll('#map image[data-artwork-image]')].every(i=>i.dataset.artworkLoaded==='true'))
@@ -49,7 +54,12 @@ async function main(){
      await dialog.getByRole('button',{name:'View manufacturer PCB layout'}).waitFor()
     }
     assert.equal(await dialog.locator('.pin-map-entry').count(),info.pins.length)
-    assert.equal(await dialog.locator('a').getAttribute('href'),board.source)
+    assert.equal(await dialog.locator('a').first().getAttribute('href'),board.source)
+    await dialog.getByText('Per-terminal verification',{exact:true}).click()
+    const evidenceRows=await dialog.locator('details p').allTextContents()
+    assert.equal(evidenceRows.length,info.pins.length)
+    assert.ok(evidenceRows.some(row=>row.includes('Manufacturer PCB pad')))
+    await dialog.getByText('Per-terminal verification',{exact:true}).click()
     const labels=await dialog.locator('.pin-map-entry').evaluateAll(nodes=>nodes.map(n=>({id:n.dataset.pinId,label:n.querySelector('text').textContent,detail:n.querySelector('title').textContent})))
     for(const p of board.pins){
      const label=labels.find(l=>l.id===p.id)

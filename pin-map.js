@@ -2,6 +2,32 @@
 // component definition used by the canvas and electrical netlist.
 (function(root){
  'use strict'
+ // Keep function evidence separate from physical position evidence. A PCB
+ // solder pad and an assembled connector mating point are different things.
+ function terminalEvidence(part,current){
+  const secure=v=>{try{return new URL(v).protocol==='https:'?v:null}catch{return null}}
+  const same=!!current&&part.id===current.id&&part.variant===current.variant&&
+   part.asset===current.asset&&part.w===current.w&&part.h===current.h&&
+   Array.isArray(part.pads)&&part.pads.length===current.pads.length&&part.pads.every(p=>
+    current.pads.some(q=>q.id===p.id&&q.label===p.label&&q.x===p.x&&q.y===p.y))
+  const evidence=same?current.libraryElectricalEvidence:null, pkg=evidence?.packagePinout
+  const signature=root.CircuitMindPinSignature||(typeof require==='function'?require('./pin-agreement-signature'):null)
+  const formatter=root.CircuitMindPinLabel||(typeof require==='function'?require('./pin-label'):null)
+  const packageOK=pkg?.scope==='manufacturer-package-pinout'&&pkg.totalPins===part.pads.length&&
+   pkg.matchedPins===part.pads.length&&signature?.(part.pads.map(p=>[p.id,p.label,p.x,p.y]))===pkg.signature
+  return (part.pads||[]).map(pin=>{
+   const board=same?current.pads.find(p=>p.id===pin.id)?.positionEvidence:null
+   const header=same?(current.pads.find(p=>p.id===pin.id)?.headerDocumentation||pin.headerDocumentation):null
+   const boardSource=secure(current?.boardPinEvidence?.source)
+   const functionSource=packageOK?secure(pkg.source):
+    board&&board.label===pin.label?boardSource:
+    header?.status==='function-matched'?secure(header.source):null
+   const positionSource=board?.status==='board-position-matched'&&board.label===pin.label?boardSource:null
+   return {id:pin.id,label:formatter?.format(pin.label).text||pin.label,functionSource,positionSource,
+    position:positionSource?'Manufacturer PCB pad':packageOK&&secure(pkg.source)?'Package projection':'Unverified',
+    boardPad:positionSource?board.boardPad:null}
+  })
+ }
  function layout(part){
   // Illustrated board headers have measured image centers. Keep their labels
   // beside the corresponding row, including the first and last pins.
@@ -141,12 +167,26 @@
    link.textContent='Manufacturer board source · '+part.boardPinEvidence.revision.slice(0,12)
    credit.append(link,' · '+part.boardPinEvidence.license+' · '+part.boardPinEvidence.attribution);dialog.append(credit)
   }
+  const evidenceDetails=document.createElement('details'),summary=document.createElement('summary')
+  summary.textContent='Per-terminal verification';evidenceDetails.append(summary)
+  const current=root.CircuitMindPhysicalLibrary?.get(part.id,part.variant)
+  for(const pin of terminalEvidence(part,current)){
+   const row=document.createElement('p')
+   row.textContent=pin.label+' · '+pin.id+' · Function '+(pin.functionSource?'documented':'unverified')+
+    ' · '+pin.position+(pin.boardPad?' ('+pin.boardPad+')':'')+' '
+   for(const [label,url] of [['Function source',pin.functionSource],['Position source',pin.positionSource]]){
+    if(!url)continue
+    const link=document.createElement('a');link.href=url;link.target='_blank';link.rel='noopener noreferrer';link.textContent=label+' ';row.append(link)
+   }
+   evidenceDetails.append(row)
+  }
+  dialog.append(evidenceDetails)
   dialog.append(scroll);document.body.append(dialog)
   dialog.addEventListener('close',()=>dialog.remove(),{once:true})
   dialog.showModal();if(typeof HardwareArt!=='undefined')HardwareArt.bind(svg)
   return dialog
  }
- const api={layout,open}
+ const api={layout,open,terminalEvidence}
  if(typeof module!=='undefined')module.exports=api
  else root.CircuitMindPinMap=api
 })(typeof window!=='undefined'?window:globalThis)

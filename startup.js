@@ -43,14 +43,27 @@ $('scanProject').onclick=()=>{
  let count=0
  report.audits.forEach((audit,i)=>{
   const {circuit,issues,scan,checks,supporting:extra}=auditStudioCircuit(project.circuits[i],i,audit)
+  const section=document.createElement('section');section.className='scan-circuit'
   const button=document.createElement('button')
   button.textContent=circuit+' · '+checks.length+' checks · '+issues.length+' findings ↗'
   button.onclick=()=>{$('scanDialog').close();selectCircuit(i);go('Studio')}
-  $('scanDetails').append(button)
-  for(const [kind,text] of issues)reviewLine('scanDetails',kind,text)
-  for(const item of scan.requirements)reviewLine('scanDetails',item.state+' · '+item.id,item.detail)
-  for(const warning of scan.warnings)reviewLine('scanDetails','Incomplete',warning)
-  extra.forEach(f=>reviewLine('scanDetails',f.severity+' · '+f.kind,f.component+': '+f.reason))
+  section.append(button)
+  const group=(title,rows,open=false)=>{
+   if(!rows.length)return
+   const details=document.createElement('details'),heading=document.createElement('summary')
+   details.open=open;heading.textContent=title+' · '+rows.length;details.append(heading)
+   for(const [kind,text] of rows){
+    const row=document.createElement('div'),label=document.createElement('strong'),body=document.createElement('p')
+    row.className='scan-finding';label.textContent=kind;body.textContent=text
+    row.append(label,body);details.append(row)
+   }
+   section.append(details)
+  }
+  group('Circuit findings',issues,true)
+  group('Supporting requirements',scan.requirements.map(item=>[item.state+' · '+item.id,item.detail]))
+  group('Incomplete checks',scan.warnings.map(warning=>['Incomplete',warning]))
+  group('Dependency findings',extra.map(f=>[f.severity+' · '+f.kind,f.component+': '+f.reason]))
+  $('scanDetails').append(section)
   count+=scan.requirements.length+extra.length
  })
  $('scanSummary').textContent=report.audits.length+' circuits reviewed · '+count+' dependency checks. Ratings and return paths are user inputs. Battery protection, transients and actual wiring remain unverified.'

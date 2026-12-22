@@ -460,3 +460,30 @@ test('TI FET amplifiers preserve variants and assess actual rail-relative input 
   assert.ok(!scan().some(f=>f.rule==='CM-AMP-002'||f.rule==='CM-AMP-003'))
  }
 })
+
+test('ST analog variants use their own pinouts, ratings and evidence',()=>{
+ const lib=registry()
+ for(const [name,id,high,low,expected,maximum] of [
+  ['LM324DT','physical:15a8f8e9bce7edc50cea','4','11','verified',30],
+  ['LM358DT','physical:d95e653910d29e5c3de7','8','4','verified',30],
+  ['LM393DT','physical:d1d4bbaea73e35fcb367','8','4','verified',36],
+  ['LM339DT','physical:c1e8f96384b1cc5425ae','3','12','partial',32]]){
+  const p=lib.search(name).find(p=>p.id===id),e=p.libraryElectricalEvidence
+  assert.equal(summarize(p).status,expected)
+  assert.equal(e.fields.operatingVoltage.normalized.maximum,maximum)
+  assert.ok(e.source.startsWith('https://www.st.com/'))
+  assert.equal(evidenceFor({...p,variant:'other'}),null)
+  const {positiveId:pos,negativeId:neg}=e.amplifierInputs.channels[0]
+  const ids=[high,low,pos,neg],load={name,definition:p,electricalEvidence:e,stressOperating:{terminalVoltages:{
+   [high]:{volts:30,reference:'bench'},[low]:{volts:0,reference:'bench'},
+   [pos]:{volts:29,reference:'bench'},[neg]:{volts:29,reference:'bench'}}}}
+  const other={definition:{pads:ids.map(id=>({id}))}},wires=ids.map(pad=>[{i:0,pad},{i:1,pad}])
+  const scan=()=>inspectElectricalSafety(studioSafetyTopology({loads:[load,other]},wires,
+   n=>[load,other][n.i].definition.pads.find(q=>q.id===n.pad))).findings
+  assert.ok(scan().some(f=>f.rule==='CM-AMP-003'))
+  if(name==='LM339DT')assert.ok(scan().some(f=>f.rule==='CM-EVIDENCE-001'&&f.severity==='Unknown'))
+  load.stressOperating.terminalVoltages[pos].volts=15
+  load.stressOperating.terminalVoltages[neg].volts=15
+  assert.ok(!scan().some(f=>f.rule==='CM-AMP-003'))
+ }
+})

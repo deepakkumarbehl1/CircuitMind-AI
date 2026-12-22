@@ -1,0 +1,194 @@
+{
+  "scope": "Searchable non-template records by recorded source repository; not unique SKUs or full manufacturer certification.",
+  "groups": {
+    "seeed": {
+      "name": "Seeed Fritzing",
+      "repository": "seeed-studio/fritzing_parts",
+      "records": 43,
+      "kinds": {
+        "physical-component": 4,
+        "complete-module": 11,
+        "discrete-component": 24,
+        "controller": 4
+      },
+      "artwork": {
+        "source-backed-physical-artwork": 37,
+        "source-review-required": 6
+      },
+      "reviewedElectrical": 0
+    },
+    "dfrobot": {
+      "name": "DFRobot Fritzing",
+      "repository": "dfrobot/fritzing-library",
+      "records": 0,
+      "kinds": {},
+      "artwork": {},
+      "reviewedElectrical": 0
+    },
+    "soldered": {
+      "name": "Soldered Electronics",
+      "repository": "solderedelectronics/e-radionica.com-fritzing-library-parts-",
+      "records": 0,
+      "kinds": {},
+      "artwork": {},
+      "reviewedElectrical": 0
+    },
+    "greenshoe": {
+      "name": "GreenShoeGarage",
+      "repository": "greenshoegarage/fritzing-parts-modern-arduino-boards",
+      "records": 6,
+      "kinds": {
+        "complete-module": 2,
+        "controller": 4
+      },
+      "artwork": {
+        "source-backed-physical-artwork": 6
+      },
+      "reviewedElectrical": 0
+    },
+    "ogre": {
+      "name": "OgreTransporter",
+      "repository": "ogretransporter/fritzing-parts-extra",
+      "records": 4,
+      "kinds": {
+        "complete-module": 2,
+        "physical-component": 1,
+        "discrete-component": 1
+      },
+      "artwork": {
+        "source-backed-physical-artwork": 4
+      },
+      "reviewedElectrical": 0
+    },
+    "mats": {
+      "name": "MatsRobot",
+      "repository": "matsrobot/fritzing_part_catalogue",
+      "records": 0,
+      "kinds": {},
+      "artwork": {},
+      "reviewedElectrical": 0
+    },
+    "wokwi": {
+      "name": "Wokwi Elements",
+      "repository": "wokwi/wokwi-elements",
+      "records": 46,
+      "kinds": {
+        "discrete-component": 23,
+        "complete-module": 16,
+        "controller": 6,
+        "bare-ic": 1
+      },
+      "artwork": {
+        "source-backed-illustration": 46
+      },
+      "reviewedElectrical": 0
+    },
+    "spark-kicad": {
+      "name": "SparkFun KiCad",
+      "repository": "sparkfun/sparkfun-kicad-libraries",
+      "records": 669,
+      "kinds": {
+        "discrete-component": 497,
+        "bare-ic": 155,
+        "module-package": 8,
+        "complete-module": 8,
+        "controller": 1
+      },
+      "artwork": {
+        "generated-package": 669
+      },
+      "reviewedElectrical": 0
+    },
+    "spark-fritzing": {
+      "name": "SparkFun Fritzing",
+      "repository": "sparkfun/fritzing_parts",
+      "records": 290,
+      "kinds": {
+        "complete-module": 125,
+        "discrete-component": 130,
+        "physical-component": 29,
+        "bare-ic": 1,
+        "controller": 5
+      },
+      "artwork": {
+        "source-backed-physical-artwork": 280,
+        "source-review-required": 8,
+        "ambiguous-source-artwork": 2
+      },
+      "reviewedElectrical": 0
+    },
+    "core": {
+      "name": "Fritzing core",
+      "repository": "fritzing/fritzing-parts",
+      "records": 1871,
+      "kinds": {
+        "complete-module": 372,
+        "discrete-component": 1182,
+        "physical-component": 92,
+        "bare-ic": 142,
+        "controller": 83
+      },
+      "artwork": {
+        "ambiguous-source-artwork": 361,
+        "source-backed-physical-artwork": 1424,
+        "source-review-required": 53,
+        "source-package-adapter": 29,
+        "source-shared-module-artwork": 4
+      },
+      "reviewedElectrical": 0
+    },
+    "adafruit": {
+      "name": "Adafruit Fritzing",
+      "repository": "adafruit/fritzing-library",
+      "records": 1003,
+      "kinds": {
+        "discrete-component": 510,
+        "complete-module": 356,
+        "physical-component": 119,
+        "bare-ic": 2,
+        "controller": 16
+      },
+      "artwork": {
+        "source-backed-physical-artwork": 991,
+        "source-backed-illustration": 12
+      },
+      "reviewedElectrical": 0
+    },
+    "digikey": {
+      "name": "Digi-Key KiCad",
+      "repository": "digi-key/digikey-kicad-library",
+      "records": 2126,
+      "kinds": {
+        "physical-component": 884,
+        "bare-ic": 1142,
+        "module-package": 100
+      },
+      "artwork": {
+        "generated-package": 2126
+      },
+      "reviewedElectrical": 33
+    },
+    "digikey-partner": {
+      "name": "Digi-Key Partner KiCad",
+      "repository": "digi-key/digikey-partner-kicad-library",
+      "records": 45,
+      "kinds": {
+        "physical-component": 41,
+        "bare-ic": 4
+      },
+      "artwork": {
+        "generated-package": 45
+      },
+      "reviewedElectrical": 0
+    },
+    "alternate": {
+      "name": "Alternate KiCad",
+      "repository": "dawidcislo/alternate-kicad-library",
+      "records": 0,
+      "kinds": {},
+      "artwork": {},
+      "reviewedElectrical": 0
+    }
+  },
+  "other": 1
+}

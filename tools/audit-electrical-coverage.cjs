@@ -71,7 +71,7 @@ function verificationWorkItem(profile,summary=summarize(profile)){
   category:profile.category||profile.type||'unknown',kind:profile.profileKind||'unclassified',artwork:profile.assetStatus||'unknown',
   source:e?.source||null,blockers}
 }
-function run(){
+function loadRegistry(){
  const c={window:{addEventListener(){}},document:{getElementById(){return null}}}
  vm.createContext(c)
  for(const f of ['pin-agreement-signature.js','coreLibrary.js','adafruitLibrary.js','kicadPackageLibrary.js',
@@ -79,7 +79,10 @@ function run(){
   'manufacturer-drawing-geometry.js','drawing-projection.js','source-pin-repairs.js','source-internal-buses.js','source-label-repairs.js','package-art-evidence.js',
   'package-art-manifest.js','shared-module-art-manifest.js','reference-modules.js','catalog.js'])
   vm.runInContext(fs.readFileSync(path.join(root,f),'utf8'),c,{filename:f})
- const lib=c.window.CircuitMindPhysicalLibrary,profiles=[],verificationQueue=[];let total=0
+ return c.window.CircuitMindPhysicalLibrary
+}
+function run(){
+ const lib=loadRegistry(),profiles=[],verificationQueue=[];let total=0
  const drawingRecords=require('../manufacturer-drawing-evidence.json').records
  const drawingIndex={drawingGeometry:require('../manufacturer-drawing-geometry'),manufacturerDrawings:new Map(drawingRecords.map(r=>[r.variant+'|'+r.artwork,r]))}
  const drawingMatch=require('../pin-agreement').manufacturerDrawingMatch,drawingMatches=[],drawingCandidates=new Map()
@@ -129,4 +132,4 @@ if(require.main===module){
  fs.writeFileSync(path.join(out,'verification-queue.jsonl'),verificationQueue.map(r=>JSON.stringify(r)).join('\n')+'\n')
  console.log(JSON.stringify({...coverage,profiles:undefined,referenceControllers:undefined}))
 }
-module.exports={summarize,run,requiredChecks,verificationWorkItem}
+module.exports={summarize,run,requiredChecks,verificationWorkItem,loadRegistry}

@@ -83,11 +83,15 @@
   const text=[name,author,...evidenceProps].join(' ')
   const categoryText=[name,author,...evidenceProps].join(' ')
   const category=metadata?.category||String(evidenceProps.find?.(v=>/resistor|capac|diode|sensor|motor|battery|connector|display|led|module|board|ic|driver|regulator|converter/i.test(String(v)))||categoryText.match(/regulator|converter|sensor|motor|battery|connector|display|resistor|capacitor|diode|transistor|mosfet|led|board|module|driver|ic/i)?.[0]||'electronic component')
-  const moduleClassification=metadata?.sourceReview?null:window.CircuitMindModuleClassifications?.[variant]||null
+  // An exact manufacturer PCB match establishes a complete board identity.
+  // Some imported rows carry a generic discrete/physical classification.
+  const verifiedBoardIdentity=!metadata?.sourceReview&&window.CircuitMindBoardPinEvidence?.find(e=>
+   e.variant===variant&&e.libraryRow===key&&e.name===name&&/^https:\/\//.test(e.source||''))
+  const moduleClassification=metadata?.sourceReview?null:verifiedBoardIdentity?.source||window.CircuitMindModuleClassifications?.[variant]||null
   // A board-library footprint is still only a package projection. Some
   // KiCad board symbols use U as their reference, like ICs.
   const boardPackage=metadata?.kind==='generated-package'&&/(?:^|[-_])board:/i.test(String(metadata.footprint||''))
-  const profileKind=template?'footprint-template':metadata?.profileKind||(moduleClassification?'complete-module':null)||(boardPackage?'module-package':null)|| (metadata?.kind==='generated-package'&&metadata?.reference==='U'?'bare-ic':metadata?.kind==='generated-package'&&/^[RCLDQ]$/.test(metadata?.reference||'')?'discrete-component':classify(text,category,name))
+  const profileKind=template?'footprint-template':verifiedBoardIdentity?'complete-module':metadata?.profileKind||(moduleClassification?'complete-module':null)||(boardPackage?'module-package':null)|| (metadata?.kind==='generated-package'&&metadata?.reference==='U'?'bare-ic':metadata?.kind==='generated-package'&&/^[RCLDQ]$/.test(metadata?.reference||'')?'discrete-component':classify(text,category,name))
   const rawWidth=Number(sourceW)||180,rawHeight=Number(sourceH)||120
   // Metric-backed artwork gets one consistent physical scale. If the source
   // omitted dimensions, preserve its own coordinate system explicitly.

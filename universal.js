@@ -30,7 +30,9 @@
     const section = document.getElementById('universalVariants') || document.createElement('div')
     section.id = 'universalVariants'; section.className = 'universal-variants'; section.replaceChildren()
     if (!host.contains(section)) host.prepend(section)
-    const label = document.createElement('small'); label.textContent = results.length + ' exact variants · automatic pins loaded'; section.append(label)
+    section.hidden = results.length === 0
+    if (!results.length) return
+    const label = document.createElement('small'); label.textContent = results.length + ' reference definitions'; section.append(label)
     results.forEach(def => {
       const button = document.createElement('button'); button.className = 'universal-variant'; button.type = 'button'
       const title = document.createElement('b'); title.textContent = def.identity.variant

@@ -409,3 +409,21 @@ body[data-wire-motion="off"] #map .wire-preview{animation:none}
 #stressInspector form>details,#stressInspector form>fieldset,#stressInspector form>button,#stressInspector form>p,#stressInspector form>small{grid-column:1/-1;min-width:0}
 #stressInspector fieldset{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr));gap:10px;border:1px solid var(--line);border-radius:8px;padding:10px}
 #stressInspector form>button{justify-self:start}
+
+/* Keep project review readable even when a circuit has many findings. */
+#scanDialog{box-sizing:border-box;width:min(680px,calc(100vw - 28px));max-height:calc(100dvh - 32px);overflow:hidden;padding:clamp(16px,3vw,28px);border:1px solid var(--line);border-radius:18px;background:var(--surface);color:var(--text);box-shadow:0 20px 65px #102c3b44}
+#scanDialog[open]{display:flex;flex-direction:column}
+#scanDialog h2{margin:0 0 8px;font-size:1.35rem}
+#scanSummary{margin:0 0 16px;color:var(--muted);line-height:1.5}
+#scanDetails,.scan-circuit{display:grid;gap:10px;min-width:0}
+#scanDetails{min-height:0;overflow:auto;overscroll-behavior:contain}
+#scanDialog>h2,#scanSummary,#scanDialog form{flex-shrink:0}
+.scan-circuit{padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--surface-2)}
+.scan-circuit>button{justify-self:start;text-align:left}
+.scan-circuit>details{border:1px solid var(--line);border-radius:9px;background:var(--surface);padding:10px 12px}
+.scan-circuit summary{cursor:pointer;font-weight:650;color:var(--text)}
+.scan-finding{display:grid;gap:3px;padding:10px 0;overflow-wrap:anywhere}
+.scan-finding+.scan-finding{border-top:1px solid var(--line)}
+.scan-finding strong{font-size:.82rem;color:var(--accent)}
+.scan-finding p{margin:0;color:var(--text);font-size:.9rem;line-height:1.45}
+#scanDialog form{display:flex;justify-content:flex-end;margin-top:16px}

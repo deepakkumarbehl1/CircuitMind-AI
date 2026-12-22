@@ -1,0 +1,27 @@
+{
+  "parts": [
+    {
+      "id": "physical:adafruit_136a07ae8aa",
+      "name": "Adafruit BME280"
+    },
+    {
+      "id": "physical:adafruit_b2adbcfe96d",
+      "name": "Adafruit ESP32-S3 Reverse TFT Feather"
+    }
+  ],
+  "state": {
+    "name": "BME280 environmental monitor",
+    "parts": 3,
+    "wires": 4
+  },
+  "review": "1 circuits reviewed · 7 dependency checks. Ratings and return paths are user inputs. Battery protection, transients and actual wiring remain unverified.",
+  "reading": "25.08 °C · 1006.53 hPa · 50.73% RH\n\nChip ID 0x60 · I²C 0x77 · 3.30 V. Ideal I²C register transaction with synthetic calibration and user-supplied raw counts. Timing, noise, current, pull-ups and firmware execution are not simulated.\n\nBosch BME280 datasheet",
+  "wireReplay": "wire-draw",
+  "firmware": {
+    "target": "Adafruit ESP32-S3 Reverse TFT Feather · esp32:esp32:adafruit_feather_esp32s3_reversetft",
+    "generated": true
+  },
+  "exported": "BME280-environmental-monitor.json",
+  "errors": [],
+  "scope": "Ideal BME280 register probe with virtual supply; no firmware compilation or physical hardware test."
+}

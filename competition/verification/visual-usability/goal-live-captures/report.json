@@ -1,0 +1,60 @@
+{
+  "transport": "local HTTP",
+  "placed": [
+    {
+      "query": "resistor",
+      "id": "physical:5BandResistorModuleI",
+      "name": "Resistor",
+      "kind": "discrete-component"
+    },
+    {
+      "query": "capacitor",
+      "id": "physical:SparkFun-Passives-CA:vd2b0b7230c11b8b7",
+      "name": "Capacitor",
+      "kind": "discrete-component"
+    },
+    {
+      "query": "HC-SR04",
+      "id": "physical:d8f1f3a1ef3d990af2c8",
+      "name": "HC-SR04 Ultrasonic Distance Sensor",
+      "kind": "complete-module"
+    },
+    {
+      "query": "OLED",
+      "id": "physical:adafruit_60542663bce:v7ea843a8994bbad4",
+      "name": "OLED Monochrome 128x32 I2C",
+      "kind": "complete-module"
+    },
+    {
+      "query": "LED matrix",
+      "id": "physical:73187e572e0b6021f47a",
+      "name": "LED Matrix - Serial Interface - Red/Green/Blue",
+      "kind": "complete-module"
+    },
+    {
+      "query": "ESP32-S3",
+      "id": "physical:adafruit_d99da72bd9a",
+      "name": "Adafruit ESP32-S3 TFT Feather",
+      "kind": "complete-module"
+    },
+    {
+      "query": "XL6009",
+      "id": "reference:xl6009-flying-fish",
+      "name": "XL6009 Flying Fish boost module",
+      "kind": "complete-module"
+    },
+    {
+      "query": "XL6009",
+      "id": "reference:xl6009-flying-fish",
+      "name": "XL6009 Flying Fish boost module",
+      "kind": "complete-module"
+    },
+    {
+      "query": "ESP32-S3",
+      "id": "physical:adafruit_d99da72bd9a",
+      "name": "Adafruit ESP32-S3 TFT Feather",
+      "kind": "complete-module"
+    }
+  ],
+  "errors": []
+}
