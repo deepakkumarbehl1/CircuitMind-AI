@@ -327,6 +327,30 @@
  // Original non-B comparator variants. Bind the source artwork and raw terminal
  // signature before replacing incomplete imported labels with documented names.
  const comparators={
+  'physical:63798185ceab36c3ea23':{
+   name:'LM2903DR',variant:'digikey-kicad:Texas Instruments:LM2903DR:digikey-footprints:SOIC-8_W3.9mm',
+   asset:'/assets/parts/e984a5cf214ce58e3a6d5c8b7a1dba43979946c2790a46586f557d694650b5de.svg',
+   signature:'85bb6ad6739d224a',runtimeSignature:'747d44c1bff6a6d5',source:'https://www.ti.com/lit/ds/symlink/lm2903.pdf',
+   names:['1OUT','1IN−','1IN+','GND','2IN+','2IN−','2OUT','VCC'],
+   supply:'8',ground:'4',channels:[['3','2'],['5','6']],thermal:[148.5,90.2],thermalPage:5,
+   revision:'SLCS005AH, April 2025; LM2903DR, D SOIC-8',geometry:'soic',ambient:'−40 to 125 °C'
+  },
+  'physical:83f444f5cd3c6dd55de1':{
+   name:'LM339ADR',variant:'digikey-kicad:Texas Instruments:LM339ADR:digikey-footprints:SOIC-14_W3.9mm',
+   asset:'/assets/parts/25f440447634a6f2bc6a595a49ce136f5ca546e058daec823ba68b62d01df1bd.svg',
+   signature:'367f29331fc03ccd',runtimeSignature:'aea5668d348ad759',source:'https://www.ti.com/lit/ds/symlink/lm339a.pdf',
+   names:['OUT2','OUT1','VCC','IN1−','IN1+','IN2−','IN2+','IN3−','IN3+','IN4−','IN4+','GND','OUT4','OUT3'],
+   supply:'3',ground:'12',channels:[['5','4'],['7','6'],['9','8'],['11','10']],thermal:[111.2,66.9],thermalPage:6,
+   revision:'SLCS006Z, May 2025; LM339ADR, D SOIC-14',geometry:'soic14'
+  },
+  'physical:cf7ebbf98155029788dc':{
+   name:'LM339N',variant:'digikey-kicad:Texas Instruments:LM339N:digikey-footprints:DIP-14_W3mm',
+   asset:'/assets/parts/59f0a9cd7525845b230a2878f260744ae205894be31c28786c5c24ae22beb5e4.svg',
+   signature:'ef83843ceccedd8e',runtimeSignature:'bff873781e77e02e',source:'https://www.ti.com/lit/ds/symlink/lm339a.pdf',
+   names:['OUT2','OUT1','VCC','IN1−','IN1+','IN2−','IN2+','IN3−','IN3+','IN4−','IN4+','GND','OUT4','OUT3'],
+   supply:'3',ground:'12',channels:[['5','4'],['7','6'],['9','8'],['11','10']],thermal:[114.9,93.8],thermalPage:6,
+   revision:'SLCS006Z, May 2025; LM339N, N PDIP-14',geometry:'dip'
+  },
   'physical:514ff8c457020aaed4bf':{
    name:'LM393DR',variant:'digikey-kicad:Texas Instruments:LM393DR:digikey-footprints:SOIC-8_W3.9mm',
    asset:'/assets/parts/e984a5cf214ce58e3a6d5c8b7a1dba43979946c2790a46586f557d694650b5de.svg',
@@ -350,9 +374,10 @@
    !signature||p.pads.length!==b.names.length||signature(p.pads.map(q=>[q.id,q.label,q.x,q.y]))!==b.signature)return null
   const labels=Object.fromEntries(b.names.map((n,i)=>[String(i+1),n]))
   const kinds=Object.fromEntries(b.names.map((n,i)=>[String(i+1),n==='GND'?'ground':n==='VCC'?'power':n.includes('OUT')?'output':'input']))
-  const pinSource=b.source+(b.geometry==='soic'?'#page=3':'#page=4')
-  const limits=b.source+(b.geometry==='soic'?'#page=4':'#page=6')
-  const absolute=b.source+(b.geometry==='soic'?'#page=4':'#page=5')
+  const dual=b.names.length===8
+  const pinSource=b.source+(dual?'#page=3':'#page=4')
+  const limits=b.source+(dual?'#page=4':'#page=6')
+  const absolute=b.source+(dual?'#page=4':'#page=5')
   const field=(value,source,ratingType,condition,normalized)=>({value,source,ratingType,condition,...(normalized?{normalized}:{})})
   return {identity:p.name,variant:p.variant,componentKind:'bare-ic',source:pinSource,sources:[pinSource,limits,absolute],
    status:'partial',conflicts:[],documentedLabels:labels,documentedKinds:kinds,
@@ -361,8 +386,8 @@
    fields:{pinFunctions:field(labels,pinSource,'manufacturer-pinout'),
     operatingVoltage:field('2–30 V',limits,'recommended-operating','Original non-B variant.',{minimum:2,maximum:30,unit:'V'}),
     supplyAbsolute:field('36 V maximum',absolute,'absolute-maximum','Stress limit only.'),
-    ambientRange:field('0–70 °C',limits,'recommended-operating'),
-    outputType:field('Open collector',b.source+(b.geometry==='soic'?'#page=17':'#page=19'),'manufacturer-function',
+    ambientRange:field(b.ambient||'0–70 °C',limits,'recommended-operating'),
+    outputType:field('Open collector',b.source+(dual?'#page=17':'#page=19'),'manufacturer-function',
      'A high output requires a suitable pull-up or equivalent load. Size it for the receiving voltage, sink current and rise time.'),
     commonMode:field('0 V to VCC − 2 V over temperature',limits,'recommended-operating','Relative to ground; 25 °C characterization differs.')},
    supplyRails:[{pinIds:[b.supply],groundIds:[b.ground],minimum:2,maximum:30,source:limits}],
@@ -571,6 +596,8 @@
    reference:{pitch:1.27,rowSpacing:5.4,padAlongRow:.6,padAcrossRow:1.55}}
  }
  const landSources={
+  LM2903DR:'https://www.ti.com/lit/ds/symlink/lm2903.pdf#page=44',
+  LM339ADR:'https://www.ti.com/lit/ds/symlink/lm339a.pdf#page=38',
   LM358DR:'https://www.ti.com/lit/ds/symlink/lm358.pdf#page=55',
   NE555DR:'https://www.ti.com/lit/ds/symlink/ne555.pdf#page=29',
   LM324ADR:'https://www.ti.com/lit/ds/symlink/lm324.pdf#page=50'
@@ -777,27 +804,28 @@
  }
  const soic8={first:'1',next:'2',opposite:'8',last:'4',pitchMm:1.27,rowSpacingMm:4.9,count:8}
  function comparatorReview(b){
-  const soic=b.geometry==='soic',count=b.names.length
-  const geometry=soic?{...soic8,leadEnvelope:{span:[5.8,6.2],length:[.4,1.27],width:[.31,.51],
-   source:b.source+'#page=43'}}:{first:'1',next:'2',opposite:'14',last:'7',pitchMm:2.54,rowSpacingMm:7.62,count:14}
+  const soic=b.geometry.startsWith('soic'),count=b.names.length
+  const geometry=soic?{...(count===8?soic8:{first:'1',next:'2',opposite:'14',last:'7',pitchMm:1.27,rowSpacingMm:5.4,count:14}),
+   leadEnvelope:{span:[5.8,6.2],length:[.4,1.27],width:[.31,.51],
+   source:b.source+'#page='+(count===8?43:37)}}:{first:'1',next:'2',opposite:'14',last:'7',pitchMm:2.54,rowSpacingMm:7.62,count:14}
   return {name:b.name,variant:b.variant,asset:b.asset,signature:b.signature,runtimeSignature:b.runtimeSignature,
    source:b.source,manufacturerHost:'www.ti.com',revision:b.revision,thermal:b.thermal,thermalPage:b.thermalPage,
-   geometry,supplyPins:[b.supply,b.ground],functionText:soic?'Two independent open-collector comparators':'Four independent open-collector comparators',
-   currentText:'20 mA output current absolute maximum; sink voltage depends on load',currentPage:soic?4:5,
-   functionPage:soic?17:19,bypassSource:b.source+'#page=22',
+   geometry,supplyPins:[b.supply,b.ground],functionText:count===8?'Two independent open-collector comparators':'Four independent open-collector comparators',
+   currentText:'20 mA output current absolute maximum; sink voltage depends on load',currentPage:count===8?4:5,
+   functionPage:count===8?17:19,bypassSource:b.source+'#page='+(count===8?20:22),
    bypassText:'0.1 µF supply bypass shown in the layout example',
    bypassCondition:'Bypass supply to ground near the device; size external pull-ups for the actual load.',
    checks:{
     identity:{section:'Orderable addendum',detail:b.name+' package and temperature grade'},
     revision:{section:'Document revision',detail:b.revision},
-    artwork:{section:soic?'D0008A mechanical data':'N PDIP mechanical data',detail:'Generated package projection checked against nominal pitch and row spacing'},
-    pinout:{section:soic?'Table 4-1':'Table 5-1 and function descriptions',detail:'All '+count+' physical pins mapped to documented functions'},
-    operatingLimits:{section:soic?'Section 5.2':'Section 6.5',detail:'2–30 V, 0–70 °C; full-range common mode 0 to VCC − 2 V'},
-    absoluteLimits:{section:soic?'Section 5.1':'Section 6.2',detail:'36 V supply and output stress limits, 150 °C junction'},
-    current:{section:soic?'Section 5.1':'Section 6.2',detail:'20 mA output stress limit; load and pull-up determine sink current'},
-    thermal:{section:soic?'Section 5.3':'Section 6.6',detail:b.thermal[0]+' °C/W θJA; '+b.thermal[1]+' °C/W θJC(top)'},
-    interfaces:{section:soic?'Section 6.1':'Section 7.1',detail:'Open-collector comparator outputs require pull-up for logic high'},
-    supportingCircuitry:{section:soic?'Section 8.4 layout example':'Sections 8.3–8.4',detail:'Local supply bypass and appropriately sized output pull-ups'}
+    artwork:{section:soic?(count===8?'D0008A':'D0014A')+' mechanical data':'N PDIP mechanical data',detail:'Generated package projection checked against nominal pitch and row spacing'},
+    pinout:{section:count===8?'Table 4-1':'Table 5-1 and function descriptions',detail:'All '+count+' physical pins mapped to documented functions'},
+    operatingLimits:{section:count===8?'Section 5.2':'Section 6.5',detail:'2–30 V, '+(b.ambient||'0–70 °C')+'; full-range common mode 0 to VCC − 2 V'},
+    absoluteLimits:{section:count===8?'Section 5.1':'Section 6.2',detail:'36 V supply and output stress limits, 150 °C junction'},
+    current:{section:count===8?'Section 5.1':'Section 6.2',detail:'20 mA output stress limit; load and pull-up determine sink current'},
+    thermal:{section:count===8?'Section 5.3':'Section 6.6',detail:b.thermal[0]+' °C/W θJA; '+b.thermal[1]+' °C/W θJC(top)'},
+    interfaces:{section:count===8?'Section 6.1':'Section 7.1',detail:'Open-collector comparator outputs require pull-up for logic high'},
+    supportingCircuitry:{section:count===8?'Section 7.2.5.2 layout example':'Sections 8.3–8.4',detail:'Local supply bypass and appropriately sized output pull-ups'}
    }}
  }
  function sequentialReview(b){
@@ -851,8 +879,7 @@
     supportingCircuitry:{section:'Figure 6, basic adjustable regulator',detail:'R1 OUT to ADJ, R2 ADJ to return; application-dependent protection'}
    }
   },
-  'physical:514ff8c457020aaed4bf':comparatorReview(comparators['physical:514ff8c457020aaed4bf']),
-  'physical:b7e6826ab292ea9b7f99':comparatorReview(comparators['physical:b7e6826ab292ea9b7f99']),
+  ...Object.fromEntries(Object.entries(comparators).map(([id,b])=>[id,comparatorReview(b)])),
   'physical:80a8d1584da038b0e9e9':{
    name:'L293DNE',variant:'digikey-kicad:Texas Instruments:L293DNE:digikey-footprints:DIP-16_W7.62mm',
    asset:'/assets/parts/cf169d3a074fbd6be3f017e5205619e9cd1222ac0ec380e705069bc493dbeb9a.svg',

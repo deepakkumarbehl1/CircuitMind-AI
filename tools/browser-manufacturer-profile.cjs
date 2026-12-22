@@ -13,7 +13,7 @@ async function main(){
   await page.waitForFunction(()=>document.documentElement.dataset.startup==='ready')
   await page.locator('#nav [data-go="Architect"]').click()
   const out=process.env.CIRCUITMIND_EVIDENCE_DIR||'.review/manufacturer-profile';fs.mkdirSync(out,{recursive:true})
-  for(const [query,id] of [['L293DNE','physical:80a8d1584da038b0e9e9'],['SN74HC00N','physical:d5e7f4ce2226a50a4fa5'],['SN74HC04N','physical:1cecf9e6aa1a5f7998f5'],['NE555P','physical:27d764b6a757a2c36ca2'],['SN74HC08N','physical:02734db0489704292b37'],['LM358P','physical:bd0aa1b8cce05bb495cc'],['LM324AN','physical:2175694b7550da13504c'],['NE555DR','physical:1b4755cdaa52afb7e323'],['LM358DR','physical:eac06cbdea6286bafb5a'],['LM324ADR','physical:83b05c89de74fa622035'],['L7805CV','physical:571bdb2d54b03a5749f6'],['BSS138LT1G','physical:682b9066ec68d40682ee'],['SN74HC14N','physical:a5068288ba61756baa38'],['SN74HC32N','physical:2b7023b7079b30fc7378'],['LM393DR','physical:514ff8c457020aaed4bf'],['LM339AN','physical:b7e6826ab292ea9b7f99'],['LM317T','physical:654e9334071f1139d6e7'],['SN74HC595N','physical:a3b2579fbc283c7b1e7b'],['SN74HC74N','physical:d66c094079c88a168185'],['SN74HC164N','physical:4c453e7ae84b54eec554'],['SN74HC165N','physical:aa3a964b5b1df94e8cab']]){
+  for(const [query,id] of [['L293DNE','physical:80a8d1584da038b0e9e9'],['SN74HC00N','physical:d5e7f4ce2226a50a4fa5'],['SN74HC04N','physical:1cecf9e6aa1a5f7998f5'],['NE555P','physical:27d764b6a757a2c36ca2'],['SN74HC08N','physical:02734db0489704292b37'],['LM358P','physical:bd0aa1b8cce05bb495cc'],['LM324AN','physical:2175694b7550da13504c'],['NE555DR','physical:1b4755cdaa52afb7e323'],['LM358DR','physical:eac06cbdea6286bafb5a'],['LM324ADR','physical:83b05c89de74fa622035'],['L7805CV','physical:571bdb2d54b03a5749f6'],['BSS138LT1G','physical:682b9066ec68d40682ee'],['SN74HC14N','physical:a5068288ba61756baa38'],['SN74HC32N','physical:2b7023b7079b30fc7378'],['LM393DR','physical:514ff8c457020aaed4bf'],['LM339AN','physical:b7e6826ab292ea9b7f99'],['LM317T','physical:654e9334071f1139d6e7'],['SN74HC595N','physical:a3b2579fbc283c7b1e7b'],['SN74HC74N','physical:d66c094079c88a168185'],['SN74HC164N','physical:4c453e7ae84b54eec554'],['SN74HC165N','physical:aa3a964b5b1df94e8cab'],['LM2903DR','physical:63798185ceab36c3ea23'],['LM339ADR','physical:83f444f5cd3c6dd55de1'],['LM339N','physical:cf7ebbf98155029788dc']]){
    if(!(await page.locator('#filter').isVisible()))await page.locator('#studioAdd').click()
    await page.locator('#filter').fill(query)
    await page.locator('[data-profile-id="'+id+'"]:visible').first().click()
@@ -24,7 +24,7 @@ async function main(){
    assert.equal(await review.locator('li').count(),10)
    assert.equal(await review.locator('li a').count(),10)
    assert.ok((await review.locator('a').first().getAttribute('href')).startsWith(['L7805CV','LM317T'].includes(query)?'https://www.st.com/':query==='BSS138LT1G'?'https://www.onsemi.com/':'https://www.ti.com/'))
-   if(['NE555DR','LM358DR','LM324ADR','BSS138LT1G','LM393DR'].includes(query)){
+   if(['NE555DR','LM358DR','LM324ADR','BSS138LT1G','LM393DR','LM2903DR','LM339ADR'].includes(query)){
     assert.ok(await review.locator('p').filter({hasText:'Centered lead overlap'}).isVisible())
     assert.ok((await review.getByRole('link',{name:'Package drawing'}).getAttribute('href')).startsWith(query==='BSS138LT1G'?'https://www.onsemi.com/':'https://www.ti.com/'))
    }
@@ -64,7 +64,7 @@ async function main(){
   await stress.getByRole('button',{name:'Save electrical inputs'}).click()
   await page.reload();await page.waitForFunction(()=>document.documentElement.dataset.startup==='ready')
   assert.equal(await page.evaluate(i=>window.CircuitMindStudio.getCircuit().loads[i].stressOperating.shuntCathodeCurrentA,index),.0005)
-  assert.equal(await page.evaluate(()=>window.CircuitMindStudio.getCircuit().loads.filter(l=>l.electricalEvidence?.status==='verified').length),21)
+  assert.equal(await page.evaluate(()=>window.CircuitMindStudio.getCircuit().loads.filter(l=>l.electricalEvidence?.status==='verified').length),24)
   assert.deepEqual(errors,[])
   fs.writeFileSync(out+'/report.json',JSON.stringify({results,partialNandGroundMapping:true,partialShuntInspector:true,shuntOperatingInputsPersisted:true,persisted:true,errors},null,2)+'\n')
  }finally{await browser?.close();await new Promise(ok=>server.close(ok))}

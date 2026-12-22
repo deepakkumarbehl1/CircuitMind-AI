@@ -402,3 +402,29 @@ test('CD4011BE corrects the imported ground label and checks supply-relative inp
  load.stressOperating.terminalVoltages['1'].volts=3
  assert.ok(!scan().some(f=>f.rule==='CM-INPUT-REL-001'&&f.severity==='Critical'))
 })
+
+test('TI LM2903 and LM339 variants retain package identity, temperature and channel limits',()=>{
+ const lib=registry()
+ for(const [name,id,supply,ground,positive,negative,channels] of [
+  ['LM2903DR','physical:63798185ceab36c3ea23','8','4','5','6',2],
+  ['LM339ADR','physical:83f444f5cd3c6dd55de1','3','12','11','10',4],
+  ['LM339N','physical:cf7ebbf98155029788dc','3','12','11','10',4]]){
+  const p=lib.search(name).find(p=>p.id===id),e=p.libraryElectricalEvidence
+  assert.equal(summarize(p).status,'verified')
+  assert.equal(e.amplifierInputs.channels.length,channels)
+  assert.equal(e.fields.ambientRange.value,name==='LM2903DR'?'−40 to 125 °C':'0–70 °C')
+  assert.equal(evidenceFor({...p,variant:'other'}),null)
+  const ids=[supply,ground,positive,negative],load={name,definition:p,electricalEvidence:e,stressOperating:{terminalVoltages:{
+   [supply]:{volts:5,reference:'bench'},[ground]:{volts:0,reference:'bench'},
+   [positive]:{volts:2,reference:'bench'},[negative]:{volts:2,reference:'bench'}}}}
+  const other={definition:{pads:ids.map(id=>({id}))}},wires=ids.map(pad=>[{i:0,pad},{i:1,pad}])
+  const scan=()=>inspectElectricalSafety(studioSafetyTopology({loads:[load,other]},wires,
+   n=>[load,other][n.i].definition.pads.find(q=>q.id===n.pad))).findings
+  assert.ok(!scan().some(f=>f.rule==='CM-AMP-003'))
+  load.stressOperating.terminalVoltages[positive].volts=3.1
+  load.stressOperating.terminalVoltages[negative].volts=3.1
+  assert.ok(scan().some(f=>f.rule==='CM-AMP-003'))
+  wires.pop()
+  assert.ok(!scan().some(f=>f.rule==='CM-AMP-003'))
+ }
+})
