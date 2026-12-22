@@ -15,12 +15,12 @@ test('documented board profiles preserve physical header identity and asset meta
 })
 test('portable embedded definitions reject malformed geometry and duplicate pins', () => {
   const source = fs.readFileSync('studio.js', 'utf8')
-  const context = {}
+  const context = { window: { CircuitMindSchema: require('./schema') } }
   vm.createContext(context)
   vm.runInContext(source.slice(source.indexOf('const validEmbeddedDefinitions='), source.indexOf('const isValidWorkspace=')), context)
   const valid = vm.runInContext('validEmbeddedDefinitions', context)
   const pin = {id:'1', label:'IN', x:10, y:20}
-  const circuit = definition => ({loads:[{definition}]})
+  const circuit = definition => ({name:'Circuit',loads:[{definition:{name:'Test',...definition}}]})
   assert.equal(valid(circuit({w:100,h:80,pads:[pin]})), true)
   assert.equal(valid(circuit({w:'100" onload="x',h:80,pads:[pin]})), false)
   assert.equal(valid(circuit({w:100,h:80,pads:[pin,pin]})), false)

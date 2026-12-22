@@ -151,7 +151,7 @@ test('breakout supply checks use board limits and reassess only with a common re
 
 test('DS3231 backup supply and MCP4725 address strap use documented independent roles',()=>{
  const w=registry(),lib=w.CircuitMindPhysicalLibrary
- const rtc=lib.search('Adafruit DS3231').find(p=>p.libraryElectricalEvidence)
+ const rtc=lib.search('Adafruit DS3231').find(p=>p.variant==='adafruit_2733c17b59ee58d6fb19255d43d47d62_1'&&p.libraryElectricalEvidence)
  const dac=lib.search('MCP4725').find(p=>p.libraryElectricalEvidence)
  assert.ok(rtc&&dac)
  const load=w.CircuitMindParts.peripheral(rtc),pin=(p,label)=>p.pads.find(a=>a.label.toUpperCase()===label).id
@@ -362,8 +362,8 @@ test('all reviewed variants expose bound, source-backed partial profiles and rej
   for(const p of page.items)if(p.libraryElectricalEvidence)found.push(p)
   if(offset+500>=page.total)break
  }
- assert.equal(found.length,56)
- assert.equal(new Set(found.map(p=>p.variant)).size,56)
+ assert.equal(found.length,57)
+ assert.equal(new Set(found.map(p=>p.variant)).size,57)
  for(const p of found){
   const e=p.libraryElectricalEvidence
   assert.equal(e.status,'partial')
@@ -561,7 +561,7 @@ test('documented bridge speaker outputs cannot be grounded or shorted on physica
 
 test('SHT31 and TSL2591 exact variants expose documented I2C limits and address behavior',()=>{
  const w=registry(),lib=w.CircuitMindPhysicalLibrary,{addressFor}=require('./i2c-probe')
- const sht=lib.search('Adafruit SHT31-D').find(p=>p.libraryElectricalEvidence)
+ const sht=lib.search('Adafruit SHT31-D').find(p=>p.variant==='adafruit_42d5b33c5bec07b4d095001feeca45a1_7'&&p.libraryElectricalEvidence)
  const tsl=lib.search('Adafruit TSL2591 High Dynamic Range Digital Light Sensor').find(p=>p.libraryElectricalEvidence)
  assert.ok(sht&&tsl)
  const se=sht.libraryElectricalEvidence,te=tsl.libraryElectricalEvidence
@@ -569,7 +569,7 @@ test('SHT31 and TSL2591 exact variants expose documented I2C limits and address 
  assert.equal(te.fields.operatingVoltage.normalized.maximum,5)
  const address=(connected,same)=>addressFor(sht.variant,se.i2cDefaultAddress,connected,same,se.addressStraps)
  assert.equal(address(()=>false,()=>false),0x44)
- assert.equal(address(x=>x==='ADDR',(a,b)=>a==='ADDR'&&b==='VCC'),0x45)
+ assert.equal(address(x=>x==='ADDR',(a,b)=>a==='ADDR'&&b==='VIN'),0x45)
  assert.equal(address(x=>x==='ADDR',()=>false),null)
  assert.equal(te.i2cDefaultAddress,0x29)
  assert.equal(evidenceFor({...sht,asset:'/wrong.svg'}),null)

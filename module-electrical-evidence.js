@@ -1144,6 +1144,7 @@
  tca.extraFields={addressSelection:{value:'0x70–0x77 with A0, A1 and A2',
   ratingType:'board-guidance',condition:'Address pins default low. Tie to VIN for high.'}}
  const dac=guides['adafruit_e6170f79b5327d9a7ed4b993bd01d983_1']
+   dac.address=0x62
  dac.addressStraps={bits:['A0'],high:'VDD',low:'GND',base:0x62}
  dac.extraFields={addressSelection:{value:'0x62 or 0x63',ratingType:'board-guidance',
   condition:'A0 high or the address jumper selects 0x63. Jumper state must be confirmed separately.'}}
