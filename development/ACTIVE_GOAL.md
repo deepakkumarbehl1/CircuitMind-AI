@@ -601,3 +601,6 @@ The [production verification](../competition/verification/visual-usability/final
 
 
 [Adjustable and shunt review](../competition/sessions/manufacturer-device-profile-review.md) adds ST LM317T and partial TI TL431AIDBZR evidence. Audit: 17 reviewed, 56 partial, 6,031 unverified. Full library verification remains open.
+
+
+[Sequential logic review](../competition/sessions/manufacturer-device-profile-review.md) adds four exact TI shift-register and flip-flop profiles. Audit: 21 reviewed, 56 partial, 6,027 unverified. Full library verification remains open.

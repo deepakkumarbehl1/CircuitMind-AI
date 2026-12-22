@@ -375,7 +375,61 @@
    unknownFields:['actual circuit operating conditions','output pull-up sizing','assembled board cooling and manufacturing suitability'],
    conditions:['Open-collector outputs require a suitable pull-up to produce a high level.']}
  }
+ // Exact TI sequential logic variants share supply and threshold handling,
+ // while retaining their distinct pin functions and clock/control roles.
+ const sequentialLogic={
+  'physical:a3b2579fbc283c7b1e7b':{name:'SN74HC595N',signature:'7609e1b8cc18048a',count:16,
+   pins:['QB','QC','QD','QE','QF','QG','QH','GND',"QH'",'~SRCLR','SRCLK','RCLK','~OE','SER','QA','VCC'],
+   inputs:['10','11','12','13','14'],ground:'8',supply:'16',thermal:[67],thermalPage:5,limitPage:4,
+   revision:'SCLS041J, October 2021',functionText:'8-bit serial-in parallel-out shift register with separate storage clock and three-state outputs',
+   current:'±35 mA output and ±70 mA VCC/GND are absolute stress limits',bypassPage:15},
+  'physical:d66c094079c88a168185':{name:'SN74HC74N',signature:'eee5ac46ca269bee',count:14,
+   pins:['1~CLR','1D','1CLK','1~PRE','1Q','1~Q','GND','2~Q','2Q','2~PRE','2CLK','2D','2~CLR','VCC'],
+   inputs:['1','2','3','4','10','11','12','13'],ground:'7',supply:'14',thermal:[61.9,49.7],thermalPage:5,limitPage:4,
+   revision:'SCLS094F, June 2021',functionText:'Two positive-edge D flip-flops with asynchronous active-low preset and clear',
+   current:'±25 mA output and ±50 mA VCC/GND are absolute stress limits',bypassPage:15},
+  'physical:4c453e7ae84b54eec554':{name:'SN74HC164N',signature:'213cd88e1acd7ee2',count:14,
+   pins:['A','B','QA','QB','QC','QD','GND','CLK','~CLR','QE','QF','QG','QH','VCC'],
+   inputs:['1','2','8','9'],ground:'7',supply:'14',thermal:[80],thermalPage:7,limitPage:6,pinPage:4,
+   revision:'SCLS115G, September 2015',functionText:'8-bit serial shift register with AND-gated inputs and asynchronous clear',
+   current:'±25 mA output and ±50 mA VCC/GND are absolute stress limits',bypassPage:17},
+  'physical:aa3a964b5b1df94e8cab':{name:'SN74HC165N',signature:'ee868e4d9d8dfb73',count:16,
+   pins:['SH/~LD','CLK','E','F','G','H','~Q~H','GND','QH','SER','A','B','C','D','CLK_INH','VCC'],
+   inputs:['1','2','3','4','5','6','10','11','12','13','14','15'],ground:'8',supply:'16',thermal:[67],thermalPage:4,limitPage:4,
+   revision:'SCLS116H, December 2015',functionText:'8-bit parallel-load serial shift register with clock inhibit and complementary serial outputs',
+   current:'±25 mA output and ±50 mA VCC/GND are absolute stress limits',bypassPage:15}
+ }
+ function sequentialBinding(p){
+  const b=sequentialLogic[p?.id],sig=root.CircuitMindPinSignature||(typeof require==='function'?require('./pin-agreement-signature'):null)
+  if(!b||!sig||p.name!==b.name||p.variant!=='digikey-kicad:Texas Instruments:'+b.name+':digikey-footprints:DIP-'+b.count+'_W'+(b.count===16?'7.62mm':'3mm')||
+   p.assetStatus!=='generated-package'||p.asset!=='/assets/parts/'+(b.count===16?'cf169d3a074fbd6be3f017e5205619e9cd1222ac0ec380e705069bc493dbeb9a':'59f0a9cd7525845b230a2878f260744ae205894be31c28786c5c24ae22beb5e4')+'.svg'||
+   sig(p.pads.map(q=>[q.id,q.label,q.x,q.y]))!==b.signature||
+   b.pins.some((n,i)=>p.pads.find(q=>q.id===String(i+1))?.label!==n))return null
+  return b
+ }
+ function sequentialEvidence(p){
+  const b=sequentialBinding(p)
+  if(!b)return null
+  const doc='https://www.ti.com/lit/ds/symlink/'+b.name.slice(0,-1).toLowerCase()+'.pdf'
+  const pins=doc+'#page='+(b.pinPage||3),limits=doc+'#page='+b.limitPage
+  const field=(value,source,ratingType,condition,normalized)=>({value,source,ratingType,condition,...(normalized?{normalized}:{})})
+  return {identity:p.name,variant:p.variant,componentKind:'bare-ic',source:pins,sources:[pins,limits],status:'partial',conflicts:[],
+   packagePinout:{scope:'manufacturer-package-pinout',source:pins,matchedPins:b.count,totalPins:b.count,signature:b.signature},
+   fields:{pinFunctions:field(Object.fromEntries(b.pins.map((n,i)=>[String(i+1),n])),pins,'manufacturer-pinout'),
+    operatingVoltage:field('2–6 V',limits,'recommended-operating','SN74 supply range.',{minimum:2,maximum:6,unit:'V'}),
+    supplyAbsolute:field('−0.5 to 7 V',limits,'absolute-maximum','Stress limit only.'),
+    logicThresholds:field('VIH ≥ 1.5 / 3.15 / 4.2 V; VIL ≤ 0.5 / 1.35 / 1.8 V',limits,'recommended-operating','At VCC = 2 / 4.5 / 6 V respectively.'),
+    ambientRange:field(b.name==='SN74HC164N'||b.name==='SN74HC165N'?'−40 to 125 °C':'−40 to 85 °C',limits,'recommended-operating')},
+   supplyRails:[{pinIds:[b.supply],groundIds:[b.ground],minimum:2,maximum:6,source:limits}],
+   requiredConnections:{pinIds:[b.supply,b.ground],source:pins},
+   terminalVoltageLimits:[{positiveId:b.supply,negativeId:b.ground,minimum:-.5,maximum:7,source:limits}],
+   logicInputGuidance:{pinIds:b.inputs,supplyId:b.supply,groundId:b.ground,source:limits,
+    thresholds:[{supplyV:2,highMin:1.5,lowMax:.5},{supplyV:4.5,highMin:3.15,lowMax:1.35},{supplyV:6,highMin:4.2,lowMax:1.8}]},
+   unknownFields:['actual timing and load conditions','assembled board cooling and manufacturing suitability'],
+   conditions:['Unused inputs must be held at a defined level. Verify setup, hold and clock timing for the application.']}
+ }
  function evidenceFor(p){
+  if(sequentialLogic[p?.id])return sequentialEvidence(p)
   if(p?.id==='physical:654e9334071f1139d6e7')return adjustableRegulatorEvidence(p)
   if(p?.id==='physical:ffdb58865877848c2df2')return shuntReferenceEvidence(p)
   if(comparators[p?.id])return comparatorEvidence(p)
@@ -713,7 +767,32 @@
     supportingCircuitry:{section:soic?'Section 8.4 layout example':'Sections 8.3–8.4',detail:'Local supply bypass and appropriately sized output pull-ups'}
    }}
  }
+ function sequentialReview(b){
+  const source='https://www.ti.com/lit/ds/symlink/'+b.name.slice(0,-1).toLowerCase()+'.pdf'
+  return {name:b.name,variant:'digikey-kicad:Texas Instruments:'+b.name+':digikey-footprints:DIP-'+b.count+'_W'+(b.count===16?'7.62mm':'3mm'),
+   asset:'/assets/parts/'+(b.count===16?'cf169d3a074fbd6be3f017e5205619e9cd1222ac0ec380e705069bc493dbeb9a':'59f0a9cd7525845b230a2878f260744ae205894be31c28786c5c24ae22beb5e4')+'.svg',
+   signature:b.signature,manufacturerHost:'www.ti.com',source,revision:b.revision+'; '+b.name+' PDIP-'+b.count,
+   thermal:b.thermal,thermalPage:b.thermalPage,functionText:b.functionText,functionPage:1,
+   currentText:b.current,currentField:'currentGuidance',currentPage:b.limitPage,
+   supplyPins:[b.supply,b.ground],bypassSource:source+'#page='+b.bypassPage,
+   bypassText:'0.1 µF local bypass shown or recommended; define unused inputs',
+   bypassCondition:'Place the bypass near VCC and GND. Tie unused inputs to a defined level.',
+   geometry:{first:'1',next:'2',opposite:String(b.count),last:String(b.count/2),pitchMm:2.54,rowSpacingMm:7.62,count:b.count},
+   checks:{
+    identity:{section:'Device information and orderable addendum',detail:b.name+', N PDIP-'+b.count},
+    revision:{section:'Document revision',detail:b.revision},
+    artwork:{section:'N PDIP mechanical data',detail:'Generated projection checked at 2.54 mm pitch and 7.62 mm row spacing'},
+    pinout:{section:'Pin configuration and functions',detail:'All '+b.count+' physical pin functions match'},
+    operatingLimits:{section:'Recommended operating conditions',detail:'2–6 V supply; VIH and VIL depend on VCC'},
+    absoluteLimits:{section:'Absolute maximum ratings',detail:'VCC −0.5 to 7 V; stress limits only'},
+    current:{section:'Absolute maximum ratings',detail:b.current},
+    thermal:{section:'Thermal information',detail:b.thermal[0]+' °C/W θJA'+(b.thermal[1]?'; '+b.thermal[1]+' °C/W θJC(top)':'')},
+    interfaces:{section:'Pin functions and functional modes',detail:b.functionText},
+    supportingCircuitry:{section:'Power supply and layout guidance',detail:'Local bypass and defined unused inputs'}
+   }}
+ }
  Object.assign(manufacturerReviews,{
+  ...Object.fromEntries(Object.entries(sequentialLogic).map(([id,b])=>[id,sequentialReview(b)])),
   'physical:654e9334071f1139d6e7':{
    name:'LM317T',variant:'digikey-kicad:STMicroelectronics:LM317T:digikey-footprints:TO-220-3',
    asset:'/assets/parts/99111b97c2edb081296369995ea5c2a4060720b62b7b04a1c710b10b3e4b5ea8.svg',

@@ -36,3 +36,8 @@ The [17-profile browser report](../verification/visual-usability/manufacturer-pr
 The TI TL431AIDBZR profile remains partial because physical lead overlap is unverified. Its documented cathode current and voltage limits are available in Studio, with optional declared operating current and regulating mode. CircuitGuard checks these when the corresponding terminals are wired. [TI datasheet](https://www.ti.com/lit/ds/symlink/tl431.pdf). The audit reports 17 reviewed, 56 partial and 6,031 unverified records. Actual load, thermal conditions and feedback stability remain unverified.
 
 Verification passed 498 regression tests and 81 acceptance gates. Chrome verified the reviewed profiles, the partial TL431 inspector and persistence of its declared operating input. Focused topology tests cover independent regulator findings and shunt limits.
+
+
+The [21-profile browser report](../verification/visual-usability/manufacturer-profile-review-21/report.json) adds TI SN74HC595N, SN74HC74N, SN74HC164N and SN74HC165N. Each exact PDIP profile binds pin functions, source limits, thermal metrics and bypass guidance. CircuitGuard checks documented input thresholds at the specified supply test points. Timing, output loading and cooling remain application dependent. The audit reports 21 reviewed, 56 partial and 6,027 unverified.
+
+Verification passed 499 regression tests and 81 acceptance gates. Chrome verified inspector selection and reload for the 21 reviewed profiles.

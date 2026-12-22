@@ -353,3 +353,30 @@ test('TI TL431AIDBZR keeps package review partial and checks declared shunt oper
  wires.pop()
  assert.ok(!scan().some(f=>f.rule.startsWith('CM-SHUNT-')))
 })
+
+test('TI sequential logic uses exact control pins and supply-dependent thresholds',()=>{
+ const lib=registry()
+ for(const [name,id,supply,ground,input,output] of [
+  ['SN74HC595N','physical:a3b2579fbc283c7b1e7b','16','8','13','15'],
+  ['SN74HC74N','physical:d66c094079c88a168185','14','7','3','5'],
+  ['SN74HC164N','physical:4c453e7ae84b54eec554','14','7','8','3'],
+  ['SN74HC165N','physical:aa3a964b5b1df94e8cab','16','8','15','9']]){
+  const p=lib.search(name).find(p=>p.id===id),e=p.libraryElectricalEvidence
+  assert.equal(summarize(p).status,'verified')
+  assert.ok(e.logicInputGuidance.pinIds.includes(input))
+  assert.ok(!e.logicInputGuidance.pinIds.includes(output))
+  assert.equal(evidenceFor({...p,variant:'other'}),null)
+  const load={name,definition:p,electricalEvidence:e,stressOperating:{terminalVoltages:{
+   [supply]:{volts:4.5,reference:'bench'},[ground]:{volts:0,reference:'bench'},
+   [input]:{volts:3.15,reference:'bench',logicState:'high'}}}}
+  const ids=[supply,ground,input],other={definition:{pads:ids.map(id=>({id}))}}
+  const wires=ids.map(pad=>[{i:0,pad},{i:1,pad}])
+  const scan=()=>inspectElectricalSafety(studioSafetyTopology({loads:[load,other]},wires,
+   n=>[load,other][n.i].definition.pads.find(q=>q.id===n.pad))).findings
+  assert.ok(!scan().some(f=>f.rule==='CM-LOGIC-005'))
+  load.stressOperating.terminalVoltages[input].volts=3.14
+  assert.ok(scan().some(f=>f.rule==='CM-LOGIC-005'))
+  load.stressOperating.terminalVoltages[supply].volts=3.3
+  assert.ok(!scan().some(f=>f.rule==='CM-LOGIC-005'),'No interpolation between test points')
+ }
+})
