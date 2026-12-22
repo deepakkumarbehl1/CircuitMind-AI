@@ -154,6 +154,7 @@
     "source": "https://www.bosch-sensortec.com/media/boschsensortec/downloads/datasheets/bst-bme280-ds002.pdf#page=13"
    }
   ],
+  "fixedInterfaceLimits": [],
   "series": []
  },
  {
@@ -306,6 +307,16 @@
    }
   ],
   "directInterfaceLimits": [],
+  "fixedInterfaceLimits": [
+   {
+    "signalId": "connector13",
+    "groundId": "connector12",
+    "dieSignal": "U1:7",
+    "minimumV": -0.5,
+    "maximumV": 3.6,
+    "source": "https://www.st.com/resource/en/datasheet/vl53l0x.pdf#page=19"
+   }
+  ],
   "series": []
  },
  {
@@ -438,6 +449,48 @@
      "FB1",
      "FB2"
     ]
+   }
+  ],
+  "fixedInterfaceLimits": [
+   {
+    "signalId": "connector14",
+    "groundId": "connector18",
+    "dieSignal": "U1:2",
+    "minimumV": -0.3,
+    "maximumV": 5.5,
+    "source": "https://www.ti.com/lit/ds/symlink/ads1115.pdf#page=4",
+    "groundSeries": "FB2",
+    "railBasis": "external-series-ferrite"
+   },
+   {
+    "signalId": "connector15",
+    "groundId": "connector18",
+    "dieSignal": "U1:1",
+    "minimumV": -0.3,
+    "maximumV": 5.5,
+    "source": "https://www.ti.com/lit/ds/symlink/ads1115.pdf#page=4",
+    "groundSeries": "FB2",
+    "railBasis": "external-series-ferrite"
+   },
+   {
+    "signalId": "connector16",
+    "groundId": "connector18",
+    "dieSignal": "U1:9",
+    "minimumV": -0.3,
+    "maximumV": 5.5,
+    "source": "https://www.ti.com/lit/ds/symlink/ads1115.pdf#page=4",
+    "groundSeries": "FB2",
+    "railBasis": "external-series-ferrite"
+   },
+   {
+    "signalId": "connector17",
+    "groundId": "connector18",
+    "dieSignal": "U1:10",
+    "minimumV": -0.3,
+    "maximumV": 5.5,
+    "source": "https://www.ti.com/lit/ds/symlink/ads1115.pdf#page=4",
+    "groundSeries": "FB2",
+    "railBasis": "external-series-ferrite"
    }
   ],
   "series": [

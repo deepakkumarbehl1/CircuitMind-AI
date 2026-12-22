@@ -17,12 +17,17 @@ const recipes=[
    condition:'Adafruit specifies up to 100 mA from 3Vo. Total regulator load and thermal headroom must also be checked.'}},
  {file:'vl53l0x.brd',variant:'adafruit_f744bdce577b81d3e9eea180f60030cf_7',
   parts:{U1:'VL53L0X',U2:'MIC5225_2.8V'},paths:[['JP1:1','U2:1','U2:3'],['U2:5','U1:1','U1:11','JP1:2'],['JP1:3','U2:2','U1:2','U1:3','U1:4','U1:6','U1:12']],
+  fixedInterfaces:[{signal:'JP1:4',dieSignal:'U1:7',dieGround:'U1:2',externalGround:'JP1:3',
+   minimumV:-.5,maximumV:3.6,source:'https://www.st.com/resource/en/datasheet/vl53l0x.pdf#page=19'}],
   internalSupplyRequirements:[{part:'U1',supplyPads:['1','11'],groundPads:['2','3','4','6','12'],minimumV:2.6,maximumV:3.5,
    source:'https://www.st.com/resource/en/datasheet/vl53l0x.pdf#page=19',
    condition:'ST table 8: AVDD operating range 2.6–3.5 V. AVDDVCSEL connects to main supply per table 3. I/O mode limits remain separate.'}],
   isolated:[['JP1:1','JP1:2','JP1:3']],regulator:'MIC5225-2.8'},
  {file:'ads1115.brd',variant:'adafruit_b5f9951570be0e9678775cd7193acf99_1',
   parts:{U1:'ADS1115IDGST',FB1:'MMZ2012Y152B',FB2:'MMZ2012Y152B'},
+  fixedInterfaces:[['JP1:5','U1:2'],['JP1:6','U1:1'],['JP1:7','U1:9'],['JP1:8','U1:10']].map(([signal,dieSignal])=>({
+   signal,dieSignal,dieGround:'U1:3',externalGround:'JP1:9',groundSeries:'FB2',
+   minimumV:-.3,maximumV:5.5,source:'https://www.ti.com/lit/ds/symlink/ads1115.pdf#page=4'})),
   directInterfaces:[['JP1:1','U1:7'],['JP1:2','U1:6'],['JP1:3','U1:5'],['JP1:4','U1:4']].map(([signal,dieSignal])=>({
    signal,dieSignal,supply:'U1:8',returnPad:'U1:3',externalSupply:'JP1:10',externalReturn:'JP1:9',
    supplySeries:'FB1',returnSeries:'FB2',minimumOffsetV:-.3,maximumOffsetV:.3,
@@ -95,9 +100,21 @@ function build(){return recipes.map(r=>{
    ...(d.operatingOffsetsV?{operatingOffsetsV:d.operatingOffsetsV,operatingSource:d.operatingSource}:{}),
    ...(d.supplySeries||d.returnSeries?{railBasis:'external-series-ferrites',seriesParts:[d.supplySeries,d.returnSeries]}:{})}
  })
+ const fixedInterfaceLimits=(r.fixedInterfaces||[]).map(d=>{
+  const signal=net(d.signal),ground=net(d.dieGround),outer=net(d.externalGround)
+  const bead=elements.get(d.groundSeries)?.pads||[]
+  const groundMatches=d.groundSeries?ground!==outer&&bead.length===2&&
+   bead.some(p=>p.net===ground)&&bead.some(p=>p.net===outer):ground===outer
+  if(!signal||signal!==net(d.dieSignal)||!ground||!outer||signal===ground||!groundMatches||
+     !Number.isFinite(d.minimumV)||!Number.isFinite(d.maximumV)||d.minimumV>=d.maximumV)
+   throw Error('Fixed interface path mismatch '+d.signal)
+  return {signalId:external(d.signal),groundId:external(d.externalGround),dieSignal:d.dieSignal,
+   minimumV:d.minimumV,maximumV:d.maximumV,source:d.source,
+   ...(d.groundSeries?{groundSeries:d.groundSeries,railBasis:'external-series-ferrite'}:{})}
+ })
  return {name:proof.name,variant:r.variant,source:proof.source,revision:proof.revision,sha256:proof.sha256,
   parts:r.parts,paths:r.paths.map(group=>({pads:group,net:net(group[0])})),isolated,
-  regulator:r.regulator||null,regulatorLimits,signalChannels,directInterfaceLimits,series:r.series||[]}
+  regulator:r.regulator||null,regulatorLimits,signalChannels,directInterfaceLimits,fixedInterfaceLimits,series:r.series||[]}
 })}
 function render(){return '// Generated from pinned manufacturer PCB sources. Run node tools/build-board-power-paths.cjs --write\n'+
  '(function(root){const data='+JSON.stringify(build(),null,1)+';if(typeof module!==\'undefined\')module.exports=data;else root.CircuitMindBoardPowerPaths=data})(typeof window!==\'undefined\'?window:globalThis)\n'}

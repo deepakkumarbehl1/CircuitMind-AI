@@ -642,3 +642,5 @@ The [production verification](../competition/verification/visual-usability/final
 [BME280 direct interface review](../competition/sessions/bme280-direct-interface-review.md) adds PCB-traced SDO voltage checking and Chrome correction evidence. Device counts remain 46 verified, 66 partial and 5,992 unverified; full board verification remains open.
 
 [ADS1115 analog interface review](../competition/sessions/ads1115-analog-interface-review.md) adds source-traced analog input checks with explicit ferrite rail uncertainty. Full board verification remains open.
+
+[Fixed digital interface review](../competition/sessions/fixed-digital-interface-review.md) adds traced VL53L0X and ADS1115 digital pin limits. Full board verification remains open.

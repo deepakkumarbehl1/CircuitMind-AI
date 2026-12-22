@@ -428,6 +428,27 @@ function inspectElectricalSafety(circuit={}){
   }
   const boardPath=evidence?.boardPowerPath
   if(/^https:\/\//i.test(boardPath?.source||'')){
+   for(const limit of boardPath.fixedInterfaceLimits||[]){
+    if(!/^https:\/\//i.test(limit.source||'')||![limit.minimumV,limit.maximumV].every(Number.isFinite)||
+       limit.minimumV>=limit.maximumV)continue
+    const signal=findNet(limit.signalId),ground=findNet(limit.groundId)
+    if(!signal)continue
+    const extra={affected:[l.name||l.id],source:limit.source,terminals:[...(signal.terminals||[]),...(ground?.terminals||[])]}
+    if(!ground||!Number.isFinite(signal.actualVoltage)||!Number.isFinite(ground.actualVoltage)||
+       !signal.reference||signal.reference!==ground.reference){
+     add('CM-BOARD-FIXED-001','Unknown','Board pin limits need signal and return voltages on a common reference.',
+      {...extra,verification:'unknown'})
+     continue
+    }
+    const voltage=signal.actualVoltage-ground.actualVoltage
+    if(voltage<limit.minimumV-1e-9||voltage>limit.maximumV+1e-9)
+     add('CM-BOARD-FIXED-002',limit.railBasis?'Review':'Critical',limit.railBasis?
+      'Board pin voltage exceeds the absolute limit estimated from the external return.':
+      'Board pin voltage exceeds the documented absolute limit.',{
+      ...extra,calculation:{voltageV:voltage,minimumV:limit.minimumV,maximumV:limit.maximumV,
+       diePin:limit.dieSignal,...(limit.railBasis?{basis:limit.railBasis}:{})},
+      correction:'Check the signal level, pin direction and current before powering the board.'})
+   }
    // Direct die connections inherit rail-relative limits. Shifted or
    // diode-isolated paths require separate analysis.
    for(const limit of boardPath.directInterfaceLimits||[]){

@@ -60,6 +60,29 @@ test('ADS1115 analog limits retain ferrite uncertainty and operating-range disti
  board.stressOperating.terminalVoltages[limit.supplyId].reference='other'
  assert.ok(scan().some(f=>f.rule==='CM-ADC-003'&&f.severity==='Unknown'))
 })
+
+test('fixed digital pin limits follow the documented ground path and retain uncertainty',()=>{
+ const paths=require('./board-power-paths')
+ for(const [name,expected,severity] of [['Adafruit VL53L0X Time of Flight Distance Sensor',1,'Critical'],
+  ['Adafruit ADS1115 16Bit I2C ADC',4,'Review']]){
+  const path=paths.find(p=>p.name===name),limit=path.fixedInterfaceLimits[0]
+  assert.equal(path.fixedInterfaceLimits.length,expected)
+  const ids=[limit.signalId,limit.groundId],definition={pads:ids.map(id=>({id,kind:'passive'}))}
+  const board={name,definition,electricalEvidence:{boardPowerPath:path},stressOperating:{terminalVoltages:{
+   [limit.signalId]:{volts:limit.maximumV+1,reference:'bench'},[limit.groundId]:{volts:1,reference:'bench'}}}}
+  const wires=ids.map(pad=>[{i:0,pad},{i:1,pad}])
+  const scan=()=>inspectElectricalSafety(studioSafetyTopology({loads:[board,{definition}]},wires,
+   n=>definition.pads.find(p=>p.id===n.pad))).findings
+  board.stressOperating.terminalVoltages[limit.signalId].volts=1+limit.maximumV
+  assert.ok(!scan().some(f=>f.rule==='CM-BOARD-FIXED-002'))
+  board.stressOperating.terminalVoltages[limit.signalId].volts=1+limit.maximumV+.01
+  assert.ok(scan().some(f=>f.rule==='CM-BOARD-FIXED-002'&&f.severity===severity))
+  board.stressOperating.terminalVoltages[limit.signalId].volts=1+limit.minimumV-.01
+  assert.ok(scan().some(f=>f.rule==='CM-BOARD-FIXED-002'))
+  board.stressOperating.terminalVoltages[limit.groundId].reference='isolated'
+  assert.ok(scan().some(f=>f.rule==='CM-BOARD-FIXED-001'&&f.severity==='Unknown'))
+ }
+})
 test('exact board records expose power paths and shorted external rails remain independently detectable',()=>{
  const c={window:{addEventListener(){}},document:{getElementById(){return null}}};vm.createContext(c)
  for(const f of ['pin-agreement-signature.js','coreLibrary.js','adafruitLibrary.js','kicadPackageLibrary.js','imported-library.js',
