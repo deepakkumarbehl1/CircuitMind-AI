@@ -332,9 +332,11 @@ test('ST LM317T checks floating regulator differentials without assuming ground'
  assert.ok(scan().some(f=>f.rule==='CM-ADJUSTABLE-003'))
 })
 
-test('TI TL431AIDBZR keeps package review partial and checks declared shunt operation',()=>{
+test('TI TL431AIDBZR reviews the DBZ package and checks declared shunt operation',()=>{
  const p=registry().search('TL431AIDBZR').find(p=>p.id==='physical:ffdb58865877848c2df2'),e=p.libraryElectricalEvidence
- assert.equal(summarize(p).status,'partial')
+ assert.equal(summarize(p).status,'verified')
+ assert.match(e.fields.thermalResistance.value,/206 °C\/W/)
+ assert.equal(e.verification.checks.pinout.result,'verified')
  assert.equal(e.fields.pinFunctions.value['2'],'Reference')
  assert.equal(evidenceFor({...p,variant:'TL432'}),null)
  const load={name:p.name,definition:p,electricalEvidence:e,stressOperating:{shuntRegulating:true,shuntCathodeCurrentA:.001,
@@ -385,7 +387,20 @@ test('CD4011BE corrects the imported ground label and checks supply-relative inp
  const p=registry().search('CD4011BE').find(p=>p.id==='physical:694ca40e4e81542fa25e')
  assert.ok(p)
  const e=p.libraryElectricalEvidence
- assert.equal(summarize(p).status,'partial')
+ assert.equal(summarize(p).status,'verified')
+ assert.match(e.fields.packageDissipation.value,/500 mW.*200 mW/)
+ assert.equal(e.fields.thermalResistance,undefined,'The datasheet gives dissipation, not theta JA')
+ assert.equal(e.verification.checks.thermal.result,'verified')
+ const thermalScan=()=>inspectElectricalSafety({loads:[{name:p.name,electricalEvidence:e,
+  stressOperating:{ambientC,dissipatedPowerW}}]}).findings
+ let ambientC=100,dissipatedPowerW=.5
+ assert.ok(!thermalScan().some(f=>f.rule.startsWith('CM-PACKAGE-THERMAL')))
+ ambientC=125;dissipatedPowerW=.201
+ assert.ok(thermalScan().some(f=>f.rule==='CM-PACKAGE-THERMAL-002'))
+ dissipatedPowerW=.2
+ assert.ok(!thermalScan().some(f=>f.rule==='CM-PACKAGE-THERMAL-002'))
+ ambientC=126
+ assert.ok(thermalScan().some(f=>f.rule==='CM-PACKAGE-THERMAL-001'))
  assert.equal(p.pads.find(q=>q.id==='7').label,'VSS')
  assert.equal(p.pads.find(q=>q.id==='7').kind,'ground')
  assert.equal(p.pads.find(q=>q.id==='3').kind,'output')

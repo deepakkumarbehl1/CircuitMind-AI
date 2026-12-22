@@ -157,3 +157,5 @@ The previous assistant response and the current thread’s prior prompts are par
 [ST analog and terminal review](sessions/st-analog-terminal-review.md) records source coverage, per-terminal evidence, browser journeys and remaining verification gaps.
 
 [Temperature, security and optical modules](sessions/temperature-security-spectral-evidence.md) records exact guide bindings, address checks and browser evidence.
+
+[CD4011BE and TL431AIDBZR manufacturer review](sessions/cd4011-tl431-manufacturer-review.md) records the source and browser evidence.

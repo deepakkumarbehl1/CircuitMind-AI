@@ -16,7 +16,10 @@ for(const file of ['pin-agreement-signature.js','coreLibrary.js','adafruitLibrar
  vm.runInContext(fs.readFileSync(path.join(root,file),'utf8'),context,{filename:file})
 }
 const lib=context.window.CircuitMindPhysicalLibrary,results=[]
+const requested=process.argv.slice(2)
+for(const name of requested)assert.ok(Object.values(manufacturerReviews).some(r=>r.name===name),'Unknown reviewed device '+name)
 for(const [id,review] of Object.entries(manufacturerReviews)){
+ if(requested.length&&!requested.includes(review.name))continue
  const p=lib.search(review.name,{limit:100}).find(p=>p.id===id)
  assert.ok(p,id);assert.equal(summarize(p).status,'verified',review.name)
  const bytes=fs.readFileSync(path.join(root,review.asset.slice(1)))

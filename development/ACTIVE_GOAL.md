@@ -622,3 +622,5 @@ The [production verification](../competition/verification/visual-usability/final
 [ST analog and terminal review](../competition/sessions/st-analog-terminal-review.md) records 33 reviewed profiles, 58 partial and 6,013 unverified. The full pin map exposes per-terminal evidence, and the source inventory now reconciles searchable records with the requested libraries. Full manufacturer verification remains open. Prioritize exact assembled-module PCB and electrical evidence; do not promote source drawing agreement to hardware verification.
 
 [Temperature, security and optical module evidence](../competition/sessions/temperature-security-spectral-evidence.md) records 68 partial profiles and 33 reviewed device profiles. Full board and library verification remain open.
+
+[CD4011BE and TL431AIDBZR review](../competition/sessions/cd4011-tl431-manufacturer-review.md) records 35 reviewed device profiles, 66 partial and 6,003 unverified. Full assembled-board verification remains open.

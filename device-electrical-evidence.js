@@ -1000,6 +1000,56 @@
     supportingCircuitry:{section:'Typical applications',detail:comp?'Provide output pull-ups as required':'Application feedback and stability require review'}}}
  }
  Object.assign(manufacturerReviews,{
+  'physical:ffdb58865877848c2df2':{
+   name:'TL431AIDBZR',variant:'digikey-kicad:Texas Instruments:TL431AIDBZR:digikey-footprints:SOT-23-3',
+   asset:'/assets/parts/a7f1ee57add7b28d0730983050beb53cc8923a89b8dac6a0d749481c3d27470b.svg',
+   signature:'8c08c98479d97610',manufacturerHost:'www.ti.com',source:'https://www.ti.com/lit/ds/symlink/tl431.pdf',
+   revision:'SLVS543S, May 2024; TL431AIDBZR, DBZ SOT-23-3',thermal:[206,76],thermalPage:5,
+   functionText:'Adjustable precision shunt reference',functionPage:4,currentField:'currentGuidance',currentPage:5,
+   currentText:'1–100 mA continuous recommended cathode current, subject to power dissipation',
+   supplyPins:['1','3'],support:[],supportField:'supportingCircuitry',
+   bypassSource:'https://www.ti.com/lit/ds/symlink/tl431.pdf#page=23',
+   bypassText:'Limit cathode current with a series network; use feedback for adjustable operation',
+   bypassCondition:'Check load current, resistor dissipation and capacitive-load stability.',
+   geometry:{kind:'triangle',first:'1',next:'2',opposite:'3',pitchMm:1.9,landRowMm:2.1,count:3},
+   checks:{identity:{section:'Orderable addendum',detail:'TL431AIDBZR, DBZ SOT-23-3, I temperature grade'},
+    revision:{section:'Document header',detail:'SLVS543S, May 2024'},
+    artwork:{section:'DBZ0003A outline and example board layout, pages 62–63',detail:'Generated pad centers match the 1.9 mm pitch and 2.1 mm example row spacing; assembly suitability is unverified'},
+    pinout:{section:'Table 5-1',detail:'DBZ pin 1 cathode, pin 2 reference, pin 3 anode'},
+    operatingLimits:{section:'Section 6.4',detail:'Vref to 36 V cathode voltage, 1–100 mA cathode current, −40 to 85 °C'},
+    absoluteLimits:{section:'Section 6.1',detail:'37 V cathode voltage, −100 to 150 mA cathode current, 150 °C junction; stress only'},
+    current:{section:'Sections 6.4 and 6.9',detail:'1–100 mA recommended cathode current; check thermal dissipation'},
+    thermal:{section:'Section 6.3, DBZ column',detail:'206 °C/W θJA and 76 °C/W θJC(top), reference metrics'},
+    interfaces:{section:'Table 5-1',detail:'Analog cathode, reference and anode; no digital interface'},
+    supportingCircuitry:{section:'Section 9.2',detail:'Series current limiting and feedback as appropriate; check stability'}}
+  },
+  'physical:694ca40e4e81542fa25e':{
+   name:'CD4011BE',variant:'digikey-kicad:Texas Instruments:CD4011BE:digikey-footprints:DIP-14_W3mm',
+   asset:'/assets/parts/59f0a9cd7525845b230a2878f260744ae205894be31c28786c5c24ae22beb5e4.svg',
+   signature:'196125f15df8b34d',runtimeSignature:'171441b190c32e0d',manufacturerHost:'www.ti.com',
+   source:'https://www.ti.com/lit/ds/symlink/cd4011b.pdf',revision:'SCHS021D, September 2003; CD4011BE PDIP-14',
+   powerDissipation:{source:'https://www.ti.com/lit/ds/symlink/cd4011b.pdf#page=3',
+    value:'500 mW at −55 to 100 °C; derate 12 mW/°C to 200 mW at 125 °C',
+    minimumAmbientC:-55,derateAboveC:100,maximumAmbientC:125,maximumW:.5,derateWPerC:.012,
+    condition:'Package dissipation stress limit, not a thermal resistance or a guaranteed operating point.'},
+   functionText:'Four independent two-input NAND gates',functionPage:2,
+   currentField:'currentGuidance',currentPage:3,currentText:'±10 mA per input is an absolute stress limit. Output drive is characterized at specific supply voltages.',
+   supplyPins:['14','7'],support:[],supportField:'supportingCircuitry',
+   bypassSource:'https://www.ti.com/lit/ds/symlink/cd4011b.pdf#page=3',
+   bypassText:'Keep unused inputs at defined logic levels; assess supply bypass for the application.',
+   bypassCondition:'The data sheet does not specify a universal external capacitor value.',
+   geometry:{first:'1',next:'2',opposite:'14',last:'7',pitchMm:2.54,rowSpacingMm:7.62,count:14},
+   checks:{identity:{section:'Ordering information',detail:'CD4011BE, N PDIP-14'},
+    revision:{section:'Document header',detail:'SCHS021D, September 2003'},
+    artwork:{section:'PDIP N package and pin assignment',detail:'Generated 2.54 mm pitch, 7.62 mm row spacing projection'},
+    pinout:{section:'Terminal assignments, page 3',detail:'All 14 terminals match the CD4011B diagram; pin 7 is VSS'},
+    operatingLimits:{section:'Recommended operating conditions',detail:'3–18 V across VDD and VSS, −55 to 125 °C'},
+    absoluteLimits:{section:'Maximum ratings',detail:'−0.5 to 20 V supply; inputs −0.5 V to VDD + 0.5 V'},
+    current:{section:'Maximum ratings and static characteristics',detail:'±10 mA input stress; output currents depend on voltage and temperature'},
+    thermal:{section:'Maximum ratings',detail:'500 mW to 100 °C, then 12 mW/°C derating to 200 mW at 125 °C'},
+    interfaces:{section:'Functional diagram',detail:'Four independent two-input NAND gates'},
+    supportingCircuitry:{section:'Functional diagram and recommended conditions',detail:'Define input levels and keep supply within recommended range'}}
+  },
   ...Object.fromEntries(Object.entries(stAnalog).filter(([,b])=>b.family!=='lm339').map(([id,b])=>[id,stAnalogReview(b)])),
   ...Object.fromEntries(Object.entries(fetAmplifiers).map(([id,b])=>[id,fetReview(id,b)])),
   'physical:6bc2079098053836bd90':{
@@ -1203,13 +1253,20 @@
   if(runtimeSignature!==(r.runtimeSignature||r.signature))return e
   const checks=Object.fromEntries(reviewKeys.map(k=>[k,{result:'verified',source:r.source,
    section:r.checks[k].section,detail:r.checks[k].detail}]))
-  if(!Array.isArray(r.thermal)||![1,2].includes(r.thermal.length)||!r.thermal.every(n=>Number.isFinite(n)&&n>0)||
+  const hasThermalMetric=Array.isArray(r.thermal)&&[1,2].includes(r.thermal.length)&&r.thermal.every(n=>Number.isFinite(n)&&n>0)
+  const hasPowerRating=r.powerDissipation&&validManufacturerSource(r.powerDissipation.source,r.manufacturerHost)&&
+   typeof r.powerDissipation.value==='string'&&r.powerDissipation.value.length>0
+  if((!hasThermalMetric&&!hasPowerRating)||
      !Array.isArray(r.supplyPins)||r.supplyPins.length!==2||!r.functionText||!r.currentText)return e
   const field=(value,source,ratingType,condition)=>({value,source,ratingType,condition})
   // Bind the reviewed runtime labels after source-label repairs have been applied.
   e.packagePinout.signature=runtimeSignature
-  e.fields.thermalResistance=field(r.thermal[0]+' °C/W θJA'+(r.thermal.length>1?'; '+r.thermal[1]+' °C/W '+(r.thermalMetric||'θJC(top)'):''),r.source+'#page='+(r.thermalPage||(r.name.startsWith('LM324')?6:5)),
+  if(hasThermalMetric)e.fields.thermalResistance=field(r.thermal[0]+' °C/W θJA'+(r.thermal.length>1?'; '+r.thermal[1]+' °C/W '+(r.thermalMetric||'θJC(top)'):''),r.source+'#page='+(r.thermalPage||(r.name.startsWith('LM324')?6:5)),
    'thermal-metric','Package reference metrics. Actual board cooling and ambient conditions must be evaluated separately.')
+  if(hasPowerRating){
+   e.fields.packageDissipation=field(r.powerDissipation.value,r.powerDissipation.source,'absolute-maximum',r.powerDissipation.condition)
+   e.packageDissipationLimits={...r.powerDissipation}
+  }
   e.fields[r.currentField||(r.name.startsWith('LM')?'currentGuidance':'outputCurrentAbsolute')]=field(r.currentText,r.source+'#page='+(r.currentPage||4),
    'current-guidance','Check absolute limits and characterized operating conditions separately.')
   e.fields.function=field(r.functionText,r.source+'#page='+(r.functionPage||3),'manufacturer-function','Device function.')

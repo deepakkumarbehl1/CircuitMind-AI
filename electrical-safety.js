@@ -314,6 +314,20 @@ function inspectElectricalSafety(circuit={}){
  // logic supply may have different limits even on the same module.
  for(const l of loads){
   const evidence=l.electricalEvidence
+  const dissipation=evidence?.packageDissipationLimits,operating=l.stressOperating||{}
+  if(/^https:\/\//i.test(dissipation?.source||'')&&Number.isFinite(dissipation.maximumW)&&dissipation.maximumW>0&&
+   Number.isFinite(dissipation.derateWPerC)&&dissipation.derateWPerC>=0&&
+   Number.isFinite(dissipation.minimumAmbientC)&&Number.isFinite(dissipation.derateAboveC)&&Number.isFinite(dissipation.maximumAmbientC)&&
+   Number.isFinite(operating.dissipatedPowerW)&&operating.dissipatedPowerW>=0&&Number.isFinite(operating.ambientC)){
+   const {ambientC,dissipatedPowerW}=operating,extra={affected:[l.name||l.id],source:dissipation.source}
+   if(ambientC<dissipation.minimumAmbientC||ambientC>dissipation.maximumAmbientC)
+    add('CM-PACKAGE-THERMAL-001','Review','Ambient temperature is outside the documented package range.',{...extra,calculation:{ambientC}})
+   else{
+    const maximumW=dissipation.maximumW-Math.max(0,ambientC-dissipation.derateAboveC)*dissipation.derateWPerC
+    if(dissipatedPowerW>maximumW+1e-12)add('CM-PACKAGE-THERMAL-002','Review','Declared package dissipation exceeds the temperature-derated limit.',{
+     ...extra,calculation:{ambientC,dissipatedPowerW,maximumW},correction:'Reduce dissipation and verify the actual ambient and cooling conditions.'})
+   }
+  }
   if(evidence?.conflicts?.length)add('CM-EVIDENCE-001','Unknown','Conflicting manufacturer evidence requires review for '+(l.name||l.id)+'.',
    {affected:[l.name||l.id],verification:'unknown',correction:'Resolve the conflicting specifications before relying on the affected limits.'})
   if(evidence?.conflicts?.length)continue
