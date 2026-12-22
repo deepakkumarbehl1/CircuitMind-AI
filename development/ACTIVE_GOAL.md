@@ -1,3 +1,11 @@
+# Current electrical follow-up
+
+Four EYESPI variants add source-backed signal guidance without assuming the attached display supply. The audit reports 59 partial electrical profiles and zero fully verified profiles. [Evidence](../competition/sessions/eyespi-electrical-evidence.md). The complete manufacturer-verification goal remains open.
+
+# Current Adafruit drawing follow-up
+
+632 searchable variants match pinned Adafruit Fritzing drawings and terminal positions. Three mismatches remain withheld. [Evidence](../competition/sessions/adafruit-drawing-evidence.md). Full manufacturer electrical verification remains open.
+
 # Current source-evidence follow-up
 
 [Cross-folder Fritzing recovery](../competition/sessions/fritzing-cross-folder-source-recovery.md) records 5,579 source agreements and remaining gaps. Full hardware verification remains open.

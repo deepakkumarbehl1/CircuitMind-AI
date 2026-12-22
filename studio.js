@@ -132,7 +132,12 @@ function constructIdeShell(){
   agreementNote.textContent='Checking source drawing…'
   window.CircuitMindPinAgreement.load().then(index=>{
    if(request!==agreementRequest||d.loads[idx]!==load)return
-   agreementNote.textContent=window.CircuitMindPinAgreement.describe(window.CircuitMindPinAgreement.match(index,part))
+   const drawing=window.CircuitMindPinAgreement.manufacturerDrawingMatch(index,part)
+   if(drawing){
+    const link=document.createElement('a')
+    link.href=drawing.source;link.target='_blank';link.rel='noopener noreferrer';link.textContent='Manufacturer drawing ↗'
+    agreementNote.replaceChildren('Pin labels and positions match the pinned Adafruit Fritzing drawing. Physical PCB measurements and electrical ratings remain unverified. ',link)
+   }else agreementNote.textContent=window.CircuitMindPinAgreement.describe(window.CircuitMindPinAgreement.match(index,part))
   }).catch(()=>{
    if(request===agreementRequest)agreementNote.textContent='Source comparison unavailable. Verify the physical pinout before wiring.'
   })

@@ -5,10 +5,14 @@
   if(!pending)pending=fetch('/source-pin-agreement.json').then(r=>{
    if(!r.ok)throw Error('Source comparison unavailable')
    return r.json()
-  }).then(data=>({
+  }).then(async data=>{
+   let drawings=null
+   try{const r=await fetch('/manufacturer-drawing-evidence.json');if(r.ok)drawings=await r.json()}catch{}
+   return ({
    sources:new Map(data.sources.map(s=>[s.file,s.sha256])),
-   records:new Map(data.records.map(r=>[r.id+'|'+r.variant+'|'+r.artwork,r]))
-  })).catch(error=>{pending=null;throw error})
+   records:new Map(data.records.map(r=>[r.id+'|'+r.variant+'|'+r.artwork,r])),
+   manufacturerDrawings:new Map((drawings?.records||[]).map(r=>[r.variant+'|'+r.artwork,r]))
+  })}).catch(error=>{pending=null;throw error})
   return pending
  }
  function match(index,part,registry=root.CircuitMindPhysicalLibrary){
@@ -38,6 +42,22 @@
   return record?{...record,sha256:index.sources.get(record.source),
    sharedIllustration:part.assetStatus==='source-shared-illustration'}:null
  }
+ function manufacturerDrawingMatch(index,part,registry=root.CircuitMindPhysicalLibrary){
+  if(!part||part.assetStatus!=='source-backed-physical-artwork'||part.sourceReview)return null
+  // Reuse the same snapshot and geometry checks as the source comparison.
+  const artwork=part.asset?.match(/^\/assets\/parts\/([a-f0-9]{64})\.svg$/)?.[1]
+  const id=String(part.legacyId||part.id||'').replace(/^physical:/,'')
+  const variants=[part.variant,...(part.identityConflict?(part.aliases||[]):[])]
+  const record=variants.map(v=>index.manufacturerDrawings?.get(v+'|'+artwork)).find(Boolean)
+  if(!record)return null
+  const current=registry?.get(part.id,part.variant)
+  const check=match({records:new Map([[id+'|'+record.variant+'|'+artwork,{...record,signature:current?.sourcePinSignature,source:'manufacturer-drawing'}]]),sources:new Map()},part,registry)
+  const pins=new Map((part.pads||[]).map(p=>[p.id,p]))
+  const positionsMatch=Array.isArray(record.pins)&&part.w>0&&part.h>0&&record.pins.every(([id,label,x,y])=>{
+   const p=pins.get(id);return p&&p.label===label&&Math.abs(p.x/part.w-x)<0.0001&&Math.abs(p.y/part.h-y)<0.0001
+  })
+  return check&&positionsMatch&&record.title===part.name&&record.terminalCount===part.pads?.length?record:null
+ }
  function describe(record){
   if(record?.sharedIllustration)return 'Pin names and positions match the pinned Fritzing drawing. The artwork is shared with other identities and does not establish the exact physical board.'
   if(record?.scope==='kicad-symbol-footprint')return 'Pin numbers, names, electrical types and positions match the pinned KiCad symbol and footprint ('+record.source+', SHA-256 '+record.sha256?.slice(0,12)+'). This is a package projection; operating limits and assembled-board wiring remain unverified.'
@@ -63,6 +83,6 @@
   if(!artwork||!index.records.has(id+'|'+part.variant+'|'+artwork))return 'no-pinned-comparison'
   return 'registry-identity-or-pin-geometry-differs'
  }
- root.CircuitMindPinAgreement={load,match,describe,unmatchedReason,illustrationMatch}
- if(typeof module!=='undefined')module.exports={match,describe,illustrationMatch}
+ root.CircuitMindPinAgreement={load,match,describe,unmatchedReason,illustrationMatch,manufacturerDrawingMatch}
+ if(typeof module!=='undefined')module.exports={match,describe,illustrationMatch,manufacturerDrawingMatch}
 })(typeof window!=='undefined'?window:globalThis)

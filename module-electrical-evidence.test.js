@@ -267,14 +267,14 @@ test('all reviewed variants expose bound, source-backed partial profiles and rej
   for(const p of page.items)if(p.libraryElectricalEvidence)found.push(p)
   if(offset+500>=page.total)break
  }
- assert.equal(found.length,35)
- assert.equal(new Set(found.map(p=>p.variant)).size,35)
+ assert.equal(found.length,39)
+ assert.equal(new Set(found.map(p=>p.variant)).size,39)
  for(const p of found){
   const e=p.libraryElectricalEvidence
   assert.equal(e.status,'partial')
   assert.match(e.source,/^https:\/\/learn\.adafruit\.com\//)
   if(e.fields.operatingVoltage)assert.ok(e.fields.operatingVoltage.normalized.minimum<=e.fields.operatingVoltage.normalized.maximum)
-  else assert.ok(e.supplyRails.length>0||e.fields.controllerGpios)
+  else assert.ok(e.supplyRails.length>0||e.fields.controllerGpios||e.fields.passThrough)
   assert.equal(Object.keys(e.fields.pinFunctions.value).length,p.pads.length)
   assert.equal(evidenceFor({...p,sourcePinSignature:'changed'}),null)
   assert.equal(evidenceFor({...p,asset:'/assets/parts/wrong.svg'}),null)
@@ -387,4 +387,17 @@ test('parallel documented pull-ups use conductance and reject missing or conflic
  check.branches[1].rail.reference='isolated';assert.equal(inspect()[0].severity,'Unknown')
  check.branches[1].rail.reference='bench';check.branches[1].ohms=0;assert.equal(inspect()[0].severity,'Unknown')
  check.branches.pop();check.supply.volts=4;assert.equal(inspect()[0].severity,'Unknown')
+})
+
+test('EYESPI passthrough documents signals without inventing a supply range',()=>{
+ const w=registry(),parts=w.CircuitMindPhysicalLibrary.search('Adafruit EYESPI Breakout Board',{limit:20}).filter(p=>p.libraryElectricalEvidence)
+ assert.equal(parts.length,4)
+ for(const p of parts){
+  const e=p.libraryElectricalEvidence
+  assert.equal(e.fields.operatingVoltage,undefined)
+  assert.equal(e.supplyRails.length,0)
+  assert.match(e.fields.passThrough.condition,/attached display/)
+  assert.equal(e.spiSignals[p.pads.find(pin=>pin.label==='MISO').id],'spi-miso-out')
+  assert.equal(e.requiredSpiSelects.length,0,'The required select depends on the attached display')
+ }
 })

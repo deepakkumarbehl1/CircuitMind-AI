@@ -78,6 +78,30 @@
   'adafruit_f744bdce577b81d3e9eea180f60030cf_7':['637fd60a98d158d65ae7c8cf974fbe1321771f564ac55e2d5b1386df50dbefee',['5a8d8a897eebc08d','53fa540294d5e58e']],
   'adafruit_b5f9951570be0e9678775cd7193acf99_1':['d796365a05f9021f031576eae39d9601805a40baa6781b46cada178ee500a604',['29f9526c1401a2f4','5a0871103fe504b2']]
  }
+ // The EYESPI board is a passive display connector breakout. The attached
+ // display determines the supply limits, so no independent voltage range is assigned.
+ const eyespiVariants=[
+  ['Adafruit-_208160ac7e6dd0b6a6ea553d4f40b9a8_1','Adafruit EYESPI Breakout Board','fc8f3035c657d095ca0a7948155632cf0b429d51ec44d6dbcd3fef88431a755e'],
+  ['Adafruit-_208160ac7e6dd0b6a6ea553d4f40b9a8_1_FD','Adafruit EYESPI Breakout Board','08b1bcee544e5b105762df23bc8c3dea164d313b9fd55552d23cb1aa3dc58761'],
+  ['Adafruit-_bba3afbd46a404cbc7d696bfe940e4d6_1','Adafruit EYESPI Breakout Board with EYESPI Cable','ec2d070b8d12e971d31d245ef954bb3283d30fc964b6525133563046d4233612'],
+  ['Adafruit-_bba3afbd46a404cbc7d696bfe940e4d6_1_5F','Adafruit EYESPI Breakout Board with EYESPI Cable','34f1e91f1062be65f53f94425e1a4ee5d3f74a9fb68ec9fa4c7185ed0d965385']
+ ]
+ for(const [variant,name,artwork] of eyespiVariants){
+  bindings[variant]=[artwork,['efa2a98779a8e6bd']]
+  guides[variant]={name,source:'https://learn.adafruit.com/adafruit-eyespi-breakout-board/pinouts',
+   pins:{VIN:'Display supply passthrough',GND:'Power and logic ground',GPIO1:'Display GPIO 1',
+    GPIO2:'Display GPIO 2',BUSY:'E-paper busy input to controller',INT:'Touch interrupt output, active low',
+    SDA:'I2C data',SCL:'I2C clock',TSCS:'Touch chip select',MEM_CS:'Memory chip select',
+    CARDCS:'SD card chip select',TFTCS:'Display chip select',TFTRST:'Display reset input',
+    TFTDC:'Display data or command select',MISO:'SD data output, 3.3 V logic',
+    MOSI:'SPI data input',SCK:'SPI clock input',LITE:'Backlight PWM input'},
+   interfaces:['SPI','I2C','GPIO','PWM'],
+   spiSignals:{SCK:'spi-sck-in',MOSI:'spi-mosi-in',MISO:'spi-miso-out',TFTCS:'spi-cs-in',
+    TSCS:'spi-cs-in',MEM_CS:'spi-cs-in',CARDCS:'spi-cs-in'},
+   extraFields:{passThrough:{value:'Display connector passthrough',ratingType:'board-guidance',
+    condition:'Supply and required pins depend on the attached display. Verify its own specifications.'}},
+   notes:['The display determines which connections are required.','MISO is used for SD and is 3.3 V logic according to the guide.']}
+ }
  bindings[reverseFeather]=['91c12b0ba7cdbe565e321a959aa1b3f7d8a221b29886a41ef32850dab509ed98',['1847b4be1ee08864']]
  // The driver has separate logic and motor supplies. Do not flatten them
  // into a single operating-voltage range.

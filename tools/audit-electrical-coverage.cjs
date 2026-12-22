@@ -70,12 +70,21 @@ function run(){
   'package-art-manifest.js','shared-module-art-manifest.js','reference-modules.js','catalog.js'])
   vm.runInContext(fs.readFileSync(path.join(root,f),'utf8'),c,{filename:f})
  const lib=c.window.CircuitMindPhysicalLibrary,profiles=[],verificationQueue=[];let total=0
+ const drawingRecords=require('../manufacturer-drawing-evidence.json').records
+ const drawingIndex={manufacturerDrawings:new Map(drawingRecords.map(r=>[r.variant+'|'+r.artwork,r]))}
+ const drawingMatch=require('../pin-agreement').manufacturerDrawingMatch,drawingMatches=[],drawingCandidates=new Map()
  for(let offset=0;;offset+=500){
   const page=lib.page('',{offset,limit:500});total=page.total
-  for(const p of page.items){const result=summarize(p);if(result)profiles.push(result)
+  for(const p of page.items){const drawing=drawingMatch(drawingIndex,p,lib);drawingCandidates.set(p.variant,p);if(drawing)drawingMatches.push({id:p.id,variant:p.variant,source:drawing.source});const result=summarize(p);if(result)profiles.push(result)
    verificationQueue.push(verificationWorkItem(p,result))}
   if(offset+500>=total)break
  }
+ const matchedVariants=new Set(drawingMatches.map(r=>r.variant))
+ const drawingExclusionRecords=[]
+ const drawingExclusions=drawingRecords.filter(r=>!matchedVariants.has(r.variant)).reduce((counts,r)=>{
+  const p=drawingCandidates.get(r.variant),reason=!p?'not-searchable':p.assetStatus!=='source-backed-physical-artwork'?p.assetStatus:'identity-or-geometry-mismatch'
+  counts[reason]=(counts[reason]||0)+1;drawingExclusionRecords.push({variant:r.variant,title:r.title,reason,source:r.source});return counts
+ },{})
  const referenceControllers=require('../components').definitions.filter(p=>p.type==='board'&&p.libraryElectricalEvidence).map(p=>({
   id:p.id,name:p.name,status:p.libraryElectricalEvidence.status,source:p.libraryElectricalEvidence.source,
   railSources:p.libraryElectricalEvidence.supplyRails.map(r=>r.source),
@@ -83,6 +92,8 @@ function run(){
  }))
  return {searchableRecords:total,sourceBackedProfiles:profiles.length,
   distinctVariants:new Set(profiles.map(p=>p.variant)).size,
+  pinnedManufacturerDrawingRecords:drawingRecords.length,usableManufacturerDrawingMatches:drawingMatches.length,manufacturerDrawingExclusions:drawingExclusions,manufacturerDrawingExclusionRecords:drawingExclusionRecords,
+  manufacturerDrawingScope:'Adafruit source drawing agreement only; not physical PCB or electrical verification.',
   fullyVerifiedProfiles:profiles.filter(p=>p.status==='verified').length,
   profilesWithPcbPositionEvidence:profiles.filter(p=>p.pcbPositionMatches>0).length,
   profilesWithCompletePcbPositionCoverage:profiles.filter(p=>p.completePcbPositionCoverage).length,

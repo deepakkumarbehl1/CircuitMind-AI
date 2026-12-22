@@ -1,0 +1,7 @@
+{
+  "source": "https://learn.adafruit.com/adafruit-eyespi-breakout-board/pinouts",
+  "passThrough": true,
+  "voltageNotInferred": true,
+  "persisted": true,
+  "errors": []
+}
