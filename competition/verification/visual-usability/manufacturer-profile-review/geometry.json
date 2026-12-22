@@ -1,6 +1,32 @@
 {
-  "verified": 3,
+  "verified": 5,
   "results": [
+    {
+      "name": "LM358P",
+      "variant": "digikey-kicad:Texas Instruments:LM358P:digikey-footprints:DIP-8_W7.62mm",
+      "source": "https://www.ti.com/lit/ds/symlink/lm358.pdf",
+      "artworkSha256": "27223de69b07ad1f56719e176efa896f8e93b681c57554ddcf77d0e008a827a1",
+      "pads": 8,
+      "geometry": {
+        "pitchMm": 2.540083333333333,
+        "rowSpacingMm": 7.619997533438723,
+        "rowLengthMm": 7.620020833333332
+      },
+      "scope": "generated package terminal projection"
+    },
+    {
+      "name": "SN74HC08N",
+      "variant": "digikey-kicad:Texas Instruments:SN74HC08N:digikey-footprints:DIP-14_W3mm",
+      "source": "https://www.ti.com/lit/ds/symlink/sn74hc08.pdf",
+      "artworkSha256": "59f0a9cd7525845b230a2878f260744ae205894be31c28786c5c24ae22beb5e4",
+      "pads": 14,
+      "geometry": {
+        "pitchMm": 2.5398083333333332,
+        "rowSpacingMm": 7.620098263589981,
+        "rowLengthMm": 15.239922916666664
+      },
+      "scope": "generated package terminal projection"
+    },
     {
       "name": "SN74HC00N",
       "variant": "digikey-kicad:Texas Instruments:SN74HC00N:digikey-footprints:DIP-14_W3mm",

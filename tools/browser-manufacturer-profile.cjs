@@ -13,7 +13,7 @@ async function main(){
   await page.waitForFunction(()=>document.documentElement.dataset.startup==='ready')
   await page.locator('#nav [data-go="Architect"]').click()
   const out=process.env.CIRCUITMIND_EVIDENCE_DIR||'.review/manufacturer-profile';fs.mkdirSync(out,{recursive:true})
-  for(const [query,id] of [['SN74HC00N','physical:d5e7f4ce2226a50a4fa5'],['SN74HC04N','physical:1cecf9e6aa1a5f7998f5'],['NE555P','physical:27d764b6a757a2c36ca2']]){
+  for(const [query,id] of [['SN74HC00N','physical:d5e7f4ce2226a50a4fa5'],['SN74HC04N','physical:1cecf9e6aa1a5f7998f5'],['NE555P','physical:27d764b6a757a2c36ca2'],['SN74HC08N','physical:02734db0489704292b37'],['LM358P','physical:bd0aa1b8cce05bb495cc']]){
    if(!(await page.locator('#filter').isVisible()))await page.locator('#studioAdd').click()
    await page.locator('#filter').fill(query)
    await page.locator('[data-profile-id="'+id+'"]:visible').first().click()
@@ -28,7 +28,7 @@ async function main(){
    results.push({query,checks:10})
   }
   await page.reload();await page.waitForFunction(()=>document.documentElement.dataset.startup==='ready')
-  assert.equal(await page.evaluate(()=>window.CircuitMindStudio.getCircuit().loads.filter(l=>l.electricalEvidence?.status==='verified').length),3)
+  assert.equal(await page.evaluate(()=>window.CircuitMindStudio.getCircuit().loads.filter(l=>l.electricalEvidence?.status==='verified').length),5)
   assert.deepEqual(errors,[])
   fs.writeFileSync(out+'/report.json',JSON.stringify({results,persisted:true,errors},null,2)+'\n')
  }finally{await browser?.close();await new Promise(ok=>server.close(ok))}

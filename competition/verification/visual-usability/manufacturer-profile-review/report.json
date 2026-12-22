@@ -11,6 +11,14 @@
     {
       "query": "NE555P",
       "checks": 10
+    },
+    {
+      "query": "SN74HC08N",
+      "checks": 10
+    },
+    {
+      "query": "LM358P",
+      "checks": 10
     }
   ],
   "persisted": true,

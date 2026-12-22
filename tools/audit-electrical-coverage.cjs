@@ -29,7 +29,7 @@ function summarize(profile,proofs=boardProofs){
  const deviceReview=e.verification?.scope==='manufacturer-device-profile'&&review&&
   review.name===profile.name&&review.variant===profile.variant&&review.asset===profile.asset&&
   review.source===e.verification.source&&
-  pinSignature((profile.pads||[]).map(p=>[p.id,p.label,p.x,p.y]))===review.signature&&!!reviewGeometry(profile,review.geometry)
+  pinSignature((profile.pads||[]).map(p=>[p.id,p.label,p.x,p.y]))===(review.runtimeSignature||review.signature)&&!!reviewGeometry(profile,review.geometry)
  const boardReview=e.verification?.scope==='manufacturer-board-profile'&&!!pcbMatched
  const complete=e.status==='verified'&&e.verification?.reviewed===true&&!!e.verification.revision&&
   e.identity===profile.name&&e.variant===profile.variant&&(deviceReview||boardReview)&&!e.conflicts?.length&&

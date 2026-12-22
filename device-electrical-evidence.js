@@ -338,6 +338,48 @@
  // Manufacturer-profile reviews describe the orderable device and its generated
  // package projection. They do not certify a particular assembled circuit.
  const manufacturerReviews={
+  'physical:bd0aa1b8cce05bb495cc':{
+   name:'LM358P',variant:'digikey-kicad:Texas Instruments:LM358P:digikey-footprints:DIP-8_W7.62mm',
+   asset:'/assets/parts/27223de69b07ad1f56719e176efa896f8e93b681c57554ddcf77d0e008a827a1.svg',
+   signature:'3f9741ac8970e186',runtimeSignature:'cc769ee3b42c3837',manufacturerHost:'www.ti.com',source:'https://www.ti.com/lit/ds/symlink/lm358.pdf',
+   revision:'SLOS068AB, October 2024; orderable LM358P, PDIP-8',
+   thermal:[80.9,70.4],functionText:'Two operational amplifiers',bypassSource:'https://www.ti.com/lit/ds/symlink/lm358.pdf#page=28',
+   bypassCondition:'For single supply, bypass V+ to ground. Split supplies require bypassing each rail to ground.',
+   currentText:'Output short-circuit duration is conditional on one amplifier, TA ≤ 25 °C and VS ≤ 15 V; output-to-supply shorts can destroy the device',supplyPins:['8','4'],
+   geometry:{first:'1',next:'2',opposite:'8',last:'4',pitchMm:2.54,rowSpacingMm:7.62,count:8},
+   checks:{
+    identity:{section:'Device information and orderable addendum',detail:'LM358P, P PDIP-8; excludes LM358B'},
+    revision:{section:'Document revision history',detail:'SLOS068AB; document revision, not a silicon lot revision'},
+    artwork:{section:'Mechanical data, P (PDIP-8)',detail:'Generated package projection; nominal pitch and row spacing checked against TI drawing'},
+    pinout:{section:'Section 4, Table 4-1',detail:'All eight pin functions match; V− is the negative supply, not necessarily ground'},
+    operatingLimits:{section:'Section 5.3, recommended operating conditions',detail:'LM358: 3–30 V supply difference, 0–70 °C; common mode V− to V+ − 2 V'},
+    absoluteLimits:{section:'Section 5.1, absolute maximum ratings',detail:'32 V supply difference and ±32 V differential input, 150 °C junction; stress limits only'},
+    current:{section:'Sections 5.1 and 5.6, output characteristics',detail:'Short-circuit conditions are not a continuous output current rating'},
+    thermal:{section:'Section 5.4, thermal information',detail:'PDIP RθJA 80.9 °C/W, RθJC(top) 70.4 °C/W; actual cooling varies'},
+    interfaces:{section:'Section 4, pin functions',detail:'Two independent amplifiers with positive and negative inputs'},
+    supportingCircuitry:{section:'Power supply recommendations',detail:'Local supply bypass recommended; feedback and compensation depend on the circuit'}
+   }
+  },
+  'physical:02734db0489704292b37':{
+   name:'SN74HC08N',variant:'digikey-kicad:Texas Instruments:SN74HC08N:digikey-footprints:DIP-14_W3mm',
+   asset:'/assets/parts/59f0a9cd7525845b230a2878f260744ae205894be31c28786c5c24ae22beb5e4.svg',
+   signature:'4e5ae6f4c5f7d0e6',manufacturerHost:'www.ti.com',source:'https://www.ti.com/lit/ds/symlink/sn74hc08.pdf',
+   revision:'SCLS081J, February 2025; orderable SN74HC08N, PDIP-14',
+   thermal:[66,53.7],functionText:'Four 2-input AND gates',currentText:'±25 mA per output; ±50 mA through VCC or GND',supplyPins:['14','7'],
+   geometry:{first:'1',next:'2',opposite:'14',last:'7',pitchMm:2.54,rowSpacingMm:7.62,count:14},
+   checks:{
+    identity:{section:'Device information and orderable addendum',detail:'SN74HC08N, N PDIP-14'},
+    revision:{section:'Document revision history',detail:'SCLS081J; document revision, not a silicon lot revision'},
+    artwork:{section:'Mechanical data N (R-PDIP-T14)',detail:'Generated package projection; nominal lead pitch and row spacing checked against the TI drawing'},
+    pinout:{section:'Section 4, pin configuration',detail:'All 14 pin numbers and functions match'},
+    operatingLimits:{section:'Section 5.3, recommended operating conditions',detail:'2–6 V; logic thresholds at documented test voltages'},
+    absoluteLimits:{section:'Section 5.1, absolute maximum ratings',detail:'VCC −0.5 to 7 V, output ±25 mA, supply/ground ±50 mA, junction 150 °C; stress limits only'},
+    current:{section:'Sections 5.1 and 5.5, current and output characterization',detail:'Absolute current limits and characterized drive conditions are distinct'},
+    thermal:{section:'Section 5.4, thermal information',detail:'PDIP RθJA 66.0 °C/W, RθJC(top) 53.7 °C/W; actual cooling varies'},
+    interfaces:{section:'Sections 4 and 7, functions',detail:'Four independent two-input AND gates'},
+    supportingCircuitry:{section:'Sections 9 and 10, supply and layout',detail:'0.1 µF local bypass recommended; tie unused inputs to a defined level'}
+   }
+  },
   'physical:d5e7f4ce2226a50a4fa5':{
    name:'SN74HC00N',variant:'digikey-kicad:Texas Instruments:SN74HC00N:digikey-footprints:DIP-14_W3mm',
    asset:'/assets/parts/59f0a9cd7525845b230a2878f260744ae205894be31c28786c5c24ae22beb5e4.svg',
@@ -428,19 +470,24 @@
    !validManufacturerSource(r.source,r.manufacturerHost))return e
   const geometry=reviewGeometry(p,r.geometry)
   if(!geometry||reviewKeys.some(k=>!r.checks?.[k]?.section||!r.checks[k].detail))return e
+  const runtimeSignature=signature(p.pads.map(q=>[q.id,e.documentedLabels?.[q.id]||q.label,q.x,q.y]))
+  if(runtimeSignature!==(r.runtimeSignature||r.signature))return e
   const checks=Object.fromEntries(reviewKeys.map(k=>[k,{result:'verified',source:r.source,
    section:r.checks[k].section,detail:r.checks[k].detail}]))
   if(!Array.isArray(r.thermal)||r.thermal.length!==2||!r.thermal.every(n=>Number.isFinite(n)&&n>0)||
      !Array.isArray(r.supplyPins)||r.supplyPins.length!==2||!r.functionText||!r.currentText)return e
   const field=(value,source,ratingType,condition)=>({value,source,ratingType,condition})
+  // Bind the reviewed runtime labels after source-label repairs have been applied.
+  e.packagePinout.signature=runtimeSignature
   e.fields.thermalResistance=field(r.thermal[0]+' °C/W θJA; '+r.thermal[1]+' °C/W θJC(top)',r.source+'#page=5',
    'thermal-metric','PDIP reference metrics. Actual board cooling and ambient conditions must be evaluated separately.')
-  e.fields.outputCurrentAbsolute=field(r.currentText,r.source+'#page=4',
+  e.fields[r.name==='LM358P'?'currentGuidance':'outputCurrentAbsolute']=field(r.currentText,r.source+'#page=4',
    'current-guidance','Check absolute limits and characterized operating conditions separately.')
   e.fields.function=field(r.functionText,r.source+'#page=3','manufacturer-function','Device function.')
-  e.fields.bypass=field('0.1 µF local VCC bypass recommended',r.source,'application-guidance','Place near VCC and return.')
+  e.fields.bypass=field('0.1 µF local supply bypass recommended',r.bypassSource||r.source,'application-guidance',r.bypassCondition||'Place near VCC and return.')
   e.supportingRequirements=[{kind:'decoupling-capacitor',classification:'recommended',value:'100 nF',
-   requiredPads:r.supplyPins.slice(),nonpolar:true,source:r.source,specification:'Local 0.1 µF bypass capacitor'}]
+   requiredPads:r.supplyPins.slice(),nonpolar:true,source:r.bypassSource||r.source,
+   condition:r.bypassCondition,specification:'Local 0.1 µF bypass capacitor'}]
   e.status='verified'
   e.verification={reviewed:true,source:r.source,scope:'manufacturer-device-profile',revision:r.revision,checks,geometry}
   e.unknownFields=['actual circuit operating conditions','assembled board cooling and manufacturing suitability','silicon lot revision']
