@@ -118,6 +118,14 @@
    conditions:['Generated package projection. Verify the land pattern and circuit conditions separately.']}
  }
  const logicAndRegulator={
+  'physical:a5068288ba61756baa38':{name:'SN74HC14N',variant:'digikey-kicad:Texas Instruments:SN74HC14N:digikey-footprints:DIP-14_W3mm',
+   asset:'59f0a9cd7525845b230a2878f260744ae205894be31c28786c5c24ae22beb5e4',signature:'60cbfb1683ee73de',
+   source:'https://www.ti.com/lit/ds/symlink/sn74hc14.pdf',package:'PDIP-14',
+   names:['1A','1Y','2A','2Y','3A','3Y','GND','4Y','4A','5Y','5A','6Y','6A','VCC']},
+  'physical:2b7023b7079b30fc7378':{name:'SN74HC32N',variant:'digikey-kicad:Texas Instruments:SN74HC32N:digikey-footprints:DIP-14_W3mm',
+   asset:'59f0a9cd7525845b230a2878f260744ae205894be31c28786c5c24ae22beb5e4',signature:'4e5ae6f4c5f7d0e6',
+   source:'https://www.ti.com/lit/ds/symlink/sn74hc32.pdf',package:'PDIP-14',
+   names:['1A','1B','1Y','2A','2B','2Y','GND','3Y','3A','3B','4Y','4A','4B','VCC']},
   'physical:d5e7f4ce2226a50a4fa5':{name:'SN74HC00N',variant:'digikey-kicad:Texas Instruments:SN74HC00N:digikey-footprints:DIP-14_W3mm',
    asset:'59f0a9cd7525845b230a2878f260744ae205894be31c28786c5c24ae22beb5e4',signature:'4e5ae6f4c5f7d0e6',
    source:'https://www.ti.com/lit/ds/symlink/sn74hc00.pdf',package:'PDIP-14',
@@ -161,6 +169,18 @@
      {supplyV:6,highMin:4.2,lowMax:1.8}]}
    result.requiredConnections={pinIds:['14','7'],source:pinSource}
    result.terminalVoltageLimits=[{positiveId:'14',negativeId:'7',minimum:-0.5,maximum:7,source:b.source+'#page=4'}]
+   if(b.name==='SN74HC14N'){
+    // Schmitt thresholds depend on edge direction. Ordinary HC VIH/VIL
+    // thresholds cannot establish the switching point for this device.
+    delete result.fields.logicThresholds
+    result.fields.schmittThresholds=field('Schmitt switching thresholds and hysteresis depend on VCC and edge direction',
+     b.source+'#page=5','manufacturer-characteristics','Use the VT+ and VT− limits in section 5.5 for the specified supply.')
+    result.logicInputGuidance={pinIds:['1','3','5','9','11','13'],supplyId:'14',groundId:'7',
+     source:b.source+'#page=5',thresholdKind:'schmitt',
+     // Worst-case rising VT+ maximum and falling VT− minimum. No interpolation.
+     thresholds:[{supplyV:2,highMin:1.5,lowMax:.3},{supplyV:4.5,highMin:3.13,lowMax:.9},
+      {supplyV:6,highMin:4.2,lowMax:1.2}]}
+   }
   }else{
    result.fields.outputVoltage=field('4.75–5.25 V',limits,'characterized-range','5 mA to 1 A, 7–18 V input, junction 0–125 °C.')
    result.fields.inputVoltage=field('7–18 V',limits,'characterization-conditions','Output regulation characterization at 5 mA to 1 A; other conditions differ.')
@@ -529,6 +549,50 @@
  }
  const soic8={first:'1',next:'2',opposite:'8',last:'4',pitchMm:1.27,rowSpacingMm:4.9,count:8}
  Object.assign(manufacturerReviews,{
+  'physical:a5068288ba61756baa38':{
+   name:'SN74HC14N',variant:'digikey-kicad:Texas Instruments:SN74HC14N:digikey-footprints:DIP-14_W3mm',
+   asset:'/assets/parts/59f0a9cd7525845b230a2878f260744ae205894be31c28786c5c24ae22beb5e4.svg',
+   signature:'60cbfb1683ee73de',manufacturerHost:'www.ti.com',source:'https://www.ti.com/lit/ds/symlink/sn74hc14.pdf',
+   revision:'SCLS085L, February 2025; orderable SN74HC14N, PDIP-14',thermal:[60.7,47.8],
+   functionText:'Six Schmitt-trigger inverters',currentText:'±25 mA continuous output and ±50 mA through VCC or GND are absolute stress limits',
+   supplyPins:['14','7'],bypassSource:'https://www.ti.com/lit/ds/symlink/sn74hc14.pdf#page=15',
+   bypassText:'0.1 µF local bypass recommended; terminate unused inputs',
+   geometry:{first:'1',next:'2',opposite:'14',last:'7',pitchMm:2.54,rowSpacingMm:7.62,count:14},
+   checks:{
+    identity:{section:'Device information and orderable addendum',detail:'SN74HC14N, N PDIP-14'},
+    revision:{section:'Document revision',detail:'SCLS085L, February 2025'},
+    artwork:{section:'Mechanical data N PDIP-14',detail:'Generated projection checked at 2.54 mm pitch and 7.62 mm row spacing'},
+    pinout:{section:'Section 4, pin functions',detail:'All 14 pin numbers and inverter functions match'},
+    operatingLimits:{section:'Sections 5.3 and 5.5',detail:'2–6 V supply; Schmitt thresholds depend on supply and edge direction'},
+    absoluteLimits:{section:'Section 5.1',detail:'VCC −0.5 to 7 V, junction 150 °C; stress limits only'},
+    current:{section:'Section 5.1',detail:'±25 mA output and ±50 mA supply or ground stress limits'},
+    thermal:{section:'Section 5.4',detail:'PDIP RθJA 60.7 °C/W and RθJC(top) 47.8 °C/W'},
+    interfaces:{section:'Section 4',detail:'Six independent Schmitt-trigger inverters'},
+    supportingCircuitry:{section:'Power supply recommendations',detail:'Local 0.1 µF bypass recommended; define unused inputs'}
+   }
+  },
+  'physical:2b7023b7079b30fc7378':{
+   name:'SN74HC32N',variant:'digikey-kicad:Texas Instruments:SN74HC32N:digikey-footprints:DIP-14_W3mm',
+   asset:'/assets/parts/59f0a9cd7525845b230a2878f260744ae205894be31c28786c5c24ae22beb5e4.svg',
+   signature:'4e5ae6f4c5f7d0e6',manufacturerHost:'www.ti.com',source:'https://www.ti.com/lit/ds/symlink/sn74hc32.pdf',
+   revision:'SCLS200F, April 2021; orderable SN74HC32N, PDIP-14',thermal:[67,55],
+   functionText:'Four 2-input OR gates',currentText:'±25 mA continuous output and ±50 mA through VCC or GND are absolute stress limits',
+   supplyPins:['14','7'],bypassSource:'https://www.ti.com/lit/ds/symlink/sn74hc32.pdf#page=11',
+   bypassText:'0.1 µF local bypass recommended; terminate unused inputs',
+   geometry:{first:'1',next:'2',opposite:'14',last:'7',pitchMm:2.54,rowSpacingMm:7.62,count:14},
+   checks:{
+    identity:{section:'Device information and orderable addendum',detail:'SN74HC32N, N PDIP-14'},
+    revision:{section:'Document revision',detail:'SCLS200F, April 2021'},
+    artwork:{section:'Mechanical data N PDIP-14',detail:'Generated projection checked at 2.54 mm pitch and 7.62 mm row spacing'},
+    pinout:{section:'Section 5, pin functions',detail:'All 14 pin numbers and OR gate functions match'},
+    operatingLimits:{section:'Section 6.3',detail:'2–6 V supply; input thresholds depend on supply'},
+    absoluteLimits:{section:'Section 6.1',detail:'VCC −0.5 to 7 V, junction 150 °C; stress limits only'},
+    current:{section:'Section 6.1',detail:'±25 mA output and ±50 mA supply or ground stress limits'},
+    thermal:{section:'Section 6.4',detail:'PDIP RθJA 67 °C/W and RθJC(top) 55 °C/W'},
+    interfaces:{section:'Section 5 and function table',detail:'Four independent two-input OR gates'},
+    supportingCircuitry:{section:'Section 10, power supply recommendations',detail:'Local bypass and defined unused inputs'}
+   }
+  },
   'physical:1b4755cdaa52afb7e323':soicReview(manufacturerReviews['physical:27d764b6a757a2c36ca2'],{
    name:'NE555DR',variant:'digikey-kicad:Texas Instruments:NE555DR:digikey-footprints:SOIC-8_W3.9mm',
    asset:'/assets/parts/e984a5cf214ce58e3a6d5c8b7a1dba43979946c2790a46586f557d694650b5de.svg',

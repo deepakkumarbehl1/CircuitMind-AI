@@ -503,7 +503,8 @@ function inspectElectricalSafety(circuit={}){
    if(v< -eps||v>rail+eps)add('CM-LOGIC-004','Review','Logic input is outside the recommended supply rails. Check clamp current and level translation.',extra)
    const point=g.thresholds?.find(p=>Math.abs(p.supplyV-rail)<eps)
    if(point&&((input.logicState==='high'&&v<point.highMin-eps)||(input.logicState==='low'&&v>point.lowMax+eps)))
-    add('CM-LOGIC-005','Review','Declared logic state does not meet the documented input threshold at this supply.',extra)
+    add('CM-LOGIC-005','Review',g.thresholdKind==='schmitt'?
+     'Declared logic state does not guarantee the Schmitt transition at this supply.':'Declared logic state does not meet the documented input threshold at this supply.',extra)
   }
  }
    // Absolute input limits referenced to a separately wired I/O rail.

@@ -13,3 +13,7 @@ The review records operating limits, absolute limits, current, thermal metrics, 
 This verifies the documented device profile and generated terminal projection. It does not certify a manufactured assembly, a particular silicon lot, actual cooling, or circuit safety. Other profiles remain partial or unverified.
 
 Reproduce with `node tools/verify-manufacturer-profiles.cjs`, `node tools/audit-electrical-coverage.cjs` and `node tools/browser-manufacturer-profile.cjs`. The browser report and screenshots are in the linked verification folder.
+
+The subsequent review adds TI SN74HC14N and SN74HC32N. The HC14 uses Schmitt-trigger thresholds, so ordinary HC input thresholds are deliberately not applied. The HC32 uses the documented supply-dependent logic thresholds. Both reviews bind the exact order code, pin signature and PDIP projection to the TI datasheet.
+
+The current audit reports 13 reviewed device profiles, 55 partial and 6,036 unverified records out of 6,104 searchable records. The [13-profile browser report](../verification/visual-usability/manufacturer-profile-review-13/report.json) covers inspector selection and persistence. The remaining records require exact source and physical evidence; these counts do not certify assembled circuits.

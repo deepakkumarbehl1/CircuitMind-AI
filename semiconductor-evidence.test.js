@@ -225,3 +225,30 @@ test('AVR evidence links use the accessible manufacturer datasheet and temperatu
  assert.match(e.fields.supplyAbsolute.source,/#page=308$/)
  assert.equal(e.packagePinout.matchedPins,28)
 })
+
+test('Schmitt and OR gate reviews preserve distinct input behavior and exact identity',()=>{
+ const lib=registry(),{manufacturerReviews}=require('./device-electrical-evidence')
+ for(const [name,id,theta] of [['SN74HC14N','physical:a5068288ba61756baa38','60.7'],['SN74HC32N','physical:2b7023b7079b30fc7378','67']]){
+  const p=lib.search(name).find(p=>p.id===id),e=p.libraryElectricalEvidence
+  assert.equal(summarize(p).status,'verified');assert.ok(e.fields.thermalResistance.value.startsWith(theta))
+  assert.equal(e.packagePinout.matchedPins,14);assert.ok(manufacturerReviews[id])
+  assert.equal(evidenceFor({...p,variant:'other'}),null)
+  assert.equal(evidenceFor({...p,pads:p.pads.map((q,i)=>i?q:{...q,x:q.x+1})}),null)
+  if(name==='SN74HC14N'){
+   assert.ok(e.fields.schmittThresholds);assert.equal(e.logicInputGuidance.thresholdKind,'schmitt')
+   const load={name:p.name,definition:p,electricalEvidence:e,stressOperating:{terminalVoltages:{
+    '14':{volts:4.5,reference:'bench'},'7':{volts:0,reference:'bench'},'1':{volts:3.13,reference:'bench',logicState:'high'}}}}
+   const other={definition:{pads:['a','b','c'].map(id=>({id,label:id}))}}
+   const wires=['14','7','1'].map((pad,i)=>[{i:0,pad},{i:1,pad:['a','b','c'][i]}])
+   const scan=()=>inspectElectricalSafety(studioSafetyTopology({loads:[load,other]},wires,
+    n=>[load,other][n.i].definition.pads.find(q=>q.id===n.pad))).findings
+   assert.ok(!scan().some(f=>f.rule==='CM-LOGIC-005'))
+   load.stressOperating.terminalVoltages['1'].volts=3.12
+   assert.ok(scan().some(f=>f.rule==='CM-LOGIC-005'&&/Schmitt/.test(f.message)))
+   load.stressOperating.terminalVoltages['1']={volts:.9,reference:'bench',logicState:'low'}
+   assert.ok(!scan().some(f=>f.rule==='CM-LOGIC-005'))
+   load.stressOperating.terminalVoltages['1'].volts=1
+   assert.ok(scan().some(f=>f.rule==='CM-LOGIC-005'))
+  }else assert.ok(e.logicInputGuidance.pinIds.includes('1'))
+ }
+})
