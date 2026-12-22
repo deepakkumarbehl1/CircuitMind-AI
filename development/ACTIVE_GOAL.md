@@ -640,3 +640,5 @@ The [production verification](../competition/verification/visual-usability/final
 [TI and Microchip package review](../competition/sessions/ti-microchip-regulator-amplifier-review.md) adds LM317DCYR, MCP6002-I/P and MCP6004-I/P. Registry: 46 reviewed devices, 66 partial, 5,992 unverified. Assembled-board verification remains open.
 
 [BME280 direct interface review](../competition/sessions/bme280-direct-interface-review.md) adds PCB-traced SDO voltage checking and Chrome correction evidence. Device counts remain 46 verified, 66 partial and 5,992 unverified; full board verification remains open.
+
+[ADS1115 analog interface review](../competition/sessions/ads1115-analog-interface-review.md) adds source-traced analog input checks with explicit ferrite rail uncertainty. Full board verification remains open.

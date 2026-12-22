@@ -358,7 +358,88 @@
   "regulator": null,
   "regulatorLimits": null,
   "signalChannels": [],
-  "directInterfaceLimits": [],
+  "directInterfaceLimits": [
+   {
+    "signalId": "connector10",
+    "supplyId": "connector19",
+    "groundId": "connector18",
+    "dieSignal": "U1:7",
+    "dieSupply": "U1:8",
+    "minimumOffsetV": -0.3,
+    "maximumOffsetV": 0.3,
+    "source": "https://www.ti.com/lit/ds/symlink/ads1115.pdf#page=4",
+    "operatingOffsetsV": [
+     0,
+     0
+    ],
+    "operatingSource": "https://www.ti.com/lit/ds/symlink/ads1115.pdf#page=5",
+    "railBasis": "external-series-ferrites",
+    "seriesParts": [
+     "FB1",
+     "FB2"
+    ]
+   },
+   {
+    "signalId": "connector11",
+    "supplyId": "connector19",
+    "groundId": "connector18",
+    "dieSignal": "U1:6",
+    "dieSupply": "U1:8",
+    "minimumOffsetV": -0.3,
+    "maximumOffsetV": 0.3,
+    "source": "https://www.ti.com/lit/ds/symlink/ads1115.pdf#page=4",
+    "operatingOffsetsV": [
+     0,
+     0
+    ],
+    "operatingSource": "https://www.ti.com/lit/ds/symlink/ads1115.pdf#page=5",
+    "railBasis": "external-series-ferrites",
+    "seriesParts": [
+     "FB1",
+     "FB2"
+    ]
+   },
+   {
+    "signalId": "connector12",
+    "supplyId": "connector19",
+    "groundId": "connector18",
+    "dieSignal": "U1:5",
+    "dieSupply": "U1:8",
+    "minimumOffsetV": -0.3,
+    "maximumOffsetV": 0.3,
+    "source": "https://www.ti.com/lit/ds/symlink/ads1115.pdf#page=4",
+    "operatingOffsetsV": [
+     0,
+     0
+    ],
+    "operatingSource": "https://www.ti.com/lit/ds/symlink/ads1115.pdf#page=5",
+    "railBasis": "external-series-ferrites",
+    "seriesParts": [
+     "FB1",
+     "FB2"
+    ]
+   },
+   {
+    "signalId": "connector13",
+    "supplyId": "connector19",
+    "groundId": "connector18",
+    "dieSignal": "U1:4",
+    "dieSupply": "U1:8",
+    "minimumOffsetV": -0.3,
+    "maximumOffsetV": 0.3,
+    "source": "https://www.ti.com/lit/ds/symlink/ads1115.pdf#page=4",
+    "operatingOffsetsV": [
+     0,
+     0
+    ],
+    "operatingSource": "https://www.ti.com/lit/ds/symlink/ads1115.pdf#page=5",
+    "railBasis": "external-series-ferrites",
+    "seriesParts": [
+     "FB1",
+     "FB2"
+    ]
+   }
+  ],
   "series": [
    "FB1",
    "FB2"

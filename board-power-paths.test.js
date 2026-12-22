@@ -31,6 +31,29 @@ test('direct BME280 interface follows the actual internal I/O rail',()=>{
  delete board.stressOperating.terminalVoltages[limit.supplyId]
  assert.ok(scan().some(f=>f.rule==='CM-BOARD-DIRECT-001'&&f.severity==='Unknown'))
 })
+
+test('ADS1115 analog limits retain ferrite uncertainty and operating-range distinction',()=>{
+ const path=require('./board-power-paths').find(p=>p.name==='Adafruit ADS1115 16Bit I2C ADC')
+ assert.equal(path.directInterfaceLimits.length,4)
+ const limit=path.directInterfaceLimits[0]
+ assert.equal(limit.dieSignal,'U1:7')
+ assert.deepEqual(limit.seriesParts,['FB1','FB2'])
+ const ids=[limit.signalId,limit.supplyId,limit.groundId]
+ const board={name:path.name,definition:{pads:ids.map(id=>({id,kind:'passive'}))},
+  electricalEvidence:{boardPowerPath:path},stressOperating:{terminalVoltages:{
+   [limit.signalId]:{volts:3.3,reference:'bench'},[limit.supplyId]:{volts:3.3,reference:'bench'},
+   [limit.groundId]:{volts:0,reference:'bench'}}}}
+ const wires=ids.map(pad=>[{i:0,pad},{i:1,pad}])
+ const scan=()=>inspectElectricalSafety(studioSafetyTopology({loads:[board,{definition:board.definition}]},wires,
+  n=>board.definition.pads.find(p=>p.id===n.pad))).findings
+ assert.ok(!scan().some(f=>f.rule.startsWith('CM-BOARD-DIRECT')))
+ board.stressOperating.terminalVoltages[limit.signalId].volts=3.5
+ assert.ok(scan().some(f=>f.rule==='CM-BOARD-DIRECT-003'&&f.severity==='Review'))
+ board.stressOperating.terminalVoltages[limit.signalId].volts=5
+ assert.ok(scan().some(f=>f.rule==='CM-BOARD-DIRECT-002'&&f.severity==='Review'&&f.calculation.basis==='external-series-ferrites'))
+ board.stressOperating.terminalVoltages[limit.supplyId].reference='other'
+ assert.ok(scan().some(f=>f.rule==='CM-BOARD-DIRECT-001'&&f.severity==='Unknown'))
+})
 test('exact board records expose power paths and shorted external rails remain independently detectable',()=>{
  const c={window:{addEventListener(){}},document:{getElementById(){return null}}};vm.createContext(c)
  for(const f of ['pin-agreement-signature.js','coreLibrary.js','adafruitLibrary.js','kicadPackageLibrary.js','imported-library.js',

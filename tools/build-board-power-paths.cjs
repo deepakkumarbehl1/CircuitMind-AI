@@ -23,6 +23,11 @@ const recipes=[
   isolated:[['JP1:1','JP1:2','JP1:3']],regulator:'MIC5225-2.8'},
  {file:'ads1115.brd',variant:'adafruit_b5f9951570be0e9678775cd7193acf99_1',
   parts:{U1:'ADS1115IDGST',FB1:'MMZ2012Y152B',FB2:'MMZ2012Y152B'},
+  directInterfaces:[['JP1:1','U1:7'],['JP1:2','U1:6'],['JP1:3','U1:5'],['JP1:4','U1:4']].map(([signal,dieSignal])=>({
+   signal,dieSignal,supply:'U1:8',returnPad:'U1:3',externalSupply:'JP1:10',externalReturn:'JP1:9',
+   supplySeries:'FB1',returnSeries:'FB2',minimumOffsetV:-.3,maximumOffsetV:.3,
+   operatingOffsetsV:[0,0],operatingSource:'https://www.ti.com/lit/ds/symlink/ads1115.pdf#page=5',
+   source:'https://www.ti.com/lit/ds/symlink/ads1115.pdf#page=4'})),
   paths:[['JP1:10','FB1:1'],['FB1:2','U1:8'],['JP1:9','FB2:1'],['FB2:2','U1:3']],
   isolated:[['JP1:10','JP1:9']],series:['FB1','FB2']}
 ]
@@ -77,11 +82,18 @@ function build(){return recipes.map(r=>{
  }:null
  const directInterfaceLimits=(r.directInterfaces||[]).map(d=>{
   const signal=net(d.signal),supply=net(d.supply),ground=net(d.returnPad)
-  if(!signal||signal!==net(d.dieSignal)||!supply||supply!==net(d.externalSupply)||
-     !ground||ground!==net(d.externalReturn)||new Set([signal,supply,ground]).size!==3)
+  const seriesMatches=(inner,outer,part)=>{
+   if(!part)return inner===outer
+   const pads=elements.get(part)?.pads||[]
+   return inner!==outer&&pads.length===2&&pads.some(p=>p.net===inner)&&pads.some(p=>p.net===outer)
+  }
+  if(!signal||signal!==net(d.dieSignal)||!supply||!seriesMatches(supply,net(d.externalSupply),d.supplySeries)||
+     !ground||!seriesMatches(ground,net(d.externalReturn),d.returnSeries)||new Set([signal,supply,ground]).size!==3)
    throw Error('Direct interface path mismatch '+d.signal)
   return {signalId:external(d.signal),supplyId:external(d.externalSupply),groundId:external(d.externalReturn),
-   dieSignal:d.dieSignal,dieSupply:d.supply,minimumOffsetV:d.minimumOffsetV,maximumOffsetV:d.maximumOffsetV,source:d.source}
+   dieSignal:d.dieSignal,dieSupply:d.supply,minimumOffsetV:d.minimumOffsetV,maximumOffsetV:d.maximumOffsetV,source:d.source,
+   ...(d.operatingOffsetsV?{operatingOffsetsV:d.operatingOffsetsV,operatingSource:d.operatingSource}:{}),
+   ...(d.supplySeries||d.returnSeries?{railBasis:'external-series-ferrites',seriesParts:[d.supplySeries,d.returnSeries]}:{})}
  })
  return {name:proof.name,variant:r.variant,source:proof.source,revision:proof.revision,sha256:proof.sha256,
   parts:r.parts,paths:r.paths.map(group=>({pads:group,net:net(group[0])})),isolated,

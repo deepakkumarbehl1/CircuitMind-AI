@@ -444,9 +444,22 @@ function inspectElectricalSafety(circuit={}){
     const signalV=signal.actualVoltage-ground.actualVoltage,supplyV=supply.actualVoltage-ground.actualVoltage
     const maximumV=supplyV+limit.maximumOffsetV
     if(supplyV>=0&&(signalV<limit.minimumOffsetV-1e-9||signalV>maximumV+1e-9))
-     add('CM-BOARD-DIRECT-002','Critical','A direct board signal exceeds the internal device interface absolute limit.',{
-      ...extra,calculation:{signalV,ioSupplyV:supplyV,minimumV:limit.minimumOffsetV,maximumV,diePin:limit.dieSignal},
-      correction:'Use a compatible signal level and check power sequencing. The connector is directly wired to the internal device.'})
+     add('CM-BOARD-DIRECT-002',limit.railBasis?'Review':'Critical',limit.railBasis?
+      'A board signal exceeds the internal interface limit estimated from the external rails.':
+      'A direct board signal exceeds the internal device interface absolute limit.',{
+      ...extra,calculation:{signalV,ioSupplyV:supplyV,minimumV:limit.minimumOffsetV,maximumV,diePin:limit.dieSignal,
+       ...(limit.railBasis?{basis:limit.railBasis}:{})},
+      correction:limit.railBasis?'Check the internal rail voltage and ferrite voltage drops before powering the device. Use a compatible signal level.':
+       'Use a compatible signal level and check power sequencing. The connector is directly wired to the internal device.'})
+    else if(supplyV>=0&&Array.isArray(limit.operatingOffsetsV)&&limit.operatingOffsetsV.length===2&&
+      limit.operatingOffsetsV.every(Number.isFinite)&&/^https:\/\//i.test(limit.operatingSource||'')){
+     const [low,high]=limit.operatingOffsetsV,upper=supplyV+high
+     if(signalV<low-1e-9||signalV>upper+1e-9)
+      add('CM-BOARD-DIRECT-003','Review','A board signal is outside the documented operating input range.',{
+       ...extra,source:limit.operatingSource,calculation:{signalV,ioSupplyV:supplyV,minimumV:low,maximumV:upper,
+        ...(limit.railBasis?{basis:limit.railBasis}:{})},
+       correction:'Keep the input within the operating range. Check the internal rail voltage and signal transients.'})
+    }
    }
    const channels=(boardPath.signalChannels||[]).map(c=>({...c,net:findNet(c.externalId)})).filter(c=>c.net)
    const rails=boardPath.regulatorLimits?['inputId','outputId','groundId'].map(k=>findNet(boardPath.regulatorLimits[k])).filter(Boolean):[]

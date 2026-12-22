@@ -169,8 +169,11 @@
    evidence.sources.push(powerPath.source)
    for(const limit of powerPath.directInterfaceLimits||[]){
     evidence.fields['directInterface'+limit.signalId]={value:'Direct interface '+limit.signalId+' → '+limit.dieSignal,
-     source:limit.source,ratingType:'absolute-maximum',condition:'Internal I/O supply −0.3 V to supply +0.3 V. Check actual supply and power sequencing.'}
+       source:limit.source,ratingType:'absolute-maximum',condition:limit.railBasis?
+        'Internal supply −0.3 V to supply +0.3 V. Header rails pass through ferrites; check internal voltage.':
+        'Internal I/O supply −0.3 V to supply +0.3 V. Check actual supply and power sequencing.'}
     evidence.sources.push(limit.source)
+      if(limit.operatingSource)evidence.sources.push(limit.operatingSource)
    }
    if(powerPath.signalChannels?.length){
     evidence.fields.boardSignalPaths={value:powerPath.signalChannels.map(c=>c.role+': '+c.transistor+' · '+
