@@ -267,8 +267,8 @@ test('all reviewed variants expose bound, source-backed partial profiles and rej
   for(const p of page.items)if(p.libraryElectricalEvidence)found.push(p)
   if(offset+500>=page.total)break
  }
- assert.equal(found.length,44)
- assert.equal(new Set(found.map(p=>p.variant)).size,44)
+ assert.equal(found.length,46)
+ assert.equal(new Set(found.map(p=>p.variant)).size,46)
  for(const p of found){
   const e=p.libraryElectricalEvidence
   assert.equal(e.status,'partial')
@@ -438,4 +438,44 @@ test('motor, audio and proximity guides preserve separate operating conditions',
  assert.equal(findings().length,0)
  source.stressOperating.terminalVoltages.p.volts=46
  assert.equal(findings().length,1)
+})
+
+test('documented bridge speaker outputs cannot be grounded or shorted on physical Studio nets',()=>{
+ const w=registry(),p=w.CircuitMindPhysicalLibrary.search('MAX98357A I2S 3W Class D Amplifier').find(p=>p.libraryElectricalEvidence)
+ const load=w.CircuitMindParts.peripheral(p),pin=label=>p.pads.find(q=>q.label===label).id
+ const wire=(a,b)=>[{i:0,pad:pin(a)},{i:0,pad:pin(b)}]
+ const wires=[],resolve=e=>({pad:p.pads.find(q=>q.id===e.pad)})
+ const findings=()=>inspectElectricalSafety(studioSafetyTopology({loads:[load]},wires,resolve)).findings
+ const has=rule=>findings().some(f=>f.rule===rule&&f.source===p.libraryElectricalEvidence.source)
+ assert.ok(load.electricalEvidence.speakerOutput)
+ assert.equal(has('CM-AUDIO-001'),false)
+ wires.push(wire('VO+','VO-'))
+ assert.equal(has('CM-AUDIO-002'),true)
+ wires.push(wire('VO-','GND'))
+ assert.equal(has('CM-AUDIO-001'),true)
+ wires.shift()
+ assert.equal(has('CM-AUDIO-002'),false)
+ assert.equal(has('CM-AUDIO-001'),true)
+ wires.length=0
+ assert.equal(has('CM-AUDIO-001'),false)
+ const evidence=load.electricalEvidence
+ load.electricalEvidence={...evidence,speakerOutput:{...evidence.speakerOutput,source:null}}
+ wires.push(wire('VO+','GND'))
+ assert.equal(has('CM-AUDIO-001'),false)
+})
+
+test('SHT31 and TSL2591 exact variants expose documented I2C limits and address behavior',()=>{
+ const w=registry(),lib=w.CircuitMindPhysicalLibrary,{addressFor}=require('./i2c-probe')
+ const sht=lib.search('Adafruit SHT31-D').find(p=>p.libraryElectricalEvidence)
+ const tsl=lib.search('Adafruit TSL2591 High Dynamic Range Digital Light Sensor').find(p=>p.libraryElectricalEvidence)
+ assert.ok(sht&&tsl)
+ const se=sht.libraryElectricalEvidence,te=tsl.libraryElectricalEvidence
+ assert.equal(se.fields.operatingVoltage.normalized.minimum,2.5)
+ assert.equal(te.fields.operatingVoltage.normalized.maximum,5)
+ const address=(connected,same)=>addressFor(sht.variant,se.i2cDefaultAddress,connected,same,se.addressStraps)
+ assert.equal(address(()=>false,()=>false),0x44)
+ assert.equal(address(x=>x==='ADDR',(a,b)=>a==='ADDR'&&b==='VCC'),0x45)
+ assert.equal(address(x=>x==='ADDR',()=>false),null)
+ assert.equal(te.i2cDefaultAddress,0x29)
+ assert.equal(evidenceFor({...sht,asset:'/wrong.svg'}),null)
 })

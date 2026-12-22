@@ -124,6 +124,24 @@
  }
  // Reviewed board guides. Device stress limits and load currents remain separate.
  const reviewedBoards=[
+  ['adafruit_9a0c3a8a4866d90d26001e1f12590edb_1','Adafruit SHT31-D',
+   '1b86c5f4f7e003aa70db3c3d49fc229c17361e71efee89b531d49cde09a57725','e0d9c51c35eff1be',{
+   source:'https://learn.adafruit.com/adafruit-sht31-d-temperature-and-humidity-sensor-breakout/pinouts',
+   voltage:[2.5,5],voltageRole:'Match VCC to controller logic voltage. SDA and SCL pull up to VCC.',
+   interfaces:['I2C'],address:0x44,addressStraps:{bits:['ADDR'],high:'VCC',low:'GND',base:0x44},
+   pins:{VCC:'Board supply input',SCL:'I2C clock, pulled up to VCC',SDA:'I2C data, pulled up to VCC',
+    '!RESET':'Active-low reset, pulled high',ADDR:'I2C address selection',ALERT:'Alert output',GND:'Power and logic ground'},
+   notes:['SDA and SCL each have a 10 kΩ pull-up to VCC.','Tie ADDR to VCC to select 0x45 instead of 0x44.']}],
+  ['adafruit_db6bce3efb076895869aa13b41eef865_1','Adafruit TSL2591 High Dynamic Range Digital Light Sensor',
+   'b2a6f4c1d1c0d154e2e33a80082a8cd3d1d7e6feafb0cad5362401cf007fb361','b57484e3ed9cfaed',{
+   source:'https://learn.adafruit.com/adafruit-tsl2591/pinouts',voltage:[3,5],
+   voltageRole:'Match VCC to controller logic voltage.',interfaces:['I2C'],address:0x29,
+   pins:{VCC:'Board supply input','3.3V':'Regulated 3.3 V output',SCL:'I2C clock',SDA:'I2C data',
+    INT:'Programmable interrupt output',GND:'Power and logic ground'},
+   extraFields:{regulatorOutput:{value:'3.3 V, up to 100 mA',ratingType:'board-guidance',
+    condition:'Available output depends on board loading and thermal conditions.'}},
+   notes:['The I2C address is fixed at 0x29.']}],
+
   ['adafruit_6ad55439a849653b80f903b9ffc61d39_8','Adafruit APDS-9960',
    'cdd15ff5dcb87d1f90185fee77a8fb7c8cfd91a751be014bea8191c37cca42ce','841209e118cf14f9',{
    source:'https://learn.adafruit.com/adafruit-apds9960-breakout/pinouts',voltage:[3,5],interfaces:['I2C'],address:0x39,
@@ -147,6 +165,7 @@
    pins:{VIN:'Amplifier supply input',GND:'Power ground',SD_MODE:'Shutdown or channel selection',
     GAIN:'Gain selection',DIN:'I2S data input',BCLK:'I2S bit clock input',LRCLK:'I2S left/right clock input',
     'VO-':'Bridge-tied speaker output negative','VO+':'Bridge-tied speaker output positive'},
+   speakerOutput:{positive:'VO+',negative:'VO-',ground:'GND'},
    extraFields:{speakerLoad:{value:'4 Ω minimum speaker impedance',ratingType:'board-guidance',
     condition:'Bridge-tied output. Do not connect either speaker terminal to ground.'}},
    notes:['I2S audio input; no MCLK required.','At 5 V and high output, the guide recommends a supply rated at least 800 mA. This is supply guidance, not measured draw.']}]
@@ -1116,6 +1135,8 @@
    loadIds:r.load.flatMap(pinIds),source}))
   const spiSignals=Object.fromEntries(Object.entries(guide.spiSignals||{}).flatMap(([label,role])=>
    pinIds(label).map(id=>[id,role])))
+  const speakerOutput=guide.speakerOutput?{positiveIds:pinIds(guide.speakerOutput.positive),
+   negativeIds:pinIds(guide.speakerOutput.negative),groundIds:pinIds(guide.speakerOutput.ground),source}:null
   const requiredSpiSelects=(guide.requiredSpiSelects||[]).map(r=>({signalIds:pinIds(r.signal),selectIds:pinIds(r.select),source}))
   if(d){
    const r=d.supply
@@ -1134,7 +1155,7 @@
   }:null
   if(digitalInputGuidance)fields.digitalInputGuidance={value:'RTC-domain digital inputs: VDD + 0.3 V high ceiling',
    source:digitalInputGuidance.source,ratingType:'recommended-operating',condition:digitalInputGuidance.condition}
-  return {identity:profile.name,variant:profile.variant,source,sources:[...new Set([source,...Object.values(guide.manufacturerSpecs||{}).map(s=>s.source),...(guide.controllerGpioSource?[guide.controllerGpioSource]:[]),...(guide.adcInputs?[guide.adcInputs.source]:[]),...(digitalInputGuidance?[digitalInputGuidance.source]:[]),...(d?[d.source,'https://www.ti.com/product/INA219']:[])])],status:'partial',fields,supplyRails,separateRails,adcInputs,differentialInputs,spiSignals,requiredSpiSelects,signalGuidance,digitalInputGuidance,controllerTarget:guide.controllerTarget||null,
+  return {identity:profile.name,variant:profile.variant,source,sources:[...new Set([source,...Object.values(guide.manufacturerSpecs||{}).map(s=>s.source),...(guide.controllerGpioSource?[guide.controllerGpioSource]:[]),...(guide.adcInputs?[guide.adcInputs.source]:[]),...(digitalInputGuidance?[digitalInputGuidance.source]:[]),...(d?[d.source,'https://www.ti.com/product/INA219']:[])])],status:'partial',fields,supplyRails,separateRails,adcInputs,differentialInputs,spiSignals,requiredSpiSelects,signalGuidance,digitalInputGuidance,speakerOutput,controllerTarget:guide.controllerTarget||null,
    i2cPins:guide.i2cPins||null,addressStraps:guide.addressStraps||null,
    conditions:guide.notes,conflicts:[],evidence:[],unknownFields:['complete board absolute limits','total board current','board thermal limits','physical revision'],
    document:{name:'Adafruit manufacturer pinout guide',variant:profile.variant},i2cDefaultAddress:guide.address??null}

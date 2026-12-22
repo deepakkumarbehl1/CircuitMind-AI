@@ -316,6 +316,20 @@ function inspectElectricalSafety(circuit={}){
   const evidence=l.electricalEvidence
   if(evidence?.conflicts?.length)continue
   const findNet=pin=>nets.find(n=>(n.terminals||[]).some(t=>t.component===l.id&&t.pin===pin))
+  // A documented bridge output must never be shorted to its return or its other output.
+  const bridge=evidence?.speakerOutput
+  if(typeof bridge?.source==='string'&&bridge.source.toLowerCase().startsWith('https://')&&Array.isArray(bridge.positiveIds)&&Array.isArray(bridge.negativeIds)&&Array.isArray(bridge.groundIds)){
+   const positive=bridge.positiveIds.map(findNet).filter(Boolean),negative=bridge.negativeIds.map(findNet).filter(Boolean)
+   const grounds=bridge.groundIds.map(findNet).filter(Boolean)
+   const grounded=[...positive,...negative].filter(net=>grounds.includes(net)||
+    (net.terminals||[]).some(t=>['ground','gnd'].includes(String(t.role||t.kind).toLowerCase())))
+   const shorted=positive.filter(net=>negative.includes(net))
+   const extra={affected:[l.name||l.id],source:bridge.source}
+   if(grounded.length)add('CM-AUDIO-001','Critical','A bridge speaker output is connected to ground.',{
+    ...extra,terminals:grounded.flatMap(net=>net.terminals||[]),correction:'Connect the speaker between the two bridge outputs, with neither side grounded.'})
+   if(shorted.length)add('CM-AUDIO-002','Critical','The two bridge speaker outputs are shorted together.',{
+    ...extra,terminals:shorted.flatMap(net=>net.terminals||[]),correction:'Remove the direct short between the bridge outputs.'})
+  }
   for(const limit of evidence?.terminalVoltageLimits||[]){
    if(!/^https:\/\//i.test(limit.source||'')||!Number.isFinite(limit.maximum)||
       (limit.minimum!==undefined&&(!Number.isFinite(limit.minimum)||limit.minimum>limit.maximum)))continue

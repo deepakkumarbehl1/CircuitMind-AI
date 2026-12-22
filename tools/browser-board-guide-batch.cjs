@@ -14,7 +14,7 @@ async function main(){
   await page.locator('#nav [data-go="Architect"]').click()
   await page.waitForFunction(()=>!!window.CircuitMindPhysicalLibrary)
   const out=process.env.CIRCUITMIND_EVIDENCE_DIR||'.review/board-guide-batch';fs.mkdirSync(out,{recursive:true})
-  for(const query of ['Adafruit APDS-9960','Adafruit DRV8871','MAX98357A I2S 3W Class D Amplifier']){
+  for(const query of ['Adafruit APDS-9960','Adafruit DRV8871','MAX98357A I2S 3W Class D Amplifier','Adafruit SHT31-D','Adafruit TSL2591 High Dynamic Range Digital Light Sensor']){
    const p=await page.evaluate(q=>window.CircuitMindPhysicalLibrary.search(q).find(p=>p.libraryElectricalEvidence),query)
    assert.ok(p,query)
    if(!(await page.locator('#filter').isVisible()))await page.locator('#studioAdd').click()
@@ -30,7 +30,7 @@ async function main(){
    results.push({name:p.name,variant:p.variant,source,inspector:true})
   }
   await page.reload();await page.waitForFunction(()=>document.documentElement.dataset.startup==='ready')
-  assert.equal(await page.evaluate(()=>window.CircuitMindStudio.getCircuit().loads.filter(l=>l.electricalEvidence?.source).length),3)
+  assert.equal(await page.evaluate(()=>window.CircuitMindStudio.getCircuit().loads.filter(l=>l.electricalEvidence?.source).length),5)
   assert.deepEqual(errors,[])
   fs.writeFileSync(out+'/report.json',JSON.stringify({results,persisted:true,errors},null,2)+'\n')
  }finally{await browser?.close();await new Promise(ok=>server.close(ok))}

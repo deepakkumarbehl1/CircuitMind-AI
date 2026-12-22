@@ -1,0 +1,48 @@
+const net=require('node:net'),fs=require('node:fs'),assert=require('node:assert/strict'),{chromium}=require('playwright')
+async function main(){
+ const reserve=net.createServer();await new Promise(ok=>reserve.listen(0,'127.0.0.1',ok))
+ const port=reserve.address().port;await new Promise(ok=>reserve.close(ok))
+ process.env.CIRCUITMIND_HOST='127.0.0.1:'+port
+ const server=require('../server')('');await new Promise((ok,fail)=>server.once('error',fail).listen(port,'127.0.0.1',ok))
+ let browser
+ try{
+  browser=await chromium.launch(process.env.CHROME_PATH?{executablePath:process.env.CHROME_PATH}:{channel:'chrome'})
+  const page=await browser.newPage({viewport:{width:1440,height:900}}),errors=[]
+  page.on('pageerror',e=>errors.push(e.message))
+  await page.goto('http://'+process.env.CIRCUITMIND_HOST)
+  await page.waitForFunction(()=>document.documentElement.dataset.startup==='ready')
+  await page.locator('#nav [data-go="Architect"]').click()
+  await page.waitForFunction(()=>!!window.CircuitMindPhysicalLibrary)
+  const query='MAX98357A I2S 3W Class D Amplifier'
+  const id=await page.evaluate(q=>window.CircuitMindPhysicalLibrary.search(q).find(p=>p.libraryElectricalEvidence)?.id,query)
+  assert.ok(id)
+  if(!(await page.locator('#filter').isVisible()))await page.locator('#studioAdd').click()
+  await page.locator('#filter').fill(query)
+  await page.locator('[data-profile-id="'+id+'"]:visible').first().click()
+  await page.locator('#fit').click()
+  if(await page.locator('#filter').isVisible())await page.locator('.component-drawer-heading button').click()
+  async function pin(label){
+   const point=await page.evaluate(label=>{
+    const pads=window.CircuitMindStudio.getCircuit().loads[0].definition.pads
+    const el=document.querySelector('#map [data-node="0"][data-pad="'+pads.findIndex(p=>p.label===label)+'"]')
+    if(!el)return null
+    const p=new DOMPoint(+el.getAttribute('cx'),+el.getAttribute('cy')).matrixTransform(el.getScreenCTM())
+    return {x:p.x,y:p.y}
+   },label)
+   assert.ok(point,label);await page.mouse.click(point.x,point.y)
+  }
+  await pin('VO+');await pin('GND')
+  await page.waitForFunction(()=>window.CircuitMindStudio.getCircuit().wires.length===1)
+  await page.locator('#nav [data-go="Review"]').click()
+  await page.locator('.warning-item:not(.resolved)').filter({hasText:'A bridge speaker output is connected to ground'}).first().waitFor({state:'attached'})
+  const out=process.env.CIRCUITMIND_EVIDENCE_DIR||'.review/bridge-speaker-check'
+  fs.mkdirSync(out,{recursive:true});await page.screenshot({path:out+'/review.png'})
+  await page.reload();await page.waitForFunction(()=>document.documentElement.dataset.startup==='ready')
+  assert.equal(await page.evaluate(()=>window.CircuitMindStudio.getCircuit().wires.length),1)
+  await page.locator('#nav [data-go="Review"]').click()
+  await page.locator('.warning-item:not(.resolved)').filter({hasText:'A bridge speaker output is connected to ground'}).first().waitFor({state:'attached'})
+  assert.deepEqual(errors,[])
+  fs.writeFileSync(out+'/report.json',JSON.stringify({mouseWires:1,groundShortDetected:true,persisted:true,errors},null,2)+'\n')
+ }finally{await browser?.close();await new Promise(ok=>server.close(ok))}
+}
+main().catch(e=>{console.error(e);process.exitCode=1})

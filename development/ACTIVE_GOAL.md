@@ -589,3 +589,7 @@ The [production verification](../competition/verification/visual-usability/final
 [Trinamic package evidence](../competition/sessions/trinamic-manufacturer-evidence.md) records 55 partial profiles and 20 package pinout matches. Full verification remains open.
 
 [Audio, motor and proximity evidence](../competition/sessions/audio-motor-proximity-evidence.md) adds three exact breakout profiles. Coverage is 64 partial and zero fully verified. Full manufacturer verification remains open.
+
+[Bridge speaker verification](../competition/verification/visual-usability/bridge-speaker/README.md) adds physical-net short detection. Speaker impedance and full board verification remain open.
+
+[Sensor guide evidence](../competition/sessions/sensor-guide-evidence.md) brings coverage to 66 partial profiles and zero fully verified. Complete manufacturer verification remains open.

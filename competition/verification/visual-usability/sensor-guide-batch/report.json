@@ -1,0 +1,36 @@
+{
+  "results": [
+    {
+      "name": "Adafruit APDS-9960",
+      "variant": "adafruit_6ad55439a849653b80f903b9ffc61d39_8",
+      "source": "https://learn.adafruit.com/adafruit-apds9960-breakout/pinouts",
+      "inspector": true
+    },
+    {
+      "name": "Adafruit DRV8871",
+      "variant": "adafruit_0da394d8aad5dc82ddc58a7b38fd4427_7",
+      "source": "https://learn.adafruit.com/adafruit-drv8871-brushed-dc-motor-driver-breakout/pinouts",
+      "inspector": true
+    },
+    {
+      "name": "Adafruit  MAX98357A I2S 3W Class D Amplifier",
+      "variant": "adafruit_9a4ae3187ff9cf8dabbd6d3535bb2380_7",
+      "source": "https://learn.adafruit.com/adafruit-max98357-i2s-class-d-mono-amp/pinouts",
+      "inspector": true
+    },
+    {
+      "name": "Adafruit SHT31-D",
+      "variant": "adafruit_9a0c3a8a4866d90d26001e1f12590edb_1",
+      "source": "https://learn.adafruit.com/adafruit-sht31-d-temperature-and-humidity-sensor-breakout/pinouts",
+      "inspector": true
+    },
+    {
+      "name": "Adafruit TSL2591 High Dynamic Range Digital Light Sensor",
+      "variant": "adafruit_db6bce3efb076895869aa13b41eef865_1",
+      "source": "https://learn.adafruit.com/adafruit-tsl2591/pinouts",
+      "inspector": true
+    }
+  ],
+  "persisted": true,
+  "errors": []
+}
