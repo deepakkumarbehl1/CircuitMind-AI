@@ -23,3 +23,8 @@ The canonical [evidence pack](CODEX_EVIDENCE_PACK.md) and [index](EVIDENCE_INDEX
 Full manufacturer verification remains incomplete. The latest audit reports 33 verified bare-device profiles, 58 partial profiles and zero fully verified assembled boards. Generic footprints and provisional artwork are labelled. Simulation covers supported models only. The owner must confirm competition eligibility, attendance and final submission details. No competition form was submitted.
 
 The project has no owner-approved open-source license. Third-party terms and exclusions are recorded in [the license inventory](THIRD_PARTY_LICENSE_INVENTORY.md) and [notices](../THIRD_PARTY_NOTICES.md). Publication beyond the requested existing private repository requires owner approval and resolution of outstanding permissions. The source archive excludes local worktrees, private archives and untracked files.
+
+
+## Clean checkout
+
+The isolated checkout of `5e27da51` completed `npm ci --offline` with 19 packages and zero reported vulnerabilities. npm warned about the esbuild postinstall script. Real HTTP startup returned 200 for the application and two scripts. All 21 notice hashes matched. The [clean browser release journey](verification/final-release-demo/clean-browser-release.json) passed across five viewport checks with no page errors or failed requests. Browser requests used the production handler; direct HTTP startup was checked separately. See [the checkout result](verification/final-release-demo/clean-checkout.json). Subsequent changes are documentation and evidence only.

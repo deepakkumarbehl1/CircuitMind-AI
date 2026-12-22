@@ -297,3 +297,5 @@ Codex checked all worktree statuses, preserved uncommitted files, compared branc
 The [production demo](verification/final-release-demo/report.json) created and wired the BME280/SHT31-D/ESP32-S3 project, replayed wires, reviewed it, ran the ideal register probe, generated firmware and exported/reloaded the project. A separate [correction preview](verification/final-release-demo/correction/01-documented-preview.png) used a synthetic documented fixture and verified approval, unrelated finding retention, undo, redo and reload. No physical operation is claimed.
 
 The npm audit reported zero known vulnerabilities. The high-confidence secret-pattern scan found no matches in its stated scope. Full assembled-board manufacturer verification remains incomplete, and competition eligibility and physical hardware remain owner checks. No additional model identity, reasoning configuration or token usage was independently available for this session.
+
+The [clean checkout](verification/final-release-demo/clean-checkout.json) passed standard offline installation, real HTTP startup, notice hash verification and the handler-routed release browser journey at `5e27da51`.

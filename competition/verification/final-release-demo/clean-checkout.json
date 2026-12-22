@@ -1,0 +1,28 @@
+{
+  "commit": "5e27da51",
+  "checkout": "isolated local clone",
+  "install": "npm ci --offline",
+  "installExit": 0,
+  "installNotes": "19 packages installed; npm reported zero vulnerabilities and warned about esbuild postinstall.",
+  "startup": "Real loopback HTTP returned 200 for /, /studio.js and /fflate.js",
+  "notices": {
+    "verified": 21,
+    "mismatches": 0
+  },
+  "browser": {
+    "transport": "server-handler",
+    "viewports": 5,
+    "journey": [
+      "Architect",
+      "Build",
+      "Review",
+      "Simulate",
+      "Code",
+      "Export",
+      "Reload"
+    ],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  "limitation": "Browser release journey routes requests through the production server handler. HTTP startup was tested separately. No physical hardware was tested."
+}
