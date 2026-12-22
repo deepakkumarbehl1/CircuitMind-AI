@@ -1,0 +1,9 @@
+{
+  "profiles": [
+    "MCP6002-I/P",
+    "MCP6004-I/P"
+  ],
+  "checksPerProfile": 10,
+  "persisted": true,
+  "errors": []
+}

@@ -1,0 +1,8 @@
+{
+  "profiles": [
+    "LM317DCYR"
+  ],
+  "checksPerProfile": 10,
+  "persisted": true,
+  "errors": []
+}

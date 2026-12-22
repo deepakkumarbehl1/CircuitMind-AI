@@ -679,7 +679,79 @@
   else result.fields.supportingCircuitry=field('Internally compensated amplifiers; external feedback depends on the circuit',pins,'application-guidance')
   return result
  }
+ function dcyrRegulatorEvidence(p){
+  const sig=root.CircuitMindPinSignature||(typeof require==='function'?require('./pin-agreement-signature'):null)
+  const source='https://www.ti.com/lit/ds/symlink/lm317.pdf'
+  if(p?.id!=='physical:b8a2b42ef4d1b6b07f3a'||p.name!=='LM317DCYR'||
+   p.variant!=='digikey-kicad:Texas Instruments:LM317DCYR:digikey-footprints:SOT-223-4'||
+   p.assetStatus!=='generated-package'||p.asset!=='/assets/parts/b15e6be9c060b458a22b19a44faa9a64451d68e8178413adcdc91afb5ac8010b.svg'||
+   !sig||sig(p.pads.map(q=>[q.id,q.label,q.x,q.y]))!=='492de2420201c094'||
+   ['ADJ','OUT','IN','OUT'].some((n,i)=>p.pads.find(q=>q.id===String(i+1))?.label!==n))return null
+  const pins=source+'#page=5',limits=source+'#page=6',characteristics=source+'#page=8'
+  const field=(value,source,ratingType,condition)=>({value,source,ratingType,condition})
+  return {identity:p.name,variant:p.variant,componentKind:'bare-ic',source:pins,sources:[pins,limits,characteristics],
+   status:'partial',conflicts:[],packagePinout:{scope:'manufacturer-package-pinout',source:pins,matchedPins:4,totalPins:4,
+    signature:'492de2420201c094'},
+   internalConnections:[{pinIds:['2','4'],source:pins}],
+   fields:{pinFunctions:field({'1':'Adjust','2':'Output','3':'Input','4':'Output tab'},pins,'manufacturer-pinout'),
+    referenceVoltage:field('1.2–1.3 V output to adjust',characteristics,'characterized-range',
+     '3–40 V input-to-output, 10–1500 mA, PD ≤ 20 W under the stated test conditions.'),
+    supplyAbsolute:field('−0.3 to 40 V input-to-output',limits,'absolute-maximum','Differential stress limit.'),
+    currentGuidance:field('10 mA to 1.5 A recommended',limits,'recommended-operating','Actual current depends on headroom and cooling.'),
+    thermalGuidance:field('DCY θJA 66.8 °C/W legacy; 59.6 °C/W new chip',source+'#page=7','thermal-metric',
+     'Reference board metrics; actual copper area and chip revision affect cooling.'),
+    supportingCircuitry:field('OUT–ADJ and ADJ–return setting resistors',source+'#page=1','application-guidance',
+     'Select bypass and protection for the actual application.')},
+   requiredConnections:{pinIds:['1','2','3','4'],source:pins},
+   terminalVoltageLimits:[{positiveId:'3',negativeId:'2',minimum:-.3,maximum:40,source:limits}],
+   adjustableRegulator:{inputId:'3',outputId:'2',adjustId:'1',referenceMinimum:1.2,referenceMaximum:1.3,
+    minimumCharacterizedHeadroom:3,source:characteristics,absoluteSource:limits},
+   unknownFields:['actual load, board copper and cooling','silicon revision','assembled board suitability'],
+   conditions:['Pin 4 is the output tab and is internally connected to pin 2.']}
+ }
+ const microchipAmps={
+  'physical:90f96ed7fb91440f9dcb':{name:'MCP6002-I/P',count:8,signature:'a2579fe7d24213a5',
+   runtimeSignature:'60682ec02cad4aba',supply:'8',ground:'4',theta:85,
+   labels:['OUT A','IN A−','IN A+','VSS','IN B+','IN B−','OUT B','VDD']},
+  'physical:197c76992d0e8eb0fe09':{name:'MCP6004-I/P',count:14,signature:'f30ce74749b802a1',
+   runtimeSignature:'79101b0dec5339c1',supply:'4',ground:'11',theta:70,
+   labels:['OUT A','IN A−','IN A+','VDD','IN B+','IN B−','OUT B','OUT C','IN C−','IN C+','VSS','IN D+','IN D−','OUT D']}
+ }
+ const microchipAmpSource='https://www.microchip.com/content/dam/mchp/documents/MSLD/ProductDocuments/DataSheets/MCP6001-1R-1U-2-4-1-MHz-Low-Power-Op-Amp-DS20001733L.pdf'
+ function microchipAmpEvidence(p){
+  const b=microchipAmps[p?.id],sig=root.CircuitMindPinSignature||(typeof require==='function'?require('./pin-agreement-signature'):null)
+  const asset=b?.count===8?'27223de69b07ad1f56719e176efa896f8e93b681c57554ddcf77d0e008a827a1':'59f0a9cd7525845b230a2878f260744ae205894be31c28786c5c24ae22beb5e4'
+  if(!b||!sig||p.name!==b.name||p.variant!=='digikey-kicad:Microchip Technology:'+b.name+':digikey-footprints:DIP-'+b.count+'_W'+(b.count===8?'7.62mm':'3mm')||
+   p.assetStatus!=='generated-package'||p.asset!=='/assets/parts/'+asset+'.svg'||
+   sig(p.pads.map(q=>[q.id,q.label,q.x,q.y]))!==b.signature)return null
+  const pins=microchipAmpSource+'#page=11',limits=microchipAmpSource+'#page=3',absolute=microchipAmpSource+'#page=2'
+  const labels=Object.fromEntries(b.labels.map((n,i)=>[String(i+1),n]))
+  const field=(value,source,ratingType,condition,normalized)=>({value,source,ratingType,condition,...(normalized?{normalized}:{})})
+  const pairs=b.count===8?[['3','2'],['5','6']]:[['3','2'],['5','6'],['10','9'],['12','13']]
+  return {identity:p.name,variant:p.variant,componentKind:'bare-ic',source:pins,sources:[pins,limits,absolute],
+   status:'partial',conflicts:[],documentedLabels:labels,
+   documentedKinds:Object.fromEntries(b.labels.map((n,i)=>[String(i+1),['VDD','VSS'].includes(n)?'power':n.startsWith('OUT')?'output':'input'])),
+   packagePinout:{scope:'manufacturer-package-pinout',source:pins,matchedPins:b.count,totalPins:b.count,
+    signature:b.runtimeSignature},
+   fields:{pinFunctions:field(labels,pins,'manufacturer-pinout'),
+    operatingVoltage:field('1.8–6.0 V',limits,'recommended-operating','Other specifications are characterized at 1.8 V and 5.5 V.',{minimum:1.8,maximum:6,unit:'V'}),
+    supplyAbsolute:field('7 V maximum',absolute,'absolute-maximum','Supply differential stress limit.'),
+    currentGuidance:field('±30 mA at output and supply pins',absolute,'absolute-maximum','Stress limit, not a continuous output design target.'),
+    commonMode:field('VSS − 0.3 V to VDD + 0.3 V',limits,'characterized-range'),
+    ambientRange:field('−40 to 85 °C',microchipAmpSource+'#page=4','recommended-operating')},
+   supplyRails:[{pinIds:[b.supply],groundIds:[b.ground],minimum:1.8,maximum:6,source:limits}],
+   requiredConnections:{pinIds:[b.supply,b.ground],source:pins},
+   terminalVoltageLimits:[{positiveId:b.supply,negativeId:b.ground,maximum:7,source:absolute}],
+   amplifierInputs:{channels:pairs.map(([positiveId,negativeId])=>({positiveId,negativeId})),
+    positiveSupplyId:b.supply,negativeSupplyId:b.ground,commonModeMinOffset:-.3,commonModeMaxOffset:.3,
+    eachInputInRange:true,absoluteMinOffset:-1,absoluteMaximumV:7,absoluteMaxFromSupplyOffset:1,
+    differentialMaximumV:7,differentialFromSupplyOffset:0,operatingSource:limits,absoluteSource:absolute},
+   unknownFields:['actual load, stability and cooling','assembled board suitability'],
+   conditions:['Input clamp current must also be limited to the documented ±2 mA absolute maximum.']}
+ }
  function evidenceFor(p){
+  if(microchipAmps[p?.id])return microchipAmpEvidence(p)
+  if(p?.id==='physical:b8a2b42ef4d1b6b07f3a')return dcyrRegulatorEvidence(p)
   if(onsemiDipDevices[p?.id])return onsemiDipEvidence(p)
   if(['physical:2a5a80e113d5e4b4ba3e','physical:94801988b058dc6993e9'].includes(p?.id))return onsemiDualAmplifierEvidence(p)
   if(stAnalog[p?.id])return stAnalogEvidence(p)
@@ -1398,6 +1470,51 @@
    interfaces:{section:'Internal block diagram',detail:b.comparator?'Two open-collector comparators':'Four analog amplifiers'},
    supportingCircuitry:{section:'Description and application guidance',detail:'External circuitry depends on the application and load'}}
  }])))
+ Object.assign(manufacturerReviews,Object.fromEntries(Object.entries(microchipAmps).map(([id,b])=>[id,{
+  name:b.name,variant:'digikey-kicad:Microchip Technology:'+b.name+':digikey-footprints:DIP-'+b.count+'_W'+(b.count===8?'7.62mm':'3mm'),
+  asset:'/assets/parts/'+(b.count===8?'27223de69b07ad1f56719e176efa896f8e93b681c57554ddcf77d0e008a827a1':'59f0a9cd7525845b230a2878f260744ae205894be31c28786c5c24ae22beb5e4')+'.svg',
+  signature:b.signature,runtimeSignature:b.runtimeSignature,source:microchipAmpSource,manufacturerHost:'www.microchip.com',
+  revision:'DS20001733L; '+b.name+', industrial PDIP',thermal:[b.theta],thermalPage:4,
+  functionText:(b.count===8?'Two':'Four')+' rail-to-rail operational amplifiers',functionPage:1,
+  currentField:'currentGuidance',currentPage:2,currentText:'±30 mA output and supply pins absolute maximum; analog input current ±2 mA',
+  supplyPins:[b.supply,b.ground],support:[],supportField:'supportingCircuitry',bypassSource:microchipAmpSource+'#page=11',
+  bypassText:'Bypass VDD to VSS and verify feedback stability for the application',bypassCondition:'Check actual load and circuit stability.',
+  geometry:{kind:'dip',first:'1',next:'2',opposite:String(b.count),last:String(b.count/2),pitchMm:2.54,rowSpacingMm:7.62,count:b.count},
+  checks:{identity:{section:'Product identification system',detail:b.name+', industrial '+b.count+'-lead PDIP'},
+   revision:{section:'Document identification',detail:'DS20001733L'},
+   artwork:{section:'Package drawings and pin descriptions',detail:'Generated PDIP projection, 2.54 mm pitch and 7.62 mm row spacing'},
+   pinout:{section:'Pin descriptions, section 3',detail:'All '+b.count+' pin functions match the package diagram'},
+   operatingLimits:{section:'DC electrical specifications, page 3',detail:'1.8–6.0 V supply; other parameters characterized at 1.8–5.5 V'},
+   absoluteLimits:{section:'Absolute maximum ratings, page 2',detail:'7 V supply, ±2 mA analog input, ±30 mA output and supply pin stress limits'},
+   current:{section:'Absolute ratings and DC specifications',detail:'Output short circuit current is typical and depends on supply'},
+   thermal:{section:'Temperature specifications, page 4',detail:'PDIP θJA '+b.theta+' °C/W typical; junction maximum 150 °C'},
+   interfaces:{section:'Pin descriptions',detail:'Independent analog amplifier channels'},
+   supportingCircuitry:{section:'Section 3.3, power supply pins',detail:'Bypass the supply and assess stability with the actual load'}}
+ }])))
+ manufacturerReviews['physical:b8a2b42ef4d1b6b07f3a']={
+  name:'LM317DCYR',variant:'digikey-kicad:Texas Instruments:LM317DCYR:digikey-footprints:SOT-223-4',
+  asset:'/assets/parts/b15e6be9c060b458a22b19a44faa9a64451d68e8178413adcdc91afb5ac8010b.svg',
+  signature:'492de2420201c094',manufacturerHost:'www.ti.com',source:'https://www.ti.com/lit/ds/symlink/lm317.pdf',
+  revision:'SLVS044Z, April 2025; LM317DCYR, DCY SOT-223',
+  thermal:[66.8,43.2],thermalMetric:'θJC(top), legacy chip',thermalPage:7,
+  functionText:'Adjustable positive linear regulator; tab connected to output pin 2',functionPage:5,
+  currentField:'currentGuidance',currentText:'10 mA–1.5 A recommended; actual current depends on headroom and dissipation',
+  currentPage:6,supplyPins:['3','2'],support:[],supportField:'supportingCircuitry',
+  bypassSource:'https://www.ti.com/lit/ds/symlink/lm317.pdf#page=1',
+  bypassText:'Use OUT–ADJ and ADJ–return resistors for voltage regulation',
+  bypassCondition:'Bypass and protection depend on the application.',
+  geometry:{kind:'tabbed',first:'1',next:'2',last:'3',tab:'4',pitchMm:2.3,tabOffsetMm:5.8,count:4},
+  checks:{identity:{section:'Ordering information',detail:'LM317DCYR, DCY SOT-223'},
+   revision:{section:'Document footer',detail:'SLVS044Z, April 2025'},
+   artwork:{section:'DCY0004A and example board layout, pages 35–36',detail:'Generated footprint projection with 2.3 mm lead pitch and 5.8 mm tab offset'},
+   pinout:{section:'Figure 5-1 and pin functions, page 5',detail:'1 ADJ, 2 OUT, 3 IN, 4 OUT tab; tab and pin 2 connected'},
+   operatingLimits:{section:'Section 6.3 and 6.6',detail:'1.25–37 V output, 3–40 V differential, 10 mA–1.5 A recommended'},
+   absoluteLimits:{section:'Section 6.1',detail:'−0.3 to 40 V input-to-output differential'},
+   current:{section:'Section 6.3 and 6.6',detail:'1.5 A recommended maximum subject to dissipation and headroom'},
+   thermal:{section:'Sections 6.4 and 6.5',detail:'DCY legacy θJA 66.8 °C/W, θJC(top) 43.2 °C/W; new chip θJA 59.6 °C/W'},
+   interfaces:{section:'Figure 5-1',detail:'Three electrical terminals and output tab'},
+   supportingCircuitry:{section:'Typical application, page 1',detail:'Two setting resistors; application-dependent bypass and protection'}}
+ }
  // A centered gull-wing lead must overlap its land even at the documented
  // dimensional extremes. This checks nominal alignment only, not solderability.
  function reviewLandOverlap(p,g){
@@ -1431,6 +1548,18 @@
   if(p.pads.some(q=>!Number.isFinite(q.x)||!Number.isFinite(q.y)))return null
   const pad=id=>p.pads.find(q=>q.id===id)
   const distance=(a,b)=>a&&b?Math.hypot((a.x-b.x)*p.widthMM/p.w,(a.y-b.y)*p.heightMM/p.h):NaN
+  if(g.kind==='tabbed'){
+   const a=pad(g.first),b=pad(g.next),c=pad(g.last),tab=pad(g.tab)
+   if(g.count!==4||![a,b,c,tab].every(Boolean)||![g.pitchMm,g.tabOffsetMm].every(n=>Number.isFinite(n)&&n>0))return null
+   const pitchMm=distance(a,b),secondMm=distance(b,c),tabOffsetMm=distance(b,tab)
+   const midpointError=distance(b,{x:(a.x+c.x)/2,y:(a.y+c.y)/2})
+   if(Math.abs(pitchMm-g.pitchMm)>.02||Math.abs(secondMm-g.pitchMm)>.02||
+    Math.abs(tabOffsetMm-g.tabOffsetMm)>.02||midpointError>.02)return null
+   const ax=(c.x-a.x)*p.widthMM/p.w,ay=(c.y-a.y)*p.heightMM/p.h
+   const tx=(tab.x-b.x)*p.widthMM/p.w,ty=(tab.y-b.y)*p.heightMM/p.h
+   if(Math.abs(ax*tx+ay*ty)/(2*pitchMm)>.02)return null
+   return {pitchMm,tabOffsetMm,midpointError}
+  }
   if(g.kind==='triangle'){
    const a=pad(g.first),b=pad(g.next),c=pad(g.opposite)
    if(g.count!==3||!a||!b||!c||![g.pitchMm,g.landRowMm].every(n=>Number.isFinite(n)&&n>0))return null

@@ -636,3 +636,5 @@ The [production verification](../competition/verification/visual-usability/final
 [Schmitt and amplifier review](../competition/sessions/schmitt-dual-amplifier-review.md) adds CD4093BE, LM358AN and LM358N. Current counts are 41 verified devices, 66 partial and 5,997 unverified. Full board verification remains open.
 
 [onsemi LM393N and LM324N](../competition/sessions/onsemi-lm393-lm324-review.md) add two reviewed device profiles. Registry: 43 verified devices, 66 partial and 5,995 unverified; assembled-board verification remains open.
+
+[TI and Microchip package review](../competition/sessions/ti-microchip-regulator-amplifier-review.md) adds LM317DCYR, MCP6002-I/P and MCP6004-I/P. Registry: 46 reviewed devices, 66 partial, 5,992 unverified. Assembled-board verification remains open.

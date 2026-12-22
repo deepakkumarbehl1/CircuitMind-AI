@@ -145,6 +145,13 @@
   const evidence=window.CircuitMindModuleEvidence?.evidenceFor(p)||window.CircuitMindDeviceEvidence?.evidenceFor(p)
   if(!evidence)continue
   p.libraryElectricalEvidence=evidence;p.electricalProfileKey=p.variant;p.documentedElectricalProfile=evidence
+  for(const tie of evidence.internalConnections||[]){
+   if(!/^https:\/\//.test(tie.source||'')||!Array.isArray(tie.pinIds)||tie.pinIds.length<2||
+    new Set(tie.pinIds).size!==tie.pinIds.length||tie.pinIds.some(id=>!p.pads.some(q=>q.id===id)))continue
+   p.internal=[...(p.internal||[]),tie.pinIds.slice()]
+   p.internalBusEvidence={source:tie.source,status:'manufacturer-pinout'}
+   sourceBuses.set(p.id.slice('physical:'.length)+'|'+p.variant+'|'+p.asset.match(/\/([a-f0-9]{64})\.svg$/)?.[1],p.internalBusEvidence)
+  }
   if(evidence.componentKind==='bare-ic')p.profileKind='bare-ic'
   // Manufacturer names may replace generic source labels only after the exact
   // package geometry and original pin numbers have been checked.

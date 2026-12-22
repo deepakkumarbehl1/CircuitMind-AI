@@ -2,6 +2,48 @@ const test=require('node:test'),assert=require('node:assert/strict'),fs=require(
 const {evidenceFor}=require('./device-electrical-evidence')
 const {studioSafetyTopology,inspectElectricalSafety}=require('./electrical-safety')
 const {summarize}=require('./tools/audit-electrical-coverage.cjs')
+test('Microchip MCP6002 and MCP6004 check rail-relative analog inputs',()=>{
+ const lib=registry()
+ for(const [name,id,high,low,count] of [
+  ['MCP6002-I/P','physical:90f96ed7fb91440f9dcb','8','4',2],
+  ['MCP6004-I/P','physical:197c76992d0e8eb0fe09','4','11',4]]){
+  const p=lib.search(name).find(x=>x.id===id),e=p.libraryElectricalEvidence
+  assert.equal(summarize(p).status,'verified')
+  assert.equal(e.amplifierInputs.channels.length,count)
+  assert.equal(e.fields.operatingVoltage.normalized.maximum,6)
+  assert.equal(evidenceFor({...p,variant:'other'}),null)
+  const ids=[high,low,'3','2'],load={name,definition:p,electricalEvidence:e,stressOperating:{terminalVoltages:{
+   [high]:{volts:3.3,reference:'bench'},[low]:{volts:0,reference:'bench'},
+   '3':{volts:3.5,reference:'bench'},'2':{volts:3.5,reference:'bench'}}}}
+  const other={definition:{pads:ids.map(id=>({id}))}},wires=ids.map(pad=>[{i:0,pad},{i:1,pad}])
+  const scan=()=>inspectElectricalSafety(studioSafetyTopology({loads:[load,other]},wires,
+   n=>[load,other][n.i].definition.pads.find(q=>q.id===n.pad))).findings
+  assert.ok(!scan().some(f=>f.rule==='CM-AMP-002'||f.rule==='CM-AMP-003'))
+  load.stressOperating.terminalVoltages['3'].volts=3.7
+  assert.ok(scan().some(f=>f.rule==='CM-AMP-003'))
+  load.stressOperating.terminalVoltages['3'].volts=4.4
+  assert.ok(scan().some(f=>f.rule==='CM-AMP-002'))
+  load.stressOperating.terminalVoltages['3'].volts=3.5
+  assert.ok(!scan().some(f=>f.rule==='CM-AMP-002'||f.rule==='CM-AMP-003'))
+ }
+})
+test('LM317DCYR output tab joins the output net and preserves source evidence',()=>{
+ const lib=registry(),p=lib.search('LM317DCYR').find(x=>x.id==='physical:b8a2b42ef4d1b6b07f3a'),e=p.libraryElectricalEvidence
+ assert.equal(summarize(p).status,'verified')
+ assert.deepEqual(Array.from(p.internal[0]),['2','4'])
+ assert.match(p.internalBusEvidence.source,/ti\.com\/lit\/ds\/symlink\/lm317/)
+ assert.equal(e.adjustableRegulator.minimumCharacterizedHeadroom,3)
+ assert.equal(evidenceFor({...p,variant:'other'}),null)
+ const old={...p,internal:[]},restored=lib.restoreSourceBuses(old)
+ assert.deepEqual(Array.from(restored.internal[0]),['2','4'])
+ const parts=require('./components'),{buildNetlist}=require('./simulation')
+ const external={pads:[{id:'a',kind:'passive'},{id:'b',kind:'passive'}]}
+ const circuit={loads:[{definition:p},{definition:external}],wires:[
+  [{i:0,pad:'2'},{i:1,pad:'a'}],[{i:0,pad:'4'},{i:1,pad:'b'}]]}
+ const net=buildNetlist(circuit,parts)
+ assert.equal(net.endpointNets['1:a'],net.endpointNets['1:b'])
+ assert.ok(net.endpointNets['1:a'])
+})
 function registry(){
  const c={window:{addEventListener(){}},document:{getElementById(){return null}}};vm.createContext(c)
  for(const f of ['pin-agreement-signature.js','coreLibrary.js','adafruitLibrary.js','kicadPackageLibrary.js','imported-library.js',
