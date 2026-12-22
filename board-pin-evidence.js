@@ -1699,5 +1699,473 @@
     "positionErrorMm": 0
    }
   ]
+ },
+ {
+  "name": "Adafruit PCF8523 STEMMA QT",
+  "variant": "adafruit_9e6ef2fe37b0dc8cff1c4187a94c3787_1",
+  "libraryRow": "adafruit_9e6ef2fe37b",
+  "source": "https://github.com/adafruit/Adafruit-PCF8523-RTC-Breakout-PCB/blob/4ec7e14d667a2d075430da0980c35c4f049e860b/Adafrruit%20PCF8523%20QT.brd",
+  "revision": "4ec7e14d667a2d075430da0980c35c4f049e860b",
+  "sha256": "a6f25e971d63bde33f12b66a94beea01f11e71e8e2e6a7a73e8dded9f094eb5b",
+  "license": "CC BY-SA 3.0; upstream license retained",
+  "attribution": "Adafruit Industries, Limor Fried/Ladyada. Upstream README and license retained.",
+  "pins": [
+   {
+    "id": "connector37",
+    "label": "SQW",
+    "boardPad": "JP2:1",
+    "net": "SQW",
+    "boardMm": {
+     "x": 17.78,
+     "y": 2.54
+    },
+    "status": "board-position-matched",
+    "positionErrorMm": 0
+   },
+   {
+    "id": "connector38",
+    "label": "SDA",
+    "boardPad": "JP2:2",
+    "net": "SDA",
+    "boardMm": {
+     "x": 15.24,
+     "y": 2.54
+    },
+    "status": "board-position-matched",
+    "positionErrorMm": 0
+   },
+   {
+    "id": "connector39",
+    "label": "SCL",
+    "boardPad": "JP2:3",
+    "net": "SCL",
+    "boardMm": {
+     "x": 12.7,
+     "y": 2.54
+    },
+    "status": "board-position-matched",
+    "positionErrorMm": 0
+   },
+   {
+    "id": "connector40",
+    "label": "GND",
+    "boardPad": "JP2:4",
+    "net": "GND",
+    "boardMm": {
+     "x": 10.16,
+     "y": 2.54
+    },
+    "status": "board-position-matched",
+    "positionErrorMm": 0
+   },
+   {
+    "id": "connector41",
+    "label": "VCC",
+    "boardPad": "JP2:5",
+    "net": "VCC",
+    "boardMm": {
+     "x": 7.62,
+     "y": 2.54
+    },
+    "status": "board-position-matched",
+    "positionErrorMm": 0
+   },
+   {
+    "id": "connector13",
+    "label": "GND",
+    "boardPad": "CONN3:1",
+    "net": "GND",
+    "boardMm": {
+     "x": 20.346,
+     "y": 7.39
+    },
+    "status": "port-net-matched-location-unverified",
+    "positionErrorMm": null
+   },
+   {
+    "id": "connector14",
+    "label": "VCC",
+    "boardPad": "CONN3:2",
+    "net": "VCC",
+    "boardMm": {
+     "x": 20.346,
+     "y": 8.39
+    },
+    "status": "port-net-matched-location-unverified",
+    "positionErrorMm": null
+   },
+   {
+    "id": "connector15",
+    "label": "SDA",
+    "boardPad": "CONN3:3",
+    "net": "SDA",
+    "boardMm": {
+     "x": 20.346,
+     "y": 9.39
+    },
+    "status": "port-net-matched-location-unverified",
+    "positionErrorMm": null
+   },
+   {
+    "id": "connector16",
+    "label": "SCL",
+    "boardPad": "CONN3:4",
+    "net": "SCL",
+    "boardMm": {
+     "x": 20.346,
+     "y": 10.39
+    },
+    "status": "port-net-matched-location-unverified",
+    "positionErrorMm": null
+   },
+   {
+    "id": "connector19",
+    "label": "GND",
+    "boardPad": "CONN4:1",
+    "net": "GND",
+    "boardMm": {
+     "x": 5.054,
+     "y": 10.39
+    },
+    "status": "port-net-matched-location-unverified",
+    "positionErrorMm": null
+   },
+   {
+    "id": "connector20",
+    "label": "VCC",
+    "boardPad": "CONN4:2",
+    "net": "VCC",
+    "boardMm": {
+     "x": 5.054,
+     "y": 9.39
+    },
+    "status": "port-net-matched-location-unverified",
+    "positionErrorMm": null
+   },
+   {
+    "id": "connector21",
+    "label": "SDA",
+    "boardPad": "CONN4:3",
+    "net": "SDA",
+    "boardMm": {
+     "x": 5.054,
+     "y": 8.39
+    },
+    "status": "port-net-matched-location-unverified",
+    "positionErrorMm": null
+   },
+   {
+    "id": "connector22",
+    "label": "SCL",
+    "boardPad": "CONN4:4",
+    "net": "SCL",
+    "boardMm": {
+     "x": 5.054,
+     "y": 7.39
+    },
+    "status": "port-net-matched-location-unverified",
+    "positionErrorMm": null
+   }
+  ]
+ },
+ {
+  "name": "Adafruit TCA9548A",
+  "variant": "adafruit_6220ddee62398d885fd79aedffc82196_1",
+  "libraryRow": "adafruit_6220ddee623",
+  "source": "https://github.com/adafruit/Adafruit-TCA9548A-I2C-Multiplexer-PCB/blob/c5bdfe4c8e860cee7400539d6e45a235da7afcd2/Adafruit%20TCA9548A.brd",
+  "revision": "c5bdfe4c8e860cee7400539d6e45a235da7afcd2",
+  "sha256": "30daff5274a01c51231acf7d136e7b2792a78b3eded8966ac974686c0959cb44",
+  "license": "CC BY-SA 3.0; upstream license retained",
+  "attribution": "Adafruit Industries, Limor Fried/Ladyada. Upstream README and license retained.",
+  "pins": [
+   {
+    "id": "connector16",
+    "label": "VCC",
+    "boardPad": "JP3:1",
+    "net": "VCC",
+    "boardMm": {
+     "x": 1.27,
+     "y": 29.21
+    },
+    "status": "board-position-matched",
+    "positionErrorMm": 0
+   },
+   {
+    "id": "connector17",
+    "label": "GND",
+    "boardPad": "JP3:2",
+    "net": "GND",
+    "boardMm": {
+     "x": 1.27,
+     "y": 26.67
+    },
+    "status": "board-position-matched",
+    "positionErrorMm": 0
+   },
+   {
+    "id": "connector18",
+    "label": "INPUTSDA",
+    "boardPad": "JP3:3",
+    "net": "INPUTSDA",
+    "boardMm": {
+     "x": 1.27,
+     "y": 24.13
+    },
+    "status": "board-position-matched",
+    "positionErrorMm": 0
+   },
+   {
+    "id": "connector19",
+    "label": "INPUTSCL",
+    "boardPad": "JP3:4",
+    "net": "INPUTSCL",
+    "boardMm": {
+     "x": 1.27,
+     "y": 21.59
+    },
+    "status": "board-position-matched",
+    "positionErrorMm": 0
+   },
+   {
+    "id": "connector20",
+    "label": "RESET",
+    "boardPad": "JP3:5",
+    "net": "RESET",
+    "boardMm": {
+     "x": 1.27,
+     "y": 19.05
+    },
+    "status": "board-position-matched",
+    "positionErrorMm": 0
+   },
+   {
+    "id": "connector21",
+    "label": "A0",
+    "boardPad": "JP3:6",
+    "net": "A0",
+    "boardMm": {
+     "x": 1.27,
+     "y": 16.51
+    },
+    "status": "board-position-matched",
+    "positionErrorMm": 0
+   },
+   {
+    "id": "connector22",
+    "label": "A1",
+    "boardPad": "JP3:7",
+    "net": "A1",
+    "boardMm": {
+     "x": 1.27,
+     "y": 13.97
+    },
+    "status": "board-position-matched",
+    "positionErrorMm": 0
+   },
+   {
+    "id": "connector23",
+    "label": "A2",
+    "boardPad": "JP3:8",
+    "net": "A2",
+    "boardMm": {
+     "x": 1.27,
+     "y": 11.43
+    },
+    "status": "board-position-matched",
+    "positionErrorMm": 0
+   },
+   {
+    "id": "connector24",
+    "label": "0SDA",
+    "boardPad": "JP3:9",
+    "net": "0SDA",
+    "boardMm": {
+     "x": 1.27,
+     "y": 8.89
+    },
+    "status": "board-position-matched",
+    "positionErrorMm": 0
+   },
+   {
+    "id": "connector25",
+    "label": "0SCL",
+    "boardPad": "JP3:10",
+    "net": "0SCL",
+    "boardMm": {
+     "x": 1.27,
+     "y": 6.35
+    },
+    "status": "board-position-matched",
+    "positionErrorMm": 0
+   },
+   {
+    "id": "connector26",
+    "label": "1SDA",
+    "boardPad": "JP3:11",
+    "net": "1SDA",
+    "boardMm": {
+     "x": 1.27,
+     "y": 3.81
+    },
+    "status": "board-position-matched",
+    "positionErrorMm": 0
+   },
+   {
+    "id": "connector27",
+    "label": "1SCL",
+    "boardPad": "JP3:12",
+    "net": "1SCL",
+    "boardMm": {
+     "x": 1.27,
+     "y": 1.27
+    },
+    "status": "board-position-matched",
+    "positionErrorMm": 0
+   },
+   {
+    "id": "connector4",
+    "label": "2SDA",
+    "boardPad": "JP1:1",
+    "net": "2SDA",
+    "boardMm": {
+     "x": 16.51,
+     "y": 1.27
+    },
+    "status": "board-position-matched",
+    "positionErrorMm": 0
+   },
+   {
+    "id": "connector5",
+    "label": "2SCL",
+    "boardPad": "JP1:2",
+    "net": "2SCL",
+    "boardMm": {
+     "x": 16.51,
+     "y": 3.81
+    },
+    "status": "board-position-matched",
+    "positionErrorMm": 0
+   },
+   {
+    "id": "connector6",
+    "label": "3SDA",
+    "boardPad": "JP1:3",
+    "net": "3SDA",
+    "boardMm": {
+     "x": 16.51,
+     "y": 6.35
+    },
+    "status": "board-position-matched",
+    "positionErrorMm": 0
+   },
+   {
+    "id": "connector7",
+    "label": "3SCL",
+    "boardPad": "JP1:4",
+    "net": "3SCL",
+    "boardMm": {
+     "x": 16.51,
+     "y": 8.89
+    },
+    "status": "board-position-matched",
+    "positionErrorMm": 0
+   },
+   {
+    "id": "connector8",
+    "label": "4SDA",
+    "boardPad": "JP1:5",
+    "net": "4SDA",
+    "boardMm": {
+     "x": 16.51,
+     "y": 11.43
+    },
+    "status": "board-position-matched",
+    "positionErrorMm": 0
+   },
+   {
+    "id": "connector9",
+    "label": "4SCL",
+    "boardPad": "JP1:6",
+    "net": "4SCL",
+    "boardMm": {
+     "x": 16.51,
+     "y": 13.97
+    },
+    "status": "board-position-matched",
+    "positionErrorMm": 0
+   },
+   {
+    "id": "connector10",
+    "label": "5SDA",
+    "boardPad": "JP1:7",
+    "net": "5SDA",
+    "boardMm": {
+     "x": 16.51,
+     "y": 16.51
+    },
+    "status": "board-position-matched",
+    "positionErrorMm": 0
+   },
+   {
+    "id": "connector11",
+    "label": "5SCL",
+    "boardPad": "JP1:8",
+    "net": "5SCL",
+    "boardMm": {
+     "x": 16.51,
+     "y": 19.05
+    },
+    "status": "board-position-matched",
+    "positionErrorMm": 0
+   },
+   {
+    "id": "connector12",
+    "label": "6SDA",
+    "boardPad": "JP1:9",
+    "net": "6SDA",
+    "boardMm": {
+     "x": 16.51,
+     "y": 21.59
+    },
+    "status": "board-position-matched",
+    "positionErrorMm": 0
+   },
+   {
+    "id": "connector13",
+    "label": "6SCL",
+    "boardPad": "JP1:10",
+    "net": "6SCL",
+    "boardMm": {
+     "x": 16.51,
+     "y": 24.13
+    },
+    "status": "board-position-matched",
+    "positionErrorMm": 0
+   },
+   {
+    "id": "connector14",
+    "label": "7SDA",
+    "boardPad": "JP1:11",
+    "net": "7SDA",
+    "boardMm": {
+     "x": 16.51,
+     "y": 26.67
+    },
+    "status": "board-position-matched",
+    "positionErrorMm": 0
+   },
+   {
+    "id": "connector15",
+    "label": "7SCL",
+    "boardPad": "JP1:12",
+    "net": "7SCL",
+    "boardMm": {
+     "x": 16.51,
+     "y": 29.21
+    },
+    "status": "board-position-matched",
+    "positionErrorMm": 0
+   }
+  ]
  }
 ];if(typeof module!=='undefined')module.exports=evidence;else window.CircuitMindBoardPinEvidence=evidence})()

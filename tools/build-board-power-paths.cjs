@@ -4,6 +4,18 @@ const {readBoard}=require('./eagle-board-pins.cjs')
 const proofs=require('../board-pin-evidence')
 const {valueOf}=require('./build-board-passives.cjs')
 const recipes=[
+ {file:'pcf8523.brd',variant:'adafruit_9e6ef2fe37b0dc8cff1c4187a94c3787_1',
+  parts:{IC1:'RTC_PCF8523T',R3:'1K'},
+  paths:[['JP2:1','IC1:7'],['JP2:2','IC1:5'],['JP2:3','IC1:6'],['JP2:4','IC1:4','B1:-'],
+   ['JP2:5','R3:1'],['R3:2','IC1:8'],['IC1:3','B1:+$1']],
+  isolated:[['JP2:5','JP2:4']],series:['R3']},
+ {file:'tca9548a.brd',variant:'adafruit_6220ddee62398d885fd79aedffc82196_1',
+  parts:{U1:' TCA9548APWR'},
+  paths:[...[[1,24],[2,12],[3,23],[4,22],[5,3],[6,1],[7,2],[8,21],[9,4],[10,5],[11,6],[12,7]]
+   .map(([header,die])=>['JP3:'+header,'U1:'+die]),
+   ...[[1,8],[2,9],[3,10],[4,11],[5,13],[6,14],[7,15],[8,16],[9,17],[10,18],[11,19],[12,20]]
+   .map(([header,die])=>['JP1:'+header,'U1:'+die])],
+  isolated:[['JP3:1','JP3:2']]},
  {file:'aht20.brd',variant:'adafruit_873096366da6049bbe1203fd0a4ee811_1',
   parts:{U1:'AHT20',R1:'220'},
   paths:[['JP2:1','R1:1'],['R1:2','U1:2'],['JP2:2','U1:5'],['JP2:3','U1:3'],['JP2:4','U1:4']],

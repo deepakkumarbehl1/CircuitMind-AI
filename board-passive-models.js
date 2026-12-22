@@ -1269,6 +1269,199 @@
     }
   },
   {
+    "name": "Adafruit PCF8523 STEMMA QT",
+    "variant": "adafruit_9e6ef2fe37b0dc8cff1c4187a94c3787_1",
+    "source": "https://github.com/adafruit/Adafruit-PCF8523-RTC-Breakout-PCB/blob/4ec7e14d667a2d075430da0980c35c4f049e860b/Adafrruit%20PCF8523%20QT.brd",
+    "sha256": "a6f25e971d63bde33f12b66a94beea01f11e71e8e2e6a7a73e8dded9f094eb5b",
+    "revision": "4ec7e14d667a2d075430da0980c35c4f049e860b",
+    "license": "CC BY-SA 3.0; upstream license retained",
+    "attribution": "Adafruit Industries, Limor Fried/Ladyada. Upstream README and license retained.",
+    "pins": [
+      {
+        "id": "connector37",
+        "label": "SQW",
+        "net": "SQW",
+        "status": "board-position-matched"
+      },
+      {
+        "id": "connector38",
+        "label": "SDA",
+        "net": "SDA",
+        "status": "board-position-matched"
+      },
+      {
+        "id": "connector39",
+        "label": "SCL",
+        "net": "SCL",
+        "status": "board-position-matched"
+      },
+      {
+        "id": "connector40",
+        "label": "GND",
+        "net": "GND",
+        "status": "board-position-matched"
+      },
+      {
+        "id": "connector41",
+        "label": "VCC",
+        "net": "VCC",
+        "status": "board-position-matched"
+      },
+      {
+        "id": "connector13",
+        "label": "GND",
+        "net": "GND",
+        "status": "port-net-matched-location-unverified"
+      },
+      {
+        "id": "connector14",
+        "label": "VCC",
+        "net": "VCC",
+        "status": "port-net-matched-location-unverified"
+      },
+      {
+        "id": "connector15",
+        "label": "SDA",
+        "net": "SDA",
+        "status": "port-net-matched-location-unverified"
+      },
+      {
+        "id": "connector16",
+        "label": "SCL",
+        "net": "SCL",
+        "status": "port-net-matched-location-unverified"
+      },
+      {
+        "id": "connector19",
+        "label": "GND",
+        "net": "GND",
+        "status": "port-net-matched-location-unverified"
+      },
+      {
+        "id": "connector20",
+        "label": "VCC",
+        "net": "VCC",
+        "status": "port-net-matched-location-unverified"
+      },
+      {
+        "id": "connector21",
+        "label": "SDA",
+        "net": "SDA",
+        "status": "port-net-matched-location-unverified"
+      },
+      {
+        "id": "connector22",
+        "label": "SCL",
+        "net": "SCL",
+        "status": "port-net-matched-location-unverified"
+      }
+    ],
+    "elements": [
+      {
+        "name": "C3",
+        "value": "10uF",
+        "nets": [
+          "VCC",
+          "GND"
+        ],
+        "model": "capacitor",
+        "capacitanceF": 0.000009999999999999999
+      }
+    ],
+    "excluded": [
+      "C1",
+      "R3",
+      "C4",
+      "C5",
+      "R1"
+    ],
+    "geometry": {
+      "asset": "/assets/parts/38544ab3d66364add7e69376f1271e87f6f24c0a54525f102e733ed793154c47.svg",
+      "w": 110.185,
+      "h": 71.12,
+      "pads": [
+        [
+          "connector41",
+          "VCC",
+          34.715,
+          60.96
+        ],
+        [
+          "connector14",
+          "VCC",
+          107.231,
+          38.558
+        ],
+        [
+          "connector20",
+          "VCC",
+          2.84,
+          32.676
+        ],
+        [
+          "connector39",
+          "SCL",
+          55.035,
+          60.96
+        ],
+        [
+          "connector16",
+          "SCL",
+          107.231,
+          25.758
+        ],
+        [
+          "connector22",
+          "SCL",
+          2.84,
+          45.476
+        ],
+        [
+          "connector21",
+          "SDA",
+          2.84,
+          39.076
+        ],
+        [
+          "connector15",
+          "SDA",
+          107.231,
+          32.158
+        ],
+        [
+          "connector38",
+          "SDA",
+          65.195,
+          60.96
+        ],
+        [
+          "connector37",
+          "SQW",
+          75.355,
+          60.96
+        ],
+        [
+          "connector40",
+          "GND",
+          44.875,
+          60.96
+        ],
+        [
+          "connector13",
+          "GND",
+          107.231,
+          44.958
+        ],
+        [
+          "connector19",
+          "GND",
+          2.84,
+          26.276
+        ]
+      ]
+    }
+  },
+  {
     "name": "Adafruit ESP32-S3 Reverse TFT Feather",
     "variant": "adafruit_b2adbcfe96d0f97ca6979475a8838735_1",
     "source": "https://github.com/adafruit/Adafruit-ESP32-S3-Reverse-TFT-Feather-PCB/blob/633459d74623227a18f7c4b1594db0840ba5592d/Adafruit%20ESP32-S3%20Reverse%20TFT%20Feather.brd",
@@ -1980,6 +2173,368 @@
           "ALERT",
           89.143,
           54.857
+        ]
+      ]
+    }
+  },
+  {
+    "name": "Adafruit TCA9548A",
+    "variant": "adafruit_6220ddee62398d885fd79aedffc82196_1",
+    "source": "https://github.com/adafruit/Adafruit-TCA9548A-I2C-Multiplexer-PCB/blob/c5bdfe4c8e860cee7400539d6e45a235da7afcd2/Adafruit%20TCA9548A.brd",
+    "sha256": "30daff5274a01c51231acf7d136e7b2792a78b3eded8966ac974686c0959cb44",
+    "revision": "c5bdfe4c8e860cee7400539d6e45a235da7afcd2",
+    "license": "CC BY-SA 3.0; upstream license retained",
+    "attribution": "Adafruit Industries, Limor Fried/Ladyada. Upstream README and license retained.",
+    "pins": [
+      {
+        "id": "connector16",
+        "label": "VCC",
+        "net": "VCC",
+        "status": "board-position-matched"
+      },
+      {
+        "id": "connector17",
+        "label": "GND",
+        "net": "GND",
+        "status": "board-position-matched"
+      },
+      {
+        "id": "connector18",
+        "label": "INPUTSDA",
+        "net": "INPUTSDA",
+        "status": "board-position-matched"
+      },
+      {
+        "id": "connector19",
+        "label": "INPUTSCL",
+        "net": "INPUTSCL",
+        "status": "board-position-matched"
+      },
+      {
+        "id": "connector20",
+        "label": "RESET",
+        "net": "RESET",
+        "status": "board-position-matched"
+      },
+      {
+        "id": "connector21",
+        "label": "A0",
+        "net": "A0",
+        "status": "board-position-matched"
+      },
+      {
+        "id": "connector22",
+        "label": "A1",
+        "net": "A1",
+        "status": "board-position-matched"
+      },
+      {
+        "id": "connector23",
+        "label": "A2",
+        "net": "A2",
+        "status": "board-position-matched"
+      },
+      {
+        "id": "connector24",
+        "label": "0SDA",
+        "net": "0SDA",
+        "status": "board-position-matched"
+      },
+      {
+        "id": "connector25",
+        "label": "0SCL",
+        "net": "0SCL",
+        "status": "board-position-matched"
+      },
+      {
+        "id": "connector26",
+        "label": "1SDA",
+        "net": "1SDA",
+        "status": "board-position-matched"
+      },
+      {
+        "id": "connector27",
+        "label": "1SCL",
+        "net": "1SCL",
+        "status": "board-position-matched"
+      },
+      {
+        "id": "connector4",
+        "label": "2SDA",
+        "net": "2SDA",
+        "status": "board-position-matched"
+      },
+      {
+        "id": "connector5",
+        "label": "2SCL",
+        "net": "2SCL",
+        "status": "board-position-matched"
+      },
+      {
+        "id": "connector6",
+        "label": "3SDA",
+        "net": "3SDA",
+        "status": "board-position-matched"
+      },
+      {
+        "id": "connector7",
+        "label": "3SCL",
+        "net": "3SCL",
+        "status": "board-position-matched"
+      },
+      {
+        "id": "connector8",
+        "label": "4SDA",
+        "net": "4SDA",
+        "status": "board-position-matched"
+      },
+      {
+        "id": "connector9",
+        "label": "4SCL",
+        "net": "4SCL",
+        "status": "board-position-matched"
+      },
+      {
+        "id": "connector10",
+        "label": "5SDA",
+        "net": "5SDA",
+        "status": "board-position-matched"
+      },
+      {
+        "id": "connector11",
+        "label": "5SCL",
+        "net": "5SCL",
+        "status": "board-position-matched"
+      },
+      {
+        "id": "connector12",
+        "label": "6SDA",
+        "net": "6SDA",
+        "status": "board-position-matched"
+      },
+      {
+        "id": "connector13",
+        "label": "6SCL",
+        "net": "6SCL",
+        "status": "board-position-matched"
+      },
+      {
+        "id": "connector14",
+        "label": "7SDA",
+        "net": "7SDA",
+        "status": "board-position-matched"
+      },
+      {
+        "id": "connector15",
+        "label": "7SCL",
+        "net": "7SCL",
+        "status": "board-position-matched"
+      }
+    ],
+    "elements": [
+      {
+        "name": "C1",
+        "value": "10uF",
+        "nets": [
+          "VCC",
+          "GND"
+        ],
+        "model": "capacitor",
+        "capacitanceF": 0.000009999999999999999
+      },
+      {
+        "name": "R3",
+        "value": "10K",
+        "nets": [
+          "A2",
+          "GND"
+        ],
+        "model": "resistor",
+        "resistanceOhm": 10000
+      },
+      {
+        "name": "R4",
+        "value": "10K",
+        "nets": [
+          "A1",
+          "GND"
+        ],
+        "model": "resistor",
+        "resistanceOhm": 10000
+      },
+      {
+        "name": "R5",
+        "value": "10K",
+        "nets": [
+          "A0",
+          "GND"
+        ],
+        "model": "resistor",
+        "resistanceOhm": 10000
+      },
+      {
+        "name": "R6",
+        "value": "10K",
+        "nets": [
+          "RESET",
+          "VCC"
+        ],
+        "model": "resistor",
+        "resistanceOhm": 10000
+      }
+    ],
+    "excluded": [
+      "R1",
+      "R2"
+    ],
+    "geometry": {
+      "asset": "/assets/parts/4ce8417263782e80ecb65e0e104b28957890cc895a3b1d019da498ccba94f02e.svg",
+      "w": 71.12,
+      "h": 121.92,
+      "pads": [
+        [
+          "connector4",
+          "2SDA",
+          66.04,
+          116.84
+        ],
+        [
+          "connector5",
+          "2SCL",
+          66.04,
+          106.68
+        ],
+        [
+          "connector6",
+          "3SDA",
+          66.04,
+          96.52
+        ],
+        [
+          "connector7",
+          "3SCL",
+          66.04,
+          86.36
+        ],
+        [
+          "connector8",
+          "4SDA",
+          66.04,
+          76.2
+        ],
+        [
+          "connector9",
+          "4SCL",
+          66.04,
+          66.04
+        ],
+        [
+          "connector10",
+          "5SDA",
+          66.04,
+          55.88
+        ],
+        [
+          "connector11",
+          "5SCL",
+          66.04,
+          45.72
+        ],
+        [
+          "connector12",
+          "6SDA",
+          66.04,
+          35.56
+        ],
+        [
+          "connector13",
+          "6SCL",
+          66.04,
+          25.4
+        ],
+        [
+          "connector14",
+          "7SDA",
+          66.04,
+          15.24
+        ],
+        [
+          "connector15",
+          "7SCL",
+          66.04,
+          5.08
+        ],
+        [
+          "connector16",
+          "VCC",
+          5.08,
+          5.08
+        ],
+        [
+          "connector17",
+          "GND",
+          5.08,
+          15.24
+        ],
+        [
+          "connector18",
+          "INPUTSDA",
+          5.08,
+          25.4
+        ],
+        [
+          "connector19",
+          "INPUTSCL",
+          5.08,
+          35.56
+        ],
+        [
+          "connector20",
+          "RESET",
+          5.08,
+          45.72
+        ],
+        [
+          "connector21",
+          "A0",
+          5.08,
+          55.88
+        ],
+        [
+          "connector22",
+          "A1",
+          5.08,
+          66.04
+        ],
+        [
+          "connector23",
+          "A2",
+          5.08,
+          76.2
+        ],
+        [
+          "connector24",
+          "0SDA",
+          5.08,
+          86.36
+        ],
+        [
+          "connector25",
+          "0SCL",
+          5.08,
+          96.52
+        ],
+        [
+          "connector26",
+          "1SDA",
+          5.08,
+          106.68
+        ],
+        [
+          "connector27",
+          "1SCL",
+          5.08,
+          116.84
         ]
       ]
     }

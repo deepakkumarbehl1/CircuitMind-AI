@@ -1,6 +1,277 @@
 // Generated from pinned manufacturer PCB sources. Run node tools/build-board-power-paths.cjs --write
 (function(root){const data=[
  {
+  "name": "Adafruit PCF8523 STEMMA QT",
+  "variant": "adafruit_9e6ef2fe37b0dc8cff1c4187a94c3787_1",
+  "source": "https://github.com/adafruit/Adafruit-PCF8523-RTC-Breakout-PCB/blob/4ec7e14d667a2d075430da0980c35c4f049e860b/Adafrruit%20PCF8523%20QT.brd",
+  "revision": "4ec7e14d667a2d075430da0980c35c4f049e860b",
+  "sha256": "a6f25e971d63bde33f12b66a94beea01f11e71e8e2e6a7a73e8dded9f094eb5b",
+  "parts": {
+   "IC1": "RTC_PCF8523T",
+   "R3": "1K"
+  },
+  "paths": [
+   {
+    "pads": [
+     "JP2:1",
+     "IC1:7"
+    ],
+    "net": "SQW"
+   },
+   {
+    "pads": [
+     "JP2:2",
+     "IC1:5"
+    ],
+    "net": "SDA"
+   },
+   {
+    "pads": [
+     "JP2:3",
+     "IC1:6"
+    ],
+    "net": "SCL"
+   },
+   {
+    "pads": [
+     "JP2:4",
+     "IC1:4",
+     "B1:-"
+    ],
+    "net": "GND"
+   },
+   {
+    "pads": [
+     "JP2:5",
+     "R3:1"
+    ],
+    "net": "VCC"
+   },
+   {
+    "pads": [
+     "R3:2",
+     "IC1:8"
+    ],
+    "net": "VDD"
+   },
+   {
+    "pads": [
+     "IC1:3",
+     "B1:+$1"
+    ],
+    "net": "VBAT"
+   }
+  ],
+  "isolated": [
+   [
+    "connector41",
+    "connector40"
+   ]
+  ],
+  "regulator": null,
+  "regulatorLimits": null,
+  "signalChannels": [],
+  "directInterfaceLimits": [],
+  "fixedInterfaceLimits": [],
+  "shunts": [],
+  "series": [
+   "R3"
+  ]
+ },
+ {
+  "name": "Adafruit TCA9548A",
+  "variant": "adafruit_6220ddee62398d885fd79aedffc82196_1",
+  "source": "https://github.com/adafruit/Adafruit-TCA9548A-I2C-Multiplexer-PCB/blob/c5bdfe4c8e860cee7400539d6e45a235da7afcd2/Adafruit%20TCA9548A.brd",
+  "revision": "c5bdfe4c8e860cee7400539d6e45a235da7afcd2",
+  "sha256": "30daff5274a01c51231acf7d136e7b2792a78b3eded8966ac974686c0959cb44",
+  "parts": {
+   "U1": " TCA9548APWR"
+  },
+  "paths": [
+   {
+    "pads": [
+     "JP3:1",
+     "U1:24"
+    ],
+    "net": "VCC"
+   },
+   {
+    "pads": [
+     "JP3:2",
+     "U1:12"
+    ],
+    "net": "GND"
+   },
+   {
+    "pads": [
+     "JP3:3",
+     "U1:23"
+    ],
+    "net": "INPUTSDA"
+   },
+   {
+    "pads": [
+     "JP3:4",
+     "U1:22"
+    ],
+    "net": "INPUTSCL"
+   },
+   {
+    "pads": [
+     "JP3:5",
+     "U1:3"
+    ],
+    "net": "RESET"
+   },
+   {
+    "pads": [
+     "JP3:6",
+     "U1:1"
+    ],
+    "net": "A0"
+   },
+   {
+    "pads": [
+     "JP3:7",
+     "U1:2"
+    ],
+    "net": "A1"
+   },
+   {
+    "pads": [
+     "JP3:8",
+     "U1:21"
+    ],
+    "net": "A2"
+   },
+   {
+    "pads": [
+     "JP3:9",
+     "U1:4"
+    ],
+    "net": "0SDA"
+   },
+   {
+    "pads": [
+     "JP3:10",
+     "U1:5"
+    ],
+    "net": "0SCL"
+   },
+   {
+    "pads": [
+     "JP3:11",
+     "U1:6"
+    ],
+    "net": "1SDA"
+   },
+   {
+    "pads": [
+     "JP3:12",
+     "U1:7"
+    ],
+    "net": "1SCL"
+   },
+   {
+    "pads": [
+     "JP1:1",
+     "U1:8"
+    ],
+    "net": "2SDA"
+   },
+   {
+    "pads": [
+     "JP1:2",
+     "U1:9"
+    ],
+    "net": "2SCL"
+   },
+   {
+    "pads": [
+     "JP1:3",
+     "U1:10"
+    ],
+    "net": "3SDA"
+   },
+   {
+    "pads": [
+     "JP1:4",
+     "U1:11"
+    ],
+    "net": "3SCL"
+   },
+   {
+    "pads": [
+     "JP1:5",
+     "U1:13"
+    ],
+    "net": "4SDA"
+   },
+   {
+    "pads": [
+     "JP1:6",
+     "U1:14"
+    ],
+    "net": "4SCL"
+   },
+   {
+    "pads": [
+     "JP1:7",
+     "U1:15"
+    ],
+    "net": "5SDA"
+   },
+   {
+    "pads": [
+     "JP1:8",
+     "U1:16"
+    ],
+    "net": "5SCL"
+   },
+   {
+    "pads": [
+     "JP1:9",
+     "U1:17"
+    ],
+    "net": "6SDA"
+   },
+   {
+    "pads": [
+     "JP1:10",
+     "U1:18"
+    ],
+    "net": "6SCL"
+   },
+   {
+    "pads": [
+     "JP1:11",
+     "U1:19"
+    ],
+    "net": "7SDA"
+   },
+   {
+    "pads": [
+     "JP1:12",
+     "U1:20"
+    ],
+    "net": "7SCL"
+   }
+  ],
+  "isolated": [
+   [
+    "connector16",
+    "connector17"
+   ]
+  ],
+  "regulator": null,
+  "regulatorLimits": null,
+  "signalChannels": [],
+  "directInterfaceLimits": [],
+  "fixedInterfaceLimits": [],
+  "shunts": [],
+  "series": []
+ },
+ {
   "name": "Adafruit AHT20 Temperature and Humidity Sensor",
   "variant": "adafruit_873096366da6049bbe1203fd0a4ee811_1",
   "source": "https://github.com/adafruit/Adafruit-AHT20-PCB/blob/6188da253330968dfac1ca1ff0389cd8942c50bb/Adafruit%20AHT20%20Temperature%20%26%20Humidity.brd",

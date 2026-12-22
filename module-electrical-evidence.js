@@ -1116,6 +1116,10 @@
   {pin:'VDD',ground:'GND',minimum:2.7,maximum:5.5}]
  guides['adafruit_873096366da6049bbe1203fd0a4ee811_1'].rails=[
   {pin:'VCC',ground:'GND',minimum:2.7,maximum:5.5}]
+ guides['adafruit_9e6ef2fe37b0dc8cff1c4187a94c3787_1'].rails=[
+  {pin:'VCC',ground:'GND',minimum:3,maximum:5}]
+ guides['adafruit_6220ddee62398d885fd79aedffc82196_1'].rails=[
+  {pin:'VCC',ground:'GND',minimum:3,maximum:5}]
  bindings['adafruit_e6170f79b5327d9a7ed4b993bd01d983_1']=[
   '1fd6fe5ad02c1ead18170963f52ed24f47af876b135701930f27ea02ec559ac0',['147e6c679418bf45']]
  guides['adafruit_e6170f79b5327d9a7ed4b993bd01d983_1']={

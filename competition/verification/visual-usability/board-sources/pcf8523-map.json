@@ -1,0 +1,97 @@
+{
+  "name": "Adafruit PCF8523 STEMMA QT",
+  "variant": "adafruit_9e6ef2fe37b0dc8cff1c4187a94c3787_1",
+  "libraryRow": "adafruit_9e6ef2fe37b",
+  "libraryFile": "imported-library.js",
+  "libraryVariable": "importedLibrary",
+  "boardFile": "pcf8523.brd",
+  "boardSha256": "a6f25e971d63bde33f12b66a94beea01f11e71e8e2e6a7a73e8dded9f094eb5b",
+  "revision": "4ec7e14d667a2d075430da0980c35c4f049e860b",
+  "source": "https://github.com/adafruit/Adafruit-PCF8523-RTC-Breakout-PCB/blob/4ec7e14d667a2d075430da0980c35c4f049e860b/Adafrruit%20PCF8523%20QT.brd",
+  "license": "CC BY-SA 3.0; upstream license retained",
+  "attribution": "Adafruit Industries, Limor Fried/Ladyada. Upstream README and license retained.",
+  "anchors": [
+    "JP2:1",
+    "JP2:5"
+  ],
+  "mappings": [
+    [
+      "JP2:1",
+      "connector37",
+      "header",
+      "SQW"
+    ],
+    [
+      "JP2:2",
+      "connector38",
+      "header",
+      "SDA"
+    ],
+    [
+      "JP2:3",
+      "connector39",
+      "header",
+      "SCL"
+    ],
+    [
+      "JP2:4",
+      "connector40",
+      "header",
+      "GND"
+    ],
+    [
+      "JP2:5",
+      "connector41",
+      "header",
+      "VCC"
+    ],
+    [
+      "CONN3:1",
+      "connector13",
+      "port",
+      "GND"
+    ],
+    [
+      "CONN3:2",
+      "connector14",
+      "port",
+      "VCC"
+    ],
+    [
+      "CONN3:3",
+      "connector15",
+      "port",
+      "SDA"
+    ],
+    [
+      "CONN3:4",
+      "connector16",
+      "port",
+      "SCL"
+    ],
+    [
+      "CONN4:1",
+      "connector19",
+      "port",
+      "GND"
+    ],
+    [
+      "CONN4:2",
+      "connector20",
+      "port",
+      "VCC"
+    ],
+    [
+      "CONN4:3",
+      "connector21",
+      "port",
+      "SDA"
+    ],
+    [
+      "CONN4:4",
+      "connector22",
+      "port",
+      "SCL"
+    ]
+  ]
+}

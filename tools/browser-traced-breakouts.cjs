@@ -1,5 +1,9 @@
 const net=require('node:net'),fs=require('node:fs'),assert=require('node:assert/strict'),{chromium}=require('playwright')
 const cases={
+ pcf:{name:'Adafruit PCF8523 STEMMA QT',variant:'adafruit_9e6ef2fe37b0dc8cff1c4187a94c3787_1',
+  signal:'SCL',supply:'VCC',pin:'connector39',railShort:true},
+ mux:{name:'Adafruit TCA9548A',variant:'adafruit_6220ddee62398d885fd79aedffc82196_1',
+  signal:'INPUTSCL',supply:'VCC',pin:'connector19',railShort:true},
  aht:{name:'Adafruit AHT20 Temperature and Humidity Sensor',variant:'adafruit_873096366da6049bbe1203fd0a4ee811_1',
   signal:'SCL',supply:'VCC',pin:'connector27',railShort:true},
  dac:{name:'Adafruit MCP4725 Breakout Board - 12-Bit DAC',variant:'adafruit_e6170f79b5327d9a7ed4b993bd01d983_1',

@@ -1092,5 +1092,300 @@
   "revision": "0c89d205fcd7d0a1269a4f57c5cdfa0ce09e54dd",
   "license": "CC BY-SA 3.0; upstream license retained",
   "sha256": "01a40afc7aa2036c314f13f97608803270cc6a1aa06d7f1975aa6fd632bf4205"
+ },
+ {
+  "variant": "adafruit_9e6ef2fe37b0dc8cff1c4187a94c3787_1",
+  "libraryRow": "adafruit_9e6ef2fe37b",
+  "asset": "assets/components/pcb-adafruit_9e6ef2fe37b0dc8cff1c4187a94c3787_1.svg",
+  "width": 25.4,
+  "height": 17.78,
+  "pins": [
+   {
+    "id": "connector37",
+    "label": "SQW",
+    "x": 0.7000000000000001,
+    "y": 0.8571428571428572,
+    "positionBasis": "pcb-pad"
+   },
+   {
+    "id": "connector38",
+    "label": "SDA",
+    "x": 0.6000000000000001,
+    "y": 0.8571428571428572,
+    "positionBasis": "pcb-pad"
+   },
+   {
+    "id": "connector39",
+    "label": "SCL",
+    "x": 0.5,
+    "y": 0.8571428571428572,
+    "positionBasis": "pcb-pad"
+   },
+   {
+    "id": "connector40",
+    "label": "GND",
+    "x": 0.4,
+    "y": 0.8571428571428572,
+    "positionBasis": "pcb-pad"
+   },
+   {
+    "id": "connector41",
+    "label": "VCC",
+    "x": 0.30000000000000004,
+    "y": 0.8571428571428572,
+    "positionBasis": "pcb-pad"
+   },
+   {
+    "id": "connector13",
+    "label": "GND",
+    "x": 0.8010236220472441,
+    "y": 0.5843644544431946,
+    "positionBasis": "pcb-pad"
+   },
+   {
+    "id": "connector14",
+    "label": "VCC",
+    "x": 0.8010236220472441,
+    "y": 0.5281214848143982,
+    "positionBasis": "pcb-pad"
+   },
+   {
+    "id": "connector15",
+    "label": "SDA",
+    "x": 0.8010236220472441,
+    "y": 0.4718785151856018,
+    "positionBasis": "pcb-pad"
+   },
+   {
+    "id": "connector16",
+    "label": "SCL",
+    "x": 0.8010236220472441,
+    "y": 0.41563554555680543,
+    "positionBasis": "pcb-pad"
+   },
+   {
+    "id": "connector19",
+    "label": "GND",
+    "x": 0.19897637795275594,
+    "y": 0.41563554555680543,
+    "positionBasis": "pcb-pad"
+   },
+   {
+    "id": "connector20",
+    "label": "VCC",
+    "x": 0.19897637795275594,
+    "y": 0.4718785151856018,
+    "positionBasis": "pcb-pad"
+   },
+   {
+    "id": "connector21",
+    "label": "SDA",
+    "x": 0.19897637795275594,
+    "y": 0.5281214848143982,
+    "positionBasis": "pcb-pad"
+   },
+   {
+    "id": "connector22",
+    "label": "SCL",
+    "x": 0.19897637795275594,
+    "y": 0.5843644544431946,
+    "positionBasis": "pcb-pad"
+   }
+  ],
+  "assembledUnverifiedPinIds": [
+   "connector13",
+   "connector14",
+   "connector15",
+   "connector16",
+   "connector19",
+   "connector20",
+   "connector21",
+   "connector22"
+  ],
+  "source": "https://github.com/adafruit/Adafruit-PCF8523-RTC-Breakout-PCB/blob/4ec7e14d667a2d075430da0980c35c4f049e860b/Adafrruit%20PCF8523%20QT.brd",
+  "revision": "4ec7e14d667a2d075430da0980c35c4f049e860b",
+  "license": "CC BY-SA 3.0; upstream license retained",
+  "sha256": "a6f25e971d63bde33f12b66a94beea01f11e71e8e2e6a7a73e8dded9f094eb5b"
+ },
+ {
+  "variant": "adafruit_6220ddee62398d885fd79aedffc82196_1",
+  "libraryRow": "adafruit_6220ddee623",
+  "asset": "assets/components/pcb-adafruit_6220ddee62398d885fd79aedffc82196_1.svg",
+  "width": 17.78,
+  "height": 30.48,
+  "pins": [
+   {
+    "id": "connector16",
+    "label": "VCC",
+    "x": 0.07142857142857142,
+    "y": 0.04166666666666665,
+    "positionBasis": "pcb-pad"
+   },
+   {
+    "id": "connector17",
+    "label": "GND",
+    "x": 0.07142857142857142,
+    "y": 0.12499999999999996,
+    "positionBasis": "pcb-pad"
+   },
+   {
+    "id": "connector18",
+    "label": "INPUTSDA",
+    "x": 0.07142857142857142,
+    "y": 0.20833333333333337,
+    "positionBasis": "pcb-pad"
+   },
+   {
+    "id": "connector19",
+    "label": "INPUTSCL",
+    "x": 0.07142857142857142,
+    "y": 0.2916666666666667,
+    "positionBasis": "pcb-pad"
+   },
+   {
+    "id": "connector20",
+    "label": "RESET",
+    "x": 0.07142857142857142,
+    "y": 0.375,
+    "positionBasis": "pcb-pad"
+   },
+   {
+    "id": "connector21",
+    "label": "A0",
+    "x": 0.07142857142857142,
+    "y": 0.4583333333333333,
+    "positionBasis": "pcb-pad"
+   },
+   {
+    "id": "connector22",
+    "label": "A1",
+    "x": 0.07142857142857142,
+    "y": 0.5416666666666666,
+    "positionBasis": "pcb-pad"
+   },
+   {
+    "id": "connector23",
+    "label": "A2",
+    "x": 0.07142857142857142,
+    "y": 0.625,
+    "positionBasis": "pcb-pad"
+   },
+   {
+    "id": "connector24",
+    "label": "0SDA",
+    "x": 0.07142857142857142,
+    "y": 0.7083333333333334,
+    "positionBasis": "pcb-pad"
+   },
+   {
+    "id": "connector25",
+    "label": "0SCL",
+    "x": 0.07142857142857142,
+    "y": 0.7916666666666667,
+    "positionBasis": "pcb-pad"
+   },
+   {
+    "id": "connector26",
+    "label": "1SDA",
+    "x": 0.07142857142857142,
+    "y": 0.875,
+    "positionBasis": "pcb-pad"
+   },
+   {
+    "id": "connector27",
+    "label": "1SCL",
+    "x": 0.07142857142857142,
+    "y": 0.9583333333333334,
+    "positionBasis": "pcb-pad"
+   },
+   {
+    "id": "connector4",
+    "label": "2SDA",
+    "x": 0.9285714285714286,
+    "y": 0.9583333333333334,
+    "positionBasis": "pcb-pad"
+   },
+   {
+    "id": "connector5",
+    "label": "2SCL",
+    "x": 0.9285714285714286,
+    "y": 0.875,
+    "positionBasis": "pcb-pad"
+   },
+   {
+    "id": "connector6",
+    "label": "3SDA",
+    "x": 0.9285714285714286,
+    "y": 0.7916666666666667,
+    "positionBasis": "pcb-pad"
+   },
+   {
+    "id": "connector7",
+    "label": "3SCL",
+    "x": 0.9285714285714286,
+    "y": 0.7083333333333334,
+    "positionBasis": "pcb-pad"
+   },
+   {
+    "id": "connector8",
+    "label": "4SDA",
+    "x": 0.9285714285714286,
+    "y": 0.625,
+    "positionBasis": "pcb-pad"
+   },
+   {
+    "id": "connector9",
+    "label": "4SCL",
+    "x": 0.9285714285714286,
+    "y": 0.5416666666666666,
+    "positionBasis": "pcb-pad"
+   },
+   {
+    "id": "connector10",
+    "label": "5SDA",
+    "x": 0.9285714285714286,
+    "y": 0.4583333333333333,
+    "positionBasis": "pcb-pad"
+   },
+   {
+    "id": "connector11",
+    "label": "5SCL",
+    "x": 0.9285714285714286,
+    "y": 0.375,
+    "positionBasis": "pcb-pad"
+   },
+   {
+    "id": "connector12",
+    "label": "6SDA",
+    "x": 0.9285714285714286,
+    "y": 0.2916666666666667,
+    "positionBasis": "pcb-pad"
+   },
+   {
+    "id": "connector13",
+    "label": "6SCL",
+    "x": 0.9285714285714286,
+    "y": 0.20833333333333337,
+    "positionBasis": "pcb-pad"
+   },
+   {
+    "id": "connector14",
+    "label": "7SDA",
+    "x": 0.9285714285714286,
+    "y": 0.12499999999999996,
+    "positionBasis": "pcb-pad"
+   },
+   {
+    "id": "connector15",
+    "label": "7SCL",
+    "x": 0.9285714285714286,
+    "y": 0.04166666666666665,
+    "positionBasis": "pcb-pad"
+   }
+  ],
+  "source": "https://github.com/adafruit/Adafruit-TCA9548A-I2C-Multiplexer-PCB/blob/c5bdfe4c8e860cee7400539d6e45a235da7afcd2/Adafruit%20TCA9548A.brd",
+  "revision": "c5bdfe4c8e860cee7400539d6e45a235da7afcd2",
+  "license": "CC BY-SA 3.0; upstream license retained",
+  "sha256": "30daff5274a01c51231acf7d136e7b2792a78b3eded8966ac974686c0959cb44"
  }
 ];if(typeof module!=='undefined')module.exports=layouts;else window.CircuitMindBoardLayouts=layouts})()

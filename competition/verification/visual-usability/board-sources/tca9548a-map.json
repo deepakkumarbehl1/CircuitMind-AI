@@ -1,0 +1,164 @@
+{
+  "name": "Adafruit TCA9548A",
+  "variant": "adafruit_6220ddee62398d885fd79aedffc82196_1",
+  "libraryRow": "adafruit_6220ddee623",
+  "libraryFile": "imported-library.js",
+  "libraryVariable": "importedLibrary",
+  "boardFile": "tca9548a.brd",
+  "boardSha256": "30daff5274a01c51231acf7d136e7b2792a78b3eded8966ac974686c0959cb44",
+  "revision": "c5bdfe4c8e860cee7400539d6e45a235da7afcd2",
+  "source": "https://github.com/adafruit/Adafruit-TCA9548A-I2C-Multiplexer-PCB/blob/c5bdfe4c8e860cee7400539d6e45a235da7afcd2/Adafruit%20TCA9548A.brd",
+  "license": "CC BY-SA 3.0; upstream license retained",
+  "attribution": "Adafruit Industries, Limor Fried/Ladyada. Upstream README and license retained.",
+  "anchors": [
+    "JP3:1",
+    "JP3:12",
+    "JP1:1"
+  ],
+  "mappings": [
+    [
+      "JP3:1",
+      "connector16",
+      "header",
+      "VCC"
+    ],
+    [
+      "JP3:2",
+      "connector17",
+      "header",
+      "GND"
+    ],
+    [
+      "JP3:3",
+      "connector18",
+      "header",
+      "INPUTSDA"
+    ],
+    [
+      "JP3:4",
+      "connector19",
+      "header",
+      "INPUTSCL"
+    ],
+    [
+      "JP3:5",
+      "connector20",
+      "header",
+      "RESET"
+    ],
+    [
+      "JP3:6",
+      "connector21",
+      "header",
+      "A0"
+    ],
+    [
+      "JP3:7",
+      "connector22",
+      "header",
+      "A1"
+    ],
+    [
+      "JP3:8",
+      "connector23",
+      "header",
+      "A2"
+    ],
+    [
+      "JP3:9",
+      "connector24",
+      "header",
+      "0SDA"
+    ],
+    [
+      "JP3:10",
+      "connector25",
+      "header",
+      "0SCL"
+    ],
+    [
+      "JP3:11",
+      "connector26",
+      "header",
+      "1SDA"
+    ],
+    [
+      "JP3:12",
+      "connector27",
+      "header",
+      "1SCL"
+    ],
+    [
+      "JP1:1",
+      "connector4",
+      "header",
+      "2SDA"
+    ],
+    [
+      "JP1:2",
+      "connector5",
+      "header",
+      "2SCL"
+    ],
+    [
+      "JP1:3",
+      "connector6",
+      "header",
+      "3SDA"
+    ],
+    [
+      "JP1:4",
+      "connector7",
+      "header",
+      "3SCL"
+    ],
+    [
+      "JP1:5",
+      "connector8",
+      "header",
+      "4SDA"
+    ],
+    [
+      "JP1:6",
+      "connector9",
+      "header",
+      "4SCL"
+    ],
+    [
+      "JP1:7",
+      "connector10",
+      "header",
+      "5SDA"
+    ],
+    [
+      "JP1:8",
+      "connector11",
+      "header",
+      "5SCL"
+    ],
+    [
+      "JP1:9",
+      "connector12",
+      "header",
+      "6SDA"
+    ],
+    [
+      "JP1:10",
+      "connector13",
+      "header",
+      "6SCL"
+    ],
+    [
+      "JP1:11",
+      "connector14",
+      "header",
+      "7SDA"
+    ],
+    [
+      "JP1:12",
+      "connector15",
+      "header",
+      "7SCL"
+    ]
+  ]
+}

@@ -152,6 +152,19 @@ test('AHT20 series supply and DAC direct signal paths retain their distinct limi
  assert.ok(dac.directInterfaceLimits.some(p=>p.dieSignal==='U1:1'))
  assert.ok(dac.directInterfaceLimits.every(p=>p.maximumOffsetV===.3&&p.source.includes('microchip.com')))
 })
+
+test('RTC backup and all eight multiplexer channels retain distinct physical nets',()=>{
+ const paths=require('./board-power-paths')
+ const rtc=paths.find(p=>p.name==='Adafruit PCF8523 STEMMA QT')
+ const mux=paths.find(p=>p.name==='Adafruit TCA9548A')
+ assert.deepEqual(rtc.series,['R3'])
+ assert.ok(rtc.paths.some(p=>p.pads.includes('IC1:3')&&p.pads.includes('B1:+$1')))
+ assert.equal(mux.paths.length,24)
+ assert.equal(new Set(mux.paths.map(p=>p.net)).size,24)
+ for(let channel=0;channel<8;channel++){
+  for(const role of ['SDA','SCL'])assert.ok(mux.paths.some(p=>p.net===channel+role))
+ }
+})
 test('exact board records expose power paths and shorted external rails remain independently detectable',()=>{
  const c={window:{addEventListener(){}},document:{getElementById(){return null}}};vm.createContext(c)
  for(const f of ['pin-agreement-signature.js','coreLibrary.js','adafruitLibrary.js','kicadPackageLibrary.js','imported-library.js',
