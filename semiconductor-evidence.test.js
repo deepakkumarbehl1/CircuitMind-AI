@@ -380,3 +380,25 @@ test('TI sequential logic uses exact control pins and supply-dependent threshold
   assert.ok(!scan().some(f=>f.rule==='CM-LOGIC-005'),'No interpolation between test points')
  }
 })
+
+test('CD4011BE corrects the imported ground label and checks supply-relative input limits',()=>{
+ const p=registry().search('CD4011BE').find(p=>p.id==='physical:694ca40e4e81542fa25e')
+ assert.ok(p)
+ const e=p.libraryElectricalEvidence
+ assert.equal(summarize(p).status,'partial')
+ assert.equal(p.pads.find(q=>q.id==='7').label,'VSS')
+ assert.equal(p.pads.find(q=>q.id==='7').kind,'ground')
+ assert.equal(p.pads.find(q=>q.id==='3').kind,'output')
+ assert.equal(e.fields.operatingVoltage.normalized.maximum,18)
+ assert.equal(evidenceFor({...p,variant:'other'}),null)
+ const ids=['14','7','1'],load={name:p.name,definition:p,electricalEvidence:e,stressOperating:{terminalVoltages:{
+  '14':{volts:5,reference:'bench'},'7':{volts:0,reference:'bench'},'1':{volts:5.5,reference:'bench'}}}}
+ const other={definition:{pads:ids.map(id=>({id}))}},wires=ids.map(pad=>[{i:0,pad},{i:1,pad}])
+ const scan=()=>inspectElectricalSafety(studioSafetyTopology({loads:[load,other]},wires,
+  n=>[load,other][n.i].definition.pads.find(q=>q.id===n.pad))).findings
+ assert.ok(!scan().some(f=>f.rule==='CM-INPUT-REL-001'&&f.severity==='Critical'))
+ load.stressOperating.terminalVoltages['1'].volts=5.6
+ assert.ok(scan().some(f=>f.rule==='CM-INPUT-REL-001'&&f.severity==='Critical'))
+ load.stressOperating.terminalVoltages['1'].volts=3
+ assert.ok(!scan().some(f=>f.rule==='CM-INPUT-REL-001'&&f.severity==='Critical'))
+})

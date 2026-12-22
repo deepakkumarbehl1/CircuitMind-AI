@@ -428,7 +428,40 @@
    unknownFields:['actual timing and load conditions','assembled board cooling and manufacturing suitability'],
    conditions:['Unused inputs must be held at a defined level. Verify setup, hold and clock timing for the application.']}
  }
+ // The source symbol calls pin 7 VCC. TI's CD4011BE PDIP pinout identifies
+ // it as VSS. Bind the correction to the original geometry and identity.
+ function cmosNandEvidence(p){
+  const sig=root.CircuitMindPinSignature||(typeof require==='function'?require('./pin-agreement-signature'):null)
+  if(p?.id!=='physical:694ca40e4e81542fa25e'||p.name!=='CD4011BE'||
+   p.variant!=='digikey-kicad:Texas Instruments:CD4011BE:digikey-footprints:DIP-14_W3mm'||
+   p.assetStatus!=='generated-package'||p.asset!=='/assets/parts/59f0a9cd7525845b230a2878f260744ae205894be31c28786c5c24ae22beb5e4.svg'||
+   !sig||sig(p.pads.map(q=>[q.id,q.label,q.x,q.y]))!=='196125f15df8b34d')return null
+  const source='https://www.ti.com/lit/ds/symlink/cd4011b.pdf'
+  const pins=source+'#page=3',limits=source
+  const labels=['A','B','J','K','C','D','VSS','E','F','L','M','G','H','VDD']
+  const documentedLabels=Object.fromEntries(labels.map((label,i)=>[String(i+1),label]))
+  const documentedKinds=Object.fromEntries(labels.map((label,i)=>[String(i+1),
+   i===6?'ground':i===13?'power':['J','K','L','M'].includes(label)?'output':'input']))
+  const field=(value,source,ratingType,condition,normalized)=>({value,source,ratingType,condition,...(normalized?{normalized}:{})})
+  return {identity:p.name,variant:p.variant,componentKind:'bare-ic',source:pins,sources:[pins,limits],
+   status:'partial',conflicts:[],documentedLabels,documentedKinds,
+   packagePinout:{scope:'manufacturer-package-pinout',source:pins,matchedPins:14,totalPins:14,
+    signature:sig(p.pads.map(q=>[q.id,documentedLabels[q.id],q.x,q.y]))},
+   fields:{pinFunctions:field(documentedLabels,pins,'manufacturer-pinout','Four independent two-input NAND gates.'),
+    operatingVoltage:field('3–18 V',limits,'recommended-operating','VDD relative to VSS.',{minimum:3,maximum:18,unit:'V'}),
+    supplyAbsolute:field('−0.5 to 20 V',limits,'absolute-maximum','Stress limit only.'),
+    inputAbsolute:field('−0.5 V to VDD + 0.5 V',limits,'absolute-maximum','Input relative to VSS.'),
+    ambientRange:field('−55 to 125 °C',source+'#page=5','recommended-operating','CD4011BE orderable temperature range.')},
+   supplyRails:[{pinIds:['14'],groundIds:['7'],minimum:3,maximum:18,source:limits}],
+   requiredConnections:{pinIds:['14','7'],source:pins},
+   terminalVoltageLimits:[{positiveId:'14',negativeId:'7',minimum:-.5,maximum:20,source:limits}],
+   relativeInputLimits:{pinIds:['1','2','5','6','8','9','12','13'],supplyId:'14',groundIds:['7'],
+    minimumOffset:-.5,maximumOffset:.5,source:limits},
+   unknownFields:['actual circuit operating conditions','land-pattern manufacturing suitability','application thermal conditions'],
+   conditions:['Define unused inputs and verify logic thresholds at the actual supply voltage.']}
+ }
  function evidenceFor(p){
+  if(p?.id==='physical:694ca40e4e81542fa25e')return cmosNandEvidence(p)
   if(sequentialLogic[p?.id])return sequentialEvidence(p)
   if(p?.id==='physical:654e9334071f1139d6e7')return adjustableRegulatorEvidence(p)
   if(p?.id==='physical:ffdb58865877848c2df2')return shuntReferenceEvidence(p)

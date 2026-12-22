@@ -32,6 +32,16 @@ async function main(){
    results.push({query,checks:10})
   }
   if(!(await page.locator('#filter').isVisible()))await page.locator('#studioAdd').click()
+  await page.locator('#filter').fill('CD4011BE')
+  await page.locator('[data-profile-id="physical:694ca40e4e81542fa25e"]:visible').first().click()
+  const nand=await page.evaluate(()=>window.CircuitMindStudio.getCircuit().loads.find(l=>l.definition.id==='physical:694ca40e4e81542fa25e'))
+  assert.equal(nand.definition.pads.find(p=>p.id==='7').label,'VSS')
+  assert.equal(nand.electricalEvidence.status,'partial')
+  const nandPanel=page.locator('#studioSelectedEvidence')
+  if(!(await nandPanel.evaluate(el=>el.open)))await nandPanel.locator('summary').first().click()
+  assert.ok(await nandPanel.getByText('Partial manufacturer evidence',{exact:false}).isVisible())
+  await page.screenshot({path:out+'/CD4011BE.png'})
+  if(!(await page.locator('#filter').isVisible()))await page.locator('#studioAdd').click()
   await page.locator('#filter').fill('TL431AIDBZR')
   await page.locator('[data-profile-id="physical:ffdb58865877848c2df2"]:visible').first().click()
   const partial=page.locator('#studioSelectedEvidence')
@@ -56,7 +66,7 @@ async function main(){
   assert.equal(await page.evaluate(i=>window.CircuitMindStudio.getCircuit().loads[i].stressOperating.shuntCathodeCurrentA,index),.0005)
   assert.equal(await page.evaluate(()=>window.CircuitMindStudio.getCircuit().loads.filter(l=>l.electricalEvidence?.status==='verified').length),21)
   assert.deepEqual(errors,[])
-  fs.writeFileSync(out+'/report.json',JSON.stringify({results,partialShuntInspector:true,shuntOperatingInputsPersisted:true,persisted:true,errors},null,2)+'\n')
+  fs.writeFileSync(out+'/report.json',JSON.stringify({results,partialNandGroundMapping:true,partialShuntInspector:true,shuntOperatingInputsPersisted:true,persisted:true,errors},null,2)+'\n')
  }finally{await browser?.close();await new Promise(ok=>server.close(ok))}
 }
 main().catch(e=>{console.error(e);process.exitCode=1})
