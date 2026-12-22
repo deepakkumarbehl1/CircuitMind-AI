@@ -1,6 +1,50 @@
 {
-  "verified": 5,
+  "verified": 11,
   "results": [
+    {
+      "name": "BSS138LT1G",
+      "variant": "digikey-kicad:ON Semiconductor:BSS138LT1G:digikey-footprints:SOT-23-3",
+      "source": "https://www.onsemi.com/download/data-sheet/pdf/bss138lt1-d.pdf",
+      "artworkSha256": "a7f1ee57add7b28d0730983050beb53cc8923a89b8dac6a0d749481c3d27470b",
+      "pads": 3,
+      "geometry": {
+        "pitchMm": 1.8999786821292286,
+        "landRowMm": 2.1
+      },
+      "leadOverlap": {
+        "scope": "nominal-centered-lead-overlap",
+        "minimumAcrossMm": 0.03,
+        "minimumAlongMm": 0.37,
+        "source": "https://www.onsemi.com/download/package-drawing/pdf/318-08.pdf",
+        "landPatternMatchesExample": null
+      },
+      "scope": "generated package terminal projection"
+    },
+    {
+      "name": "L7805CV",
+      "variant": "digikey-kicad:STMicroelectronics:L7805CV:digikey-footprints:TO-220-3",
+      "source": "https://www.st.com/resource/en/datasheet/l78.pdf",
+      "artworkSha256": "99111b97c2edb081296369995ea5c2a4060720b62b7b04a1c710b10b3e4b5ea8",
+      "pads": 3,
+      "geometry": {
+        "pitchMm": 2.5399500000000006,
+        "spanMm": 5.079900000000001
+      },
+      "scope": "generated package terminal projection"
+    },
+    {
+      "name": "LM324AN",
+      "variant": "digikey-kicad:Texas Instruments:LM324AN:digikey-footprints:DIP-14_W3mm",
+      "source": "https://www.ti.com/lit/ds/symlink/lm324.pdf",
+      "artworkSha256": "59f0a9cd7525845b230a2878f260744ae205894be31c28786c5c24ae22beb5e4",
+      "pads": 14,
+      "geometry": {
+        "pitchMm": 2.5398083333333332,
+        "rowSpacingMm": 7.620098263589981,
+        "rowLengthMm": 15.239922916666664
+      },
+      "scope": "generated package terminal projection"
+    },
     {
       "name": "LM358P",
       "variant": "digikey-kicad:Texas Instruments:LM358P:digikey-footprints:DIP-8_W7.62mm",
@@ -63,6 +107,66 @@
         "pitchMm": 2.540083333333333,
         "rowSpacingMm": 7.619997533438723,
         "rowLengthMm": 7.620020833333332
+      },
+      "scope": "generated package terminal projection"
+    },
+    {
+      "name": "NE555DR",
+      "variant": "digikey-kicad:Texas Instruments:NE555DR:digikey-footprints:SOIC-8_W3.9mm",
+      "source": "https://www.ti.com/lit/ds/symlink/ne555.pdf",
+      "artworkSha256": "e984a5cf214ce58e3a6d5c8b7a1dba43979946c2790a46586f557d694650b5de",
+      "pads": 8,
+      "geometry": {
+        "pitchMm": 1.2699211595126225,
+        "rowSpacingMm": 4.899975,
+        "rowLengthMm": 3.809928061373471
+      },
+      "leadOverlap": {
+        "scope": "nominal-centered-lead-overlap",
+        "minimumAcrossMm": 0.2,
+        "minimumAlongMm": 0.31,
+        "source": "https://www.ti.com/lit/ds/symlink/ne555.pdf#page=28",
+        "landPatternMatchesExample": false
+      },
+      "scope": "generated package terminal projection"
+    },
+    {
+      "name": "LM358DR",
+      "variant": "digikey-kicad:Texas Instruments:LM358DR:digikey-footprints:SOIC-8_W3.9mm",
+      "source": "https://www.ti.com/lit/ds/symlink/lm358.pdf",
+      "artworkSha256": "e984a5cf214ce58e3a6d5c8b7a1dba43979946c2790a46586f557d694650b5de",
+      "pads": 8,
+      "geometry": {
+        "pitchMm": 1.2699211595126225,
+        "rowSpacingMm": 4.899975,
+        "rowLengthMm": 3.809928061373471
+      },
+      "leadOverlap": {
+        "scope": "nominal-centered-lead-overlap",
+        "minimumAcrossMm": 0.2,
+        "minimumAlongMm": 0.31,
+        "source": "https://www.ti.com/lit/ds/symlink/lm358.pdf#page=59",
+        "landPatternMatchesExample": false
+      },
+      "scope": "generated package terminal projection"
+    },
+    {
+      "name": "LM324ADR",
+      "variant": "digikey-kicad:Texas Instruments:LM324ADR:digikey-footprints:SOIC-14_W3.9mm",
+      "source": "https://www.ti.com/lit/ds/symlink/lm324.pdf",
+      "artworkSha256": "25f440447634a6f2bc6a595a49ce136f5ca546e058daec823ba68b62d01df1bd",
+      "pads": 14,
+      "geometry": {
+        "pitchMm": 1.2699916666666666,
+        "rowSpacingMm": 5.400097362971901,
+        "rowLengthMm": 7.619949999999999
+      },
+      "leadOverlap": {
+        "scope": "nominal-centered-lead-overlap",
+        "minimumAcrossMm": 0.2,
+        "minimumAlongMm": 0.31,
+        "source": "https://www.ti.com/lit/ds/symlink/lm324.pdf#page=49",
+        "landPatternMatchesExample": false
       },
       "scope": "generated package terminal projection"
     }

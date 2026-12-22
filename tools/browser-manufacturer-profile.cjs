@@ -13,7 +13,7 @@ async function main(){
   await page.waitForFunction(()=>document.documentElement.dataset.startup==='ready')
   await page.locator('#nav [data-go="Architect"]').click()
   const out=process.env.CIRCUITMIND_EVIDENCE_DIR||'.review/manufacturer-profile';fs.mkdirSync(out,{recursive:true})
-  for(const [query,id] of [['SN74HC00N','physical:d5e7f4ce2226a50a4fa5'],['SN74HC04N','physical:1cecf9e6aa1a5f7998f5'],['NE555P','physical:27d764b6a757a2c36ca2'],['SN74HC08N','physical:02734db0489704292b37'],['LM358P','physical:bd0aa1b8cce05bb495cc']]){
+  for(const [query,id] of [['SN74HC00N','physical:d5e7f4ce2226a50a4fa5'],['SN74HC04N','physical:1cecf9e6aa1a5f7998f5'],['NE555P','physical:27d764b6a757a2c36ca2'],['SN74HC08N','physical:02734db0489704292b37'],['LM358P','physical:bd0aa1b8cce05bb495cc'],['LM324AN','physical:2175694b7550da13504c'],['NE555DR','physical:1b4755cdaa52afb7e323'],['LM358DR','physical:eac06cbdea6286bafb5a'],['LM324ADR','physical:83b05c89de74fa622035'],['L7805CV','physical:571bdb2d54b03a5749f6'],['BSS138LT1G','physical:682b9066ec68d40682ee']]){
    if(!(await page.locator('#filter').isVisible()))await page.locator('#studioAdd').click()
    await page.locator('#filter').fill(query)
    await page.locator('[data-profile-id="'+id+'"]:visible').first().click()
@@ -22,13 +22,17 @@ async function main(){
    const review=panel.locator('details').filter({hasText:'Manufacturer profile review'}).first()
    if(!(await review.evaluate(el=>el.open)))await review.locator('summary').click()
    assert.equal(await review.locator('li').count(),10)
-   assert.equal(await review.locator('a').count(),10)
-   assert.ok((await review.locator('a').first().getAttribute('href')).startsWith('https://www.ti.com/'))
+   assert.equal(await review.locator('li a').count(),10)
+   assert.ok((await review.locator('a').first().getAttribute('href')).startsWith(query==='L7805CV'?'https://www.st.com/':query==='BSS138LT1G'?'https://www.onsemi.com/':'https://www.ti.com/'))
+   if(['NE555DR','LM358DR','LM324ADR','BSS138LT1G'].includes(query)){
+    assert.ok(await review.locator('p').filter({hasText:'Centered lead overlap'}).isVisible())
+    assert.ok((await review.getByRole('link',{name:'Package drawing'}).getAttribute('href')).startsWith(query==='BSS138LT1G'?'https://www.onsemi.com/':'https://www.ti.com/'))
+   }
    await page.screenshot({path:out+'/'+query+'.png'})
    results.push({query,checks:10})
   }
   await page.reload();await page.waitForFunction(()=>document.documentElement.dataset.startup==='ready')
-  assert.equal(await page.evaluate(()=>window.CircuitMindStudio.getCircuit().loads.filter(l=>l.electricalEvidence?.status==='verified').length),5)
+  assert.equal(await page.evaluate(()=>window.CircuitMindStudio.getCircuit().loads.filter(l=>l.electricalEvidence?.status==='verified').length),11)
   assert.deepEqual(errors,[])
   fs.writeFileSync(out+'/report.json',JSON.stringify({results,persisted:true,errors},null,2)+'\n')
  }finally{await browser?.close();await new Promise(ok=>server.close(ok))}

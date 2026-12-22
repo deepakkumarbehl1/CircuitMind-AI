@@ -80,7 +80,7 @@
   if(family==='5160')e.fields.interfaces=field(['SPI','STEP/DIR','UART'],pinSource,'manufacturer-interface')
   return e
  }
- const source='https://ww1.microchip.com/downloads/en/DeviceDoc/ATmega48A-PA-88A-PA-168A-PA-328-P-DS-DS40002061B.pdf'
+ const source='https://ww1.microchip.com/downloads/aemDocuments/documents/MCU08/ProductDocuments/DataSheets/ATmega48A-PA-88A-PA-168A-PA-328-P-DS-DS40002061B.pdf'
  const quadAmplifiers={
   'physical:2175694b7550da13504c':{name:'LM324AN',variant:'digikey-kicad:Texas Instruments:LM324AN:digikey-footprints:DIP-14_W3mm',
    asset:'59f0a9cd7525845b230a2878f260744ae205894be31c28786c5c24ae22beb5e4',signature:'7fc6c5be699d4876',package:'PDIP-14'},
@@ -196,7 +196,7 @@
   const byNumber=new Map(p.pads.map(q=>[String(q.number),q]))
   if(byNumber.size!==names.length||names.some((name,i)=>byNumber.get(String(i+1))?.label!==name))return null
   const doc=timer?'https://www.ti.com/lit/ds/symlink/ne555.pdf':opamp?'https://www.ti.com/lit/ds/symlink/lm358.pdf':'https://www.onsemi.com/download/data-sheet/pdf/bss138lt1-d.pdf'
-  const pinSource=doc+(timer||opamp?'#page=3':'#page=6'),limits=doc+(timer?'#page=4':opamp?'#page=5':'#page=1')
+  const pinSource=doc+(timer||opamp?'#page=3':'#page=1'),limits=doc+(timer?'#page=4':opamp?'#page=5':'#page=1')
   const functions=timer?['Ground','Trigger input','Timer output','Active-low reset input','Control voltage input/output',
    'Threshold input','Open-collector discharge output','Positive supply']:
    opamp?['Amplifier 1 output','Amplifier 1 inverting input','Amplifier 1 non-inverting input','Negative supply',
@@ -296,7 +296,7 @@
     supplyGuidance:{value:'1.8–5.5 V, subject to clock frequency',source:powerSource,ratingType:'recommended-operating'},
     speedGrades:{value:'Up to 4 MHz at 1.8 V; 10 MHz at 2.7 V; 20 MHz at 4.5 V',source:powerSource,condition:'Each voltage is the lower bound of its speed grade.'},
     supplyAbsolute:{value:'6.0 V maximum',source:source+'#page=308',ratingType:'absolute-maximum',condition:'Stress limit only; recommended operation ends at 5.5 V.'},
-    ambientRange:{value:'−40 to 85 °C',source:source+'#page=635',ratingType:'recommended-operating'},
+    ambientRange:{value:'−40 to 85 °C',source:source+'#page=2',ratingType:'recommended-operating'},
     interfaces:{value:['USART','SPI','I²C-compatible TWI','ADC','PWM'],source:powerSource},
     supportingCircuitry:{value:'Connect AVCC to VCC through a suitable filter when using the ADC; decouple AREF when appropriate.',source:adcSource,
      condition:'External AREF voltage and internal reference selection must not be shorted together.'},
@@ -338,6 +338,82 @@
  // Manufacturer-profile reviews describe the orderable device and its generated
  // package projection. They do not certify a particular assembled circuit.
  const manufacturerReviews={
+  'physical:682b9066ec68d40682ee':{
+   name:'BSS138LT1G',variant:'digikey-kicad:ON Semiconductor:BSS138LT1G:digikey-footprints:SOT-23-3',
+   asset:'/assets/parts/a7f1ee57add7b28d0730983050beb53cc8923a89b8dac6a0d749481c3d27470b.svg',
+   signature:'ddec1e45f69c45ef',manufacturerHost:'www.onsemi.com',source:'https://www.onsemi.com/download/data-sheet/pdf/bss138lt1-d.pdf',
+   revision:'BSS138LT1/D Rev 15, September 2026; orderable BSS138LT1G, SOT-23',
+   thermal:[556],thermalPage:1,functionPage:1,functionText:'N-channel enhancement MOSFET',currentField:'currentGuidance',currentPage:1,
+   currentText:'200 mA continuous at TA = 25 °C; 800 mA pulsed for pulses ≤ 10 µs. Both are stress limits.',
+   supplyPins:['1','2'],support:[],supportField:'supportingCircuitry',bypassText:'Gate bias and protection depend on the circuit and drive conditions',
+   bypassCondition:'Assess gate drive, load transients and protection for the actual application.',
+   bypassSource:'https://www.onsemi.com/download/data-sheet/pdf/bss138lt1-d.pdf#page=2',
+   geometry:{kind:'triangle',first:'1',next:'2',opposite:'3',pitchMm:1.9,landRowMm:2.1,count:3,
+    leadEnvelope:{span:[2.1,2.64],length:[.3,.55],width:[.37,.5],
+     source:'https://www.onsemi.com/download/package-drawing/pdf/318-08.pdf'}},
+   checks:{
+    identity:{section:'Ordering information',detail:'BSS138LT1G, SOT-23, case 318 style 21'},
+    revision:{section:'Document revision',detail:'BSS138LT1/D Rev 15, September 2026'},
+    artwork:{section:'Case 318, issue AU',detail:'Generated land projection; centered lead overlap checked against onsemi drawing'},
+    pinout:{section:'Page 1, style 21',detail:'Pin 1 gate, pin 2 source, pin 3 drain'},
+    operatingLimits:{section:'Electrical characteristics',detail:'On resistance depends on gate voltage and drain current; threshold is not a drive recommendation'},
+    absoluteLimits:{section:'Maximum ratings',detail:'50 V drain-source, ±20 V gate-source, 150 °C junction; stress limits only'},
+    current:{section:'Maximum ratings and safe operating area',detail:'200 mA continuous at 25 °C, 800 mA pulsed ≤ 10 µs; check derating and SOA'},
+    thermal:{section:'Maximum ratings, thermal resistance',detail:'RθJA 556 °C/W and 225 mW at 25 °C under datasheet conditions'},
+    interfaces:{section:'Page 1, device symbol',detail:'Gate, drain and source; no digital interface'},
+    supportingCircuitry:{section:'Application-dependent gate drive',detail:'Gate bias, transient protection and load suppression depend on the circuit'}
+   }
+  },
+  'physical:571bdb2d54b03a5749f6':{
+   name:'L7805CV',variant:'digikey-kicad:STMicroelectronics:L7805CV:digikey-footprints:TO-220-3',
+   asset:'/assets/parts/99111b97c2edb081296369995ea5c2a4060720b62b7b04a1c710b10b3e4b5ea8.svg',
+   signature:'a5bff386de748e3a',manufacturerHost:'www.st.com',source:'https://www.st.com/resource/en/datasheet/l78.pdf',
+   revision:'DS0422 Rev 38, February 2025; orderable L7805CV, TO-220',
+   thermal:[50,5],thermalMetric:'θJC',thermalPage:4,functionText:'Fixed 5 V positive linear regulator',
+   currentText:'Output up to 1.5 A with adequate heat sinking; current limiting is internal',currentPage:1,currentField:'currentGuidance',
+   supplyPins:['1','2'],bypassSource:'https://www.st.com/resource/en/datasheet/l78.pdf#page=22',
+   bypassText:'Input bypass 0.33 µF or larger when required; 0.1 µF output in test circuits',
+   bypassCondition:'Place the input bypass close to the regulator when supply wiring or load conditions require it.',
+   support:[{kind:'decoupling-capacitor',classification:'recommended',value:'330 nF',requiredPads:['1','2'],nonpolar:true,
+    specification:'Input bypass near regulator when supply wiring or load conditions require it'},
+    {kind:'decoupling-capacitor',classification:'recommended',value:'100 nF',requiredPads:['3','2'],nonpolar:true,
+     specification:'Output bypass shown in test circuits'}],
+   geometry:{kind:'linear',first:'1',next:'2',last:'3',pitchMm:2.54,count:3},
+   checks:{
+    identity:{section:'Ordering information',detail:'L7805CV, TO-220, 5 V version'},
+    revision:{section:'Revision history',detail:'DS0422 Rev 38, February 2025'},
+    artwork:{section:'Sections 2 and 8, TO-220 outline',detail:'Generated footprint projection; 2.54 mm nominal pitch within drawing limits'},
+    pinout:{section:'Section 2, pin configuration',detail:'Pin 1 input, pin 2 ground, pin 3 output'},
+    operatingLimits:{section:'Table 10, L7805C characteristics',detail:'4.75–5.25 V at 5 mA–1 A and 7–18 V input'},
+    absoluteLimits:{section:'Table 1, absolute maximum ratings',detail:'35 V input stress limit; junction operating range 0–125 °C'},
+    current:{section:'Features and Table 10',detail:'Output current depends on heat sinking; 1 A regulation characterized'},
+    thermal:{section:'Table 2, thermal data',detail:'TO-220 RθJA 50 °C/W and RθJC 5 °C/W; actual cooling varies'},
+    interfaces:{section:'Section 2, pin configuration',detail:'Three-terminal fixed linear regulator'},
+    supportingCircuitry:{section:'Figure 4 and Section 6',detail:'Input bypass depends on wiring and load; output capacitor shown in test circuit'}
+   }
+  },
+  'physical:2175694b7550da13504c':{
+   name:'LM324AN',variant:'digikey-kicad:Texas Instruments:LM324AN:digikey-footprints:DIP-14_W3mm',
+   asset:'/assets/parts/59f0a9cd7525845b230a2878f260744ae205894be31c28786c5c24ae22beb5e4.svg',
+   signature:'7fc6c5be699d4876',runtimeSignature:'6ab882de7b4faaac',manufacturerHost:'www.ti.com',
+   source:'https://www.ti.com/lit/ds/symlink/lm324.pdf',revision:'SLOS066AE, September 2025; orderable LM324AN, PDIP-14',
+   thermal:[83.5,62],functionText:'Four operational amplifiers',currentText:'Output short-circuit duration is conditional on one amplifier, TA ≤ 25 °C and VCC ≤ 15 V',
+   supplyPins:['4','11'],bypassSource:'https://www.ti.com/lit/ds/symlink/lm324.pdf#page=26',
+   bypassCondition:'For single supply, bypass VCC+ to ground. Split supplies require bypassing each rail to ground.',
+   geometry:{first:'1',next:'2',opposite:'14',last:'7',pitchMm:2.54,rowSpacingMm:7.62,count:14},
+   checks:{
+    identity:{section:'Device information and orderable addendum',detail:'LM324AN, N PDIP-14; excludes LM324B'},
+    revision:{section:'Document revision history',detail:'SLOS066AE; document revision, not a silicon lot revision'},
+    artwork:{section:'Mechanical data, N (PDIP-14)',detail:'Generated package projection; nominal pitch and row spacing checked against TI drawing'},
+    pinout:{section:'Section 5, Table 5-1',detail:'All 14 pin functions match; VCC− is the negative supply'},
+    operatingLimits:{section:'Section 6.3, recommended operating conditions',detail:'3–30 V, 0–70 °C; common mode VCC− to VCC+ − 2 V'},
+    absoluteLimits:{section:'Section 6.1, absolute maximum ratings',detail:'32 V supply, ±32 V differential input, 150 °C junction; stress limits only'},
+    current:{section:'Sections 6.1 and 6.5, output characteristics',detail:'Short-circuit conditions are not a continuous output current rating'},
+    thermal:{section:'Section 6.4, thermal information',detail:'PDIP RθJA 83.5 °C/W, RθJC(top) 62.0 °C/W; actual cooling varies'},
+    interfaces:{section:'Section 5, pin functions',detail:'Four independent amplifiers with positive and negative inputs'},
+    supportingCircuitry:{section:'Section 9.4, power supply recommendations',detail:'0.1 µF local bypass recommended; feedback and compensation depend on the circuit'}
+   }
+  },
   'physical:bd0aa1b8cce05bb495cc':{
    name:'LM358P',variant:'digikey-kicad:Texas Instruments:LM358P:digikey-footprints:DIP-8_W7.62mm',
    asset:'/assets/parts/27223de69b07ad1f56719e176efa896f8e93b681c57554ddcf77d0e008a827a1.svg',
@@ -441,12 +517,87 @@
    }
   }
  }
+ // SOIC land centers are PCB pads, not package lead centers. Keep the
+ // manufacturer drawing and the measured land geometry as separate evidence.
+ function soicReview(base,details){
+  const {drawing,packageName,geometry,...identity}=details
+  const leadEnvelope={span:[5.8,6.2],length:[.4,1.27],width:[.31,.51],source:drawing}
+  return {...base,...identity,geometry:{...geometry,leadEnvelope},checks:{...base.checks,
+   identity:{section:'Device information and orderable addendum',detail:identity.name+', '+packageName},
+   artwork:{section:'Package outline '+packageName,detail:'Generated land projection; centered lead overlap checked against TI drawing'},
+   thermal:{section:'Thermal information',detail:'Package-specific reference metrics; actual cooling varies'}}}
+ }
+ const soic8={first:'1',next:'2',opposite:'8',last:'4',pitchMm:1.27,rowSpacingMm:4.9,count:8}
+ Object.assign(manufacturerReviews,{
+  'physical:1b4755cdaa52afb7e323':soicReview(manufacturerReviews['physical:27d764b6a757a2c36ca2'],{
+   name:'NE555DR',variant:'digikey-kicad:Texas Instruments:NE555DR:digikey-footprints:SOIC-8_W3.9mm',
+   asset:'/assets/parts/e984a5cf214ce58e3a6d5c8b7a1dba43979946c2790a46586f557d694650b5de.svg',
+   signature:'c4997c9848269daa',runtimeSignature:'c4997c9848269daa',thermal:[125.4,64.9],
+   revision:'SLFS022K, Rev K; orderable NE555DR, SOIC-8',packageName:'D0008A',
+   drawing:'https://www.ti.com/lit/ds/symlink/ne555.pdf#page=28',geometry:soic8}),
+  'physical:eac06cbdea6286bafb5a':soicReview(manufacturerReviews['physical:bd0aa1b8cce05bb495cc'],{
+   name:'LM358DR',variant:'digikey-kicad:Texas Instruments:LM358DR:digikey-footprints:SOIC-8_W3.9mm',
+   asset:'/assets/parts/e984a5cf214ce58e3a6d5c8b7a1dba43979946c2790a46586f557d694650b5de.svg',
+   signature:'85bb6ad6739d224a',runtimeSignature:'ce9db2edec39ad43',thermal:[124.7,66.9],
+   revision:'SLOS068AB, October 2024; orderable LM358DR, SOIC-8',packageName:'D0008A',
+   drawing:'https://www.ti.com/lit/ds/symlink/lm358.pdf#page=59',geometry:soic8}),
+  'physical:83b05c89de74fa622035':soicReview(manufacturerReviews['physical:2175694b7550da13504c'],{
+   name:'LM324ADR',variant:'digikey-kicad:Texas Instruments:LM324ADR:digikey-footprints:SOIC-14_W3.9mm',
+   asset:'/assets/parts/25f440447634a6f2bc6a595a49ce136f5ca546e058daec823ba68b62d01df1bd.svg',
+   signature:'7ab3bb8b3c589679',runtimeSignature:'a745dddf917c0bf3',thermal:[99.3,60.4],
+   revision:'SLOS066AE, September 2025; orderable LM324ADR, SOIC-14',packageName:'D0014A',
+   drawing:'https://www.ti.com/lit/ds/symlink/lm324.pdf#page=49',
+   geometry:{first:'1',next:'2',opposite:'14',last:'7',pitchMm:1.27,rowSpacingMm:5.4,count:14}})
+ })
+ // A centered gull-wing lead must overlap its land even at the documented
+ // dimensional extremes. This checks nominal alignment only, not solderability.
+ function reviewLandOverlap(p,g){
+  const hash=p.asset?.match(/\/([a-f0-9]{64})\.svg$/)?.[1],land=landPatterns[hash],lead=g?.leadEnvelope
+  if(g?.kind==='triangle'){
+   // Exact measured SVG land geometry, independently replayed by the verification tool.
+   if(hash!=='a7f1ee57add7b28d0730983050beb53cc8923a89b8dac6a0d749481c3d27470b'||
+    !lead||!validManufacturerSource(lead.source,'www.onsemi.com')||
+    ![lead.span,lead.length,lead.width].every(a=>Array.isArray(a)&&a.length===2&&a.every(n=>Number.isFinite(n)&&n>0)&&a[0]<=a[1])||
+    g.count!==3||Math.abs(g.pitchMm-1.9)>.02||Math.abs(g.landRowMm-2.1)>.02)return null
+   const across=Math.min(1.7,lead.span[0]/2)-Math.max(.4,lead.span[1]/2-lead.length[0])
+   const along=Math.min(.6,lead.width[0],(.6+lead.width[0])/2-.07)
+   if(across<=0||along<=0||lead.width[1]>.6)return null
+   return {scope:'nominal-centered-lead-overlap',minimumAcrossMm:+across.toFixed(3),minimumAlongMm:+along.toFixed(3),
+    source:lead.source,landPatternMatchesExample:null}
+  }
+  if(!land||!lead||![lead.span,lead.length,lead.width].every(a=>Array.isArray(a)&&a.length===2&&
+    a.every(n=>Number.isFinite(n)&&n>0)&&a[0]<=a[1])||land.count!==g.count||Math.abs(land.pitch-g.pitchMm)>.02||
+   Math.abs(land.rowSpacing-g.rowSpacingMm)>.02||!validManufacturerSource(lead.source,'www.ti.com'))return null
+  const inner=Math.max(0,land.rowSpacing/2-land.padAcrossRow/2),outer=land.rowSpacing/2+land.padAcrossRow/2
+  const leadInnerMax=lead.span[1]/2-lead.length[0],leadOuterMin=lead.span[0]/2
+  const across=Math.min(outer,leadOuterMin)-Math.max(inner,leadInnerMax)
+  const along=Math.min(land.padAlongRow,lead.width[0])
+  if(across<=0||along<=0||land.padAlongRow>=land.pitch||lead.width[1]>land.padAlongRow)return null
+  return {scope:'nominal-centered-lead-overlap',minimumAcrossMm:+across.toFixed(3),minimumAlongMm:+along.toFixed(3),
+   source:lead.source,landPatternMatchesExample:compareLandPattern(land).matchesExample}
+ }
  const reviewKeys=['identity','revision','artwork','pinout','operatingLimits','absoluteLimits','current','thermal','interfaces','supportingCircuitry']
  function reviewGeometry(p,g){
   if(!g||p.pads?.length!==g.count||![p.widthMM,p.heightMM,p.w,p.h].every(n=>Number.isFinite(n)&&n>0))return null
   if(p.pads.some(q=>!Number.isFinite(q.x)||!Number.isFinite(q.y)))return null
   const pad=id=>p.pads.find(q=>q.id===id)
   const distance=(a,b)=>a&&b?Math.hypot((a.x-b.x)*p.widthMM/p.w,(a.y-b.y)*p.heightMM/p.h):NaN
+  if(g.kind==='triangle'){
+   const a=pad(g.first),b=pad(g.next),c=pad(g.opposite)
+   if(g.count!==3||!a||!b||!c||![g.pitchMm,g.landRowMm].every(n=>Number.isFinite(n)&&n>0))return null
+   const pitchMm=distance(a,b),ac=distance(a,c),bc=distance(b,c)
+   const expected=Math.hypot(g.landRowMm,g.pitchMm/2)
+   if(Math.abs(pitchMm-g.pitchMm)>.02||Math.abs(ac-expected)>.02||Math.abs(bc-expected)>.02)return null
+   return {pitchMm,landRowMm:g.landRowMm}
+  }
+  if(g.kind==='linear'){
+   const a=pad(g.first),b=pad(g.next),c=pad(g.last)
+   if(g.count!==3||!a||!b||!c||!Number.isFinite(g.pitchMm)||g.pitchMm<=0)return null
+   const pitchMm=distance(a,b),secondMm=distance(b,c),spanMm=distance(a,c)
+   if(Math.abs(pitchMm-g.pitchMm)>.02||Math.abs(secondMm-g.pitchMm)>.02||
+    Math.abs(spanMm-2*g.pitchMm)>.02)return null
+   return {pitchMm,spanMm}
+  }
   const measured={pitchMm:distance(pad(g.first),pad(g.next)),rowSpacingMm:distance(pad(g.first),pad(g.opposite)),
    rowLengthMm:distance(pad(g.first),pad(g.last))}
   const expected={pitchMm:g.pitchMm,rowSpacingMm:g.rowSpacingMm,rowLengthMm:g.pitchMm*(g.count/2-1)}
@@ -470,26 +621,29 @@
    !validManufacturerSource(r.source,r.manufacturerHost))return e
   const geometry=reviewGeometry(p,r.geometry)
   if(!geometry||reviewKeys.some(k=>!r.checks?.[k]?.section||!r.checks[k].detail))return e
+  const leadOverlap=r.geometry.leadEnvelope?reviewLandOverlap(p,r.geometry):null
+  if(r.geometry.leadEnvelope&&!leadOverlap)return e
   const runtimeSignature=signature(p.pads.map(q=>[q.id,e.documentedLabels?.[q.id]||q.label,q.x,q.y]))
   if(runtimeSignature!==(r.runtimeSignature||r.signature))return e
   const checks=Object.fromEntries(reviewKeys.map(k=>[k,{result:'verified',source:r.source,
    section:r.checks[k].section,detail:r.checks[k].detail}]))
-  if(!Array.isArray(r.thermal)||r.thermal.length!==2||!r.thermal.every(n=>Number.isFinite(n)&&n>0)||
+  if(!Array.isArray(r.thermal)||![1,2].includes(r.thermal.length)||!r.thermal.every(n=>Number.isFinite(n)&&n>0)||
      !Array.isArray(r.supplyPins)||r.supplyPins.length!==2||!r.functionText||!r.currentText)return e
   const field=(value,source,ratingType,condition)=>({value,source,ratingType,condition})
   // Bind the reviewed runtime labels after source-label repairs have been applied.
   e.packagePinout.signature=runtimeSignature
-  e.fields.thermalResistance=field(r.thermal[0]+' °C/W θJA; '+r.thermal[1]+' °C/W θJC(top)',r.source+'#page=5',
-   'thermal-metric','PDIP reference metrics. Actual board cooling and ambient conditions must be evaluated separately.')
-  e.fields[r.name==='LM358P'?'currentGuidance':'outputCurrentAbsolute']=field(r.currentText,r.source+'#page=4',
+  e.fields.thermalResistance=field(r.thermal[0]+' °C/W θJA'+(r.thermal.length>1?'; '+r.thermal[1]+' °C/W '+(r.thermalMetric||'θJC(top)'):''),r.source+'#page='+(r.thermalPage||(r.name.startsWith('LM324')?6:5)),
+   'thermal-metric','Package reference metrics. Actual board cooling and ambient conditions must be evaluated separately.')
+  e.fields[r.currentField||(r.name.startsWith('LM')?'currentGuidance':'outputCurrentAbsolute')]=field(r.currentText,r.source+'#page='+(r.currentPage||4),
    'current-guidance','Check absolute limits and characterized operating conditions separately.')
-  e.fields.function=field(r.functionText,r.source+'#page=3','manufacturer-function','Device function.')
-  e.fields.bypass=field('0.1 µF local supply bypass recommended',r.bypassSource||r.source,'application-guidance',r.bypassCondition||'Place near VCC and return.')
-  e.supportingRequirements=[{kind:'decoupling-capacitor',classification:'recommended',value:'100 nF',
+  e.fields.function=field(r.functionText,r.source+'#page='+(r.functionPage||3),'manufacturer-function','Device function.')
+  e.fields[r.supportField||'bypass']=field(r.bypassText||'0.1 µF local supply bypass recommended',r.bypassSource||r.source,'application-guidance',r.bypassCondition||'Place near VCC and return.')
+  e.supportingRequirements=r.support?r.support.map(s=>({...s,source:r.bypassSource})):[{kind:'decoupling-capacitor',classification:'recommended',value:'100 nF',
    requiredPads:r.supplyPins.slice(),nonpolar:true,source:r.bypassSource||r.source,
    condition:r.bypassCondition,specification:'Local 0.1 µF bypass capacitor'}]
   e.status='verified'
-  e.verification={reviewed:true,source:r.source,scope:'manufacturer-device-profile',revision:r.revision,checks,geometry}
+  e.verification={reviewed:true,source:r.source,scope:'manufacturer-device-profile',revision:r.revision,checks,geometry,
+   ...(leadOverlap?{leadOverlap}:{})}
   e.unknownFields=['actual circuit operating conditions','assembled board cooling and manufacturing suitability','silicon lot revision']
   return e
  }
@@ -513,7 +667,7 @@
   const signature=root.CircuitMindPinSignature||(typeof require==='function'?require('./pin-agreement-signature'):null)
   return applyManufacturerReview(p,e,review,signature)
  }
- const api={evidenceFor:reviewedEvidenceFor,landPatterns,compareLandPattern,manufacturerReviews,reviewGeometry,applyManufacturerReview}
+ const api={evidenceFor:reviewedEvidenceFor,landPatterns,compareLandPattern,manufacturerReviews,reviewGeometry,reviewLandOverlap,applyManufacturerReview}
  if(typeof module!=='undefined')module.exports=api
  else root.CircuitMindDeviceEvidence=api
 })(typeof window!=='undefined'?window:globalThis)

@@ -7,8 +7,48 @@
   "manufacturerDrawingExclusions": {},
   "manufacturerDrawingExclusionRecords": [],
   "manufacturerDrawingScope": "Adafruit source drawing agreement only; not physical PCB or electrical verification.",
-  "fullyVerifiedProfiles": 5,
+  "fullyVerifiedProfiles": 11,
   "verifiedProfileRecords": [
+    {
+      "id": "physical:682b9066ec68d40682ee",
+      "name": "BSS138LT1G",
+      "variant": "digikey-kicad:ON Semiconductor:BSS138LT1G:digikey-footprints:SOT-23-3",
+      "scope": "manufacturer-device-profile",
+      "revision": "BSS138LT1/D Rev 15, September 2026; orderable BSS138LT1G, SOT-23",
+      "source": "https://www.onsemi.com/download/data-sheet/pdf/bss138lt1-d.pdf"
+    },
+    {
+      "id": "physical:571bdb2d54b03a5749f6",
+      "name": "L7805CV",
+      "variant": "digikey-kicad:STMicroelectronics:L7805CV:digikey-footprints:TO-220-3",
+      "scope": "manufacturer-device-profile",
+      "revision": "DS0422 Rev 38, February 2025; orderable L7805CV, TO-220",
+      "source": "https://www.st.com/resource/en/datasheet/l78.pdf"
+    },
+    {
+      "id": "physical:83b05c89de74fa622035",
+      "name": "LM324ADR",
+      "variant": "digikey-kicad:Texas Instruments:LM324ADR:digikey-footprints:SOIC-14_W3.9mm",
+      "scope": "manufacturer-device-profile",
+      "revision": "SLOS066AE, September 2025; orderable LM324ADR, SOIC-14",
+      "source": "https://www.ti.com/lit/ds/symlink/lm324.pdf"
+    },
+    {
+      "id": "physical:2175694b7550da13504c",
+      "name": "LM324AN",
+      "variant": "digikey-kicad:Texas Instruments:LM324AN:digikey-footprints:DIP-14_W3mm",
+      "scope": "manufacturer-device-profile",
+      "revision": "SLOS066AE, September 2025; orderable LM324AN, PDIP-14",
+      "source": "https://www.ti.com/lit/ds/symlink/lm324.pdf"
+    },
+    {
+      "id": "physical:eac06cbdea6286bafb5a",
+      "name": "LM358DR",
+      "variant": "digikey-kicad:Texas Instruments:LM358DR:digikey-footprints:SOIC-8_W3.9mm",
+      "scope": "manufacturer-device-profile",
+      "revision": "SLOS068AB, October 2024; orderable LM358DR, SOIC-8",
+      "source": "https://www.ti.com/lit/ds/symlink/lm358.pdf"
+    },
     {
       "id": "physical:bd0aa1b8cce05bb495cc",
       "name": "LM358P",
@@ -16,6 +56,14 @@
       "scope": "manufacturer-device-profile",
       "revision": "SLOS068AB, October 2024; orderable LM358P, PDIP-8",
       "source": "https://www.ti.com/lit/ds/symlink/lm358.pdf"
+    },
+    {
+      "id": "physical:1b4755cdaa52afb7e323",
+      "name": "NE555DR",
+      "variant": "digikey-kicad:Texas Instruments:NE555DR:digikey-footprints:SOIC-8_W3.9mm",
+      "scope": "manufacturer-device-profile",
+      "revision": "SLFS022K, Rev K; orderable NE555DR, SOIC-8",
+      "source": "https://www.ti.com/lit/ds/symlink/ne555.pdf"
     },
     {
       "id": "physical:27d764b6a757a2c36ca2",
@@ -63,8 +111,8 @@
   "scope": "Runtime manufacturer-guide fields and separately matched PCB terminal evidence. Partial evidence does not certify complete electrical safety.",
   "verificationQueueCounts": {
     "unverified": 6038,
-    "partial": 61,
-    "verified": 5
+    "partial": 55,
+    "verified": 11
   },
   "verificationQueueKinds": {
     "complete-module": 890,
@@ -1584,18 +1632,18 @@
       "name": "ATmega328P-AU",
       "status": "partial",
       "verification": null,
-      "source": "https://ww1.microchip.com/downloads/en/DeviceDoc/ATmega48A-PA-88A-PA-168A-PA-328-P-DS-DS40002061B.pdf#page=12",
+      "source": "https://ww1.microchip.com/downloads/aemDocuments/documents/MCU08/ProductDocuments/DataSheets/ATmega48A-PA-88A-PA-168A-PA-328-P-DS-DS40002061B.pdf#page=12",
       "fieldSources": {
-        "packagePinout": "https://ww1.microchip.com/downloads/en/DeviceDoc/ATmega48A-PA-88A-PA-168A-PA-328-P-DS-DS40002061B.pdf#page=12",
-        "pinFunctions": "https://ww1.microchip.com/downloads/en/DeviceDoc/ATmega48A-PA-88A-PA-168A-PA-328-P-DS-DS40002061B.pdf#page=12",
-        "supplyGuidance": "https://ww1.microchip.com/downloads/en/DeviceDoc/ATmega48A-PA-88A-PA-168A-PA-328-P-DS-DS40002061B.pdf#page=2",
-        "speedGrades": "https://ww1.microchip.com/downloads/en/DeviceDoc/ATmega48A-PA-88A-PA-168A-PA-328-P-DS-DS40002061B.pdf#page=2",
-        "supplyAbsolute": "https://ww1.microchip.com/downloads/en/DeviceDoc/ATmega48A-PA-88A-PA-168A-PA-328-P-DS-DS40002061B.pdf#page=308",
-        "ambientRange": "https://ww1.microchip.com/downloads/en/DeviceDoc/ATmega48A-PA-88A-PA-168A-PA-328-P-DS-DS40002061B.pdf#page=635",
-        "interfaces": "https://ww1.microchip.com/downloads/en/DeviceDoc/ATmega48A-PA-88A-PA-168A-PA-328-P-DS-DS40002061B.pdf#page=2",
-        "supportingCircuitry": "https://ww1.microchip.com/downloads/en/DeviceDoc/ATmega48A-PA-88A-PA-168A-PA-328-P-DS-DS40002061B.pdf#page=246",
-        "ioCurrentAbsolute": "https://ww1.microchip.com/downloads/en/DeviceDoc/ATmega48A-PA-88A-PA-168A-PA-328-P-DS-DS40002061B.pdf#page=308",
-        "adcReference": "https://ww1.microchip.com/downloads/en/DeviceDoc/ATmega48A-PA-88A-PA-168A-PA-328-P-DS-DS40002061B.pdf#page=246"
+        "packagePinout": "https://ww1.microchip.com/downloads/aemDocuments/documents/MCU08/ProductDocuments/DataSheets/ATmega48A-PA-88A-PA-168A-PA-328-P-DS-DS40002061B.pdf#page=12",
+        "pinFunctions": "https://ww1.microchip.com/downloads/aemDocuments/documents/MCU08/ProductDocuments/DataSheets/ATmega48A-PA-88A-PA-168A-PA-328-P-DS-DS40002061B.pdf#page=12",
+        "supplyGuidance": "https://ww1.microchip.com/downloads/aemDocuments/documents/MCU08/ProductDocuments/DataSheets/ATmega48A-PA-88A-PA-168A-PA-328-P-DS-DS40002061B.pdf#page=2",
+        "speedGrades": "https://ww1.microchip.com/downloads/aemDocuments/documents/MCU08/ProductDocuments/DataSheets/ATmega48A-PA-88A-PA-168A-PA-328-P-DS-DS40002061B.pdf#page=2",
+        "supplyAbsolute": "https://ww1.microchip.com/downloads/aemDocuments/documents/MCU08/ProductDocuments/DataSheets/ATmega48A-PA-88A-PA-168A-PA-328-P-DS-DS40002061B.pdf#page=308",
+        "ambientRange": "https://ww1.microchip.com/downloads/aemDocuments/documents/MCU08/ProductDocuments/DataSheets/ATmega48A-PA-88A-PA-168A-PA-328-P-DS-DS40002061B.pdf#page=2",
+        "interfaces": "https://ww1.microchip.com/downloads/aemDocuments/documents/MCU08/ProductDocuments/DataSheets/ATmega48A-PA-88A-PA-168A-PA-328-P-DS-DS40002061B.pdf#page=2",
+        "supportingCircuitry": "https://ww1.microchip.com/downloads/aemDocuments/documents/MCU08/ProductDocuments/DataSheets/ATmega48A-PA-88A-PA-168A-PA-328-P-DS-DS40002061B.pdf#page=246",
+        "ioCurrentAbsolute": "https://ww1.microchip.com/downloads/aemDocuments/documents/MCU08/ProductDocuments/DataSheets/ATmega48A-PA-88A-PA-168A-PA-328-P-DS-DS40002061B.pdf#page=308",
+        "adcReference": "https://ww1.microchip.com/downloads/aemDocuments/documents/MCU08/ProductDocuments/DataSheets/ATmega48A-PA-88A-PA-168A-PA-328-P-DS-DS40002061B.pdf#page=246"
       },
       "documentedBoardPowerPath": false,
       "manufacturerLandPatternComparison": null,
@@ -1622,18 +1670,18 @@
       "name": "ATMEGA328P-AU",
       "status": "partial",
       "verification": null,
-      "source": "https://ww1.microchip.com/downloads/en/DeviceDoc/ATmega48A-PA-88A-PA-168A-PA-328-P-DS-DS40002061B.pdf#page=12",
+      "source": "https://ww1.microchip.com/downloads/aemDocuments/documents/MCU08/ProductDocuments/DataSheets/ATmega48A-PA-88A-PA-168A-PA-328-P-DS-DS40002061B.pdf#page=12",
       "fieldSources": {
-        "packagePinout": "https://ww1.microchip.com/downloads/en/DeviceDoc/ATmega48A-PA-88A-PA-168A-PA-328-P-DS-DS40002061B.pdf#page=12",
-        "pinFunctions": "https://ww1.microchip.com/downloads/en/DeviceDoc/ATmega48A-PA-88A-PA-168A-PA-328-P-DS-DS40002061B.pdf#page=12",
-        "supplyGuidance": "https://ww1.microchip.com/downloads/en/DeviceDoc/ATmega48A-PA-88A-PA-168A-PA-328-P-DS-DS40002061B.pdf#page=2",
-        "speedGrades": "https://ww1.microchip.com/downloads/en/DeviceDoc/ATmega48A-PA-88A-PA-168A-PA-328-P-DS-DS40002061B.pdf#page=2",
-        "supplyAbsolute": "https://ww1.microchip.com/downloads/en/DeviceDoc/ATmega48A-PA-88A-PA-168A-PA-328-P-DS-DS40002061B.pdf#page=308",
-        "ambientRange": "https://ww1.microchip.com/downloads/en/DeviceDoc/ATmega48A-PA-88A-PA-168A-PA-328-P-DS-DS40002061B.pdf#page=635",
-        "interfaces": "https://ww1.microchip.com/downloads/en/DeviceDoc/ATmega48A-PA-88A-PA-168A-PA-328-P-DS-DS40002061B.pdf#page=2",
-        "supportingCircuitry": "https://ww1.microchip.com/downloads/en/DeviceDoc/ATmega48A-PA-88A-PA-168A-PA-328-P-DS-DS40002061B.pdf#page=246",
-        "ioCurrentAbsolute": "https://ww1.microchip.com/downloads/en/DeviceDoc/ATmega48A-PA-88A-PA-168A-PA-328-P-DS-DS40002061B.pdf#page=308",
-        "adcReference": "https://ww1.microchip.com/downloads/en/DeviceDoc/ATmega48A-PA-88A-PA-168A-PA-328-P-DS-DS40002061B.pdf#page=246"
+        "packagePinout": "https://ww1.microchip.com/downloads/aemDocuments/documents/MCU08/ProductDocuments/DataSheets/ATmega48A-PA-88A-PA-168A-PA-328-P-DS-DS40002061B.pdf#page=12",
+        "pinFunctions": "https://ww1.microchip.com/downloads/aemDocuments/documents/MCU08/ProductDocuments/DataSheets/ATmega48A-PA-88A-PA-168A-PA-328-P-DS-DS40002061B.pdf#page=12",
+        "supplyGuidance": "https://ww1.microchip.com/downloads/aemDocuments/documents/MCU08/ProductDocuments/DataSheets/ATmega48A-PA-88A-PA-168A-PA-328-P-DS-DS40002061B.pdf#page=2",
+        "speedGrades": "https://ww1.microchip.com/downloads/aemDocuments/documents/MCU08/ProductDocuments/DataSheets/ATmega48A-PA-88A-PA-168A-PA-328-P-DS-DS40002061B.pdf#page=2",
+        "supplyAbsolute": "https://ww1.microchip.com/downloads/aemDocuments/documents/MCU08/ProductDocuments/DataSheets/ATmega48A-PA-88A-PA-168A-PA-328-P-DS-DS40002061B.pdf#page=308",
+        "ambientRange": "https://ww1.microchip.com/downloads/aemDocuments/documents/MCU08/ProductDocuments/DataSheets/ATmega48A-PA-88A-PA-168A-PA-328-P-DS-DS40002061B.pdf#page=2",
+        "interfaces": "https://ww1.microchip.com/downloads/aemDocuments/documents/MCU08/ProductDocuments/DataSheets/ATmega48A-PA-88A-PA-168A-PA-328-P-DS-DS40002061B.pdf#page=2",
+        "supportingCircuitry": "https://ww1.microchip.com/downloads/aemDocuments/documents/MCU08/ProductDocuments/DataSheets/ATmega48A-PA-88A-PA-168A-PA-328-P-DS-DS40002061B.pdf#page=246",
+        "ioCurrentAbsolute": "https://ww1.microchip.com/downloads/aemDocuments/documents/MCU08/ProductDocuments/DataSheets/ATmega48A-PA-88A-PA-168A-PA-328-P-DS-DS40002061B.pdf#page=308",
+        "adcReference": "https://ww1.microchip.com/downloads/aemDocuments/documents/MCU08/ProductDocuments/DataSheets/ATmega48A-PA-88A-PA-168A-PA-328-P-DS-DS40002061B.pdf#page=246"
       },
       "documentedBoardPowerPath": false,
       "manufacturerLandPatternComparison": null,
@@ -1660,18 +1708,18 @@
       "name": "ATMEGA328P-AUR",
       "status": "partial",
       "verification": null,
-      "source": "https://ww1.microchip.com/downloads/en/DeviceDoc/ATmega48A-PA-88A-PA-168A-PA-328-P-DS-DS40002061B.pdf#page=12",
+      "source": "https://ww1.microchip.com/downloads/aemDocuments/documents/MCU08/ProductDocuments/DataSheets/ATmega48A-PA-88A-PA-168A-PA-328-P-DS-DS40002061B.pdf#page=12",
       "fieldSources": {
-        "packagePinout": "https://ww1.microchip.com/downloads/en/DeviceDoc/ATmega48A-PA-88A-PA-168A-PA-328-P-DS-DS40002061B.pdf#page=12",
-        "pinFunctions": "https://ww1.microchip.com/downloads/en/DeviceDoc/ATmega48A-PA-88A-PA-168A-PA-328-P-DS-DS40002061B.pdf#page=12",
-        "supplyGuidance": "https://ww1.microchip.com/downloads/en/DeviceDoc/ATmega48A-PA-88A-PA-168A-PA-328-P-DS-DS40002061B.pdf#page=2",
-        "speedGrades": "https://ww1.microchip.com/downloads/en/DeviceDoc/ATmega48A-PA-88A-PA-168A-PA-328-P-DS-DS40002061B.pdf#page=2",
-        "supplyAbsolute": "https://ww1.microchip.com/downloads/en/DeviceDoc/ATmega48A-PA-88A-PA-168A-PA-328-P-DS-DS40002061B.pdf#page=308",
-        "ambientRange": "https://ww1.microchip.com/downloads/en/DeviceDoc/ATmega48A-PA-88A-PA-168A-PA-328-P-DS-DS40002061B.pdf#page=635",
-        "interfaces": "https://ww1.microchip.com/downloads/en/DeviceDoc/ATmega48A-PA-88A-PA-168A-PA-328-P-DS-DS40002061B.pdf#page=2",
-        "supportingCircuitry": "https://ww1.microchip.com/downloads/en/DeviceDoc/ATmega48A-PA-88A-PA-168A-PA-328-P-DS-DS40002061B.pdf#page=246",
-        "ioCurrentAbsolute": "https://ww1.microchip.com/downloads/en/DeviceDoc/ATmega48A-PA-88A-PA-168A-PA-328-P-DS-DS40002061B.pdf#page=308",
-        "adcReference": "https://ww1.microchip.com/downloads/en/DeviceDoc/ATmega48A-PA-88A-PA-168A-PA-328-P-DS-DS40002061B.pdf#page=246"
+        "packagePinout": "https://ww1.microchip.com/downloads/aemDocuments/documents/MCU08/ProductDocuments/DataSheets/ATmega48A-PA-88A-PA-168A-PA-328-P-DS-DS40002061B.pdf#page=12",
+        "pinFunctions": "https://ww1.microchip.com/downloads/aemDocuments/documents/MCU08/ProductDocuments/DataSheets/ATmega48A-PA-88A-PA-168A-PA-328-P-DS-DS40002061B.pdf#page=12",
+        "supplyGuidance": "https://ww1.microchip.com/downloads/aemDocuments/documents/MCU08/ProductDocuments/DataSheets/ATmega48A-PA-88A-PA-168A-PA-328-P-DS-DS40002061B.pdf#page=2",
+        "speedGrades": "https://ww1.microchip.com/downloads/aemDocuments/documents/MCU08/ProductDocuments/DataSheets/ATmega48A-PA-88A-PA-168A-PA-328-P-DS-DS40002061B.pdf#page=2",
+        "supplyAbsolute": "https://ww1.microchip.com/downloads/aemDocuments/documents/MCU08/ProductDocuments/DataSheets/ATmega48A-PA-88A-PA-168A-PA-328-P-DS-DS40002061B.pdf#page=308",
+        "ambientRange": "https://ww1.microchip.com/downloads/aemDocuments/documents/MCU08/ProductDocuments/DataSheets/ATmega48A-PA-88A-PA-168A-PA-328-P-DS-DS40002061B.pdf#page=2",
+        "interfaces": "https://ww1.microchip.com/downloads/aemDocuments/documents/MCU08/ProductDocuments/DataSheets/ATmega48A-PA-88A-PA-168A-PA-328-P-DS-DS40002061B.pdf#page=2",
+        "supportingCircuitry": "https://ww1.microchip.com/downloads/aemDocuments/documents/MCU08/ProductDocuments/DataSheets/ATmega48A-PA-88A-PA-168A-PA-328-P-DS-DS40002061B.pdf#page=246",
+        "ioCurrentAbsolute": "https://ww1.microchip.com/downloads/aemDocuments/documents/MCU08/ProductDocuments/DataSheets/ATmega48A-PA-88A-PA-168A-PA-328-P-DS-DS40002061B.pdf#page=308",
+        "adcReference": "https://ww1.microchip.com/downloads/aemDocuments/documents/MCU08/ProductDocuments/DataSheets/ATmega48A-PA-88A-PA-168A-PA-328-P-DS-DS40002061B.pdf#page=246"
       },
       "documentedBoardPowerPath": false,
       "manufacturerLandPatternComparison": null,
@@ -1698,18 +1746,18 @@
       "name": "ATMEGA328P-PU",
       "status": "partial",
       "verification": null,
-      "source": "https://ww1.microchip.com/downloads/en/DeviceDoc/ATmega48A-PA-88A-PA-168A-PA-328-P-DS-DS40002061B.pdf#page=12",
+      "source": "https://ww1.microchip.com/downloads/aemDocuments/documents/MCU08/ProductDocuments/DataSheets/ATmega48A-PA-88A-PA-168A-PA-328-P-DS-DS40002061B.pdf#page=12",
       "fieldSources": {
-        "packagePinout": "https://ww1.microchip.com/downloads/en/DeviceDoc/ATmega48A-PA-88A-PA-168A-PA-328-P-DS-DS40002061B.pdf#page=12",
-        "pinFunctions": "https://ww1.microchip.com/downloads/en/DeviceDoc/ATmega48A-PA-88A-PA-168A-PA-328-P-DS-DS40002061B.pdf#page=12",
-        "supplyGuidance": "https://ww1.microchip.com/downloads/en/DeviceDoc/ATmega48A-PA-88A-PA-168A-PA-328-P-DS-DS40002061B.pdf#page=2",
-        "speedGrades": "https://ww1.microchip.com/downloads/en/DeviceDoc/ATmega48A-PA-88A-PA-168A-PA-328-P-DS-DS40002061B.pdf#page=2",
-        "supplyAbsolute": "https://ww1.microchip.com/downloads/en/DeviceDoc/ATmega48A-PA-88A-PA-168A-PA-328-P-DS-DS40002061B.pdf#page=308",
-        "ambientRange": "https://ww1.microchip.com/downloads/en/DeviceDoc/ATmega48A-PA-88A-PA-168A-PA-328-P-DS-DS40002061B.pdf#page=635",
-        "interfaces": "https://ww1.microchip.com/downloads/en/DeviceDoc/ATmega48A-PA-88A-PA-168A-PA-328-P-DS-DS40002061B.pdf#page=2",
-        "supportingCircuitry": "https://ww1.microchip.com/downloads/en/DeviceDoc/ATmega48A-PA-88A-PA-168A-PA-328-P-DS-DS40002061B.pdf#page=246",
-        "ioCurrentAbsolute": "https://ww1.microchip.com/downloads/en/DeviceDoc/ATmega48A-PA-88A-PA-168A-PA-328-P-DS-DS40002061B.pdf#page=308",
-        "adcReference": "https://ww1.microchip.com/downloads/en/DeviceDoc/ATmega48A-PA-88A-PA-168A-PA-328-P-DS-DS40002061B.pdf#page=246"
+        "packagePinout": "https://ww1.microchip.com/downloads/aemDocuments/documents/MCU08/ProductDocuments/DataSheets/ATmega48A-PA-88A-PA-168A-PA-328-P-DS-DS40002061B.pdf#page=12",
+        "pinFunctions": "https://ww1.microchip.com/downloads/aemDocuments/documents/MCU08/ProductDocuments/DataSheets/ATmega48A-PA-88A-PA-168A-PA-328-P-DS-DS40002061B.pdf#page=12",
+        "supplyGuidance": "https://ww1.microchip.com/downloads/aemDocuments/documents/MCU08/ProductDocuments/DataSheets/ATmega48A-PA-88A-PA-168A-PA-328-P-DS-DS40002061B.pdf#page=2",
+        "speedGrades": "https://ww1.microchip.com/downloads/aemDocuments/documents/MCU08/ProductDocuments/DataSheets/ATmega48A-PA-88A-PA-168A-PA-328-P-DS-DS40002061B.pdf#page=2",
+        "supplyAbsolute": "https://ww1.microchip.com/downloads/aemDocuments/documents/MCU08/ProductDocuments/DataSheets/ATmega48A-PA-88A-PA-168A-PA-328-P-DS-DS40002061B.pdf#page=308",
+        "ambientRange": "https://ww1.microchip.com/downloads/aemDocuments/documents/MCU08/ProductDocuments/DataSheets/ATmega48A-PA-88A-PA-168A-PA-328-P-DS-DS40002061B.pdf#page=2",
+        "interfaces": "https://ww1.microchip.com/downloads/aemDocuments/documents/MCU08/ProductDocuments/DataSheets/ATmega48A-PA-88A-PA-168A-PA-328-P-DS-DS40002061B.pdf#page=2",
+        "supportingCircuitry": "https://ww1.microchip.com/downloads/aemDocuments/documents/MCU08/ProductDocuments/DataSheets/ATmega48A-PA-88A-PA-168A-PA-328-P-DS-DS40002061B.pdf#page=246",
+        "ioCurrentAbsolute": "https://ww1.microchip.com/downloads/aemDocuments/documents/MCU08/ProductDocuments/DataSheets/ATmega48A-PA-88A-PA-168A-PA-328-P-DS-DS40002061B.pdf#page=308",
+        "adcReference": "https://ww1.microchip.com/downloads/aemDocuments/documents/MCU08/ProductDocuments/DataSheets/ATmega48A-PA-88A-PA-168A-PA-328-P-DS-DS40002061B.pdf#page=246"
       },
       "documentedBoardPowerPath": false,
       "manufacturerLandPatternComparison": null,
@@ -1734,19 +1782,27 @@
       "id": "physical:682b9066ec68d40682ee",
       "variant": "digikey-kicad:ON Semiconductor:BSS138LT1G:digikey-footprints:SOT-23-3",
       "name": "BSS138LT1G",
-      "status": "partial",
-      "verification": null,
-      "source": "https://www.onsemi.com/download/data-sheet/pdf/bss138lt1-d.pdf#page=6",
+      "status": "verified",
+      "verification": {
+        "scope": "manufacturer-device-profile",
+        "revision": "BSS138LT1/D Rev 15, September 2026; orderable BSS138LT1G, SOT-23",
+        "source": "https://www.onsemi.com/download/data-sheet/pdf/bss138lt1-d.pdf"
+      },
+      "source": "https://www.onsemi.com/download/data-sheet/pdf/bss138lt1-d.pdf#page=1",
       "fieldSources": {
-        "packagePinout": "https://www.onsemi.com/download/data-sheet/pdf/bss138lt1-d.pdf#page=6",
-        "pinFunctions": "https://www.onsemi.com/download/data-sheet/pdf/bss138lt1-d.pdf#page=6",
+        "packagePinout": "https://www.onsemi.com/download/data-sheet/pdf/bss138lt1-d.pdf#page=1",
+        "pinFunctions": "https://www.onsemi.com/download/data-sheet/pdf/bss138lt1-d.pdf#page=1",
         "drainVoltageMax": "https://www.onsemi.com/download/data-sheet/pdf/bss138lt1-d.pdf#page=1",
         "drainCurrentMaxA": "https://www.onsemi.com/download/data-sheet/pdf/bss138lt1-d.pdf#page=1",
         "powerWatts": "https://www.onsemi.com/download/data-sheet/pdf/bss138lt1-d.pdf#page=1",
         "junctionMaximumC": "https://www.onsemi.com/download/data-sheet/pdf/bss138lt1-d.pdf#page=1",
         "thermalResistanceCPerW": "https://www.onsemi.com/download/data-sheet/pdf/bss138lt1-d.pdf#page=1",
         "onResistanceOhms": "https://www.onsemi.com/download/data-sheet/pdf/bss138lt1-d.pdf#page=2",
-        "gateVoltage": "https://www.onsemi.com/download/data-sheet/pdf/bss138lt1-d.pdf#page=1"
+        "gateVoltage": "https://www.onsemi.com/download/data-sheet/pdf/bss138lt1-d.pdf#page=1",
+        "thermalResistance": "https://www.onsemi.com/download/data-sheet/pdf/bss138lt1-d.pdf#page=1",
+        "currentGuidance": "https://www.onsemi.com/download/data-sheet/pdf/bss138lt1-d.pdf#page=1",
+        "function": "https://www.onsemi.com/download/data-sheet/pdf/bss138lt1-d.pdf#page=1",
+        "supportingCircuitry": "https://www.onsemi.com/download/data-sheet/pdf/bss138lt1-d.pdf#page=2"
       },
       "documentedBoardPowerPath": false,
       "manufacturerLandPatternComparison": null,
@@ -1760,9 +1816,9 @@
       "pcbNetOnlyMatches": 0,
       "pcbSource": null,
       "unknownFields": [
-        "land-pattern manufacturing validation",
-        "actual operating conditions",
-        "complete thermal model"
+        "actual circuit operating conditions",
+        "assembled board cooling and manufacturing suitability",
+        "silicon lot revision"
       ],
       "conflicts": []
     },
@@ -1770,8 +1826,12 @@
       "id": "physical:571bdb2d54b03a5749f6",
       "variant": "digikey-kicad:STMicroelectronics:L7805CV:digikey-footprints:TO-220-3",
       "name": "L7805CV",
-      "status": "partial",
-      "verification": null,
+      "status": "verified",
+      "verification": {
+        "scope": "manufacturer-device-profile",
+        "revision": "DS0422 Rev 38, February 2025; orderable L7805CV, TO-220",
+        "source": "https://www.st.com/resource/en/datasheet/l78.pdf"
+      },
       "source": "https://www.st.com/resource/en/datasheet/l78.pdf#page=3",
       "fieldSources": {
         "packagePinout": "https://www.st.com/resource/en/datasheet/l78.pdf#page=3",
@@ -1780,7 +1840,10 @@
         "inputVoltage": "https://www.st.com/resource/en/datasheet/l78.pdf#page=13",
         "inputAbsolute": "https://www.st.com/resource/en/datasheet/l78.pdf#page=4",
         "thermalResistance": "https://www.st.com/resource/en/datasheet/l78.pdf#page=4",
-        "supportingCircuitry": "https://www.st.com/resource/en/datasheet/l78.pdf#page=13"
+        "supportingCircuitry": "https://www.st.com/resource/en/datasheet/l78.pdf#page=13",
+        "currentGuidance": "https://www.st.com/resource/en/datasheet/l78.pdf#page=1",
+        "function": "https://www.st.com/resource/en/datasheet/l78.pdf#page=3",
+        "bypass": "https://www.st.com/resource/en/datasheet/l78.pdf#page=22"
       },
       "documentedBoardPowerPath": false,
       "manufacturerLandPatternComparison": null,
@@ -1794,9 +1857,9 @@
       "pcbNetOnlyMatches": 0,
       "pcbSource": null,
       "unknownFields": [
-        "land-pattern manufacturing validation",
-        "actual operating conditions",
-        "complete thermal model"
+        "actual circuit operating conditions",
+        "assembled board cooling and manufacturing suitability",
+        "silicon lot revision"
       ],
       "conflicts": []
     },
@@ -1804,8 +1867,12 @@
       "id": "physical:83b05c89de74fa622035",
       "variant": "digikey-kicad:Texas Instruments:LM324ADR:digikey-footprints:SOIC-14_W3.9mm",
       "name": "LM324ADR",
-      "status": "partial",
-      "verification": null,
+      "status": "verified",
+      "verification": {
+        "scope": "manufacturer-device-profile",
+        "revision": "SLOS066AE, September 2025; orderable LM324ADR, SOIC-14",
+        "source": "https://www.ti.com/lit/ds/symlink/lm324.pdf"
+      },
       "source": "https://www.ti.com/lit/ds/symlink/lm324.pdf#page=3",
       "fieldSources": {
         "packagePinout": "https://www.ti.com/lit/ds/symlink/lm324.pdf#page=3",
@@ -1814,7 +1881,11 @@
         "commonMode": "https://www.ti.com/lit/ds/symlink/lm324.pdf#page=6",
         "supplyAbsolute": "https://www.ti.com/lit/ds/symlink/lm324.pdf#page=5",
         "ambientRange": "https://www.ti.com/lit/ds/symlink/lm324.pdf#page=6",
-        "landPatternComparison": "https://www.ti.com/lit/ds/symlink/lm324.pdf#page=50"
+        "landPatternComparison": "https://www.ti.com/lit/ds/symlink/lm324.pdf#page=50",
+        "thermalResistance": "https://www.ti.com/lit/ds/symlink/lm324.pdf#page=6",
+        "currentGuidance": "https://www.ti.com/lit/ds/symlink/lm324.pdf#page=4",
+        "function": "https://www.ti.com/lit/ds/symlink/lm324.pdf#page=3",
+        "bypass": "https://www.ti.com/lit/ds/symlink/lm324.pdf#page=26"
       },
       "documentedBoardPowerPath": false,
       "manufacturerLandPatternComparison": {
@@ -1840,9 +1911,9 @@
       "pcbNetOnlyMatches": 0,
       "pcbSource": null,
       "unknownFields": [
-        "land-pattern manufacturing validation",
-        "actual operating conditions",
-        "complete thermal model"
+        "actual circuit operating conditions",
+        "assembled board cooling and manufacturing suitability",
+        "silicon lot revision"
       ],
       "conflicts": []
     },
@@ -1850,8 +1921,12 @@
       "id": "physical:2175694b7550da13504c",
       "variant": "digikey-kicad:Texas Instruments:LM324AN:digikey-footprints:DIP-14_W3mm",
       "name": "LM324AN",
-      "status": "partial",
-      "verification": null,
+      "status": "verified",
+      "verification": {
+        "scope": "manufacturer-device-profile",
+        "revision": "SLOS066AE, September 2025; orderable LM324AN, PDIP-14",
+        "source": "https://www.ti.com/lit/ds/symlink/lm324.pdf"
+      },
       "source": "https://www.ti.com/lit/ds/symlink/lm324.pdf#page=3",
       "fieldSources": {
         "packagePinout": "https://www.ti.com/lit/ds/symlink/lm324.pdf#page=3",
@@ -1859,7 +1934,11 @@
         "operatingVoltage": "https://www.ti.com/lit/ds/symlink/lm324.pdf#page=6",
         "commonMode": "https://www.ti.com/lit/ds/symlink/lm324.pdf#page=6",
         "supplyAbsolute": "https://www.ti.com/lit/ds/symlink/lm324.pdf#page=5",
-        "ambientRange": "https://www.ti.com/lit/ds/symlink/lm324.pdf#page=6"
+        "ambientRange": "https://www.ti.com/lit/ds/symlink/lm324.pdf#page=6",
+        "thermalResistance": "https://www.ti.com/lit/ds/symlink/lm324.pdf#page=6",
+        "currentGuidance": "https://www.ti.com/lit/ds/symlink/lm324.pdf#page=4",
+        "function": "https://www.ti.com/lit/ds/symlink/lm324.pdf#page=3",
+        "bypass": "https://www.ti.com/lit/ds/symlink/lm324.pdf#page=26"
       },
       "documentedBoardPowerPath": false,
       "manufacturerLandPatternComparison": null,
@@ -1873,9 +1952,9 @@
       "pcbNetOnlyMatches": 0,
       "pcbSource": null,
       "unknownFields": [
-        "land-pattern manufacturing validation",
-        "actual operating conditions",
-        "complete thermal model"
+        "actual circuit operating conditions",
+        "assembled board cooling and manufacturing suitability",
+        "silicon lot revision"
       ],
       "conflicts": []
     },
@@ -1883,8 +1962,12 @@
       "id": "physical:eac06cbdea6286bafb5a",
       "variant": "digikey-kicad:Texas Instruments:LM358DR:digikey-footprints:SOIC-8_W3.9mm",
       "name": "LM358DR",
-      "status": "partial",
-      "verification": null,
+      "status": "verified",
+      "verification": {
+        "scope": "manufacturer-device-profile",
+        "revision": "SLOS068AB, October 2024; orderable LM358DR, SOIC-8",
+        "source": "https://www.ti.com/lit/ds/symlink/lm358.pdf"
+      },
       "source": "https://www.ti.com/lit/ds/symlink/lm358.pdf#page=3",
       "fieldSources": {
         "packagePinout": "https://www.ti.com/lit/ds/symlink/lm358.pdf#page=3",
@@ -1894,7 +1977,11 @@
         "commonMode": "https://www.ti.com/lit/ds/symlink/lm358.pdf#page=5",
         "ambientRange": "https://www.ti.com/lit/ds/symlink/lm358.pdf#page=5",
         "supportingCircuitry": "https://www.ti.com/lit/ds/symlink/lm358.pdf#page=24",
-        "landPatternComparison": "https://www.ti.com/lit/ds/symlink/lm358.pdf#page=55"
+        "landPatternComparison": "https://www.ti.com/lit/ds/symlink/lm358.pdf#page=55",
+        "thermalResistance": "https://www.ti.com/lit/ds/symlink/lm358.pdf#page=5",
+        "currentGuidance": "https://www.ti.com/lit/ds/symlink/lm358.pdf#page=4",
+        "function": "https://www.ti.com/lit/ds/symlink/lm358.pdf#page=3",
+        "bypass": "https://www.ti.com/lit/ds/symlink/lm358.pdf#page=28"
       },
       "documentedBoardPowerPath": false,
       "manufacturerLandPatternComparison": {
@@ -1920,9 +2007,9 @@
       "pcbNetOnlyMatches": 0,
       "pcbSource": null,
       "unknownFields": [
-        "land-pattern manufacturing validation",
-        "actual operating conditions",
-        "complete thermal model"
+        "actual circuit operating conditions",
+        "assembled board cooling and manufacturing suitability",
+        "silicon lot revision"
       ],
       "conflicts": []
     },
@@ -2003,8 +2090,12 @@
       "id": "physical:1b4755cdaa52afb7e323",
       "variant": "digikey-kicad:Texas Instruments:NE555DR:digikey-footprints:SOIC-8_W3.9mm",
       "name": "NE555DR",
-      "status": "partial",
-      "verification": null,
+      "status": "verified",
+      "verification": {
+        "scope": "manufacturer-device-profile",
+        "revision": "SLFS022K, Rev K; orderable NE555DR, SOIC-8",
+        "source": "https://www.ti.com/lit/ds/symlink/ne555.pdf"
+      },
       "source": "https://www.ti.com/lit/ds/symlink/ne555.pdf#page=3",
       "fieldSources": {
         "packagePinout": "https://www.ti.com/lit/ds/symlink/ne555.pdf#page=3",
@@ -2014,7 +2105,10 @@
         "outputCurrent": "https://www.ti.com/lit/ds/symlink/ne555.pdf#page=4",
         "ambientRange": "https://www.ti.com/lit/ds/symlink/ne555.pdf#page=4",
         "thermalResistance": "https://www.ti.com/lit/ds/symlink/ne555.pdf#page=5",
-        "landPatternComparison": "https://www.ti.com/lit/ds/symlink/ne555.pdf#page=29"
+        "landPatternComparison": "https://www.ti.com/lit/ds/symlink/ne555.pdf#page=29",
+        "outputCurrentAbsolute": "https://www.ti.com/lit/ds/symlink/ne555.pdf#page=4",
+        "function": "https://www.ti.com/lit/ds/symlink/ne555.pdf#page=3",
+        "bypass": "https://www.ti.com/lit/ds/symlink/ne555.pdf"
       },
       "documentedBoardPowerPath": false,
       "manufacturerLandPatternComparison": {
@@ -2040,9 +2134,9 @@
       "pcbNetOnlyMatches": 0,
       "pcbSource": null,
       "unknownFields": [
-        "land-pattern manufacturing validation",
-        "actual operating conditions",
-        "complete thermal model"
+        "actual circuit operating conditions",
+        "assembled board cooling and manufacturing suitability",
+        "silicon lot revision"
       ],
       "conflicts": []
     },

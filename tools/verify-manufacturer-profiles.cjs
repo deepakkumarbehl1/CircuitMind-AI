@@ -1,6 +1,8 @@
 const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto'),vm=require('node:vm')
 const {DOMParser}=require('@xmldom/xmldom')
-const {manufacturerReviews,reviewGeometry}=require('../device-electrical-evidence')
+const {manufacturerReviews,reviewGeometry,reviewLandOverlap}=require('../device-electrical-evidence')
+const measuredLands=require('./verify-package-land-patterns.cjs').verify(rootPath())
+function rootPath(){return path.resolve(__dirname,'..')}
 const {summarize}=require('./audit-electrical-coverage.cjs')
 const assert=require('node:assert/strict')
 const root=path.resolve(__dirname,'..'),context={window:{addEventListener(){}},document:{getElementById(){return null}}}
@@ -35,7 +37,21 @@ for(const [id,review] of Object.entries(manufacturerReviews)){
   const projected=distance([x.x*p.widthMM/p.w,x.y*p.heightMM/p.h],[y.x*p.widthMM/p.w,y.y*p.heightMM/p.h])
   assert.ok(Math.abs(projected-distance(pa,pb))<.02,review.name+' pad '+a+'/'+b)
  }
+ const overlap=review.geometry.leadEnvelope?reviewLandOverlap(p,review.geometry):null
+ if(review.geometry.leadEnvelope){
+  assert.ok(overlap)
+  if(review.geometry.kind==='triangle'){
+   const expected={'1':[-1.05,-.95],'2':[-1.05,.95],'3':[1.05,0]}
+   for(const rect of Array.from(xml.getElementsByTagName('rect'))){
+    const id=rect.getElementsByTagName('title')[0]?.textContent.match(/^Pad (\d+)$/)?.[1]
+    if(!id)continue
+    const w=Number(rect.getAttribute('width')),h=Number(rect.getAttribute('height'))
+    const x=Number(rect.getAttribute('x'))+w/2,y=Number(rect.getAttribute('y'))+h/2
+    assert.ok(Math.abs(w-1.3)<1e-6&&Math.abs(h-.6)<1e-6&&Math.abs(x-expected[id][0])<1e-6&&Math.abs(y-expected[id][1])<1e-6,'SOT-23 land '+id)
+   }
+  }else assert.ok(measuredLands.some(l=>l.hash===path.basename(review.asset,'.svg')))
+ }
  results.push({name:p.name,variant:p.variant,source:review.source,artworkSha256:path.basename(review.asset,'.svg'),
-  pads:pads.size,geometry:reviewGeometry(p,review.geometry),scope:'generated package terminal projection'})
+  pads:pads.size,geometry:reviewGeometry(p,review.geometry),...(overlap?{leadOverlap:overlap}:{}),scope:'generated package terminal projection'})
 }
 console.log(JSON.stringify({verified:results.length,results},null,2))

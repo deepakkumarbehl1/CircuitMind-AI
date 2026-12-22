@@ -1074,6 +1074,14 @@ function edit(){
        list.append(item)
       }
       const scope=document.createElement('p');scope.textContent='This review covers the documented device and generated package projection. Verify the actual circuit, assembly and cooling separately.'
+      if(evidence.verification.leadOverlap){
+       const overlap=evidence.verification.leadOverlap,note=document.createElement('p')
+       note.textContent='Centered lead overlap · '+overlap.minimumAcrossMm+' mm across, '+overlap.minimumAlongMm+' mm along. Land pattern and assembly tolerances require separate review.'
+       if(/^https:\/\/www\.(ti|onsemi)\.com\//i.test(overlap.source||'')){
+        const link=document.createElement('a');link.href=overlap.source;link.target='_blank';link.rel='noopener noreferrer';link.textContent=' Package drawing ↗';note.append(link)
+       }
+       review.append(note)
+      }
       review.append(scope);evidenceBody.append(review)
      }
 

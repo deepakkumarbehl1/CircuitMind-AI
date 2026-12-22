@@ -17,7 +17,7 @@ test('exact timer and MOSFET packages match source pinouts, with drift rejected'
   ['BSS138LT1G','physical:682b9066ec68d40682ee',3],['LM358P','physical:bd0aa1b8cce05bb495cc',8]]){
   const p=lib.search(name).find(p=>p.id===id),e=p.libraryElectricalEvidence
   assert.equal(e.packagePinout.matchedPins,count);assert.equal(summarize(p).packagePinoutMatches,count)
-  assert.equal(summarize(p).status,['NE555P','LM358P'].includes(name)?'verified':'partial');assert.equal(evidenceFor({...p,variant:'other'}),null)
+  assert.equal(summarize(p).status,'verified');assert.equal(evidenceFor({...p,variant:'other'}),null)
   assert.equal(evidenceFor({...p,pads:p.pads.map((q,i)=>i?q:{...q,x:q.x+1})}),null)
   if(name==='LM358P'){
    assert.equal(p.pads.find(q=>q.id==='4').label,'V−');assert.equal(p.pads.find(q=>q.id==='4').kind,'power')
@@ -78,6 +78,9 @@ test('TI NAND and ST regulator bind exact packages and enforce sourced electrica
   assert.equal(evidenceFor({...p,pads:p.pads.map((q,i)=>i?q:{...q,x:q.x+1})}),null)
  }
  assert.equal(regulator.libraryElectricalEvidence.fields.outputVoltage.ratingType,'characterized-range')
+ assert.equal(summarize(regulator).status,'verified')
+ assert.equal(regulator.libraryElectricalEvidence.fields.thermalResistance.value,'50 °C/W θJA; 5 °C/W θJC')
+ assert.deepEqual(Array.from(regulator.libraryElectricalEvidence.supportingRequirements,r=>r.value),['330 nF','100 nF'])
  const load={name:nand.name,definition:nand,electricalEvidence:nand.libraryElectricalEvidence,
   stressOperating:{terminalVoltages:{'14':{volts:4.5,reference:'bench'},'7':{volts:0,reference:'bench'},
    '1':{volts:3.15,reference:'bench',logicState:'high'}}}}
@@ -99,7 +102,7 @@ test('additional TI logic and amplifier packages retain exact pin functions and 
   ['LM358DR','eac06cbdea6286bafb5a',8],['LM324AN','2175694b7550da13504c',14],['LM324ADR','83b05c89de74fa622035',14]]){
   const p=lib.search(name).find(p=>p.id==='physical:'+id)
   assert.ok(p,name);assert.equal(summarize(p).packagePinoutMatches,count,name)
-  assert.equal(summarize(p).status,['SN74HC04N','SN74HC08N'].includes(name)?'verified':'partial');assert.equal(evidenceFor({...p,variant:'different'}),null)
+  assert.equal(summarize(p).status,'verified');assert.equal(evidenceFor({...p,variant:'different'}),null)
   if(name==='SN74HC04N')assert.deepEqual(Array.from(p.libraryElectricalEvidence.logicInputGuidance.pinIds),['1','3','5','9','11','13'])
   if(name.startsWith('LM324')){
    assert.equal(p.pads.find(q=>q.id==='11').label,'VCC−')
@@ -131,7 +134,7 @@ test('TI example land patterns are compared without certifying alternate footpri
   assert.ok(p,name)
   assert.equal(p.libraryElectricalEvidence.landPatternComparison.matchesExample,false)
   assert.match(p.libraryElectricalEvidence.fields.landPatternComparison.source,/^https:\/\/www\.ti\.com\//)
-  assert.equal(summarize(p).status,'partial')
+  assert.equal(summarize(p).status,'verified')
   assert.equal(evidenceFor({...p,asset:'/assets/parts/other.svg'}),null)
  }
 })
@@ -171,7 +174,7 @@ test('Trinamic exact package tables bind independent motor and logic supply chec
 test('manufacturer reviews verify exact device profiles and reject incomplete or changed evidence',()=>{
  const lib=registry(),{manufacturerReviews,reviewGeometry,applyManufacturerReview}=require('./device-electrical-evidence')
  const signature=require('./pin-agreement-signature')
- for(const [name,id,thermal] of [['SN74HC00N','physical:d5e7f4ce2226a50a4fa5','57.5'],['SN74HC04N','physical:1cecf9e6aa1a5f7998f5','60.7'],['NE555P','physical:27d764b6a757a2c36ca2','98.5'],['SN74HC08N','physical:02734db0489704292b37','66'],['LM358P','physical:bd0aa1b8cce05bb495cc','80.9']]){
+ for(const [name,id,thermal] of [['SN74HC00N','physical:d5e7f4ce2226a50a4fa5','57.5'],['SN74HC04N','physical:1cecf9e6aa1a5f7998f5','60.7'],['NE555P','physical:27d764b6a757a2c36ca2','98.5'],['SN74HC08N','physical:02734db0489704292b37','66'],['LM358P','physical:bd0aa1b8cce05bb495cc','80.9'],['LM324AN','physical:2175694b7550da13504c','83.5']]){
   const p=lib.search(name).find(p=>p.id===id),e=p.libraryElectricalEvidence,r=manufacturerReviews[id]
   assert.equal(e.status,'verified');assert.equal(summarize(p).status,'verified')
   assert.equal(e.verification.scope,'manufacturer-device-profile')
@@ -188,4 +191,37 @@ test('manufacturer reviews verify exact device profiles and reject incomplete or
   assert.equal(evidenceFor({...p,asset:'/changed.svg'}),null)
   assert.equal(summarize({...p,libraryElectricalEvidence:{...e,conflicts:['disputed']}}).status,'partial')
  }
+})
+
+test('surface-mount reviews require physical lead overlap and retain alternate land-pattern limitations',()=>{
+ const lib=registry(),{manufacturerReviews,reviewLandOverlap}=require('./device-electrical-evidence')
+ for(const [name,id] of [['NE555DR','physical:1b4755cdaa52afb7e323'],['LM358DR','physical:eac06cbdea6286bafb5a'],['LM324ADR','physical:83b05c89de74fa622035']]){
+  const p=lib.search(name).find(p=>p.id===id),r=manufacturerReviews[id],e=p.libraryElectricalEvidence
+  assert.equal(summarize(p).status,'verified')
+  const overlap=reviewLandOverlap(p,r.geometry)
+  assert.ok(overlap.minimumAcrossMm>0&&overlap.minimumAlongMm>0)
+  assert.equal(overlap.landPatternMatchesExample,false)
+  assert.deepEqual({...e.verification.leadOverlap},overlap)
+  assert.equal(reviewLandOverlap(p,{...r.geometry,leadEnvelope:{...r.geometry.leadEnvelope,length:[.01,.02]}}),null)
+  assert.equal(reviewLandOverlap(p,{...r.geometry,leadEnvelope:{...r.geometry.leadEnvelope,width:null}}),null)
+  assert.equal(summarize({...p,libraryElectricalEvidence:{...e,verification:{...e.verification,leadOverlap:null}}}).status,'partial')
+ }
+ const p=lib.search('BSS138LT1G').find(p=>p.id==='physical:682b9066ec68d40682ee')
+ const r=manufacturerReviews[p.id],overlap=reviewLandOverlap(p,r.geometry)
+ assert.equal(overlap.minimumAcrossMm,.03)
+ assert.equal(overlap.landPatternMatchesExample,null)
+ assert.equal(p.libraryElectricalEvidence.fields.thermalResistance.value,'556 °C/W θJA')
+ assert.equal(p.libraryElectricalEvidence.supportingRequirements.length,0)
+ assert.equal(reviewLandOverlap({...p,asset:'/assets/parts/other.svg'},r.geometry),null)
+ assert.equal(reviewLandOverlap(p,{...r.geometry,leadEnvelope:{...r.geometry.leadEnvelope,length:[.01,.02]}}),null)
+})
+
+test('AVR evidence links use the accessible manufacturer datasheet and temperature page',()=>{
+ const lib=registry()
+ const p=lib.search('ATMEGA328P-PU').find(p=>p.id==='physical:d4830455fe537033ec91')
+ const e=p.libraryElectricalEvidence
+ assert.equal(summarize(p).status,'partial')
+ assert.match(e.fields.ambientRange.source,/^https:\/\/ww1\.microchip\.com\/downloads\/aemDocuments\/.+\.pdf#page=2$/)
+ assert.match(e.fields.supplyAbsolute.source,/#page=308$/)
+ assert.equal(e.packagePinout.matchedPins,28)
 })
