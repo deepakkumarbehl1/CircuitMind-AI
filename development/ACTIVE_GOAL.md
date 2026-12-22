@@ -653,3 +653,5 @@ The [production verification](../competition/verification/visual-usability/final
 [RTC and multiplexer trace review](../competition/sessions/rtc-multiplexer-trace-review.md) records 13 source PCB layouts and 12 power-path traces overall. Full board verification remains open.
 
 [Instrumentation amplifier review](../competition/sessions/instrumentation-amplifier-review.md) adds AD620ANZ and AD623ANZ device profiles and browser correction evidence. Assembled circuit suitability remains unverified.
+
+[Axial Schottky review](../competition/sessions/axial-schottky-review.md) adds two reviewed device profiles and fixes conditioned-rating saves. Actual cooling remains unverified.

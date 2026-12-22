@@ -27,7 +27,7 @@ for(const [id,review] of Object.entries(manufacturerReviews)){
  const xml=new DOMParser().parseFromString(bytes.toString('utf8'),'image/svg+xml')
  const pads=new Map()
  for(const rect of Array.from(xml.getElementsByTagName('rect'))){
-  const title=rect.getElementsByTagName('title')[0],match=title?.textContent.match(/^Pad (\d+)$/)
+  const title=rect.getElementsByTagName('title')[0],match=title?.textContent.match(/^Pad ([A-Z0-9]+)$/)
   if(!match)continue
   pads.set(match[1],[Number(rect.getAttribute('x'))+Number(rect.getAttribute('width'))/2,
    Number(rect.getAttribute('y'))+Number(rect.getAttribute('height'))/2])

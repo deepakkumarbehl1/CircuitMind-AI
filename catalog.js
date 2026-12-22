@@ -152,7 +152,7 @@
    p.internalBusEvidence={source:tie.source,status:'manufacturer-pinout'}
    sourceBuses.set(p.id.slice('physical:'.length)+'|'+p.variant+'|'+p.asset.match(/\/([a-f0-9]{64})\.svg$/)?.[1],p.internalBusEvidence)
   }
-  if(evidence.componentKind==='bare-ic')p.profileKind='bare-ic'
+  if(['bare-ic','discrete-component'].includes(evidence.componentKind))p.profileKind=evidence.componentKind
   // Manufacturer names may replace generic source labels only after the exact
   // package geometry and original pin numbers have been checked.
   if(evidence.documentedLabels||evidence.documentedKinds)p.pads=p.pads.map(pin=>({...pin,label:evidence.documentedLabels?.[pin.id]||pin.label,

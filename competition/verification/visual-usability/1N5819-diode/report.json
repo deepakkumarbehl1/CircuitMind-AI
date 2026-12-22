@@ -1,0 +1,10 @@
+{
+  "name": "1N5819",
+  "wires": 2,
+  "volts": 3.3,
+  "verified": "verified",
+  "reverse": 40,
+  "faultDetected": true,
+  "corrected": true,
+  "errors": []
+}

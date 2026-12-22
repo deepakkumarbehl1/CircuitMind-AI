@@ -12,6 +12,29 @@ function registry(){
 }
 const lib=registry(),devices=lib.search('ATmega328P').filter(p=>p.libraryElectricalEvidence?.packagePinout)
 
+test('reviewed axial Schottky variants bind polarity and distinct reverse limits to circuit stress',()=>{
+ const {applyElectricalEvidence}=require('./electrical-bridge')
+ for(const [name,reverse] of [['1N5817',20],['1N5819',40]]){
+  const p=lib.search(name).find(p=>p.name===name),e=p.libraryElectricalEvidence
+  assert.equal(summarize(p).status,'verified');assert.equal(p.profileKind,'discrete-component')
+  assert.equal(p.pads.find(q=>q.id==='K').label,'Cathode')
+  assert.equal(evidenceFor({...p,variant:'other'}),null)
+  const load={id:'diode',name,definition:p,electricalEvidence:e,stressOperating:{forwardCurrentA:1,reference:'bench'}}
+  applyElectricalEvidence(load)
+  assert.deepEqual(Array.from(load.stressRatings.pins),['A','K'])
+  assert.equal(load.stressRatings.reverseVoltageMax.value,reverse)
+  const nets=[{actualVoltage:0,reference:'bench',terminals:[{component:'diode',pin:'A'}]},
+   {actualVoltage:reverse,reference:'bench',terminals:[{component:'diode',pin:'K'}]}]
+  const scan=()=>inspectElectricalSafety({loads:[load],nets}).findings
+  assert.ok(!scan().some(f=>f.rule.startsWith('CM-DIODE-')))
+  nets[1].actualVoltage=reverse+1;load.stressOperating.forwardCurrentA=1.1
+  assert.ok(scan().some(f=>f.rule==='CM-DIODE-001'))
+  assert.ok(scan().some(f=>f.rule==='CM-DIODE-002'))
+  load.stressOperating.forwardCurrentA=undefined
+  assert.ok(scan().some(f=>f.rule==='CM-DIODE-001'&&f.severity==='Unknown'))
+ }
+})
+
 test('instrumentation amplifiers retain exact pinout, distinct rails and source scope',()=>{
  for(const [name,min,max,gain] of [['AD620ANZ',4.6,36,'49.4 kΩ'],['AD623ANZ',2.7,12,'100 kΩ']]){
   const p=lib.search(name).find(p=>p.name===name),e=p.libraryElectricalEvidence

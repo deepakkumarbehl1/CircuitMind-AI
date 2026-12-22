@@ -70,6 +70,11 @@
   const e=load?.electricalEvidence
   if(!e)return load
   const fields=e.fields||{}
+  if(!load.stressRatings&&e.stressProfile?.kind==='diode'&&
+     Array.isArray(e.stressProfile.pins)&&e.stressProfile.pins.length===2&&
+     e.stressProfile.pins.every(id=>load.definition?.pads?.some(p=>p.id===id))){
+   load.stressRatings={kind:'diode',pins:e.stressProfile.pins.slice()}
+  }
   load.electricalProfile={identity:e.identity||'unknown',variant:e.variant||e.identity||'unknown',identityRecord:e.identityRecord||null,fields,conditions:e.conditions||[],source:e.source||e.sources?.[0]||null,sources:e.sources||[],conflicts:e.conflicts||[],validation:e.validation||null,evidence:e.evidence||[],unknownFields:e.unknownFields||[],document:e.document||null,registryProfile:e.registryProfile||null,status:e.status||'unknown'}
   // `limit` is an explicit receiver input bound used by the legacy GPIO audit;
   // the actual signal voltage remains untouched.

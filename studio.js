@@ -837,7 +837,9 @@ function renderStressInspector(load){
     ...(load.electricalEvidence.boardPowerPath.regulatorLimits.externalOutputGuidance?['boardExternalOutputCurrentA']:[])]:[])]){
    if(key==='gateDrivePolarity')conditions[key]=option(form,'Documented on-state gate drive polarity',
     [['positive','Positive VGS'],['negative','Negative VGS']],operating[key])
-   else conditions[key]=field(regulatorLabels[key]?regulatorDetails:form,regulatorLabels[key]||labelFor(key)+' (operating input)',key.endsWith('Condition')||key.endsWith('Source')?'text':'number',operating[key])
+   else conditions[key]=field(regulatorLabels[key]?regulatorDetails:form,regulatorLabels[key]||
+    (kind.value==='diode'&&key==='forwardCurrentA'?'Average rectified forward current (A)':labelFor(key)+' (operating input)'),
+    key.endsWith('Condition')||key.endsWith('Source')?'text':'number',operating[key])
   }
   const charging=option(form,'Charging scenario',[['yes','Charging']],operating.charging?'yes':'')
   const powerState=option(form,'Receiver power in this scenario',[['on','Powered'],['off','Unpowered']],operating.powerState)
@@ -953,7 +955,8 @@ function renderStressInspector(load){
     }
     const condition=conditionInputs[key]?value(conditionInputs[key]):undefined
     const previous=profile[key]
-    if(kind.value===profile.kind && previous?.value===measured && previous.condition===condition)next[key]=previous
+    if(kind.value===profile.kind && previous?.value===measured &&
+       (!conditionInputs[key]||previous.condition===condition))next[key]=previous
     else if(value(source))next[key]={value:measured,source:value(source),condition}
     else{message.textContent='Enter a source and page for each new or changed documented rating.';return}
    }

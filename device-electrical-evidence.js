@@ -749,6 +749,30 @@
    unknownFields:['actual load, stability and cooling','assembled board suitability'],
    conditions:['Input clamp current must also be limited to the documented ±2 mA absolute maximum.']}
  }
+ const axialDiodes={
+  'physical:14349dea0a8d03c8b0cc':{name:'1N5817',reverse:20},
+  'physical:74ffcd61e9d82aaaffd9':{name:'1N5819',reverse:40}
+ }
+ function axialDiodeEvidence(p){
+  const b=axialDiodes[p?.id],sig=root.CircuitMindPinSignature||(typeof require==='function'?require('./pin-agreement-signature'):null)
+  if(!b||!sig||p.name!==b.name||p.variant!=='digikey-kicad:ON Semiconductor:'+b.name+':digikey-footprints:DO-41'||
+   p.assetStatus!=='generated-package'||p.asset!=='/assets/parts/65d464efb48ebf6c70959a56779401e5e4a91d92f421708749abd403689daf06.svg'||
+   sig(p.pads.map(q=>[q.id,q.label,q.x,q.y]))!=='d648e00bbc02ef2f')return null
+  const source='https://www.onsemi.com/pub/Collateral/1N5817-D.PDF',pins=source+'#page=7',ratings=source+'#page=2'
+  const field=(value,source,ratingType,condition)=>({value,source,ratingType,condition})
+  return {identity:b.name,variant:p.variant,componentKind:'discrete-component',status:'partial',source:pins,sources:[pins,ratings],conflicts:[],
+   documentedLabels:{K:'Cathode',A:'Anode'},documentedKinds:{K:'passive',A:'passive'},
+   packagePinout:{scope:'manufacturer-package-pinout',source:pins,matchedPins:2,totalPins:2,
+    signature:sig(p.pads.map(q=>[q.id,q.id==='K'?'Cathode':'Anode',q.x,q.y]))},
+   fields:{pinFunctions:field({K:'Cathode',A:'Anode'},pins,'manufacturer-pinout'),
+    forwardCurrentMaxA:field(1,ratings,'absolute-maximum','Average rectified current at specified lead, ambient and reverse-voltage conditions. Derating applies.'),
+    reverseVoltageMax:field(b.reverse,ratings,'absolute-maximum','DC blocking and repetitive reverse voltage.'),
+    thermalResistance:field('80 °C/W θJA',ratings,'thermal-metric','Specified PCB mounting and temperature conditions.'),
+    forwardVoltage:field(b.name==='1N5817'?'0.45 V max at 1 A':'0.60 V max at 1 A',ratings,'characterized','TL = 25 °C, pulse test.'),
+    surgeCurrent:field('25 A, one cycle',ratings,'nonrepetitive-surge','Half-wave 60 Hz, TL = 70 °C; rated load conditions.')},
+   stressProfile:{kind:'diode',pins:['A','K']},
+   unknownFields:['actual current waveform and cooling','reverse leakage and thermal runaway under actual conditions','lead forming and assembly suitability']}
+ }
  const instrumentation={
   'physical:2029032344fcba30ec18':{name:'AD620ANZ',signature:'ab61f5334402fe3b',family:'AD620',
    labels:['RG','−IN','+IN','−VS','REF','OUTPUT','+VS','RG'],range:[4.6,36],absolute:36,theta:95,
@@ -786,6 +810,7 @@
    unknownFields:['actual input common-mode and output headroom','application gain and loading','assembled board cooling']}
  }
  function evidenceFor(p){
+  if(axialDiodes[p?.id])return axialDiodeEvidence(p)
   if(instrumentation[p?.id])return instrumentationEvidence(p)
   if(microchipAmps[p?.id])return microchipAmpEvidence(p)
   if(p?.id==='physical:b8a2b42ef4d1b6b07f3a')return dcyrRegulatorEvidence(p)
@@ -1579,6 +1604,29 @@
   return {scope:'nominal-centered-lead-overlap',minimumAcrossMm:+across.toFixed(3),minimumAlongMm:+along.toFixed(3),
    source:lead.source,landPatternMatchesExample:compareLandPattern(land).matchesExample}
  }
+ for(const [id,b] of Object.entries(axialDiodes)){
+  const source='https://www.onsemi.com/pub/Collateral/1N5817-D.PDF'
+  manufacturerReviews[id]={name:b.name,variant:'digikey-kicad:ON Semiconductor:'+b.name+':digikey-footprints:DO-41',
+   asset:'/assets/parts/65d464efb48ebf6c70959a56779401e5e4a91d92f421708749abd403689daf06.svg',
+   signature:'d648e00bbc02ef2f',runtimeSignature:'0e1410a22d8a5290',manufacturerHost:'www.onsemi.com',source,revision:'1N5817/D Rev 11, Case 59-10 Issue U',
+   thermal:[80],thermalPage:2,functionText:'Schottky barrier rectifier',functionPage:1,currentText:'1 A average rectified under specified conditions',
+   currentField:'forwardCurrentGuidance',currentPage:2,terminalPins:['A','K'],support:[],
+   supportField:'surgeGuidance',bypassText:'25 A nonrepetitive surge for one cycle',
+   bypassSource:source+'#page=2',bypassCondition:'Half-wave 60 Hz, TL = 70 °C; repetitive surges need separate analysis.',
+   geometry:{kind:'axial',first:'K',last:'A',spanMm:9.2,count:2},
+   checks:{
+    identity:{section:'Ordering information',detail:b.name+' axial lead'},
+    revision:{section:'Document revision',detail:'Rev 11, August 2021'},
+    artwork:{section:'Case 59-10 outline',detail:'DO-41 generated footprint projection, 9.2 mm pad spacing; lead forming is assembly dependent'},
+    pinout:{section:'Case 59-10 style 1',detail:'Cathode band K, anode A'},
+    operatingLimits:{section:'Maximum ratings',detail:b.reverse+' V DC blocking and repetitive reverse voltage'},
+    absoluteLimits:{section:'Maximum ratings',detail:'1 A average, '+b.reverse+' V reverse; derating applies'},
+    current:{section:'Maximum ratings',detail:'1 A average at specified conditions; 25 A nonrepetitive one-cycle surge'},
+    thermal:{section:'Thermal characteristics and note 3',detail:'80 °C/W with specified PCB mounting; reverse thermal runaway matters'},
+    interfaces:{section:'Case 59-10 style 1',detail:'Polarized anode and cathode'},
+    supportingCircuitry:{section:'Note 3',detail:'Thermal derating and reverse dissipation depend on application; no fixed external component specified'}
+   }}
+ }
  for(const [id,b] of Object.entries(instrumentation)){
   const source='https://www.analog.com/media/en/technical-documentation/data-sheets/'+b.family+'.pdf'
   manufacturerReviews[id]={name:b.name,variant:'digikey-kicad:Analog Devices Inc.:'+b.name+':digikey-footprints:DIP-8_W7.62mm',
@@ -1609,6 +1657,12 @@
   if(p.pads.some(q=>!Number.isFinite(q.x)||!Number.isFinite(q.y)))return null
   const pad=id=>p.pads.find(q=>q.id===id)
   const distance=(a,b)=>a&&b?Math.hypot((a.x-b.x)*p.widthMM/p.w,(a.y-b.y)*p.heightMM/p.h):NaN
+  if(g.kind==='axial'){
+   const a=pad(g.first),b=pad(g.last)
+   if(g.count!==2||!a||!b||!Number.isFinite(g.spanMm)||g.spanMm<=0)return null
+   const spanMm=distance(a,b)
+   return Math.abs(spanMm-g.spanMm)<=.02?{spanMm}:null
+  }
   if(g.kind==='tabbed'){
    const a=pad(g.first),b=pad(g.next),c=pad(g.last),tab=pad(g.tab)
    if(g.count!==4||![a,b,c,tab].every(Boolean)||![g.pitchMm,g.tabOffsetMm].every(n=>Number.isFinite(n)&&n>0))return null
@@ -1670,7 +1724,7 @@
   const hasPowerRating=r.powerDissipation&&validManufacturerSource(r.powerDissipation.source,r.manufacturerHost)&&
    typeof r.powerDissipation.value==='string'&&r.powerDissipation.value.length>0
   if((!hasThermalMetric&&!hasPowerRating)||
-     !Array.isArray(r.supplyPins)||r.supplyPins.length!==2||!r.functionText||!r.currentText)return e
+     !Array.isArray(r.supplyPins||r.terminalPins)||(r.supplyPins||r.terminalPins).length!==2||!r.functionText||!r.currentText)return e
   const field=(value,source,ratingType,condition)=>({value,source,ratingType,condition})
   // Bind the reviewed runtime labels after source-label repairs have been applied.
   e.packagePinout.signature=runtimeSignature

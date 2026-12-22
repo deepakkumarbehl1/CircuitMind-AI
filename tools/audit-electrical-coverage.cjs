@@ -17,7 +17,7 @@ function summarize(profile,proofs=boardProofs){
  const pins=new Map((profile.pads||[]).map(p=>[p.id,p.label]))
  const matching=proof&&publicSource(proof.source)?proof.pins.filter(p=>pins.get(p.id)===p.label):[]
  const packageProof=e.packagePinout
- const packageMatched=profile.profileKind==='bare-ic'&&packageProof?.scope==='manufacturer-package-pinout'&&
+ const packageMatched=['bare-ic','discrete-component'].includes(profile.profileKind)&&packageProof?.scope==='manufacturer-package-pinout'&&
   publicSource(packageProof.source)&&packageProof.matchedPins===pins.size&&packageProof.totalPins===pins.size&&pins.size>0&&
   pinSignature((profile.pads||[]).map(p=>[p.id,p.label,p.x,p.y]))===packageProof.signature
  const pcbMatched=matching.length===pins.size&&new Set(matching.map(p=>p.id)).size===pins.size&&pins.size>0&&
