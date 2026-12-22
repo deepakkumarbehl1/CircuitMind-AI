@@ -595,3 +595,6 @@ The [production verification](../competition/verification/visual-usability/final
 [Sensor guide evidence](../competition/sessions/sensor-guide-evidence.md) brings coverage to 66 partial profiles and zero fully verified. Complete manufacturer verification remains open.
 
 [Manufacturer device-profile review](../competition/sessions/manufacturer-device-profile-review.md) establishes source-bound reviewed device profiles. The audit reports 14 verified device profiles, 55 partial and 6035 unverified. Complete library manufacturer verification remains open.
+
+
+[Comparator review](../competition/sessions/manufacturer-device-profile-review.md) adds exact TI LM393DR and LM339AN profiles and source-backed comparator input checks. Current audit: 16 reviewed device profiles, 55 partial and 6,033 unverified. Full library verification remains open.

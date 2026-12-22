@@ -23,3 +23,9 @@ The exact Adafruit BME280 breakout now includes the manufacturer's 100 mA extern
 The L293DNE review adds the exact TI PDIP-16 pinout, thermal reference metrics, supply limits and two bypass requirements. CircuitGuard checks supply ordering and declared motor currents only when the motor is wired across a documented output pair. The 1.2 A rating is nonrepetitive for at most 100 µs and does not authorize repeated startup or stall operation. [TI datasheet](https://www.ti.com/lit/ds/symlink/l293d.pdf).
 
 The [14-profile browser report](../verification/visual-usability/manufacturer-profile-review-14/report.json) covers selection, inspector and reload. The audit now reports 14 reviewed device profiles, 55 partial and 6,035 unverified records. Full library verification remains incomplete.
+
+The [16-profile browser report](../verification/visual-usability/manufacturer-profile-review-16/report.json) adds TI LM393DR and LM339AN. The exact package profiles record 2–30 V recommended supplies, 36 V stress limits, open-collector behavior and package thermal metrics. CircuitGuard uses the documented comparator input exception: one input may reach VCC while the other remains in range. A common-mode average alone can conceal invalid inputs. Pull-up sizing depends on the circuit load and remains unverified.
+
+For LM339AN the normalized channel labels follow the pin-function descriptions. TI's table uses differing channel numbers in some name and description entries and notes that manufacturers transpose channels 1 and 2. Physical pin numbers and input polarity are preserved. The audit reports 16 reviewed device profiles, 55 partial and 6,033 unverified records. Full library verification remains open.
+
+Verification for the comparator follow-up: 496 regression tests passed, 80 acceptance gates validated, and Chrome inspector selection and reload passed for 16 profiles. Focused tests cover one valid comparator input, two invalid inputs, and disconnected inputs.

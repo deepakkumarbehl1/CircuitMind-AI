@@ -276,3 +276,35 @@ test('L293D exact package checks ordered supplies and physically connected motor
  wires.splice(1,1)
  assert.ok(!scan().some(f=>f.rule==='CM-DRIVER-CURRENT-001'),'Disconnected motor is not assigned to a bridge')
 })
+
+test('TI comparators retain exact pin functions, common-mode limits and open-collector guidance',()=>{
+ const lib=registry()
+ for(const [name,id,supply,ground,positive,negative] of [
+  ['LM393DR','physical:514ff8c457020aaed4bf','8','4','3','2'],
+  ['LM339AN','physical:b7e6826ab292ea9b7f99','3','12','5','4']]){
+  const p=lib.search(name).find(p=>p.id===id),e=p.libraryElectricalEvidence
+  assert.equal(summarize(p).status,'verified')
+  assert.equal(e.fields.outputType.value,'Open collector')
+  assert.equal(e.supplyRails[0].maximum,30)
+  assert.equal(evidenceFor({...p,variant:'other'}),null)
+  const load={name,definition:p,electricalEvidence:e,stressOperating:{terminalVoltages:{
+   [supply]:{volts:5,reference:'bench'},[ground]:{volts:0,reference:'bench'},
+   [positive]:{volts:3,reference:'bench'},[negative]:{volts:3,reference:'bench'}}}}
+  const other={definition:{pads:[supply,ground,positive,negative].map(id=>({id}))}}
+  const wires=[supply,ground,positive,negative].map(pad=>[{i:0,pad},{i:1,pad}])
+  const scan=()=>inspectElectricalSafety(studioSafetyTopology({loads:[load,other]},wires,
+   n=>[load,other][n.i].definition.pads.find(q=>q.id===n.pad))).findings
+  const inputFault=f=>f.rule==='CM-AMP-003'
+  assert.ok(!scan().some(inputFault))
+  load.stressOperating.terminalVoltages[positive].volts=5
+  assert.ok(!scan().some(inputFault),'one input remains in range')
+  load.stressOperating.terminalVoltages[positive].volts=4
+  load.stressOperating.terminalVoltages[negative].volts=-.1
+  assert.ok(scan().some(inputFault),'an in-range average cannot hide two out-of-range inputs')
+  load.stressOperating.terminalVoltages[positive].volts=3.1
+  load.stressOperating.terminalVoltages[negative].volts=3.1
+  assert.ok(scan().some(inputFault))
+  wires.splice(2,1)
+  assert.ok(!scan().some(inputFault),'Disconnected input is not assigned a voltage')
+ }
+})

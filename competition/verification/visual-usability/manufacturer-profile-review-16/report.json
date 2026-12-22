@@ -1,0 +1,70 @@
+{
+  "results": [
+    {
+      "query": "L293DNE",
+      "checks": 10
+    },
+    {
+      "query": "SN74HC00N",
+      "checks": 10
+    },
+    {
+      "query": "SN74HC04N",
+      "checks": 10
+    },
+    {
+      "query": "NE555P",
+      "checks": 10
+    },
+    {
+      "query": "SN74HC08N",
+      "checks": 10
+    },
+    {
+      "query": "LM358P",
+      "checks": 10
+    },
+    {
+      "query": "LM324AN",
+      "checks": 10
+    },
+    {
+      "query": "NE555DR",
+      "checks": 10
+    },
+    {
+      "query": "LM358DR",
+      "checks": 10
+    },
+    {
+      "query": "LM324ADR",
+      "checks": 10
+    },
+    {
+      "query": "L7805CV",
+      "checks": 10
+    },
+    {
+      "query": "BSS138LT1G",
+      "checks": 10
+    },
+    {
+      "query": "SN74HC14N",
+      "checks": 10
+    },
+    {
+      "query": "SN74HC32N",
+      "checks": 10
+    },
+    {
+      "query": "LM393DR",
+      "checks": 10
+    },
+    {
+      "query": "LM339AN",
+      "checks": 10
+    }
+  ],
+  "persisted": true,
+  "errors": []
+}

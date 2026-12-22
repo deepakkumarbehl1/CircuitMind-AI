@@ -597,7 +597,13 @@ function inspectElectricalSafety(circuit={}){
      {...extra,source:a.operatingSource,verification:'unknown'});continue
    }
    const common=(inputs[0]+inputs[1])/2,span=high.actualVoltage-low.actualVoltage
-   if(common<a.commonModeMinOffset-eps||common>span+a.commonModeMaxOffset+eps)
+   // Comparator documentation permits one input up to VCC when the other
+   // remains in range. An average alone can conceal two out-of-range inputs.
+   const outside=a.oneInputInRange===true
+    ? inputs.some(v=>v<a.commonModeMinOffset-eps||v>span+eps)||
+      !inputs.some(v=>v>=a.commonModeMinOffset-eps&&v<=span+a.commonModeMaxOffset+eps)
+    : common<a.commonModeMinOffset-eps||common>span+a.commonModeMaxOffset+eps
+   if(outside)
     add('CM-AMP-003','Review','Amplifier common-mode voltage is outside the documented operating range.',
      {...extra,source:a.operatingSource,correction:'Check the input common-mode voltage against the actual supply rails.'})
   }
