@@ -315,6 +315,13 @@ function inspectElectricalSafety(circuit={}){
  for(const l of loads){
   const evidence=l.electricalEvidence
   const dissipation=evidence?.packageDissipationLimits,operating=l.stressOperating||{}
+  if(/^https:\/\//i.test(dissipation?.source||'')&&Number.isFinite(dissipation.absoluteMaximumW)&&
+     dissipation.absoluteMaximumW>0&&Number.isFinite(operating.totalDissipationW)&&
+     operating.totalDissipationW>dissipation.absoluteMaximumW+1e-12)
+   add('CM-PACKAGE-THERMAL-003','Review','Declared dissipation exceeds the absolute package limit.',{
+    affected:[l.name||l.id],source:dissipation.source,
+    calculation:{dissipatedPowerW:operating.totalDissipationW,maximumW:dissipation.absoluteMaximumW},
+    correction:'Reduce dissipation. The allowable power may be lower at elevated temperature.'})
   if(/^https:\/\//i.test(dissipation?.source||'')&&Number.isFinite(dissipation.maximumW)&&dissipation.maximumW>0&&
    Number.isFinite(dissipation.derateWPerC)&&dissipation.derateWPerC>=0&&
    Number.isFinite(dissipation.minimumAmbientC)&&Number.isFinite(dissipation.derateAboveC)&&Number.isFinite(dissipation.maximumAmbientC)&&
@@ -697,7 +704,8 @@ function inspectElectricalSafety(circuit={}){
    const outside=a.oneInputInRange===true
     ? inputs.some(v=>v<a.commonModeMinOffset-eps||v>span+eps)||
       !inputs.some(v=>v>=a.commonModeMinOffset-eps&&v<=span+a.commonModeMaxOffset+eps)
-    : common<a.commonModeMinOffset-eps||common>span+a.commonModeMaxOffset+eps
+    : a.eachInputInRange===true?inputs.some(v=>v<a.commonModeMinOffset-eps||v>span+a.commonModeMaxOffset+eps):
+      common<a.commonModeMinOffset-eps||common>span+a.commonModeMaxOffset+eps
    if(outside)
     add('CM-AMP-003','Review','Amplifier common-mode voltage is outside the documented operating range.',
      {...extra,source:a.operatingSource,correction:'Check the input common-mode voltage against the actual supply rails.'})

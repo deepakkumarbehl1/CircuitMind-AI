@@ -329,6 +329,14 @@
  // Original non-B comparator variants. Bind the source artwork and raw terminal
  // signature before replacing incomplete imported labels with documented names.
  const comparators={
+  'physical:f20d430acade15ebb919':{
+   name:'LM339N',variant:'digikey-kicad:ON Semiconductor:LM339N:digikey-footprints:DIP-14_W3mm',
+   asset:'/assets/parts/59f0a9cd7525845b230a2878f260744ae205894be31c28786c5c24ae22beb5e4.svg',
+   signature:'ef83843ceccedd8e',runtimeSignature:'bff873781e77e02e',source:'https://www.onsemi.com/download/data-sheet/pdf/lm339a-d.pdf',
+   names:['OUT2','OUT1','VCC','IN1−','IN1+','IN2−','IN2+','IN3−','IN3+','IN4−','IN4+','GND','OUT4','OUT3'],
+   supply:'3',ground:'12',channels:[['5','4'],['7','6'],['9','8'],['11','10']],onsemi:true,
+   revision:'Fairchild LM339/LM339A, Rev 1.0.5, 2012; LM339N, 14-DIP',geometry:'dip'
+  },
   'physical:63798185ceab36c3ea23':{
    name:'LM2903DR',variant:'digikey-kicad:Texas Instruments:LM2903DR:digikey-footprints:SOIC-8_W3.9mm',
    asset:'/assets/parts/e984a5cf214ce58e3a6d5c8b7a1dba43979946c2790a46586f557d694650b5de.svg',
@@ -377,27 +385,28 @@
   const labels=Object.fromEntries(b.names.map((n,i)=>[String(i+1),n]))
   const kinds=Object.fromEntries(b.names.map((n,i)=>[String(i+1),n==='GND'?'ground':n==='VCC'?'power':n.includes('OUT')?'output':'input']))
   const dual=b.names.length===8
-  const pinSource=b.source+(dual?'#page=3':'#page=4')
-  const limits=b.source+(dual?'#page=4':'#page=6')
-  const absolute=b.source+(dual?'#page=4':'#page=5')
+  const pinSource=b.source+(b.onsemi?'#page=1':dual?'#page=3':'#page=4')
+  const limits=b.source+(b.onsemi?'#page=3':dual?'#page=4':'#page=6')
+  const absolute=b.source+(b.onsemi?'#page=2':dual?'#page=4':'#page=5')
   const field=(value,source,ratingType,condition,normalized)=>({value,source,ratingType,condition,...(normalized?{normalized}:{})})
   return {identity:p.name,variant:p.variant,componentKind:'bare-ic',source:pinSource,sources:[pinSource,limits,absolute],
    status:'partial',conflicts:[],documentedLabels:labels,documentedKinds:kinds,
    packagePinout:{scope:'manufacturer-package-pinout',source:pinSource,matchedPins:b.names.length,totalPins:b.names.length,
     signature:signature(p.pads.map(q=>[q.id,labels[q.id],q.x,q.y]))},
    fields:{pinFunctions:field(labels,pinSource,'manufacturer-pinout'),
-    operatingVoltage:field('2–30 V',limits,'recommended-operating','Original non-B variant.',{minimum:2,maximum:30,unit:'V'}),
+   operatingVoltage:field(b.onsemi?'2–36 V':'2–30 V',limits,'recommended-operating','Original non-B variant; absolute limits also apply.',{minimum:2,maximum:b.onsemi?36:30,unit:'V'}),
     supplyAbsolute:field('36 V maximum',absolute,'absolute-maximum','Stress limit only.'),
     ambientRange:field(b.ambient||'0–70 °C',limits,'recommended-operating'),
-    outputType:field('Open collector',b.source+(dual?'#page=17':'#page=19'),'manufacturer-function',
+    outputType:field('Open collector',b.source+(b.onsemi?'#page=1':dual?'#page=17':'#page=19'),'manufacturer-function',
      'A high output requires a suitable pull-up or equivalent load. Size it for the receiving voltage, sink current and rise time.'),
-    commonMode:field('0 V to VCC − 2 V over temperature',limits,'recommended-operating','Relative to ground; 25 °C characterization differs.')},
-   supplyRails:[{pinIds:[b.supply],groundIds:[b.ground],minimum:2,maximum:30,source:limits}],
+    commonMode:field('0 V to VCC − 2 V over temperature',limits,'recommended-operating',
+     b.onsemi?'Characterized at VCC = 30 V. Other supplies need separate review.':'Relative to ground; 25 °C characterization differs.')},
+   supplyRails:[{pinIds:[b.supply],groundIds:[b.ground],minimum:2,maximum:b.onsemi?36:30,source:limits}],
    requiredConnections:{pinIds:[b.supply,b.ground],source:pinSource},
    terminalVoltageLimits:[{positiveId:b.supply,negativeId:b.ground,minimum:-.3,maximum:36,source:absolute}],
    amplifierInputs:{channels:b.channels.map(([positiveId,negativeId])=>({positiveId,negativeId})),
     positiveSupplyId:b.supply,negativeSupplyId:b.ground,commonModeMinOffset:0,commonModeMaxOffset:-2,
-    oneInputInRange:true, // TI permits the other input to reach VCC when one is in range.
+    oneInputInRange:!b.onsemi,eachInputInRange:!!b.onsemi,...(b.onsemi?{commonModeSupplyV:30}:{}),
     absoluteMinOffset:-.3,absoluteMaximumV:36,differentialMaximumV:36,operatingSource:limits,absoluteSource:absolute},
    unknownFields:['actual circuit operating conditions','output pull-up sizing','assembled board cooling and manufacturing suitability'],
    conditions:['Open-collector outputs require a suitable pull-up to produce a high level.']}
@@ -584,7 +593,7 @@
   if(fetAmplifiers[p?.id])return fetAmplifierEvidence(p)
   if(p?.id==='physical:694ca40e4e81542fa25e')return cmosNandEvidence(p)
   if(sequentialLogic[p?.id])return sequentialEvidence(p)
-  if(p?.id==='physical:654e9334071f1139d6e7')return adjustableRegulatorEvidence(p)
+  if(['physical:654e9334071f1139d6e7','physical:5fa343bb2965478a404f','physical:9bfaf587a80d6dfa8861'].includes(p?.id))return adjustableRegulatorEvidence(p)
   if(p?.id==='physical:ffdb58865877848c2df2')return shuntReferenceEvidence(p)
   if(comparators[p?.id])return comparatorEvidence(p)
   if(p?.id==='physical:80a8d1584da038b0e9e9')return l293dEvidence(p)
@@ -661,26 +670,31 @@
  function adjustableRegulatorEvidence(p){
   const sig=root.CircuitMindPinSignature||(typeof require==='function'?require('./pin-agreement-signature'):null)
   const asset='/assets/parts/99111b97c2edb081296369995ea5c2a4060720b62b7b04a1c710b10b3e4b5ea8.svg'
-  if(p.name!=='LM317T'||p.variant!=='digikey-kicad:STMicroelectronics:LM317T:digikey-footprints:TO-220-3'||
+  const onsemi=p.id==='physical:5fa343bb2965478a404f'||p.id==='physical:9bfaf587a80d6dfa8861'
+  const name=p.id==='physical:9bfaf587a80d6dfa8861'?'LM317TG':'LM317T'
+  const vendor=onsemi?'ON Semiconductor':'STMicroelectronics'
+  if(p.name!==name||p.variant!=='digikey-kicad:'+vendor+':'+name+':digikey-footprints:TO-220-3'||
    p.asset!==asset||p.assetStatus!=='generated-package'||!sig||
    sig(p.pads.map(q=>[q.id,q.label,q.x,q.y]))!=='65cf1e5610cf672c'||
    ['ADJ','OUT','IN'].some((label,i)=>p.pads.find(q=>q.id===String(i+1))?.label!==label))return null
-  const doc='https://www.st.com/resource/en/datasheet/lm217.pdf',pins=doc+'#page=2',limits=doc+'#page=6',absolute=doc+'#page=3'
+  const doc=onsemi?(name==='LM317TG'?'https://www.onsemi.com/pub/Collateral/LM317-D.PDF':'https://www.onsemi.com/pdf/datasheet/lm317t-d.pdf'):
+   'https://www.st.com/resource/en/datasheet/lm217.pdf'
+  const pins=doc+'#page='+(name==='LM317TG'?2:onsemi?1:2),limits=doc+'#page='+(name==='LM317TG'?3:onsemi?3:6),absolute=doc+'#page='+(name==='LM317TG'?3:onsemi?2:3)
   const field=(value,source,ratingType,condition,normalized)=>({value,source,ratingType,condition,...(normalized?{normalized}:{})})
   return {identity:p.name,variant:p.variant,componentKind:'bare-ic',source:pins,sources:[pins,limits,absolute,doc+'#page=10'],
    status:'partial',conflicts:[],packagePinout:{scope:'manufacturer-package-pinout',source:pins,matchedPins:3,totalPins:3,signature:'65cf1e5610cf672c'},
    fields:{pinFunctions:field({'1':'Adjust','2':'Output and metal tab','3':'Input'},pins,'manufacturer-pinout'),
     operatingVoltage:field('1.2–37 V adjustable output',doc+'#page=1','application-range','Requires external setting resistors and sufficient headroom.'),
     supplyAbsolute:field('40 V maximum input-to-output differential',absolute,'absolute-maximum','The device floats; this is not an input-to-ground rating.'),
-    referenceVoltage:field('1.2–1.3 V output to adjust',limits,'characterized-range','VI−VO = 2.5–40 V, IO = 10 mA to IMAX, PD ≤ PMAX.',{minimum:1.2,maximum:1.3,unit:'V'}),
+    referenceVoltage:field('1.2–1.3 V output to adjust',limits,'characterized-range',onsemi?'VI−VO = 3–40 V, IO = 10 mA to IMAX, PD ≤ PMAX.':'VI−VO = 2.5–40 V, IO = 10 mA to IMAX, PD ≤ PMAX.',{minimum:1.2,maximum:1.3,unit:'V'}),
     currentGuidance:field('1.5 A at VI−VO ≤ 15 V and PD < PMAX',limits,'characterized-range','Available current depends on differential voltage and cooling.'),
-    thermalResistance:field('50 °C/W θJA; 5 °C/W θJC',absolute,'thermal-metric','TO-220 reference metrics; actual cooling varies.'),
-    supportingCircuitry:field('Two output-setting resistors in voltage-regulator mode',doc+'#page=10','application-guidance',
+    thermalResistance:field((onsemi?(name==='LM317TG'?65:80):50)+' °C/W θJA; 5 °C/W θJC',absolute,'thermal-metric','TO-220 reference metrics; actual cooling varies.'),
+    supportingCircuitry:field('Two output-setting resistors in voltage-regulator mode',doc+'#page='+(onsemi?(name==='LM317TG'?9:9):10),'application-guidance',
      'R1 connects OUT to ADJ; R2 connects ADJ to the return. Bypass and protection depend on the circuit.')},
    requiredConnections:{pinIds:['1','2','3'],source:pins},
    terminalVoltageLimits:[{positiveId:'3',negativeId:'2',maximum:40,source:absolute}],
    adjustableRegulator:{inputId:'3',outputId:'2',adjustId:'1',referenceMinimum:1.2,referenceMaximum:1.3,
-    minimumCharacterizedHeadroom:2.5,source:limits,absoluteSource:absolute},
+    minimumCharacterizedHeadroom:onsemi?3:2.5,source:limits,absoluteSource:absolute},
    unknownFields:['actual output load and cooling','feedback network and operating mode','assembled board suitability'],
    conditions:['TO-220 metal tab is electrically connected to OUT. Current-regulator operation is also possible.']}
  }
@@ -904,6 +918,25 @@
  const soic8={first:'1',next:'2',opposite:'8',last:'4',pitchMm:1.27,rowSpacingMm:4.9,count:8}
  function comparatorReview(b){
   const soic=b.geometry.startsWith('soic'),count=b.names.length
+  if(b.onsemi)return {name:b.name,variant:b.variant,asset:b.asset,signature:b.signature,runtimeSignature:b.runtimeSignature,
+   source:b.source,manufacturerHost:'www.onsemi.com',revision:b.revision,
+   powerDissipation:{source:b.source+'#page=2',value:'570 mW absolute package dissipation',absoluteMaximumW:.57,
+    condition:'The legacy document does not specify a derating curve. Do not infer safe dissipation at elevated ambient temperature.'},
+   geometry:{kind:'dip',first:'1',next:'2',opposite:'14',last:'7',pitchMm:2.54,rowSpacingMm:7.62,count:14},
+   functionText:'Four independent open-collector voltage comparators',currentField:'currentGuidance',currentPage:3,
+   currentText:'6 mA minimum sink at the specified input and output test conditions; output loading requires review',
+   supplyPins:['3','12'],support:[],supportField:'supportingCircuitry',bypassSource:b.source+'#page=1',
+   bypassText:'Open-collector outputs need an appropriate pull-up',bypassCondition:'Size the pull-up for sink current and rise time.',
+   checks:{identity:{section:'Ordering information',detail:'LM339N, 14-DIP, 0–70 °C'},
+    revision:{section:'Document footer',detail:b.revision},
+    artwork:{section:'14-DIP package; onsemi case 646 outline',detail:'Generated projection checked at 2.54 mm pitch and 7.62 mm row spacing'},
+    pinout:{section:'Internal block diagram',detail:'All 14 numbered pins match the comparator diagram'},
+    operatingLimits:{section:'Features and electrical characteristics',detail:'2–36 V supply; common mode characterized at 30 V'},
+    absoluteLimits:{section:'Absolute maximum ratings',detail:'36 V supply and differential input stress limits'},
+    current:{section:'Electrical characteristics',detail:'6 mA minimum sink under stated test conditions'},
+    thermal:{section:'Absolute maximum ratings',detail:'570 mW package dissipation; derating unspecified in this document'},
+    interfaces:{section:'Description and pin diagram',detail:'Open-collector outputs'},
+    supportingCircuitry:{section:'Features and description',detail:'Provide output pull-ups as required by the receiving circuit'}}}
   const geometry=soic?{...(count===8?soic8:{first:'1',next:'2',opposite:'14',last:'7',pitchMm:1.27,rowSpacingMm:5.4,count:14}),
    leadEnvelope:{span:[5.8,6.2],length:[.4,1.27],width:[.31,.51],
    source:b.source+'#page='+(count===8?43:37)}}:{first:'1',next:'2',opposite:'14',last:'7',pitchMm:2.54,rowSpacingMm:7.62,count:14}
@@ -1063,6 +1096,31 @@
     identity:{section:'Device information and orderable addendum',detail:'LM324N, N PDIP-14; non-A and non-B grade'},
     current:{section:'Sections 6.1 and 6.7, output characteristics',detail:'Output short-circuit duration is conditional on one amplifier, TA ≤ 25 °C and VCC ≤ 15 V'}}},
   ...Object.fromEntries(Object.entries(sequentialLogic).map(([id,b])=>[id,sequentialReview(b)])),
+  ...Object.fromEntries([
+   ['physical:5fa343bb2965478a404f','LM317T','https://www.onsemi.com/pdf/datasheet/lm317t-d.pdf','KA317/D Rev 2, October 2017',80],
+   ['physical:9bfaf587a80d6dfa8861','LM317TG','https://www.onsemi.com/pub/Collateral/LM317-D.PDF','LM317/D Rev 17, August 2021; TO-220 case 221A',65]
+  ].map(([id,name,source,revision,theta])=>[id,{
+   name,variant:'digikey-kicad:ON Semiconductor:'+name+':digikey-footprints:TO-220-3',
+   asset:'/assets/parts/99111b97c2edb081296369995ea5c2a4060720b62b7b04a1c710b10b3e4b5ea8.svg',
+   signature:'65cf1e5610cf672c',manufacturerHost:'www.onsemi.com',source,revision,thermal:[theta,5],thermalMetric:'θJC',
+   thermalPage:name==='LM317TG'?3:2,functionText:'Positive adjustable linear regulator; output tab connected to pin 2',
+   functionPage:name==='LM317TG'?2:1,currentField:'currentGuidance',currentPage:name==='LM317TG'?3:3,
+   currentText:'1.5 A at VI − VO ≤ 15 V with power dissipation within limits; available current falls with differential voltage',
+   supplyPins:['3','2'],support:[],supportField:'supportingCircuitry',bypassSource:source+'#page='+(name==='LM317TG'?10:9),
+   bypassText:'Voltage mode uses OUT–ADJ and ADJ–return resistors',
+   bypassCondition:'Protection and bypass depend on the application and stored energy.',
+   geometry:{kind:'linear',first:'1',next:'2',last:'3',pitchMm:2.54,count:3},
+   checks:{identity:{section:'Ordering information',detail:name+', TO-220 single gauge'},
+    revision:{section:'Document identification',detail:revision},
+    artwork:{section:'TO-220 mechanical case 221A',detail:'Generated projection; nominal 2.54 mm lead pitch'},
+    pinout:{section:'Package pin assignments',detail:'Pin 1 adjust, pin 2 output, pin 3 input; tab output'},
+    operatingLimits:{section:'Electrical characteristics',detail:'1.2–1.3 V reference at 3–40 V input-output differential under stated load and power'},
+    absoluteLimits:{section:'Maximum ratings',detail:'40 V input-output differential; operating junction 0–125 °C for this grade'},
+    current:{section:'Maximum output current',detail:'1.5 A with differential ≤ 15 V and power dissipation within limits'},
+    thermal:{section:'Thermal characteristics',detail:theta+' °C/W θJA; 5 °C/W θJC for TO-220 reference conditions'},
+    interfaces:{section:'Pin assignments',detail:'Analog adjustable three-terminal linear regulator'},
+    supportingCircuitry:{section:'Typical applications',detail:'Voltage setting uses two resistors; bypass and protection depend on conditions'}}
+  }])),
   'physical:654e9334071f1139d6e7':{
    name:'LM317T',variant:'digikey-kicad:STMicroelectronics:LM317T:digikey-footprints:TO-220-3',
    asset:'/assets/parts/99111b97c2edb081296369995ea5c2a4060720b62b7b04a1c710b10b3e4b5ea8.svg',

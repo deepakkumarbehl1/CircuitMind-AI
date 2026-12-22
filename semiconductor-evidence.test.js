@@ -11,6 +11,46 @@ function registry(){
   vm.runInContext(fs.readFileSync(f,'utf8'),c,{filename:f})
  return c.window.CircuitMindPhysicalLibrary
 }
+test('onsemi LM317 order codes retain manufacturer-specific thermal and headroom evidence',()=>{
+ const lib=registry()
+ for(const [name,id,theta] of [['LM317T','physical:5fa343bb2965478a404f',80],['LM317TG','physical:9bfaf587a80d6dfa8861',65]]){
+  const p=lib.search(name).find(p=>p.id===id),e=p.libraryElectricalEvidence
+  assert.equal(summarize(p).status,'verified');assert.match(e.fields.thermalResistance.value,new RegExp('^'+theta+' °C/W'))
+  assert.equal(e.adjustableRegulator.minimumCharacterizedHeadroom,3)
+  assert.equal(evidenceFor({...p,variant:'other'}),null)
+  const ids=['3','2','1'],load={name,definition:p,electricalEvidence:e,stressOperating:{terminalVoltages:{
+   '3':{volts:8,reference:'bench'},'2':{volts:5,reference:'bench'},'1':{volts:3.75,reference:'bench'}}}}
+  const other={definition:{pads:ids.map(id=>({id}))}},wires=ids.map(pad=>[{i:0,pad},{i:1,pad}])
+  const scan=()=>inspectElectricalSafety(studioSafetyTopology({loads:[load,other]},wires,
+   n=>[load,other][n.i].definition.pads.find(q=>q.id===n.pad))).findings
+  assert.ok(!scan().some(f=>f.rule==='CM-ADJUSTABLE-001'||f.rule==='CM-ADJUSTABLE-002'))
+  load.stressOperating.terminalVoltages['3'].volts=7.9
+  assert.ok(scan().some(f=>f.rule==='CM-ADJUSTABLE-001'))
+  load.stressOperating.terminalVoltages['1'].volts=3.5
+  assert.ok(scan().some(f=>f.rule==='CM-ADJUSTABLE-002'))
+ }
+})
+test('onsemi LM339N preserves its own pinout, dissipation and characterized input conditions',()=>{
+ const p=registry().search('LM339N',{limit:100}).find(p=>p.id==='physical:f20d430acade15ebb919'),e=p.libraryElectricalEvidence
+ assert.equal(summarize(p).status,'verified');assert.match(e.fields.packageDissipation.value,/570 mW/)
+ assert.equal(e.amplifierInputs.oneInputInRange,false);assert.equal(e.amplifierInputs.commonModeSupplyV,30)
+ assert.equal(evidenceFor({...p,variant:'other'}),null)
+ const ids=['3','12','5','4'],load={name:p.name,definition:p,electricalEvidence:e,stressOperating:{terminalVoltages:{
+  '3':{volts:30,reference:'bench'},'12':{volts:0,reference:'bench'},
+  '5':{volts:29,reference:'bench'},'4':{volts:20,reference:'bench'}}}}
+ const other={definition:{pads:ids.map(id=>({id}))}},wires=ids.map(pad=>[{i:0,pad},{i:1,pad}])
+ const scan=()=>inspectElectricalSafety(studioSafetyTopology({loads:[load,other]},wires,
+  n=>[load,other][n.i].definition.pads.find(q=>q.id===n.pad))).findings
+ assert.ok(scan().some(f=>f.rule==='CM-AMP-003'))
+ load.stressOperating.terminalVoltages['5'].volts=28
+ assert.ok(!scan().some(f=>f.rule==='CM-AMP-003'))
+ load.stressOperating.terminalVoltages['3'].volts=5
+ assert.ok(scan().some(f=>f.rule==='CM-AMP-001'&&f.severity==='Unknown'))
+ load.stressOperating.totalDissipationW=.57
+ assert.ok(!scan().some(f=>f.rule==='CM-PACKAGE-THERMAL-003'))
+ load.stressOperating.totalDissipationW=.571
+ assert.ok(scan().some(f=>f.rule==='CM-PACKAGE-THERMAL-003'))
+})
 test('exact timer and MOSFET packages match source pinouts, with drift rejected',()=>{
  const lib=registry()
  for(const [name,id,count] of [['NE555DR','physical:1b4755cdaa52afb7e323',8],['NE555P','physical:27d764b6a757a2c36ca2',8],

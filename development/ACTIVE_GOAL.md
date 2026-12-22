@@ -628,3 +628,7 @@ The [production verification](../competition/verification/visual-usability/final
 [AVR clock guidance](../competition/sessions/avr-clock-guidance.md) connects supply-dependent speed grades to CircuitGuard and the review interface. The AVR profiles remain partial.
 
 [Internal supply review](../competition/sessions/board-internal-supply-review.md) adds source-backed BME280 and VL53L0X rail constraints traced through their exact PCB variants. Both boards remain partially verified; browser acceptance of the new finding is pending.
+
+[onsemi LM317 review](../competition/sessions/onsemi-lm317-review.md) adds two exact regulator device profiles. The registry has 37 verified devices, 66 partial profiles and 6,001 unverified records. Full board verification remains open.
+
+[onsemi LM339N review](../competition/sessions/onsemi-lm339-review.md) adds a source-bound comparator profile and absolute package dissipation check. Current counts are 38 verified devices, 66 partial and 6,000 unverified. Complete boards remain unverified.
