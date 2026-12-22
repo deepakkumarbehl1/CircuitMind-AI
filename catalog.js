@@ -164,7 +164,8 @@
    evidence.boardPowerPath=powerPath
    evidence.fields.boardPowerPath={value:powerPath.paths.map(path=>path.pads.join(' ↔ ')+' ['+path.net+']'),
     source:powerPath.source,ratingType:'board-netlist',condition:'Pinned manufacturer PCB nets. '+
-     (powerPath.regulator?powerPath.regulator+' regulator. ':'Ferrite beads separate the external and IC rails. ')+
+     (powerPath.regulator?powerPath.regulator+' regulator. ':powerPath.series.length?
+      'Series components separate the external and IC rails. ':'Header and IC connections are traced directly. ')+
      'Board current and thermal capacity remain unverified.'}
    evidence.sources.push(powerPath.source)
     for(const limit of powerPath.fixedInterfaceLimits||[]){

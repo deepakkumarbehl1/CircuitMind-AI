@@ -1459,5 +1459,245 @@
     "positionErrorMm": 0
    }
   ]
+ },
+ {
+  "name": "Adafruit AHT20 Temperature and Humidity Sensor",
+  "variant": "adafruit_873096366da6049bbe1203fd0a4ee811_1",
+  "libraryRow": "adafruit_873096366da",
+  "source": "https://github.com/adafruit/Adafruit-AHT20-PCB/blob/6188da253330968dfac1ca1ff0389cd8942c50bb/Adafruit%20AHT20%20Temperature%20%26%20Humidity.brd",
+  "revision": "6188da253330968dfac1ca1ff0389cd8942c50bb",
+  "sha256": "e62842f51add3bb27446ef5ceb85fb929e1063e842dc5c9f1e9974b1be3482d2",
+  "license": "CC BY-SA 3.0; upstream license retained",
+  "attribution": "Adafruit Industries, Limor Fried/Ladyada. Upstream README and license retained.",
+  "pins": [
+   {
+    "id": "connector25",
+    "label": "VCC",
+    "boardPad": "JP2:1",
+    "net": "VCC",
+    "boardMm": {
+     "x": 8.89,
+     "y": 2.54
+    },
+    "status": "board-position-matched",
+    "positionErrorMm": 0
+   },
+   {
+    "id": "connector26",
+    "label": "GND",
+    "boardPad": "JP2:2",
+    "net": "GND",
+    "boardMm": {
+     "x": 11.43,
+     "y": 2.54
+    },
+    "status": "board-position-matched",
+    "positionErrorMm": 0
+   },
+   {
+    "id": "connector27",
+    "label": "SCL",
+    "boardPad": "JP2:3",
+    "net": "SCL",
+    "boardMm": {
+     "x": 13.97,
+     "y": 2.54
+    },
+    "status": "board-position-matched",
+    "positionErrorMm": 0
+   },
+   {
+    "id": "connector28",
+    "label": "SDA",
+    "boardPad": "JP2:4",
+    "net": "SDA",
+    "boardMm": {
+     "x": 16.51,
+     "y": 2.54
+    },
+    "status": "board-position-matched",
+    "positionErrorMm": 0
+   },
+   {
+    "id": "connector9",
+    "label": "GND",
+    "boardPad": "CONN3:1",
+    "net": "GND",
+    "boardMm": {
+     "x": 20.2825,
+     "y": 7.39
+    },
+    "status": "port-net-matched-location-unverified",
+    "positionErrorMm": null
+   },
+   {
+    "id": "connector10",
+    "label": "VCC",
+    "boardPad": "CONN3:2",
+    "net": "VCC",
+    "boardMm": {
+     "x": 20.2825,
+     "y": 8.39
+    },
+    "status": "port-net-matched-location-unverified",
+    "positionErrorMm": null
+   },
+   {
+    "id": "connector11",
+    "label": "SDA",
+    "boardPad": "CONN3:3",
+    "net": "SDA",
+    "boardMm": {
+     "x": 20.2825,
+     "y": 9.39
+    },
+    "status": "port-net-matched-location-unverified",
+    "positionErrorMm": null
+   },
+   {
+    "id": "connector12",
+    "label": "SCL",
+    "boardPad": "CONN3:4",
+    "net": "SCL",
+    "boardMm": {
+     "x": 20.2825,
+     "y": 10.39
+    },
+    "status": "port-net-matched-location-unverified",
+    "positionErrorMm": null
+   },
+   {
+    "id": "connector15",
+    "label": "GND",
+    "boardPad": "CONN4:1",
+    "net": "GND",
+    "boardMm": {
+     "x": 5.1175,
+     "y": 10.39
+    },
+    "status": "port-net-matched-location-unverified",
+    "positionErrorMm": null
+   },
+   {
+    "id": "connector16",
+    "label": "VCC",
+    "boardPad": "CONN4:2",
+    "net": "VCC",
+    "boardMm": {
+     "x": 5.1175,
+     "y": 9.39
+    },
+    "status": "port-net-matched-location-unverified",
+    "positionErrorMm": null
+   },
+   {
+    "id": "connector17",
+    "label": "SDA",
+    "boardPad": "CONN4:3",
+    "net": "SDA",
+    "boardMm": {
+     "x": 5.1175,
+     "y": 8.39
+    },
+    "status": "port-net-matched-location-unverified",
+    "positionErrorMm": null
+   },
+   {
+    "id": "connector18",
+    "label": "SCL",
+    "boardPad": "CONN4:4",
+    "net": "SCL",
+    "boardMm": {
+     "x": 5.1175,
+     "y": 7.39
+    },
+    "status": "port-net-matched-location-unverified",
+    "positionErrorMm": null
+   }
+  ]
+ },
+ {
+  "name": "Adafruit MCP4725 Breakout Board - 12-Bit DAC",
+  "variant": "adafruit_e6170f79b5327d9a7ed4b993bd01d983_1",
+  "libraryRow": "adafruit_e6170f79b53",
+  "source": "https://github.com/adafruit/Adafruit-MCP4725-PCB/blob/0c89d205fcd7d0a1269a4f57c5cdfa0ce09e54dd/Adafruit%20MCP4725%20QT.brd",
+  "revision": "0c89d205fcd7d0a1269a4f57c5cdfa0ce09e54dd",
+  "sha256": "01a40afc7aa2036c314f13f97608803270cc6a1aa06d7f1975aa6fd632bf4205",
+  "license": "CC BY-SA 3.0; upstream license retained",
+  "attribution": "Adafruit Industries, Limor Fried/Ladyada. Upstream README and license retained.",
+  "pins": [
+   {
+    "id": "connector9",
+    "label": "VDD",
+    "boardPad": "JP1:1",
+    "net": "VCC",
+    "boardMm": {
+     "x": 6.35,
+     "y": 2.54
+    },
+    "status": "board-position-matched",
+    "positionErrorMm": 0
+   },
+   {
+    "id": "connector10",
+    "label": "GND",
+    "boardPad": "JP1:2",
+    "net": "GND",
+    "boardMm": {
+     "x": 8.89,
+     "y": 2.54
+    },
+    "status": "board-position-matched",
+    "positionErrorMm": 0.00001
+   },
+   {
+    "id": "connector11",
+    "label": "SCL",
+    "boardPad": "JP1:3",
+    "net": "SCL",
+    "boardMm": {
+     "x": 11.43,
+     "y": 2.54
+    },
+    "status": "board-position-matched",
+    "positionErrorMm": 0.00001
+   },
+   {
+    "id": "connector12",
+    "label": "SDA",
+    "boardPad": "JP1:4",
+    "net": "SDA",
+    "boardMm": {
+     "x": 13.97,
+     "y": 2.54
+    },
+    "status": "board-position-matched",
+    "positionErrorMm": 0
+   },
+   {
+    "id": "connector13",
+    "label": "A0",
+    "boardPad": "JP1:5",
+    "net": "A0",
+    "boardMm": {
+     "x": 16.51,
+     "y": 2.54
+    },
+    "status": "board-position-matched",
+    "positionErrorMm": 0
+   },
+   {
+    "id": "connector14",
+    "label": "VOUT",
+    "boardPad": "JP1:6",
+    "net": "VOUT",
+    "boardMm": {
+     "x": 19.05,
+     "y": 2.54
+    },
+    "status": "board-position-matched",
+    "positionErrorMm": 0
+   }
+  ]
  }
 ];if(typeof module!=='undefined')module.exports=evidence;else window.CircuitMindBoardPinEvidence=evidence})()

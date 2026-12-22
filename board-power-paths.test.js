@@ -139,6 +139,19 @@ test('direct sensor headers preserve supply-relative limits and independent faul
   assert.equal(scan().length,0)
  }
 })
+
+test('AHT20 series supply and DAC direct signal paths retain their distinct limits',()=>{
+ const paths=require('./board-power-paths')
+ const aht=paths.find(p=>p.name==='Adafruit AHT20 Temperature and Humidity Sensor')
+ const dac=paths.find(p=>p.name==='Adafruit MCP4725 Breakout Board - 12-Bit DAC')
+ assert.deepEqual(aht.series,['R1'])
+ assert.ok(aht.paths.some(p=>p.pads.includes('JP2:1')&&p.pads.includes('R1:1')))
+ assert.ok(aht.paths.some(p=>p.pads.includes('R1:2')&&p.pads.includes('U1:2')))
+ assert.equal(aht.directInterfaceLimits.length,0)
+ assert.equal(dac.directInterfaceLimits.length,4)
+ assert.ok(dac.directInterfaceLimits.some(p=>p.dieSignal==='U1:1'))
+ assert.ok(dac.directInterfaceLimits.every(p=>p.maximumOffsetV===.3&&p.source.includes('microchip.com')))
+})
 test('exact board records expose power paths and shorted external rails remain independently detectable',()=>{
  const c={window:{addEventListener(){}},document:{getElementById(){return null}}};vm.createContext(c)
  for(const f of ['pin-agreement-signature.js','coreLibrary.js','adafruitLibrary.js','kicadPackageLibrary.js','imported-library.js',

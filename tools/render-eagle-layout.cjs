@@ -8,8 +8,9 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const children=n=>Array.from(n.childNodes||[]).filter(x=>x.nodeType===1)
 const attr=(n,k)=>n.getAttribute(k)
 function num(n,k,otherwise=0){const s=attr(n,k);if(!s)return otherwise;const v=Number(s);if(!Number.isFinite(v)||Math.abs(v)>1e5)throw Error('Invalid '+k);return v}
-function wire(n){
- const x=num(n,'x1'),y=num(n,'y1'),u=num(n,'x2'),v=num(n,'y2'),angle=num(n,'curve')
+function wire(n,reverse=false){
+ const x=num(n,reverse?'x2':'x1'),y=num(n,reverse?'y2':'y1'),
+  u=num(n,reverse?'x1':'x2'),v=num(n,reverse?'y1':'y2'),angle=num(n,'curve')*(reverse?-1:1)
  if(!angle)return 'M'+x+' '+y+' L'+u+' '+v
  const r=Math.hypot(u-x,v-y)/(2*Math.sin(Math.abs(angle)*Math.PI/360))
  if(!Number.isFinite(r)||r<=0||Math.abs(angle)>=360)throw Error('Invalid arc')
@@ -23,20 +24,31 @@ function render(bytes,credit){
  const board=all(doc,'board')[0],plain=all(board,'plain')[0]
  if(!plain)throw Error('Missing board')
  const outline=children(plain).filter(n=>n.tagName==='wire'&&attr(n,'layer')==='20')
- // The supplied boards have a single, ordered outline. Fail closed otherwise.
+ // Eagle does not require outline segments to be stored in traversal order.
+ // Reconnect endpoints without changing the source geometry or arc direction.
  if(!outline.length)throw Error('Missing outline')
- let d='',last=null
- for(const n of outline){
-  const start=[num(n,'x1'),num(n,'y1')],end=[num(n,'x2'),num(n,'y2')]
-  if(last&&Math.hypot(last[0]-start[0],last[1]-start[1])>.0001)throw Error('Unordered outline')
-  d+=last?wire(n).replace(/^M[^AAL]+/,' '):wire(n)
-  last=end
+ const point=(n,end)=>[num(n,end?'x2':'x1'),num(n,end?'y2':'y1')]
+ const near=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1])<=.0001
+ const pending=outline.slice(1),perimeter=[outline[0]],origin=point(outline[0],false)
+ let d=wire(outline[0]),last=point(outline[0],true)
+ while(pending.length&&!near(last,origin)){
+  const matches=pending.flatMap((n,i)=>[false,true].filter(reverse=>near(last,point(n,reverse))).map(reverse=>({i,reverse})))
+  if(matches.length!==1)throw Error('Open or ambiguous outline')
+  const {i,reverse}=matches[0],n=pending.splice(i,1)[0]
+  perimeter.push(n)
+  d+=wire(n,reverse).replace(/^M[^AAL]+/,' ')
+  last=point(n,!reverse)
  }
- if(Math.hypot(last[0]-num(outline[0],'x1'),last[1]-num(outline[0],'y1'))>.0001)throw Error('Open outline')
- const xs=outline.flatMap(n=>[num(n,'x1'),num(n,'x2')]),ys=outline.flatMap(n=>[num(n,'y1'),num(n,'y2')])
+ if(!near(last,origin))throw Error('Open outline')
+ const xs=perimeter.flatMap(n=>[num(n,'x1'),num(n,'x2')]),ys=perimeter.flatMap(n=>[num(n,'y1'),num(n,'y2')])
  const left=Math.min(...xs),right=Math.max(...xs),bottom=Math.min(...ys),top=Math.max(...ys)
  const width=right-left,height=top-bottom
  if(width<=0||height<=0)throw Error('Invalid board bounds')
+ // Internal milling guides may be open. Preserve their actual strokes
+ // without inventing a closing edge or treating them as the board perimeter.
+ if(pending.some(n=>[point(n,false),point(n,true)].some(([x,y])=>x<left||x>right||y<bottom||y>top)))
+  throw Error('Outline outside perimeter')
+ const internalGuides=pending.map(n=>'<path d="'+wire(n)+'" stroke="#18251f" stroke-width=".15" fill="none"/>').join('')
  const packages=new Map()
  for(const lib of all(board,'library'))for(const pkg of all(lib,'package'))packages.set(attr(lib,'name')+':'+attr(pkg,'name'),pkg)
  const silk='#e2eee0',copper='#a6ba85',gold='#d9b66c'
@@ -104,7 +116,7 @@ function render(bytes,credit){
   labels+=mark(n,'21')
   if(n.tagName==='hole')pads+='<circle cx="'+num(n,'x')+'" cy="'+num(n,'y')+'" r="'+num(n,'drill')/2+'" fill="#18251f"/>'
  }
- const svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+width+' '+height+'"><title>'+esc(credit.name)+' — PCB layout view</title><desc>'+esc(credit.attribution+' '+credit.license+' '+credit.source+' Revision '+credit.revision)+'</desc><g transform="translate('+(-left)+' '+top+') scale(1 -1)"><path d="'+d+' Z" fill="#235342" stroke="#9dbca8" stroke-width=".12"/>'+traces+bodies+pads+labels+'</g></svg>'
+ const svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+width+' '+height+'"><title>'+esc(credit.name)+' — PCB layout view</title><desc>'+esc(credit.attribution+' '+credit.license+' '+credit.source+' Revision '+credit.revision)+'</desc><g transform="translate('+(-left)+' '+top+') scale(1 -1)"><path d="'+d+' Z" fill="#235342" stroke="#9dbca8" stroke-width=".12"/>'+internalGuides+traces+bodies+pads+labels+'</g></svg>'
  return {svg,bounds:{left,top,width,height}}
 }
 function generate(){

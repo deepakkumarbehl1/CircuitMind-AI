@@ -930,5 +930,167 @@
   "revision": "5a46deacf915eeeb5fcafd82e214ce2bf4a464",
   "license": "CC BY-SA 3.0; upstream license retained",
   "sha256": "2ed6ac588b0bbcd22d981995c5f9434750fd8ae554fd5183d486db98a9abfc35"
+ },
+ {
+  "variant": "adafruit_873096366da6049bbe1203fd0a4ee811_1",
+  "libraryRow": "adafruit_873096366da",
+  "asset": "assets/components/pcb-adafruit_873096366da6049bbe1203fd0a4ee811_1.svg",
+  "width": 25.4,
+  "height": 17.78,
+  "pins": [
+   {
+    "id": "connector25",
+    "label": "VCC",
+    "x": 0.35000000000000003,
+    "y": 0.8571428571428572,
+    "positionBasis": "pcb-pad"
+   },
+   {
+    "id": "connector26",
+    "label": "GND",
+    "x": 0.45,
+    "y": 0.8571428571428572,
+    "positionBasis": "pcb-pad"
+   },
+   {
+    "id": "connector27",
+    "label": "SCL",
+    "x": 0.55,
+    "y": 0.8571428571428572,
+    "positionBasis": "pcb-pad"
+   },
+   {
+    "id": "connector28",
+    "label": "SDA",
+    "x": 0.6500000000000001,
+    "y": 0.8571428571428572,
+    "positionBasis": "pcb-pad"
+   },
+   {
+    "id": "connector9",
+    "label": "GND",
+    "x": 0.7985236220472441,
+    "y": 0.5843644544431946,
+    "positionBasis": "pcb-pad"
+   },
+   {
+    "id": "connector10",
+    "label": "VCC",
+    "x": 0.7985236220472441,
+    "y": 0.5281214848143982,
+    "positionBasis": "pcb-pad"
+   },
+   {
+    "id": "connector11",
+    "label": "SDA",
+    "x": 0.7985236220472441,
+    "y": 0.4718785151856018,
+    "positionBasis": "pcb-pad"
+   },
+   {
+    "id": "connector12",
+    "label": "SCL",
+    "x": 0.7985236220472441,
+    "y": 0.41563554555680543,
+    "positionBasis": "pcb-pad"
+   },
+   {
+    "id": "connector15",
+    "label": "GND",
+    "x": 0.20147637795275591,
+    "y": 0.41563554555680543,
+    "positionBasis": "pcb-pad"
+   },
+   {
+    "id": "connector16",
+    "label": "VCC",
+    "x": 0.20147637795275591,
+    "y": 0.4718785151856018,
+    "positionBasis": "pcb-pad"
+   },
+   {
+    "id": "connector17",
+    "label": "SDA",
+    "x": 0.20147637795275591,
+    "y": 0.5281214848143982,
+    "positionBasis": "pcb-pad"
+   },
+   {
+    "id": "connector18",
+    "label": "SCL",
+    "x": 0.20147637795275591,
+    "y": 0.5843644544431946,
+    "positionBasis": "pcb-pad"
+   }
+  ],
+  "assembledUnverifiedPinIds": [
+   "connector9",
+   "connector10",
+   "connector11",
+   "connector12",
+   "connector15",
+   "connector16",
+   "connector17",
+   "connector18"
+  ],
+  "source": "https://github.com/adafruit/Adafruit-AHT20-PCB/blob/6188da253330968dfac1ca1ff0389cd8942c50bb/Adafruit%20AHT20%20Temperature%20%26%20Humidity.brd",
+  "revision": "6188da253330968dfac1ca1ff0389cd8942c50bb",
+  "license": "CC BY-SA 3.0; upstream license retained",
+  "sha256": "e62842f51add3bb27446ef5ceb85fb929e1063e842dc5c9f1e9974b1be3482d2"
+ },
+ {
+  "variant": "adafruit_e6170f79b5327d9a7ed4b993bd01d983_1",
+  "libraryRow": "adafruit_e6170f79b53",
+  "asset": "assets/components/pcb-adafruit_e6170f79b5327d9a7ed4b993bd01d983_1.svg",
+  "width": 25.4,
+  "height": 17.78,
+  "pins": [
+   {
+    "id": "connector9",
+    "label": "VDD",
+    "x": 0.25,
+    "y": 0.8571428571428572,
+    "positionBasis": "pcb-pad"
+   },
+   {
+    "id": "connector10",
+    "label": "GND",
+    "x": 0.35000000000000003,
+    "y": 0.8571428571428572,
+    "positionBasis": "pcb-pad"
+   },
+   {
+    "id": "connector11",
+    "label": "SCL",
+    "x": 0.45,
+    "y": 0.8571428571428572,
+    "positionBasis": "pcb-pad"
+   },
+   {
+    "id": "connector12",
+    "label": "SDA",
+    "x": 0.55,
+    "y": 0.8571428571428572,
+    "positionBasis": "pcb-pad"
+   },
+   {
+    "id": "connector13",
+    "label": "A0",
+    "x": 0.6500000000000001,
+    "y": 0.8571428571428572,
+    "positionBasis": "pcb-pad"
+   },
+   {
+    "id": "connector14",
+    "label": "VOUT",
+    "x": 0.7500000000000001,
+    "y": 0.8571428571428572,
+    "positionBasis": "pcb-pad"
+   }
+  ],
+  "source": "https://github.com/adafruit/Adafruit-MCP4725-PCB/blob/0c89d205fcd7d0a1269a4f57c5cdfa0ce09e54dd/Adafruit%20MCP4725%20QT.brd",
+  "revision": "0c89d205fcd7d0a1269a4f57c5cdfa0ce09e54dd",
+  "license": "CC BY-SA 3.0; upstream license retained",
+  "sha256": "01a40afc7aa2036c314f13f97608803270cc6a1aa06d7f1975aa6fd632bf4205"
  }
 ];if(typeof module!=='undefined')module.exports=layouts;else window.CircuitMindBoardLayouts=layouts})()

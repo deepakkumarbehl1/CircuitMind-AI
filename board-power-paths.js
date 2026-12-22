@@ -1,6 +1,177 @@
 // Generated from pinned manufacturer PCB sources. Run node tools/build-board-power-paths.cjs --write
 (function(root){const data=[
  {
+  "name": "Adafruit AHT20 Temperature and Humidity Sensor",
+  "variant": "adafruit_873096366da6049bbe1203fd0a4ee811_1",
+  "source": "https://github.com/adafruit/Adafruit-AHT20-PCB/blob/6188da253330968dfac1ca1ff0389cd8942c50bb/Adafruit%20AHT20%20Temperature%20%26%20Humidity.brd",
+  "revision": "6188da253330968dfac1ca1ff0389cd8942c50bb",
+  "sha256": "e62842f51add3bb27446ef5ceb85fb929e1063e842dc5c9f1e9974b1be3482d2",
+  "parts": {
+   "U1": "AHT20",
+   "R1": "220"
+  },
+  "paths": [
+   {
+    "pads": [
+     "JP2:1",
+     "R1:1"
+    ],
+    "net": "VCC"
+   },
+   {
+    "pads": [
+     "R1:2",
+     "U1:2"
+    ],
+    "net": "VDD"
+   },
+   {
+    "pads": [
+     "JP2:2",
+     "U1:5"
+    ],
+    "net": "GND"
+   },
+   {
+    "pads": [
+     "JP2:3",
+     "U1:3"
+    ],
+    "net": "SCL"
+   },
+   {
+    "pads": [
+     "JP2:4",
+     "U1:4"
+    ],
+    "net": "SDA"
+   }
+  ],
+  "isolated": [
+   [
+    "connector25",
+    "connector26"
+   ]
+  ],
+  "regulator": null,
+  "regulatorLimits": null,
+  "signalChannels": [],
+  "directInterfaceLimits": [],
+  "fixedInterfaceLimits": [],
+  "shunts": [],
+  "series": [
+   "R1"
+  ]
+ },
+ {
+  "name": "Adafruit MCP4725 Breakout Board - 12-Bit DAC",
+  "variant": "adafruit_e6170f79b5327d9a7ed4b993bd01d983_1",
+  "source": "https://github.com/adafruit/Adafruit-MCP4725-PCB/blob/0c89d205fcd7d0a1269a4f57c5cdfa0ce09e54dd/Adafruit%20MCP4725%20QT.brd",
+  "revision": "0c89d205fcd7d0a1269a4f57c5cdfa0ce09e54dd",
+  "sha256": "01a40afc7aa2036c314f13f97608803270cc6a1aa06d7f1975aa6fd632bf4205",
+  "parts": {
+   "U1": "MCP4725A1T-E/CH"
+  },
+  "paths": [
+   {
+    "pads": [
+     "JP1:1",
+     "U1:3"
+    ],
+    "net": "VCC"
+   },
+   {
+    "pads": [
+     "JP1:2",
+     "U1:2"
+    ],
+    "net": "GND"
+   },
+   {
+    "pads": [
+     "JP1:3",
+     "U1:5"
+    ],
+    "net": "SCL"
+   },
+   {
+    "pads": [
+     "JP1:4",
+     "U1:4"
+    ],
+    "net": "SDA"
+   },
+   {
+    "pads": [
+     "JP1:5",
+     "U1:6"
+    ],
+    "net": "A0"
+   },
+   {
+    "pads": [
+     "JP1:6",
+     "U1:1"
+    ],
+    "net": "VOUT"
+   }
+  ],
+  "isolated": [
+   [
+    "connector9",
+    "connector10"
+   ]
+  ],
+  "regulator": null,
+  "regulatorLimits": null,
+  "signalChannels": [],
+  "directInterfaceLimits": [
+   {
+    "signalId": "connector11",
+    "supplyId": "connector9",
+    "groundId": "connector10",
+    "dieSignal": "U1:5",
+    "dieSupply": "U1:3",
+    "minimumOffsetV": -0.3,
+    "maximumOffsetV": 0.3,
+    "source": "https://ww1.microchip.com/downloads/aemDocuments/documents/MSLD/ProductDocuments/DataSheets/MCP4725-Data-Sheet-20002039E.pdf#page=3"
+   },
+   {
+    "signalId": "connector12",
+    "supplyId": "connector9",
+    "groundId": "connector10",
+    "dieSignal": "U1:4",
+    "dieSupply": "U1:3",
+    "minimumOffsetV": -0.3,
+    "maximumOffsetV": 0.3,
+    "source": "https://ww1.microchip.com/downloads/aemDocuments/documents/MSLD/ProductDocuments/DataSheets/MCP4725-Data-Sheet-20002039E.pdf#page=3"
+   },
+   {
+    "signalId": "connector13",
+    "supplyId": "connector9",
+    "groundId": "connector10",
+    "dieSignal": "U1:6",
+    "dieSupply": "U1:3",
+    "minimumOffsetV": -0.3,
+    "maximumOffsetV": 0.3,
+    "source": "https://ww1.microchip.com/downloads/aemDocuments/documents/MSLD/ProductDocuments/DataSheets/MCP4725-Data-Sheet-20002039E.pdf#page=3"
+   },
+   {
+    "signalId": "connector14",
+    "supplyId": "connector9",
+    "groundId": "connector10",
+    "dieSignal": "U1:1",
+    "dieSupply": "U1:3",
+    "minimumOffsetV": -0.3,
+    "maximumOffsetV": 0.3,
+    "source": "https://ww1.microchip.com/downloads/aemDocuments/documents/MSLD/ProductDocuments/DataSheets/MCP4725-Data-Sheet-20002039E.pdf#page=3"
+   }
+  ],
+  "fixedInterfaceLimits": [],
+  "shunts": [],
+  "series": []
+ },
+ {
   "name": "Adafruit SHT31-D Sensirion Temperature/Humidity Sensor",
   "variant": "adafruit_42d5b33c5bec07b4d095001feeca45a1_7",
   "source": "https://github.com/adafruit/Adafruit-SHT31-Sensor-Breakout-PCB/blob/00cb07abd32b2a1bcfb4534cd69d71cc91630a36/Adafruit%20SHT31%20Breakout.brd",

@@ -4,6 +4,18 @@ const {readBoard}=require('./eagle-board-pins.cjs')
 const proofs=require('../board-pin-evidence')
 const {valueOf}=require('./build-board-passives.cjs')
 const recipes=[
+ {file:'aht20.brd',variant:'adafruit_873096366da6049bbe1203fd0a4ee811_1',
+  parts:{U1:'AHT20',R1:'220'},
+  paths:[['JP2:1','R1:1'],['R1:2','U1:2'],['JP2:2','U1:5'],['JP2:3','U1:3'],['JP2:4','U1:4']],
+  isolated:[['JP2:1','JP2:2']],series:['R1']},
+ {file:'mcp4725.brd',variant:'adafruit_e6170f79b5327d9a7ed4b993bd01d983_1',
+  parts:{U1:'MCP4725A1T-E/CH'},
+  paths:[['JP1:1','U1:3'],['JP1:2','U1:2'],['JP1:3','U1:5'],['JP1:4','U1:4'],
+   ['JP1:5','U1:6'],['JP1:6','U1:1']],isolated:[['JP1:1','JP1:2']],
+  directInterfaces:[['JP1:3','U1:5'],['JP1:4','U1:4'],['JP1:5','U1:6'],['JP1:6','U1:1']]
+   .map(([signal,dieSignal])=>({signal,dieSignal,supply:'U1:3',returnPad:'U1:2',externalSupply:'JP1:1',
+    externalReturn:'JP1:2',minimumOffsetV:-.3,maximumOffsetV:.3,
+    source:'https://ww1.microchip.com/downloads/aemDocuments/documents/MSLD/ProductDocuments/DataSheets/MCP4725-Data-Sheet-20002039E.pdf#page=3'}))},
  {file:'sht31.brd',variant:'adafruit_42d5b33c5bec07b4d095001feeca45a1_7',
   parts:{U1:'SHT31-DIS'},
   paths:[['JP2:1','U1:5'],['JP2:2','U1:7','U1:8','U1:THERMAL'],['JP2:3','U1:4'],

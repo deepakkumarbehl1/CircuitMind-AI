@@ -1,5 +1,9 @@
 const net=require('node:net'),fs=require('node:fs'),assert=require('node:assert/strict'),{chromium}=require('playwright')
 const cases={
+ aht:{name:'Adafruit AHT20 Temperature and Humidity Sensor',variant:'adafruit_873096366da6049bbe1203fd0a4ee811_1',
+  signal:'SCL',supply:'VCC',pin:'connector27',railShort:true},
+ dac:{name:'Adafruit MCP4725 Breakout Board - 12-Bit DAC',variant:'adafruit_e6170f79b5327d9a7ed4b993bd01d983_1',
+  signal:'SCL',supply:'VDD',pin:'connector11',over:5,direct:true},
  sht31:{name:'Adafruit SHT31-D Sensirion Temperature/Humidity Sensor',variant:'adafruit_42d5b33c5bec07b4d095001feeca45a1_7',
   signal:'SCL',supply:'VIN',pin:'connector6',over:5,direct:true},
  mcp9808:{name:'MCP9808 High Accuracy I2C Temperature Sensor',variant:'adafruit_409e1e9f913c9d15a531c472d9dd409e_1',
@@ -41,6 +45,21 @@ async function run(key,c){
   }
   for(const [a,b] of [[c.signal,'SCK/SCL'],[c.supply,'3.3V'],['GND','GND']]){await pin(0,a);await pin(1,b)}
   await page.waitForFunction(()=>window.CircuitMindStudio.getCircuit().wires.length===3)
+  if(c.railShort){
+   await pin(0,c.supply);await pin(0,'GND')
+   await page.waitForFunction(()=>window.CircuitMindStudio.getCircuit().wires.length===4)
+   await page.locator('#nav [data-go="Review"]').click()
+   const finding=page.locator('#findings').getByText('Separate documented board power rails are shorted together.',{exact:false}).first()
+   await finding.waitFor({state:'visible'})
+   const out='competition/verification/visual-usability/'+key+'-traced';fs.mkdirSync(out,{recursive:true})
+   await finding.scrollIntoViewIfNeeded();await page.screenshot({path:out+'/finding.png'})
+   await page.evaluate(()=>document.getElementById('undo').click())
+   await finding.waitFor({state:'hidden'})
+   await page.reload();await page.waitForFunction(()=>document.documentElement.dataset.startup==='ready')
+   assert.equal(await page.evaluate(()=>window.CircuitMindStudio.getCircuit().wires.length),3)
+   assert.deepEqual(errors,[]);fs.writeFileSync(out+'/report.json',JSON.stringify({variant:c.variant,physicalWires:3,railShortDetected:true,undo:true,persisted:true,errors},null,2)+'\n')
+   return
+  }
   if(!(await page.locator('#pick').isVisible()))await page.getByText('Edit tools',{exact:true}).click()
   await page.locator('#pick').selectOption('0');await page.locator('#nav [data-go="Review"]').click()
   const advanced=page.locator('.review-advanced');if(!(await advanced.evaluate(e=>e.open)))await advanced.locator(':scope > summary').click()

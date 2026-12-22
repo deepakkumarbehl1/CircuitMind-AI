@@ -158,6 +158,175 @@
     }
   },
   {
+    "name": "Adafruit AHT20 Temperature and Humidity Sensor",
+    "variant": "adafruit_873096366da6049bbe1203fd0a4ee811_1",
+    "source": "https://github.com/adafruit/Adafruit-AHT20-PCB/blob/6188da253330968dfac1ca1ff0389cd8942c50bb/Adafruit%20AHT20%20Temperature%20%26%20Humidity.brd",
+    "sha256": "e62842f51add3bb27446ef5ceb85fb929e1063e842dc5c9f1e9974b1be3482d2",
+    "revision": "6188da253330968dfac1ca1ff0389cd8942c50bb",
+    "license": "CC BY-SA 3.0; upstream license retained",
+    "attribution": "Adafruit Industries, Limor Fried/Ladyada. Upstream README and license retained.",
+    "pins": [
+      {
+        "id": "connector25",
+        "label": "VCC",
+        "net": "VCC",
+        "status": "board-position-matched"
+      },
+      {
+        "id": "connector26",
+        "label": "GND",
+        "net": "GND",
+        "status": "board-position-matched"
+      },
+      {
+        "id": "connector27",
+        "label": "SCL",
+        "net": "SCL",
+        "status": "board-position-matched"
+      },
+      {
+        "id": "connector28",
+        "label": "SDA",
+        "net": "SDA",
+        "status": "board-position-matched"
+      },
+      {
+        "id": "connector9",
+        "label": "GND",
+        "net": "GND",
+        "status": "port-net-matched-location-unverified"
+      },
+      {
+        "id": "connector10",
+        "label": "VCC",
+        "net": "VCC",
+        "status": "port-net-matched-location-unverified"
+      },
+      {
+        "id": "connector11",
+        "label": "SDA",
+        "net": "SDA",
+        "status": "port-net-matched-location-unverified"
+      },
+      {
+        "id": "connector12",
+        "label": "SCL",
+        "net": "SCL",
+        "status": "port-net-matched-location-unverified"
+      },
+      {
+        "id": "connector15",
+        "label": "GND",
+        "net": "GND",
+        "status": "port-net-matched-location-unverified"
+      },
+      {
+        "id": "connector16",
+        "label": "VCC",
+        "net": "VCC",
+        "status": "port-net-matched-location-unverified"
+      },
+      {
+        "id": "connector17",
+        "label": "SDA",
+        "net": "SDA",
+        "status": "port-net-matched-location-unverified"
+      },
+      {
+        "id": "connector18",
+        "label": "SCL",
+        "net": "SCL",
+        "status": "port-net-matched-location-unverified"
+      }
+    ],
+    "elements": [],
+    "excluded": [
+      "C5",
+      "C6",
+      "R5",
+      "R1"
+    ],
+    "geometry": {
+      "asset": "/assets/parts/42b222b5b1ebf0f7e6c4d865cccc751cc8f4d85bc35d338acf4c7988ba20a0e1.svg",
+      "w": 109.503,
+      "h": 71.12,
+      "pads": [
+        [
+          "connector25",
+          "VCC",
+          39.521,
+          60.96
+        ],
+        [
+          "connector10",
+          "VCC",
+          106.415,
+          38.294
+        ],
+        [
+          "connector16",
+          "VCC",
+          2.995,
+          32.661
+        ],
+        [
+          "connector27",
+          "SCL",
+          59.841,
+          60.96
+        ],
+        [
+          "connector12",
+          "SCL",
+          106.415,
+          25.494
+        ],
+        [
+          "connector18",
+          "SCL",
+          2.995,
+          45.461
+        ],
+        [
+          "connector28",
+          "SDA",
+          70.001,
+          60.96
+        ],
+        [
+          "connector11",
+          "SDA",
+          106.415,
+          31.894
+        ],
+        [
+          "connector17",
+          "SDA",
+          2.995,
+          39.062
+        ],
+        [
+          "connector26",
+          "GND",
+          49.681,
+          60.96
+        ],
+        [
+          "connector9",
+          "GND",
+          106.415,
+          44.694
+        ],
+        [
+          "connector15",
+          "GND",
+          2.995,
+          26.261
+        ]
+      ]
+    }
+  },
+  {
     "name": "Adafruit BME280",
     "variant": "adafruit_136a07ae8aaf30250653a8807cd44496_1",
     "source": "https://github.com/adafruit/Adafruit-BME280-Breakout-PCB/blob/93e2b97928ba906ba19b265e9f2d0024d29472f0/Adafruit%20BME280.brd",
@@ -803,6 +972,121 @@
           "GND",
           2.84,
           31.4
+        ]
+      ]
+    }
+  },
+  {
+    "name": "Adafruit MCP4725 Breakout Board - 12-Bit DAC",
+    "variant": "adafruit_e6170f79b5327d9a7ed4b993bd01d983_1",
+    "source": "https://github.com/adafruit/Adafruit-MCP4725-PCB/blob/0c89d205fcd7d0a1269a4f57c5cdfa0ce09e54dd/Adafruit%20MCP4725%20QT.brd",
+    "sha256": "01a40afc7aa2036c314f13f97608803270cc6a1aa06d7f1975aa6fd632bf4205",
+    "revision": "0c89d205fcd7d0a1269a4f57c5cdfa0ce09e54dd",
+    "license": "CC BY-SA 3.0; upstream license retained",
+    "attribution": "Adafruit Industries, Limor Fried/Ladyada. Upstream README and license retained.",
+    "pins": [
+      {
+        "id": "connector9",
+        "label": "VDD",
+        "net": "VCC",
+        "status": "board-position-matched"
+      },
+      {
+        "id": "connector10",
+        "label": "GND",
+        "net": "GND",
+        "status": "board-position-matched"
+      },
+      {
+        "id": "connector11",
+        "label": "SCL",
+        "net": "SCL",
+        "status": "board-position-matched"
+      },
+      {
+        "id": "connector12",
+        "label": "SDA",
+        "net": "SDA",
+        "status": "board-position-matched"
+      },
+      {
+        "id": "connector13",
+        "label": "A0",
+        "net": "A0",
+        "status": "board-position-matched"
+      },
+      {
+        "id": "connector14",
+        "label": "VOUT",
+        "net": "VOUT",
+        "status": "board-position-matched"
+      }
+    ],
+    "elements": [
+      {
+        "name": "C3",
+        "value": "10uF",
+        "nets": [
+          "VCC",
+          "GND"
+        ],
+        "model": "capacitor",
+        "capacitanceF": 0.000009999999999999999
+      },
+      {
+        "name": "C4",
+        "value": "0.1uF",
+        "nets": [
+          "VCC",
+          "GND"
+        ],
+        "model": "capacitor",
+        "capacitanceF": 1e-7
+      }
+    ],
+    "excluded": [
+      "R1"
+    ],
+    "geometry": {
+      "asset": "/assets/parts/1fd6fe5ad02c1ead18170963f52ed24f47af876b135701930f27ea02ec559ac0.svg",
+      "w": 96,
+      "h": 74.667,
+      "pads": [
+        [
+          "connector9",
+          "VDD",
+          14.133,
+          63.829
+        ],
+        [
+          "connector14",
+          "VOUT",
+          81.867,
+          63.829
+        ],
+        [
+          "connector13",
+          "A0",
+          68.32,
+          63.829
+        ],
+        [
+          "connector12",
+          "SDA",
+          54.773,
+          63.829
+        ],
+        [
+          "connector11",
+          "SCL",
+          41.227,
+          63.829
+        ],
+        [
+          "connector10",
+          "GND",
+          27.68,
+          63.829
         ]
       ]
     }

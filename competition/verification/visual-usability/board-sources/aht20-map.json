@@ -1,0 +1,91 @@
+{
+  "name": "Adafruit AHT20 Temperature and Humidity Sensor",
+  "variant": "adafruit_873096366da6049bbe1203fd0a4ee811_1",
+  "libraryRow": "adafruit_873096366da",
+  "libraryFile": "imported-library.js",
+  "libraryVariable": "importedLibrary",
+  "boardFile": "aht20.brd",
+  "boardSha256": "e62842f51add3bb27446ef5ceb85fb929e1063e842dc5c9f1e9974b1be3482d2",
+  "revision": "6188da253330968dfac1ca1ff0389cd8942c50bb",
+  "source": "https://github.com/adafruit/Adafruit-AHT20-PCB/blob/6188da253330968dfac1ca1ff0389cd8942c50bb/Adafruit%20AHT20%20Temperature%20%26%20Humidity.brd",
+  "license": "CC BY-SA 3.0; upstream license retained",
+  "attribution": "Adafruit Industries, Limor Fried/Ladyada. Upstream README and license retained.",
+  "anchors": [
+    "JP2:1",
+    "JP2:4"
+  ],
+  "mappings": [
+    [
+      "JP2:1",
+      "connector25",
+      "header",
+      "VCC"
+    ],
+    [
+      "JP2:2",
+      "connector26",
+      "header",
+      "GND"
+    ],
+    [
+      "JP2:3",
+      "connector27",
+      "header",
+      "SCL"
+    ],
+    [
+      "JP2:4",
+      "connector28",
+      "header",
+      "SDA"
+    ],
+    [
+      "CONN3:1",
+      "connector9",
+      "port",
+      "GND"
+    ],
+    [
+      "CONN3:2",
+      "connector10",
+      "port",
+      "VCC"
+    ],
+    [
+      "CONN3:3",
+      "connector11",
+      "port",
+      "SDA"
+    ],
+    [
+      "CONN3:4",
+      "connector12",
+      "port",
+      "SCL"
+    ],
+    [
+      "CONN4:1",
+      "connector15",
+      "port",
+      "GND"
+    ],
+    [
+      "CONN4:2",
+      "connector16",
+      "port",
+      "VCC"
+    ],
+    [
+      "CONN4:3",
+      "connector17",
+      "port",
+      "SDA"
+    ],
+    [
+      "CONN4:4",
+      "connector18",
+      "port",
+      "SCL"
+    ]
+  ]
+}

@@ -1114,6 +1114,16 @@
  guides['adafruit_42d5b33c5bec07b4d095001feeca45a1_7'].addressStraps={pin:'ADDR',choices:{GND:0x44,VIN:0x45}}
  guides['adafruit_409e1e9f913c9d15a531c472d9dd409e_1'].rails=[
   {pin:'VDD',ground:'GND',minimum:2.7,maximum:5.5}]
+ guides['adafruit_873096366da6049bbe1203fd0a4ee811_1'].rails=[
+  {pin:'VCC',ground:'GND',minimum:2.7,maximum:5.5}]
+ bindings['adafruit_e6170f79b5327d9a7ed4b993bd01d983_1']=[
+  '1fd6fe5ad02c1ead18170963f52ed24f47af876b135701930f27ea02ec559ac0',['147e6c679418bf45']]
+ guides['adafruit_e6170f79b5327d9a7ed4b993bd01d983_1']={
+  name:'Adafruit MCP4725 Breakout Board - 12-Bit DAC',source:'https://learn.adafruit.com/mcp4725-12-bit-dac-tutorial/pinouts',
+  voltage:[2.7,5.5],interfaces:['I2C'],rails:[{pin:'VDD',ground:'GND',minimum:2.7,maximum:5.5}],
+  pins:{VDD:'Supply and DAC reference',GND:'Power and logic ground',SCL:'I2C clock',SDA:'I2C data',
+   A0:'Address selection bit',VOUT:'Buffered analog output'},
+  notes:['The DAC reference follows VDD. Output swing depends on load. Match the I2C pull-up voltage to the controller.']}
  const pca=guides['adafruit_85cecdd9791ec52b2a29adf1da2a7753_1']
  pca.voltageRole='Logic supply VCC, including I2C pull-ups'
  pca.rails=[{pin:'VCC',ground:'GND',minimum:3,maximum:5}]

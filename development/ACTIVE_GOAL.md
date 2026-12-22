@@ -649,3 +649,4 @@ The [production verification](../competition/verification/visual-usability/final
 
 [RTC and light sensor review](../competition/sessions/rtc-light-board-review.md) adds two traced variants, deduplicated pull-ups and review-only header suggestions. Seven PCB layouts now have source evidence; complete board verification remains open.
 [Temperature breakout trace review](../competition/sessions/temperature-breakout-trace-review.md) adds source-traced SHT31-D and MCP9808 headers and direct interface checks. Full board verification remains open.
+[AHT20 and DAC trace review](../competition/sessions/aht-dac-trace-review.md) adds two board layouts and preserves the AHT20 series supply resistor. Full board verification remains open.

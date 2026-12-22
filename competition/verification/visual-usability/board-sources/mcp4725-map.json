@@ -1,0 +1,55 @@
+{
+  "name": "Adafruit MCP4725 Breakout Board - 12-Bit DAC",
+  "variant": "adafruit_e6170f79b5327d9a7ed4b993bd01d983_1",
+  "libraryRow": "adafruit_e6170f79b53",
+  "libraryFile": "imported-library.js",
+  "libraryVariable": "importedLibrary",
+  "boardFile": "mcp4725.brd",
+  "boardSha256": "01a40afc7aa2036c314f13f97608803270cc6a1aa06d7f1975aa6fd632bf4205",
+  "revision": "0c89d205fcd7d0a1269a4f57c5cdfa0ce09e54dd",
+  "source": "https://github.com/adafruit/Adafruit-MCP4725-PCB/blob/0c89d205fcd7d0a1269a4f57c5cdfa0ce09e54dd/Adafruit%20MCP4725%20QT.brd",
+  "license": "CC BY-SA 3.0; upstream license retained",
+  "attribution": "Adafruit Industries, Limor Fried/Ladyada. Upstream README and license retained.",
+  "anchors": [
+    "JP1:1",
+    "JP1:6"
+  ],
+  "mappings": [
+    [
+      "JP1:1",
+      "connector9",
+      "header",
+      "VCC"
+    ],
+    [
+      "JP1:2",
+      "connector10",
+      "header",
+      "GND"
+    ],
+    [
+      "JP1:3",
+      "connector11",
+      "header",
+      "SCL"
+    ],
+    [
+      "JP1:4",
+      "connector12",
+      "header",
+      "SDA"
+    ],
+    [
+      "JP1:5",
+      "connector13",
+      "header",
+      "A0"
+    ],
+    [
+      "JP1:6",
+      "connector14",
+      "header",
+      "VOUT"
+    ]
+  ]
+}
