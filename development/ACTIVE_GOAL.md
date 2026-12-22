@@ -620,3 +620,5 @@ The [production verification](../competition/verification/visual-usability/final
 [TI FET amplifier review](../competition/sessions/manufacturer-device-profile-review.md) brings the audit to 30 reviewed, 57 partial and 6,017 unverified profiles. Full manufacturer verification remains open. Large-project snapshot quota handling was corrected and verified in Chrome.
 
 [ST analog and terminal review](../competition/sessions/st-analog-terminal-review.md) records 33 reviewed profiles, 58 partial and 6,013 unverified. The full pin map exposes per-terminal evidence, and the source inventory now reconciles searchable records with the requested libraries. Full manufacturer verification remains open. Prioritize exact assembled-module PCB and electrical evidence; do not promote source drawing agreement to hardware verification.
+
+[Temperature, security and optical module evidence](../competition/sessions/temperature-security-spectral-evidence.md) records 68 partial profiles and 33 reviewed device profiles. Full board and library verification remain open.

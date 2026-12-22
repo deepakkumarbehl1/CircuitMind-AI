@@ -155,3 +155,5 @@ The previous assistant response and the current thread’s prior prompts are par
 [Board signal paths](verification/visual-usability/board-signal-paths/README.md) records PCB signal and capacitor tracing with browser evidence.
 
 [ST analog and terminal review](sessions/st-analog-terminal-review.md) records source coverage, per-terminal evidence, browser journeys and remaining verification gaps.
+
+[Temperature, security and optical modules](sessions/temperature-security-spectral-evidence.md) records exact guide bindings, address checks and browser evidence.

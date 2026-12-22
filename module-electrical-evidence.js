@@ -28,6 +28,7 @@
    // The board's VDD reaches the ADC supply through a ferrite bead.
    // Use the breakout guide range, not the IC's absolute maximum rating.
    rails:[{pin:'VDD',ground:'GND',minimum:2,maximum:5}],
+   addressStraps:{pin:'ADDR',choices:{GND:0x48,VDD:0x49,SDA:0x4a,SCL:0x4b}},
    // TI SBAS444E §§5.1, 5.3. The breakout connects its supply and
    // return through ferrites. These limits assume negligible DC drop.
    adcInputs:{labels:['AIN0','AIN1','AIN2','AIN3'],supply:'VDD',ground:'GND',
@@ -178,6 +179,50 @@
  for(const [variant,name,artwork,signature,guide] of reviewedBoards){
   bindings[variant]=[artwork,[signature]];guides[variant]={...guide,name}
  }
+ const additionalBoards=[
+  ['adafruit_bc02d886f56f1f4d7c20b99372dc478a_7','Adafruit AD8495',
+   'c397c9cfc81bb5a91b35bec63d609d29eb8b521bf67663bc73b4a217eac4bd7c','4934e21c2fd57d16',{
+   source:'https://learn.adafruit.com/ad8495-thermocouple-amplifier?view=all',voltage:[3,18],interfaces:['Analog'],
+   pins:{VIN:'Board supply input (V+)',GND:'Common ground',OUT:'Analog temperature output',
+    'IN-':'K-type thermocouple negative','IN+':'K-type thermocouple positive'},
+   rails:[{pin:'VIN',ground:'GND',minimum:3,maximum:18}],
+   extraFields:{transfer:{value:'5 mV/°C, 1.25 V at 0 °C',ratingType:'board-guidance',
+    condition:'Nominal guide conversion: temperature in °C = (Vout − 1.25) / 0.005. Check ADC voltage limits.'}},
+   notes:['Use a K-type thermocouple only. Output range depends on supply and the thermocouple.']}],
+  ['adafruit_3e054c802aa61d804bc88fb3f429a1f0_1','Adafruit ADT7410',
+   'ec8b06f3069f968239258e01dfeda2f5f5ca0af659f6e6056c3c3be08972c0ff','516e7791c5e8f199',{
+   source:'https://learn.adafruit.com/adt7410-breakout/pinouts',interfaces:['I2C'],address:0x48,
+   addressStraps:{bits:['A0','A1'],high:'VDD',low:'GND',base:0x48},
+   pins:{VDD:'Board supply input (VIN)',GND:'Common ground',SCL:'I2C clock, pulled up to VIN',
+    SDA:'I2C data, pulled up to VIN',A0:'Address selection bit 0',A1:'Address selection bit 1',
+    CT:'Open-drain critical temperature output',INT:'Open-drain interrupt output'},
+   extraFields:{boardSupply:{value:'3.3 V or 5 V',ratingType:'board-guidance',condition:'Do not exceed 5 V. Match the MCU logic supply.'}},
+   notes:['SDA and SCL have 10 kΩ pull-ups to VIN. Address pins or jumpers select 0x48–0x4B.']}],
+  ['adafruit_02ba7ca8b4ad505bf1a93066e4085be9_1','Adafruit ATECC608',
+   '7c4c21cd274cac4b26687f62c4f4b1e54069bbf4dc31a1aabdb8f7e4483fbdde','790337754e9255a9',{
+   source:'https://learn.adafruit.com/adafruit-atecc608-breakout/pinouts',interfaces:['I2C'],address:0x60,
+   pins:{VCC:'Board supply input',GND:'Common ground',SCL:'I2C clock',SDA:'I2C data'},
+   extraFields:{boardSupply:{value:'3.3 V or 5 V',ratingType:'board-guidance',condition:'Match the MCU logic supply.'}},
+   notes:['The guide lists a fixed 0x60 address and recommends 400 kHz when sharing the bus.']}],
+  ['adafruit_4dae9d4b96fee3dc4886d4f0e2f632b3_1','Adafruit AS7341',
+   '3b29f0af7954ff09ed9a977628051daedd90651a715b01e37f0c1394c2ad3ded','d9eb3db6707cb852',{
+   source:'https://learn.adafruit.com/adafruit-as7341-10-channel-light-color-sensor-breakout/pinouts',
+   voltage:[3,5],interfaces:['I2C'],address:0x39,rails:[{pin:'VCC',ground:'GND',minimum:3,maximum:5}],
+   pins:{VCC:'Board supply input (VIN)',GND:'Common ground',SCL:'Level-shifted I2C clock',
+    SDA:'Level-shifted I2C data',GPIO:'General-purpose or measurement trigger',INT:'Interrupt output'},
+   notes:['Match board supply to controller logic. SDA and SCL have 10 kΩ pull-ups.'],
+   manufacturerSpecs:{dieAddress:{value:'0x39',source:'https://look.ams-osram.com/m/24266a3e584de4db/original/AS7341-DS000504.pdf#page=23',ratingType:'device-guidance'}}}],
+  ['Adafruit-_a7454345faccae19896a04aeb0d17df5_1','Adafruit AS5600 Magnetic Angle Sensor',
+   'ac0b8d8e42a3ac4f35a89b7c8147eb312c3c3f722042b41ebb08a043e2dfd92f','448f59f1536e9f27',{
+   source:'https://learn.adafruit.com/adafruit-as5600-magnetic-angle-sensor/pinouts',interfaces:['I2C','Analog','PWM'],address:0x36,
+   pins:{VCC:'Board supply input (VIN)',GND:'Common ground',SCL:'I2C clock',SDA:'I2C data',
+    '3.3V':'Regulated output',PWMOUT:'Analog or PWM angle output, depending on configuration'},
+   extraFields:{boardSupply:{value:'3 V or 5 V',ratingType:'board-guidance',condition:'Match the MCU logic supply.'}},
+   notes:['A centered diametrically magnetized magnet is required. Verify the configured output mode.']}]
+ ]
+ for(const [variant,name,artwork,signature,guide] of additionalBoards){
+  bindings[variant]=[artwork,[signature]];guides[variant]={...guide,name}
+ }
  // Exact artwork and terminal signatures from the imported source drawings.
  // These are partial board guides, not complete electrical certification.
  const analogAccelSource='https://learn.adafruit.com/adafruit-analog-accelerometer-breakouts?view=all'
@@ -221,6 +266,7 @@
   bindings[variant]=['7c3be68de1b34d98c29a7d76b254a5e6538eab7b756efd4e011ff8b08eccc6fe',['fb0fa13be092fb0d']]
   guides[variant]={name:'Adafruit ADS1015 12Bit I2C ADC',
    source:'https://learn.adafruit.com/adafruit-4-channel-adc-breakouts/pinouts',voltage:[2,5],interfaces:['I2C'],address:0x48,
+   addressStraps:{pin:'ADDR',choices:{GND:0x48,VDD:0x49,SDA:0x4a,SCL:0x4b}},
    pins:{VDD:'Board supply input',GND:'Power and logic ground',SCL:'I2C clock',SDA:'I2C data',
     ALERT:'Open-drain comparator or conversion-ready output',ADDR:'I2C address selection',
     AIN0:'Analog channel 0',AIN1:'Analog channel 1',AIN2:'Analog channel 2',AIN3:'Analog channel 3'},
@@ -228,6 +274,15 @@
    adcInputs:{labels:['AIN0','AIN1','AIN2','AIN3'],supply:'VDD',ground:'GND',operatingMinOffset:0,
     operatingMaxOffset:0,absoluteMinOffset:-0.3,absoluteMaxOffset:0.3,source,
     condition:'ADS1015 die limits. Verify the actual supply at the IC; absolute limits are stress limits.'},
+   dieSpecs:{
+    adcDieAmbient:{value:'−40 to 125 °C',ratingType:'recommended-operating'},
+    adcDieSupplyAbsolute:{value:'−0.3 to 7 V',ratingType:'absolute-maximum'},
+    adcDieSupplyCurrent:{value:'150 µA typical at 3.3 V, 128 SPS, 25 °C',ratingType:'typical'},
+    adcDieSampleRates:{value:'Up to 3300 samples/s',ratingType:'programmable'},
+    adcDieDigitalInput:{value:'GND to 5.5 V',ratingType:'recommended-operating'}},
+   manufacturerSpecs:{adcDieDecoupling:{value:'At least 0.1 µF at the IC supply',
+    source:'https://www.ti.com/lit/ds/symlink/ads1015.pdf#page=33',ratingType:'application-guidance',
+    condition:'TI IC layout guidance. Check the breakout schematic for existing bypass capacitors before adding one.'}},
    notes:['Match VDD to the controller logic voltage. SDA and SCL have pull-ups to the board supply.',
     'ADDR can select one of four addresses. Verify the actual strap.']}
  }
@@ -1167,9 +1222,9 @@
    fields.adcInputOperating={value:'GND to VDD',source:a.source,ratingType:'recommended-operating',condition:a.condition}
    fields.adcInputAbsolute={value:'GND − 0.3 V to VDD + 0.3 V',source:a.source,ratingType:'absolute-maximum',condition:a.condition}
    for(const [key,spec] of Object.entries(guide.dieSpecs||{})){
-    fields[key]={...spec,source:'https://www.ti.com/lit/ds/symlink/ads1115.pdf#page='+
+    fields[key]={...spec,source:guide.adcInputs.source.split('#')[0]+'#page='+
      (key==='adcDieSupplyCurrent'||key==='adcDieSampleRates'?6:4),
-     condition:'TI ADS1115 IC specification. Breakout limits and total board current may differ.'}
+     condition:'TI IC specification. Breakout limits and total board current may differ.'}
    }
   }
   if(guide.deviceLimits){

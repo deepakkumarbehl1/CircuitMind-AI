@@ -4,6 +4,11 @@
  // supplies physical-net equivalence; an unrecognized strap stays unknown.
  function addressFor(variant,defaultAddress,connected,same,straps=null){
   if(straps){
+   if(straps.pin&&straps.choices){
+    if(!connected(straps.pin))return defaultAddress
+    const matches=Object.entries(straps.choices).filter(([label,address])=>Number.isInteger(address)&&address>=0&&address<=0x7f&&same(straps.pin,label))
+    return matches.length===1?matches[0][1]:null
+   }
    if(!Array.isArray(straps.bits)||straps.bits.length>7||!straps.high||!straps.low||
       !Number.isInteger(straps.base)||straps.base<0||straps.base>0x7f)return null
    let address=straps.base

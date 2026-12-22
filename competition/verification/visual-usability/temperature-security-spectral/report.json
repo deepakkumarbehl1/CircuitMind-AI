@@ -1,0 +1,36 @@
+{
+  "results": [
+    {
+      "name": "Adafruit AD8495",
+      "variant": "adafruit_bc02d886f56f1f4d7c20b99372dc478a_7",
+      "source": "https://learn.adafruit.com/ad8495-thermocouple-amplifier?view=all",
+      "inspector": true
+    },
+    {
+      "name": "Adafruit ADT7410",
+      "variant": "adafruit_3e054c802aa61d804bc88fb3f429a1f0_1",
+      "source": "https://learn.adafruit.com/adt7410-breakout/pinouts",
+      "inspector": true
+    },
+    {
+      "name": "Adafruit ATECC608",
+      "variant": "adafruit_02ba7ca8b4ad505bf1a93066e4085be9_1",
+      "source": "https://learn.adafruit.com/adafruit-atecc608-breakout/pinouts",
+      "inspector": true
+    },
+    {
+      "name": "Adafruit AS7341",
+      "variant": "adafruit_4dae9d4b96fee3dc4886d4f0e2f632b3_1",
+      "source": "https://learn.adafruit.com/adafruit-as7341-10-channel-light-color-sensor-breakout/pinouts",
+      "inspector": true
+    },
+    {
+      "name": "Adafruit AS5600 Magnetic Angle Sensor",
+      "variant": "Adafruit-_a7454345faccae19896a04aeb0d17df5_1",
+      "source": "https://learn.adafruit.com/adafruit-as5600-magnetic-angle-sensor/pinouts",
+      "inspector": true
+    }
+  ],
+  "persisted": true,
+  "errors": []
+}
