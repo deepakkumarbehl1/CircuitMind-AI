@@ -1,0 +1,67 @@
+{
+  "name": "MCP9808 High Accuracy I2C Temperature Sensor",
+  "variant": "adafruit_409e1e9f913c9d15a531c472d9dd409e_1",
+  "libraryRow": "adafruit_409e1e9f913",
+  "libraryFile": "imported-library.js",
+  "libraryVariable": "importedLibrary",
+  "boardFile": "mcp9808.brd",
+  "boardSha256": "2ed6ac588b0bbcd22d981995c5f9434750fd8ae554fd5183d486db98a9abfc35",
+  "revision": "5a46deacf915eeeb5fcafd82e214ce2bf4a464",
+  "source": "https://github.com/adafruit/Adafruit-MCP9808-Breakout-PCB/blob/5a46deacf915eeeb5fcafd82e214ce2bf4a464/Adafruit%20MCP9808%20Breakout.brd",
+  "license": "CC BY-SA 3.0; upstream license retained",
+  "attribution": "Adafruit Industries, Limor Fried/Ladyada. Upstream README and license retained.",
+  "anchors": [
+    "JP2:1",
+    "JP2:8"
+  ],
+  "mappings": [
+    [
+      "JP2:1",
+      "connector17",
+      "header",
+      "VDD"
+    ],
+    [
+      "JP2:2",
+      "connector18",
+      "header",
+      "GND"
+    ],
+    [
+      "JP2:3",
+      "connector19",
+      "header",
+      "SCL"
+    ],
+    [
+      "JP2:4",
+      "connector20",
+      "header",
+      "SDA"
+    ],
+    [
+      "JP2:5",
+      "connector21",
+      "header",
+      "ALERT"
+    ],
+    [
+      "JP2:6",
+      "connector22",
+      "header",
+      "A0"
+    ],
+    [
+      "JP2:7",
+      "connector23",
+      "header",
+      "A1"
+    ],
+    [
+      "JP2:8",
+      "connector24",
+      "header",
+      "A2"
+    ]
+  ]
+}

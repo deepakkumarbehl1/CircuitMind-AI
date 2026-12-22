@@ -1108,6 +1108,12 @@
 })
  // VCC powers logic and bus pull-ups. The servo rail is optional and its
  // permissible operating voltage depends on the connected servos.
+ // These exact PCB variants expose the IC supply directly on the header.
+ guides['adafruit_42d5b33c5bec07b4d095001feeca45a1_7'].rails=[
+  {pin:'VIN',ground:'GND',minimum:2.5,maximum:5}]
+ guides['adafruit_42d5b33c5bec07b4d095001feeca45a1_7'].addressStraps={pin:'ADDR',choices:{GND:0x44,VIN:0x45}}
+ guides['adafruit_409e1e9f913c9d15a531c472d9dd409e_1'].rails=[
+  {pin:'VDD',ground:'GND',minimum:2.7,maximum:5.5}]
  const pca=guides['adafruit_85cecdd9791ec52b2a29adf1da2a7753_1']
  pca.voltageRole='Logic supply VCC, including I2C pull-ups'
  pca.rails=[{pin:'VCC',ground:'GND',minimum:3,maximum:5}]

@@ -1255,5 +1255,209 @@
     "positionErrorMm": 0
    }
   ]
+ },
+ {
+  "name": "Adafruit SHT31-D Sensirion Temperature/Humidity Sensor",
+  "variant": "adafruit_42d5b33c5bec07b4d095001feeca45a1_7",
+  "libraryRow": "adafruit_42d5b33c5be",
+  "source": "https://github.com/adafruit/Adafruit-SHT31-Sensor-Breakout-PCB/blob/00cb07abd32b2a1bcfb4534cd69d71cc91630a36/Adafruit%20SHT31%20Breakout.brd",
+  "revision": "00cb07abd32b2a1bcfb4534cd69d71cc91630a36",
+  "sha256": "3c7f62e74df3b687737d6e2e86026980d81d1e067e91f49a1f3d822fa5cd40df",
+  "license": "CC BY-SA 3.0; upstream license retained",
+  "attribution": "Adafruit Industries, Limor Fried/Ladyada. Upstream README and license retained.",
+  "pins": [
+   {
+    "id": "connector4",
+    "label": "VIN",
+    "boardPad": "JP2:1",
+    "net": "VDD",
+    "boardMm": {
+     "x": 1.27,
+     "y": 2.54
+    },
+    "status": "board-position-matched",
+    "positionErrorMm": 0
+   },
+   {
+    "id": "connector5",
+    "label": "GND",
+    "boardPad": "JP2:2",
+    "net": "GND",
+    "boardMm": {
+     "x": 3.81,
+     "y": 2.54
+    },
+    "status": "board-position-matched",
+    "positionErrorMm": 0
+   },
+   {
+    "id": "connector6",
+    "label": "SCL",
+    "boardPad": "JP2:3",
+    "net": "SCL",
+    "boardMm": {
+     "x": 6.35,
+     "y": 2.54
+    },
+    "status": "board-position-matched",
+    "positionErrorMm": 0
+   },
+   {
+    "id": "connector7",
+    "label": "SDA",
+    "boardPad": "JP2:4",
+    "net": "SDA",
+    "boardMm": {
+     "x": 8.89,
+     "y": 2.54
+    },
+    "status": "board-position-matched",
+    "positionErrorMm": 0
+   },
+   {
+    "id": "connector8",
+    "label": "ADDR",
+    "boardPad": "JP2:5",
+    "net": "ADDR",
+    "boardMm": {
+     "x": 11.43,
+     "y": 2.54
+    },
+    "status": "board-position-matched",
+    "positionErrorMm": 0
+   },
+   {
+    "id": "connector9",
+    "label": "RST",
+    "boardPad": "JP2:6",
+    "net": "RST",
+    "boardMm": {
+     "x": 13.97,
+     "y": 2.54
+    },
+    "status": "board-position-matched",
+    "positionErrorMm": 0
+   },
+   {
+    "id": "connector10",
+    "label": "ALERT",
+    "boardPad": "JP2:7",
+    "net": "ALERT",
+    "boardMm": {
+     "x": 16.51,
+     "y": 2.54
+    },
+    "status": "board-position-matched",
+    "positionErrorMm": 0
+   }
+  ]
+ },
+ {
+  "name": "MCP9808 High Accuracy I2C Temperature Sensor",
+  "variant": "adafruit_409e1e9f913c9d15a531c472d9dd409e_1",
+  "libraryRow": "adafruit_409e1e9f913",
+  "source": "https://github.com/adafruit/Adafruit-MCP9808-Breakout-PCB/blob/5a46deacf915eeeb5fcafd82e214ce2bf4a464/Adafruit%20MCP9808%20Breakout.brd",
+  "revision": "5a46deacf915eeeb5fcafd82e214ce2bf4a464",
+  "sha256": "2ed6ac588b0bbcd22d981995c5f9434750fd8ae554fd5183d486db98a9abfc35",
+  "license": "CC BY-SA 3.0; upstream license retained",
+  "attribution": "Adafruit Industries, Limor Fried/Ladyada. Upstream README and license retained.",
+  "pins": [
+   {
+    "id": "connector17",
+    "label": "VDD",
+    "boardPad": "JP2:1",
+    "net": "VDD",
+    "boardMm": {
+     "x": 1.27,
+     "y": 2.286
+    },
+    "status": "board-position-matched",
+    "positionErrorMm": 0
+   },
+   {
+    "id": "connector18",
+    "label": "GND",
+    "boardPad": "JP2:2",
+    "net": "GND",
+    "boardMm": {
+     "x": 3.81,
+     "y": 2.286
+    },
+    "status": "board-position-matched",
+    "positionErrorMm": 0
+   },
+   {
+    "id": "connector19",
+    "label": "SCL",
+    "boardPad": "JP2:3",
+    "net": "SCL",
+    "boardMm": {
+     "x": 6.35,
+     "y": 2.286
+    },
+    "status": "board-position-matched",
+    "positionErrorMm": 0
+   },
+   {
+    "id": "connector20",
+    "label": "SDA",
+    "boardPad": "JP2:4",
+    "net": "SDA",
+    "boardMm": {
+     "x": 8.89,
+     "y": 2.286
+    },
+    "status": "board-position-matched",
+    "positionErrorMm": 0
+   },
+   {
+    "id": "connector21",
+    "label": "ALERT",
+    "boardPad": "JP2:5",
+    "net": "ALERT",
+    "boardMm": {
+     "x": 11.43,
+     "y": 2.286
+    },
+    "status": "board-position-matched",
+    "positionErrorMm": 0
+   },
+   {
+    "id": "connector22",
+    "label": "A0",
+    "boardPad": "JP2:6",
+    "net": "A0",
+    "boardMm": {
+     "x": 13.97,
+     "y": 2.286
+    },
+    "status": "board-position-matched",
+    "positionErrorMm": 0
+   },
+   {
+    "id": "connector23",
+    "label": "A1",
+    "boardPad": "JP2:7",
+    "net": "A1",
+    "boardMm": {
+     "x": 16.51,
+     "y": 2.286
+    },
+    "status": "board-position-matched",
+    "positionErrorMm": 0
+   },
+   {
+    "id": "connector24",
+    "label": "A2",
+    "boardPad": "JP2:8",
+    "net": "A2",
+    "boardMm": {
+     "x": 19.05,
+     "y": 2.286
+    },
+    "status": "board-position-matched",
+    "positionErrorMm": 0
+   }
+  ]
  }
 ];if(typeof module!=='undefined')module.exports=evidence;else window.CircuitMindBoardPinEvidence=evidence})()

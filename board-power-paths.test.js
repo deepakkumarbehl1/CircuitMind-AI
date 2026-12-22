@@ -116,6 +116,29 @@ test('RTC backup and light-sensor regulated rails retain separate PCB paths',()=
  assert.deepEqual(tsl.signalChannels.map(c=>c.role).sort(),['SCL','SDA'])
  assert.equal(tsl.fixedInterfaceLimits[0].dieSignal,'U1:INT')
 })
+
+test('direct sensor headers preserve supply-relative limits and independent faults',()=>{
+ const paths=require('./board-power-paths')
+ for(const [name,count] of [['Adafruit SHT31-D Sensirion Temperature/Humidity Sensor',5],
+  ['MCP9808 High Accuracy I2C Temperature Sensor',6]]){
+  const path=paths.find(p=>p.name===name)
+  assert.equal(path.directInterfaceLimits.length,count)
+  const [first,second]=path.directInterfaceLimits
+  const ids=[...new Set([first.signalId,second.signalId,first.supplyId,first.groundId])]
+  const definition={pads:ids.map(id=>({id,kind:'passive'}))}
+  const board={name,definition,electricalEvidence:{boardPowerPath:path},stressOperating:{terminalVoltages:{
+   [first.signalId]:{volts:5,reference:'bench'},[second.signalId]:{volts:5,reference:'bench'},
+   [first.supplyId]:{volts:3.3,reference:'bench'},[first.groundId]:{volts:0,reference:'bench'}}}}
+  const wires=ids.map(pad=>[{i:0,pad},{i:1,pad}])
+  const scan=()=>inspectElectricalSafety(studioSafetyTopology({loads:[board,{definition}]},wires,
+   n=>definition.pads.find(p=>p.id===n.pad))).findings.filter(f=>f.rule==='CM-BOARD-DIRECT-002')
+  assert.equal(scan().length,2)
+  board.stressOperating.terminalVoltages[first.signalId].volts=3.3
+  assert.equal(scan().length,1)
+  board.stressOperating.terminalVoltages[second.signalId].reference='isolated'
+  assert.equal(scan().length,0)
+ }
+})
 test('exact board records expose power paths and shorted external rails remain independently detectable',()=>{
  const c={window:{addEventListener(){}},document:{getElementById(){return null}}};vm.createContext(c)
  for(const f of ['pin-agreement-signature.js','coreLibrary.js','adafruitLibrary.js','kicadPackageLibrary.js','imported-library.js',

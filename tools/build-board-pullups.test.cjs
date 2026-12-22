@@ -4,7 +4,7 @@ const generated=require('../board-pullups')
 test('pinned board pullups reproduce exact resistor values and exclude resistor packs',()=>{
  const actual=build()
  assert.deepEqual(actual,generated)
- assert.equal(actual.length,5)
+ assert.equal(actual.length,7)
  for(const board of actual){
   assert.deepEqual(board.pullups.map(p=>p.role).sort(),['SCL','SDA'])
   assert.ok(board.pullups.every(p=>p.resistanceOhm===10000))

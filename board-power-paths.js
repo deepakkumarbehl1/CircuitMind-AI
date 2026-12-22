@@ -1,6 +1,330 @@
 // Generated from pinned manufacturer PCB sources. Run node tools/build-board-power-paths.cjs --write
 (function(root){const data=[
  {
+  "name": "Adafruit SHT31-D Sensirion Temperature/Humidity Sensor",
+  "variant": "adafruit_42d5b33c5bec07b4d095001feeca45a1_7",
+  "source": "https://github.com/adafruit/Adafruit-SHT31-Sensor-Breakout-PCB/blob/00cb07abd32b2a1bcfb4534cd69d71cc91630a36/Adafruit%20SHT31%20Breakout.brd",
+  "revision": "00cb07abd32b2a1bcfb4534cd69d71cc91630a36",
+  "sha256": "3c7f62e74df3b687737d6e2e86026980d81d1e067e91f49a1f3d822fa5cd40df",
+  "parts": {
+   "U1": "SHT31-DIS"
+  },
+  "paths": [
+   {
+    "pads": [
+     "JP2:1",
+     "U1:5"
+    ],
+    "net": "VDD"
+   },
+   {
+    "pads": [
+     "JP2:2",
+     "U1:7",
+     "U1:8",
+     "U1:THERMAL"
+    ],
+    "net": "GND"
+   },
+   {
+    "pads": [
+     "JP2:3",
+     "U1:4"
+    ],
+    "net": "SCL"
+   },
+   {
+    "pads": [
+     "JP2:4",
+     "U1:1"
+    ],
+    "net": "SDA"
+   },
+   {
+    "pads": [
+     "JP2:5",
+     "U1:2"
+    ],
+    "net": "ADDR"
+   },
+   {
+    "pads": [
+     "JP2:6",
+     "U1:6"
+    ],
+    "net": "RST"
+   },
+   {
+    "pads": [
+     "JP2:7",
+     "U1:3"
+    ],
+    "net": "ALERT"
+   }
+  ],
+  "isolated": [
+   [
+    "connector4",
+    "connector5"
+   ]
+  ],
+  "regulator": null,
+  "regulatorLimits": null,
+  "signalChannels": [],
+  "directInterfaceLimits": [
+   {
+    "signalId": "connector6",
+    "supplyId": "connector4",
+    "groundId": "connector5",
+    "dieSignal": "U1:4",
+    "dieSupply": "U1:5",
+    "minimumOffsetV": -0.3,
+    "maximumOffsetV": 0.3,
+    "source": "https://admin.sensirion.com/media/documents/213E6A3B/63A5A569/Datasheet_SHT3x_DIS.pdf#page=7",
+    "operatingOffsetsV": [
+     0,
+     0
+    ],
+    "operatingSource": "https://admin.sensirion.com/media/documents/213E6A3B/63A5A569/Datasheet_SHT3x_DIS.pdf#page=3"
+   },
+   {
+    "signalId": "connector7",
+    "supplyId": "connector4",
+    "groundId": "connector5",
+    "dieSignal": "U1:1",
+    "dieSupply": "U1:5",
+    "minimumOffsetV": -0.3,
+    "maximumOffsetV": 0.3,
+    "source": "https://admin.sensirion.com/media/documents/213E6A3B/63A5A569/Datasheet_SHT3x_DIS.pdf#page=7",
+    "operatingOffsetsV": [
+     0,
+     0
+    ],
+    "operatingSource": "https://admin.sensirion.com/media/documents/213E6A3B/63A5A569/Datasheet_SHT3x_DIS.pdf#page=3"
+   },
+   {
+    "signalId": "connector8",
+    "supplyId": "connector4",
+    "groundId": "connector5",
+    "dieSignal": "U1:2",
+    "dieSupply": "U1:5",
+    "minimumOffsetV": -0.3,
+    "maximumOffsetV": 0.3,
+    "source": "https://admin.sensirion.com/media/documents/213E6A3B/63A5A569/Datasheet_SHT3x_DIS.pdf#page=7",
+    "operatingOffsetsV": [
+     0,
+     0
+    ],
+    "operatingSource": "https://admin.sensirion.com/media/documents/213E6A3B/63A5A569/Datasheet_SHT3x_DIS.pdf#page=3"
+   },
+   {
+    "signalId": "connector9",
+    "supplyId": "connector4",
+    "groundId": "connector5",
+    "dieSignal": "U1:6",
+    "dieSupply": "U1:5",
+    "minimumOffsetV": -0.3,
+    "maximumOffsetV": 0.3,
+    "source": "https://admin.sensirion.com/media/documents/213E6A3B/63A5A569/Datasheet_SHT3x_DIS.pdf#page=7",
+    "operatingOffsetsV": [
+     0,
+     0
+    ],
+    "operatingSource": "https://admin.sensirion.com/media/documents/213E6A3B/63A5A569/Datasheet_SHT3x_DIS.pdf#page=3"
+   },
+   {
+    "signalId": "connector10",
+    "supplyId": "connector4",
+    "groundId": "connector5",
+    "dieSignal": "U1:3",
+    "dieSupply": "U1:5",
+    "minimumOffsetV": -0.3,
+    "maximumOffsetV": 0.3,
+    "source": "https://admin.sensirion.com/media/documents/213E6A3B/63A5A569/Datasheet_SHT3x_DIS.pdf#page=7",
+    "operatingOffsetsV": [
+     0,
+     0
+    ],
+    "operatingSource": "https://admin.sensirion.com/media/documents/213E6A3B/63A5A569/Datasheet_SHT3x_DIS.pdf#page=3"
+   }
+  ],
+  "fixedInterfaceLimits": [],
+  "shunts": [],
+  "series": []
+ },
+ {
+  "name": "MCP9808 High Accuracy I2C Temperature Sensor",
+  "variant": "adafruit_409e1e9f913c9d15a531c472d9dd409e_1",
+  "source": "https://github.com/adafruit/Adafruit-MCP9808-Breakout-PCB/blob/5a46deacf915eeeb5fcafd82e214ce2bf4a464/Adafruit%20MCP9808%20Breakout.brd",
+  "revision": "5a46deacf915eeeb5fcafd82e214ce2bf4a464",
+  "sha256": "2ed6ac588b0bbcd22d981995c5f9434750fd8ae554fd5183d486db98a9abfc35",
+  "parts": {
+   "IC1": "MCP9808-E/MS"
+  },
+  "paths": [
+   {
+    "pads": [
+     "JP2:1",
+     "IC1:8"
+    ],
+    "net": "VDD"
+   },
+   {
+    "pads": [
+     "JP2:2",
+     "IC1:4"
+    ],
+    "net": "GND"
+   },
+   {
+    "pads": [
+     "JP2:3",
+     "IC1:2"
+    ],
+    "net": "SCL"
+   },
+   {
+    "pads": [
+     "JP2:4",
+     "IC1:1"
+    ],
+    "net": "SDA"
+   },
+   {
+    "pads": [
+     "JP2:5",
+     "IC1:3"
+    ],
+    "net": "ALERT"
+   },
+   {
+    "pads": [
+     "JP2:6",
+     "IC1:7"
+    ],
+    "net": "A0"
+   },
+   {
+    "pads": [
+     "JP2:7",
+     "IC1:6"
+    ],
+    "net": "A1"
+   },
+   {
+    "pads": [
+     "JP2:8",
+     "IC1:5"
+    ],
+    "net": "A2"
+   }
+  ],
+  "isolated": [
+   [
+    "connector17",
+    "connector18"
+   ]
+  ],
+  "regulator": null,
+  "regulatorLimits": null,
+  "signalChannels": [],
+  "directInterfaceLimits": [
+   {
+    "signalId": "connector19",
+    "supplyId": "connector17",
+    "groundId": "connector18",
+    "dieSignal": "IC1:2",
+    "dieSupply": "IC1:8",
+    "minimumOffsetV": -0.3,
+    "maximumOffsetV": 0.3,
+    "source": "https://ww1.microchip.com/downloads/aemDocuments/documents/OTH/ProductDocuments/DataSheets/MCP9808-0.5C-Maximum-Accuracy-Digital-Temperature-Sensor-Data-Sheet-DS20005095B.pdf#page=2",
+    "operatingOffsetsV": [
+     0,
+     0
+    ],
+    "operatingSource": "https://ww1.microchip.com/downloads/aemDocuments/documents/OTH/ProductDocuments/DataSheets/MCP9808-0.5C-Maximum-Accuracy-Digital-Temperature-Sensor-Data-Sheet-DS20005095B.pdf#page=3"
+   },
+   {
+    "signalId": "connector20",
+    "supplyId": "connector17",
+    "groundId": "connector18",
+    "dieSignal": "IC1:1",
+    "dieSupply": "IC1:8",
+    "minimumOffsetV": -0.3,
+    "maximumOffsetV": 0.3,
+    "source": "https://ww1.microchip.com/downloads/aemDocuments/documents/OTH/ProductDocuments/DataSheets/MCP9808-0.5C-Maximum-Accuracy-Digital-Temperature-Sensor-Data-Sheet-DS20005095B.pdf#page=2",
+    "operatingOffsetsV": [
+     0,
+     0
+    ],
+    "operatingSource": "https://ww1.microchip.com/downloads/aemDocuments/documents/OTH/ProductDocuments/DataSheets/MCP9808-0.5C-Maximum-Accuracy-Digital-Temperature-Sensor-Data-Sheet-DS20005095B.pdf#page=3"
+   },
+   {
+    "signalId": "connector21",
+    "supplyId": "connector17",
+    "groundId": "connector18",
+    "dieSignal": "IC1:3",
+    "dieSupply": "IC1:8",
+    "minimumOffsetV": -0.3,
+    "maximumOffsetV": 0.3,
+    "source": "https://ww1.microchip.com/downloads/aemDocuments/documents/OTH/ProductDocuments/DataSheets/MCP9808-0.5C-Maximum-Accuracy-Digital-Temperature-Sensor-Data-Sheet-DS20005095B.pdf#page=2",
+    "operatingOffsetsV": [
+     0,
+     0
+    ],
+    "operatingSource": "https://ww1.microchip.com/downloads/aemDocuments/documents/OTH/ProductDocuments/DataSheets/MCP9808-0.5C-Maximum-Accuracy-Digital-Temperature-Sensor-Data-Sheet-DS20005095B.pdf#page=3"
+   },
+   {
+    "signalId": "connector22",
+    "supplyId": "connector17",
+    "groundId": "connector18",
+    "dieSignal": "IC1:7",
+    "dieSupply": "IC1:8",
+    "minimumOffsetV": -0.3,
+    "maximumOffsetV": 0.3,
+    "source": "https://ww1.microchip.com/downloads/aemDocuments/documents/OTH/ProductDocuments/DataSheets/MCP9808-0.5C-Maximum-Accuracy-Digital-Temperature-Sensor-Data-Sheet-DS20005095B.pdf#page=2",
+    "operatingOffsetsV": [
+     0,
+     0
+    ],
+    "operatingSource": "https://ww1.microchip.com/downloads/aemDocuments/documents/OTH/ProductDocuments/DataSheets/MCP9808-0.5C-Maximum-Accuracy-Digital-Temperature-Sensor-Data-Sheet-DS20005095B.pdf#page=3"
+   },
+   {
+    "signalId": "connector23",
+    "supplyId": "connector17",
+    "groundId": "connector18",
+    "dieSignal": "IC1:6",
+    "dieSupply": "IC1:8",
+    "minimumOffsetV": -0.3,
+    "maximumOffsetV": 0.3,
+    "source": "https://ww1.microchip.com/downloads/aemDocuments/documents/OTH/ProductDocuments/DataSheets/MCP9808-0.5C-Maximum-Accuracy-Digital-Temperature-Sensor-Data-Sheet-DS20005095B.pdf#page=2",
+    "operatingOffsetsV": [
+     0,
+     0
+    ],
+    "operatingSource": "https://ww1.microchip.com/downloads/aemDocuments/documents/OTH/ProductDocuments/DataSheets/MCP9808-0.5C-Maximum-Accuracy-Digital-Temperature-Sensor-Data-Sheet-DS20005095B.pdf#page=3"
+   },
+   {
+    "signalId": "connector24",
+    "supplyId": "connector17",
+    "groundId": "connector18",
+    "dieSignal": "IC1:5",
+    "dieSupply": "IC1:8",
+    "minimumOffsetV": -0.3,
+    "maximumOffsetV": 0.3,
+    "source": "https://ww1.microchip.com/downloads/aemDocuments/documents/OTH/ProductDocuments/DataSheets/MCP9808-0.5C-Maximum-Accuracy-Digital-Temperature-Sensor-Data-Sheet-DS20005095B.pdf#page=2",
+    "operatingOffsetsV": [
+     0,
+     0
+    ],
+    "operatingSource": "https://ww1.microchip.com/downloads/aemDocuments/documents/OTH/ProductDocuments/DataSheets/MCP9808-0.5C-Maximum-Accuracy-Digital-Temperature-Sensor-Data-Sheet-DS20005095B.pdf#page=3"
+   }
+  ],
+  "fixedInterfaceLimits": [],
+  "shunts": [],
+  "series": []
+ },
+ {
   "name": "Adafruit BME280",
   "variant": "adafruit_136a07ae8aaf30250653a8807cd44496_1",
   "source": "https://github.com/adafruit/Adafruit-BME280-Breakout-PCB/blob/93e2b97928ba906ba19b265e9f2d0024d29472f0/Adafruit%20BME280.brd",

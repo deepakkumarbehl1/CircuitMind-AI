@@ -4,6 +4,27 @@ const {readBoard}=require('./eagle-board-pins.cjs')
 const proofs=require('../board-pin-evidence')
 const {valueOf}=require('./build-board-passives.cjs')
 const recipes=[
+ {file:'sht31.brd',variant:'adafruit_42d5b33c5bec07b4d095001feeca45a1_7',
+  parts:{U1:'SHT31-DIS'},
+  paths:[['JP2:1','U1:5'],['JP2:2','U1:7','U1:8','U1:THERMAL'],['JP2:3','U1:4'],
+   ['JP2:4','U1:1'],['JP2:5','U1:2'],['JP2:6','U1:6'],['JP2:7','U1:3']],
+  isolated:[['JP2:1','JP2:2']],
+  directInterfaces:[['JP2:3','U1:4'],['JP2:4','U1:1'],['JP2:5','U1:2'],['JP2:6','U1:6'],['JP2:7','U1:3']]
+   .map(([signal,dieSignal])=>({signal,dieSignal,supply:'U1:5',returnPad:'U1:7',externalSupply:'JP2:1',
+    externalReturn:'JP2:2',minimumOffsetV:-.3,maximumOffsetV:.3,
+    source:'https://admin.sensirion.com/media/documents/213E6A3B/63A5A569/Datasheet_SHT3x_DIS.pdf#page=7',
+    operatingOffsetsV:[0,0],operatingSource:'https://admin.sensirion.com/media/documents/213E6A3B/63A5A569/Datasheet_SHT3x_DIS.pdf#page=3'}))},
+ {file:'mcp9808.brd',variant:'adafruit_409e1e9f913c9d15a531c472d9dd409e_1',
+  parts:{IC1:'MCP9808-E/MS'},
+  paths:[['JP2:1','IC1:8'],['JP2:2','IC1:4'],['JP2:3','IC1:2'],['JP2:4','IC1:1'],
+   ['JP2:5','IC1:3'],['JP2:6','IC1:7'],['JP2:7','IC1:6'],['JP2:8','IC1:5']],
+  isolated:[['JP2:1','JP2:2']],
+  directInterfaces:[['JP2:3','IC1:2'],['JP2:4','IC1:1'],['JP2:5','IC1:3'],
+   ['JP2:6','IC1:7'],['JP2:7','IC1:6'],['JP2:8','IC1:5']]
+   .map(([signal,dieSignal])=>({signal,dieSignal,supply:'IC1:8',returnPad:'IC1:4',externalSupply:'JP2:1',
+    externalReturn:'JP2:2',minimumOffsetV:-.3,maximumOffsetV:.3,
+    source:'https://ww1.microchip.com/downloads/aemDocuments/documents/OTH/ProductDocuments/DataSheets/MCP9808-0.5C-Maximum-Accuracy-Digital-Temperature-Sensor-Data-Sheet-DS20005095B.pdf#page=2',
+    operatingOffsetsV:[0,0],operatingSource:'https://ww1.microchip.com/downloads/aemDocuments/documents/OTH/ProductDocuments/DataSheets/MCP9808-0.5C-Maximum-Accuracy-Digital-Temperature-Sensor-Data-Sheet-DS20005095B.pdf#page=3'}))},
  {file:'bme280.brd',variant:'adafruit_136a07ae8aaf30250653a8807cd44496_1',
   parts:{U1:'BME280',U2:'MIC5225-3.3'},paths:[['JP2:1','U2:1'],['U2:5','U1:6','U1:8','JP2:2'],['JP2:3','U2:2','U1:1','U1:7']],
   directInterfaces:[{signal:'JP2:5',dieSignal:'U1:5',supply:'U1:6',returnPad:'U1:1',

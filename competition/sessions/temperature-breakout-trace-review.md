@@ -1,0 +1,7 @@
+# Direct temperature and humidity breakout review
+
+The pinned [SHT31-D PCB](https://github.com/adafruit/Adafruit-SHT31-Sensor-Breakout-PCB/blob/00cb07abd32b2a1bcfb4534cd69d71cc91630a36/Adafruit%20SHT31%20Breakout.brd) and [MCP9808 PCB](https://github.com/adafruit/Adafruit-MCP9808-Breakout-PCB/blob/5a46deacf915eeeb5fcafd82e214ce2bf4a464/Adafruit%20MCP9808%20Breakout.brd) match seven and eight header positions respectively. The retained source files, maps, README files and licenses are in the board-sources directory. These specific boards connect the supply and signal pins directly to the sensor.
+
+The [Sensirion SHT3x datasheet](https://admin.sensirion.com/media/documents/213E6A3B/63A5A569/Datasheet_SHT3x_DIS.pdf#page=7) and [Microchip MCP9808 datasheet](https://ww1.microchip.com/downloads/aemDocuments/documents/OTH/ProductDocuments/DataSheets/MCP9808-0.5C-Maximum-Accuracy-Digital-Temperature-Sensor-Data-Sheet-DS20005095B.pdf#page=2) support the rail-relative absolute limits. These are stress limits; normal operation requires valid logic thresholds and timing. The traced pull-ups connect to the supply.
+
+Production Chrome checks [SHT31](../verification/visual-usability/sht31-traced/report.json) and [MCP9808](../verification/visual-usability/mcp9808-traced/report.json) show physical wiring, an overvoltage finding, correction and persisted input. PCB source agreement does not verify assembled-board thermal performance, drive capability, or all operating conditions.

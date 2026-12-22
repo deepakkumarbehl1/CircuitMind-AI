@@ -799,5 +799,136 @@
   "revision": "d949119f096adcdd69122fa0ae8a410190f3239d",
   "license": "CC BY-SA 3.0; upstream license retained",
   "sha256": "7b58e07b516ff58216e4a6e0be0a8f03706f08fb1bcd988d6525091bd79e2103"
+ },
+ {
+  "variant": "adafruit_42d5b33c5bec07b4d095001feeca45a1_7",
+  "libraryRow": "adafruit_42d5b33c5be",
+  "asset": "assets/components/pcb-adafruit_42d5b33c5bec07b4d095001feeca45a1_7.svg",
+  "width": 17.78,
+  "height": 12.7,
+  "pins": [
+   {
+    "id": "connector4",
+    "label": "VIN",
+    "x": 0.07142857142857142,
+    "y": 0.8,
+    "positionBasis": "pcb-pad"
+   },
+   {
+    "id": "connector5",
+    "label": "GND",
+    "x": 0.21428571428571427,
+    "y": 0.8,
+    "positionBasis": "pcb-pad"
+   },
+   {
+    "id": "connector6",
+    "label": "SCL",
+    "x": 0.3571428571428571,
+    "y": 0.8,
+    "positionBasis": "pcb-pad"
+   },
+   {
+    "id": "connector7",
+    "label": "SDA",
+    "x": 0.5,
+    "y": 0.8,
+    "positionBasis": "pcb-pad"
+   },
+   {
+    "id": "connector8",
+    "label": "ADDR",
+    "x": 0.6428571428571428,
+    "y": 0.8,
+    "positionBasis": "pcb-pad"
+   },
+   {
+    "id": "connector9",
+    "label": "RST",
+    "x": 0.7857142857142857,
+    "y": 0.8,
+    "positionBasis": "pcb-pad"
+   },
+   {
+    "id": "connector10",
+    "label": "ALERT",
+    "x": 0.9285714285714286,
+    "y": 0.8,
+    "positionBasis": "pcb-pad"
+   }
+  ],
+  "source": "https://github.com/adafruit/Adafruit-SHT31-Sensor-Breakout-PCB/blob/00cb07abd32b2a1bcfb4534cd69d71cc91630a36/Adafruit%20SHT31%20Breakout.brd",
+  "revision": "00cb07abd32b2a1bcfb4534cd69d71cc91630a36",
+  "license": "CC BY-SA 3.0; upstream license retained",
+  "sha256": "3c7f62e74df3b687737d6e2e86026980d81d1e067e91f49a1f3d822fa5cd40df"
+ },
+ {
+  "variant": "adafruit_409e1e9f913c9d15a531c472d9dd409e_1",
+  "libraryRow": "adafruit_409e1e9f913",
+  "asset": "assets/components/pcb-adafruit_409e1e9f913c9d15a531c472d9dd409e_1.svg",
+  "width": 20.32,
+  "height": 12.7,
+  "pins": [
+   {
+    "id": "connector17",
+    "label": "VDD",
+    "x": 0.0625,
+    "y": 0.8200000000000001,
+    "positionBasis": "pcb-pad"
+   },
+   {
+    "id": "connector18",
+    "label": "GND",
+    "x": 0.1875,
+    "y": 0.8200000000000001,
+    "positionBasis": "pcb-pad"
+   },
+   {
+    "id": "connector19",
+    "label": "SCL",
+    "x": 0.3125,
+    "y": 0.8200000000000001,
+    "positionBasis": "pcb-pad"
+   },
+   {
+    "id": "connector20",
+    "label": "SDA",
+    "x": 0.4375,
+    "y": 0.8200000000000001,
+    "positionBasis": "pcb-pad"
+   },
+   {
+    "id": "connector21",
+    "label": "ALERT",
+    "x": 0.5625,
+    "y": 0.8200000000000001,
+    "positionBasis": "pcb-pad"
+   },
+   {
+    "id": "connector22",
+    "label": "A0",
+    "x": 0.6875,
+    "y": 0.8200000000000001,
+    "positionBasis": "pcb-pad"
+   },
+   {
+    "id": "connector23",
+    "label": "A1",
+    "x": 0.8125000000000001,
+    "y": 0.8200000000000001,
+    "positionBasis": "pcb-pad"
+   },
+   {
+    "id": "connector24",
+    "label": "A2",
+    "x": 0.9375,
+    "y": 0.8200000000000001,
+    "positionBasis": "pcb-pad"
+   }
+  ],
+  "source": "https://github.com/adafruit/Adafruit-MCP9808-Breakout-PCB/blob/5a46deacf915eeeb5fcafd82e214ce2bf4a464/Adafruit%20MCP9808%20Breakout.brd",
+  "revision": "5a46deacf915eeeb5fcafd82e214ce2bf4a464",
+  "license": "CC BY-SA 3.0; upstream license retained",
+  "sha256": "2ed6ac588b0bbcd22d981995c5f9434750fd8ae554fd5183d486db98a9abfc35"
  }
 ];if(typeof module!=='undefined')module.exports=layouts;else window.CircuitMindBoardLayouts=layouts})()

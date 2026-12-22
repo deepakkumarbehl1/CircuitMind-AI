@@ -1,0 +1,61 @@
+{
+  "name": "Adafruit SHT31-D Sensirion Temperature/Humidity Sensor",
+  "variant": "adafruit_42d5b33c5bec07b4d095001feeca45a1_7",
+  "libraryRow": "adafruit_42d5b33c5be",
+  "libraryFile": "imported-library.js",
+  "libraryVariable": "importedLibrary",
+  "boardFile": "sht31.brd",
+  "boardSha256": "3c7f62e74df3b687737d6e2e86026980d81d1e067e91f49a1f3d822fa5cd40df",
+  "revision": "00cb07abd32b2a1bcfb4534cd69d71cc91630a36",
+  "source": "https://github.com/adafruit/Adafruit-SHT31-Sensor-Breakout-PCB/blob/00cb07abd32b2a1bcfb4534cd69d71cc91630a36/Adafruit%20SHT31%20Breakout.brd",
+  "license": "CC BY-SA 3.0; upstream license retained",
+  "attribution": "Adafruit Industries, Limor Fried/Ladyada. Upstream README and license retained.",
+  "anchors": [
+    "JP2:1",
+    "JP2:7"
+  ],
+  "mappings": [
+    [
+      "JP2:1",
+      "connector4",
+      "header",
+      "VDD"
+    ],
+    [
+      "JP2:2",
+      "connector5",
+      "header",
+      "GND"
+    ],
+    [
+      "JP2:3",
+      "connector6",
+      "header",
+      "SCL"
+    ],
+    [
+      "JP2:4",
+      "connector7",
+      "header",
+      "SDA"
+    ],
+    [
+      "JP2:5",
+      "connector8",
+      "header",
+      "ADDR"
+    ],
+    [
+      "JP2:6",
+      "connector9",
+      "header",
+      "RST"
+    ],
+    [
+      "JP2:7",
+      "connector10",
+      "header",
+      "ALERT"
+    ]
+  ]
+}

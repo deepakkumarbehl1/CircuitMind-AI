@@ -5,7 +5,7 @@ const {readBoard}=require('./tools/eagle-board-pins.cjs')
 const layouts=require('./board-layouts'),evidence=require('./board-pin-evidence')
 const dir=path.join(__dirname,'competition/verification/visual-usability/board-sources')
 test('source PCB artwork and every displayed terminal reproduce pinned board geometry',()=>{
- assert.equal(layouts.length,7)
+ assert.equal(layouts.length,9)
  for(const layout of layouts){
   const board=evidence.find(b=>b.variant===layout.variant)
   const config=fs.readdirSync(dir).filter(f=>f.endsWith('-map.json')).map(f=>JSON.parse(fs.readFileSync(path.join(dir,f)))).find(c=>c.variant===layout.variant)

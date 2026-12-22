@@ -1,5 +1,9 @@
 const net=require('node:net'),fs=require('node:fs'),assert=require('node:assert/strict'),{chromium}=require('playwright')
 const cases={
+ sht31:{name:'Adafruit SHT31-D Sensirion Temperature/Humidity Sensor',variant:'adafruit_42d5b33c5bec07b4d095001feeca45a1_7',
+  signal:'SCL',supply:'VIN',pin:'connector6',over:5,direct:true},
+ mcp9808:{name:'MCP9808 High Accuracy I2C Temperature Sensor',variant:'adafruit_409e1e9f913c9d15a531c472d9dd409e_1',
+  signal:'SCL',supply:'VDD',pin:'connector19',over:5,direct:true},
  rtc:{name:'Adafruit DS3231 STEMMA QT',variant:'adafruit_700d5a4a02a3a52cece25300cec6ed45_1',
   signal:'SCL',supply:'VCC',pin:'connector43',over:7},
  light:{name:'Adafruit TSL2561',variant:'adafruit_cc5b3ba21102141e0b29d49141454cc8_1',
@@ -47,7 +51,7 @@ async function run(key,c){
    await stress.getByLabel(label+' operating voltage (V)',{exact:true}).first().fill(String(v))
   const save=()=>stress.getByRole('button',{name:'Save electrical inputs'}).click()
   await save()
-  const finding=page.locator('#findings').getByText('Board pin voltage exceeds the documented absolute limit.',{exact:false}).first()
+  const finding=page.locator('#findings').getByText(c.direct?'A direct board signal exceeds the internal device interface absolute limit.':'Board pin voltage exceeds the documented absolute limit.',{exact:false}).first()
   await finding.waitFor({state:'visible'})
   const out='competition/verification/visual-usability/'+key+'-traced';fs.mkdirSync(out,{recursive:true})
   await finding.scrollIntoViewIfNeeded();await page.screenshot({path:out+'/finding.png'})

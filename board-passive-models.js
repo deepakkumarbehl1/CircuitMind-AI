@@ -808,6 +808,183 @@
     }
   },
   {
+    "name": "MCP9808 High Accuracy I2C Temperature Sensor",
+    "variant": "adafruit_409e1e9f913c9d15a531c472d9dd409e_1",
+    "source": "https://github.com/adafruit/Adafruit-MCP9808-Breakout-PCB/blob/5a46deacf915eeeb5fcafd82e214ce2bf4a464/Adafruit%20MCP9808%20Breakout.brd",
+    "sha256": "2ed6ac588b0bbcd22d981995c5f9434750fd8ae554fd5183d486db98a9abfc35",
+    "revision": "5a46deacf915eeeb5fcafd82e214ce2bf4a464",
+    "license": "CC BY-SA 3.0; upstream license retained",
+    "attribution": "Adafruit Industries, Limor Fried/Ladyada. Upstream README and license retained.",
+    "pins": [
+      {
+        "id": "connector17",
+        "label": "VDD",
+        "net": "VDD",
+        "status": "board-position-matched"
+      },
+      {
+        "id": "connector18",
+        "label": "GND",
+        "net": "GND",
+        "status": "board-position-matched"
+      },
+      {
+        "id": "connector19",
+        "label": "SCL",
+        "net": "SCL",
+        "status": "board-position-matched"
+      },
+      {
+        "id": "connector20",
+        "label": "SDA",
+        "net": "SDA",
+        "status": "board-position-matched"
+      },
+      {
+        "id": "connector21",
+        "label": "ALERT",
+        "net": "ALERT",
+        "status": "board-position-matched"
+      },
+      {
+        "id": "connector22",
+        "label": "A0",
+        "net": "A0",
+        "status": "board-position-matched"
+      },
+      {
+        "id": "connector23",
+        "label": "A1",
+        "net": "A1",
+        "status": "board-position-matched"
+      },
+      {
+        "id": "connector24",
+        "label": "A2",
+        "net": "A2",
+        "status": "board-position-matched"
+      }
+    ],
+    "elements": [
+      {
+        "name": "C1",
+        "value": "1uF",
+        "nets": [
+          "VDD",
+          "GND"
+        ],
+        "model": "capacitor",
+        "capacitanceF": 0.000001
+      },
+      {
+        "name": "R1",
+        "value": "10K",
+        "nets": [
+          "SDA",
+          "VDD"
+        ],
+        "model": "resistor",
+        "resistanceOhm": 10000
+      },
+      {
+        "name": "R2",
+        "value": "10K",
+        "nets": [
+          "SCL",
+          "VDD"
+        ],
+        "model": "resistor",
+        "resistanceOhm": 10000
+      },
+      {
+        "name": "R3",
+        "value": "10K",
+        "nets": [
+          "GND",
+          "A2"
+        ],
+        "model": "resistor",
+        "resistanceOhm": 10000
+      },
+      {
+        "name": "R4",
+        "value": "10K",
+        "nets": [
+          "GND",
+          "A1"
+        ],
+        "model": "resistor",
+        "resistanceOhm": 10000
+      },
+      {
+        "name": "R5",
+        "value": "10K",
+        "nets": [
+          "GND",
+          "A0"
+        ],
+        "model": "resistor",
+        "resistanceOhm": 10000
+      }
+    ],
+    "excluded": [],
+    "geometry": {
+      "asset": "/assets/parts/41ce5a7ecec1af496ba7a017f30110ca40625009c5039c1edd77bd500cf048a0.svg",
+      "w": 96,
+      "h": 60,
+      "pads": [
+        [
+          "connector17",
+          "VDD",
+          6,
+          49.2
+        ],
+        [
+          "connector19",
+          "SCL",
+          30,
+          49.2
+        ],
+        [
+          "connector20",
+          "SDA",
+          42,
+          49.2
+        ],
+        [
+          "connector21",
+          "ALERT",
+          54,
+          49.2
+        ],
+        [
+          "connector22",
+          "A0",
+          66,
+          49.2
+        ],
+        [
+          "connector23",
+          "A1",
+          78,
+          49.2
+        ],
+        [
+          "connector24",
+          "A2",
+          90,
+          49.2
+        ],
+        [
+          "connector18",
+          "GND",
+          18,
+          49.2
+        ]
+      ]
+    }
+  },
+  {
     "name": "Adafruit ESP32-S3 Reverse TFT Feather",
     "variant": "adafruit_b2adbcfe96d0f97ca6979475a8838735_1",
     "source": "https://github.com/adafruit/Adafruit-ESP32-S3-Reverse-TFT-Feather-PCB/blob/633459d74623227a18f7c4b1594db0840ba5592d/Adafruit%20ESP32-S3%20Reverse%20TFT%20Feather.brd",
@@ -1364,6 +1541,161 @@
           "GND",
           160.606,
           3.851
+        ]
+      ]
+    }
+  },
+  {
+    "name": "Adafruit SHT31-D Sensirion Temperature/Humidity Sensor",
+    "variant": "adafruit_42d5b33c5bec07b4d095001feeca45a1_7",
+    "source": "https://github.com/adafruit/Adafruit-SHT31-Sensor-Breakout-PCB/blob/00cb07abd32b2a1bcfb4534cd69d71cc91630a36/Adafruit%20SHT31%20Breakout.brd",
+    "sha256": "3c7f62e74df3b687737d6e2e86026980d81d1e067e91f49a1f3d822fa5cd40df",
+    "revision": "00cb07abd32b2a1bcfb4534cd69d71cc91630a36",
+    "license": "CC BY-SA 3.0; upstream license retained",
+    "attribution": "Adafruit Industries, Limor Fried/Ladyada. Upstream README and license retained.",
+    "pins": [
+      {
+        "id": "connector4",
+        "label": "VIN",
+        "net": "VDD",
+        "status": "board-position-matched"
+      },
+      {
+        "id": "connector5",
+        "label": "GND",
+        "net": "GND",
+        "status": "board-position-matched"
+      },
+      {
+        "id": "connector6",
+        "label": "SCL",
+        "net": "SCL",
+        "status": "board-position-matched"
+      },
+      {
+        "id": "connector7",
+        "label": "SDA",
+        "net": "SDA",
+        "status": "board-position-matched"
+      },
+      {
+        "id": "connector8",
+        "label": "ADDR",
+        "net": "ADDR",
+        "status": "board-position-matched"
+      },
+      {
+        "id": "connector9",
+        "label": "RST",
+        "net": "RST",
+        "status": "board-position-matched"
+      },
+      {
+        "id": "connector10",
+        "label": "ALERT",
+        "net": "ALERT",
+        "status": "board-position-matched"
+      }
+    ],
+    "elements": [
+      {
+        "name": "C1",
+        "value": "10uF",
+        "nets": [
+          "VDD",
+          "GND"
+        ],
+        "model": "capacitor",
+        "capacitanceF": 0.000009999999999999999
+      },
+      {
+        "name": "R1",
+        "value": "10K",
+        "nets": [
+          "SCL",
+          "VDD"
+        ],
+        "model": "resistor",
+        "resistanceOhm": 10000
+      },
+      {
+        "name": "R2",
+        "value": "10K",
+        "nets": [
+          "SDA",
+          "VDD"
+        ],
+        "model": "resistor",
+        "resistanceOhm": 10000
+      },
+      {
+        "name": "R3",
+        "value": "10K",
+        "nets": [
+          "ADDR",
+          "GND"
+        ],
+        "model": "resistor",
+        "resistanceOhm": 10000
+      },
+      {
+        "name": "R4",
+        "value": "10K",
+        "nets": [
+          "VDD",
+          "RST"
+        ],
+        "model": "resistor",
+        "resistanceOhm": 10000
+      }
+    ],
+    "excluded": [],
+    "geometry": {
+      "asset": "/assets/parts/a5302c2e69d3dd7d2260eb52f4d3c5768cb27820b337ac37bb8ee620b0286d11.svg",
+      "w": 96,
+      "h": 68.571,
+      "pads": [
+        [
+          "connector4",
+          "VIN",
+          6.857,
+          54.857
+        ],
+        [
+          "connector5",
+          "GND",
+          20.571,
+          54.857
+        ],
+        [
+          "connector6",
+          "SCL",
+          34.286,
+          54.857
+        ],
+        [
+          "connector7",
+          "SDA",
+          48,
+          54.857
+        ],
+        [
+          "connector8",
+          "ADDR",
+          61.714,
+          54.857
+        ],
+        [
+          "connector9",
+          "RST",
+          75.429,
+          54.857
+        ],
+        [
+          "connector10",
+          "ALERT",
+          89.143,
+          54.857
         ]
       ]
     }

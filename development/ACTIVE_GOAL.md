@@ -648,3 +648,4 @@ The [production verification](../competition/verification/visual-usability/final
 [INA219 board review](../competition/sessions/ina219-board-review.md) adds a pinned PCB trace, six matched header positions, ten net-only port contacts and CircuitGuard shunt bypass detection. Full assembled-board verification remains open.
 
 [RTC and light sensor review](../competition/sessions/rtc-light-board-review.md) adds two traced variants, deduplicated pull-ups and review-only header suggestions. Seven PCB layouts now have source evidence; complete board verification remains open.
+[Temperature breakout trace review](../competition/sessions/temperature-breakout-trace-review.md) adds source-traced SHT31-D and MCP9808 headers and direct interface checks. Full board verification remains open.

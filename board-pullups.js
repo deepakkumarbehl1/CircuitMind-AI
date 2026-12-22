@@ -144,5 +144,63 @@
         "railLabel": "VIN"
       }
     ]
+  },
+  {
+    "variant": "adafruit_42d5b33c5bec07b4d095001feeca45a1_7",
+    "name": "Adafruit SHT31-D Sensirion Temperature/Humidity Sensor",
+    "source": "https://github.com/adafruit/Adafruit-SHT31-Sensor-Breakout-PCB/blob/00cb07abd32b2a1bcfb4534cd69d71cc91630a36/Adafruit%20SHT31%20Breakout.brd",
+    "revision": "00cb07abd32b2a1bcfb4534cd69d71cc91630a36",
+    "sha256": "3c7f62e74df3b687737d6e2e86026980d81d1e067e91f49a1f3d822fa5cd40df",
+    "pullups": [
+      {
+        "signalPin": "connector6",
+        "role": "SCL",
+        "signalNet": "SCL",
+        "resistor": "R1",
+        "resistanceOhm": 10000,
+        "railNet": "VDD",
+        "railPin": "connector4",
+        "railLabel": "VIN"
+      },
+      {
+        "signalPin": "connector7",
+        "role": "SDA",
+        "signalNet": "SDA",
+        "resistor": "R2",
+        "resistanceOhm": 10000,
+        "railNet": "VDD",
+        "railPin": "connector4",
+        "railLabel": "VIN"
+      }
+    ]
+  },
+  {
+    "variant": "adafruit_409e1e9f913c9d15a531c472d9dd409e_1",
+    "name": "MCP9808 High Accuracy I2C Temperature Sensor",
+    "source": "https://github.com/adafruit/Adafruit-MCP9808-Breakout-PCB/blob/5a46deacf915eeeb5fcafd82e214ce2bf4a464/Adafruit%20MCP9808%20Breakout.brd",
+    "revision": "5a46deacf915eeeb5fcafd82e214ce2bf4a464",
+    "sha256": "2ed6ac588b0bbcd22d981995c5f9434750fd8ae554fd5183d486db98a9abfc35",
+    "pullups": [
+      {
+        "signalPin": "connector19",
+        "role": "SCL",
+        "signalNet": "SCL",
+        "resistor": "R2",
+        "resistanceOhm": 10000,
+        "railNet": "VDD",
+        "railPin": "connector17",
+        "railLabel": "VDD"
+      },
+      {
+        "signalPin": "connector20",
+        "role": "SDA",
+        "signalNet": "SDA",
+        "resistor": "R1",
+        "resistanceOhm": 10000,
+        "railNet": "VDD",
+        "railPin": "connector17",
+        "railLabel": "VDD"
+      }
+    ]
   }
 ];if(typeof module!=='undefined')module.exports=data;else window.CircuitMindBoardPullups=data})()
