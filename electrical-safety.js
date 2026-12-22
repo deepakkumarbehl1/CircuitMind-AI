@@ -438,6 +438,20 @@ function inspectElectricalSafety(circuit={}){
    const vin=potential(input),vout=potential(output),gnd=potential(ground)
    const operating=l.stressOperating||{},current=operating.regulatorOutputCurrentA
    const extra={affected:[l.name||l.id],source:regulator.source,terminals:[...(input?.terminals||[]),...(output?.terminals||[]),...(ground?.terminals||[])]}
+   // Internal loads share the traced regulator output. A nominal set point is
+   // a design estimate, while a measured/declared output is an operating value.
+   for(const load of regulator.internalSupplyRequirements||[]){
+    if(!/^https:\/\//i.test(load.source||'')||!Number.isFinite(load.minimumV)||!Number.isFinite(load.maximumV)||
+       load.minimumV<0||load.maximumV<load.minimumV)continue
+    const actual=vout&&gnd&&vout.reference===gnd.reference?vout.actualVoltage-gnd.actualVoltage:null
+    const voltage=actual??regulator.nominalOutputV
+    if(Number.isFinite(voltage)&&(voltage<load.minimumV-1e-9||voltage>load.maximumV+1e-9))
+     add('CM-INTERNAL-RAIL-001','Review',actual===null?'The regulator nominal output is outside an internal device supply range.':
+      'The declared regulator output is outside an internal device supply range.',{
+      ...extra,source:load.source,calculation:{voltageV:voltage,minimumV:load.minimumV,maximumV:load.maximumV,
+       basis:actual===null?'nominal-setpoint':'declared-output',part:load.part},
+      correction:'Check the actual internal supply and regulator tolerances against the device operating range.'})
+   }
    const boardOutput=regulator.externalOutputGuidance,external=operating.boardExternalOutputCurrentA
    // External board load is distinct from the total IC output current.
    if(/^https:\/\//i.test(boardOutput?.source||'')&&Number.isFinite(boardOutput.maximumA)&&boardOutput.maximumA>0&&

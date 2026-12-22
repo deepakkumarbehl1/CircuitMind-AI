@@ -9,6 +9,30 @@ function registry(){
   vm.runInContext(fs.readFileSync(f,'utf8'),c,{filename:f})
  return c.window.CircuitMindPhysicalLibrary
 }
+test('BME280 internal supply limits follow the traced regulator output, not the board VIN',()=>{
+ const p=registry().search('Adafruit BME280').find(p=>p.variant==='adafruit_136a07ae8aaf30250653a8807cd44496_1')
+ const e=p.libraryElectricalEvidence,r=e.boardPowerPath.regulatorLimits
+ assert.equal(r.internalSupplyRequirements[0].minimumV,1.71)
+ assert.match(e.fields.internalSupplyU1.source,/bosch-sensortec/)
+ const load={name:p.name,definition:p,electricalEvidence:e,stressOperating:{terminalVoltages:{
+  [r.inputId]:{volts:5,reference:'bench'},[r.outputId]:{volts:3.3,reference:'bench'},[r.groundId]:{volts:0,reference:'bench'}}}}
+ const wires=[r.inputId,r.outputId,r.groundId].map((pad,i)=>[{i:0,pad},{i:i+1,pad:'test'}])
+ const scan=()=>inspectElectricalSafety(studioSafetyTopology({loads:[load,{},{},{}]},wires,
+  n=>n.i===0?p.pads.find(q=>q.id===n.pad):{kind:'unknown'})).findings.filter(f=>f.rule==='CM-INTERNAL-RAIL-001')
+ assert.equal(scan().length,0)
+ load.stressOperating.terminalVoltages[r.outputId].volts=3.7
+ assert.equal(scan()[0].calculation.basis,'declared-output')
+ load.stressOperating.terminalVoltages[r.outputId].volts=1.7
+ assert.equal(scan().length,1)
+ load.stressOperating.terminalVoltages[r.outputId].volts=3.6
+ assert.equal(scan().length,0)
+ load.stressOperating.terminalVoltages[r.outputId].reference='isolated'
+ assert.equal(scan().length,0,'incomparable declared potentials must not be subtracted')
+ const saved=r.internalSupplyRequirements[0].maximumV
+ r.internalSupplyRequirements[0].maximumV=3
+ assert.equal(scan()[0].calculation.basis,'nominal-setpoint')
+ r.internalSupplyRequirements[0].maximumV=saved
+})
 test('pinned regulator limits use actual wired rails and explicit operating conditions',()=>{
  const lib=registry()
  for(const [query,variant,nominal] of [['Adafruit BME280','adafruit_136a07ae8aaf30250653a8807cd44496_1',3.3],
@@ -25,6 +49,15 @@ test('pinned regulator limits use actual wired rails and explicit operating cond
    regulatorOutputCurrentA:.15,regulatorGroundCurrentA:.003,ambientC:70,
    regulatorThermalResistanceCPerW:235,regulatorThermalCondition:'Reference footprint estimate'}}
   const wires=ids.map((pad,i)=>[{i:0,pad},{i:i+1,pad:'test'}])
+  if(nominal===2.8){
+   const internal=()=>inspectElectricalSafety(studioSafetyTopology({loads:[load,{},{},{}]},wires,
+    n=>n.i===0?p.pads.find(q=>q.id===n.pad):{kind:'unknown'})).findings.filter(f=>f.rule==='CM-INTERNAL-RAIL-001')
+   assert.equal(r.internalSupplyRequirements[0].minimumV,2.6)
+   assert.equal(internal().length,0)
+   load.stressOperating.terminalVoltages[r.outputId].volts=3.51
+   assert.equal(internal()[0].calculation.maximumV,3.5)
+   load.stressOperating.terminalVoltages[r.outputId].volts=nominal
+  }
   const scan=()=>inspectElectricalSafety(studioSafetyTopology({loads:[load,{},{},{}]},wires,
    n=>n.i===0?p.pads.find(q=>q.id===n.pad):{kind:'unknown'})).findings.filter(f=>f.rule.startsWith('CM-REGULATOR'))
   assert.ok(scan().some(f=>f.rule==='CM-REGULATOR-004'))

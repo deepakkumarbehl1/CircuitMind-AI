@@ -56,6 +56,23 @@
    "dropoutMaximumAt150mAV": 0.45,
    "junctionMaximumC": 125,
    "referenceThetaCPerW": 235,
+   "internalSupplyRequirements": [
+    {
+     "part": "U1",
+     "supplyPads": [
+      "6",
+      "8"
+     ],
+     "groundPads": [
+      "1",
+      "7"
+     ],
+     "minimumV": 1.71,
+     "maximumV": 3.6,
+     "source": "https://www.bosch-sensortec.com/media/boschsensortec/downloads/datasheets/bst-bme280-ds002.pdf#page=3",
+     "condition": "BME280 VDD 1.71–3.6 V and VDDIO 1.2–3.6 V. Both supply pads share the regulator output; the intersection is 1.71–3.6 V."
+    }
+   ],
    "outputCapacitors": [
     {
      "name": "C3",
@@ -187,6 +204,26 @@
    "dropoutMaximumAt150mAV": 0.45,
    "junctionMaximumC": 125,
    "referenceThetaCPerW": 235,
+   "internalSupplyRequirements": [
+    {
+     "part": "U1",
+     "supplyPads": [
+      "1",
+      "11"
+     ],
+     "groundPads": [
+      "2",
+      "3",
+      "4",
+      "6",
+      "12"
+     ],
+     "minimumV": 2.6,
+     "maximumV": 3.5,
+     "source": "https://www.st.com/resource/en/datasheet/vl53l0x.pdf#page=19",
+     "condition": "ST table 8: AVDD operating range 2.6–3.5 V. AVDDVCSEL connects to main supply per table 3. I/O mode limits remain separate."
+    }
+   ],
    "outputCapacitors": [
     {
      "name": "C2",

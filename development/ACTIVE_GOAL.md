@@ -626,3 +626,5 @@ The [production verification](../competition/verification/visual-usability/final
 [CD4011BE and TL431AIDBZR review](../competition/sessions/cd4011-tl431-manufacturer-review.md) records 35 reviewed device profiles, 66 partial and 6,003 unverified. Full assembled-board verification remains open.
 
 [AVR clock guidance](../competition/sessions/avr-clock-guidance.md) connects supply-dependent speed grades to CircuitGuard and the review interface. The AVR profiles remain partial.
+
+[Internal supply review](../competition/sessions/board-internal-supply-review.md) adds source-backed BME280 and VL53L0X rail constraints traced through their exact PCB variants. Both boards remain partially verified; browser acceptance of the new finding is pending.

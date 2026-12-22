@@ -6,11 +6,17 @@ const {valueOf}=require('./build-board-passives.cjs')
 const recipes=[
  {file:'bme280.brd',variant:'adafruit_136a07ae8aaf30250653a8807cd44496_1',
   parts:{U1:'BME280',U2:'MIC5225-3.3'},paths:[['JP2:1','U2:1'],['U2:5','U1:6','U1:8','JP2:2'],['JP2:3','U2:2','U1:1','U1:7']],
+  internalSupplyRequirements:[{part:'U1',supplyPads:['6','8'],groundPads:['1','7'],minimumV:1.71,maximumV:3.6,
+   source:'https://www.bosch-sensortec.com/media/boschsensortec/downloads/datasheets/bst-bme280-ds002.pdf#page=3',
+   condition:'BME280 VDD 1.71–3.6 V and VDDIO 1.2–3.6 V. Both supply pads share the regulator output; the intersection is 1.71–3.6 V.'}],
   isolated:[['JP2:1','JP2:2','JP2:3']],regulator:'MIC5225-3.3',
   externalOutputGuidance:{maximumA:0.1,source:'https://learn.adafruit.com/adafruit-bme280-humidity-barometric-pressure-temperature-sensor-breakout/pinouts',
    condition:'Adafruit specifies up to 100 mA from 3Vo. Total regulator load and thermal headroom must also be checked.'}},
  {file:'vl53l0x.brd',variant:'adafruit_f744bdce577b81d3e9eea180f60030cf_7',
   parts:{U1:'VL53L0X',U2:'MIC5225_2.8V'},paths:[['JP1:1','U2:1','U2:3'],['U2:5','U1:1','U1:11','JP1:2'],['JP1:3','U2:2','U1:2','U1:3','U1:4','U1:6','U1:12']],
+  internalSupplyRequirements:[{part:'U1',supplyPads:['1','11'],groundPads:['2','3','4','6','12'],minimumV:2.6,maximumV:3.5,
+   source:'https://www.st.com/resource/en/datasheet/vl53l0x.pdf#page=19',
+   condition:'ST table 8: AVDD operating range 2.6–3.5 V. AVDDVCSEL connects to main supply per table 3. I/O mode limits remain separate.'}],
   isolated:[['JP1:1','JP1:2','JP1:3']],regulator:'MIC5225-2.8'},
  {file:'ads1115.brd',variant:'adafruit_b5f9951570be0e9678775cd7193acf99_1',
   parts:{U1:'ADS1115IDGST',FB1:'MMZ2012Y152B',FB2:'MMZ2012Y152B'},
@@ -55,6 +61,12 @@ function build(){return recipes.map(r=>{
   inputId:external(r.paths[0][0]),outputId:external(r.paths[1].at(-1)),groundId:external(r.paths[2][0]),
   nominalOutputV:r.regulator==='MIC5225-3.3'?3.3:2.8,inputMinimumV:2.3,inputMaximumV:16,
   outputCurrentMaximumA:0.15,dropoutMaximumAt150mAV:0.45,junctionMaximumC:125,referenceThetaCPerW:235,
+  internalSupplyRequirements:(r.internalSupplyRequirements||[]).map(req=>{
+   const output=net('U2:5'),ground=net('U2:2')
+   if(!output||!ground||output===ground||req.supplyPads.some(p=>net(req.part+':'+p)!==output)||
+      req.groundPads.some(p=>net(req.part+':'+p)!==ground))throw Error('Internal supply path mismatch '+req.part)
+   return req
+  }),
     outputCapacitors,outputCapacitorGuidance:{minimumF:1e-6,source:'https://ww1.microchip.com/downloads/aemDocuments/documents/APID/ProductDocuments/DataSheets/MIC5225-Ultra-Low-Quiescent-Current-150mA-MicroCap-Low-Dropout-Regulator-DS20006683.pdf#page=9'},
     ...(r.externalOutputGuidance?{externalOutputGuidance:r.externalOutputGuidance}:{}),
   source:'https://ww1.microchip.com/downloads/aemDocuments/documents/APID/ProductDocuments/DataSheets/MIC5225-Ultra-Low-Quiescent-Current-150mA-MicroCap-Low-Dropout-Regulator-DS20006683.pdf#page=4',

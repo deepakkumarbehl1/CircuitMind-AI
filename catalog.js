@@ -167,6 +167,10 @@
    }
    if(powerPath.regulatorLimits){
     const r=powerPath.regulatorLimits
+    for(const load of r.internalSupplyRequirements||[]){
+     evidence.fields['internalSupply'+load.part]={value:load.part+' · '+load.minimumV+'–'+load.maximumV+' V',
+      source:load.source,ratingType:'recommended-operating',condition:load.condition}
+    }
     const boardRange=evidence.fields.operatingVoltage?.normalized
     if(boardRange&&Number.isFinite(boardRange.minimum)&&Number.isFinite(boardRange.maximum)&&
       !evidence.supplyRails.some(rail=>rail.pinIds.includes(r.inputId)&&rail.groundIds.includes(r.groundId)))
