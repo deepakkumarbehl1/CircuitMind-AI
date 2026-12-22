@@ -1,0 +1,9 @@
+{
+  "name": "AD623ANZ",
+  "wires": 2,
+  "volts": 5,
+  "verified": "verified",
+  "faultDetected": true,
+  "corrected": true,
+  "errors": []
+}

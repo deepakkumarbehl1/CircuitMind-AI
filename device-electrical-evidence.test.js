@@ -8,9 +8,32 @@ function registry(){
   'electrical-profiles.js','module-electrical-evidence.js','device-electrical-evidence.js','board-pin-evidence.js','board-layouts.js',
   'board-pullups.js','source-pin-repairs.js','source-internal-buses.js','source-label-repairs.js','package-art-evidence.js',
   'package-art-manifest.js','shared-module-art-manifest.js','reference-modules.js','catalog.js'])vm.runInContext(fs.readFileSync(f,'utf8'),c,{filename:f})
- return c.window.CircuitMindPhysicalLibrary.search('ATmega328P').filter(p=>p.libraryElectricalEvidence?.packagePinout)
+ return c.window.CircuitMindPhysicalLibrary
 }
-const devices=registry()
+const lib=registry(),devices=lib.search('ATmega328P').filter(p=>p.libraryElectricalEvidence?.packagePinout)
+
+test('instrumentation amplifiers retain exact pinout, distinct rails and source scope',()=>{
+ for(const [name,min,max,gain] of [['AD620ANZ',4.6,36,'49.4 kΩ'],['AD623ANZ',2.7,12,'100 kΩ']]){
+  const p=lib.search(name).find(p=>p.name===name),e=p.libraryElectricalEvidence
+  assert.equal(summarize(p).status,'verified')
+  assert.equal(e.verification.scope,'manufacturer-device-profile')
+  assert.equal(e.fields.pinFunctions.value['2'],'−IN')
+  assert.equal(e.fields.pinFunctions.value['3'],'+IN')
+  assert.deepEqual([e.supplyRails[0].minimum,e.supplyRails[0].maximum],[min,max])
+  assert.match(e.fields.gainSetting.value,new RegExp(gain))
+  assert.equal(evidenceFor({...p,variant:'other'}),null)
+  assert.equal(evidenceFor({...p,pads:p.pads.map((q,i)=>i?q:{...q,x:q.x+1})}),null)
+  const ids=['7','4'],load={name,definition:p,electricalEvidence:e,stressOperating:{terminalVoltages:{
+   '7':{volts:max,reference:'bench'},'4':{volts:0,reference:'bench'}}}}
+  const other={definition:{pads:ids.map(id=>({id}))}},wires=ids.map(pad=>[{i:0,pad},{i:1,pad}])
+  const scan=()=>inspectElectricalSafety(studioSafetyTopology({loads:[load,other]},wires,
+   n=>[load,other][n.i].definition.pads.find(q=>q.id===n.pad))).findings
+  assert.ok(!scan().some(f=>['CM-RAIL-001','CM-DEVICE-VOLT-002'].includes(f.rule)))
+  load.stressOperating.terminalVoltages['7'].volts=max+1
+  assert.ok(scan().some(f=>f.rule==='CM-RAIL-001'))
+  assert.ok(scan().some(f=>f.rule==='CM-DEVICE-VOLT-002'))
+ }
+})
 test('exact TQFP and DIP variants match every manufacturer pin and reject identity or geometry drift',()=>{
  assert.equal(devices.length,4)
  for(const p of devices){

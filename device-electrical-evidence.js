@@ -749,7 +749,44 @@
    unknownFields:['actual load, stability and cooling','assembled board suitability'],
    conditions:['Input clamp current must also be limited to the documented ±2 mA absolute maximum.']}
  }
+ const instrumentation={
+  'physical:2029032344fcba30ec18':{name:'AD620ANZ',signature:'ab61f5334402fe3b',family:'AD620',
+   labels:['RG','−IN','+IN','−VS','REF','OUTPUT','+VS','RG'],range:[4.6,36],absolute:36,theta:95,
+   revision:'AD620 Rev H, A grade, N PDIP-8',current:'1.3 mA maximum at 25 °C; 1.6 mA over temperature',
+   gain:'G = 1 + 49.4 kΩ / RG',absoluteText:'±18 V supply, 25 V differential input, 650 mW package dissipation'},
+  'physical:94419c196f5483d6af20':{name:'AD623ANZ',signature:'630e3f5444495556',family:'AD623',
+   labels:['−RG','−IN','+IN','−VS','REF','OUTPUT','+VS','+RG'],range:[2.7,12],absolute:12,theta:95,
+   revision:'AD623 Rev G, A grade, N PDIP-8',current:'550 µA maximum on dual supply at 25 °C; 625 µA over temperature',
+   gain:'G = 1 + 100 kΩ / RG',absoluteText:'12 V supply, ±6 V differential input, 650 mW package dissipation'}
+ }
+ function instrumentationEvidence(p){
+  const b=instrumentation[p?.id],sig=root.CircuitMindPinSignature||(typeof require==='function'?require('./pin-agreement-signature'):null)
+  if(!b||!sig||p.name!==b.name||p.variant!=='digikey-kicad:Analog Devices Inc.:'+b.name+':digikey-footprints:DIP-8_W7.62mm'||
+   p.assetStatus!=='generated-package'||p.asset!=='/assets/parts/27223de69b07ad1f56719e176efa896f8e93b681c57554ddcf77d0e008a827a1.svg'||
+   sig(p.pads.map(q=>[q.id,q.label,q.x,q.y]))!=='5f47199fd29e2879'||p.pads.length!==8)return null
+  const source='https://www.analog.com/media/en/technical-documentation/data-sheets/'+b.family+'.pdf'
+  const labels=Object.fromEntries(b.labels.map((n,i)=>[String(i+1),n]))
+  const pinSource=source+'#page='+(b.family==='AD620'?1:10),operating=source+'#page='+(b.family==='AD620'?3:8)
+  const absolute=source+'#page='+(b.family==='AD620'?5:9)
+  const field=(value,source,ratingType,condition)=>({value,source,ratingType,condition})
+  return {identity:p.name,variant:p.variant,componentKind:'bare-ic',status:'partial',conflicts:[],source:pinSource,
+   sources:[pinSource,operating,absolute],documentedLabels:labels,
+   documentedKinds:{'1':'passive','2':'input','3':'input','4':'power','5':'input','6':'output','7':'power','8':'passive'},
+   packagePinout:{scope:'manufacturer-package-pinout',source:pinSource,matchedPins:8,totalPins:8,
+    signature:sig(p.pads.map(q=>[q.id,labels[q.id],q.x,q.y]))},
+   fields:{pinFunctions:field(labels,pinSource,'manufacturer-pinout'),
+    operatingVoltage:field(b.range.join('–')+' V supply difference',operating,'recommended-operating',
+     b.family==='AD623'?'Single supply 2.7–12 V; dual supply ±2.5–6 V.':'Dual supply ±2.3–18 V.'),
+    supplyAbsolute:field(b.absoluteText,absolute,'absolute-maximum','Stress limits only.'),
+    supplyCurrent:field(b.current,operating,'current-guidance','Supply current depends on temperature and conditions.'),
+    gainSetting:field(b.gain,pinSource,'application-guidance','Leave RG open for unity gain; use a resistor for higher gain.')},
+   supplyRails:[{pinIds:['7'],groundIds:['4'],minimum:b.range[0],maximum:b.range[1],source:operating}],
+   requiredConnections:{pinIds:['7','4','5'],source:pinSource},
+   terminalVoltageLimits:[{positiveId:'7',negativeId:'4',maximum:b.absolute,source:absolute}],
+   unknownFields:['actual input common-mode and output headroom','application gain and loading','assembled board cooling']}
+ }
  function evidenceFor(p){
+  if(instrumentation[p?.id])return instrumentationEvidence(p)
   if(microchipAmps[p?.id])return microchipAmpEvidence(p)
   if(p?.id==='physical:b8a2b42ef4d1b6b07f3a')return dcyrRegulatorEvidence(p)
   if(onsemiDipDevices[p?.id])return onsemiDipEvidence(p)
@@ -1541,6 +1578,30 @@
   if(across<=0||along<=0||land.padAlongRow>=land.pitch||lead.width[1]>land.padAlongRow)return null
   return {scope:'nominal-centered-lead-overlap',minimumAcrossMm:+across.toFixed(3),minimumAlongMm:+along.toFixed(3),
    source:lead.source,landPatternMatchesExample:compareLandPattern(land).matchesExample}
+ }
+ for(const [id,b] of Object.entries(instrumentation)){
+  const source='https://www.analog.com/media/en/technical-documentation/data-sheets/'+b.family+'.pdf'
+  manufacturerReviews[id]={name:b.name,variant:'digikey-kicad:Analog Devices Inc.:'+b.name+':digikey-footprints:DIP-8_W7.62mm',
+   asset:'/assets/parts/27223de69b07ad1f56719e176efa896f8e93b681c57554ddcf77d0e008a827a1.svg',
+   signature:'5f47199fd29e2879',runtimeSignature:b.signature,manufacturerHost:'www.analog.com',source,
+   revision:b.revision,thermal:[b.theta],thermalPage:b.family==='AD620'?5:9,
+   functionText:'Instrumentation amplifier',functionPage:1,currentText:b.current,currentField:'supplyCurrent',
+   currentPage:b.family==='AD620'?4:8,supplyPins:['7','4'],support:[],supportField:'gainSetting',
+   bypassText:b.gain,bypassSource:source+'#page='+(b.family==='AD620'?15:24),
+   bypassCondition:'Leave gain terminals open for unity gain. Choose RG for the required gain and check headroom.',
+   geometry:{kind:'dip',first:'1',next:'2',opposite:'8',last:'4',pitchMm:2.54,rowSpacingMm:7.62,count:8},
+   checks:{
+    identity:{section:'Ordering guide',detail:b.name+' A grade, N PDIP-8'},
+    revision:{section:'Document revision',detail:b.revision+'; document revision only'},
+    artwork:{section:'Outline dimensions, N-8',detail:'Generated package projection at nominal 2.54 mm pitch and 7.62 mm row spacing'},
+    pinout:{section:'Pin configuration, page '+(b.family==='AD620'?1:10),detail:b.labels.join(', ')},
+    operatingLimits:{section:'Specifications, power supply',detail:b.range.join('–')+' V supply difference; '+(b.family==='AD623'?'dual supplies require at least ±2.5 V':'dual ±2.3–18 V')},
+    absoluteLimits:{section:'Absolute maximum ratings',detail:b.absoluteText},
+    current:{section:'Specifications, power supply',detail:b.current},
+    thermal:{section:'Absolute maximum ratings, free-air thermal note',detail:'PDIP θJA 95 °C/W; actual board cooling varies'},
+    interfaces:{section:'Pin configuration and theory of operation',detail:'Differential analog inputs, reference and analog output'},
+    supportingCircuitry:{section:'Gain selection',detail:b.gain+'; unity gain leaves RG open'}
+   }}
  }
  const reviewKeys=['identity','revision','artwork','pinout','operatingLimits','absoluteLimits','current','thermal','interfaces','supportingCircuitry']
  function reviewGeometry(p,g){
