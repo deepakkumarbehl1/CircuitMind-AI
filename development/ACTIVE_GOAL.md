@@ -1,3 +1,7 @@
+# Current analog and thermal module follow-up
+
+Five exact Adafruit module variants now have source-bound pin guidance, including ADS1015 simulation. The audit reports 63 partial profiles, 33 verified devices and zero fully verified boards. The full manufacturer-verification goal remains open. [Evidence](../competition/sessions/analog-thermal-adc-evidence.md).
+
 # Current breakout supply follow-up
 
 The three exact BME280, VL53L0X and ADS1115 breakout profiles now check their documented board input ranges on wired terminals. The coverage audit separately reports verified devices and boards. The full manufacturer-verification goal remains open. [Evidence](../competition/sessions/breakout-input-rails-evidence.md).

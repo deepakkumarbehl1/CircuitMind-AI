@@ -14,13 +14,15 @@ async function main(){
   await page.waitForFunction(()=>document.documentElement.dataset.startup==='ready')
   await page.locator('#nav [data-go="Architect"]').click()
   await page.waitForFunction(()=>!!window.CircuitMindPhysicalLibrary)
-  const p=await page.evaluate(()=>window.CircuitMindPhysicalLibrary.search('Adafruit ADS1115 16Bit I2C ADC').find(p=>p.libraryElectricalEvidence))
+  const model=process.env.CIRCUITMIND_ADC_MODEL==='ADS1015'?'ADS1015':'ADS1115'
+  const query=model==='ADS1015'?'Adafruit ADS1015 12Bit I2C ADC':'Adafruit ADS1115 16Bit I2C ADC'
+  const p=await page.evaluate(q=>window.CircuitMindPhysicalLibrary.search(q).find(p=>p.libraryElectricalEvidence),query)
   assert.ok(p)
   if(!(await page.locator('#filter').isVisible()))await page.locator('#studioAdd').click()
   await page.locator('#filter').fill(p.name)
   await page.locator('[data-profile-id="'+p.id+'"]:visible').first().click()
   await page.locator('#studioComponentPreview image[data-artwork-loaded="true"]').waitFor()
-  const out=process.env.CIRCUITMIND_EVIDENCE_DIR||'competition/verification/visual-usability/production-followup/adc-probe'
+  const out=process.env.CIRCUITMIND_EVIDENCE_DIR||('competition/verification/visual-usability/production-followup/'+(model==='ADS1015'?'ads1015-probe':'adc-probe'))
   fs.mkdirSync(out,{recursive:true})
   await page.screenshot({path:out+'/adc-preview.png'})
   await page.locator('#nav [data-go="Simulate"]').click()
@@ -68,15 +70,17 @@ async function main(){
   await page.locator('#simulationPanel').evaluate(el=>{el.open=true})
   await page.locator('#adcProbeLab summary').click()
   await page.locator('#adcProbeRun').click()
-  await page.locator('#adcProbeResult').getByText('0x6720 · 26400 counts').waitFor()
+  const normal=model==='ADS1015'?'0x6720 · 1650 counts':'0x6720 · 26400 counts'
+  await page.locator('#adcProbeResult').getByText(normal).waitFor()
+  if(model==='ADS1015')assert.match(await page.locator('#adcProbeRate option:checked').innerText(),/1600/)
   const first=await page.locator('#adcProbeResult').innerText()
   await page.locator('#adcProbeGain').selectOption('3')
   await page.locator('#adcProbeRun').click()
-  await page.locator('#adcProbeResult').getByText('0x7FFF · 32767 counts').waitFor()
+  await page.locator('#adcProbeResult').getByText(model==='ADS1015'?'0x7FF0 · 2047 counts':'0x7FFF · 32767 counts').waitFor()
   assert.match(await page.locator('#adcProbeResult').innerText(),/saturation/)
   await page.locator('#adcProbeGain').selectOption('2')
   await page.locator('#adcProbeRun').click()
-  await page.locator('#adcProbeResult').getByText('0x6720 · 26400 counts').waitFor()
+  await page.locator('#adcProbeResult').getByText(normal).waitFor()
   await page.screenshot({path:out+'/conversion.png'})
   await page.reload({waitUntil:'domcontentloaded'})
   await page.waitForFunction(()=>document.documentElement.dataset.startup==='ready')
@@ -84,7 +88,7 @@ async function main(){
   assert.deepEqual(saved,{channel:0,gain:2,rate:4});assert.deepEqual(errors,[])
   fs.writeFileSync(out+'/report.json',JSON.stringify({transport:'production loopback HTTP',wiredConnections:8,
    result:first,changedGainSaturation:true,persistenceVerified:true,fixture:'Virtual supply, two physical library resistors with user-declared ideal values, and C3 board',errors},null,2)+'\n')
-  console.log('ADS1115 wired conversion, saturation and persistence verified')
+  console.log(model+' wired conversion, saturation and persistence verified')
  }finally{await browser?.close();await new Promise(ok=>server.close(ok))}
 }
 main().catch(e=>{console.error(e);process.exitCode=1})

@@ -178,6 +178,59 @@
  for(const [variant,name,artwork,signature,guide] of reviewedBoards){
   bindings[variant]=[artwork,[signature]];guides[variant]={...guide,name}
  }
+ // Exact artwork and terminal signatures from the imported source drawings.
+ // These are partial board guides, not complete electrical certification.
+ const analogAccelSource='https://learn.adafruit.com/adafruit-analog-accelerometer-breakouts?view=all'
+ const analogAccelerometers=[
+  ['adafruit_64428f4fc9f0ac58ff542487ec66102c_7','Adafruit ADXL326',
+   '05db87834df8c3f5326fa919e7483cc9691fad011fa3d76f3a11189f43e35e4f','d1ba5204a03e1e68','TEST',16,57],
+  ['adafruit_52fbbd93fa96f849d776f2f8f60f70ec_7','Adafruit ADXL335',
+   'ecf5815a75eaf7e93866ca1306a3f99042e3543de5739b8ad1cfe9921b00b58c','cf44a50de5a94679','ST',3,300],
+  ['adafruit_85a8ed1e6f240f3461dd0e944e1b15a6_13','Adafruit ADXL377',
+   '38fc82fead369e787b7a8951bbc83e486e7b0dffeddda53ec6f301e37f05ee33','460df327e92ec6b3','SELFTEST',200,6.5]
+ ]
+ for(const [variant,name,artwork,signature,testPin,range,sensitivity] of analogAccelerometers){
+  bindings[variant]=[artwork,[signature]]
+  const source='https://www.analog.com/media/en/technical-documentation/data-sheets/'+name.slice(9)+'.pdf#page=3'
+  guides[variant]={name,source:analogAccelSource,interfaces:['Analog'],pins:{VIN:'Regulator input',
+   [testPin]:'Self-test input','GND':'Power and signal ground',XOUT:'X-axis analog output',
+   YOUT:'Y-axis analog output',ZOUT:'Z-axis analog output',[testPin==='SELFTEST'?'3.3V':'+3V3']:'Regulated 3.3 V output / supply bypass'},
+   extraFields:{measurementRange:{value:range===200?'±200 g typical':'At least ±'+range+' g',ratingType:'device-guidance',
+    condition:'Calibrate offset and sensitivity for the actual device.'}},
+   manufacturerSpecs:{dieSensitivity:{value:sensitivity+' mV/g typical at 3 V',source,ratingType:'typical',
+    condition:'IC sensitivity is ratiometric. Actual axis sensitivity varies; calibrate the assembled sensor.'},
+    dieSupply:{value:'1.8–3.6 V',source,ratingType:'recommended-operating',
+     condition:'IC supply range. Board VIN passes through the regulator.'},
+    dieBias:{value:'1.5 V typical at 0 g and 3 V',source,ratingType:'typical',
+     condition:'IC zero-g bias is ratiometric and varies by device and axis.'}},
+   notes:['The guide shows 5 V on VIN or a regulated 3.3 V supply on the 3Vo bypass. Verify the actual supply path.',
+    'Analog outputs require ADC inputs compatible with the board supply.']}
+ }
+ {
+  const variant='adafruit_4bea6db719881580cbe2483fa67c0c90_13'
+  bindings[variant]=['6ad83ac547cd012441d223109cec9ba0c866a153ec17c3049623302837678316',['8483d191ff632859']]
+  guides[variant]={name:'Adafruit AMG8833 8x8 GRID EYE',
+   source:'https://learn.adafruit.com/adafruit-amg8833-8x8-thermal-camera-sensor/pinouts',
+   voltage:[3,5],interfaces:['I2C'],pins:{VIN:'Board supply input','3.3V':'Regulated 3.3 V output',
+    GND:'Power and logic ground',SDA:'Level-shifted I2C data',SCL:'Level-shifted I2C clock',INT:'3 V interrupt output'},
+   rails:[{pin:'VIN',ground:'GND',minimum:3,maximum:5}],
+   notes:['Only the bottom header is connected. The top holes are mechanical.','INT is 3 V logic.']}
+ }
+ {
+  const variant='adafruit_0169de6c84cf59a70da2660402947dcd_1',source='https://ti.com/lit/ds/symlink/ads1015.pdf#page=4'
+  bindings[variant]=['7c3be68de1b34d98c29a7d76b254a5e6538eab7b756efd4e011ff8b08eccc6fe',['fb0fa13be092fb0d']]
+  guides[variant]={name:'Adafruit ADS1015 12Bit I2C ADC',
+   source:'https://learn.adafruit.com/adafruit-4-channel-adc-breakouts/pinouts',voltage:[2,5],interfaces:['I2C'],address:0x48,
+   pins:{VDD:'Board supply input',GND:'Power and logic ground',SCL:'I2C clock',SDA:'I2C data',
+    ALERT:'Open-drain comparator or conversion-ready output',ADDR:'I2C address selection',
+    AIN0:'Analog channel 0',AIN1:'Analog channel 1',AIN2:'Analog channel 2',AIN3:'Analog channel 3'},
+   rails:[{pin:'VDD',ground:'GND',minimum:2,maximum:5}],
+   adcInputs:{labels:['AIN0','AIN1','AIN2','AIN3'],supply:'VDD',ground:'GND',operatingMinOffset:0,
+    operatingMaxOffset:0,absoluteMinOffset:-0.3,absoluteMaxOffset:0.3,source,
+    condition:'ADS1015 die limits. Verify the actual supply at the IC; absolute limits are stress limits.'},
+   notes:['Match VDD to the controller logic voltage. SDA and SCL have pull-ups to the board supply.',
+    'ADDR can select one of four addresses. Verify the actual strap.']}
+ }
  bindings[reverseFeather]=['91c12b0ba7cdbe565e321a959aa1b3f7d8a221b29886a41ef32850dab509ed98',['1847b4be1ee08864']]
  // The driver has separate logic and motor supplies. Do not flatten them
  // into a single operating-voltage range.

@@ -1,0 +1,36 @@
+{
+  "results": [
+    {
+      "name": "Adafruit ADXL326",
+      "variant": "adafruit_64428f4fc9f0ac58ff542487ec66102c_7",
+      "source": "https://learn.adafruit.com/adafruit-analog-accelerometer-breakouts?view=all",
+      "inspector": true
+    },
+    {
+      "name": "Adafruit ADXL335",
+      "variant": "adafruit_52fbbd93fa96f849d776f2f8f60f70ec_7",
+      "source": "https://learn.adafruit.com/adafruit-analog-accelerometer-breakouts?view=all",
+      "inspector": true
+    },
+    {
+      "name": "Adafruit ADXL377",
+      "variant": "adafruit_85a8ed1e6f240f3461dd0e944e1b15a6_13",
+      "source": "https://learn.adafruit.com/adafruit-analog-accelerometer-breakouts?view=all",
+      "inspector": true
+    },
+    {
+      "name": "Adafruit AMG8833 8x8 GRID EYE",
+      "variant": "adafruit_4bea6db719881580cbe2483fa67c0c90_13",
+      "source": "https://learn.adafruit.com/adafruit-amg8833-8x8-thermal-camera-sensor/pinouts",
+      "inspector": true
+    },
+    {
+      "name": "Adafruit ADS1015 12Bit I2C ADC",
+      "variant": "adafruit_0169de6c84cf59a70da2660402947dcd_1",
+      "source": "https://learn.adafruit.com/adafruit-4-channel-adc-breakouts/pinouts",
+      "inspector": true
+    }
+  ],
+  "persisted": true,
+  "errors": []
+}

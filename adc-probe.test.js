@@ -42,6 +42,24 @@ test('real mapped breakout reads actual connected DC divider and responds to top
  assert.equal(changed.ok,true,changed.error);assert.ok(Math.abs(changed.inputV-2.475)<1e-9)
  assert.equal(changed.saturated,true)
 })
+
+test('ADS1015 uses 12-bit left-aligned registers and its own rates on a wired breakout',()=>{
+ const r=adc.convert(adc.config(0,2,4),1.024,3.3,'ADS1015')
+ assert.equal(r.code,1024);assert.equal(r.registerHex,'0x4000');assert.equal(r.samplesPerSecond,1600)
+ assert.match(r.source,/ads1015/);assert.equal(adc.convert(adc.config(),1,3.3,'unknown').ok,false)
+ const c=fixture(),old=board(),context={window:{addEventListener(){}},document:{getElementById(){return null}}}
+ vm.createContext(context)
+ for(const f of ['pin-agreement-signature.js','coreLibrary.js','adafruitLibrary.js','kicadPackageLibrary.js','imported-library.js','electrical-profiles.js','module-electrical-evidence.js','catalog.js'])
+  vm.runInContext(fs.readFileSync(f,'utf8'),context,{filename:f})
+ const p=context.window.CircuitMindPhysicalLibrary.search('Adafruit ADS1015 12Bit I2C ADC').find(p=>p.libraryElectricalEvidence)
+ assert.ok(p)
+ const remap=new Map(old.pads.map(pin=>[pin.id,p.pads.find(q=>q.label===pin.label)?.id]))
+ c.loads[0]={name:p.name,definition:p}
+ for(const wire of c.wires)for(const endpoint of wire)if(endpoint.i===0){assert.ok(remap.get(endpoint.pad));endpoint.pad=remap.get(endpoint.pad)}
+ const result=evaluate(c);assert.equal(result.ok,true,result.error)
+ assert.equal(result.code,1650);assert.equal(result.model,'ADS1015');assert.equal(result.registerHex,'0x6720')
+ c.wires.pop();assert.equal(evaluate(c).ok,false)
+})
 test('missing, conflicting and unsafe connections cannot produce a conversion',()=>{
  const c=fixture();c.wires.pop();assert.equal(evaluate(c).ok,false)
  const floating=fixture();floating.wires=floating.wires.filter((_,i)=>i!==4);assert.equal(evaluate(floating).ok,false)

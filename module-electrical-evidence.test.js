@@ -3,6 +3,32 @@ const {evidenceFor}=require('./module-electrical-evidence')
 const {applyElectricalEvidence}=require('./electrical-bridge')
 const {inspectElectricalSafety,studioSafetyTopology}=require('./electrical-safety')
 
+test('reviewed accelerometer, thermal camera and ADC breakouts retain exact source bindings',()=>{
+ const w=registry(),lib=w.CircuitMindPhysicalLibrary
+ for(const [query,source] of [['Adafruit ADXL326',/analog-accelerometer/],['Adafruit ADXL335',/analog-accelerometer/],
+  ['Adafruit ADXL377',/analog-accelerometer/],['Adafruit AMG8833 8x8 GRID EYE',/amg8833/],['Adafruit ADS1015 12Bit I2C ADC',/4-channel-adc/]]){
+  const p=lib.search(query).find(p=>p.libraryElectricalEvidence)
+  assert.ok(p,query);assert.match(p.libraryElectricalEvidence.source,source)
+  assert.equal(Object.keys(p.libraryElectricalEvidence.fields.pinFunctions.value).length,p.pads.length)
+  if(query.includes('ADXL')){
+   assert.match(p.libraryElectricalEvidence.fields.dieSensitivity.source,/analog\.com/)
+   assert.equal(p.libraryElectricalEvidence.fields.dieSupply.value,'1.8–3.6 V')
+  }
+  assert.equal(evidenceFor({...p,sourcePinSignature:'changed'}),null)
+  assert.equal(evidenceFor({...p,asset:'/assets/parts/other.svg'}),null)
+  assert.equal(w.CircuitMindParts.peripheral(p).electricalEvidence.status,'partial')
+ }
+ const p=lib.search('Adafruit ADS1015 12Bit I2C ADC').find(p=>p.libraryElectricalEvidence)
+ const load=w.CircuitMindParts.peripheral(p),ids=['VDD','GND','AIN0'].map(label=>p.pads.find(q=>q.label===label).id)
+ load.stressOperating={terminalVoltages:Object.fromEntries(ids.map((id,i)=>[id,{volts:[3.3,0,3.7][i],reference:'bench'}]))}
+ const wires=ids.map((pad,i)=>[{i:0,pad},{i:i+1,pad:'test'}])
+ const resolve=e=>e.i===0?{pad:p.pads.find(p=>p.id===e.pad)}:{pad:{kind:'unknown'}}
+ const findings=()=>inspectElectricalSafety(studioSafetyTopology({loads:[load,{},{},{}]},wires,resolve)).findings
+ assert.ok(findings().some(f=>f.rule==='CM-ADC-004'&&/ads1015/.test(f.source)))
+ load.stressOperating.terminalVoltages[ids[2]].volts=3.3
+ assert.ok(!findings().some(f=>f.rule==='CM-ADC-004'))
+})
+
 test('documented display SPI roles detect missing and shared chip selects on physical nets',()=>{
  const w=registry(),lib=w.CircuitMindPhysicalLibrary
  const parts=['Mini TFT Display','2.13in eInk Breakout Rev D'].map(q=>lib.search(q).find(p=>p.libraryElectricalEvidence))
@@ -291,14 +317,14 @@ test('all reviewed variants expose bound, source-backed partial profiles and rej
   for(const p of page.items)if(p.libraryElectricalEvidence)found.push(p)
   if(offset+500>=page.total)break
  }
- assert.equal(found.length,46)
- assert.equal(new Set(found.map(p=>p.variant)).size,46)
+ assert.equal(found.length,51)
+ assert.equal(new Set(found.map(p=>p.variant)).size,51)
  for(const p of found){
   const e=p.libraryElectricalEvidence
   assert.equal(e.status,'partial')
   assert.match(e.source,/^https:\/\/learn\.adafruit\.com\//)
   if(e.fields.operatingVoltage)assert.ok(e.fields.operatingVoltage.normalized.minimum<=e.fields.operatingVoltage.normalized.maximum)
-  else assert.ok(e.supplyRails.length>0||e.fields.controllerGpios||e.fields.passThrough)
+  else assert.ok(e.supplyRails.length>0||e.fields.controllerGpios||e.fields.passThrough||e.fields.measurementRange)
   assert.equal(Object.keys(e.fields.pinFunctions.value).length,p.pads.length)
   assert.equal(evidenceFor({...p,sourcePinSignature:'changed'}),null)
   assert.equal(evidenceFor({...p,asset:'/assets/parts/wrong.svg'}),null)
