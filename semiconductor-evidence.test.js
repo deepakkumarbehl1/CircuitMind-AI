@@ -135,3 +135,35 @@ test('TI example land patterns are compared without certifying alternate footpri
   assert.equal(evidenceFor({...p,asset:'/assets/parts/other.svg'}),null)
  }
 })
+test('Trinamic exact package tables bind independent motor and logic supply checks',()=>{
+ const lib=registry()
+ const variants=[['TMC2208-LA-T','43709ce3cc5aedaa30e2',29],['TMC2208-LA-T','59bbe971a7f1aa5c3084',29],
+  ['TMC2130-LA-T','50f47ca62de42eec2b86',37],['TMC2130-TA-T','aa42ce021db37ca55f34',49],
+  ['TMC5160-TA','0e8a93f6de1efd325064',49]]
+ for(const [name,id,count] of variants){
+  const p=lib.search(name).find(p=>p.id==='physical:'+id)
+  assert.ok(p?.libraryElectricalEvidence,name)
+  assert.equal(summarize(p).packagePinoutMatches,count)
+  assert.equal(summarize(p).status,'partial')
+  assert.equal(evidenceFor({...p,variant:'unrelated'}),null)
+  assert.equal(evidenceFor({...p,pads:p.pads.map((q,i)=>i?q:{...q,x:q.x+1})}),null)
+  assert.equal(p.libraryElectricalEvidence.supplyRails.length,name.startsWith('TMC2208')?2:3)
+ }
+ const p=lib.search('TMC2208-LA-T').find(p=>p.id==='physical:43709ce3cc5aedaa30e2')
+ const load={name:p.name,definition:p,electricalEvidence:p.libraryElectricalEvidence,
+  stressOperating:{terminalVoltages:{'22':{volts:24,reference:'bench'},'3':{volts:0,reference:'bench'},
+   '15':{volts:5.5,reference:'bench'}}}}
+ const other={definition:{pads:['a','b','c','d'].map(id=>({id,label:id}))}}
+ const wires=['22','3','15','16'].map((pad,i)=>[{i:0,pad},{i:1,pad:['a','b','c','d'][i]}])
+ const resolve=n=>[load,other][n.i].definition.pads.find(q=>q.id===n.pad)
+ const scan=()=>inspectElectricalSafety(studioSafetyTopology({loads:[load,other]},wires,resolve)).findings
+ assert.ok(scan().some(f=>f.rule==='CM-RAIL-001'&&f.verification!=='unknown'))
+ load.stressOperating.terminalVoltages['15'].volts=3.3
+ assert.ok(!scan().some(f=>f.rule==='CM-RAIL-001'&&f.verification!=='unknown'))
+ load.stressOperating.terminalVoltages['16']={volts:3.8,reference:'bench'}
+ assert.ok(!scan().some(f=>f.rule==='CM-INPUT-REL-001'&&f.severity==='Critical'))
+ load.stressOperating.terminalVoltages['16'].volts=3.81
+ assert.ok(scan().some(f=>f.rule==='CM-INPUT-REL-001'&&f.severity==='Critical'))
+ load.stressOperating.terminalVoltages['16'].reference='other'
+ assert.ok(scan().some(f=>f.rule==='CM-INPUT-REL-001'&&f.verification==='unknown'))
+})

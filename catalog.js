@@ -139,10 +139,12 @@
   const evidence=window.CircuitMindModuleEvidence?.evidenceFor(p)||window.CircuitMindDeviceEvidence?.evidenceFor(p)
   if(!evidence)continue
   p.libraryElectricalEvidence=evidence;p.electricalProfileKey=p.variant;p.documentedElectricalProfile=evidence
+  if(evidence.componentKind==='bare-ic')p.profileKind='bare-ic'
   // Manufacturer names may replace generic source labels only after the exact
   // package geometry and original pin numbers have been checked.
-  if(evidence.documentedLabels)p.pads=p.pads.map(pin=>({...pin,label:evidence.documentedLabels[pin.id]||pin.label,
-   kind:evidence.documentedKinds?.[pin.id]||pin.kind}))
+  if(evidence.documentedLabels||evidence.documentedKinds)p.pads=p.pads.map(pin=>({...pin,label:evidence.documentedLabels?.[pin.id]||pin.label,
+   kind:evidence.documentedKinds?.[pin.id]||pin.kind,
+   locked:pin.locked||evidence.documentedKinds?.[pin.id]==='nc'}))
   const powerPath=window.CircuitMindBoardPowerPaths?.find(b=>b.name===p.name&&b.variant===p.variant&&
    b.source===p.boardPinEvidence?.source&&b.revision===p.boardPinEvidence?.revision)
   if(powerPath&&powerPath.isolated.every(group=>group.every(id=>p.pads.some(pin=>pin.id===id)))){

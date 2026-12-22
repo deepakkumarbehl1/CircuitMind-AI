@@ -1,6 +1,85 @@
 // Manufacturer pinout and limits for exact package projections. Never infer
 // device ratings from a package name or a similar symbol.
 (function(root){
+ // Manufacturer pin tables, indexed by package pin number. Each binding also
+ // checks the exact imported asset and pin geometry before exposing evidence.
+ const trinamic={
+  'physical:43709ce3cc5aedaa30e2':{name:'TMC2208-LA-T',footprint:'trinamic-footprints:QFN28P',
+   asset:'d72ae5681a4b61ed1bd5ae673a37efe4e4c5409bda8f9f98eedb81a2c81df6f1',signature:'1ed32e044aa3d586',family:'2208'},
+  'physical:59bbe971a7f1aa5c3084':{name:'TMC2208-LA-T',footprint:'digikey-footprints:VFQFN-28-1EP_5x5mm',
+   asset:'c9b4b20cbe545ee0d34928af96485959e113fec23a6e2153344856019654d577',signature:'6e7f3b16a628bafc',family:'2208'},
+  'physical:50f47ca62de42eec2b86':{name:'TMC2130-LA-T',footprint:'trinamic-footprints:QFN36P',
+   asset:'53b60e8577f317e779238ac7353a8c58045efeaa23e787161ff76a674e7c593f',signature:'48b3fb05e6e71153',family:'2130LA'},
+  'physical:aa42ce021db37ca55f34':{name:'TMC2130-TA-T',footprint:'trinamic-footprints:eTQFP48',
+   asset:'eba31391eaca5c271ea6532f2329f8f1504874b84a2e69569013b5853c0337d1',signature:'d341a248facb6fde',family:'2130TA'},
+  'physical:0e8a93f6de1efd325064':{name:'TMC5160-TA',footprint:'trinamic-footprints:eTQFP48',
+   asset:'eba31391eaca5c271ea6532f2329f8f1504874b84a2e69569013b5853c0337d1',signature:'1d662f85491c1bbf',family:'5160TA'}
+ }
+ const trinamicPins={
+  '2208':'OB2 ENN GND CPO CPI VCP NC 5VOUT MS1 MS2 DIAG INDEX CLK PDN_UART VCC_IO STEP VREF GND DIR NC OA2 VS BRA OA1 NC OB1 BRB VS PAD',
+  '2130LA':'CLK CSN_CFG3 SCK_CFG2 SDI_CFG1 SDO_CFG0 STEP DIR VCC_IO DNC SPI_MODE NC GNDP OB1 BRB OB2 VS DCO DCEN_CFG4 DCIN_CFG5 DIAG0 DIAG1 DRV_ENN_CFG6 AIN_IREF GNDA 5VOUT VCC CPO CPI VCP VSA VS OA2 BRA OA1 GNDP TST_MODE PAD',
+  '2130TA':'TST_MODE CLK CSN_CFG3 SCK_CFG2 SDI_CFG1 NC SDO_CFG0 STEP DIR VCC_IO DNC SPI_MODE GNDP DNC OB1 DNC BRB DNC OB2 DNC VS DNC DCO DCEN_CFG4 DCIN_CFG5 DIAG0 DIAG1 DNC DRV_ENN_CFG6 AIN_IREF NC GNDA 5VOUT VCC CPO NC CPI VCP VSA VS DNC OA2 DNC BRA DNC OA1 DNC GNDP PAD',
+  '5160TA':'HB1 CB1 12VOUT VSA 5VOUT GNDA SRAL SRAH SRBH SRBL TST_MODE CLK CSN_CFG3 SCK_CFG2 SDI_CFG1 SDO_CFG0 REFL_STEP REFR_DIR GNDD VCC_IO SD_MODE SPI_MODE ENCB_DCEN_CFG4 ENCA_DCIN_CFG5 ENCN_DCO_CFG6 DIAG0_SWN DIAG1_SWP DRV_ENN VCC GNDD CPO CPI VS VCP CA2 HA2 BMA2 LA2 LA1 BMA1 HA1 CA1 CB2 HB2 BMB2 LB2 LB1 BMB1 PAD'
+ }
+ function trinamicEvidence(p){
+  const b=trinamic[p?.id],signature=root.CircuitMindPinSignature||(typeof require==='function'?require('./pin-agreement-signature'):null)
+  if(!b||!signature||p.name!==b.name||p.variant!=='digikey-kicad:Trinamic Motion Control GmbH:'+b.name+':'+b.footprint||
+   p.assetStatus!=='generated-package'||p.asset!=='/assets/parts/'+b.asset+'.svg'||
+   signature(p.pads.map(q=>[q.id,q.label,q.x,q.y]))!==b.signature)return null
+  const names=trinamicPins[b.family].split(' '),alias=s=>s==='N.C.'?'NC':s==='GND/PAD'?'PAD':s
+  if(p.pads.length!==names.length||names.some((name,i)=>!p.pads.some(q=>q.id===String(i+1)&&alias(q.label)===name)))return null
+  const family=b.family.slice(0,4),doc=family==='2208'?
+   'https://www.analog.com/media/en/technical-documentation/data-sheets/tmc2202_tmc2208_tmc2224_datasheet_rev1.14.pdf':
+   family==='2130'?'https://www.analog.com/media/en/technical-documentation/data-sheets/TMC2130_datasheet_rev1.15.pdf':
+   'https://www.analog.com/media/en/technical-documentation/data-sheets/TMC5160A_datasheet_rev1.17.pdf'
+  const pinSource=doc+'#page='+(family==='2208'?9:family==='2130'?11:12),
+   limits=doc+'#page='+(family==='2208'?69:family==='2130'?90:family==='5160'?70:70)
+  // The 5160 document uses its own section pagination.
+  const limitSource=family==='5160'?doc:limits
+  const absolute=family==='5160'?doc:doc+'#page='+(family==='2208'?68:89)
+  const ids=name=>names.flatMap((n,i)=>n===name?[String(i+1)]:[])
+  const grounds=names.flatMap((n,i)=>/^(GND|GNDP|GNDA|GNDD|PAD)$/.test(n)?[String(i+1)]:[])
+  const vs=ids('VS'),vsa=ids('VSA'),vio=ids('VCC_IO')
+  const field=(value,source,ratingType,condition)=>({value,source,ratingType,...(condition?{condition}:{})})
+  const range=family==='2208'?[5.5,36]:family==='2130'?[5.5,46]:[10,55]
+  const documentedKinds=Object.fromEntries(names.map((n,i)=>[String(i+1),
+   /^(GND|GNDP|GNDA|GNDD|PAD)$/.test(n)?'ground':
+   /^(VS|VSA|VCC|VCC_IO)$/.test(n)?'power':
+   (n==='DNC'||(b.family==='2208'&&n==='NC'))?'nc':/^(STEP|DIR|CLK|ENN|SPI_MODE|CSN_CFG3|SCK_CFG2|SDI_CFG1|VREF|MS1|MS2)$/.test(n)?'input':
+   /^(DIAG|INDEX|DIAG0|DIAG1|DCO|5VOUT|OA1|OA2|OB1|OB2)$/.test(n)?'output':'unknown']))
+  const documentedLabels=Object.fromEntries(p.pads.map(q=>[q.id,q.label==='PAD'&&q.id===String(names.length)?
+   (family==='2208'?'GND':family==='2130'?'GNDD':'GNDD/GNDP')+' (exposed pad)':q.label==='GND/PAD'?'GND (exposed pad)':q.label]))
+  const e={identity:p.name,variant:p.variant,componentKind:'bare-ic',documentedKinds,documentedLabels,source:pinSource,sources:[pinSource,limitSource,absolute],status:'partial',conflicts:[],
+   packagePinout:{scope:'manufacturer-package-pinout',source:pinSource,matchedPins:names.length,totalPins:names.length,
+    signature:signature(p.pads.map(q=>[q.id,documentedLabels[q.id],q.x,q.y]))},
+   fields:{packagePinout:field(names.length+' package terminals match the manufacturer pin table',pinSource,'manufacturer-pinout'),
+    pinFunctions:field(Object.fromEntries(names.map((n,i)=>[String(i+1),n])),pinSource,'manufacturer-pinout'),
+    operatingVoltage:field(range[0]+'–'+range[1]+' V',limitSource,'recommended-operating',
+     family==='5160'?'Motor/bridge supply. VSA has a separate 50 V upper limit.':'Supply range using the internal 5 V regulator.'),
+    logicSupply:field('3.00–5.25 V',limitSource,'recommended-operating','VCC_IO supply.'),
+    logicAbsolute:field('−0.5 V to VCC_IO + 0.5 V',absolute,'absolute-maximum','Stress limit only.'),
+    junctionMaximum:field('150 °C maximum',absolute,'absolute-maximum','Stress limit only.'),
+    interfaces:field(family==='2208'?['STEP/DIR','single-wire UART']:['SPI','STEP/DIR'],pinSource,'manufacturer-interface'),
+    junctionOperating:field('−40 to 125 °C',limitSource,'recommended-operating'),
+    supportingCircuitry:field(family==='5160'?'External MOSFET bridge and gate charge capacitors required.':
+     'Provide local supply filtering and charge-pump capacitors as shown in the application circuit.',
+     doc+'#page='+(family==='2208'?13:family==='2130'?13:14),'application-guidance')},
+   supplyRails:[{pinIds:vs,groundIds:grounds,minimum:range[0],maximum:range[1],source:limitSource},
+    {pinIds:vio,groundIds:grounds,minimum:3,maximum:5.25,source:limitSource}],
+   requiredConnections:{pinIds:[...vs,...vsa,...vio,...grounds],source:pinSource},
+   relativeInputLimits:{pinIds:names.flatMap((n,i)=>/^(STEP|DIR|CLK|ENN|SPI_MODE|CSN_CFG3|SCK_CFG2|SDI_CFG1|MS1|MS2)$/.test(n)?[String(i+1)]:[]),
+    supplyId:vio[0],groundIds:grounds,minimumOffset:-.5,maximumOffset:.5,source:absolute},
+   terminalVoltageLimits:[{positiveId:vs[0],negativeId:grounds[0],maximum:family==='2208'?39:family==='2130'?49:60,source:absolute}],
+   unknownFields:['land-pattern manufacturing validation','actual motor and thermal conditions','complete external circuit'],
+   conditions:['Generated package projection. Verify all supply and ground pins, cooling and application circuitry.']}
+  e.fields.motorCurrentGuidance=family==='5160'?
+   field('Motor current depends on the external MOSFET bridge and sense network.',limitSource,'application-guidance'):
+   field((family==='2208'?'1.2':b.family==='2130LA'?'1.2':'1.4')+' A RMS per coil design guideline',limitSource,
+    'design-guideline','Actual continuous current depends on PCB cooling, sense settings and operating conditions.')
+  if(vsa.length)e.supplyRails.push({pinIds:vsa,groundIds:grounds,minimum:range[0],maximum:family==='5160'?50:46,source:limitSource})
+  if(family==='5160')e.fields.interfaces=field(['SPI','STEP/DIR','UART'],pinSource,'manufacturer-interface')
+  return e
+ }
  const source='https://ww1.microchip.com/downloads/en/DeviceDoc/ATmega48A-PA-88A-PA-168A-PA-328-P-DS-DS40002061B.pdf'
  const quadAmplifiers={
   'physical:2175694b7550da13504c':{name:'LM324AN',variant:'digikey-kicad:Texas Instruments:LM324AN:digikey-footprints:DIP-14_W3mm',
@@ -190,6 +269,7 @@
   10:'OC0A / AIN0',11:'AIN1',12:'ICP1 / CLKO',13:'OC1A',14:'SS / OC1B',15:'MOSI / OC2A',16:'MISO',17:'SCK',
   23:'ADC1',24:'ADC0',25:'ADC2',26:'ADC3',27:'ADC4 / SDA',28:'ADC5 / SCL',29:'RESET',30:'RXD',31:'TXD',32:'INT0'}
  function evidenceFor(p){
+  if(trinamic[p?.id])return trinamicEvidence(p)
   if(quadAmplifiers[p?.id])return quadAmplifierEvidence(p)
   if(logicAndRegulator[p?.id])return logicOrRegulatorEvidence(p)
   if(otherDevices[p?.id])return otherEvidence(p)

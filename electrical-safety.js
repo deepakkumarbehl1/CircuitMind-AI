@@ -492,7 +492,28 @@ function inspectElectricalSafety(circuit={}){
     add('CM-LOGIC-005','Review','Declared logic state does not meet the documented input threshold at this supply.',extra)
   }
  }
- // Each amplifier has independent inputs. Use actual supply potentials and a
+   // Absolute input limits referenced to a separately wired I/O rail.
+   for(const l of loads){
+    const e=l.electricalEvidence,b=e?.relativeInputLimits
+    if(typeof b?.source!=='string'||!b.source.startsWith('https://')||e.conflicts?.length||!Array.isArray(b.pinIds)||
+       !Array.isArray(b.groundIds)||![b.minimumOffset,b.maximumOffset].every(Number.isFinite))continue
+    const find=pin=>nets.find(n=>(n.terminals||[]).some(t=>t.component===l.id&&t.pin===pin))
+    const supply=find(b.supplyId),grounds=b.groundIds.map(find).filter(Boolean),ground=grounds[0]
+    for(const pin of b.pinIds){
+     const input=find(pin);if(!input)continue
+     const extra={affected:[l.name||l.id],terminals:input.terminals,source:b.source}
+     const known=n=>Number.isFinite(n?.actualVoltage)&&typeof n.reference==='string'&&n.reference&&n.reference===input.reference
+     if(![input,supply,ground,...grounds].every(known)||grounds.some(n=>n.actualVoltage!==ground.actualVoltage)){
+      add('CM-INPUT-REL-001','Unknown','Input absolute limits require consistent signal, I/O supply and ground potentials.',
+       {...extra,verification:'unknown'});continue
+     }
+     const v=input.actualVoltage-ground.actualVoltage,rail=supply.actualVoltage-ground.actualVoltage,eps=1e-9
+     if(v<b.minimumOffset-eps||v>rail+b.maximumOffset+eps)
+      add('CM-INPUT-REL-001','Critical','Input exceeds its documented supply-relative absolute voltage limit.',
+       {...extra,correction:'Check the actual I/O supply and use appropriate level translation.'})
+    }
+   }
+   // Each amplifier has independent inputs. Use actual supply potentials and a
  // common reference; nominal supplies and unwired inputs are insufficient.
  for(const l of loads){
   const e=l.electricalEvidence,a=e?.amplifierInputs
