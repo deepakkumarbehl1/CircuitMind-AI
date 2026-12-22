@@ -252,3 +252,27 @@ test('Schmitt and OR gate reviews preserve distinct input behavior and exact ide
   }else assert.ok(e.logicInputGuidance.pinIds.includes('1'))
  }
 })
+
+test('L293D exact package checks ordered supplies and physically connected motor current',()=>{
+ const p=registry().search('L293DNE').find(p=>p.id==='physical:80a8d1584da038b0e9e9'),e=p.libraryElectricalEvidence
+ assert.equal(summarize(p).status,'verified');assert.equal(e.packagePinout.matchedPins,16)
+ assert.equal(e.supportingRequirements.length,2);assert.equal(evidenceFor({...p,variant:'L293NE'}),null)
+ const driver={name:p.name,definition:p,electricalEvidence:e,stressOperating:{terminalVoltages:{
+  '16':{volts:5,reference:'bench'},'8':{volts:4.8,reference:'bench'},'4':{volts:0,reference:'bench'}}}}
+ const motor={name:'Motor',definition:{pads:[{id:'a'},{id:'b'}]},stressRatings:{kind:'motor'},
+  stressOperating:{runningCurrentA:.6,startupCurrentA:1.3,stallCurrentA:.8}}
+ const wires=[['3','a'],['6','b']].map(([a,b])=>[{i:0,pad:a},{i:1,pad:b}])
+ for(const pin of ['16','8','4'])wires.push([{i:0,pad:pin},{i:2,pad:pin}])
+ const other={definition:{pads:['16','8','4'].map(id=>({id}))}}
+ const scan=()=>inspectElectricalSafety(studioSafetyTopology({loads:[driver,motor,other]},wires,
+  n=>[driver,motor,other][n.i].definition.pads.find(q=>q.id===n.pad))).findings
+ assert.ok(scan().some(f=>f.rule==='CM-RAIL-ORDER-001'))
+ assert.ok(scan().some(f=>f.rule==='CM-DRIVER-CURRENT-001'&&f.severity==='Critical'))
+ assert.ok(scan().some(f=>f.rule==='CM-DRIVER-CURRENT-001'&&f.severity==='Review'))
+ driver.stressOperating.terminalVoltages['8'].volts=6
+ motor.stressOperating.startupCurrentA=.6
+ assert.ok(!scan().some(f=>f.rule==='CM-RAIL-ORDER-001'||f.rule==='CM-DRIVER-CURRENT-001'&&f.severity==='Critical'))
+ assert.ok(scan().some(f=>f.rule==='CM-DRIVER-CURRENT-001'&&f.severity==='Review'))
+ wires.splice(1,1)
+ assert.ok(!scan().some(f=>f.rule==='CM-DRIVER-CURRENT-001'),'Disconnected motor is not assigned to a bridge')
+})

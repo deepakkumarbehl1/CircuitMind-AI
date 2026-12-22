@@ -434,6 +434,41 @@ function inspectElectricalSafety(circuit={}){
      affected:[l.name||l.id],terminals:[...(left.terminals||[]),...(right.terminals||[])],source:relation.source,
      correction:'Check the analog supply connection and filtering against the device datasheet.'})
   }
+  for(const order of evidence?.railOrderings||[]){
+   if(!/^https:\/\//i.test(order.source||''))continue
+   const read=ids=>{
+    const group=[...new Set((ids||[]).map(findNet).filter(Boolean))],first=group[0]
+    return first&&group.every(n=>Number.isFinite(n.actualVoltage)&&n.reference&&n.reference===first.reference&&n.actualVoltage===first.actualVoltage)?first:null
+   }
+   const lower=read(order.lowerIds),upper=read(order.upperIds)
+   if(lower&&upper&&lower.reference===upper.reference&&upper.actualVoltage<lower.actualVoltage-1e-9)
+    add('CM-RAIL-ORDER-001','Review','The motor supply is below the documented logic-supply minimum for this driver.',{
+     affected:[l.name||l.id],source:order.source,terminals:[...lower.terminals,...upper.terminals],
+     correction:'Check the motor supply against the logic supply and the driver datasheet.'})
+  }
+  const motor=evidence?.motorDriverGuidance
+  if(/^https:\/\//i.test(motor?.source||'')&&Array.isArray(motor.outputPairs)&&
+     Number.isFinite(motor.continuousA)&&motor.continuousA>0&&Number.isFinite(motor.nonrepetitivePeakA)&&motor.nonrepetitivePeakA>=motor.continuousA){
+   for(const pair of motor.outputPairs){
+    const a=findNet(pair[0]),b=findNet(pair[1]);if(!a||!b||a===b)continue
+    for(const peer of loads.filter(p=>p!==l&&p.stressRatings?.kind==='motor')){
+     const pins=n=>(n.terminals||[]).filter(t=>t.component===peer.id).map(t=>t.pin)
+     if(pins(a).length!==1||pins(b).length!==1||pins(a)[0]===pins(b)[0])continue
+     const operating=peer.stressOperating||{}
+     for(const mode of ['running','startup','stall']){
+      const current=operating[mode+'CurrentA'];if(!Number.isFinite(current)||current<0||current<=motor.continuousA)continue
+      const overPeak=current>motor.nonrepetitivePeakA
+      add('CM-DRIVER-CURRENT-001',overPeak?'Critical':'Review',
+       overPeak?'Declared motor current exceeds the driver nonrepetitive peak rating.':
+        'Declared motor current exceeds the continuous rating; pulse duration, repetition and cooling need review.',{
+        affected:[l.name||l.id,peer.name||peer.id],source:motor.source,terminals:[...a.terminals,...b.terminals],
+        calculation:{mode,currentA:current,continuousA:motor.continuousA,nonrepetitivePeakA:motor.nonrepetitivePeakA,
+         nonrepetitiveDurationS:motor.nonrepetitiveDurationS},
+        correction:'Check startup and stall duration, repetition and thermal conditions, or select a higher-rated driver.'})
+     }
+    }
+   }
+  }
   for(const pair of evidence?.separateRails||[]){
    if(!pair.source)continue
    const logic=(pair.logicIds||[]).map(findNet).filter(Boolean)

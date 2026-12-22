@@ -194,6 +194,42 @@
  }
  // Exact manufacturer order codes and generated package projections. These
  // bindings never authorize other manufacturers' similarly named parts.
+ function l293dEvidence(p){
+  const signature=root.CircuitMindPinSignature||(typeof require==='function'?require('./pin-agreement-signature'):null)
+  const names=['1,2EN','1A','1Y','GND','GND','2Y','2A','VCC2','3,4EN','3A','3Y','GND','GND','4Y','4A','VCC1']
+  const asset='/assets/parts/cf169d3a074fbd6be3f017e5205619e9cd1222ac0ec380e705069bc493dbeb9a.svg'
+  if(p?.id!=='physical:80a8d1584da038b0e9e9'||p.name!=='L293DNE'||
+   p.variant!=='digikey-kicad:Texas Instruments:L293DNE:digikey-footprints:DIP-16_W7.62mm'||
+   p.asset!==asset||p.assetStatus!=='generated-package'||!signature||
+   signature(p.pads.map(q=>[q.id,q.label,q.x,q.y]))!=='72eb6a2393472619'||
+   names.some((n,i)=>p.pads.find(q=>q.id===String(i+1))?.label!==n))return null
+  const doc='https://www.ti.com/lit/ds/symlink/l293d.pdf',pinSource=doc+'#page=3',limits=doc+'#page=4'
+  const field=(value,source,ratingType,condition)=>({value,source,ratingType,condition})
+  const grounds=['4','5','12','13']
+  return {identity:p.name,variant:p.variant,componentKind:'bare-ic',source:pinSource,sources:[pinSource,limits,doc+'#page=13'],
+   status:'partial',conflicts:[],documentedKinds:Object.fromEntries(names.map((n,i)=>[String(i+1),
+    grounds.includes(String(i+1))?'ground':/^VCC/.test(n)?'power':/Y$/.test(n)?'output':'input'])),
+   packagePinout:{scope:'manufacturer-package-pinout',source:pinSource,matchedPins:16,totalPins:16,signature:'72eb6a2393472619'},
+   fields:{pinFunctions:field(Object.fromEntries(names.map((n,i)=>[String(i+1),n])),pinSource,'manufacturer-pinout'),
+    operatingVoltage:field('VCC1 4.5–7 V; VCC2 VCC1–36 V',limits,'recommended-operating'),
+    outputCurrent:field('600 mA continuous per channel; 1.2 A nonrepetitive for ≤ 100 µs',limits,'absolute-maximum','Stress limits; thermal and load conditions also apply.'),
+    thermalResistance:field('36.4 °C/W θJA; 22.5 °C/W θJC(top)',doc+'#page=4','thermal-metric','Reference package metrics; actual cooling varies.'),
+    junctionMaximum:field('150 °C',limits,'absolute-maximum','Stress limit.'),
+    interfaces:field(['Four half-H drivers','Paired enable inputs'],pinSource,'manufacturer-interface'),
+    supportingCircuitry:field('Bypass both supplies with at least 0.1 µF; connect all ground and heat-sink pins.',doc+'#page=13','application-guidance')},
+   supplyRails:[{pinIds:['16'],groundIds:grounds,minimum:4.5,maximum:7,source:limits},
+    {pinIds:['8'],groundIds:grounds,minimum:4.5,maximum:36,source:limits}],
+   railOrderings:[{lowerIds:['16'],upperIds:['8'],source:limits}],
+   requiredConnections:{pinIds:['16','8',...grounds],source:pinSource},
+   terminalVoltageLimits:[{positiveId:'16',negativeId:'4',maximum:36,source:limits},
+    {positiveId:'8',negativeId:'4',maximum:36,source:limits}],
+   motorDriverGuidance:{outputPairs:[['3','6'],['11','14']],logicSupply:'16',motorSupply:'8',groundIds:grounds,
+    continuousA:.6,nonrepetitivePeakA:1.2,nonrepetitiveDurationS:.0001,source:limits},
+   supportingRequirements:[['16','4'],['8','4']].map(requiredPads=>({kind:'decoupling-capacitor',classification:'recommended',
+    value:'100 nF',requiredPads,nonpolar:true,source:doc+'#page=13',specification:'At least 0.1 µF at each supply'})),
+   unknownFields:['actual load and cooling conditions','assembly suitability','silicon lot revision'],
+   conditions:['L293D includes output clamp diodes. Peak rating is nonrepetitive only.']}
+ }
  const otherDevices={
   'physical:1b4755cdaa52afb7e323':{name:'NE555DR',variant:'digikey-kicad:Texas Instruments:NE555DR:digikey-footprints:SOIC-8_W3.9mm',
    asset:'e984a5cf214ce58e3a6d5c8b7a1dba43979946c2790a46586f557d694650b5de',signature:'c4997c9848269daa',family:'timer',package:'SOIC-8'},
@@ -289,6 +325,7 @@
   10:'OC0A / AIN0',11:'AIN1',12:'ICP1 / CLKO',13:'OC1A',14:'SS / OC1B',15:'MOSI / OC2A',16:'MISO',17:'SCK',
   23:'ADC1',24:'ADC0',25:'ADC2',26:'ADC3',27:'ADC4 / SDA',28:'ADC5 / SCL',29:'RESET',30:'RXD',31:'TXD',32:'INT0'}
  function evidenceFor(p){
+  if(p?.id==='physical:80a8d1584da038b0e9e9')return l293dEvidence(p)
   if(trinamic[p?.id])return trinamicEvidence(p)
   if(quadAmplifiers[p?.id])return quadAmplifierEvidence(p)
   if(logicAndRegulator[p?.id])return logicOrRegulatorEvidence(p)
@@ -549,6 +586,31 @@
  }
  const soic8={first:'1',next:'2',opposite:'8',last:'4',pitchMm:1.27,rowSpacingMm:4.9,count:8}
  Object.assign(manufacturerReviews,{
+  'physical:80a8d1584da038b0e9e9':{
+   name:'L293DNE',variant:'digikey-kicad:Texas Instruments:L293DNE:digikey-footprints:DIP-16_W7.62mm',
+   asset:'/assets/parts/cf169d3a074fbd6be3f017e5205619e9cd1222ac0ec380e705069bc493dbeb9a.svg',
+   signature:'72eb6a2393472619',manufacturerHost:'www.ti.com',source:'https://www.ti.com/lit/ds/symlink/l293d.pdf',
+   revision:'SLRS008D, January 2016; orderable L293DNE, NE PDIP-16',thermal:[36.4,22.5],
+   functionText:'Four half-H drivers with paired enables and L293D output clamp diodes',
+   currentText:'600 mA continuous per channel; 1.2 A nonrepetitive for ≤ 100 µs, absolute ratings',currentPage:4,
+   thermalPage:4,functionPage:1,supplyPins:['16','4'],bypassSource:'https://www.ti.com/lit/ds/symlink/l293d.pdf#page=13',
+   bypassText:'At least 0.1 µF at each supply',bypassCondition:'Bypass VCC1 and VCC2 to ground; ground pins also conduct heat.',
+   support:[['16','4'],['8','4']].map(requiredPads=>({kind:'decoupling-capacitor',classification:'recommended',
+    value:'100 nF',requiredPads,nonpolar:true,specification:'At least 0.1 µF at each supply'})),
+   geometry:{first:'1',next:'2',opposite:'16',last:'8',pitchMm:2.54,rowSpacingMm:7.62,count:16},
+   checks:{
+    identity:{section:'Device information and orderable addendum',detail:'L293DNE, NE PDIP-16; D version includes clamp diodes'},
+    revision:{section:'Revision history',detail:'SLRS008D, January 2016'},
+    artwork:{section:'NE package mechanical data',detail:'Generated PDIP projection checked at 2.54 mm pitch and 7.62 mm row spacing'},
+    pinout:{section:'Section 5, pin functions',detail:'All 16 pins match, including four ground and heat sink pins'},
+    operatingLimits:{section:'Section 6.3',detail:'VCC1 4.5–7 V, VCC2 from VCC1 to 36 V; ambient 0–70 °C'},
+    absoluteLimits:{section:'Section 6.1',detail:'36 V supply stress limits, 7 V input, 150 °C junction'},
+    current:{section:'Section 6.1',detail:'600 mA continuous per channel, 1.2 A nonrepetitive ≤ 100 µs stress limit'},
+    thermal:{section:'Section 6.4',detail:'PDIP RθJA 36.4 °C/W and RθJC(top) 22.5 °C/W; cooling depends on layout'},
+    interfaces:{section:'Section 5 and section 8',detail:'Four half-H outputs enabled in pairs'},
+    supportingCircuitry:{section:'Sections 10 and 11',detail:'Bypass both supplies; connect ground heat-sink pins to ground copper'}
+   }
+  },
   'physical:a5068288ba61756baa38':{
    name:'SN74HC14N',variant:'digikey-kicad:Texas Instruments:SN74HC14N:digikey-footprints:DIP-14_W3mm',
    asset:'/assets/parts/59f0a9cd7525845b230a2878f260744ae205894be31c28786c5c24ae22beb5e4.svg',

@@ -594,4 +594,4 @@ The [production verification](../competition/verification/visual-usability/final
 
 [Sensor guide evidence](../competition/sessions/sensor-guide-evidence.md) brings coverage to 66 partial profiles and zero fully verified. Complete manufacturer verification remains open.
 
-[Manufacturer device-profile review](../competition/sessions/manufacturer-device-profile-review.md) establishes source-bound reviewed device profiles. The audit reports 13 verified device profiles, 55 partial and 6036 unverified. Complete library manufacturer verification remains open.
+[Manufacturer device-profile review](../competition/sessions/manufacturer-device-profile-review.md) establishes source-bound reviewed device profiles. The audit reports 14 verified device profiles, 55 partial and 6035 unverified. Complete library manufacturer verification remains open.
