@@ -224,6 +224,20 @@ test('AVR evidence links use the accessible manufacturer datasheet and temperatu
  assert.match(e.fields.ambientRange.source,/^https:\/\/ww1\.microchip\.com\/downloads\/aemDocuments\/.+\.pdf#page=2$/)
  assert.match(e.fields.supplyAbsolute.source,/#page=308$/)
  assert.equal(e.packagePinout.matchedPins,28)
+ const load={name:p.name,definition:p,electricalEvidence:e,stressOperating:{cpuClockHz:16000000,
+  terminalVoltages:{'7':{volts:5,reference:'bench'},'8':{volts:0,reference:'bench'}}}}
+ const other={definition:{pads:['7','8'].map(id=>({id}))}},wires=['7','8'].map(pad=>[{i:0,pad},{i:1,pad}])
+ wires.push([{i:0,pad:'22'},{i:1,pad:'8'}])
+ const scan=()=>inspectElectricalSafety(studioSafetyTopology({loads:[load,other]},wires,
+  n=>[load,other][n.i].definition.pads.find(q=>q.id===n.pad))).findings.filter(f=>f.rule.startsWith('CM-CLOCK'))
+ assert.equal(scan().length,0)
+ load.stressOperating.terminalVoltages['7'].volts=3.3
+ assert.equal(scan()[0].severity,'Review')
+ load.stressOperating.cpuClockHz=21000000
+ assert.equal(scan()[0].severity,'Critical')
+ load.stressOperating.cpuClockHz=10000000
+ assert.equal(scan().length,0)
+ wires.pop();assert.equal(scan()[0].severity,'Unknown')
 })
 
 test('Schmitt and OR gate reviews preserve distinct input behavior and exact identity',()=>{
@@ -392,7 +406,7 @@ test('CD4011BE corrects the imported ground label and checks supply-relative inp
  assert.equal(e.fields.thermalResistance,undefined,'The datasheet gives dissipation, not theta JA')
  assert.equal(e.verification.checks.thermal.result,'verified')
  const thermalScan=()=>inspectElectricalSafety({loads:[{name:p.name,electricalEvidence:e,
-  stressOperating:{ambientC,dissipatedPowerW}}]}).findings
+  stressOperating:{ambientC,totalDissipationW:dissipatedPowerW}}]}).findings
  let ambientC=100,dissipatedPowerW=.5
  assert.ok(!thermalScan().some(f=>f.rule.startsWith('CM-PACKAGE-THERMAL')))
  ambientC=125;dissipatedPowerW=.201

@@ -159,3 +159,5 @@ The previous assistant response and the current thread’s prior prompts are par
 [Temperature, security and optical modules](sessions/temperature-security-spectral-evidence.md) records exact guide bindings, address checks and browser evidence.
 
 [CD4011BE and TL431AIDBZR manufacturer review](sessions/cd4011-tl431-manufacturer-review.md) records the source and browser evidence.
+
+[AVR clock guidance](sessions/avr-clock-guidance.md) records focused electrical and browser evidence.

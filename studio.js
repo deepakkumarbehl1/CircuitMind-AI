@@ -816,6 +816,11 @@ function renderStressInspector(load){
    conditions.shuntCathodeCurrentA=field(section,'Actual cathode current (A)','number',operating.shuntCathodeCurrentA)
    shuntRegulating=option(section,'Operating mode',[['yes','Regulating']],operating.shuntRegulating?'yes':'')
   }
+  if(load.electricalEvidence?.clockGuidance){
+   const section=document.createElement('details'),title=document.createElement('summary')
+   title.textContent='Optional controller clock';section.append(title);form.append(section)
+   conditions.cpuClockHz=field(section,'CPU clock (Hz)','number',operating.cpuClockHz)
+  }
   const regulatorLabels={boardExternalOutputCurrentA:'External load on board output (A)',regulatorOutputCurrentA:'Total regulator output current (A)',regulatorGroundCurrentA:'Regulator ground current (A)',
    regulatorThermalResistanceCPerW:'Effective regulator thermal resistance (°C/W)',regulatorThermalCondition:'Regulator thermal model conditions'}
   let regulatorDetails=null
@@ -956,6 +961,9 @@ function renderStressInspector(load){
     protectionStatus:protectionStatus.value,balancingStatus:balancingStatus.value,switchState:switchState?.value,
     terminalVoltages:Object.create(null)}
    for(const [key,input] of Object.entries(conditions))scenario[key]=value(input)
+   if(scenario.cpuClockHz!==undefined&&(!Number.isFinite(scenario.cpuClockHz)||scenario.cpuClockHz<=0)){
+    message.textContent='CPU clock must be a positive frequency.';return
+   }
    if(shuntRegulating){
     scenario.shuntRegulating=shuntRegulating.value==='yes'
     if(scenario.shuntCathodeCurrentA!==undefined&&scenario.shuntCathodeCurrentA<0){

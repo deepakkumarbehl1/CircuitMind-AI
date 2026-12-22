@@ -624,3 +624,5 @@ The [production verification](../competition/verification/visual-usability/final
 [Temperature, security and optical module evidence](../competition/sessions/temperature-security-spectral-evidence.md) records 68 partial profiles and 33 reviewed device profiles. Full board and library verification remain open.
 
 [CD4011BE and TL431AIDBZR review](../competition/sessions/cd4011-tl431-manufacturer-review.md) records 35 reviewed device profiles, 66 partial and 6,003 unverified. Full assembled-board verification remains open.
+
+[AVR clock guidance](../competition/sessions/avr-clock-guidance.md) connects supply-dependent speed grades to CircuitGuard and the review interface. The AVR profiles remain partial.

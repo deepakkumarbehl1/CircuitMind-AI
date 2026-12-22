@@ -1,0 +1,6 @@
+{
+  "device": "ATMEGA328P-PU",
+  "clockHz": 16000000,
+  "persisted": true,
+  "errors": []
+}

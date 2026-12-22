@@ -318,8 +318,8 @@ function inspectElectricalSafety(circuit={}){
   if(/^https:\/\//i.test(dissipation?.source||'')&&Number.isFinite(dissipation.maximumW)&&dissipation.maximumW>0&&
    Number.isFinite(dissipation.derateWPerC)&&dissipation.derateWPerC>=0&&
    Number.isFinite(dissipation.minimumAmbientC)&&Number.isFinite(dissipation.derateAboveC)&&Number.isFinite(dissipation.maximumAmbientC)&&
-   Number.isFinite(operating.dissipatedPowerW)&&operating.dissipatedPowerW>=0&&Number.isFinite(operating.ambientC)){
-   const {ambientC,dissipatedPowerW}=operating,extra={affected:[l.name||l.id],source:dissipation.source}
+   Number.isFinite(operating.totalDissipationW)&&operating.totalDissipationW>=0&&Number.isFinite(operating.ambientC)){
+   const {ambientC,totalDissipationW:dissipatedPowerW}=operating,extra={affected:[l.name||l.id],source:dissipation.source}
    if(ambientC<dissipation.minimumAmbientC||ambientC>dissipation.maximumAmbientC)
     add('CM-PACKAGE-THERMAL-001','Review','Ambient temperature is outside the documented package range.',{...extra,calculation:{ambientC}})
    else{
@@ -332,6 +332,25 @@ function inspectElectricalSafety(circuit={}){
    {affected:[l.name||l.id],verification:'unknown',correction:'Resolve the conflicting specifications before relying on the affected limits.'})
   if(evidence?.conflicts?.length)continue
   const findNet=pin=>nets.find(n=>(n.terminals||[]).some(t=>t.component===l.id&&t.pin===pin))
+  const clock=evidence?.clockGuidance,hz=operating.cpuClockHz
+  if(/^https:\/\//i.test(clock?.source||'')&&Number.isFinite(hz)&&hz>0&&Array.isArray(clock.grades)&&clock.grades.length){
+   const rails=[...(clock.supplyIds||[]),...(clock.groundIds||[])].map(findNet)
+   const supply=rails[0],ground=rails[clock.supplyIds?.length],reference=supply?.reference
+   const consistent=reference&&rails.length>1&&rails.every(n=>n&&n.reference===reference&&Number.isFinite(n.actualVoltage))&&
+    rails.slice(0,clock.supplyIds.length).every(n=>Math.abs(n.actualVoltage-supply.actualVoltage)<1e-9)&&
+    rails.slice(clock.supplyIds.length).every(n=>Math.abs(n.actualVoltage-ground.actualVoltage)<1e-9)
+   const extra={affected:[l.name||l.id],source:clock.source}
+   if(!consistent)add('CM-CLOCK-001','Unknown','CPU clock needs consistent wired supply and return potentials.',{...extra,verification:'unknown'})
+   else{
+    const volts=supply.actualVoltage-ground.actualVoltage,grade=clock.grades.filter(g=>volts>=g.minimumV&&volts<=clock.maximumV).at(-1)
+    if(grade&&hz>grade.maximumHz){
+     const exceedsAll=hz>Math.max(...clock.grades.map(g=>g.maximumHz))
+     add('CM-CLOCK-002',exceedsAll?'Critical':'Review','CPU clock exceeds the documented speed grade at this supply.',{
+      ...extra,calculation:{volts,clockHz:hz,gradeMaximumHz:grade.maximumHz},
+      correction:'Reduce the clock or check the manufacturer frequency-versus-voltage operating curve.'})
+    }
+   }
+  }
   // Adjustable regulators float. Check differentials between their own pins,
   // without assuming a ground pin or a fixed output voltage.
   const adjustable=evidence?.adjustableRegulator
