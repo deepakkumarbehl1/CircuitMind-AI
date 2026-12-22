@@ -167,6 +167,11 @@
      (powerPath.regulator?powerPath.regulator+' regulator. ':'Ferrite beads separate the external and IC rails. ')+
      'Board current and thermal capacity remain unverified.'}
    evidence.sources.push(powerPath.source)
+   for(const limit of powerPath.directInterfaceLimits||[]){
+    evidence.fields['directInterface'+limit.signalId]={value:'Direct interface '+limit.signalId+' → '+limit.dieSignal,
+     source:limit.source,ratingType:'absolute-maximum',condition:'Internal I/O supply −0.3 V to supply +0.3 V. Check actual supply and power sequencing.'}
+    evidence.sources.push(limit.source)
+   }
    if(powerPath.signalChannels?.length){
     evidence.fields.boardSignalPaths={value:powerPath.signalChannels.map(c=>c.role+': '+c.transistor+' · '+
      c.highNet+' ↔ '+c.lowNet+' · pull-ups '+[...c.highPullups,...c.lowPullups].map(r=>r.name).join(', ')),

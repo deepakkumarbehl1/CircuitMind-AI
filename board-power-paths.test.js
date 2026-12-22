@@ -4,6 +4,33 @@ const {studioSafetyTopology,inspectElectricalSafety}=require('./electrical-safet
 test('power-path evidence reproduces pinned manufacturer PCB nets and parts',()=>{
  assert.equal(render(),fs.readFileSync('board-power-paths.js','utf8').replace(/\r\n/g,'\n'))
 })
+test('direct BME280 interface follows the actual internal I/O rail',()=>{
+ const path=require('./board-power-paths').find(p=>p.name==='Adafruit BME280'),limit=path.directInterfaceLimits[0]
+ assert.equal(limit.dieSignal,'U1:5')
+ assert.equal(limit.signalId,'connector10')
+ const ids=[limit.signalId,limit.supplyId,limit.groundId]
+ const board={name:path.name,definition:{pads:ids.map(id=>({id,kind:'passive'}))},
+  electricalEvidence:{boardPowerPath:path},stressOperating:{terminalVoltages:{
+   [limit.signalId]:{volts:3.3,reference:'bench'},[limit.supplyId]:{volts:3.3,reference:'bench'},
+   [limit.groundId]:{volts:0,reference:'bench'}}}}
+ const other={definition:{pads:ids.map(id=>({id,kind:'passive'}))}}
+ const wires=ids.map(pad=>[{i:0,pad},{i:1,pad}])
+ const scan=()=>inspectElectricalSafety(studioSafetyTopology({loads:[board,other]},wires,
+  n=>[board,other][n.i].definition.pads.find(p=>p.id===n.pad))).findings
+ assert.ok(!scan().some(f=>f.rule.startsWith('CM-BOARD-DIRECT')))
+ board.stressOperating.terminalVoltages[limit.signalId].volts=3.6
+ assert.ok(!scan().some(f=>f.rule==='CM-BOARD-DIRECT-002'))
+ board.stressOperating.terminalVoltages[limit.signalId].volts=-.31
+ assert.ok(scan().some(f=>f.rule==='CM-BOARD-DIRECT-002'))
+ board.stressOperating.terminalVoltages[limit.signalId].volts=5
+ assert.ok(scan().some(f=>f.rule==='CM-BOARD-DIRECT-002'&&f.severity==='Critical'))
+ board.stressOperating.terminalVoltages[limit.supplyId].volts=0
+ assert.ok(scan().some(f=>f.rule==='CM-BOARD-DIRECT-002'))
+ board.stressOperating.terminalVoltages[limit.supplyId].reference='other'
+ assert.ok(scan().some(f=>f.rule==='CM-BOARD-DIRECT-001'))
+ delete board.stressOperating.terminalVoltages[limit.supplyId]
+ assert.ok(scan().some(f=>f.rule==='CM-BOARD-DIRECT-001'&&f.severity==='Unknown'))
+})
 test('exact board records expose power paths and shorted external rails remain independently detectable',()=>{
  const c={window:{addEventListener(){}},document:{getElementById(){return null}}};vm.createContext(c)
  for(const f of ['pin-agreement-signature.js','coreLibrary.js','adafruitLibrary.js','kicadPackageLibrary.js','imported-library.js',

@@ -142,6 +142,18 @@
     ]
    }
   ],
+  "directInterfaceLimits": [
+   {
+    "signalId": "connector10",
+    "supplyId": "connector7",
+    "groundId": "connector8",
+    "dieSignal": "U1:5",
+    "dieSupply": "U1:6",
+    "minimumOffsetV": -0.3,
+    "maximumOffsetV": 0.3,
+    "source": "https://www.bosch-sensortec.com/media/boschsensortec/downloads/datasheets/bst-bme280-ds002.pdf#page=13"
+   }
+  ],
   "series": []
  },
  {
@@ -293,6 +305,7 @@
     ]
    }
   ],
+  "directInterfaceLimits": [],
   "series": []
  },
  {
@@ -345,6 +358,7 @@
   "regulator": null,
   "regulatorLimits": null,
   "signalChannels": [],
+  "directInterfaceLimits": [],
   "series": [
    "FB1",
    "FB2"

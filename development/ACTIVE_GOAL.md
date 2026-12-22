@@ -638,3 +638,5 @@ The [production verification](../competition/verification/visual-usability/final
 [onsemi LM393N and LM324N](../competition/sessions/onsemi-lm393-lm324-review.md) add two reviewed device profiles. Registry: 43 verified devices, 66 partial and 5,995 unverified; assembled-board verification remains open.
 
 [TI and Microchip package review](../competition/sessions/ti-microchip-regulator-amplifier-review.md) adds LM317DCYR, MCP6002-I/P and MCP6004-I/P. Registry: 46 reviewed devices, 66 partial, 5,992 unverified. Assembled-board verification remains open.
+
+[BME280 direct interface review](../competition/sessions/bme280-direct-interface-review.md) adds PCB-traced SDO voltage checking and Chrome correction evidence. Device counts remain 46 verified, 66 partial and 5,992 unverified; full board verification remains open.

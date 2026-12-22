@@ -6,6 +6,9 @@ const {valueOf}=require('./build-board-passives.cjs')
 const recipes=[
  {file:'bme280.brd',variant:'adafruit_136a07ae8aaf30250653a8807cd44496_1',
   parts:{U1:'BME280',U2:'MIC5225-3.3'},paths:[['JP2:1','U2:1'],['U2:5','U1:6','U1:8','JP2:2'],['JP2:3','U2:2','U1:1','U1:7']],
+  directInterfaces:[{signal:'JP2:5',dieSignal:'U1:5',supply:'U1:6',returnPad:'U1:1',
+   externalSupply:'JP2:2',externalReturn:'JP2:3',minimumOffsetV:-.3,maximumOffsetV:.3,
+   source:'https://www.bosch-sensortec.com/media/boschsensortec/downloads/datasheets/bst-bme280-ds002.pdf#page=13'}],
   internalSupplyRequirements:[{part:'U1',supplyPads:['6','8'],groundPads:['1','7'],minimumV:1.71,maximumV:3.6,
    source:'https://www.bosch-sensortec.com/media/boschsensortec/downloads/datasheets/bst-bme280-ds002.pdf#page=3',
    condition:'BME280 VDD 1.71–3.6 V and VDDIO 1.2–3.6 V. Both supply pads share the regulator output; the intersection is 1.71–3.6 V.'}],
@@ -72,9 +75,17 @@ function build(){return recipes.map(r=>{
   source:'https://ww1.microchip.com/downloads/aemDocuments/documents/APID/ProductDocuments/DataSheets/MIC5225-Ultra-Low-Quiescent-Current-150mA-MicroCap-Low-Dropout-Regulator-DS20006683.pdf#page=4',
   thermalSource:'https://ww1.microchip.com/downloads/aemDocuments/documents/APID/ProductDocuments/DataSheets/MIC5225-Ultra-Low-Quiescent-Current-150mA-MicroCap-Low-Dropout-Regulator-DS20006683.pdf#page=9'
  }:null
+ const directInterfaceLimits=(r.directInterfaces||[]).map(d=>{
+  const signal=net(d.signal),supply=net(d.supply),ground=net(d.returnPad)
+  if(!signal||signal!==net(d.dieSignal)||!supply||supply!==net(d.externalSupply)||
+     !ground||ground!==net(d.externalReturn)||new Set([signal,supply,ground]).size!==3)
+   throw Error('Direct interface path mismatch '+d.signal)
+  return {signalId:external(d.signal),supplyId:external(d.externalSupply),groundId:external(d.externalReturn),
+   dieSignal:d.dieSignal,dieSupply:d.supply,minimumOffsetV:d.minimumOffsetV,maximumOffsetV:d.maximumOffsetV,source:d.source}
+ })
  return {name:proof.name,variant:r.variant,source:proof.source,revision:proof.revision,sha256:proof.sha256,
   parts:r.parts,paths:r.paths.map(group=>({pads:group,net:net(group[0])})),isolated,
-  regulator:r.regulator||null,regulatorLimits,signalChannels,series:r.series||[]}
+  regulator:r.regulator||null,regulatorLimits,signalChannels,directInterfaceLimits,series:r.series||[]}
 })}
 function render(){return '// Generated from pinned manufacturer PCB sources. Run node tools/build-board-power-paths.cjs --write\n'+
  '(function(root){const data='+JSON.stringify(build(),null,1)+';if(typeof module!==\'undefined\')module.exports=data;else root.CircuitMindBoardPowerPaths=data})(typeof window!==\'undefined\'?window:globalThis)\n'}

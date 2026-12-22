@@ -428,6 +428,26 @@ function inspectElectricalSafety(circuit={}){
   }
   const boardPath=evidence?.boardPowerPath
   if(/^https:\/\//i.test(boardPath?.source||'')){
+   // Direct die connections inherit rail-relative limits. Shifted or
+   // diode-isolated paths require separate analysis.
+   for(const limit of boardPath.directInterfaceLimits||[]){
+    if(!String(limit.source||'').startsWith('https://')||![limit.minimumOffsetV,limit.maximumOffsetV].every(Number.isFinite))continue
+    const signal=findNet(limit.signalId),supply=findNet(limit.supplyId),ground=findNet(limit.groundId)
+    if(!signal)continue
+    const extra={affected:[l.name||l.id],source:limit.source,terminals:[...(signal.terminals||[]),...(supply?.terminals||[]),...(ground?.terminals||[])]}
+    const known=n=>n&&Number.isFinite(n.actualVoltage)&&typeof n.reference==='string'&&n.reference
+    if(!known(signal)||!known(supply)||!known(ground)||signal.reference!==supply.reference||signal.reference!==ground.reference){
+     add('CM-BOARD-DIRECT-001','Unknown','Direct board interface limits need the signal and actual I/O supply on a common reference.',
+      {...extra,verification:'unknown'})
+     continue
+    }
+    const signalV=signal.actualVoltage-ground.actualVoltage,supplyV=supply.actualVoltage-ground.actualVoltage
+    const maximumV=supplyV+limit.maximumOffsetV
+    if(supplyV>=0&&(signalV<limit.minimumOffsetV-1e-9||signalV>maximumV+1e-9))
+     add('CM-BOARD-DIRECT-002','Critical','A direct board signal exceeds the internal device interface absolute limit.',{
+      ...extra,calculation:{signalV,ioSupplyV:supplyV,minimumV:limit.minimumOffsetV,maximumV,diePin:limit.dieSignal},
+      correction:'Use a compatible signal level and check power sequencing. The connector is directly wired to the internal device.'})
+   }
    const channels=(boardPath.signalChannels||[]).map(c=>({...c,net:findNet(c.externalId)})).filter(c=>c.net)
    const rails=boardPath.regulatorLimits?['inputId','outputId','groundId'].map(k=>findNet(boardPath.regulatorLimits[k])).filter(Boolean):[]
    for(const c of channels)if(rails.includes(c.net))add('CM-BOARD-SIGNAL-002','Review',
