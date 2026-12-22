@@ -39,7 +39,7 @@ function summarize(profile,proofs=boardProofs){
    return c&&publicSource(c.source)&&typeof c.section==='string'&&c.section.trim()&&typeof c.detail==='string'&&c.detail.trim()&&(c.result==='verified'||
     (!mandatory.has(key)&&c.result==='not-applicable'&&typeof c.reason==='string'&&c.reason.trim()))
   })&&(pcbMatched||packageMatched)
- return {id:profile.id,variant:profile.variant,name:profile.name,status:complete?'verified':'partial',
+ return {id:profile.id,variant:profile.variant,name:profile.name,profileKind:profile.profileKind||'unknown',status:complete?'verified':'partial',
   verification:complete?{scope:e.verification.scope,revision:e.verification.revision,source:e.verification.source}:null,
   source:e.source,fieldSources:Object.fromEntries(fields.map(([k,v])=>[k,v.source])),
   documentedBoardPowerPath:!!e.boardPowerPath,
@@ -108,7 +108,9 @@ function run(){
   pinnedManufacturerDrawingRecords:drawingRecords.length,usableManufacturerDrawingMatches:drawingMatches.length,manufacturerDrawingExclusions:drawingExclusions,manufacturerDrawingExclusionRecords:drawingExclusionRecords,
   manufacturerDrawingScope:'Adafruit source drawing agreement only; not physical PCB or electrical verification.',
   fullyVerifiedProfiles:profiles.filter(p=>p.status==='verified').length,
-  verifiedProfileRecords:profiles.filter(p=>p.status==='verified').map(({id,name,variant,verification})=>({id,name,variant,...verification})),
+  fullyVerifiedDeviceProfiles:profiles.filter(p=>p.status==='verified'&&p.verification?.scope==='manufacturer-device-profile').length,
+  fullyVerifiedBoardProfiles:profiles.filter(p=>p.status==='verified'&&p.verification?.scope==='manufacturer-board-profile').length,
+  verifiedProfileRecords:profiles.filter(p=>p.status==='verified').map(({id,name,variant,profileKind,verification})=>({id,name,variant,profileKind,...verification})),
   profilesWithPcbPositionEvidence:profiles.filter(p=>p.pcbPositionMatches>0).length,
   profilesWithCompletePcbPositionCoverage:profiles.filter(p=>p.completePcbPositionCoverage).length,
   profilesWithManufacturerPackagePinout:profiles.filter(p=>p.packagePinoutMatches===p.terminalCount&&p.terminalCount>0).length,

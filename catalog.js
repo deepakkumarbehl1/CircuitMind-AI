@@ -168,7 +168,8 @@
    if(powerPath.regulatorLimits){
     const r=powerPath.regulatorLimits
     const boardRange=evidence.fields.operatingVoltage?.normalized
-    if(boardRange&&Number.isFinite(boardRange.minimum)&&Number.isFinite(boardRange.maximum))
+    if(boardRange&&Number.isFinite(boardRange.minimum)&&Number.isFinite(boardRange.maximum)&&
+      !evidence.supplyRails.some(rail=>rail.pinIds.includes(r.inputId)&&rail.groundIds.includes(r.groundId)))
      evidence.supplyRails.push({pinIds:[r.inputId],groundIds:[r.groundId],minimum:boardRange.minimum,maximum:boardRange.maximum,source:evidence.fields.operatingVoltage.source})
     evidence.fields.regulatorLimits={value:'MIC5225: 2.3–16 V input, 150 mA IC output rating, 125 °C maximum junction',
      source:r.source,ratingType:'device-guidance',condition:'IC ratings only. Board input limits and thermal margins may be lower.'}

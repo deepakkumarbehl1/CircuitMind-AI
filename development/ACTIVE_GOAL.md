@@ -1,3 +1,7 @@
+# Current breakout supply follow-up
+
+The three exact BME280, VL53L0X and ADS1115 breakout profiles now check their documented board input ranges on wired terminals. The coverage audit separately reports verified devices and boards. The full manufacturer-verification goal remains open. [Evidence](../competition/sessions/breakout-input-rails-evidence.md).
+
 # Current drawing projection and storage follow-up
 
 All 635 pinned Adafruit drawings now match searchable terminal geometry. Two SPI storage profiles bring partial electrical coverage to 61; fully verified profiles remain zero. [Evidence](../competition/sessions/drawing-projection-storage-evidence.md). Full manufacturer verification remains open.

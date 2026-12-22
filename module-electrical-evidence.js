@@ -7,12 +7,14 @@
    name:'Adafruit BME280',source:'https://learn.adafruit.com/adafruit-bme280-humidity-barometric-pressure-temperature-sensor-breakout/pinouts',
    pins:{VIN:'Board supply input','3.3V':'Regulated 3.3 V output',GND:'Power and logic ground','SCK/SCL':'SPI clock or I2C clock','SDO/ADR':'SPI data output or I2C address selection','SDI/SDA':'SPI data input or I2C data',CS:'SPI chip select, active low'},
    voltage:[3,5],interfaces:['I2C','SPI'],address:0x77,
+   rails:[{pin:'VIN',ground:'GND',minimum:3,maximum:5}],
    notes:['I2C address changes to 0x76 when the address select is grounded.','Use the board supply at the controller logic voltage.']
   },
   'adafruit_f744bdce577b81d3e9eea180f60030cf_7':{
    name:'Adafruit VL53L0X Time of Flight Distance Sensor',source:'https://learn.adafruit.com/adafruit-vl53l0x-micro-lidar-distance-sensor-breakout/pinouts',
    pins:{VIN:'Board supply input','2.8V':'Regulated 2.8 V output',GND:'Power and logic ground',GPIO:'Data-ready output, 2.8 V logic',XSHUT:'Shutdown input, active low',SCL:'I2C clock',SDA:'I2C data'},
    voltage:[3,5],interfaces:['I2C'],address:0x29,
+   rails:[{pin:'VIN',ground:'GND',minimum:3,maximum:5}],
    signalGuidance:{XSHUT:{direction:'input',highMinimum:3,highMaximum:5,
     description:'Shutdown accepts 3–5 V logic through a level-shifting diode. This is board guidance, not an absolute maximum.'},
     GPIO:{direction:'output',nominalHigh:2.8,
@@ -23,6 +25,9 @@
    name:'Adafruit ADS1115 16Bit I2C ADC',source:'https://learn.adafruit.com/adafruit-4-channel-adc-breakouts/pinouts',
    pins:{AIN0:'Analog channel 0',AIN1:'Analog channel 1',AIN2:'Analog channel 2',AIN3:'Analog channel 3',ALERT:'Comparator or conversion-ready output',ADDR:'I2C address selection',SDA:'I2C data',SCL:'I2C clock',GND:'Power and logic ground',VDD:'Board supply input'},
    voltage:[2,5],interfaces:['I2C'],address:0x48,
+   // The board's VDD reaches the ADC supply through a ferrite bead.
+   // Use the breakout guide range, not the IC's absolute maximum rating.
+   rails:[{pin:'VDD',ground:'GND',minimum:2,maximum:5}],
    // TI SBAS444E §§5.1, 5.3. The breakout connects its supply and
    // return through ferrites. These limits assume negligible DC drop.
    adcInputs:{labels:['AIN0','AIN1','AIN2','AIN3'],supply:'VDD',ground:'GND',
@@ -1025,14 +1030,14 @@
  // output to the IC supply. Never apply the IC limits directly to board VIN.
  const bme=guides['adafruit_136a07ae8aaf30250653a8807cd44496_1']
  const bosch='https://www.bosch-sensortec.com/media/boschsensortec/downloads/datasheets/bst-bme280-ds002.pdf#page=2'
- bme.rails=[{pin:'3.3V',ground:'GND',minimum:1.71,maximum:3.6,source:bosch}]
+ bme.rails.push({pin:'3.3V',ground:'GND',minimum:1.71,maximum:3.6,source:bosch})
  bme.manufacturerSpecs={
   dieIoSupply:{value:'1.2–3.6 V',ratingType:'recommended-operating',source:bosch,condition:'BME280 VDDIO at the IC.'},
   dieHumidityPressureTemperatureCurrent:{value:'3.6 µA at 1 Hz',ratingType:'typical',source:bosch,condition:'BME280 IC, humidity, pressure and temperature enabled. Board current is additional.'},
   dieInterfaceRates:{value:'I²C up to 3.4 MHz; SPI up to 10 MHz',ratingType:'device-guidance',source:bosch,condition:'IC limits. Board wiring and level shifters may impose lower limits.'}}
  const tof=guides['adafruit_f744bdce577b81d3e9eea180f60030cf_7']
  const st='https://www.st.com/resource/en/datasheet/vl53l0x.pdf#page=19'
- tof.rails=[{pin:'2.8V',ground:'GND',minimum:2.6,maximum:3.5,source:st}]
+ tof.rails.push({pin:'2.8V',ground:'GND',minimum:2.6,maximum:3.5,source:st})
  tof.manufacturerSpecs={
   dieSupplyAbsolute:{value:'−0.5 to 3.6 V',ratingType:'absolute-maximum',source:st,condition:'VL53L0X AVDD stress limits, not operating limits.'},
   dieIoAbsolute:{value:'−0.5 to 3.6 V',ratingType:'absolute-maximum',source:st,condition:'VL53L0X SCL, SDA, XSHUT and GPIO1 at the IC. Board level shifting may differ.'},

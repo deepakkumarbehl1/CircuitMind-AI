@@ -1,5 +1,7 @@
 # Competition Evidence Index
 
+[Breakout input rails](sessions/breakout-input-rails-evidence.md) records the exact board supply checks, Chrome correction journey and separate device/board verification counts.
+
 This is the central additive index for the final Evidence Pack. Detailed records remain in their original locations; this index prevents accidental overwrites and records unavailable metadata explicitly.
 
 ## Current repository and records

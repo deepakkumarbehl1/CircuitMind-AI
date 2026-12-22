@@ -54,6 +54,30 @@ test('Bosch and ST IC supply checks use the regulated breakout pin, not board VI
  }
 })
 
+test('breakout supply checks use board limits and reassess only with a common reference',()=>{
+ const w=registry()
+ for(const [query,input,minimum,maximum] of [['ADS1115','VDD',2,5],['BME280','VIN',3,5],['VL53L0X','VIN',3,5]]){
+ const p=w.CircuitMindPhysicalLibrary.search(query).find(p=>p.libraryElectricalEvidence)
+ const load=w.CircuitMindParts.peripheral(p),pin=label=>p.pads.find(a=>a.label===label).id
+ const ids=[input,'GND'].map(pin),wires=ids.map((pad,i)=>[{i:0,pad},{i:i+1,pad:'test'}])
+ const resolve=e=>e.i===0?{pad:p.pads.find(a=>a.id===e.pad)}:{pad:{kind:'unknown'}}
+ load.stressOperating={terminalVoltages:{[ids[0]]:{volts:3.3,reference:'bench'},[ids[1]]:{volts:0,reference:'bench'}}}
+ const findings=()=>inspectElectricalSafety(studioSafetyTopology({loads:[load,{},{}]},wires,resolve)).findings.filter(f=>f.rule==='CM-RAIL-001')
+ for(const volts of [minimum,3.3,maximum]){
+  load.stressOperating.terminalVoltages[ids[0]].volts=volts;assert.equal(findings().length,0)
+ }
+ for(const volts of [minimum-0.01,maximum+0.01]){
+  load.stressOperating.terminalVoltages[ids[0]].volts=volts
+  const fault=findings().find(f=>f.severity==='Review');assert.ok(fault,query+' at '+volts+' V; rails '+JSON.stringify(load.electricalEvidence.supplyRails));assert.match(fault.source,/learn\.adafruit\.com/)
+ }
+ load.stressOperating.terminalVoltages[ids[1]].reference='different'
+ assert.ok(findings().some(f=>f.verification==='unknown'))
+ load.stressOperating.terminalVoltages[ids[1]].reference='bench'
+ load.stressOperating.terminalVoltages[ids[0]].volts=3.3
+ assert.equal(findings().length,0)
+ }
+})
+
 test('DS3231 backup supply and MCP4725 address strap use documented independent roles',()=>{
  const w=registry(),lib=w.CircuitMindPhysicalLibrary
  const rtc=lib.search('Adafruit DS3231').find(p=>p.libraryElectricalEvidence)
