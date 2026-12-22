@@ -12,6 +12,22 @@ function fixture(t){
   return res
  }
 }
+test('concurrent sign-in requests cannot start parallel password derivations',async t=>{
+ const dir=fs.mkdtempSync(path.join(os.tmpdir(),'cm-pending-'))
+ t.after(()=>fs.rmSync(dir,{recursive:true,force:true}))
+ const guard=access(dir)
+ let entered,release
+ const waiting=new Promise(resolve=>{entered=resolve}),gate=new Promise(resolve=>{release=resolve})
+ const slow={url:'/register',headers:{},async *[Symbol.asyncIterator](){entered();await gate;yield Buffer.from('{"password":"short"}')}}
+ const response=()=>({setHeader(){}})
+ const send=(status,body)=>({status,body})
+ const first=guard(slow,response(),send)
+ await waiting
+ const second=await guard({url:'/register',headers:{}},response(),send)
+ assert.equal(second.status,429)
+ release()
+ assert.equal((await first).status,400)
+})
 test('owner lifecycle, no arbitrary sketch upload, revocation',async t=>{
  const call=fixture(t)
  for(const url of ['/compile','/quota','/explain'])assert.equal((await call(url)).status,401)

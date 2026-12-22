@@ -1,6 +1,17 @@
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),os=require('node:os'),path=require('node:path')
 const {retrieve,validateUrl,documentIdentityMatches,clearCache}=require('./manufacturer-docs')
 const pdf=Buffer.from('%PDF-1.7\nminimal')
+test('documentation DNS rejects private, special and mixed address answers',async()=>{
+ const {isPublicAddress,resolvePublicAddresses}=require('./manufacturer-docs')
+ for(const address of ['127.0.0.1','169.254.169.254','100.64.0.1','::1','::ffff:127.0.0.1','fc00::1','fe80::1','2002:7f00:1::'])
+  assert.equal(isPublicAddress(address),false,address)
+ assert.equal(isPublicAddress('8.8.8.8'),true)
+ assert.equal(isPublicAddress('2606:4700:4700::1111'),true)
+ await assert.rejects(()=>resolvePublicAddresses('example.com',async()=>[
+  {address:'8.8.8.8',family:4},{address:'127.0.0.1',family:4}]))
+ await assert.rejects(()=>resolvePublicAddresses('example.com',async()=>[],AbortSignal.abort()))
+ assert.throws(()=>validateUrl('https://example.com:8443/a.pdf'))
+})
 function response(body=pdf,headers={'content-type':'application/pdf'}){return {status:200,ok:true,headers:new Map(Object.entries(headers)),body:{getReader(){let used=false;return {async read(){if(used)return {done:true};used=true;return {value:body,done:false}},async cancel(){}}}}}}
 test('retrieves, hashes and caches a valid manufacturer PDF across memory resets',async()=>{clearCache();const cacheDir=fs.mkdtempSync(path.join(os.tmpdir(),'cm-doc-'));let calls=0;const fetchImpl=async()=>{calls++;return response()};const a=await retrieve('https://vendor.example/docs/a.pdf',{fetchImpl,cacheDir});clearCache();const b=await retrieve('https://vendor.example/docs/a.pdf',{fetchImpl,cacheDir});assert.equal(a.hash,b.hash);assert.equal(b.cached,true);assert.equal(calls,1);fs.rmSync(cacheDir,{recursive:true,force:true})})
 test('rejects private, credentialed and non-HTTPS documentation URLs',()=>{for(const u of ['http://vendor.example/a.pdf','https://localhost/a.pdf','https://192.168.1.4/a.pdf','https://user:pass@vendor.example/a.pdf'])assert.throws(()=>validateUrl(u))})

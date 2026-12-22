@@ -21,18 +21,20 @@ function access(dir=path.join(__dirname,'.private')){
   const cookie=(value,seconds)=>res.setHeader('Set-Cookie','cm='+value+'; HttpOnly; SameSite=Strict; Path=/; Max-Age='+seconds)
   if(route==='/logout'){sessions.delete(token);cookie('',0);return send(200,{active:false})}
   if(!['/session','/register','/login'].includes(route))return active||send(401,{error:'Sign in for cloud AI and local builds.'})
-  let owner
-  try{owner=JSON.parse(await fs.readFile(file,'utf8'))}catch(e){if(e.code!=='ENOENT')throw e}
-  if(route==='/session')return send(200,{active,configured:!!owner})
+  const readOwner=async()=>{try{return JSON.parse(await fs.readFile(file,'utf8'))}catch(e){if(e.code==='ENOENT')return null;throw e}}
+  if(route==='/session')return send(200,{active,configured:!!(await readOwner())})
   if(pending)return send(429,{error:'Another sign-in is pending.'})
-  if((route==='/register')===!!owner)return send(409,{error:'Reopen sign-in to refresh account status.'})
-  let raw=''
-  for await(const chunk of req){raw+=chunk.toString('latin1');if(raw.length>1024)return send(413,{error:'Request too large.'})}
-  let password
-  try{password=JSON.parse(Buffer.from(raw,'latin1').toString()).password}catch{}
-  if(typeof password!=='string'||password.trim().length<12||password.length>128)return send(400,{error:'Use 12–128 characters.'})
+  // Acquire before any asynchronous file or body reads so simultaneous requests
+  // cannot start multiple memory-intensive scrypt operations.
   pending=true
   try{
+   const owner=await readOwner()
+   if((route==='/register')===!!owner)return send(409,{error:'Reopen sign-in to refresh account status.'})
+   let raw=''
+   for await(const chunk of req){raw+=chunk.toString('latin1');if(raw.length>1024)return send(413,{error:'Request too large.'})}
+   let password
+   try{password=JSON.parse(Buffer.from(raw,'latin1').toString()).password}catch{}
+   if(typeof password!=='string'||password.trim().length<12||password.length>128)return send(400,{error:'Use 12–128 characters.'})
    const salt=owner?.salt??randomBytes(16).toString('hex')
    const key=await derive(password,salt,32,{N:131072,r:8,p:1,maxmem:192*1024**2})
    if(!owner){

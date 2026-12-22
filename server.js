@@ -97,7 +97,7 @@ files.set('/architect.js','architect.js')
 files.set('/mentor.js','mentor.js')
 function createServer(key=process.env.OPENROUTER_API_KEY,request=fetch,guard=require('./access')()){
  const lookup=makeLookup(request,{local:discoveryFixtures,cachePath:__dirname+'/.review/physical/discovery-cache.json'})
- return http.createServer(async(req,res)=>{
+ const server=http.createServer(async(req,res)=>{
  res.setHeader?.('Content-Security-Policy',"default-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self' http://localhost:11434; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'; img-src 'self' data: blob:")
  res.setHeader?.('Referrer-Policy','no-referrer')
  res.setHeader?.('X-Content-Type-Options','nosniff')
@@ -217,6 +217,11 @@ if(!['/session','/login','/register','/logout','/compile','/compile-project','/q
  send(200,{text,model:result.model||'OpenRouter free'})
  }catch{send(502,{error:'No usable response. Offline calculations are still available.'})}
  })
+ // Bound incomplete request bodies and slow header delivery. These limits
+ // apply to receiving requests, allowing compiler responses to finish later.
+ server.requestTimeout=30000
+ server.headersTimeout=10000
+ return server
 }
 if(require.main===module){const [bindHost,bindPort]=host.split(':');createServer().listen(Number(bindPort),bindHost,()=>console.log('http://'+host))}
 module.exports=createServer

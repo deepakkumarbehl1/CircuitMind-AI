@@ -135,9 +135,10 @@ if($('importLib'))$('importLib').onchange=async e=>{
 function sourceLink(el,p){
  el.replaceChildren()
  el.append(p.note||'Unknown profile')
- if(p.source){
+ const safeSource=window.CircuitMindSchema.safeWebUrl(p.source)
+ if(safeSource){
   const a=document.createElement('a')
-  a.href=p.source;a.target='_blank';a.rel='noopener';a.textContent=' · Pin reference ↗';el.append(a)
+  a.href=safeSource;a.target='_blank';a.rel='noopener noreferrer';a.textContent=' · Pin reference ↗';el.append(a)
  }
  if(p.artworkSource&&/^https:\/\//.test(p.artworkSource)){
   const a=document.createElement('a')
@@ -591,7 +592,7 @@ function renderCanvas(){
   return '<g class="wire-crossing" data-crossing="'+id+'" data-connected="'+connected+'" tabindex="0" role="button" aria-label="'+(connected?'Connected junction':'Separate wire crossing')+'. Activate to '+(connected?'separate':'connect')+' these wires."><circle class="wire-crossing-indicator" cx="'+crossing.x+'" cy="'+crossing.y+'" r="'+(connected?4:3)+'"><title>'+(connected?'Connected junction at wire crossing. Click to separate.':'Separate wire crossing. Click to connect explicitly.')+'</title></circle></g>'
  }).join('')
  let junctionMarkup=''
- for(const [id,count] of junctions){if(count<2)continue;const point=spots.get(id);if(!point)continue;junctionMarkup+='<circle class="junction-indicator" data-junction="'+id+'" cx="'+point.x+'" cy="'+point.y+'" r="5"><title>Connected junction · '+count+' wires</title></circle>'}
+ for(const [id,count] of junctions){if(count<2)continue;const point=spots.get(id);if(!point)continue;junctionMarkup+='<circle class="junction-indicator" data-junction="'+HardwareArt.esc(id)+'" cx="'+point.x+'" cy="'+point.y+'" r="5"><title>Connected junction · '+count+' wires</title></circle>'}
  const startNode=selectedPad||gesture?.node,start=startNode&&spots.get(key(startNode)),end=previewPoint
  let preview='<path id="ghost" class="wire-preview" fill="none"/>'
  if(start&&end){
