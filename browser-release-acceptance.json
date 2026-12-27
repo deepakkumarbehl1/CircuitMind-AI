@@ -146,9 +146,9 @@
               "left": 228,
               "top": 86,
               "right": 572,
-              "bottom": 1066,
+              "bottom": 466.625,
               "width": 344,
-              "height": 980
+              "height": 380.625
             },
             "workspace": {
               "left": 210,
@@ -178,9 +178,9 @@
               "left": 246,
               "top": 326.8125,
               "right": 539,
-              "bottom": 1151.8125,
+              "bottom": 326.8125,
               "width": 293,
-              "height": 825
+              "height": 0
             }
           },
           "horizontalOverflow": false,

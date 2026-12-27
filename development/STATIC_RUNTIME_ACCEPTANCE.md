@@ -23,6 +23,7 @@ All source startup scripts are now emitted with `defer` in document order. This 
 - `node --test server.test.js startup.test.js static-assets.test.js`: focused tests passed.
 - `node tools/browser-confirm-dialog.cjs`: Cancel, Approve and Escape actions passed in Chromium with no page errors.
 - `node tools/browser-startup-smoke.cjs`: normal, optional-unavailable, optional-timeout, invalid-saved-workspace, legacy migration, saved evidence, safety/BOM and correction/undo scenarios passed.
+- `node tools/browser-release-acceptance.cjs`: all six workspaces, responsive viewports, dialog focus restoration/tab loop, project journey, Mentor context and export/reload passed with zero page errors and failed requests.
 - `npm test -- --test-reporter=dot`: the completed full suite remained green (558 tests in the completed run).
 
 ## Fixed defects

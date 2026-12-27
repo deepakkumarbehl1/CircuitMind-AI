@@ -354,7 +354,10 @@ function setupDialogFocusManagement(){
    })
  })
 }
-window.addEventListener('load',()=>setTimeout(setupDialogFocusManagement,0))
+// Deferred startup scripts execute after the document is parsed, so install
+// focus management immediately instead of waiting for `load` (which can fire
+// after startup has already exposed the controls to keyboard users).
+setupDialogFocusManagement()
 // These presentation/education modules are optional at startup. Keep their
 // loading bounded and deduplicated so a stalled resource cannot hold the
 // application in an unresolved state. A late Academy response still hydrates
