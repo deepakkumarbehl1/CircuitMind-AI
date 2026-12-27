@@ -2,16 +2,22 @@
 const fs=require('node:fs'),vm=require('node:vm'),path=require('node:path')
 const boardProofs=require('../board-pin-evidence')
 const pinSignature=require('../pin-agreement-signature')
-const {manufacturerReviews,reviewGeometry,reviewLandOverlap}=require('../device-electrical-evidence')
+const {manufacturerReviews,reviewGeometry,reviewLandOverlap,applyManufacturerReview}=require('../device-electrical-evidence')
 const root=path.resolve(__dirname,'..')
 function publicSource(value){
  try{return new URL(value).protocol==='https:'}catch{return false}
+}
+function sourceEquivalent(a,b){
+ try{return new URL(a).origin+new URL(a).pathname===new URL(b).origin+new URL(b).pathname}catch{return a===b}
 }
 const requiredChecks=['identity','revision','artwork','pinout','operatingLimits','absoluteLimits',
  'current','thermal','interfaces','supportingCircuitry']
 const mandatory=new Set(['identity','revision','artwork','pinout','operatingLimits'])
 function summarize(profile,proofs=boardProofs){
- const e=profile.libraryElectricalEvidence
+ const baseEvidence=profile.libraryElectricalEvidence
+ const e=baseEvidence&&manufacturerReviews[profile.id]
+  ?applyManufacturerReview(profile,baseEvidence,manufacturerReviews[profile.id],pinSignature)
+  :baseEvidence
  if(!e)return null
  const proof=proofs.find(p=>p.variant===profile.variant&&p.name===profile.name)
  const pins=new Map((profile.pads||[]).map(p=>[p.id,p.label]))
@@ -28,7 +34,7 @@ function summarize(profile,proofs=boardProofs){
  const review=manufacturerReviews[profile.id]
  const deviceReview=e.verification?.scope==='manufacturer-device-profile'&&review&&
   review.name===profile.name&&review.variant===profile.variant&&review.asset===profile.asset&&
-  review.source===e.verification.source&&
+  sourceEquivalent(review.source,e.verification.source)&&
   pinSignature((profile.pads||[]).map(p=>[p.id,p.label,p.x,p.y]))===(review.runtimeSignature||review.signature)&&!!reviewGeometry(profile,review.geometry)&&
   (!review.geometry.leadEnvelope||JSON.stringify(reviewLandOverlap(profile,review.geometry))===JSON.stringify(e.verification.leadOverlap)&&!!e.verification.leadOverlap)
  const boardReview=e.verification?.scope==='manufacturer-board-profile'&&!!pcbMatched

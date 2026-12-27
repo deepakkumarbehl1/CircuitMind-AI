@@ -84,3 +84,17 @@ test('physical supply and ADC checks distinguish AVCC from VCC and retain unrela
  assert.ok(!findings().some(f=>f.rule==='CM-RAIL-DIFF-001'))
  assert.ok(findings().some(f=>f.rule==='CM-PIN-SUPPLY-001'))
 })
+
+test('Trinamic exposed-pad packages use the reusable perimeter review',()=>{
+ const names=['TMC2130-LA-T','TMC2130-TA-T','TMC2208-LA-T','TMC5160-TA']
+ const records=names.flatMap(name=>lib.search(name).filter(p=>p.name===name&&p.libraryElectricalEvidence?.packagePinout))
+ assert.equal(records.length,5)
+ for(const p of records){
+  const e=p.libraryElectricalEvidence
+  assert.equal(summarize(p).status,'verified')
+  assert.equal(e.verification.scope,'manufacturer-device-profile')
+  assert.ok(e.verification.geometry?.perimeterValidation||e.verification.geometry?.sidePins)
+  assert.equal(e.packagePinout.matchedPins,p.pads.length)
+  assert.equal(evidenceFor({...p,variant:'different'}),null)
+ }
+})
