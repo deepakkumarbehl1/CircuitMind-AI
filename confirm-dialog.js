@@ -11,5 +11,5 @@
   accept?.addEventListener('click',()=>finish(true));cancel?.addEventListener('click',()=>finish(false))
   dialog.addEventListener('cancel',event=>{event.preventDefault();finish(false)})
   dialog.addEventListener('close',()=>{if(pending){const resolve=pending;pending=null;resolve(dialog.returnValue==='accept')}})
-  root.CircuitMindConfirm=(text,options={})=>{if(pending)finish(false);message.textContent=String(text||'Please confirm this action.');accept.textContent=options.acceptLabel||'Continue';cancel.textContent=options.cancelLabel||'Cancel';return new Promise(resolve=>{pending=resolve;if(typeof dialog.showModal==='function')dialog.showModal();else{pending=null;resolve(false);return}accept.focus()})}
+  root.CircuitMindConfirm=(text,options={})=>{if(pending)finish(false);message.textContent=String(text||'Please confirm this action.');accept.textContent=options.acceptLabel||'Continue';cancel.textContent=options.cancelLabel||'Cancel';return new Promise(resolve=>{pending=resolve;if(typeof dialog.showModal==='function'){dialog.returnValue='';dialog.showModal()}else{pending=null;resolve(false);return}accept.focus()})}
 })(window)

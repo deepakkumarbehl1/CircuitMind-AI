@@ -11,9 +11,9 @@ async function main(){
  })
  try{
   await page.goto('http://127.0.0.1:4178/',{waitUntil:'domcontentloaded'});await page.waitForFunction(()=>document.documentElement.dataset.startup==='ready')
-  const cancel=page.evaluate(()=>window.CircuitMindConfirm('Cancel this action?',{acceptLabel:'Approve'}));await page.locator('[data-confirm-cancel]').click();assert.equal(await cancel,false)
-  const accept=page.evaluate(()=>window.CircuitMindConfirm('Approve this action?',{acceptLabel:'Approve'}));await page.locator('[data-confirm-accept]').click();assert.equal(await accept,true)
-  const escape=page.evaluate(()=>window.CircuitMindConfirm('Escape cancels this action?'));await page.keyboard.press('Escape');assert.equal(await escape,false)
+  const cancel=page.evaluate(()=>window.CircuitMindConfirm('Cancel this action?',{acceptLabel:'Approve'}));await page.locator('#confirmDialog[open]').waitFor();await page.locator('[data-confirm-cancel]').click();assert.equal(await cancel,false)
+  const accept=page.evaluate(()=>window.CircuitMindConfirm('Approve this action?',{acceptLabel:'Approve'}));await page.locator('#confirmDialog[open]').waitFor();await page.locator('[data-confirm-accept]').click();assert.equal(await accept,true)
+  const escape=page.evaluate(()=>window.CircuitMindConfirm('Escape cancels this action?'));await page.locator('#confirmDialog[open]').waitFor();await page.keyboard.press('Escape');assert.equal(await escape,false)
   assert.equal(await page.locator('#confirmDialog').count(),1)
   console.log(JSON.stringify({dialogActions:['cancel','accept','escape'],errors:[]}))
  }finally{await browser.close()}

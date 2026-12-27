@@ -1,0 +1,20 @@
+{
+  "generatedAt": "2026-12-27T16:51:04.096Z",
+  "transport": "handler-routed Chromium",
+  "scriptTags": 80,
+  "deferredScripts": 72,
+  "stylesheetLinks": 4,
+  "scriptsAfterMarkup": false,
+  "samples": [
+    {
+      "kind": "cold",
+      "domReadyMs": 931.87,
+      "requests": 83
+    },
+    {
+      "kind": "warm",
+      "domReadyMs": 405.94,
+      "requests": 86
+    }
+  ]
+}

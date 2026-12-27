@@ -13,7 +13,7 @@ test('the localhost server serves every startup script and keeps the static allo
  })
  const page=await request('/')
  assert.equal(page.status,200)
- const scripts=[...page.body.matchAll(/<script src=["']?([^ "'>]+)["']?/g)].map(match=>match[1])
+ const scripts=[...page.body.matchAll(/<script[^>]*\ssrc=["']?([^ "'>]+)["']?/g)].map(match=>match[1])
  assert.ok(scripts.includes('startup.js'))
  assert.ok(scripts.includes('runtime-origin.js'))
  assert.ok(scripts.includes('prebuilt-studio.js'))
@@ -28,6 +28,7 @@ test('the localhost server serves every startup script and keeps the static allo
  assert.ok(scripts.indexOf('power-tree.js')<scripts.indexOf('electrical-safety.js'))
  assert.ok(scripts.indexOf('electrical-safety.js')<scripts.indexOf('studio.js'))
  assert.equal(scripts.includes('symbol-data.js'),false)
+ assert.equal([...page.body.matchAll(/<script[^>]*\ssrc=/g)].every(match=>/\sdefer(?:\s|>)/.test(match[0])),true)
  for(const name of [...scripts,'component-intelligence.js','enrichment.js','electrical-validation-ui.js','supporting-requirements-ui.js','enrichment-dashboard.js']){
   const resource=await request('/'+name)
   assert.equal(resource.status,200,name)

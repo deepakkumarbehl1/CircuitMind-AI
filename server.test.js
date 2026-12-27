@@ -68,7 +68,9 @@ test('index route aliases the root and publishes metadata, favicon and confirmat
 test('browser confirmation paths do not call blocking native confirm',()=>{
  assert.doesNotMatch(require('node:fs').readFileSync('discovery.js','utf8'),/\bconfirm\s*\(/)
  assert.doesNotMatch(require('node:fs').readFileSync('editor.js','utf8'),/\bconfirm\s*\(/)
- assert.doesNotMatch(require('node:fs').readFileSync('sheets.js','utf8'),/127\.0\.0\.1:4178/)
+ const sheets=require('node:fs').readFileSync('sheets.js','utf8')
+ assert.doesNotMatch(sheets,/127\.0\.0\.1:4178/)
+ assert.match(sheets,/location\.origin/)
 })
 test('component artwork routes preserve their actual media MIME types',async()=>{
  const handler=server('',()=>{},()=>true).listeners('request')[0]
