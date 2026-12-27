@@ -25,3 +25,5 @@ A registry-wide follow-up found only one remaining source-backed bare-IC record 
 `npm audit --omit=dev` could not query the npm advisory service because `registry.npmjs.org` DNS is unavailable in this environment; no vulnerability result is claimed. The same outbound-network limitation covers the requested GitHub push.
 
 The existing browser performance artifact remains the authoritative UI measurement: startup 1,382 ms, repeated searches stable, no page errors or failed requests, with long tasks concentrated in the intentional on-demand physical-library parse. A cooperative batch-loading experiment was tested against the browser harness, timed out while waiting for catalog completion, and was reverted; the passing lazy-load behavior was preserved rather than claiming an unverified optimization.
+
+The runtime audit and committed `coverage.json` now agree exactly: 6,104 searchable records, 1,211 source-backed profiles and 59 fully verified profiles.
