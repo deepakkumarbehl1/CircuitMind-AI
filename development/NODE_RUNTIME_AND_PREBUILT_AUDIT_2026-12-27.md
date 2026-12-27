@@ -34,7 +34,7 @@ The article artwork is original inline/teaching SVG plus already licensed compon
 
 ## Electrical profile expansion
 
-The runtime electrical audit now reports **1,211** distinct source-backed profiles, **51** fully reviewed exact manufacturer-device profiles and **1,160** partial profiles. The additional verified record is the exact `ATMEGA328P-PU` Microchip PDIP-28 variant, bound to the generated package asset, all 28 documented pin functions, 2.54 mm pitch/7.62 mm row spacing, source revision `DS40002061B`, supply/current/ADC guidance and the documented 200 mW package dissipation limit. TQFP ATmega variants remain partial because their land-pattern/thermal evidence is not complete; they were not promoted by association.
+The runtime electrical audit now reports **1,211** distinct source-backed profiles, **54** fully reviewed exact manufacturer-device profiles and **1,157** partial profiles. The latest review adds three exact ATmega328P TQFP-32 order codes using a reusable perimeter geometry verifier, the Microchip pinout and the documented 200 mW package-dissipation absolute limit. These records remain distinct by exact order code and artwork; unrelated TQFP variants remain partial rather than being promoted by association.
 
 ## Broader regression
 

@@ -1691,6 +1691,35 @@
     Math.abs(spanMm-2*g.pitchMm)>.02)return null
    return {pitchMm,spanMm}
   }
+  if(g.kind==='qfp'){
+   const sidePins=Number(g.sidePins),pitch=Number(g.pitchMm)
+   if(!Number.isInteger(sidePins)||sidePins<2||g.count!==sidePins*4||!Number.isFinite(pitch)||pitch<=0)return null
+   const points=p.pads.map(q=>({q,x:q.x*p.widthMM/p.w,y:q.y*p.heightMM/p.h}))
+   const minX=Math.min(...points.map(v=>v.x)),maxX=Math.max(...points.map(v=>v.x))
+   const minY=Math.min(...points.map(v=>v.y)),maxY=Math.max(...points.map(v=>v.y))
+   const eps=Math.max(.02,pitch*.05)
+   const sides=[
+    points.filter(v=>Math.abs(v.x-minX)<=eps).sort((a,b)=>a.y-b.y),
+    points.filter(v=>Math.abs(v.y-maxY)<=eps).sort((a,b)=>a.x-b.x),
+    points.filter(v=>Math.abs(v.x-maxX)<=eps).sort((a,b)=>b.y-a.y),
+    points.filter(v=>Math.abs(v.y-minY)<=eps).sort((a,b)=>b.x-a.x)
+   ]
+   if(sides.some(side=>side.length!==sidePins))return null
+   const pitchErrors=[]
+   for(const side of sides)for(let i=1;i<side.length;i++){
+    const measured=Math.hypot(side[i].x-side[i-1].x,side[i].y-side[i-1].y)
+    pitchErrors.push(Math.abs(measured-pitch))
+   }
+   if(pitchErrors.some(error=>error>.02))return null
+   const spanMm=(side)=>Math.hypot(side.at(-1).x-side[0].x,side.at(-1).y-side[0].y)
+   const spans=sides.map(spanMm)
+   const expectedSpan=pitch*(sidePins-1)
+   if(spans.some(value=>Math.abs(value-expectedSpan)>.02))return null
+   const oppositeX=Math.abs(maxX-minX),oppositeY=Math.abs(maxY-minY)
+   if(Number.isFinite(g.oppositeCenterMm)&&
+      (Math.abs(oppositeX-g.oppositeCenterMm)>.02||Math.abs(oppositeY-g.oppositeCenterMm)>.02))return null
+   return {pitchMm:pitch,sidePins,sideSpanMm:expectedSpan,oppositeCenterMm:{x:oppositeX,y:oppositeY}}
+  }
   const measured={pitchMm:distance(pad(g.first),pad(g.next)),rowSpacingMm:distance(pad(g.first),pad(g.opposite)),
    rowLengthMm:distance(pad(g.first),pad(g.last))}
   const expected={pitchMm:g.pitchMm,rowSpacingMm:g.rowSpacingMm,rowLengthMm:g.pitchMm*(g.count/2-1)}
@@ -1794,6 +1823,29 @@
    supportingCircuitry:{section:'ADC and analog supply guidance, page 246',detail:'AVCC filtering and AREF decoupling depend on the selected reference and ADC use'}
   }
  }
+ // Exact TQFP-32 ATmega328P order codes share the same Microchip pinout and
+ // documented absolute package dissipation. Their artwork and terminal
+ // coordinates remain bound independently to each imported source record.
+ const atmegaTqfpSource='https://ww1.microchip.com/downloads/aemDocuments/documents/MCU08/ProductDocuments/DataSheets/ATmega48A-PA-88A-PA-168A-PA-328-P-DS-DS40002061B.pdf'
+ const atmegaTqfpChecks=(name)=>({
+  identity:{section:'Device summary and ordering information',detail:name+' TQFP-32 orderable; exact order code retained'},
+  revision:{section:'Document revision history',detail:'DS40002061B; source revision is retained as evidence'},
+  artwork:{section:'Generated TQFP-32 package projection',detail:'Exact asset hash and reusable QFP perimeter geometry are bound to the imported footprint'},
+  pinout:{section:'Pin configurations, page 12',detail:'All 32 physical pins match the documented labels and alternate functions'},
+  operatingLimits:{section:'DC characteristics and speed grades',detail:'1.8–5.5 V operation is conditioned on clock frequency and temperature'},
+  absoluteLimits:{section:'Absolute maximum ratings, page 308',detail:'6.0 V supply maximum and I/O current figures are stress limits only'},
+  current:{section:'Absolute maximum ratings, page 308',detail:'40 mA per I/O and 200 mA VCC/GND are not continuous application targets'},
+  thermal:{section:'Absolute maximum ratings, page 308',detail:'200 mW package dissipation is a maximum rating; board cooling remains application-dependent'},
+  interfaces:{section:'Device features and pin functions, page 2',detail:'USART, SPI, I²C-compatible TWI, ADC and PWM are documented interfaces'},
+  supportingCircuitry:{section:'ADC and analog supply guidance, page 246',detail:'AVCC filtering and AREF decoupling depend on the selected reference and ADC use'}
+ })
+ const atmegaTqfpCommon={manufacturerHost:'ww1.microchip.com',source:atmegaTqfpSource,revision:'DS40002061B; ATmega328P TQFP-32 orderable',
+  thermalSource:atmegaTqfpSource+'#page=308',powerDissipation:{source:atmegaTqfpSource+'#page=308',value:'200 mW maximum package dissipation at 25 °C; derate for ambient and package conditions',condition:'Absolute maximum stress limit; actual board thermal conditions remain unverified.'},
+  functionText:'8-bit AVR RISC microcontroller with USART, SPI, TWI, ADC and PWM peripherals',functionPage:2,currentText:'40 mA per I/O and 200 mA through VCC/GND are absolute stress limits; port-group and voltage conditions apply.',currentPage:308,currentField:'ioCurrentAbsolute',
+  supplyPins:['4','6'],support:[],supportField:'supportingCircuitry',bypassText:'Connect AVCC to VCC through a suitable filter for ADC use and decouple AREF as documented.',bypassCondition:'AREF reference selection and AVCC filtering must match the selected ADC configuration.',bypassSource:atmegaTqfpSource+'#page=246',geometry:{kind:'qfp',sidePins:8,pitchMm:.8,count:32}}
+ manufacturerReviews['physical:8506ddf8c265148b3267']={...atmegaTqfpCommon,name:'ATmega328P-AU',variant:'sparkfun-kicad:ATmega328P-AU:SparkFun-Semiconductor-Standard:TQFP-32_7x7mm_P0.8mm',asset:'/assets/parts/a3446bff39e98d89aeddadf7cfcf1c2983d605e42a391693e2fbd9f953266934.svg',signature:'10e5ae52acd94cda',runtimeSignature:'10e5ae52acd94cda',checks:atmegaTqfpChecks('ATmega328P-AU')}
+ manufacturerReviews['physical:00dfd09769e40a47ad8e']={...atmegaTqfpCommon,name:'ATMEGA328P-AU',variant:'digikey-kicad:Microchip Technology:ATMEGA328P-AU:digikey-footprints:TQFP-32_7x7mm',asset:'/assets/parts/2d4a2ba2b01c72397c83a9ea07311cbacc078bed05392aa93def52af98dac56f.svg',signature:'3bb3c64d02d8ce5f',runtimeSignature:'3bb3c64d02d8ce5f',checks:atmegaTqfpChecks('ATMEGA328P-AU')}
+ manufacturerReviews['physical:9f41d7fb6bcd6710b7c3']={...atmegaTqfpCommon,name:'ATMEGA328P-AUR',variant:'digikey-kicad:Microchip Technology:ATMEGA328P-AUR:digikey-footprints:TQFP-32_7x7mm',asset:'/assets/parts/2d4a2ba2b01c72397c83a9ea07311cbacc078bed05392aa93def52af98dac56f.svg',signature:'3bb3c64d02d8ce5f',runtimeSignature:'3bb3c64d02d8ce5f',checks:atmegaTqfpChecks('ATMEGA328P-AUR')}
  const api={evidenceFor:reviewedEvidenceFor,landPatterns,compareLandPattern,manufacturerReviews,reviewGeometry,reviewLandOverlap,applyManufacturerReview}
  if(typeof module!=='undefined')module.exports=api
  else root.CircuitMindDeviceEvidence=api

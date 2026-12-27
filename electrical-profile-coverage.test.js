@@ -49,3 +49,12 @@ test('ATMEGA328P-PU exact PDIP variant is fully reviewed from Microchip evidence
  assert.equal(profile.variant,'digikey-kicad:Microchip Technology:ATMEGA328P-PU:digikey-footprints:DIP-28_W7.62mm')
  assert.equal(profile.scope,'manufacturer-device-profile')
 })
+
+test('ATmega328P TQFP variants use the reusable perimeter geometry review',()=>{
+ const report=run(),names=['ATmega328P-AU','ATMEGA328P-AU','ATMEGA328P-AUR']
+ for(const name of names){
+  const profile=report.verifiedProfileRecords.find(p=>p.name===name)
+  assert.ok(profile,name+' should be fully reviewed')
+  assert.match(profile.variant,/TQFP-32/)
+ }
+})

@@ -13,8 +13,8 @@ Current local inventory:
 - Generic/schematic-only records counted separately: **0** in the inspected physical libraries
 - Populated electrical profiles in the local registry (historical snapshot): **0**
 - Current runtime source-backed profiles: **1,211 distinct variants**
-- Current runtime fully reviewed profiles: **51**
-- Current runtime partial source-backed profiles: **1,160**
+- Current runtime fully reviewed profiles: **54**
+- Current runtime partial source-backed profiles: **1,157**
 - Profiles with supporting requirements: **0**
 - Unresolved electrical conflicts: **0**
 - Locally available manufacturer PDF documents discovered: **0**
