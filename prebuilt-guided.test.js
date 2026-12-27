@@ -18,6 +18,7 @@ test('guided project mode persists progress and exposes each learning phase',()=
  assert.match(ui,/aria-valuenow/)
  assert.match(ui,/state\.auditMessage/)
  assert.match(ui,/CircuitGuard checked the imported project/)
+ assert.match(ui,/state\.knowledge===true\|\|state\.knowledge==='passed'/)
 })
 
 test('Pre-built learning motion is scoped and reduced-motion safe',()=>{
