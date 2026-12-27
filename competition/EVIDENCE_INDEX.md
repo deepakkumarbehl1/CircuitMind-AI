@@ -168,3 +168,7 @@ The previous assistant response and the current thread’s prior prompts are par
 ## Final release reconciliation
 
 [Release integration audit](RELEASE_INTEGRATION_AUDIT.md) records branch and worktree preservation, security checks and the final browser demonstration. [Visual and manufacturer report](FINAL_VISUAL_AND_MANUFACTURER_CHECK.md) records 534 passing tests, fresh screenshots, scoped source checks and remaining limitations. [Demo artifacts](verification/final-release-demo/report.json) include the project, generated sketch, wire animation and correction evidence.
+
+## Configurable origins and Pre-built Studio integration
+
+[Pre-built Studio verification](verification/prebuilt-studio/README.md) records the integrated Academy-adjacent workspace, seven editable projects, source-bound artwork, browser journeys and explicit unsupported capabilities. The origin portability tests cover `127.0.0.1`, `localhost`, a custom deployment host and hostile-origin rejection. Startup smoke tests cover optional resource failure and timeout while keeping core Studio available.

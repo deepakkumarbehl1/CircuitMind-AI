@@ -150,7 +150,10 @@ async function main(){
     assert.deepEqual((await stored()).wires,corrected.wires)
     assert.match(await page.locator('#findings').textContent(),/wiring bypasses this fuse/)
    }
-   if(scenario==='optional unavailable'||scenario==='optional timeout')await page.getByText('Electrical Intelligence could not load.',{exact:false}).waitFor({state:'attached',timeout:9000})
+   if(scenario==='optional unavailable'||scenario==='optional timeout'){
+    await page.getByText(/Optional features unavailable|Electrical Intelligence is unavailable/, {exact:false}).first().waitFor({state:'attached',timeout:9000})
+    assert.equal(await page.locator('html').getAttribute('data-degraded'),'optional')
+   }
    if(scenario==='invalid saved workspace'){
     assert.match(await page.locator('#startupStatus').innerText(),/will not overwrite/)
     assert.equal(await page.evaluate(()=>localStorage.cmWorkspace),'{"projects":[]}')

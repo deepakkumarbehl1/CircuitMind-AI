@@ -7,6 +7,7 @@ const discoveryFixtures=JSON.parse(fs.readFileSync(__dirname+'/discovery-fixture
 const {compile,compileProject}=require('./compiler')
 files.set('/firmware.js','firmware.js')
 files.set('/physical-firmware.js','physical-firmware.js')
+files.set('/runtime-origin.js','runtime-origin.js')
 files.set('/documentation.js','documentation.js')
 // Resolve the already-installed browser bundle through Node's module search path.
 // This keeps isolated worktrees portable without copying or reinstalling node_modules.
@@ -59,6 +60,7 @@ for(const layout of require('./board-layouts.js')){
 files.set('/source-pin-repairs.js','source-pin-repairs.js')
 files.set('/workspace-polish.css','workspace-polish.css')
 files.set('/workspace-polish.js','workspace-polish.js')
+for(const file of ['prebuilt-studio.js','prebuilt-studio-ui.js','prebuilt-studio.css'])files.set('/'+file,file)
 files.set('/source-internal-buses.js','source-internal-buses.js')
 files.set('/source-label-repairs.js','source-label-repairs.js')
 files.set('/pin-map.js','pin-map.js')
@@ -103,13 +105,20 @@ function createServer(key=process.env.OPENROUTER_API_KEY,request=fetch,guard=req
  res.setHeader?.('Referrer-Policy','no-referrer')
  res.setHeader?.('X-Content-Type-Options','nosniff')
  const send=(status,obj)=>{res.writeHead(status,{'Content-Type':'application/json','Cache-Control':'no-store'});res.end(JSON.stringify(obj))}
- if(req.headers.host!==host)return send(403,{})
+ const configuredHost=String(host)
+ const configuredPort=configuredHost.includes(':')?configuredHost.slice(configuredHost.lastIndexOf(':')+1):''
+ const allowedHosts=new Set([configuredHost])
+ if(configuredPort&&/^(?:127\.0\.0\.1|localhost)$/.test(configuredHost.split(':')[0])){
+  allowedHosts.add('127.0.0.1:'+configuredPort)
+  allowedHosts.add('localhost:'+configuredPort)
+ }
+ if(!allowedHosts.has(req.headers.host))return send(403,{})
  const file=files.get(req.url)
  if(file){
  const filename=path.isAbsolute(file)?file:__dirname+'/'+file
  const ext=String(file).toLowerCase().match(/\.[a-z0-9]+$/)?.[0]||''
  const contentType={'.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8','.json':'application/json; charset=utf-8','.mjs':'text/javascript; charset=utf-8','.html':'text/html; charset=utf-8','.svg':'image/svg+xml','.png':'image/png','.jpg':'image/jpeg','.jpeg':'image/jpeg','.webp':'image/webp'}[ext]||'application/octet-stream'
- try{return await sendStatic(req,res,filename,contentType,file==='index.html'?{transform:content=>content.toString().replace('<script src=engine.js>','<script src=fflate.js></script><script src=documentation.js></script><script src=engine.js>').replace('<button id=exportBtn>Export project ↓</button>','<button id=exportBtn>Export project ↓</button><button id=documentationBtn type="button">Documentation & exports</button>').replace('</header>','</header><dialog id=documentationDialog aria-labelledby=documentationTitle><form method="dialog" class="export-form"><div class="appearance-heading"><div><h2 id="documentationTitle">Project documentation & exports</h2><p>Generated from saved topology and deterministic findings. Unknown values remain marked for review.</p></div><button value="cancel">Close</button></div><div id="documentationPreview" class="export-preview"></div><section class="export-actions"><button type="button" data-export="report">Report PDF</button><button type="button" data-export="bom">BOM CSV</button><button type="button" data-export="wiring">Wiring CSV</button><button type="button" data-export="svg">Diagram SVG</button><button type="button" data-export="json">Portable project JSON</button></section></form></dialog>')}:{})}
+ try{return await sendStatic(req,res,filename,contentType,file==='index.html'?{transform:content=>content.toString().replace('<link rel=stylesheet href=workspace-polish.css>','<link rel=stylesheet href=workspace-polish.css><link rel=stylesheet href=prebuilt-studio.css>').replace('<script src=engine.js>','<script src=fflate.js></script><script src=documentation.js></script><script src=engine.js>').replace('<button id=exportBtn>Export project ↓</button>','<button id=exportBtn>Export project ↓</button><button id=documentationBtn type="button">Documentation & exports</button>').replace('</header>','</header><dialog id=documentationDialog aria-labelledby=documentationTitle><form method="dialog" class="export-form"><div class="appearance-heading"><div><h2 id="documentationTitle">Project documentation & exports</h2><p>Generated from saved topology and deterministic findings. Unknown values remain marked for review.</p></div><button value="cancel">Close</button></div><div id="documentationPreview" class="export-preview"></div><section class="export-actions"><button type="button" data-export="report">Report PDF</button><button type="button" data-export="bom">BOM CSV</button><button type="button" data-export="wiring">Wiring CSV</button><button type="button" data-export="svg">Diagram SVG</button><button type="button" data-export="json">Portable project JSON</button></section></form></dialog>')}:{})}
  catch{return send(404,{error:'Application resource unavailable.'})}
  }
  if(req.url.startsWith('/assets/parts/')){
@@ -118,7 +127,7 @@ function createServer(key=process.env.OPENROUTER_API_KEY,request=fetch,guard=req
   try{let assetPath=__dirname+'/assets/parts/'+name;if(!fs.existsSync(assetPath))assetPath=assetPath.slice(0,-4)+(name.endsWith('.png')?'.svg':'.png');const type=assetPath.endsWith('.png')?'image/png':'image/svg+xml';return await sendStatic(req,res,assetPath,type,{immutable:true})}catch{return send(404,{})}
  }
 if(!['/session','/login','/register','/logout','/compile','/compile-project','/quota','/explain','/discover','/datasheet','/document','/enrich','/enrich-rows'].includes(req.url))return send(404,{})
- if(req.method!=='POST'||req.headers.origin!=='http://'+host||req.headers['content-type']!=='application/json')return send(403,{})
+ if(req.method!=='POST'||!allowedHosts.has(String(req.headers.origin||'').replace(/^https?:\/\//,''))||req.headers['content-type']!=='application/json')return send(403,{})
  try{if(await guard(req,res,send)!==true)return}catch{return send(500,{error:'Local access unavailable.'})}
  if(req.url==='/compile'){
   try{

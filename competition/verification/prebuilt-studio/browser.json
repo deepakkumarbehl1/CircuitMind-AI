@@ -1,0 +1,100 @@
+{
+  "projects": [
+    {
+      "id": "climate",
+      "name": "Climate logger",
+      "loads": 2,
+      "wires": 4,
+      "valid": true,
+      "firmware": true,
+      "firmwareErrors": [],
+      "simulation": null
+    },
+    {
+      "id": "humidity",
+      "name": "Humidity monitor",
+      "loads": 2,
+      "wires": 4,
+      "valid": true,
+      "firmware": true,
+      "firmwareErrors": [],
+      "simulation": null
+    },
+    {
+      "id": "divider",
+      "name": "DC voltage divider",
+      "loads": 3,
+      "wires": 3,
+      "valid": true,
+      "firmware": false,
+      "firmwareErrors": [
+        "Unsupported controller platform: Virtual circuit."
+      ],
+      "simulation": {
+        "ok": true,
+        "voltages": {
+          "0": 0,
+          "N1": 3,
+          "N2": 1.5
+        }
+      },
+      "pointerRewired": true,
+      "simulationUi": true
+    },
+    {
+      "id": "dual-climate",
+      "name": "Dual climate station",
+      "loads": 3,
+      "wires": 8,
+      "valid": true,
+      "firmware": true,
+      "firmwareErrors": [],
+      "simulation": null
+    },
+    {
+      "id": "distance",
+      "name": "Distance monitor",
+      "loads": 2,
+      "wires": 4,
+      "valid": true,
+      "firmware": false,
+      "firmwareErrors": [
+        "No verified firmware driver for Adafruit VL53L0X Time of Flight Distance Sensor."
+      ],
+      "simulation": null
+    },
+    {
+      "id": "range-hub",
+      "name": "Environmental ranging hub",
+      "loads": 4,
+      "wires": 12,
+      "valid": true,
+      "firmware": false,
+      "firmwareErrors": [
+        "No verified firmware driver for Adafruit VL53L0X Time of Flight Distance Sensor."
+      ],
+      "simulation": null
+    },
+    {
+      "id": "analog-loop",
+      "name": "Analog loopback bench",
+      "loads": 3,
+      "wires": 9,
+      "valid": true,
+      "firmware": false,
+      "firmwareErrors": [
+        "No verified firmware driver for Adafruit MCP4725 Breakout Board - 12-Bit DAC.",
+        "No verified firmware driver for Adafruit ADS1115 16Bit I2C ADC."
+      ],
+      "simulation": null
+    }
+  ],
+  "persistence": {
+    "active": "Analog loopback bench",
+    "id": "analog-loop",
+    "wires": 9,
+    "storedProjects": 8,
+    "originalPreserved": true
+  },
+  "errors": []
+}

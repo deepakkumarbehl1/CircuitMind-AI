@@ -303,3 +303,7 @@ The [production demo](verification/final-release-demo/report.json) created and w
 The npm audit reported zero known vulnerabilities. The high-confidence secret-pattern scan found no matches in its stated scope. Full assembled-board manufacturer verification remains incomplete, and competition eligibility and physical hardware remain owner checks. No additional model identity, reasoning configuration or token usage was independently available for this session.
 
 The [clean checkout](verification/final-release-demo/clean-checkout.json) passed standard offline installation, real HTTP startup, notice hash verification and the handler-routed release browser journey at `5e27da51`.
+
+## Configurable origins and integrated Pre-built Studio
+
+The main repository now accepts the configured host plus the safe localhost alias on the configured port. Browser-side feature gates use HTTP(S) same-origin capability checks, while API requests retain exact Host and Origin allowlisting. Focused tests passed for `127.0.0.1`, `localhost`, a custom deployment-style hostname and hostile-origin rejection. Optional electrical modules now report a degraded state without preventing core Studio startup. The integrated [Pre-built Studio evidence](verification/prebuilt-studio/README.md) records seven data-driven editable projects, real component artwork and terminal mappings, browser search/navigation/wiring/save/reload checks, and explicit firmware/simulation limitations.

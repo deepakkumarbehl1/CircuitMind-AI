@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pre-built Studio · CircuitMind AI draft</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#10131b;color:#e9edf5;font:14px/1.5 Inter,Segoe UI,system-ui,sans-serif}button,input{font:inherit}button{cursor:pointer;color:inherit}button:focus-visible,input:focus-visible{outline:2px solid #9cbbff;outline-offset:3px}.shell{min-height:100vh;display:grid;grid-template-columns:224px minmax(0,1fr)}aside{background:#151923;border-right:1px solid #282e3d;padding:26px 16px;display:flex;flex-direction:column;gap:5px}.brand{display:flex;align-items:center;gap:11px;padding:0 8px 34px;font-size:19px;font-weight:700;letter-spacing:-.8px}.logo{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:linear-gradient(135deg,#80a5ff,#7456e9);color:white;font-size:22px}.nav{display:flex;align-items:center;gap:12px;border:1px solid transparent;border-radius:10px;background:none;text-align:left;padding:11px 12px;color:#a7b0c2;font-weight:550}.nav:hover{background:#222938;color:#fff}.nav.active{background:#26334d;border-color:#405779;color:#bcd3ff}.nav svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.side-label{padding:20px 12px 6px;font-size:10px;letter-spacing:1.7px;color:#788399;font-weight:700}.side-foot{margin-top:auto;color:#778398;font-size:11px;padding:25px 10px}.main{min-width:0}.top{height:64px;border-bottom:1px solid #282e3d;display:flex;align-items:center;justify-content:space-between;padding:0 36px;color:#aab5c8}.draft{border:1px solid #3c465b;background:#1c2230;border-radius:20px;padding:4px 11px;font-size:11px;color:#b9c8e1}.content{max-width:1250px;margin:auto;padding:34px 38px 60px}.hero{position:relative;overflow:hidden;border:1px solid #344467;background:radial-gradient(ellipse at 85% 10%,#314a77 0%,transparent 47%),linear-gradient(120deg,#202a40,#1a2031 65%,#222c47);border-radius:20px;padding:34px 32px;min-height:190px}.hero:after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.16;background-image:radial-gradient(#a9c8ff 1px,transparent 1px);background-size:18px 18px;mask-image:linear-gradient(to right,transparent 20%,#000)}.eyebrow{font-size:11px;letter-spacing:1.8px;text-transform:uppercase;font-weight:700;color:#a7c4ff}.hero h1{font-size:clamp(31px,4vw,49px);letter-spacing:-2.4px;line-height:1.12;margin:10px 0}.hero p{color:#b6c2d8;max-width:570px;margin:0;font-size:15px}.levels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:24px 0 30px}.level{background:#191e2a;border:1px solid #30384a;border-radius:14px;text-align:left;padding:15px 16px;transition:.18s}.level:hover,.card:hover{border-color:#627ba9;transform:translateY(-2px)}.level[aria-selected=true]{background:#222e45;border-color:#719cff;box-shadow:0 0 0 1px #719cff44}.level b{display:block;font-size:16px;margin:6px 0 2px}.level small{color:#a5b1c7}.level .symbol{font-size:18px;color:#a7c4ff}.section-head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin-bottom:17px}.section-head h2{font-size:25px;letter-spacing:-.8px;margin:0}.muted{color:#9daac0}.search{background:#191e2a;border:1px solid #323b4f;border-radius:10px;padding:10px 13px;color:#e9edf5;width:190px}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.card{background:#191e29;border:1px solid #30384a;border-radius:15px;overflow:hidden;text-align:left;padding:0;transition:.18s;display:flex;flex-direction:column}.art{height:135px;display:grid;place-items:center;background:radial-gradient(ellipse at center,#344462,#202838 72%);border-bottom:1px solid #30384a}.art svg{width:90%;height:115px;filter:drop-shadow(0 6px 8px #0005)}.card-body{padding:15px 16px 17px;flex:1;display:flex;flex-direction:column}.tag{align-self:flex-start;background:#263953;color:#a8caff;border-radius:20px;font-size:10px;font-weight:700;padding:3px 9px;text-transform:uppercase;letter-spacing:.6px}.card h3{font-size:18px;margin:9px 0 3px;letter-spacing:-.5px}.card p{color:#aab5c8;font-size:13px;margin:0 0 12px}.meta{border-top:1px solid #30384a;padding-top:10px;color:#a7b9d5;font-size:12px;margin-top:auto;display:flex;justify-content:space-between}.empty{color:#aab5c8;padding:25px}dialog{background:#1b2230;color:#e9edf5;border:1px solid #43516b;border-radius:20px;padding:24px;max-width:min(480px,92vw);width:100%;box-shadow:0 18px 80px #0008}dialog::backdrop{background:#090c14bb}dialog h2{margin:8px 0;font-size:25px}.actions{display:flex;gap:10px;justify-content:flex-end;margin-top:20px}.primary,.secondary{padding:9px 14px;border-radius:9px;border:1px solid #43516b;background:#242d3e}.primary{background:#87a9ff;color:#10192b;border-color:#87a9ff;font-weight:700}.parts{padding:0;list-style:none}.parts li{background:#242d3e;border-radius:8px;padding:8px 12px;margin:5px 0;display:flex;justify-content:space-between}.notice{color:#a7b8d2;font-size:12px}.other{padding:30px;border:1px solid #30384a;border-radius:16px;background:#191e29}.other h2{margin-top:0}@media(max-width:1050px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.content{padding:24px}.shell{grid-template-columns:185px minmax(0,1fr)}}@media(max-width:700px){.shell{display:block}aside{padding:10px;flex-direction:row;overflow:auto}.brand{padding:0 8px;white-space:nowrap}.side-label,.side-foot,.nav svg{display:none}.nav{white-space:nowrap}.top{padding:0 16px}.content{padding:16px}.levels,.grid{grid-template-columns:1fr}.section-head{align-items:start;flex-direction:column}.search{width:100%}}
+</style>
+</head>
+<body>
+<div class="shell">
+<aside>
+<div class="brand"><span class="logo">⌘</span>CircuitMind</div>
+<div class="side-label">Workspace</div>
+<div id="nav"></div>
+<div class="side-foot">CircuitMind AI · Design concept</div>
+</aside>
+<main class="main">
+<header class="top"><span id="crumb">Workspace / Pre-built Studio</span><span class="draft">Interactive draft</span></header>
+<div class="content" id="content"></div>
+</main>
+</div>
+<dialog id="detail"><div id="detailBody"></div><div class="actions"><button class="secondary" id="close">Close</button><button class="primary" id="open">Open in Circuit Studio</button></div></dialog>
+<script>
+const icons={
+ Home:'<path d="m3 10 9-7 9 7v10h-6v-6H9v6H3z"/>',
+ Academy:'<path d="m2 9 10-5 10 5-10 5zM6 12v5c4 3 8 3 12 0v-5"/>',
+ 'Pre-built Studio':'<rect x="3" y="4" width="18" height="16" rx="3"/><path d="M7 9h4v6H7zM15 9h3m-3 4h3m-3 4h3"/>',
+ 'Circuit Studio':'<circle cx="5" cy="6" r="2"/><circle cx="19" cy="18" r="2"/><path d="M7 6h7v12h3"/>',
+ Simulation:'<path d="M2 13h5l3-8 4 15 3-7h5"/>',
+ Test:'<path d="m5 12 5 5L20 6"/>'
+};
+const levels=['Beginner','Intermediate','Advanced'];
+const projects=[
+ ['LED Blink','Beginner','Learn digital outputs with a simple blinking LED.',['Arduino Uno','LED','220 Ω resistor','Breadboard'],15,'led'],
+ ['Button Counter','Beginner','Read a push button and count presses.',['Arduino Uno','Push button','10 kΩ resistor','LED'],25,'button'],
+ ['Temperature Monitor','Beginner','Read a sensor and display the temperature.',['ESP32','BME280 sensor','Jumper wires'],30,'sensor'],
+ ['Smart Light','Intermediate','Control lighting using ambient light readings.',['ESP32','Photoresistor','LED','10 kΩ resistor'],45,'led'],
+ ['Servo Controller','Intermediate','Practice PWM with a position-controlled servo.',['Arduino Uno','Servo','5 V supply'],50,'motor'],
+ ['Weather Station','Intermediate','Combine multiple sensors and a display.',['ESP32','BME280 sensor','OLED display'],60,'sensor'],
+ ['Robot Drive','Advanced','Coordinate motors, power and control signals.',['ESP32','Motor driver','DC motors','Protected battery'],120,'motor'],
+ ['Sensor Network','Advanced','Connect multiple sensing nodes over a bus.',['ESP32 boards','I²C sensors','Power supply'],150,'sensor'],
+ ['Motion Platform','Advanced','Plan a multi-axis control architecture.',['RP2040','Motor drivers','Encoders','Power supply'],180,'button']
+];
+let level='Beginner',page='Pre-built Studio',query='',selected;
+const nav=document.getElementById('nav'),content=document.getElementById('content');
+function art(kind){
+ const board='<rect x="48" y="25" width="111" height="65" rx="7" fill="#146d82" stroke="#66b5c4"/><rect x="74" y="37" width="37" height="34" rx="3" fill="#202632" stroke="#8396a6"/><rect x="41" y="42" width="15" height="24" rx="2" fill="#bcc8d3"/>'+Array.from({length:10},(_,i)=>'<circle cx="'+(63+i*9)+'" cy="30" r="2.3" fill="#dcb96c"/><circle cx="'+(63+i*9)+'" cy="85" r="2.3" fill="#dcb96c"/>').join('');
+ const extra=kind==='led'?'<path d="M174 67v18m9-18v18" stroke="#bbc8d4" stroke-width="2"/><path d="M170 68V53a9 9 0 0 1 18 0v15z" fill="#ff657d" stroke="#ff9ca8"/>':kind==='sensor'?'<rect x="166" y="38" width="33" height="37" rx="4" fill="#6551a7" stroke="#b1a2f1"/><rect x="175" y="48" width="15" height="15" rx="2" fill="#242833"/>':kind==='motor'?'<rect x="164" y="43" width="32" height="29" rx="7" fill="#aebbc8"/><path d="M195 57h13" stroke="#d2dbe4" stroke-width="5"/>':'<rect x="169" y="45" width="28" height="27" rx="4" fill="#303743" stroke="#8c9bb0"/><circle cx="183" cy="58" r="8" fill="#c3cdd7"/>';
+ return '<svg viewBox="0 0 230 115" aria-hidden="true"><path d="M145 43h14v-8h15v10m-29 28h17v12h17V68" fill="none" stroke="#85a9ed" stroke-width="2.5" stroke-linecap="round"/>'+board+extra+'</svg>';
+}
+function renderNav(){
+ nav.innerHTML=['Home','Academy','Pre-built Studio','Circuit Studio','Simulation','Test'].map(n=>'<button class="nav '+(n===page?'active':'')+'" data-page="'+n+'">'+ '<svg viewBox="0 0 24 24">'+icons[n]+'</svg>'+n+'</button>').join('');
+ nav.querySelectorAll('button').forEach(b=>b.onclick=()=>{page=b.dataset.page;query='';render()});
+}
+function render(){
+ renderNav();document.getElementById('crumb').textContent='Workspace / '+page;
+ if(page!=='Pre-built Studio'){content.innerHTML='<div class="other"><div class="eyebrow">Navigation preview</div><h2>'+page+'</h2><p class="muted">This draft focuses on Pre-built Studio. Select it below Academy to explore project levels.</p><button class="primary" id="back">Visit Pre-built Studio</button></div>';document.getElementById('back').onclick=()=>{page='Pre-built Studio';render()};return}
+ content.innerHTML='<section class="hero"><div class="eyebrow">Curated engineering projects</div><h1>Pre-built Studio</h1><p>Explore ready-to-build circuits, discover the parts you need, and learn at your own pace.</p></section><div class="levels" role="tablist" aria-label="Project difficulty"></div><div class="section-head"><div><h2 id="heading"></h2><div class="muted" id="sub"></div></div><input class="search" id="search" placeholder="Search projects…" aria-label="Search projects"></div><div class="grid" id="cards"></div>';
+ const descriptions=['Start with simple circuits','Combine sensors and control','Build complex systems'];
+ content.querySelector('.levels').innerHTML=levels.map((l,i)=>'<button role="tab" aria-selected="'+(l===level)+'" class="level" data-level="'+l+'"><span class="symbol">'+['◈','◉','✦'][i]+'</span><b>'+l+'</b><small>'+descriptions[i]+'</small></button>').join('');
+ content.querySelectorAll('.level').forEach(b=>b.onclick=()=>{level=b.dataset.level;query='';render()});
+ const search=document.getElementById('search');search.value=query;search.oninput=()=>{query=search.value;cards()};cards();
+}
+function cards(){
+ const list=projects.filter(p=>p[1]===level&&p[0].toLowerCase().includes(query.toLowerCase()));
+ document.getElementById('heading').textContent=level+' projects';
+ document.getElementById('sub').textContent=list.length+' curated projects · Select a card to explore';
+ const host=document.getElementById('cards');
+ host.innerHTML=list.length?list.map(p=>'<button class="card" data-id="'+projects.indexOf(p)+'"><div class="art">'+art(p[5])+'</div><div class="card-body"><span class="tag">'+p[1]+'</span><h3>'+p[0]+'</h3><p>'+p[2]+'</p><div class="meta"><span>◷ '+p[4]+' min</span><span>'+p[3].length+' parts →</span></div></div></button>').join(''):'<p class="empty">No matching projects. Try another search.</p>';
+ host.querySelectorAll('.card').forEach(b=>b.onclick=()=>{selected=projects[+b.dataset.id];detailBody.innerHTML='<div class="art">'+art(selected[5])+'</div><div class="eyebrow">'+selected[1]+' project</div><h2>'+selected[0]+'</h2><p class="muted">'+selected[2]+'</p><b>Parts you will need</b><ul class="parts">'+selected[3].map(p=>'<li>'+p+'</li>').join('')+'</ul><p class="notice">Design preview: the real version would open an editable circuit with guided wiring and supported firmware.</p>';detail.showModal()});
+}
+const detail=document.getElementById('detail'),detailBody=document.getElementById('detailBody');
+document.getElementById('close').onclick=()=>detail.close();
+document.getElementById('open').onclick=()=>{detail.close();page='Circuit Studio';render();content.querySelector('.notice')?.remove();content.querySelector('.other').insertAdjacentHTML('beforeend','<p class="notice">Draft preview for '+selected[0]+'. No project was created.</p>')};
+render();
+</script>
+</body>
+</html>

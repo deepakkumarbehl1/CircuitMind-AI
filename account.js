@@ -6,7 +6,7 @@ async function accountRequest(path,data={}){
  account.textContent=result.active?'Sign out':'Sign in'
  return result
 }
-if(location.origin==='http://127.0.0.1:4178'){
+if(window.CircuitMindRuntime?.canUseServer?.()){
  account.hidden=false
  accountRequest('session').catch(()=>{})
  account.onclick=async()=>{

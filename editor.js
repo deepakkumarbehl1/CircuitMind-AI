@@ -132,7 +132,7 @@ if(exportButton)exportButton.onclick=()=>{
 buildButton.onclick=async()=>{
  const epoch=editEpoch
  const output=$('buildOutput')
- if(location.origin!=='http://127.0.0.1:4178'){output.textContent='Run node server.js and open http://127.0.0.1:4178 for compilation.';return}
+ if(!window.CircuitMindRuntime?.canUseServer?.()){output.textContent='Open CircuitMind through its web server for compilation.';return}
  building=true;drawCode()
  output.textContent='Compiling for '+generated.target+'… First builds may take several minutes.'
  try{
@@ -160,7 +160,7 @@ if(projectBuildButton)projectBuildButton.onclick=async()=>{
  if(codeBox.value!==original){output.textContent='Save or export the edited current sketch before compiling all generated controllers.';return}
  const plan=typeof generateFirmwareProject==='function'?generateFirmwareProject(project):null
  if(!plan||!plan.ready){output.textContent=(plan?.errors||['Project firmware preflight failed.']).join('\n');return}
- if(location.origin!=='http://127.0.0.1:4178'){output.textContent='Run node server.js and open http://127.0.0.1:4178 for compilation.';return}
+ if(!window.CircuitMindRuntime?.canUseServer?.()){output.textContent='Open CircuitMind through its web server for compilation.';return}
  projectBuildButton.disabled=true;output.textContent='Compiling all controller sketches…'
  try{const response=await fetch('/compile-project',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({project})});const result=await response.json();output.textContent=result.error||result.results.map(item=>item.name+' · '+(item.ok?'Build passed · No upload':'Build failed')+'\n'+(item.log||item.diagnostics?.map(d=>d.message).join('\n')||'')).join('\n\n')}
  catch{output.textContent='Local project compiler unavailable. Check that the CircuitMind server is running.'}

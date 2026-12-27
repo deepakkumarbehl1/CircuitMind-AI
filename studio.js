@@ -66,6 +66,7 @@ function constructIdeShell(){
  academyView.hidden=true
  academyView.innerHTML='<div class="academy-intro"><small>ENGINEERING ACADEMY</small><h1>Learn by building.</h1><p>Practice with your current circuit and get grounded feedback from the engineering checks.</p><button type="button" data-go="Architect" class="primary">Open Circuit Studio</button></div>'
  viewHost.append(academyView)
+ const prebuiltView=document.createElement('section');prebuiltView.id='Prebuilt';prebuiltView.hidden=true;viewHost.append(prebuiltView)
  const reviewIntro=document.createElement('section')
  reviewIntro.id='reviewIntro'
  reviewIntro.className='review-intro'
@@ -1417,10 +1418,11 @@ const icons={Overview:'M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z',St
 const icon=k=>'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="'+icons[k]+'"/></svg>'
 icons.Academy='M4 5h7v15H4z M13 5h7v15h-7z M8 9h1m8 0h1M8 13h1m8 0h1'
 icons.Firmware='M8 6L2 12L8 18M16 6L22 12L16 18M14 3L10 21'
-const workspaceRoutes={Learn:'Overview',Architect:'Studio',Build:'Power',Simulate:'Studio',Code:'Firmware',Review:'Overview',Academy:'Academy'}
+icons.Prebuilt='M3 5h18v14H3z M7 9v6H7z M15 9h3m-3 4h3'
+const workspaceRoutes={Learn:'Overview',Architect:'Studio',Build:'Power',Simulate:'Studio',Code:'Firmware',Review:'Overview',Academy:'Academy',Prebuilt:'Prebuilt'}
 const pages=Object.keys(workspaceRoutes)
 const legacyRoutes={Overview:'Learn',Studio:'Architect',Firmware:'Code',Power:'Build',Tutor:'Learn',
- dashboard:'Learn',home:'Learn',main:'Learn',academy:'Academy',circuit:'Architect','circuit-studio':'Architect',
+ dashboard:'Learn',home:'Learn',main:'Learn',academy:'Academy','pre-built-studio':'Prebuilt','prebuilt-studio':'Prebuilt',circuit:'Architect','circuit-studio':'Architect',
  electrical:'Review',simulator:'Simulate','firmware-studio':'Code'}
 const routeKey=value=>{
  const raw=decodeURIComponent(String(value||'')).trim().replace(/^#+/,'').replace(/^\/+|\/+$/g,'').split(/[?#]/)[0]
@@ -1429,22 +1431,23 @@ const routeKey=value=>{
  const old=Object.keys(legacyRoutes).find(key=>key.toLowerCase()===raw.toLowerCase())
  return old?legacyRoutes[old]:'Learn'
 }
-const navLabels={Learn:'Home',Architect:'Circuit Studio',Build:'Build Planner',Simulate:'Simulation Lab',Code:'Firmware Studio',Review:'Engineering Review',Academy:'Academy'}
+const navLabels={Learn:'Home',Architect:'Circuit Studio',Build:'Build Planner',Simulate:'Simulation Lab',Code:'Firmware Studio',Review:'Engineering Review',Academy:'Academy',Prebuilt:'Pre-built Studio'}
 $('nav').innerHTML='<strong aria-label="CircuitMind AI">⌘</strong>'+pages.map(k=>'<button aria-label="'+k+'" data-go="'+k+'" title="'+navLabels[k]+'">'+icon(k)+'<span>'+navLabels[k]+'</span></button>').join('')
 function go(k){
  if($('projectMenu'))$('projectMenu').open=false
  if(document.querySelector('.canvas-more'))document.querySelector('.canvas-more').open=false
  k=routeKey(k)
  const route=workspaceRoutes[k]
- for(const page of ['Overview','Studio','Firmware','Power','Tutor','Academy'])$(page).hidden=page!==route
+ if(k==='Prebuilt')window.CircuitMindPrebuiltUI?.show()
+ for(const page of ['Overview','Studio','Firmware','Power','Tutor','Academy','Prebuilt'])$(page).hidden=page!==route
  for(const btn of $('nav').querySelectorAll('button'))btn.classList.toggle('active',btn.dataset.go===k)
- const labels={Learn:'Home',Architect:'Architect · Circuit Studio',Build:'Build · Circuit construction',Simulate:'Simulate · Numerical instruments',Code:'Code · Firmware Studio',Review:'Review · Engineering checks',Academy:'Academy · Guided learning'}
+ const labels={Learn:'Home',Architect:'Architect · Circuit Studio',Build:'Build · Circuit construction',Simulate:'Simulate · Numerical instruments',Code:'Code · Firmware Studio',Review:'Review · Engineering checks',Academy:'Academy · Guided learning',Prebuilt:'Pre-built Studio'}
  $('title').textContent=labels[k]
  $('workspaceHint').textContent={Learn:'Current project and workspace shortcuts.',Architect:'Choose physical variants and build topology on the shared canvas.',Build:'Construct the circuit on the shared canvas; power analysis stays in the inspector.',Simulate:'Start the numerical engine and connect virtual instruments to nodes or branches.',Code:'Generate, review and export firmware from the current topology.',Review:'Inspect deterministic findings, evidence and unresolved requirements.',Academy:'Practice engineering on the shared project.'}[k]
  if($('workspaceMode'))$('workspaceMode').textContent=labels[k]
  if($('workspaceModeHint'))$('workspaceModeHint').textContent=$('workspaceHint').textContent
  const headerTitle=document.querySelector('main>header>strong')
- if(headerTitle)headerTitle.textContent=({Learn:'Home',Architect:'Circuit Studio',Build:'Build Planner',Simulate:'Simulation Lab',Code:'Firmware Studio',Review:'Engineering Review',Academy:'Academy'})[k]||k
+ if(headerTitle)headerTitle.textContent=({Learn:'Home',Architect:'Circuit Studio',Build:'Build Planner',Simulate:'Simulation Lab',Code:'Firmware Studio',Review:'Engineering Review',Academy:'Academy',Prebuilt:'Pre-built Studio'})[k]||k
  if($('ideComponentCount'))$('ideComponentCount').textContent=d.loads.length
  if($('ideConnectionCount'))$('ideConnectionCount').textContent=String(typeof Parts!=='undefined'?Parts.edges(d).length:(d.wires||[]).length)
  if($('ideStatus'))$('ideStatus').textContent='Ready · '+k
@@ -1452,7 +1455,7 @@ function go(k){
  if(frame)frame.dataset.library=k==='Architect'?'open':'closed'
  const main=document.querySelector('main')
  if(main)main.dataset.route=k
- if(main)main.dataset.nav=['Learn','Review'].includes(k)?'expanded':'collapsed'
+ if(main)main.dataset.nav=['Learn','Review','Prebuilt'].includes(k)?'expanded':'collapsed'
  if(k!=='Simulate')$('instrumentDrawer').hidden=true
  const findingsPanel=$('findings')?.closest('aside')
  if(findingsPanel){
@@ -1475,7 +1478,7 @@ function go(k){
    else $('inspectorRail').append(node)
   }
  }
- if(main)main.dataset.inspector=['Review','Build'].includes(k)||(!['Learn','Academy'].includes(k)&&Boolean(d.loads?.[idx]))?'open':'collapsed'
+ if(main)main.dataset.inspector=['Review','Build'].includes(k)||(!['Learn','Academy','Prebuilt'].includes(k)&&Boolean(d.loads?.[idx]))?'open':'collapsed'
  if($('architect'))$('architect').hidden=k!=='Build'
  if($('architecturePanel')){$('architecturePanel').hidden=k!=='Build';if(k!=='Build')$('architecturePanel').open=false}
  if($('system'))$('system').hidden=!['Build','Review'].includes(k)
@@ -1564,7 +1567,7 @@ function dashboard(){
 }
 for(const id of ['cloud','quota'])$(id).onclick=async()=>{
  const v=version
- if(location.origin!=='http://127.0.0.1:4178'){$('result').textContent='Start the local server using Setup & privacy above.';return}
+ if(!window.CircuitMindRuntime?.canUseServer?.()){$('result').textContent='Open CircuitMind through its web server to use the cloud tutor.';return}
  $('cloud').disabled=$('quota').disabled=true
  $('result').textContent='Contacting OpenRouter…'
  try{

@@ -1,0 +1,50 @@
+/* Pre-built Studio uses the same appearance tokens as the workspace. */
+#Prebuilt:not([hidden]){display:block!important}
+#Prebuilt{width:min(1240px,100%);margin:0 auto;padding:clamp(18px,3vw,40px);color:var(--text);box-sizing:border-box}
+main[data-route=Prebuilt] #workspaceContext{display:none!important}
+#Prebuilt .prebuilt-hero{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:22px;padding:clamp(26px,4vw,52px);min-height:180px;display:flex;align-items:center;background:linear-gradient(115deg,var(--surface),color-mix(in srgb,var(--accent) 19%,var(--surface-2)));box-shadow:0 8px 25px #0000000a}
+#Prebuilt .prebuilt-hero:after{content:"";position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(var(--accent) 1px,transparent 1px);background-size:19px 19px;mask-image:linear-gradient(to right,transparent 28%,#000 100%);opacity:.23}
+#Prebuilt .prebuilt-hero-copy{position:relative;z-index:1;max-width:620px}
+.prebuilt-eyebrow{color:var(--accent);text-transform:uppercase;letter-spacing:.16em;font-size:11px;font-weight:750}
+#Prebuilt h1{font-size:clamp(32px,4vw,54px);line-height:1.08;letter-spacing:-.055em;margin:10px 0 12px;color:var(--text)}
+#Prebuilt p,.prebuilt-dialog p{color:var(--text);opacity:.78;line-height:1.55}
+#Prebuilt .prebuilt-levels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:22px 0 30px}
+#Prebuilt .prebuilt-level,#Prebuilt .prebuilt-card{border:1px solid var(--line);background:var(--surface);color:var(--text);text-align:left;cursor:pointer;transition:transform .16s,border-color .16s,box-shadow .16s}
+#Prebuilt .prebuilt-level{border-radius:15px;padding:15px 17px;display:flex;flex-direction:column;align-items:flex-start;gap:3px}
+#Prebuilt .prebuilt-level-icon{color:var(--accent);font-size:23px;line-height:1.3}
+#Prebuilt .prebuilt-level strong{font-size:16px;letter-spacing:-.02em}
+#Prebuilt .prebuilt-level small{font-size:12px;color:var(--text);opacity:.67}
+#Prebuilt .prebuilt-level[aria-pressed=true]{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,var(--surface));box-shadow:0 0 0 1px var(--accent)}
+#Prebuilt .prebuilt-level:hover,#Prebuilt .prebuilt-card:hover{border-color:var(--accent);transform:translateY(-2px);box-shadow:0 8px 18px #00000012}
+#Prebuilt .prebuilt-section-head{display:flex;justify-content:space-between;align-items:center;gap:15px;margin:0 0 16px}
+#Prebuilt h2,.prebuilt-dialog h2{font-size:clamp(23px,2.5vw,32px);letter-spacing:-.04em;margin:0;color:var(--text)}
+#Prebuilt .prebuilt-section-head p{font-size:13px;margin:3px 0 0}
+#Prebuilt .prebuilt-search{min-width:160px;max-width:240px;width:35%;padding:10px 13px;border:1px solid var(--line);border-radius:11px;background:var(--surface);color:var(--text)}
+#Prebuilt .prebuilt-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+#Prebuilt .prebuilt-card{padding:0;border-radius:16px;overflow:hidden;display:flex;flex-direction:column;min-width:0}
+.prebuilt-art{height:146px;display:flex;align-items:center;justify-content:center;gap:8px;padding:16px;background:radial-gradient(ellipse at center,color-mix(in srgb,var(--accent) 15%,var(--surface-2)),var(--surface-2));border-bottom:1px solid var(--line);overflow:hidden}
+.prebuilt-art-piece{display:grid;place-items:center;min-width:0;flex:1;height:100%}
+.prebuilt-art img{max-width:100%;max-height:110px;object-fit:contain;filter:drop-shadow(0 5px 6px #0003)}
+.prebuilt-art .art-unavailable:after{content:"Artwork unavailable";font-size:10px;color:var(--text)}
+#Prebuilt .prebuilt-card-body{padding:16px;display:flex;flex-direction:column;align-items:flex-start;flex:1;width:100%}
+.prebuilt-tag{color:var(--accent);background:color-mix(in srgb,var(--accent) 11%,var(--surface));border-radius:20px;padding:4px 9px;font-size:10px;font-weight:700;letter-spacing:.05em;text-transform:uppercase}
+#Prebuilt .prebuilt-card h3{font-size:19px;letter-spacing:-.035em;margin:10px 0 3px;color:var(--text)}
+#Prebuilt .prebuilt-card p{font-size:13px;margin:0 0 15px}
+#Prebuilt .prebuilt-card-foot{border-top:1px solid var(--line);padding-top:10px;margin-top:auto;width:100%;display:flex;justify-content:space-between;gap:8px;color:var(--text);font-size:12px}
+#Prebuilt .prebuilt-card-foot strong{color:var(--accent)}
+.prebuilt-dialog{position:fixed;max-width:min(530px,94vw);width:100%;max-height:90vh;overflow:auto;padding:24px;border:1px solid var(--line);border-radius:20px;background:var(--surface);color:var(--text);box-shadow:0 20px 70px #0004}
+.prebuilt-dialog::backdrop{background:#0b142499;backdrop-filter:blur(3px)}
+.prebuilt-dialog .prebuilt-art{border-radius:12px;margin:12px 0 20px;border:1px solid var(--line)}
+.prebuilt-dialog h3{font-size:16px;margin:18px 0 8px;color:var(--text)}
+.prebuilt-close{position:sticky;top:0;float:right;border:1px solid var(--line);background:var(--surface);border-radius:9px;color:var(--text);font-size:21px;width:34px;height:34px;cursor:pointer;z-index:2}
+.prebuilt-parts,.prebuilt-steps{color:var(--text);font-size:13px;line-height:1.6}
+.prebuilt-parts{list-style:none;padding:0}
+.prebuilt-parts li{display:flex;justify-content:space-between;gap:10px;padding:7px 10px;border-radius:8px;background:var(--surface-2);margin:4px 0}
+.prebuilt-parts a{color:var(--accent);white-space:nowrap}
+.prebuilt-open{width:100%;background:var(--accent);color:var(--bg);border:0;border-radius:10px;padding:12px;font-weight:700;cursor:pointer}
+.prebuilt-open:disabled{opacity:.6;cursor:wait}
+.prebuilt-note,.prebuilt-empty{font-size:12px!important;color:var(--text)}
+#Prebuilt button:focus-visible,.prebuilt-dialog button:focus-visible,.prebuilt-search:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+@media(max-width:1100px){#Prebuilt .prebuilt-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:650px){#Prebuilt .prebuilt-grid,#Prebuilt .prebuilt-levels{grid-template-columns:1fr}#Prebuilt .prebuilt-section-head{align-items:stretch;flex-direction:column}#Prebuilt .prebuilt-search{width:100%;max-width:none}}
+@media(prefers-reduced-motion:reduce){#Prebuilt .prebuilt-level,#Prebuilt .prebuilt-card{transition:none}}

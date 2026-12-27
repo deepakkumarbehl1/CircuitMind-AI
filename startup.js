@@ -86,20 +86,34 @@ $('scanProject').onclick=()=>{
 
 startCircuitMind()
 
-requestAnimationFrame(()=>setTimeout(()=>{
+requestAnimationFrame(()=>setTimeout(async()=>{
  if(document.documentElement.dataset.startup!=='ready')return
- window.loadCircuitMindScript('component-intelligence.js').then(()=>window.loadCircuitMindScript('enrichment.js')).then(()=>{
+ const failures=[]
+ const optional=async(name,task)=>{
+  try{return await task()}
+  catch(error){failures.push(name);console.warn('Optional CircuitMind module unavailable:',name,error);return null}
+ }
+ const intelligence=await optional('electrical intelligence',async()=>{
+  await window.loadCircuitMindScript('component-intelligence.js')
+  await window.loadCircuitMindScript('enrichment.js')
   if(typeof window.setElectricalInspectorLoad!=='function')throw Error('Electrical inspector unavailable')
   window.setElectricalInspectorLoad(d.loads[idx])
-  return Promise.allSettled(['electrical-validation-ui.js','supporting-requirements-ui.js','enrichment-dashboard.js']
-   .map(name=>window.loadCircuitMindScript(name)))
- }).then(results=>{
-  if(results.some(result=>result.status==='rejected')){
-   const notice=document.createElement('small')
-   notice.textContent='Some electrical evidence views are unavailable. CircuitGuard remains accessible.'
-   $('electricalInspector').after(notice)
-  }
- }).catch(()=>{
-  $('electricalInspector').textContent='Electrical Intelligence could not load. CircuitGuard and Studio remain accessible.'
+  return true
  })
+ const uiResults=await Promise.allSettled(['electrical-validation-ui.js','supporting-requirements-ui.js','enrichment-dashboard.js']
+  .map(name=>window.loadCircuitMindScript(name)))
+ uiResults.forEach((result,index)=>{if(result.status==='rejected')failures.push(['electrical-validation-ui.js','supporting-requirements-ui.js','enrichment-dashboard.js'][index])})
+ if(!intelligence){
+  const inspector=$('electricalInspector')
+  if(inspector){inspector.textContent='Electrical Intelligence is unavailable. CircuitGuard and Studio remain accessible.';inspector.dataset.degraded='true'}
+ }
+ if(failures.length){
+  document.documentElement.dataset.degraded='optional'
+  const status=$('startupStatus')
+  if(status){status.hidden=false;status.textContent='Optional features unavailable: '+[...new Set(failures)].join(', ')+'. Core Studio remains available.'}
+  const inspector=$('electricalInspector')
+  if(inspector&&!inspector.querySelector('[data-optional-notice]')){
+   const notice=document.createElement('small');notice.dataset.optionalNotice='true';notice.textContent='Some optional evidence views are unavailable. CircuitGuard remains accessible.';inspector.after(notice)
+  }
+ }
 },0))

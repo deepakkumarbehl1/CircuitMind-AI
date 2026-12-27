@@ -82,8 +82,8 @@ else{
  const live=el('liveResults'),status=el('lookupStatus'),lookup=el('lookup')
  lookup.onclick=async()=>{
  const query=el('filter').value.trim()
- if(location.origin!=='http://127.0.0.1:4178'){
- status.textContent='Run node server.js and open http://127.0.0.1:4178 for live discovery. Offline search remains available.'
+ if(!window.CircuitMindRuntime?.canUseServer?.()){
+ status.textContent='Open CircuitMind through its web server for live discovery. Offline search remains available.'
  return
  }
  const job=pending=new AbortController()

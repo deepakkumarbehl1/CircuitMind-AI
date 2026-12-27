@@ -62,7 +62,7 @@
    if(driver)return {name:driver.name,bus:true,addr:null,pin:NaN,clock:NaN}
    if(l.simulation?.model==='dc-supply')return {name:p?.name||l.name,firmwarePassive:true}
    // Unmapped hardware has no generated driver. Never guess GPIO assignments.
-   return {name:p?.name||l.name,signals:[],custom:true}
+   return {name:p?.name||l.name,signals:[],custom:true,firmwareIssue:l.requireFirmwareDriver?'No verified firmware driver for '+(p?.name||l.name)+'.':null}
   })
   const first=matches[controllerIndices[0]]
   return {...c,board:first.platform,controller:{target:'esp32:esp32:adafruit_feather_esp32s3_reversetft'},ports:loads[controllerIndices[0]].ports,loads}
