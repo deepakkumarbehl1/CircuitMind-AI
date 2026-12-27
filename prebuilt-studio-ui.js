@@ -42,6 +42,31 @@
  }
  function link(url,label){const a=el('a','prebuilt-source',label||url);a.href=url;a.target='_blank';a.rel='noopener noreferrer';return a}
  function articleList(title,items){const section=el('section','prebuilt-article-section');section.append(el('h3','',title));const list=el('ul','prebuilt-article-list');items.forEach(item=>list.append(el('li','',item)));section.append(list);return section}
+ function guideStorageKey(article){return 'circuitmind.prebuilt.guide.'+article.id}
+ function readGuideState(article){try{const value=JSON.parse(localStorage.getItem(guideStorageKey(article))||'{}');return value&&typeof value==='object'?value:{}}catch{return {}}}
+ function saveGuideState(article,state){try{localStorage.setItem(guideStorageKey(article),JSON.stringify(state))}catch{/* private mode or storage quota: the guide remains usable for this session */}}
+ function guidedFlow(article){
+  const section=el('section','prebuilt-article-section prebuilt-guided-flow');section.dataset.guideId=article.id
+  const heading=el('div','prebuilt-guided-heading'),title=el('h3','','Guided project mode'),intro=el('p','prebuilt-guided-intro','Follow the real parts and named pins, then check the design before trying simulation or firmware. Your place is saved on this device.')
+  heading.append(title,intro);section.append(heading)
+  const steps=[
+   {title:'Choose parts',body:'Review the exact parts and their documented roles before placing anything.',detail:article.parts.map(row=>row[0]+' · '+row[2]).join(' • ')},
+   {title:'Place the parts',body:'Open the independent project copy when you are ready. It uses the same component definitions as Circuit Studio.',detail:'The project stays editable; your existing workspace is not replaced.'},
+   {title:'Wire named pins',body:'Use the named source and destination terminals below. Do not substitute a similarly named board or pin.',detail:article.pins.map(row=>row[0]+' → '+row[1]).join(' • ')},
+   {title:'Check the circuit',body:'Run the shared engineering review after wiring. Unknown ratings remain visible instead of being treated as safe.',detail:'CircuitGuard checks depend on the loaded exact variants and actual physical nets.'},
+   {title:'Try the supported tool',body:article.simulation?'Open Simulation Lab for the supported ideal model.':article.firmware?'Open Firmware Studio after the wiring review passes.':'This project has no supported simulation or firmware path yet; keep the limitation explicit.',detail:article.simulation?'Supported: ideal DC simulation.':article.firmware?'Supported: firmware generation after wiring checks.':'Unsupported for this exact teaching project.'}
+  ]
+  const state=readGuideState(article);let index=Math.max(0,Math.min(steps.length-1,Number(state.step)||0));let knowledge=state.knowledge==='passed'
+  const progress=el('div','prebuilt-guided-progress');progress.setAttribute('role','progressbar');progress.setAttribute('aria-valuemin','0');progress.setAttribute('aria-valuemax',String(steps.length));const bar=el('span','prebuilt-guided-progress-bar');const label=el('strong','');progress.append(bar,label);section.append(progress)
+  const body=el('div','prebuilt-guided-body'),stepTitle=el('h4'),stepCopy=el('p'),stepDetail=el('p','prebuilt-guided-detail'),actions=el('div','prebuilt-guided-actions'),back=el('button','','← Back'),next=el('button','','Next step →'),complete=el('button','prebuilt-guided-action','Mark step complete');[back,next,complete].forEach(button=>{button.type='button'});actions.append(back,complete,next);body.append(stepTitle,stepCopy,stepDetail,actions);section.append(body)
+  const check=el('section','prebuilt-guided-check'),checkTitle=el('h4','','Quick knowledge check'),question=el('p','',article.test?.[0]||'Can you explain why each connection is required?'),checkActions=el('div','prebuilt-guided-actions'),knowYes=el('button','', 'I can explain it'),knowNo=el('button','','Review this guide');[knowYes,knowNo].forEach(button=>{button.type='button'});checkActions.append(knowYes,knowNo);const checkStatus=el('p','prebuilt-guided-status');check.append(checkTitle,question,checkActions,checkStatus);section.append(check)
+  const wrong=document.createElement('details');wrong.className='prebuilt-guided-wrong';const summary=document.createElement('summary');summary.textContent='What went wrong?';wrong.append(summary,articleList('Common mistakes',article.mistakes||['Check the exact variant, named terminals, power return and documented limits.']));section.append(wrong)
+  const render=()=>{const item=steps[index];stepTitle.textContent='Step '+(index+1)+': '+item.title;stepCopy.textContent=item.body;stepDetail.textContent=item.detail;label.textContent=(index+1)+' of '+steps.length+' · '+(knowledge?'Knowledge check complete':'Keep going');bar.style.width=((index+1)/steps.length*100)+'%';progress.setAttribute('aria-valuenow',String(index+1));back.disabled=index===0;next.disabled=index===steps.length-1;complete.textContent=state.completed?.[index]?'✓ Step complete':'Mark step complete';checkStatus.textContent=knowledge?'Saved on this device.':'Not checked yet.'}
+  const persist=()=>{state.step=index;state.knowledge=knowledge;saveGuideState(article,state);render()}
+  const checkCircuit=async()=>{try{await window.loadCircuitMindCatalog?.();const project=window.CircuitMindPrebuilt.build(article.id,window.CircuitMindPhysicalLibrary,window.CircuitMindParts);if(window.CircuitMindStudio?.importProject){window.CircuitMindStudio.importProject(project);const audit=window.CircuitMindStudio.getAudit?.();state.auditChecked=true;state.auditIssues=Array.isArray(audit?.issues)?audit.issues.length:null;stepDetail.textContent=state.auditIssues===null?'Circuit imported; run Scan Entire Project in Review.':'CircuitGuard checked the imported project: '+state.auditIssues+' finding(s).';saveGuideState(article,state)}else stepDetail.textContent='Circuit Studio is unavailable for this session; the evidence remains explicit.'}catch(error){stepDetail.textContent='Circuit check unavailable: '+(error.message||'unknown error')+'.'}render()}
+  complete.onclick=async()=>{state.completed=state.completed||{};state.completed[index]=true;persist();if(index===3)await checkCircuit();else if(index===4&&article.simulation){try{window.go?.('Simulate')}catch{}}else if(index===4&&article.firmware){try{window.go?.('Code')}catch{}}}
+  back.onclick=()=>{index=Math.max(0,index-1);persist()};next.onclick=()=>{index=Math.min(steps.length-1,index+1);persist()};knowYes.onclick=()=>{knowledge=true;persist()};knowNo.onclick=()=>{knowledge=false;state.step=0;index=0;persist()};render();return section
+ }
  function stepper(article){
   if(!article.animation?.length)return null
   const section=el('section','prebuilt-article-section prebuilt-animation');section.append(el('h3','','Animated wiring steps'))
@@ -56,7 +81,7 @@
  function readArticle(article){
   const body=dialog.querySelector('.prebuilt-dialog-body'),status=dialog.querySelector('[role=status]'),open=dialog.querySelector('.prebuilt-open')
   body.replaceChildren();status.textContent='';open.disabled=false;open.textContent='Open project in Circuit Studio →'
-  body.append(el('div','prebuilt-eyebrow',article.level+' · '+article.time),el('h2','',article.title),el('p','prebuilt-article-intro',article.intro),artFor(window.CircuitMindPrebuilt.get(article.id)))
+  body.append(el('div','prebuilt-eyebrow',article.level+' · '+article.time),el('h2','',article.title),el('p','prebuilt-article-intro',article.intro),artFor(window.CircuitMindPrebuilt.get(article.id)),guidedFlow(article))
   body.append(articleList('Parts list',article.parts.map(row=>row[0]+' · '+row[1]+' · '+row[2])))
   const pinTable=el('section','prebuilt-article-section');pinTable.append(el('h3','', 'Pin connections'))
   const table=el('table','prebuilt-pin-table');table.innerHTML='<thead><tr><th>From</th><th>To</th><th>Why</th></tr></thead>'

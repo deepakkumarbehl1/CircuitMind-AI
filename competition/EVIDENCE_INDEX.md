@@ -184,3 +184,5 @@ The previous assistant response and the current thread’s prior prompts are par
 [Hosting/runtime audit](sessions/2026-12-27-hosting-runtime-audit.md) records query-string routing, JSON charset handling, anti-framing headers, fail-closed proxy trust, startup instructions and authentication checks for document/enrichment endpoints. The detailed record is [`../development/HOSTING_RUNTIME_AUDIT_2026-12-27.md`](../development/HOSTING_RUNTIME_AUDIT_2026-12-27.md).
 
 [Node/runtime and Pre-built Studio audit](sessions/2026-12-27-node-runtime-prebuilt-audit.md) records the guarded Node imports, compressed-buffer cache accounting fix, root-license status, model-evidence boundary, focused regression results and current Pre-built Studio/article browser screenshots.
+
+[Pre-built Studio guided learning](sessions/2026-12-28-prebuilt-guided-learning.md) records the scoped teal/sage/navy beginner redesign, reduced-motion-safe card animation, five-phase guided project mode, local progress persistence, knowledge checks, “What went wrong?” guidance and browser evidence across dark, nature and mobile views.
