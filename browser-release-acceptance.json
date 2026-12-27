@@ -290,9 +290,9 @@
               "left": 1519,
               "top": 90,
               "right": 1911,
-              "bottom": 894.703125,
+              "bottom": 1098.078125,
               "width": 392,
-              "height": 804.703125
+              "height": 1008.078125
             },
             "content": {
               "left": 1532,
@@ -589,9 +589,9 @@
               "left": 228,
               "top": 86,
               "right": 572,
-              "bottom": 754,
+              "bottom": 466.625,
               "width": 344,
-              "height": 668
+              "height": 380.625
             },
             "workspace": {
               "left": 210,
@@ -621,9 +621,9 @@
               "left": 246,
               "top": 326.8125,
               "right": 539,
-              "bottom": 839.8125,
+              "bottom": 326.8125,
               "width": 293,
-              "height": 513
+              "height": 0
             }
           },
           "horizontalOverflow": false,
@@ -733,9 +733,9 @@
               "left": 965,
               "top": 90,
               "right": 1357,
-              "bottom": 894.703125,
+              "bottom": 1098.078125,
               "width": 392,
-              "height": 804.703125
+              "height": 1008.078125
             },
             "content": {
               "left": 978,
@@ -872,7 +872,7 @@
         }
       ],
       "visualLabels": {
-        "visible": 4,
+        "visible": 6,
         "artwork": 0,
         "terminals": 0,
         "componentNames": 0,
@@ -1032,9 +1032,9 @@
               "left": 228,
               "top": 86,
               "right": 572,
-              "bottom": 754,
+              "bottom": 466.625,
               "width": 344,
-              "height": 668
+              "height": 380.625
             },
             "workspace": {
               "left": 210,
@@ -1064,9 +1064,9 @@
               "left": 246,
               "top": 326.8125,
               "right": 539,
-              "bottom": 839.8125,
+              "bottom": 326.8125,
               "width": 293,
-              "height": 513
+              "height": 0
             }
           },
           "horizontalOverflow": false,
@@ -1176,9 +1176,9 @@
               "left": 623,
               "top": 90,
               "right": 1015,
-              "bottom": 894.703125,
+              "bottom": 1098.078125,
               "width": 392,
-              "height": 804.703125
+              "height": 1008.078125
             },
             "content": {
               "left": 636,
@@ -1315,7 +1315,7 @@
         }
       ],
       "visualLabels": {
-        "visible": 4,
+        "visible": 5,
         "artwork": 0,
         "terminals": 0,
         "componentNames": 0,
@@ -1475,9 +1475,9 @@
               "left": 78,
               "top": 86,
               "right": 422,
-              "bottom": 1010,
+              "bottom": 466.625,
               "width": 344,
-              "height": 924
+              "height": 380.625
             },
             "workspace": {
               "left": 60,
@@ -1507,9 +1507,9 @@
               "left": 96,
               "top": 326.8125,
               "right": 389,
-              "bottom": 1095.8125,
+              "bottom": 326.8125,
               "width": 293,
-              "height": 769
+              "height": 0
             }
           },
           "horizontalOverflow": false,
@@ -1619,9 +1619,9 @@
               "left": 87,
               "top": 626.890625,
               "right": 741,
-              "bottom": 1412.75,
+              "bottom": 1616.125,
               "width": 654,
-              "height": 785.859375
+              "height": 989.234375
             },
             "content": {
               "left": 100,
@@ -1758,7 +1758,7 @@
         }
       ],
       "visualLabels": {
-        "visible": 4,
+        "visible": 5,
         "artwork": 0,
         "terminals": 0,
         "componentNames": 0,
@@ -1918,9 +1918,9 @@
               "left": 8,
               "top": 70,
               "right": 382,
-              "bottom": 836,
+              "bottom": 434.6875,
               "width": 374,
-              "height": 766
+              "height": 364.6875
             },
             "workspace": {
               "left": 0,
@@ -1950,9 +1950,9 @@
               "left": 26,
               "top": 310.8125,
               "right": 349,
-              "bottom": 775,
+              "bottom": 310.8125,
               "width": 323,
-              "height": 464.1875
+              "height": 0
             }
           },
           "horizontalOverflow": false,
@@ -2062,9 +2062,9 @@
               "left": 81,
               "top": 509.28125,
               "right": 369,
-              "bottom": 1313.984375,
+              "bottom": 1517.359375,
               "width": 288,
-              "height": 804.703125
+              "height": 1008.078125
             },
             "content": {
               "left": 94,
@@ -2201,7 +2201,7 @@
         }
       ],
       "visualLabels": {
-        "visible": 4,
+        "visible": 5,
         "artwork": 0,
         "terminals": 0,
         "componentNames": 0,
@@ -2240,12 +2240,12 @@
     "state": "connected · contextual",
     "tabs": {
       "recommendations": {
-        "length": 1294,
+        "length": 956,
         "preview": "I understood this brief as: ESP32-S3, HC-SR04. ESP32-S3 is the current controller context. Critical: A supply and a load expect different voltage ranges. Continuing can overstress the input or prevent reliable operation. Critical: CircuitGu"
       },
       "architecture": {
-        "length": 165,
-        "preview": "{\"controller\":\"ESP32-S3\",\"subsystems\":{\"controller\":[\"ESP32-S3\"],\"sensors\":[\"HC-SR04\"],\"actuators\":[],\"power\":[],\"interfaces\":[]},\"communication\":[],\"unresolved\":[]}"
+        "length": 185,
+        "preview": "{\"controller\":\"ESP32-S3\",\"subsystems\":{\"controller\":[\"ESP32-S3\"],\"sensors\":[\"HC-SR04\"],\"actuators\":[],\"power\":[],\"interfaces\":[]},\"communication\":[],\"unresolved\":[\"ESP32-S3\",\"HC-SR04\"]}"
       },
       "compatibility": {
         "length": 177,

@@ -3,8 +3,8 @@
   "drawers": {
     "library": {
       "workspace": "Architect",
-      "controls": 61,
-      "reached": 61
+      "controls": 6,
+      "reached": 6
     },
     "architect": {
       "workspace": "Build",
@@ -28,8 +28,8 @@
     },
     "simulationPanel": {
       "workspace": "Simulate",
-      "controls": 16,
-      "reached": 16
+      "controls": 22,
+      "reached": 22
     }
   },
   "pageErrors": [],

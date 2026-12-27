@@ -242,6 +242,17 @@ main>header #studioQuickActions button{white-space:nowrap}
 .wire-color-control{display:inline-flex;align-items:center;gap:5px;padding:4px 7px;color:var(--muted);font-size:11px;white-space:nowrap}
 .wire-color-control input{width:22px;height:22px;padding:0;border:1px solid var(--line);border-radius:6px;background:transparent;cursor:pointer}
 @media(max-width:1365px){main>header{gap:5px;padding:8px 12px}main>header>strong{font-size:14px}main>header #studioQuickActions{gap:3px}main>header #studioQuickActions button{font-size:11px;padding-inline:8px}}
+/* Keep the full project toolbar reachable on medium-width laptops. Without
+   wrapping, the rightmost controls (including Appearance) can be clipped
+   even though the page itself has no horizontal overflow. */
+@media (min-width:761px) and (max-width:1450px){
+ main>header{flex-wrap:wrap;align-content:center;row-gap:6px;min-height:78px}
+ main>header>strong{margin-right:auto}
+ main>header>#projectSearch{order:5;flex:1 1 160px;max-width:210px}
+ main>header>#projectPick{max-width:145px}
+ main>header>.shell-control{order:6}
+ main>header>#themeToggle{order:7}
+}
 main[data-route=Build] #workspaceSurface{padding:0;overflow:auto}
 main[data-route=Build] #workspaceContext,main[data-route=Build] #instrumentDrawer{display:none}
 main[data-route=Build] #workspaceViews{border:0;box-shadow:none;background:transparent;overflow:auto}
