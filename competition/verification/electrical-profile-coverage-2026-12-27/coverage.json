@@ -7,8 +7,8 @@
   "manufacturerDrawingExclusions": {},
   "manufacturerDrawingExclusionRecords": [],
   "manufacturerDrawingScope": "Adafruit source drawing agreement only; not physical PCB or electrical verification.",
-  "fullyVerifiedProfiles": 54,
-  "fullyVerifiedDeviceProfiles": 54,
+  "fullyVerifiedProfiles": 59,
+  "fullyVerifiedDeviceProfiles": 59,
   "fullyVerifiedBoardProfiles": 0,
   "verifiedProfileRecords": [
     {
@@ -496,6 +496,51 @@
       "scope": "manufacturer-device-profile",
       "revision": "SLVS543S, May 2024; TL431AIDBZR, DBZ SOT-23-3",
       "source": "https://www.ti.com/lit/ds/symlink/tl431.pdf"
+    },
+    {
+      "id": "physical:50f47ca62de42eec2b86",
+      "name": "TMC2130-LA-T",
+      "variant": "digikey-kicad:Trinamic Motion Control GmbH:TMC2130-LA-T:trinamic-footprints:QFN36P",
+      "profileKind": "bare-ic",
+      "scope": "manufacturer-device-profile",
+      "revision": "TMC2130 DATASHEET Rev. 1.15; TMC2130-LA QFN36",
+      "source": "https://www.analog.com/media/en/technical-documentation/data-sheets/TMC2130_datasheet_rev1.15.pdf"
+    },
+    {
+      "id": "physical:aa42ce021db37ca55f34",
+      "name": "TMC2130-TA-T",
+      "variant": "digikey-kicad:Trinamic Motion Control GmbH:TMC2130-TA-T:trinamic-footprints:eTQFP48",
+      "profileKind": "bare-ic",
+      "scope": "manufacturer-device-profile",
+      "revision": "TMC2130 DATASHEET Rev. 1.15; TMC2130-TA TQFP-EP48",
+      "source": "https://www.analog.com/media/en/technical-documentation/data-sheets/TMC2130_datasheet_rev1.15.pdf"
+    },
+    {
+      "id": "physical:59bbe971a7f1aa5c3084",
+      "name": "TMC2208-LA-T",
+      "variant": "digikey-kicad:Trinamic Motion Control GmbH:TMC2208-LA-T:digikey-footprints:VFQFN-28-1EP_5x5mm",
+      "profileKind": "bare-ic",
+      "scope": "manufacturer-device-profile",
+      "revision": "TMC22xx DATASHEET Rev. 1.14; TMC2208-LA QFN28",
+      "source": "https://www.analog.com/media/en/technical-documentation/data-sheets/tmc2202_tmc2208_tmc2224_datasheet_rev1.14.pdf"
+    },
+    {
+      "id": "physical:43709ce3cc5aedaa30e2",
+      "name": "TMC2208-LA-T",
+      "variant": "digikey-kicad:Trinamic Motion Control GmbH:TMC2208-LA-T:trinamic-footprints:QFN28P",
+      "profileKind": "bare-ic",
+      "scope": "manufacturer-device-profile",
+      "revision": "TMC22xx DATASHEET Rev. 1.14; TMC2208-LA QFN28",
+      "source": "https://www.analog.com/media/en/technical-documentation/data-sheets/tmc2202_tmc2208_tmc2224_datasheet_rev1.14.pdf"
+    },
+    {
+      "id": "physical:0e8a93f6de1efd325064",
+      "name": "TMC5160-TA",
+      "variant": "digikey-kicad:Trinamic Motion Control GmbH:TMC5160-TA:trinamic-footprints:eTQFP48",
+      "profileKind": "bare-ic",
+      "scope": "manufacturer-device-profile",
+      "revision": "TMC5160A DATASHEET Rev. 1.17; TMC5160-TA TQFP-EP48",
+      "source": "https://www.analog.com/media/en/technical-documentation/data-sheets/TMC5160A_datasheet_rev1.17.pdf"
     }
   ],
   "profilesWithPcbPositionEvidence": 13,
@@ -511,8 +556,8 @@
   "scope": "Runtime manufacturer-guide fields and separately matched PCB terminal evidence. Partial evidence does not certify complete electrical safety.",
   "verificationQueueCounts": {
     "unverified": 4893,
-    "partial": 1157,
-    "verified": 54
+    "partial": 1152,
+    "verified": 59
   },
   "verificationQueueKinds": {
     "complete-module": 901,
