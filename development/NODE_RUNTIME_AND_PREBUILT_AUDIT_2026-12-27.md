@@ -25,6 +25,8 @@ There is no root `LICENSE` file in the current repository. `git ls-files` confir
 - `node --test physical-assets.test.js static-assets.test.js virtual-lab.test.js prebuilt-articles.test.js prebuilt-studio.test.js`: **22/22 passed** after the fixes.
 - `node tools/browser-prebuilt-studio.cjs`: **passed** seven curated projects, physical divider rewiring, simulation controls, theme changes, persistence, and zero page errors.
 - `node tools/browser-prebuilt-learning.cjs`: **passed** 11 Beginner guide cards, source links, animated article controls, reduced-motion behavior, eight teaching-project imports, 390px no-overflow, and zero page errors.
+- `node tools/verify-acceptance-gates.cjs`: **41/41 checks passed** across 110 valid unique gates.
+- `node tools/browser-startup-smoke.cjs`: **passed** normal, optional-unavailable, optional-timeout, invalid-saved-workspace, legacy migration, saved electrical evidence, safety/BOM and correction/undo scenarios.
 - Browser images: `.review/prebuilt-studio/gallery.png`, `.review/prebuilt-studio/gallery-dark.png`, `.review/prebuilt-studio/project-details.png`, `.review/prebuilt-learning/breadboard-article.png`.
 
 The article artwork is original inline/teaching SVG plus already licensed component artwork. Guides remain educational and do not claim hardware certification. Unsupported firmware drivers and idealized simulation limitations remain explicitly reported by the existing UI and tests.
