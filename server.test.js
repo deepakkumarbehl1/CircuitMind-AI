@@ -64,6 +64,7 @@ test('index route aliases the root and publishes metadata, favicon and confirmat
  assert.match(index.body,/name=description/);assert.match(index.body,/property=og:title/);assert.match(index.body,/assets\/favicon\.svg/);assert.match(index.body,/id=confirmDialog/);assert.match(index.body,/src=confirm-dialog\.js/)
  assert.equal(icon.status,200);assert.match(icon.headers['Content-Type'],/image\/svg\+xml/)
  assert.equal(dialog.status,200);assert.match(dialog.headers['Content-Type'],/javascript/)
+ assert.equal(root.headers['X-Frame-Options'],'DENY')
 })
 test('browser confirmation paths do not call blocking native confirm',()=>{
  assert.doesNotMatch(require('node:fs').readFileSync('discovery.js','utf8'),/\bconfirm\s*\(/)
@@ -78,5 +79,20 @@ test('component artwork routes preserve their actual media MIME types',async()=>
   const req={url,method:'GET',headers:{host:'127.0.0.1:4178'}};let code,headers={},body
   await handler(req,{writeHead(n,h){code=n;headers=h||{}},end(value){body=value}})
   assert.equal(code,200,url);assert.equal(headers['Content-Type'],type,url);assert.ok(Buffer.isBuffer(body)&&body.length>0,url)
+ }
+})
+test('static routes ignore cache query strings and JSON charset is accepted',async()=>{
+ const handler=server('',()=>{},()=>true).listeners('request')[0]
+ const get=async url=>new Promise(resolve=>{const out={headers:{},setHeader(k,v){this.headers[k]=v},writeHead(s,h){this.status=s;Object.assign(this.headers,h||{})},end(body){resolve({status:this.status,headers:this.headers,body})}};handler({url,method:'GET',headers:{host:'127.0.0.1:4178'}},out)})
+ assert.equal((await get('/index.html?rev=1')).status,200)
+ assert.equal((await get('/assets/favicon.svg?v=2')).status,200)
+ const req=Object.assign([JSON.stringify({text:'Operating voltage 3.3 V',source:'local.pdf',variant:'TEST-REV-A'})],{url:'/enrich?from=inspector',method:'POST',headers:{host:'127.0.0.1:4178',origin:'http://127.0.0.1:4178','content-type':'application/json; charset=utf-8'}})
+ let code;await handler(req,{writeHead(status){code=status},end(){}});assert.equal(code,200)
+})
+test('document and enrichment endpoints remain authentication-protected',async()=>{
+ const handler=server('fake',()=>{}).listeners('request')[0]
+ for(const url of ['/document','/enrich','/enrich-rows']){
+  const req=Object.assign(['{}'],{url,method:'POST',headers:{host:'127.0.0.1:4178',origin:'http://127.0.0.1:4178','content-type':'application/json'}})
+  let code;await handler(req,{setHeader(){},writeHead(status){code=status},end(){}});assert.equal(code,401,url)
  }
 })

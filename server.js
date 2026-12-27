@@ -104,6 +104,7 @@ function createServer(key=process.env.OPENROUTER_API_KEY,request=fetch,guard=req
  const lookup=makeLookup(request,{local:discoveryFixtures,cachePath:__dirname+'/.review/physical/discovery-cache.json'})
  const server=http.createServer(async(req,res)=>{
  res.setHeader?.('Content-Security-Policy',"default-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self' http://localhost:11434; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'; img-src 'self' data: blob:")
+ res.setHeader?.('X-Frame-Options','DENY')
  res.setHeader?.('Referrer-Policy','no-referrer')
  res.setHeader?.('X-Content-Type-Options','nosniff')
  const send=(status,obj)=>{res.writeHead(status,{'Content-Type':'application/json','Cache-Control':'no-store'});res.end(JSON.stringify(obj))}
@@ -115,6 +116,10 @@ function createServer(key=process.env.OPENROUTER_API_KEY,request=fetch,guard=req
   allowedHosts.add('localhost:'+configuredPort)
  }
  if(!allowedHosts.has(req.headers.host))return send(403,{})
+ // Route by the URL path, not the query string. Forwarded host/protocol headers
+ // are deliberately ignored; a reverse proxy must preserve Host and configure
+ // CIRCUITMIND_HOST explicitly rather than granting trust to client input.
+ try{req.url=new URL(req.url,'http://circuitmind.local').pathname}catch{return send(400,{})}
  const file=files.get(req.url)
  if(file){
  const filename=path.isAbsolute(file)?file:__dirname+'/'+file
@@ -129,7 +134,8 @@ function createServer(key=process.env.OPENROUTER_API_KEY,request=fetch,guard=req
   try{let assetPath=__dirname+'/assets/parts/'+name;if(!fs.existsSync(assetPath))assetPath=assetPath.slice(0,-4)+(name.endsWith('.png')?'.svg':'.png');const type=assetPath.endsWith('.png')?'image/png':'image/svg+xml';return await sendStatic(req,res,assetPath,type,{immutable:true})}catch{return send(404,{})}
  }
 if(!['/session','/login','/register','/logout','/compile','/compile-project','/quota','/explain','/discover','/datasheet','/document','/enrich','/enrich-rows'].includes(req.url))return send(404,{})
- if(req.method!=='POST'||!allowedHosts.has(String(req.headers.origin||'').replace(/^https?:\/\//,''))||req.headers['content-type']!=='application/json')return send(403,{})
+ const mediaType=String(req.headers['content-type']||'').split(';',1)[0].trim().toLowerCase()
+if(req.method!=='POST'||!allowedHosts.has(String(req.headers.origin||'').replace(/^https?:\/\//,''))||mediaType!=='application/json')return send(403,{})
  try{if(await guard(req,res,send)!==true)return}catch{return send(500,{error:'Local access unavailable.'})}
  if(req.url==='/compile'){
   try{

@@ -11,7 +11,9 @@ npm ci
 npm start
 ```
 
-Open [CircuitMind AI](http://127.0.0.1:4178). On Home, choose **Explore the guided demo** for links into the working workspaces. **Create the V4 sample** opens the project dialog and lets you choose a new project name. Existing projects are preserved.
+Open [CircuitMind AI](http://127.0.0.1:4178). The default bind address is `127.0.0.1:4178`; choose another interface/port by setting `CIRCUITMIND_HOST` (for example `CIRCUITMIND_HOST=localhost:4179 npm start`, or `$env:CIRCUITMIND_HOST='localhost:4179'; npm start` in PowerShell). On Home, choose **Explore the guided demo** for links into the working workspaces. **Create the V4 sample** opens the project dialog and lets you choose a new project name. Existing projects are preserved.
+
+When deploying behind a reverse proxy, preserve the public `Host` header and set `CIRCUITMIND_HOST` to that exact host and port. CircuitMind intentionally does not trust `X-Forwarded-Host` or `X-Forwarded-Proto` from clients.
 
 See [installation](INSTALLATION.md), [security](SECURITY.md) and [competition submission records](competition/FINAL_SUBMISSION_PACKAGE.md).
 
