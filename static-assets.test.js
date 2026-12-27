@@ -1,6 +1,6 @@
 const test=require('node:test'),assert=require('node:assert/strict')
 const http=require('node:http'),fs=require('node:fs/promises'),os=require('node:os'),path=require('node:path'),zlib=require('node:zlib')
-const {sendStatic,acceptsEncoding}=require('./static-assets')
+const {sendStatic,acceptsEncoding,cacheStats,clearCache}=require('./static-assets')
 test('static negotiation respects explicit encoding exclusions',()=>{
  assert.deepEqual(acceptsEncoding('gzip;q=0, *;q=1'),{gzip:0,identity:1})
  assert.deepEqual(acceptsEncoding('gzip, identity;q=0'),{gzip:1,identity:0})
@@ -43,4 +43,21 @@ test('private API errors remain no-store',async()=>{
   assert.equal(response.headers.get('cache-control'),'no-store')
   assert.equal(response.headers.get('content-encoding'),null)
  }finally{await new Promise(ok=>server.close(ok))}
+})
+test('compressed buffers are included in static cache accounting',async()=>{
+ clearCache()
+ const dir=await fs.mkdtemp(path.join(os.tmpdir(),'circuitmind-static-cache-'))
+ const file=path.join(dir,'random.js'),source=Buffer.allocUnsafe(1024*1024)
+ for(let i=0;i<source.length;i++)source[i]=(i*73+19)&255
+ await fs.writeFile(file,source)
+ const server=http.createServer((req,res)=>sendStatic(req,res,file,'text/javascript').catch(error=>{res.writeHead(500);res.end(error.message)}))
+ await new Promise(ok=>server.listen(0,'127.0.0.1',ok))
+ try{
+  const response=await fetch('http://127.0.0.1:'+server.address().port+'/',{headers:{'accept-encoding':'gzip'}})
+  assert.equal(response.status,200);await response.arrayBuffer()
+  const stats=cacheStats()
+  assert.equal(stats.entries,1)
+  assert.ok(stats.compressedBytes>0)
+  assert.ok(stats.bytes>=source.length+stats.compressedBytes)
+ }finally{await new Promise(ok=>server.close(ok));await fs.rm(dir,{recursive:true,force:true});clearCache()}
 })

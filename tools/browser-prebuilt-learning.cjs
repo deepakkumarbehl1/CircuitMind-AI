@@ -16,6 +16,7 @@ async function main(){
   await page.locator('#nav [data-go=Prebuilt]').click();await page.locator('#Prebuilt').waitFor({state:'visible'})
   const count=await page.locator('.prebuilt-article-card').count();assert.ok(count>=3,'beginner guide cards are visible')
  await page.locator('.prebuilt-article-card[data-article-id="breadboard-basics"]').click();await page.locator('.prebuilt-dialog[open]').waitFor()
+ await page.screenshot({path:path.join(out,'breadboard-article.png'),fullPage:false})
   assert.ok(await page.locator('.prebuilt-dialog .prebuilt-article-section').count()>=7)
   assert.ok(await page.locator('.prebuilt-dialog .prebuilt-code').count()===1)
   assert.ok(await page.locator('.prebuilt-dialog .prebuilt-animation').count()===1)

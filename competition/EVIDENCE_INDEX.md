@@ -182,3 +182,5 @@ The previous assistant response and the current thread’s prior prompts are par
 [Static runtime and startup fixes](sessions/2026-12-27-static-runtime-fixes.md) records the `/index.html` route, metadata/favicon, accessible confirmation actions, dynamic PDF address, deferred startup scripts, cold/warm measurements and current request counts. The detailed acceptance record is [`../development/STATIC_RUNTIME_ACCEPTANCE.md`](../development/STATIC_RUNTIME_ACCEPTANCE.md).
 
 [Hosting/runtime audit](sessions/2026-12-27-hosting-runtime-audit.md) records query-string routing, JSON charset handling, anti-framing headers, fail-closed proxy trust, startup instructions and authentication checks for document/enrichment endpoints. The detailed record is [`../development/HOSTING_RUNTIME_AUDIT_2026-12-27.md`](../development/HOSTING_RUNTIME_AUDIT_2026-12-27.md).
+
+[Node/runtime and Pre-built Studio audit](sessions/2026-12-27-node-runtime-prebuilt-audit.md) records the guarded Node imports, compressed-buffer cache accounting fix, root-license status, model-evidence boundary, focused regression results and current Pre-built Studio/article browser screenshots.

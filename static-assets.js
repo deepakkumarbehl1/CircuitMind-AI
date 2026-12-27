@@ -5,6 +5,18 @@ const gzip=promisify(zlib.gzip)
 const entries=new Map()
 const budget=48*1024*1024
 let bytes=0
+function evict(){
+ while(bytes>budget&&entries.size>1){
+  const oldest=entries.keys().next().value,removed=entries.get(oldest)
+  entries.delete(oldest);bytes-=removed.weight
+ }
+}
+function clearCache(){entries.clear();bytes=0}
+function cacheStats(){
+ let compressed=0
+ for(const item of entries.values())compressed+=item.compressedBytes||0
+ return {entries:entries.size,bytes,budget,compressedBytes:compressed}
+}
 function acceptsEncoding(header){
  const values=new Map()
  for(const part of String(header||'').split(',')){
@@ -31,12 +43,9 @@ async function entryFor(filename,transform){
  const concurrent=entries.get(key)
  if(concurrent&&concurrent.mtime===stat.mtimeMs&&concurrent.size===stat.size)return concurrent
  if(concurrent){bytes-=concurrent.weight;entries.delete(key)}
- item={data,tag,mtime:stat.mtimeMs,size:stat.size,weight:data.length,compressed:null}
+ item={key,data,tag,mtime:stat.mtimeMs,size:stat.size,weight:data.length,compressed:null,compressedBytes:0}
  entries.set(key,item);bytes+=item.weight
- while(bytes>budget&&entries.size>1){
-  const oldest=entries.keys().next().value,removed=entries.get(oldest)
-  entries.delete(oldest);bytes-=removed.weight
- }
+ evict()
  return item
 }
 async function sendStatic(req,res,filename,type,options={}){
@@ -62,11 +71,17 @@ async function sendStatic(req,res,filename,type,options={}){
  }
  let data=item.data
  if(useGzip){
-  if(!item.compressed)item.compressed=gzip(item.data).catch(error=>{item.compressed=null;throw error})
+  if(!item.compressed)item.compressed=gzip(item.data).then(buffer=>{
+   // Compressed buffers are retained by the cache too. Account for them only
+   // if this entry is still current; an invalidated/evicted request must not
+   // mutate the accounting of a replacement entry.
+   if(entries.get(item.key)===item&&!item.compressedBytes){item.compressedBytes=buffer.length;item.weight+=buffer.length;bytes+=buffer.length;evict()}
+   return buffer
+  }).catch(error=>{item.compressed=null;throw error})
   data=await item.compressed
  }
  headers['Content-Length']=data.length
  res.writeHead(200,headers)
  return res.end(req.method==='HEAD'?undefined:data)
 }
-module.exports={sendStatic,acceptsEncoding}
+module.exports={sendStatic,acceptsEncoding,cacheStats,clearCache}

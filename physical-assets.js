@@ -1,6 +1,9 @@
 // Reviewed build inputs and local file imports use the same inert SVG subset.
 ;(function(){
- const node=typeof module!=='undefined'
+ // Bundlers may expose a `module` identifier in browser builds without a
+ // usable CommonJS loader. Treat this as Node only when the export contract
+ // and require function are both present.
+ const node=typeof module==='object'&&module!==null&&module.exports&&typeof require==='function'
  const {DOMParser,XMLSerializer}=node?require('@xmldom/xmldom'):window
  function parse(source,root){
   if(typeof source!=='string'||source.length>2000000||/<!ENTITY|<!DOCTYPE[^>]*\[|<\?xml-stylesheet/i.test(source))throw Error('Unsupported XML')
