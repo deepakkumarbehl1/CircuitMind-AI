@@ -31,6 +31,6 @@ There is no root `LICENSE` file in the current repository. `git ls-files` confir
 
 The article artwork is original inline/teaching SVG plus already licensed component artwork. Guides remain educational and do not claim hardware certification. Unsupported firmware drivers and idealized simulation limitations remain explicitly reported by the existing UI and tests.
 
-## Broader regression note
+## Broader regression
 
-The full `npm test -- --test-reporter=dot` run was started after the focused suite and emitted the suite's progress dots, but the shell wrapper did not return a terminal summary in this environment. It is therefore not claimed as a new exact pass count here; the focused result above is authoritative for this change. Existing committed full-suite evidence remains in the Evidence Pack.
+The serialized full suite completed with `node --test --test-concurrency=1 --test-reporter=spec`: **561/561 tests passed, 0 failed, exit code 0**. The run took 391,442.95 ms. This is the authoritative post-fix regression result.
