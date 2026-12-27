@@ -11,6 +11,7 @@ Each guide now exposes a Guided project mode with five persisted phases: choose 
 - `node tools/browser-prebuilt-learning.cjs` — passed with 11 Beginner guides, 8 teaching projects opened, source links verified, guided progress and knowledge state exercised, Midnight Black and Nature Green screenshots captured, 390px layout checked, zero page errors and zero failed responses.
 - `node tools/audit-electrical-coverage.cjs` — audited all 6,104 searchable physical records: 1,211 source-backed profiles, 54 fully reviewed exact manufacturer-device profiles, 1,157 partial profiles and 4,893 records still explicitly unverified. The audit preserves unknown fields and does not promote records without exact source/variant evidence.
 - `node tools/verify-manufacturer-profiles.cjs` — independently reproduced all 54 fully reviewed records with source URLs and package-terminal geometry; no unsupported profile was promoted.
+- `npm test -- --test-force-exit` — current committed checkpoint passed **566/566** tests with exit code 0 (390.5 seconds). This is the current regression result; older Evidence Pack counts remain historical records.
 - Screenshots: `.review/prebuilt-learning/breadboard-guided.png`, `prebuilt-learning-dark.png`, `prebuilt-learning-nature.png`, `prebuilt-learning-mobile.png`.
 
 The browser harness uses reduced motion and native button controls with focus-visible styling. Guided mode does not certify unsupported simulation or firmware; it reports those limitations in the step content.
