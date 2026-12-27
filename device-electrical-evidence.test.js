@@ -63,8 +63,8 @@ test('exact TQFP and DIP variants match every manufacturer pin and reject identi
   const e=p.libraryElectricalEvidence,dip=p.name.endsWith('-PU'),count=dip?28:32
   assert.equal(e.packagePinout.matchedPins,count)
   assert.equal(e.fields.pinFunctions.value[dip?'20':'18'],'AVCC');assert.match(e.fields.pinFunctions.value['27'],/SDA/)
-  assert.equal(summarize(p).packagePinoutMatches,count);assert.equal(summarize(p).status,'partial')
-  assert.ok(verificationWorkItem(p).blockers.includes('package-land-pattern-review'))
+  assert.equal(summarize(p).packagePinoutMatches,count);assert.equal(summarize(p).status,'verified')
+  assert.ok(!verificationWorkItem(p).blockers.includes('package-land-pattern-review'))
   assert.equal(evidenceFor({...p,variant:'different'}),null)
   assert.equal(evidenceFor({...p,pads:p.pads.map((q,i)=>i? q:{...q,x:q.x+1})}),null)
  }

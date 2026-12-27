@@ -330,7 +330,7 @@ test('AVR evidence links use the accessible manufacturer datasheet and temperatu
  const lib=registry()
  const p=lib.search('ATMEGA328P-PU').find(p=>p.id==='physical:d4830455fe537033ec91')
  const e=p.libraryElectricalEvidence
- assert.equal(summarize(p).status,'partial')
+ assert.equal(summarize(p).status,'verified')
  assert.match(e.fields.ambientRange.source,/^https:\/\/ww1\.microchip\.com\/downloads\/aemDocuments\/.+\.pdf#page=2$/)
  assert.match(e.fields.supplyAbsolute.source,/#page=308$/)
  assert.equal(e.packagePinout.matchedPins,28)
