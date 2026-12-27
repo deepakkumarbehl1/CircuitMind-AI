@@ -312,6 +312,8 @@ The follow-up guided-learning pass keeps the redesign scoped to Pre-built Studio
 
 The current committed checkpoint subsequently passed the full regression suite at **566/566** with exit code 0. This current result is additive evidence; earlier counts in this pack remain historical and are not rewritten.
 
+The same audit reports the remaining evidence boundary: 4,893 records have no source-backed electrical profile, 1,157 are partial, five source-backed boards lack complete terminal coverage, six package reviews need land-pattern evidence and one record has conflicting evidence. Records without an exact manufacturer identity or physical proof remain unverified; no generic package or value-only passive is promoted as a fully verified device.
+
 ## Configurable origins and integrated Pre-built Studio
 
 The main repository now accepts the configured host plus the safe localhost alias on the configured port. Browser-side feature gates use HTTP(S) same-origin capability checks, while API requests retain exact Host and Origin allowlisting. The complete regression suite passed 546/546. Focused tests passed for `127.0.0.1`, `localhost`, a custom port, a deployment-style hostname and hostile-origin rejection. Browser request tracing recorded zero large registry requests during startup and six registry/catalog requests after the component library was opened. Optional electrical modules now report a degraded state without preventing core Studio startup. The integrated [Pre-built Studio evidence](verification/prebuilt-studio/README.md) records seven data-driven editable projects, real component artwork and terminal mappings, browser search/navigation/wiring/save/reload checks, and explicit firmware/simulation limitations.
