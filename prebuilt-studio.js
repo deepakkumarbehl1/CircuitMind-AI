@@ -28,7 +28,9 @@
   {id:'push-button',title:'Read a push button',level:'Beginner',category:'Digital input',description:'Use a button with an internal pull-up and observe the pressed/open states.',devices:['teachingButton','teachingLed','resistor'],artKeys:['teachingButton','teachingLed','resistor'],goals:['Wire a button to ground','Understand why pressed reads LOW'],firmware:true,teaching:true},
   {id:'capacitor-smoothing',title:'See what a capacitor does',level:'Beginner',category:'Power basics',description:'Place a capacitor across a low-voltage rail and learn what decoupling can and cannot do.',devices:['teachingCapacitor','resistor'],artKeys:['teachingCapacitor','resistor'],goals:['Place a capacitor across power and ground','Keep voltage rating above the rail'],firmware:false,teaching:true},
   {id:'sensor-reading',title:'Read your first sensor',level:'Beginner',category:'Input basics',description:'Connect one documented I²C sensor and print a changing measurement.',devices:['sht'],goals:['Identify power, ground and bus pins','Check the documented I²C address'],firmware:true},
-  {id:'safe-low-voltage',title:'Power a circuit safely',level:'Beginner',category:'Power basics',description:'Start with a current-limited low-voltage source, common ground and a protective capacitor.',devices:['teachingCapacitor','resistor'],artKeys:['teachingSupply','teachingCapacitor','resistor'],goals:['Choose a known low-voltage source','Add a return path and decoupling'],firmware:false,teaching:true}
+  {id:'safe-low-voltage',title:'Power a circuit safely',level:'Beginner',category:'Power basics',description:'Start with a current-limited low-voltage source, common ground and a protective capacitor.',devices:['teachingCapacitor','resistor'],artKeys:['teachingSupply','teachingCapacitor','resistor'],goals:['Choose a known low-voltage source','Add a return path and decoupling'],firmware:false,teaching:true},
+  {id:'potentiometer-input',title:'Turn a knob into a reading',level:'Beginner',category:'Analog input',description:'Wire a potentiometer as a voltage divider and read its wiper with an ADC input.',devices:['teachingPotentiometer'],artKeys:['teachingPotentiometer'],goals:['Identify the wiper and the two outer terminals','Keep the ADC input inside the board rail'],firmware:true,teaching:true},
+  {id:'serial-monitor',title:'Print your first serial message',level:'Beginner',category:'Debugging basics',description:'Send a predictable message to Serial Monitor and learn why the baud rate must match.',devices:[],artKeys:['teachingSupply'],goals:['Start serial communication','Match the monitor baud rate'],firmware:true,teaching:true}
  ]
  const copy=x=>JSON.parse(JSON.stringify(x))
  const get=id=>projects.find(p=>p.id===id)||null
@@ -50,6 +52,7 @@
   resistor.value='330 Ω';resistor.resistanceOhm=330
   const button=teaching('Momentary push button','button',[{id:'one',label:'button 1',x:20,y:45},{id:'two',label:'button 2',x:130,y:45}])
   const capacitor=teaching('Decoupling capacitor','capacitor',[{id:'positive',label:'+',kind:'power',x:20,y:45},{id:'negative',label:'−',kind:'ground',x:130,y:45}]);capacitor.value='10 µF';capacitor.capacitanceF=10e-6;capacitor.voltageRatingV=16
+  const potentiometer=teaching('10 kΩ potentiometer','potentiometer',[{id:'low',label:'GND',kind:'ground',x:20,y:65},{id:'wiper',label:'WIPER / ADC',kind:'gpio',x:75,y:20},{id:'high',label:'3V3',kind:'power',x:130,y:65}])
   const iSupply=add(supply,35,80)
   if(item.id==='breadboard-basics'){
    const b=add(breadboard,240,60),r=add(resistor,430,30),l=add(led,620,30);wire([iSupply,'positive'],[b,'rail+']);wire([b,'rowA'],[r,'a']);wire([r,'b'],[l,'A']);wire([l,'K'],[b,'rowB']);wire([b,'rail-'],[iSupply,'negative'])
@@ -61,6 +64,8 @@
    const c=add(capacitor,250,40),r=add(resistor,470,40);wire([iSupply,'positive'],[c,'positive']);wire([c,'negative'],[iSupply,'negative']);wire([iSupply,'positive'],[r,'a']);wire([r,'b'],[iSupply,'negative'])
   }else if(item.id==='safe-low-voltage'){
    const c=add(capacitor,250,40),r=add(resistor,470,40);wire([iSupply,'positive'],[c,'positive']);wire([c,'negative'],[iSupply,'negative']);wire([iSupply,'positive'],[r,'a']);wire([r,'b'],[iSupply,'negative'])
+  }else if(item.id==='potentiometer-input'){
+   const p=add(potentiometer,300,40);wire([iSupply,'positive'],[p,'high']);wire([p,'low'],[iSupply,'negative']);
   }
   return {name:item.title,current:0,circuits:[{name:item.title,board:'Teaching model',ports:[],limit:3.3,budget:null,loads,wires,prebuilt:{id:item.id,revision:1,notes:['Teaching model: verify exact hardware ratings before building a physical circuit.']}}],links:[]}
  }

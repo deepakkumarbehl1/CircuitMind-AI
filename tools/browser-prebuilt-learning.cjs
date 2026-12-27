@@ -30,8 +30,8 @@ async function main(){
   await page.setViewportSize({width:390,height:844});await page.evaluate(()=>go('Prebuilt'));await page.locator('#Prebuilt').waitFor({state:'visible'})
   const mobile=await page.evaluate(()=>{const section=document.querySelector('.prebuilt-learning').getBoundingClientRect(),cards=document.querySelectorAll('.prebuilt-article-card');return {width:section.width,overflow:document.documentElement.scrollWidth>innerWidth,cards:cards.length}})
   assert.equal(mobile.overflow,false,'learning section does not overflow mobile viewport');assert.ok(mobile.cards>=3)
- await page.locator('#Prebuilt [data-level=Beginner]').click();assert.ok(await page.locator('.prebuilt-article-card').count()>=9)
- const teachingProjects=['breadboard-basics','led-resistor','push-button','capacitor-smoothing','sensor-reading','safe-low-voltage'];const opened=[]
+ await page.locator('#Prebuilt [data-level=Beginner]').click();assert.ok(await page.locator('.prebuilt-article-card').count()>=11)
+ const teachingProjects=['breadboard-basics','led-resistor','push-button','capacitor-smoothing','sensor-reading','safe-low-voltage','potentiometer-input','serial-monitor'];const opened=[]
  for(const id of teachingProjects){await page.evaluate(()=>go('Prebuilt'));await page.locator('.prebuilt-article-card[data-article-id="'+id+'"]').click();await page.locator('.prebuilt-dialog[open]').waitFor();await page.locator('.prebuilt-open').click();await page.waitForFunction(expected=>window.CircuitMindStudio?.getCircuit()?.prebuilt?.id===expected,id);opened.push(id)}
  const report={guides:count,beginnerGuides:await page.locator('.prebuilt-article-card').count(),sourceLinks:sources.length,mobile,openedTeachingProjects:opened,errors};fs.writeFileSync(path.join(out,'report.json'),JSON.stringify(report,null,2)+'\n');console.log(JSON.stringify(report));
  }finally{await browser?.close();await new Promise(resolve=>server.close(resolve))}

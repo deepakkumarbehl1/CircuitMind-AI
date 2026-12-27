@@ -37,13 +37,13 @@ test('divider solves using the shared DC simulator',()=>{
 
 test('beginner catalogue contains practical guides with sources, challenges and optional animations',()=>{
  const beginner=articles.all.filter(a=>a.level==='Beginner')
- assert.ok(beginner.length>=9)
- for(const id of ['breadboard-basics','led-resistor','push-button','capacitor-smoothing','sensor-reading','safe-low-voltage']){
+ assert.ok(beginner.length>=11)
+ for(const id of ['breadboard-basics','led-resistor','push-button','capacitor-smoothing','sensor-reading','safe-low-voltage','potentiometer-input','serial-monitor']){
   const article=articles.get(id),project=api.get(id)
   assert.ok(article&&project,id)
   assert.ok(article.sources.every(url=>/^https:\/\//.test(url)),id)
   assert.ok(article.challenge,id)
   assert.ok(article.animation?.length>=3,id)
-  if(article.id!=='sensor-reading')assert.ok(api.build(id,null,{peripheral(){}}).circuits[0].wires.length>=2,id)
+  if(article.id!=='sensor-reading'&&article.id!=='serial-monitor')assert.ok(api.build(id,null,{peripheral(){}}).circuits[0].wires.length>=2,id)
  }
 })

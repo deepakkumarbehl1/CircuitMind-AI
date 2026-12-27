@@ -173,7 +173,7 @@ The previous assistant response and the current thread’s prior prompts are par
 
 [Pre-built Studio verification](verification/prebuilt-studio/README.md) records the integrated Academy-adjacent workspace, seven editable projects, source-bound artwork, browser journeys and explicit unsupported capabilities. The origin portability tests cover `127.0.0.1`, `localhost`, a custom deployment host and hostile-origin rejection. Startup smoke tests cover optional resource failure and timeout while keeping core Studio available.
 
-[Pre-built Studio learning guides](verification/prebuilt-learning/README.md) records thirteen original project guides, including six new Beginner tutorials with parts, pin tables, wiring steps, starter code where applicable, practice challenges, animated step diagrams and HTTPS source links. Browser acceptance verified nine Beginner cards, the Climate logger project opening, animation controls, reduced-motion rendering and mobile responsive layout.
+[Pre-built Studio learning guides](verification/prebuilt-learning/README.md) records fifteen original project guides, including eight new Beginner tutorials with parts, pin tables, wiring steps, starter code where applicable, practice challenges, animated step diagrams and HTTPS source links. Browser acceptance verified eleven Beginner cards, the Climate logger project opening, all eight new project imports, animation controls, reduced-motion rendering and mobile responsive layout.
 
 ## Electrical profile coverage
 

@@ -1,11 +1,11 @@
 {
-  "guides": 9,
-  "beginnerGuides": 9,
+  "guides": 11,
+  "beginnerGuides": 11,
   "sourceLinks": 3,
   "mobile": {
     "width": 336,
     "overflow": false,
-    "cards": 9
+    "cards": 11
   },
   "openedTeachingProjects": [
     "breadboard-basics",
@@ -13,7 +13,9 @@
     "push-button",
     "capacitor-smoothing",
     "sensor-reading",
-    "safe-low-voltage"
+    "safe-low-voltage",
+    "potentiometer-input",
+    "serial-monitor"
   ],
   "errors": []
 }

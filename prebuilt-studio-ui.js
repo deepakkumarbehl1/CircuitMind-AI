@@ -3,7 +3,7 @@
  'use strict'
  const el=(tag,cls,text)=>{const node=document.createElement(tag);if(cls)node.className=cls;if(text!==undefined)node.textContent=text;return node}
  let level='Beginner',query='',dialog,host,grid,heading,search,learningGrid
- const labels={feather:'ESP32-S3 Reverse TFT Feather',bme:'BME280',sht:'SHT31-D',vl:'VL53L0X',ads:'ADS1115',dac:'MCP4725',resistor:'1 kΩ resistor',teachingBreadboard:'Solderless breadboard',teachingLed:'LED',teachingButton:'Push button',teachingCapacitor:'10 µF capacitor',teachingSupply:'3.3 V teaching source'}
+ const labels={feather:'ESP32-S3 Reverse TFT Feather',bme:'BME280',sht:'SHT31-D',vl:'VL53L0X',ads:'ADS1115',dac:'MCP4725',resistor:'1 kΩ resistor',teachingBreadboard:'Solderless breadboard',teachingLed:'LED',teachingButton:'Push button',teachingCapacitor:'10 µF capacitor',teachingSupply:'3.3 V teaching source',teachingPotentiometer:'10 kΩ potentiometer'}
  function artwork(key){
   const img=el('img');const profile=window.CircuitMindPrebuilt.profiles[key]
   img.src=profile?window.CircuitMindPrebuilt.art(key):'/assets/components/teaching-'+String(key).replace(/^teaching/,'').toLowerCase()+'.svg';img.alt=labels[key]+' educational artwork';img.loading='lazy';img.decoding='async'
