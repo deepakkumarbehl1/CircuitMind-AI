@@ -179,6 +179,8 @@ The previous assistant response and the current thread’s prior prompts are par
 
 [Electrical profile coverage](verification/electrical-profile-coverage-2026-12-27/README.md) records 1,211 distinct source-backed profiles, 59 fully reviewed manufacturer-device profiles and 1,152 explicitly partial profiles. Source-backed means at least one field has a traceable HTTPS datasheet reference; partial profiles retain unknown fields and are never labelled fully verified. Duplicate exact variants are excluded from the count. The latest addition is a reusable exposed-pad QFP review covering five exact Trinamic TMC2130/TMC2208/TMC5160 variants.
 
+[Runtime and application audit](sessions/2026-12-28-runtime-and-app-audit.md) records the current Node import, static-cache, syntax, isolated-startup and Pre-built Studio checks. It also records the absent root `LICENSE` status and the non-fabricated model-usage boundary.
+
 [Static runtime and startup fixes](sessions/2026-12-27-static-runtime-fixes.md) records the `/index.html` route, metadata/favicon, accessible confirmation actions, dynamic PDF address, deferred startup scripts, cold/warm measurements and current request counts. The detailed acceptance record is [`../development/STATIC_RUNTIME_ACCEPTANCE.md`](../development/STATIC_RUNTIME_ACCEPTANCE.md).
 
 [Hosting/runtime audit](sessions/2026-12-27-hosting-runtime-audit.md) records query-string routing, JSON charset handling, anti-framing headers, fail-closed proxy trust, startup instructions and authentication checks for document/enrichment endpoints. The detailed record is [`../development/HOSTING_RUNTIME_AUDIT_2026-12-27.md`](../development/HOSTING_RUNTIME_AUDIT_2026-12-27.md).

@@ -1,0 +1,21 @@
+# Runtime, startup and application audit
+
+Date: 2026-12-28  
+Branch: `main`
+
+## Reproduced checks
+
+- `require('./physical-assets.js')` succeeds and exposes `manifest`, `sanitizeSvg`, `assetRecord`, `fritzing` and `selectAsset`.
+- `require('./virtual-lab.js')` succeeds and exposes the guarded Node-safe API.
+- `require('./static-assets.js')` succeeds.
+- `node --test static-assets.test.js`: 4/4 passed, including compressed-buffer cache accounting.
+- Root JavaScript syntax audit: 200 files checked, 0 failures.
+- `tools/` JavaScript/CommonJS syntax audit: 210 files checked, 0 failures.
+- Pre-built Studio focused tests: 3/3 passed.
+- Isolated server startup: ephemeral-port request with the configured allowed Host returned HTTP 200 and 28,907 bytes.
+
+## Evidence and limitations
+
+The project records model/session usage only where evidence exists in `competition/MODEL_USAGE.md`; model identity and reasoning effort remain unavailable for most historical sessions and are not fabricated here. There is no root `LICENSE` file in the current repository; license inventories and third-party notices remain under `competition/` and existing component directories. The project license was not changed.
+
+The full regression run reached 566 tests and exposed two stale expectations after the five Trinamic reviews were correctly promoted from partial to verified. Those assertions were updated to reflect the new source-backed behavior. The focused post-fix checks confirm all five Trinamic records are verified and that intentionally corrupted surface-mount evidence remains partial. GitHub push remains subject to the previously documented DNS/network blocker and was not retried.
