@@ -312,6 +312,8 @@ The follow-up guided-learning pass keeps the redesign scoped to Pre-built Studio
 
 The current committed checkpoint subsequently passed the full regression suite at **566/566** with exit code 0. This current result is additive evidence; earlier counts in this pack remain historical and are not rewritten.
 
+The guided CircuitGuard step was then corrected so its finding message survives the renderer refresh; focused tests remained 11/11, the browser harness remained clean, and a second full-suite run again passed **566/566** (442.9 seconds).
+
 The same audit reports the remaining evidence boundary: 4,893 records have no source-backed electrical profile, 1,157 are partial, five source-backed boards lack complete terminal coverage, six package reviews need land-pattern evidence and one record has conflicting evidence. Records without an exact manufacturer identity or physical proof remain unverified; no generic package or value-only passive is promoted as a fully verified device.
 
 ## Configurable origins and integrated Pre-built Studio
