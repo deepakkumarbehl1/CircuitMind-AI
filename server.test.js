@@ -53,6 +53,23 @@ test('physical asset route serves the imported thumbnail and retains SVG fallbac
  let code,headers={},body;await handler(req,{writeHead(n,h){code=n;headers=h||{}},end(value){body=value}})
  assert.equal(code,200);assert.equal(headers['Content-Type'],'image/png');assert.ok(Buffer.isBuffer(body)&&body.length>0)
 })
+test('index route aliases the root and publishes metadata, favicon and confirmation dialog',async()=>{
+ const handler=server('',()=>{},()=>true).listeners('request')[0]
+ const request=async url=>new Promise(async resolve=>{
+  const response={headers:{},setHeader(k,v){this.headers[k]=v},writeHead(status,headers){this.status=status;Object.assign(this.headers,headers||{})},end(body){resolve({status:this.status,headers:this.headers,body:Buffer.isBuffer(body)?body.toString():String(body||'')})}}
+  await handler({url,method:'GET',headers:{host:'127.0.0.1:4178'}},response)
+ })
+ const root=await request('/'),index=await request('/index.html'),icon=await request('/assets/favicon.svg'),dialog=await request('/confirm-dialog.js')
+ assert.equal(root.status,200);assert.equal(index.status,200);assert.equal(index.body,root.body)
+ assert.match(index.body,/name=description/);assert.match(index.body,/property=og:title/);assert.match(index.body,/assets\/favicon\.svg/);assert.match(index.body,/id=confirmDialog/);assert.match(index.body,/src=confirm-dialog\.js/)
+ assert.equal(icon.status,200);assert.match(icon.headers['Content-Type'],/image\/svg\+xml/)
+ assert.equal(dialog.status,200);assert.match(dialog.headers['Content-Type'],/javascript/)
+})
+test('browser confirmation paths do not call blocking native confirm',()=>{
+ assert.doesNotMatch(require('node:fs').readFileSync('discovery.js','utf8'),/\bconfirm\s*\(/)
+ assert.doesNotMatch(require('node:fs').readFileSync('editor.js','utf8'),/\bconfirm\s*\(/)
+ assert.doesNotMatch(require('node:fs').readFileSync('sheets.js','utf8'),/127\.0\.0\.1:4178/)
+})
 test('component artwork routes preserve their actual media MIME types',async()=>{
  const handler=server('',()=>{},()=>true).listeners('request')[0]
  for(const [url,type] of [['/assets/components/ds3231-breakout.svg','image/svg+xml'],['/assets/components/esp32-s3-generated.png','image/png']]){

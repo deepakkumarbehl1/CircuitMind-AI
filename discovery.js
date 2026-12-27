@@ -68,9 +68,9 @@ else{
  saved=next;form.hidden=true;el('vendor').value='saved';el('filter').value=name.slice(0,120);library()
  message.textContent='Saved locally · Unverified'
  }
- window.saveEvidence=profile=>{
+ window.saveEvidence=async profile=>{
  const i=saved.findIndex(p=>p.name.toLowerCase()===profile.name.toLowerCase())
- if(i>=0&&!confirm('Attach the selected evidence to this existing part and replace any earlier evidence?'))return false
+ if(i>=0&&!(await window.CircuitMindConfirm?.('Attach the selected evidence to this existing part and replace any earlier evidence?',{acceptLabel:'Replace evidence'})))return false
  const next=saved.slice()
  next[i<0?next.length:i]={role:0,url:profile.url,...next[i],name:profile.name,profile}
  localStorage.cmParts=JSON.stringify(next);saved=next

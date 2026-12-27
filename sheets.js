@@ -109,7 +109,7 @@ else{
  ui('sheets').open=true;ui('sheets').scrollIntoView()
  status.textContent='Opening PDF…'
  try{
- if(location.protocol==='file:')throw Error('Run node server.js and open http://127.0.0.1:4178 for PDF processing.')
+ if(location.protocol==='file:')throw Error('Run node server.js and open '+(location.origin&&location.origin!=='null'?location.origin:'the local CircuitMind address')+' for PDF processing.')
  if(item.size>25*1024*1024)throw Error('Please use a PDF under 25 MB.')
  const lib=await import('./pdf.min.mjs')
  lib.GlobalWorkerOptions.workerSrc='./pdf.worker.min.mjs'
@@ -191,9 +191,9 @@ else{
  ui('map').scrollIntoView({block:'center'})
  }catch(err){ui('symbolError').textContent=err.message}
  }
- ui('saveSheet').onclick=()=>{
+ ui('saveSheet').onclick=async()=>{
  if(!profile().name){msg.textContent='Enter a part name first.';return}
- try{if(saveEvidence(profile()))msg.textContent='Evidence saved locally under My parts.'}catch{msg.textContent='Browser storage unavailable. Export JSON instead.'}
+ try{if(await saveEvidence(profile()))msg.textContent='Evidence saved locally under My parts.'}catch{msg.textContent='Browser storage unavailable. Export JSON instead.'}
  }
  ui('exportSheet').onclick=()=>{
  const a=document.createElement('a')

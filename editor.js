@@ -105,11 +105,11 @@ codeBox.oninput=()=>{
 codeBox.onkeydown=e=>{
  if(e.key==='Tab'&&!e.shiftKey){e.preventDefault();codeBox.setRangeText('  ',codeBox.selectionStart,codeBox.selectionEnd,'end');codeBox.oninput()}
 }
-$('regenerate').onclick=()=>{
+ $('regenerate').onclick=async()=>{
  if(codeBox.value!==original){
   const next=generateSketch(d,reservations(project,project.current)),diff=changedLines(codeBox.value,next.code)
   $('buildOutput').textContent='Regeneration preview · '+diff.count+' changed lines\n'+diff.preview.join('\n')+'\n\nYour draft remains unchanged.'
-  if(!confirm('Replace your edited draft with the current circuit sketch? Review the preview shown first.'))return
+  if(!(await window.CircuitMindConfirm?.('Replace your edited draft with the current circuit sketch? Review the preview shown first.',{acceptLabel:'Replace draft'})))return
  }
  drafts.delete(editorKey)
  try{localStorage.removeItem(editorKey)}catch{}

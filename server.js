@@ -1,6 +1,6 @@
 const {sendStatic}=require('./static-assets')
 const http=require('node:http'),fs=require('node:fs'),path=require('node:path')
-const files=new Map([['/','index.html'],['/glass.css','glass.css'],['/ui-redesign.css','ui-redesign.css'],['/engine.js','engine.js'],['/studio.js','studio.js']])
+const files=new Map([['/','index.html'],['/index.html','index.html'],['/assets/favicon.svg','assets/favicon.svg'],['/glass.css','glass.css'],['/ui-redesign.css','ui-redesign.css'],['/engine.js','engine.js'],['/studio.js','studio.js']])
 const host=process.env.CIRCUITMIND_HOST||'127.0.0.1:4178'
 const {makeLookup,documents}=require('./lookup')
 const discoveryFixtures=JSON.parse(fs.readFileSync(__dirname+'/discovery-fixtures.json','utf8'))
@@ -9,6 +9,7 @@ files.set('/firmware.js','firmware.js')
 files.set('/physical-firmware.js','physical-firmware.js')
 files.set('/runtime-origin.js','runtime-origin.js')
 files.set('/documentation.js','documentation.js')
+files.set('/confirm-dialog.js','confirm-dialog.js')
 // Resolve the already-installed browser bundle through Node's module search path.
 // This keeps isolated worktrees portable without copying or reinstalling node_modules.
 const fflateNodeEntry=require.resolve('fflate')
