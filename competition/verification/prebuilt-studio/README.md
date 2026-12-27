@@ -18,4 +18,4 @@ Artwork and pin mappings are checked against the existing library; this does not
 
 ## Final local checks
 
-The integrated main browser journey passed all seven projects with no page errors. Main's focused origin and startup tests passed, including localhost, 127.0.0.1, deployment-style host validation, same-origin API rejection, optional module failure and timeout degradation. Unsupported firmware and simulation are reported explicitly.
+The integrated main browser journey passed all seven projects with no page errors. The complete main regression suite passed 546/546. Main's focused origin and startup tests passed, including localhost, 127.0.0.1, a custom port, deployment-style host validation, same-origin API rejection, optional module failure and timeout degradation. A handler-routed browser request trace recorded zero large registry requests during startup and six registry/catalog requests only after the component library was opened. Unsupported firmware and simulation are reported explicitly.
