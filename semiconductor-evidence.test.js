@@ -257,7 +257,7 @@ test('Trinamic exact package tables bind independent motor and logic supply chec
   const p=lib.search(name).find(p=>p.id==='physical:'+id)
   assert.ok(p?.libraryElectricalEvidence,name)
   assert.equal(summarize(p).packagePinoutMatches,count)
-  assert.equal(summarize(p).status,'partial')
+  assert.equal(summarize(p).status,'verified')
   assert.equal(evidenceFor({...p,variant:'unrelated'}),null)
   assert.equal(evidenceFor({...p,pads:p.pads.map((q,i)=>i?q:{...q,x:q.x+1})}),null)
   assert.equal(p.libraryElectricalEvidence.supplyRails.length,name.startsWith('TMC2208')?2:3)

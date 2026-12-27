@@ -15,7 +15,7 @@ const requiredChecks=['identity','revision','artwork','pinout','operatingLimits'
 const mandatory=new Set(['identity','revision','artwork','pinout','operatingLimits'])
 function summarize(profile,proofs=boardProofs){
  const baseEvidence=profile.libraryElectricalEvidence
- const e=baseEvidence&&manufacturerReviews[profile.id]
+ const e=baseEvidence&&baseEvidence.status!=='verified'&&manufacturerReviews[profile.id]
   ?applyManufacturerReview(profile,baseEvidence,manufacturerReviews[profile.id],pinSignature)
   :baseEvidence
  if(!e)return null
