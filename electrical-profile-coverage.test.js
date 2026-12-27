@@ -42,3 +42,10 @@ test('every fully verified profile has source and exact variant evidence',()=>{
   assert.ok(profile.variant&&profile.revision,profile.name)
  }
 })
+
+test('ATMEGA328P-PU exact PDIP variant is fully reviewed from Microchip evidence',()=>{
+ const report=run(),profile=report.verifiedProfileRecords.find(p=>p.name==='ATMEGA328P-PU')
+ assert.ok(profile)
+ assert.equal(profile.variant,'digikey-kicad:Microchip Technology:ATMEGA328P-PU:digikey-footprints:DIP-28_W7.62mm')
+ assert.equal(profile.scope,'manufacturer-device-profile')
+})

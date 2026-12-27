@@ -31,6 +31,10 @@ There is no root `LICENSE` file in the current repository. `git ls-files` confir
 
 The article artwork is original inline/teaching SVG plus already licensed component artwork. Guides remain educational and do not claim hardware certification. Unsupported firmware drivers and idealized simulation limitations remain explicitly reported by the existing UI and tests.
 
+## Electrical profile expansion
+
+The runtime electrical audit now reports **1,211** distinct source-backed profiles, **51** fully reviewed exact manufacturer-device profiles and **1,160** partial profiles. The additional verified record is the exact `ATMEGA328P-PU` Microchip PDIP-28 variant, bound to the generated package asset, all 28 documented pin functions, 2.54 mm pitch/7.62 mm row spacing, source revision `DS40002061B`, supply/current/ADC guidance and the documented 200 mW package dissipation limit. TQFP ATmega variants remain partial because their land-pattern/thermal evidence is not complete; they were not promoted by association.
+
 ## Broader regression
 
 The serialized full suite completed with `node --test --test-concurrency=1 --test-reporter=spec`: **561/561 tests passed, 0 failed, exit code 0**. The run took 391,442.95 ms. This is the authoritative post-fix regression result.

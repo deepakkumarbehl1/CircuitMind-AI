@@ -1767,6 +1767,33 @@
   const signature=root.CircuitMindPinSignature||(typeof require==='function'?require('./pin-agreement-signature'):null)
   return applyManufacturerReview(p,e,review,signature)
  }
+ // The DIP-28 ATmega328P-PU has a complete source-backed pinout, package
+ // geometry and documented limits. Keep this review exact to the order code;
+ // the TQFP variants retain their explicit land-pattern uncertainty.
+ manufacturerReviews['physical:d4830455fe537033ec91']={
+  name:'ATMEGA328P-PU',variant:'digikey-kicad:Microchip Technology:ATMEGA328P-PU:digikey-footprints:DIP-28_W7.62mm',
+  asset:'/assets/parts/ec5b662efd8a984d68d8be7d31a378d31837515ea159c30e0e234d0c7b91385b.svg',
+  signature:'e65af7cc3eb41066',runtimeSignature:'e65af7cc3eb41066',manufacturerHost:'ww1.microchip.com',
+  source:'https://ww1.microchip.com/downloads/aemDocuments/documents/MCU08/ProductDocuments/DataSheets/ATmega48A-PA-88A-PA-168A-PA-328-P-DS-DS40002061B.pdf',
+  revision:'DS40002061B; ATmega328P-PU PDIP-28 orderable',thermalSource:'https://ww1.microchip.com/downloads/aemDocuments/documents/MCU08/ProductDocuments/DataSheets/ATmega48A-PA-88A-PA-168A-PA-328-P-DS-DS40002061B.pdf#page=308',
+  powerDissipation:{source:'https://ww1.microchip.com/downloads/aemDocuments/documents/MCU08/ProductDocuments/DataSheets/ATmega48A-PA-88A-PA-168A-PA-328-P-DS-DS40002061B.pdf#page=308',value:'200 mW maximum package dissipation at 25 °C; derate for ambient and package conditions',condition:'Absolute maximum stress limit; actual board thermal conditions remain unverified.'},
+  functionText:'8-bit AVR RISC microcontroller with USART, SPI, TWI, ADC and PWM peripherals',functionPage:2,
+  currentText:'40 mA per I/O and 200 mA through VCC/GND are absolute stress limits; port-group and voltage conditions apply.',currentPage:308,currentField:'ioCurrentAbsolute',
+  supplyPins:['7','8'],support:[],supportField:'supportingCircuitry',bypassText:'Connect AVCC to VCC through a suitable filter for ADC use and decouple AREF as documented.',bypassCondition:'AREF reference selection and AVCC filtering must match the selected ADC configuration.',bypassSource:'https://ww1.microchip.com/downloads/aemDocuments/documents/MCU08/ProductDocuments/DataSheets/ATmega48A-PA-88A-PA-168A-PA-328-P-DS-DS40002061B.pdf#page=246',
+  geometry:{first:'1',next:'2',opposite:'28',last:'14',pitchMm:2.54,rowSpacingMm:7.62,count:28},
+  checks:{
+   identity:{section:'Device summary and ordering information',detail:'ATmega328P-PU, PDIP-28 orderable; not merged with TQFP order codes'},
+   revision:{section:'Document revision history',detail:'DS40002061B; source revision is retained as evidence'},
+   artwork:{section:'Generated DIP-28 projection',detail:'Exact asset hash and terminal geometry are bound to the Microchip pinout'},
+   pinout:{section:'Pin configurations, page 12',detail:'All 28 physical pins match the documented labels and alternate functions'},
+   operatingLimits:{section:'DC characteristics and speed grades',detail:'1.8–5.5 V operation is conditioned on clock frequency and temperature'},
+   absoluteLimits:{section:'Absolute maximum ratings, page 308',detail:'6.0 V supply maximum and I/O current figures are stress limits only'},
+   current:{section:'Absolute maximum ratings, page 308',detail:'40 mA per I/O and 200 mA VCC/GND are not continuous application targets'},
+   thermal:{section:'Absolute maximum ratings, page 308',detail:'200 mW package dissipation is a maximum rating; board cooling remains application-dependent'},
+   interfaces:{section:'Device features and pin functions, page 2',detail:'USART, SPI, I²C-compatible TWI, ADC and PWM are documented interfaces'},
+   supportingCircuitry:{section:'ADC and analog supply guidance, page 246',detail:'AVCC filtering and AREF decoupling depend on the selected reference and ADC use'}
+  }
+ }
  const api={evidenceFor:reviewedEvidenceFor,landPatterns,compareLandPattern,manufacturerReviews,reviewGeometry,reviewLandOverlap,applyManufacturerReview}
  if(typeof module!=='undefined')module.exports=api
  else root.CircuitMindDeviceEvidence=api

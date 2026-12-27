@@ -314,7 +314,7 @@ The main repository now accepts the configured host plus the safe localhost alia
 
 ## Electrical profile expansion — 2026-12-27
 
-The current runtime coverage audit reports 1,211 distinct source-backed electrical profiles, including 50 fully reviewed manufacturer-device profiles and 1,161 partial profiles. Source-backed means at least one field has a traceable HTTPS datasheet reference; partial profiles retain unknown fields and are never labelled fully verified. Exact variants, source revisions and profile status remain separate from the 4,893 unverified physical records. [Coverage evidence](verification/electrical-profile-coverage-2026-12-27/README.md) and the regression gate preserve this distinction.
+The current runtime coverage audit reports 1,211 distinct source-backed electrical profiles, including 51 fully reviewed manufacturer-device profiles and 1,160 partial profiles. Source-backed means at least one field has a traceable HTTPS datasheet reference; partial profiles retain unknown fields and are never labelled fully verified. Exact variants, source revisions and profile status remain separate from the 4,893 unverified physical records. [Coverage evidence](verification/electrical-profile-coverage-2026-12-27/README.md) and the regression gate preserve this distinction.
 
 ## Static runtime and startup fixes — 2026-12-27
 

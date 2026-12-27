@@ -7,8 +7,8 @@
   "manufacturerDrawingExclusions": {},
   "manufacturerDrawingExclusionRecords": [],
   "manufacturerDrawingScope": "Adafruit source drawing agreement only; not physical PCB or electrical verification.",
-  "fullyVerifiedProfiles": 50,
-  "fullyVerifiedDeviceProfiles": 50,
+  "fullyVerifiedProfiles": 51,
+  "fullyVerifiedDeviceProfiles": 51,
   "fullyVerifiedBoardProfiles": 0,
   "verifiedProfileRecords": [
     {
@@ -46,6 +46,15 @@
       "scope": "manufacturer-device-profile",
       "revision": "AD623 Rev G, A grade, N PDIP-8",
       "source": "https://www.analog.com/media/en/technical-documentation/data-sheets/AD623.pdf"
+    },
+    {
+      "id": "physical:d4830455fe537033ec91",
+      "name": "ATMEGA328P-PU",
+      "variant": "digikey-kicad:Microchip Technology:ATMEGA328P-PU:digikey-footprints:DIP-28_W7.62mm",
+      "profileKind": "bare-ic",
+      "scope": "manufacturer-device-profile",
+      "revision": "DS40002061B; ATmega328P-PU PDIP-28 orderable",
+      "source": "https://ww1.microchip.com/downloads/aemDocuments/documents/MCU08/ProductDocuments/DataSheets/ATmega48A-PA-88A-PA-168A-PA-328-P-DS-DS40002061B.pdf"
     },
     {
       "id": "physical:682b9066ec68d40682ee",
@@ -475,8 +484,8 @@
   "scope": "Runtime manufacturer-guide fields and separately matched PCB terminal evidence. Partial evidence does not certify complete electrical safety.",
   "verificationQueueCounts": {
     "unverified": 4893,
-    "partial": 1161,
-    "verified": 50
+    "partial": 1160,
+    "verified": 51
   },
   "verificationQueueKinds": {
     "complete-module": 901,
@@ -17426,8 +17435,12 @@
       "variant": "digikey-kicad:Microchip Technology:ATMEGA328P-PU:digikey-footprints:DIP-28_W7.62mm",
       "name": "ATMEGA328P-PU",
       "profileKind": "bare-ic",
-      "status": "partial",
-      "verification": null,
+      "status": "verified",
+      "verification": {
+        "scope": "manufacturer-device-profile",
+        "revision": "DS40002061B; ATmega328P-PU PDIP-28 orderable",
+        "source": "https://ww1.microchip.com/downloads/aemDocuments/documents/MCU08/ProductDocuments/DataSheets/ATmega48A-PA-88A-PA-168A-PA-328-P-DS-DS40002061B.pdf"
+      },
       "source": "https://ww1.microchip.com/downloads/aemDocuments/documents/MCU08/ProductDocuments/DataSheets/ATmega48A-PA-88A-PA-168A-PA-328-P-DS-DS40002061B.pdf#page=12",
       "fieldSources": {
         "packagePinout": "https://ww1.microchip.com/downloads/aemDocuments/documents/MCU08/ProductDocuments/DataSheets/ATmega48A-PA-88A-PA-168A-PA-328-P-DS-DS40002061B.pdf#page=12",
@@ -17439,7 +17452,9 @@
         "interfaces": "https://ww1.microchip.com/downloads/aemDocuments/documents/MCU08/ProductDocuments/DataSheets/ATmega48A-PA-88A-PA-168A-PA-328-P-DS-DS40002061B.pdf#page=2",
         "supportingCircuitry": "https://ww1.microchip.com/downloads/aemDocuments/documents/MCU08/ProductDocuments/DataSheets/ATmega48A-PA-88A-PA-168A-PA-328-P-DS-DS40002061B.pdf#page=246",
         "ioCurrentAbsolute": "https://ww1.microchip.com/downloads/aemDocuments/documents/MCU08/ProductDocuments/DataSheets/ATmega48A-PA-88A-PA-168A-PA-328-P-DS-DS40002061B.pdf#page=308",
-        "adcReference": "https://ww1.microchip.com/downloads/aemDocuments/documents/MCU08/ProductDocuments/DataSheets/ATmega48A-PA-88A-PA-168A-PA-328-P-DS-DS40002061B.pdf#page=246"
+        "adcReference": "https://ww1.microchip.com/downloads/aemDocuments/documents/MCU08/ProductDocuments/DataSheets/ATmega48A-PA-88A-PA-168A-PA-328-P-DS-DS40002061B.pdf#page=246",
+        "packageDissipation": "https://ww1.microchip.com/downloads/aemDocuments/documents/MCU08/ProductDocuments/DataSheets/ATmega48A-PA-88A-PA-168A-PA-328-P-DS-DS40002061B.pdf#page=308",
+        "function": "https://ww1.microchip.com/downloads/aemDocuments/documents/MCU08/ProductDocuments/DataSheets/ATmega48A-PA-88A-PA-168A-PA-328-P-DS-DS40002061B.pdf#page=2"
       },
       "documentedBoardPowerPath": false,
       "manufacturerLandPatternComparison": null,
@@ -17453,10 +17468,9 @@
       "pcbNetOnlyMatches": 0,
       "pcbSource": null,
       "unknownFields": [
-        "land-pattern manufacturing validation",
-        "complete thermal model",
-        "actual clock configuration",
-        "total application current"
+        "actual circuit operating conditions",
+        "assembled board cooling and manufacturing suitability",
+        "silicon lot revision"
       ],
       "conflicts": []
     },
