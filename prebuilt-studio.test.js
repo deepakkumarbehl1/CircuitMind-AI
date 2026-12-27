@@ -1,5 +1,5 @@
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm')
-const api=require('./prebuilt-studio'),parts=require('./components'),firmware=require('./firmware'),simulation=require('./simulation')
+const api=require('./prebuilt-studio'),articles=require('./prebuilt-articles'),parts=require('./components'),firmware=require('./firmware'),simulation=require('./simulation')
 const ctx={window:{addEventListener(){}}};vm.createContext(ctx)
 for(const file of ['pin-agreement-signature.js','coreLibrary.js','adafruitLibrary.js','kicadPackageLibrary.js','imported-library.js','source-pin-repairs.js','source-internal-buses.js','source-label-repairs.js','package-art-manifest.js','shared-module-art-manifest.js','shared-source-illustrations.js','reference-modules.js','catalog.js'])vm.runInContext(fs.readFileSync(file,'utf8'),ctx)
 const lib=ctx.window.CircuitMindPhysicalLibrary
@@ -33,4 +33,17 @@ test('divider solves using the shared DC simulator',()=>{
  const c=api.build('divider',lib,parts).circuits[0],result=simulation.simulateDC(c,parts)
  assert.equal(result.ok,true,JSON.stringify(result))
  assert.ok(Object.values(result.voltages).some(v=>Math.abs(v-1.5)<1e-8))
+})
+
+test('beginner catalogue contains practical guides with sources, challenges and optional animations',()=>{
+ const beginner=articles.all.filter(a=>a.level==='Beginner')
+ assert.ok(beginner.length>=9)
+ for(const id of ['breadboard-basics','led-resistor','push-button','capacitor-smoothing','sensor-reading','safe-low-voltage']){
+  const article=articles.get(id),project=api.get(id)
+  assert.ok(article&&project,id)
+  assert.ok(article.sources.every(url=>/^https:\/\//.test(url)),id)
+  assert.ok(article.challenge,id)
+  assert.ok(article.animation?.length>=3,id)
+  if(article.id!=='sensor-reading')assert.ok(api.build(id,null,{peripheral(){}}).circuits[0].wires.length>=2,id)
+ }
 })

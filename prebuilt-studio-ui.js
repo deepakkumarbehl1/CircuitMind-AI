@@ -3,15 +3,16 @@
  'use strict'
  const el=(tag,cls,text)=>{const node=document.createElement(tag);if(cls)node.className=cls;if(text!==undefined)node.textContent=text;return node}
  let level='Beginner',query='',dialog,host,grid,heading,search,learningGrid
- const labels={feather:'ESP32-S3 Reverse TFT Feather',bme:'BME280',sht:'SHT31-D',vl:'VL53L0X',ads:'ADS1115',dac:'MCP4725',resistor:'1 kΩ resistor'}
+ const labels={feather:'ESP32-S3 Reverse TFT Feather',bme:'BME280',sht:'SHT31-D',vl:'VL53L0X',ads:'ADS1115',dac:'MCP4725',resistor:'1 kΩ resistor',teachingBreadboard:'Solderless breadboard',teachingLed:'LED',teachingButton:'Push button',teachingCapacitor:'10 µF capacitor',teachingSupply:'3.3 V teaching source'}
  function artwork(key){
-  const img=el('img');img.src=window.CircuitMindPrebuilt.art(key);img.alt=labels[key]+' source artwork';img.loading='lazy';img.decoding='async'
+  const img=el('img');const profile=window.CircuitMindPrebuilt.profiles[key]
+  img.src=profile?window.CircuitMindPrebuilt.art(key):'/assets/components/teaching-'+String(key).replace(/^teaching/,'').toLowerCase()+'.svg';img.alt=labels[key]+' educational artwork';img.loading='lazy';img.decoding='async'
   img.onerror=()=>{img.hidden=true;img.parentElement?.classList.add('art-unavailable')}
   return img
  }
  function artFor(project){
   const area=el('div','prebuilt-art')
-  const keys=project.simulation?['resistor','resistor']:['feather',...project.devices.slice(0,2)]
+  const keys=project.artKeys||(project.simulation?['resistor','resistor']:['feather',...project.devices.slice(0,2)])
   keys.forEach(key=>{const holder=el('span','prebuilt-art-piece');holder.append(artwork(key));area.append(holder)})
   return area
  }
@@ -41,6 +42,17 @@
  }
  function link(url,label){const a=el('a','prebuilt-source',label||url);a.href=url;a.target='_blank';a.rel='noopener noreferrer';return a}
  function articleList(title,items){const section=el('section','prebuilt-article-section');section.append(el('h3','',title));const list=el('ul','prebuilt-article-list');items.forEach(item=>list.append(el('li','',item)));section.append(list);return section}
+ function stepper(article){
+  if(!article.animation?.length)return null
+  const section=el('section','prebuilt-article-section prebuilt-animation');section.append(el('h3','','Animated wiring steps'))
+  const diagram=el('div','prebuilt-animation-diagram');diagram.setAttribute('role','img');diagram.setAttribute('aria-label','Animated wiring diagram')
+  const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('viewBox','0 0 640 150');svg.innerHTML='<rect x="20" y="42" width="120" height="64" rx="12" class="step-box source"/><rect x="260" y="42" width="120" height="64" rx="12" class="step-box part"/><rect x="500" y="42" width="120" height="64" rx="12" class="step-box return"/><path d="M140 74H260M380 74H500" class="step-wire"/><text x="80" y="79" text-anchor="middle">SOURCE</text><text x="320" y="79" text-anchor="middle">PART</text><text x="560" y="79" text-anchor="middle">RETURN</text>'
+  diagram.append(svg);const caption=el('p','prebuilt-animation-caption');const controls=el('div','prebuilt-animation-controls');const prev=el('button','', '← Previous');const play=el('button','', 'Play');const next=el('button','', 'Next →');[prev,play,next].forEach(b=>b.type='button');controls.append(prev,play,next);section.append(diagram,caption,controls)
+  let index=0,timer=null
+  const render=()=>{const item=article.animation[index];caption.textContent='Step '+(index+1)+' of '+article.animation.length+' · '+item[0]+': '+item[1];svg.dataset.step=String(index);prev.disabled=index===0;next.disabled=index===article.animation.length-1}
+  const stop=()=>{if(timer){clearInterval(timer);timer=null}play.textContent='Play'}
+  prev.onclick=()=>{stop();index=Math.max(0,index-1);render()};next.onclick=()=>{stop();index=Math.min(article.animation.length-1,index+1);render()};play.onclick=()=>{if(timer){stop();return}play.textContent='Pause';timer=setInterval(()=>{if(index>=article.animation.length-1){stop();return}index++;render()},1800)};render();return section
+ }
  function readArticle(article){
   const body=dialog.querySelector('.prebuilt-dialog-body'),status=dialog.querySelector('[role=status]'),open=dialog.querySelector('.prebuilt-open')
   body.replaceChildren();status.textContent='';open.disabled=false;open.textContent='Open project in Circuit Studio →'
@@ -49,7 +61,9 @@
   const pinTable=el('section','prebuilt-article-section');pinTable.append(el('h3','', 'Pin connections'))
   const table=el('table','prebuilt-pin-table');table.innerHTML='<thead><tr><th>From</th><th>To</th><th>Why</th></tr></thead>'
   const tbody=el('tbody');article.pins.forEach(row=>{const tr=el('tr');row.forEach(value=>tr.append(el('td','',value)));tbody.append(tr)});table.append(tbody);pinTable.append(table);body.append(pinTable)
+  const animated=stepper(article);if(animated)body.append(animated)
   body.append(articleList('Build steps',article.steps),articleList('How to test',article.test),articleList('Common mistakes',article.mistakes),articleList('Safety notes',article.safety))
+  if(article.challenge)body.append(articleList('Practice challenge',[article.challenge]))
   const code=el('section','prebuilt-article-section');code.append(el('h3','', 'Starter code'));const pre=el('pre','prebuilt-code');pre.textContent=article.code;code.append(pre);body.append(code)
   const sourcesSection=el('section','prebuilt-article-section');sourcesSection.append(el('h3','', 'Sources'))
   const sourceList=el('ul','prebuilt-article-list');article.sources.forEach((url,i)=>{const item=el('li');item.append(link(url,'Official documentation source '+(i+1)+' ↗'));sourceList.append(item)});sourcesSection.append(sourceList);body.append(sourcesSection)

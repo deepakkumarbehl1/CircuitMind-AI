@@ -306,7 +306,7 @@ The [clean checkout](verification/final-release-demo/clean-checkout.json) passed
 
 ## Pre-built Studio learning guides
 
-Pre-built Studio now includes seven original, data-driven build guides in `prebuilt-articles.js`. Each guide explains the parts list, exact pin connections, step-by-step wiring, starter code, testing checks, common mistakes, safety notes and primary HTTPS documentation sources, then opens the matching editable project through Circuit Studio. Handler-routed Chromium verified three beginner guide cards, source links, the Climate logger open-project action and a 390px responsive layout with zero page errors or failed requests. The guides are educational and do not replace exact-variant CircuitGuard review or physical validation. [Acceptance gate](../development/ACCEPTANCE_GATES.json)
+Pre-built Studio now includes thirteen original, data-driven build guides in `prebuilt-articles.js`, including six new Beginner guides for breadboards, LEDs/resistors, push buttons, capacitors, first sensors and safe low-voltage power. Each guide explains parts, pin connections, wiring, starter code where applicable, testing checks, common mistakes, safety notes, a practice challenge and primary HTTPS sources, then opens a matching editable project through Circuit Studio. Chromium verified nine Beginner cards, source links, Climate logger project opening, original animated wiring controls with reduced-motion handling, and a 390px layout with no overflow or page errors. Teaching-model projects are explicitly identified and do not replace exact-variant CircuitGuard review or physical validation. [Acceptance gate](../development/ACCEPTANCE_GATES.json)
 
 ## Configurable origins and integrated Pre-built Studio
 

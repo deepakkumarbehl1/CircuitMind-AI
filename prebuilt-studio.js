@@ -14,6 +14,7 @@
   dac:{id:'physical:adafruit_e6170f79b53',variant:'adafruit_e6170f79b5327d9a7ed4b993bd01d983_1',signature:'147e6c679418bf45',art:'1fd6fe5ad02c1ead18170963f52ed24f47af876b135701930f27ea02ec559ac0',pins:{v:['connector9','VDD'],g:['connector10','GND'],sda:['connector12','SDA'],scl:['connector11','SCL'],out:['connector14','VOUT']},source:'https://learn.adafruit.com/mcp4725-12-bit-dac-tutorial/overview',address:'0x62'},
   resistor:{id:'physical:5BandResistorModuleI',variant:'5BandResistorModuleID',signature:'0bdba731afbd9007',art:'c0de22a796e311a3e793f736f0ab6b259332fb1c97b992238533f261c764bcc5',pins:{a:['connector0','Pin 0'],b:['connector1','Pin 1']}}
  }
+ const teaching=(name,type,pads)=>({name,type,art:'teaching',asset:'/assets/components/teaching-'+type+'.svg',assetStatus:'teaching-model',w:150,h:90,pads})
  const projects=[
   {id:'climate',title:'Climate logger',level:'Beginner',category:'Environmental sensing',description:'Read temperature, humidity and pressure over I²C.',devices:['bme'],goals:['Identify power, ground, SDA and SCL','Read environmental measurements over I²C'],firmware:true},
   {id:'humidity',title:'Humidity monitor',level:'Beginner',category:'Environmental sensing',description:'Connect a humidity sensor and inspect its readings.',devices:['sht'],goals:['Connect one I²C sensor','Check its default address'],firmware:true},
@@ -21,7 +22,13 @@
   {id:'dual-climate',title:'Dual climate station',level:'Intermediate',category:'Shared I²C bus',description:'Combine pressure and humidity measurements on one bus.',devices:['bme','sht'],goals:['Share SDA and SCL safely','Check that device addresses differ'],firmware:true},
   {id:'distance',title:'Distance monitor',level:'Intermediate',category:'Shared I²C bus',description:'Connect a time-of-flight sensor and inspect its power and bus nets.',devices:['vl'],goals:['Trace the sensor supply and bus','Review the sensor address and interface'],firmware:false},
   {id:'range-hub',title:'Environmental ranging hub',level:'Advanced',category:'Multi-sensor architecture',description:'Combine climate and distance sensing on a shared bus.',devices:['bme','sht','vl'],goals:['Review multiple I²C addresses','Trace shared power and signal nets'],firmware:false},
-  {id:'analog-loop',title:'Analog loopback bench',level:'Advanced',category:'Mixed-signal design',description:'Route a DAC output into an ADC input for a loopback experiment.',devices:['dac','ads'],goals:['Trace analog output to analog input','Check input range and reference voltage'],firmware:false}
+  {id:'analog-loop',title:'Analog loopback bench',level:'Advanced',category:'Mixed-signal design',description:'Route a DAC output into an ADC input for a loopback experiment.',devices:['dac','ads'],goals:['Trace analog output to analog input','Check input range and reference voltage'],firmware:false},
+  {id:'breadboard-basics',title:'Breadboard basics',level:'Beginner',category:'First circuit',description:'Learn how rows, rails and jumpers make a solderless circuit.',devices:['teachingBreadboard','teachingLed','resistor'],artKeys:['teachingBreadboard','teachingLed','resistor'],goals:['Recognise connected rows and power rails','Build one complete return path'],firmware:false,teaching:true},
+  {id:'led-resistor',title:'Light an LED safely',level:'Beginner',category:'First output',description:'Drive one LED through a current-limiting resistor and see why the resistor matters.',devices:['teachingLed','resistor'],artKeys:['teachingLed','resistor'],goals:['Identify LED anode and cathode','Keep LED current limited'],firmware:false,teaching:true},
+  {id:'push-button',title:'Read a push button',level:'Beginner',category:'Digital input',description:'Use a button with an internal pull-up and observe the pressed/open states.',devices:['teachingButton','teachingLed','resistor'],artKeys:['teachingButton','teachingLed','resistor'],goals:['Wire a button to ground','Understand why pressed reads LOW'],firmware:true,teaching:true},
+  {id:'capacitor-smoothing',title:'See what a capacitor does',level:'Beginner',category:'Power basics',description:'Place a capacitor across a low-voltage rail and learn what decoupling can and cannot do.',devices:['teachingCapacitor','resistor'],artKeys:['teachingCapacitor','resistor'],goals:['Place a capacitor across power and ground','Keep voltage rating above the rail'],firmware:false,teaching:true},
+  {id:'sensor-reading',title:'Read your first sensor',level:'Beginner',category:'Input basics',description:'Connect one documented I²C sensor and print a changing measurement.',devices:['sht'],goals:['Identify power, ground and bus pins','Check the documented I²C address'],firmware:true},
+  {id:'safe-low-voltage',title:'Power a circuit safely',level:'Beginner',category:'Power basics',description:'Start with a current-limited low-voltage source, common ground and a protective capacitor.',devices:['teachingCapacitor','resistor'],artKeys:['teachingSupply','teachingCapacitor','resistor'],goals:['Choose a known low-voltage source','Add a return path and decoupling'],firmware:false,teaching:true}
  ]
  const copy=x=>JSON.parse(JSON.stringify(x))
  const get=id=>projects.find(p=>p.id===id)||null
@@ -32,9 +39,35 @@
   for(const [id,label] of Object.values(spec.pins))if(!p.pads.some(a=>a.id===id&&a.label===label&&!a.locked))throw Error('The documented '+key+' terminal changed.')
   return p
  }
+ function buildTeaching(item,parts){
+  const loads=[],wires=[]
+  const add=(component,x,y)=>{loads.push({...component,definition:component,x,y,angle:0,instanceId:'prebuilt-'+loads.length});return loads.length-1}
+  const wire=(a,b)=>wires.push([{i:a[0],pad:a[1]},{i:b[0],pad:b[1]}])
+  const supply=teaching('Low-voltage teaching supply','supply',[{id:'positive',label:'+',kind:'power',x:20,y:45},{id:'negative',label:'GND',kind:'ground',x:130,y:45}])
+  const breadboard=teaching('Solderless breadboard','breadboard',[{id:'rail+',label:'+',kind:'power',x:20,y:15},{id:'rail-',label:'−',kind:'ground',x:130,y:75},{id:'rowA',label:'row A',x:40,y:45},{id:'rowB',label:'row B',x:110,y:45}])
+  const led=teaching('LED (teaching model)','led',[{id:'A',label:'Anode',kind:'input',x:20,y:45},{id:'K',label:'Cathode',kind:'output',x:130,y:45}])
+  const resistor=teaching('Current-limiting resistor','resistor',[{id:'a',label:'R in',x:20,y:45},{id:'b',label:'R out',x:130,y:45}])
+  resistor.value='330 Ω';resistor.resistanceOhm=330
+  const button=teaching('Momentary push button','button',[{id:'one',label:'button 1',x:20,y:45},{id:'two',label:'button 2',x:130,y:45}])
+  const capacitor=teaching('Decoupling capacitor','capacitor',[{id:'positive',label:'+',kind:'power',x:20,y:45},{id:'negative',label:'−',kind:'ground',x:130,y:45}]);capacitor.value='10 µF';capacitor.capacitanceF=10e-6;capacitor.voltageRatingV=16
+  const iSupply=add(supply,35,80)
+  if(item.id==='breadboard-basics'){
+   const b=add(breadboard,240,60),r=add(resistor,430,30),l=add(led,620,30);wire([iSupply,'positive'],[b,'rail+']);wire([b,'rowA'],[r,'a']);wire([r,'b'],[l,'A']);wire([l,'K'],[b,'rowB']);wire([b,'rail-'],[iSupply,'negative'])
+  }else if(item.id==='led-resistor'){
+   const r=add(resistor,250,45),l=add(led,470,45);wire([iSupply,'positive'],[r,'a']);wire([r,'b'],[l,'A']);wire([l,'K'],[iSupply,'negative'])
+  }else if(item.id==='push-button'){
+   const b=add(button,250,40),r=add(resistor,450,40),l=add(led,650,40);wire([iSupply,'positive'],[r,'a']);wire([r,'b'],[l,'A']);wire([l,'K'],[b,'one']);wire([b,'two'],[iSupply,'negative'])
+  }else if(item.id==='capacitor-smoothing'){
+   const c=add(capacitor,250,40),r=add(resistor,470,40);wire([iSupply,'positive'],[c,'positive']);wire([c,'negative'],[iSupply,'negative']);wire([iSupply,'positive'],[r,'a']);wire([r,'b'],[iSupply,'negative'])
+  }else if(item.id==='safe-low-voltage'){
+   const c=add(capacitor,250,40),r=add(resistor,470,40);wire([iSupply,'positive'],[c,'positive']);wire([c,'negative'],[iSupply,'negative']);wire([iSupply,'positive'],[r,'a']);wire([r,'b'],[iSupply,'negative'])
+  }
+  return {name:item.title,current:0,circuits:[{name:item.title,board:'Teaching model',ports:[],limit:3.3,budget:null,loads,wires,prebuilt:{id:item.id,revision:1,notes:['Teaching model: verify exact hardware ratings before building a physical circuit.']}}],links:[]}
+ }
  function build(id,library,parts){
   const item=get(id);if(!item)throw Error('Unknown project.')
   if(!parts?.peripheral)throw Error('Circuit Studio is unavailable.')
+  if(item.teaching)return buildTeaching(item,parts)
   const loads=[],wires=[],notes=[]
   const add=(p,x,y)=>{const l={...parts.peripheral(copy(p)),x,y,angle:0,instanceId:'prebuilt-'+loads.length};loads.push(l);return loads.length-1}
   const wire=(a,b)=>wires.push([{i:a[0],pad:a[1]},{i:b[0],pad:b[1]}])

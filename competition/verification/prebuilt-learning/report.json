@@ -1,10 +1,19 @@
 {
-  "guides": 3,
+  "guides": 9,
+  "beginnerGuides": 9,
   "sourceLinks": 3,
   "mobile": {
     "width": 336,
     "overflow": false,
-    "cards": 3
+    "cards": 9
   },
+  "openedTeachingProjects": [
+    "breadboard-basics",
+    "led-resistor",
+    "push-button",
+    "capacitor-smoothing",
+    "sensor-reading",
+    "safe-low-voltage"
+  ],
   "errors": []
 }

@@ -10,21 +10,30 @@ async function main(){
  const errors=[];let browser
  try{
   browser=await chromium.launch(process.env.CHROME_PATH?{executablePath:process.env.CHROME_PATH}:{channel:'chrome'})
-  const page=await browser.newPage({viewport:{width:1366,height:820}});page.setDefaultTimeout(30000)
+  const page=await browser.newPage({viewport:{width:1366,height:820}});page.setDefaultTimeout(30000);await page.emulateMedia({reducedMotion:'reduce'})
   page.on('pageerror',e=>errors.push(e.message));page.on('response',r=>{if(r.status()>=400)errors.push(r.status()+' '+new URL(r.url()).pathname)})
   await page.goto('http://'+process.env.CIRCUITMIND_HOST,{waitUntil:'domcontentloaded'});await page.waitForFunction(()=>document.documentElement.dataset.startup==='ready')
   await page.locator('#nav [data-go=Prebuilt]').click();await page.locator('#Prebuilt').waitFor({state:'visible'})
   const count=await page.locator('.prebuilt-article-card').count();assert.ok(count>=3,'beginner guide cards are visible')
-  await page.locator('.prebuilt-article-card').first().click();await page.locator('.prebuilt-dialog[open]').waitFor()
+ await page.locator('.prebuilt-article-card[data-article-id="breadboard-basics"]').click();await page.locator('.prebuilt-dialog[open]').waitFor()
   assert.ok(await page.locator('.prebuilt-dialog .prebuilt-article-section').count()>=7)
   assert.ok(await page.locator('.prebuilt-dialog .prebuilt-code').count()===1)
+  assert.ok(await page.locator('.prebuilt-dialog .prebuilt-animation').count()===1)
+  assert.ok(await page.locator('.prebuilt-dialog .prebuilt-animation-controls button').count()===3)
+  const firstCaption=await page.locator('.prebuilt-animation-caption').textContent();await page.locator('.prebuilt-animation-controls button').nth(2).click();assert.notEqual(await page.locator('.prebuilt-animation-caption').textContent(),firstCaption)
+  assert.equal(await page.locator('.step-wire').evaluate(e=>getComputedStyle(e).animationName),'none')
+  await page.locator('.prebuilt-close').click()
+  await page.locator('.prebuilt-article-card').first().click();await page.locator('.prebuilt-dialog[open]').waitFor()
   const sources=await page.locator('.prebuilt-dialog .prebuilt-source').evaluateAll(links=>links.map(a=>a.href));assert.ok(sources.length>=1&&sources.every(url=>/^https:\/\//.test(url)))
   await page.locator('.prebuilt-open').click();await page.waitForFunction(()=>window.CircuitMindStudio?.getCircuit()?.prebuilt?.id==='climate')
   assert.equal(await page.locator('.prebuilt-dialog[open]').count(),0)
   await page.setViewportSize({width:390,height:844});await page.evaluate(()=>go('Prebuilt'));await page.locator('#Prebuilt').waitFor({state:'visible'})
   const mobile=await page.evaluate(()=>{const section=document.querySelector('.prebuilt-learning').getBoundingClientRect(),cards=document.querySelectorAll('.prebuilt-article-card');return {width:section.width,overflow:document.documentElement.scrollWidth>innerWidth,cards:cards.length}})
   assert.equal(mobile.overflow,false,'learning section does not overflow mobile viewport');assert.ok(mobile.cards>=3)
-  const report={guides:count,sourceLinks:sources.length,mobile,errors};fs.writeFileSync(path.join(out,'report.json'),JSON.stringify(report,null,2)+'\n');console.log(JSON.stringify(report));
+ await page.locator('#Prebuilt [data-level=Beginner]').click();assert.ok(await page.locator('.prebuilt-article-card').count()>=9)
+ const teachingProjects=['breadboard-basics','led-resistor','push-button','capacitor-smoothing','sensor-reading','safe-low-voltage'];const opened=[]
+ for(const id of teachingProjects){await page.evaluate(()=>go('Prebuilt'));await page.locator('.prebuilt-article-card[data-article-id="'+id+'"]').click();await page.locator('.prebuilt-dialog[open]').waitFor();await page.locator('.prebuilt-open').click();await page.waitForFunction(expected=>window.CircuitMindStudio?.getCircuit()?.prebuilt?.id===expected,id);opened.push(id)}
+ const report={guides:count,beginnerGuides:await page.locator('.prebuilt-article-card').count(),sourceLinks:sources.length,mobile,openedTeachingProjects:opened,errors};fs.writeFileSync(path.join(out,'report.json'),JSON.stringify(report,null,2)+'\n');console.log(JSON.stringify(report));
  }finally{await browser?.close();await new Promise(resolve=>server.close(resolve))}
 }
 main().catch(error=>{console.error(error.stack||error);process.exitCode=1})
