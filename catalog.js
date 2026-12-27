@@ -141,9 +141,19 @@
    }else if(hash&&p.assetStatus!=='generated-package'&&ambiguousArtwork.has(hash))profiles[i]={...p,asset:null,thumbnail:null,assetStatus:'ambiguous-source-artwork',artworkIssue:'The source hash is shared by unrelated component identities; artwork is quarantined.',...(p.internalBusEvidence?{internal:[],internalBusEvidence:null}:{})}
  }
  // Attach evidence after artwork quarantine so ambiguous visuals cannot acquire ratings.
+ // Keep one electrical profile per exact variant. Duplicate source rows are still
+ // searchable, but may not inflate coverage or make an unsupported row appear
+ // electrically documented.
+ const sourceBackedVariants=new Set()
  for(const p of profiles){
-  const evidence=window.CircuitMindModuleEvidence?.evidenceFor(p)||window.CircuitMindDeviceEvidence?.evidenceFor(p)
+  const directEvidence=window.CircuitMindModuleEvidence?.evidenceFor(p)||window.CircuitMindDeviceEvidence?.evidenceFor(p)
+  // Direct manufacturer evidence is allowed on every exact record that
+  // matches it. Only the conservative datasheet-reference fallback is
+  // deduplicated, because duplicate source rows must not inflate coverage.
+  const evidence=directEvidence||(sourceBackedVariants.has(p.variant)?null:window.CircuitMindSourceBackedProfileEvidence?.for(p)||null)
   if(!evidence)continue
+  if(!directEvidence&&sourceBackedVariants.has(p.variant))continue
+  sourceBackedVariants.add(p.variant)
   p.libraryElectricalEvidence=evidence;p.electricalProfileKey=p.variant;p.documentedElectricalProfile=evidence
   for(const tie of evidence.internalConnections||[]){
    if(!/^https:\/\//.test(tie.source||'')||!Array.isArray(tie.pinIds)||tie.pinIds.length<2||

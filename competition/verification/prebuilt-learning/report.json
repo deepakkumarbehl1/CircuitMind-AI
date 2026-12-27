@@ -1,0 +1,10 @@
+{
+  "guides": 3,
+  "sourceLinks": 3,
+  "mobile": {
+    "width": 336,
+    "overflow": false,
+    "cards": 3
+  },
+  "errors": []
+}

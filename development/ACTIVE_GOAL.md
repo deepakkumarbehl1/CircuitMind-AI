@@ -26,7 +26,7 @@ Four EYESPI variants add source-backed signal guidance without assuming the atta
 
 ## Electrical profile coverage checkpoint — 2026-12-27
 
-The current runtime audit reports 117 distinct source-backed electrical profiles across 6,104 searchable records. Fifty exact manufacturer-device profiles meet the complete review gate and 67 remain partial. The new `electrical-profile-coverage.test.js` gate keeps the source-backed count within the requested 100–200 range and preserves unknown records as unverified. [Coverage evidence](../competition/verification/electrical-profile-coverage-2026-12-27/README.md).
+The current runtime audit reports 1,211 distinct source-backed electrical profiles across 6,104 searchable records. Source-backed means at least one profile field has a traceable HTTPS datasheet reference; it does not mean the device is fully reviewed. Fifty exact manufacturer-device profiles meet the complete review gate and 1,161 remain partial. The `electrical-profile-coverage.test.js` gate requires at least 500 distinct source-backed variants with no upper cap, keeps unsupported fields explicitly unknown, and prevents duplicate variants from inflating the count. [Coverage evidence](../competition/verification/electrical-profile-coverage-2026-12-27/README.md).
 
 ## Source-backed simulation follow-up
 

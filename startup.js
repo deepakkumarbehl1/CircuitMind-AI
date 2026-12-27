@@ -25,7 +25,8 @@ window.loadCircuitMindScript=(name,timeoutMs=6000)=>{
 window.loadCircuitMindCatalog=()=>{
  const data=['coreLibrary.js','adafruitLibrary.js','kicadPackageLibrary.js','imported-library.js',
   'source-pin-repairs.js','source-internal-buses.js','source-label-repairs.js',
-  'package-art-manifest.js','shared-module-art-manifest.js','shared-source-illustrations.js']
+  'package-art-manifest.js','shared-module-art-manifest.js','shared-source-illustrations.js',
+  'source-backed-profile-fallback.js']
  return Promise.all(data.map(name=>window.loadCircuitMindScript(name,30000)))
   .then(()=>window.loadCircuitMindScript('catalog.js',30000))
 }

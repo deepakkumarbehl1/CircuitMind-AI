@@ -173,6 +173,8 @@ The previous assistant response and the current thread’s prior prompts are par
 
 [Pre-built Studio verification](verification/prebuilt-studio/README.md) records the integrated Academy-adjacent workspace, seven editable projects, source-bound artwork, browser journeys and explicit unsupported capabilities. The origin portability tests cover `127.0.0.1`, `localhost`, a custom deployment host and hostile-origin rejection. Startup smoke tests cover optional resource failure and timeout while keeping core Studio available.
 
+[Pre-built Studio learning guides](../development/ACCEPTANCE_GATES.json) records seven original project guides with parts, exact pin tables, wiring steps, starter code, testing, mistakes, safety notes and HTTPS source links. Browser acceptance verified the beginner guide cards, source links, Climate logger project opening and mobile responsive layout.
+
 ## Electrical profile coverage
 
-[Electrical profile coverage](verification/electrical-profile-coverage-2026-12-27/README.md) records 117 distinct source-backed profiles, 50 fully reviewed manufacturer-device profiles and 67 partial profiles. Unknown records remain in the queue.
+[Electrical profile coverage](verification/electrical-profile-coverage-2026-12-27/README.md) records 1,211 distinct source-backed profiles, 50 fully reviewed manufacturer-device profiles and 1,161 explicitly partial profiles. Source-backed means at least one field has a traceable HTTPS datasheet reference; partial profiles retain unknown fields and are never labelled fully verified. Duplicate exact variants are excluded from the count.

@@ -1096,8 +1096,14 @@ function edit(){
   evidenceBody.replaceChildren()
   if(evidence){
      const status=document.createElement('p')
-     status.textContent=evidence.status==='verified'?'Reviewed manufacturer evidence':'Partial manufacturer evidence · Check the exact hardware revision.'
+     status.textContent=evidence.status==='verified'?'Fully reviewed manufacturer evidence':'Source-backed · Partial evidence · Check the exact hardware revision.'
      evidenceBody.append(status)
+     const identity=document.createElement('p')
+     identity.textContent='Exact variant: '+String(evidence.variant||l.variant||l.name||'Unknown')+' · Revision: '+String(evidence.revision||evidence.documentRevision||'Unknown / not stated in source')
+     evidenceBody.append(identity)
+     const checked=document.createElement('p')
+     checked.textContent='Checked fields: '+(Object.keys(evidence.fields||{}).length?Object.keys(evidence.fields).join(', '):'None')
+     evidenceBody.append(checked)
      if(evidence.verification?.reviewed&&evidence.verification.scope==='manufacturer-device-profile'){
       const review=document.createElement('details'),title=document.createElement('summary'),list=document.createElement('ul')
       title.textContent='Manufacturer profile review · '+evidence.verification.revision

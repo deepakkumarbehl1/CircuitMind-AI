@@ -77,7 +77,7 @@ function loadRegistry(){
  for(const f of ['pin-agreement-signature.js','coreLibrary.js','adafruitLibrary.js','kicadPackageLibrary.js',
   'imported-library.js','electrical-profiles.js','module-electrical-evidence.js','device-electrical-evidence.js','board-pin-evidence.js','board-power-paths.js','board-layouts.js','board-pullups.js',
   'manufacturer-drawing-geometry.js','drawing-projection.js','source-pin-repairs.js','source-internal-buses.js','source-label-repairs.js','package-art-evidence.js',
-  'package-art-manifest.js','shared-module-art-manifest.js','reference-modules.js','catalog.js'])
+  'package-art-manifest.js','shared-module-art-manifest.js','source-backed-profile-fallback.js','reference-modules.js','catalog.js'])
   vm.runInContext(fs.readFileSync(path.join(root,f),'utf8'),c,{filename:f})
  return c.window.CircuitMindPhysicalLibrary
 }

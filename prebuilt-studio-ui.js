@@ -2,7 +2,7 @@
 (function(){
  'use strict'
  const el=(tag,cls,text)=>{const node=document.createElement(tag);if(cls)node.className=cls;if(text!==undefined)node.textContent=text;return node}
- let level='Beginner',query='',dialog,host,grid,heading,search
+ let level='Beginner',query='',dialog,host,grid,heading,search,learningGrid
  const labels={feather:'ESP32-S3 Reverse TFT Feather',bme:'BME280',sht:'SHT31-D',vl:'VL53L0X',ads:'ADS1115',dac:'MCP4725',resistor:'1 kΩ resistor'}
  function artwork(key){
   const img=el('img');img.src=window.CircuitMindPrebuilt.art(key);img.alt=labels[key]+' source artwork';img.loading='lazy';img.decoding='async'
@@ -26,6 +26,38 @@
    const foot=el('div','prebuilt-card-foot');foot.append(el('span','',p.devices.length+(p.simulation?' modeled resistors':p.devices.length===1?' sensor':' sensors')),el('strong','','Explore →'))
    body.append(tag,title,desc,foot);card.append(artFor(p),body);card.onclick=()=>preview(p);grid.append(card)
   }
+  renderLearning()
+ }
+ function renderLearning(){
+  if(!learningGrid)return
+  const articles=(window.CircuitMindPrebuiltArticles?.all||[]).filter(a=>a.level===level)
+  learningGrid.replaceChildren()
+  if(!articles.length){learningGrid.append(el('p','prebuilt-empty','Learning guides for this level are coming next.'));return}
+  for(const article of articles){
+   const card=el('button','prebuilt-article-card');card.type='button';card.dataset.articleId=article.id
+   card.append(el('span','prebuilt-tag',article.level+' guide'),el('h3','',article.title),el('p','',article.intro),el('small','',article.time+' · parts, wiring, code and testing'),el('strong','','Read guide →'))
+   card.onclick=()=>readArticle(article);learningGrid.append(card)
+  }
+ }
+ function link(url,label){const a=el('a','prebuilt-source',label||url);a.href=url;a.target='_blank';a.rel='noopener noreferrer';return a}
+ function articleList(title,items){const section=el('section','prebuilt-article-section');section.append(el('h3','',title));const list=el('ul','prebuilt-article-list');items.forEach(item=>list.append(el('li','',item)));section.append(list);return section}
+ function readArticle(article){
+  const body=dialog.querySelector('.prebuilt-dialog-body'),status=dialog.querySelector('[role=status]'),open=dialog.querySelector('.prebuilt-open')
+  body.replaceChildren();status.textContent='';open.disabled=false;open.textContent='Open project in Circuit Studio →'
+  body.append(el('div','prebuilt-eyebrow',article.level+' · '+article.time),el('h2','',article.title),el('p','prebuilt-article-intro',article.intro),artFor(window.CircuitMindPrebuilt.get(article.id)))
+  body.append(articleList('Parts list',article.parts.map(row=>row[0]+' · '+row[1]+' · '+row[2])))
+  const pinTable=el('section','prebuilt-article-section');pinTable.append(el('h3','', 'Pin connections'))
+  const table=el('table','prebuilt-pin-table');table.innerHTML='<thead><tr><th>From</th><th>To</th><th>Why</th></tr></thead>'
+  const tbody=el('tbody');article.pins.forEach(row=>{const tr=el('tr');row.forEach(value=>tr.append(el('td','',value)));tbody.append(tr)});table.append(tbody);pinTable.append(table);body.append(pinTable)
+  body.append(articleList('Build steps',article.steps),articleList('How to test',article.test),articleList('Common mistakes',article.mistakes),articleList('Safety notes',article.safety))
+  const code=el('section','prebuilt-article-section');code.append(el('h3','', 'Starter code'));const pre=el('pre','prebuilt-code');pre.textContent=article.code;code.append(pre);body.append(code)
+  const sourcesSection=el('section','prebuilt-article-section');sourcesSection.append(el('h3','', 'Sources'))
+  const sourceList=el('ul','prebuilt-article-list');article.sources.forEach((url,i)=>{const item=el('li');item.append(link(url,'Official documentation source '+(i+1)+' ↗'));sourceList.append(item)});sourcesSection.append(sourceList);body.append(sourcesSection)
+  open.onclick=async()=>{
+   open.disabled=true;status.textContent='Loading exact component definitions…'
+   try{await window.loadCircuitMindCatalog();const project=window.CircuitMindPrebuilt.build(article.id,window.CircuitMindPhysicalLibrary,window.CircuitMindParts);if(!window.CircuitMindStudio?.importProject)throw Error('Circuit Studio is unavailable.');window.CircuitMindStudio.importProject(project);dialog.close()}catch(error){status.textContent=error.message||'The project could not be opened.';open.disabled=false}
+  }
+  dialog.showModal()
  }
  function preview(p){
   const api=window.CircuitMindPrebuilt,body=dialog.querySelector('.prebuilt-dialog-body'),status=dialog.querySelector('[role=status]'),open=dialog.querySelector('.prebuilt-open')
@@ -78,6 +110,8 @@
   search=el('input','prebuilt-search');search.type='search';search.placeholder='Search projects…';search.setAttribute('aria-label','Search pre-built projects')
   search.oninput=()=>{query=search.value;renderCards()};header.append(title,search);host.append(header)
   grid=el('div','prebuilt-grid');host.append(grid)
+  const learning=el('section','prebuilt-learning');learning.append(el('h2','', 'Learn by building'),el('p','', 'Original, step-by-step guides for the projects above. Every guide explains the parts, pins, code, testing and safety before you open the editable circuit.'))
+  learningGrid=el('div','prebuilt-article-grid');learning.append(learningGrid);host.append(learning)
   dialog=el('dialog','prebuilt-dialog');dialog.setAttribute('aria-label','Project details')
   const close=el('button','prebuilt-close','×');close.type='button';close.setAttribute('aria-label','Close project details');close.onclick=()=>dialog.close()
   const body=el('div','prebuilt-dialog-body'),status=el('p','prebuilt-note');status.setAttribute('role','status')

@@ -1,15 +1,37 @@
 const test=require('node:test')
 const assert=require('node:assert/strict')
+const fs=require('node:fs')
 const {run}=require('./tools/audit-electrical-coverage.cjs')
 
-test('runtime electrical coverage has 100-200 distinct source-backed profiles',()=>{
+test('runtime electrical coverage has at least 500 distinct source-backed profiles with no upper cap',()=>{
  const report=run()
- assert.ok(report.sourceBackedProfiles>=100,`expected at least 100 source-backed profiles, got ${report.sourceBackedProfiles}`)
- assert.ok(report.sourceBackedProfiles<=200,`profile expansion exceeded the 200-profile audit target: ${report.sourceBackedProfiles}`)
+ assert.ok(report.sourceBackedProfiles>=500,`expected at least 500 source-backed profiles, got ${report.sourceBackedProfiles}`)
  assert.equal(report.distinctVariants,report.sourceBackedProfiles)
  assert.ok(report.fullyVerifiedProfiles>=50,`expected the existing reviewed baseline, got ${report.fullyVerifiedProfiles}`)
  assert.equal(report.verificationQueueCounts.verified,report.fullyVerifiedProfiles)
  assert.equal(report.verificationQueueCounts.partial,report.sourceBackedProfiles-report.fullyVerifiedProfiles)
+})
+
+test('source-backed partial profiles keep unsupported electrical fields unknown',()=>{
+ const report=run()
+ const partial=report.profiles.filter(p=>p.status==='partial')
+ assert.ok(partial.length>=report.sourceBackedProfiles-report.fullyVerifiedProfiles)
+ assert.ok(partial.some(p=>p.unknownFields.includes('operatingVoltage')))
+ assert.ok(partial.every(p=>p.status!=='verified'))
+})
+
+test('coverage does not inflate when duplicate exact variants are present',()=>{
+ const report=run()
+ assert.equal(report.sourceBackedProfiles,new Set(report.profiles.map(p=>p.variant)).size)
+})
+
+test('Studio inspector distinguishes partial evidence and exposes traceability fields',()=>{
+ const source=fs.readFileSync('studio.js','utf8')
+ assert.match(source,/Source-backed · Partial evidence/)
+ assert.match(source,/Exact variant:/)
+ assert.match(source,/Revision:/)
+ assert.match(source,/Checked fields:/)
+ assert.doesNotMatch(source,/Partial manufacturer evidence/)
 })
 
 test('every fully verified profile has source and exact variant evidence',()=>{

@@ -1,0 +1,30 @@
+// Browser acceptance for the original Pre-built Studio learning guides.
+const fs=require('node:fs'),path=require('node:path'),net=require('node:net'),assert=require('node:assert/strict')
+const {chromium}=require('playwright')
+async function main(){
+ const out=process.env.CIRCUITMIND_EVIDENCE_DIR||path.join(process.cwd(),'.review','prebuilt-learning')
+ fs.mkdirSync(out,{recursive:true})
+ const reserve=net.createServer();await new Promise(ok=>reserve.listen(0,'127.0.0.1',ok));const port=reserve.address().port;await new Promise(ok=>reserve.close(ok))
+ process.env.CIRCUITMIND_HOST='127.0.0.1:'+port
+ const server=require('../server')('');await new Promise(ok=>server.listen(port,'127.0.0.1',ok))
+ const errors=[];let browser
+ try{
+  browser=await chromium.launch(process.env.CHROME_PATH?{executablePath:process.env.CHROME_PATH}:{channel:'chrome'})
+  const page=await browser.newPage({viewport:{width:1366,height:820}});page.setDefaultTimeout(30000)
+  page.on('pageerror',e=>errors.push(e.message));page.on('response',r=>{if(r.status()>=400)errors.push(r.status()+' '+new URL(r.url()).pathname)})
+  await page.goto('http://'+process.env.CIRCUITMIND_HOST,{waitUntil:'domcontentloaded'});await page.waitForFunction(()=>document.documentElement.dataset.startup==='ready')
+  await page.locator('#nav [data-go=Prebuilt]').click();await page.locator('#Prebuilt').waitFor({state:'visible'})
+  const count=await page.locator('.prebuilt-article-card').count();assert.ok(count>=3,'beginner guide cards are visible')
+  await page.locator('.prebuilt-article-card').first().click();await page.locator('.prebuilt-dialog[open]').waitFor()
+  assert.ok(await page.locator('.prebuilt-dialog .prebuilt-article-section').count()>=7)
+  assert.ok(await page.locator('.prebuilt-dialog .prebuilt-code').count()===1)
+  const sources=await page.locator('.prebuilt-dialog .prebuilt-source').evaluateAll(links=>links.map(a=>a.href));assert.ok(sources.length>=1&&sources.every(url=>/^https:\/\//.test(url)))
+  await page.locator('.prebuilt-open').click();await page.waitForFunction(()=>window.CircuitMindStudio?.getCircuit()?.prebuilt?.id==='climate')
+  assert.equal(await page.locator('.prebuilt-dialog[open]').count(),0)
+  await page.setViewportSize({width:390,height:844});await page.evaluate(()=>go('Prebuilt'));await page.locator('#Prebuilt').waitFor({state:'visible'})
+  const mobile=await page.evaluate(()=>{const section=document.querySelector('.prebuilt-learning').getBoundingClientRect(),cards=document.querySelectorAll('.prebuilt-article-card');return {width:section.width,overflow:document.documentElement.scrollWidth>innerWidth,cards:cards.length}})
+  assert.equal(mobile.overflow,false,'learning section does not overflow mobile viewport');assert.ok(mobile.cards>=3)
+  const report={guides:count,sourceLinks:sources.length,mobile,errors};fs.writeFileSync(path.join(out,'report.json'),JSON.stringify(report,null,2)+'\n');console.log(JSON.stringify(report));
+ }finally{await browser?.close();await new Promise(resolve=>server.close(resolve))}
+}
+main().catch(error=>{console.error(error.stack||error);process.exitCode=1})
