@@ -307,3 +307,7 @@ The [clean checkout](verification/final-release-demo/clean-checkout.json) passed
 ## Configurable origins and integrated Pre-built Studio
 
 The main repository now accepts the configured host plus the safe localhost alias on the configured port. Browser-side feature gates use HTTP(S) same-origin capability checks, while API requests retain exact Host and Origin allowlisting. The complete regression suite passed 546/546. Focused tests passed for `127.0.0.1`, `localhost`, a custom port, a deployment-style hostname and hostile-origin rejection. Browser request tracing recorded zero large registry requests during startup and six registry/catalog requests after the component library was opened. Optional electrical modules now report a degraded state without preventing core Studio startup. The integrated [Pre-built Studio evidence](verification/prebuilt-studio/README.md) records seven data-driven editable projects, real component artwork and terminal mappings, browser search/navigation/wiring/save/reload checks, and explicit firmware/simulation limitations.
+
+## Electrical profile expansion — 2026-12-27
+
+The current runtime coverage audit reports 117 distinct source-backed electrical profiles, including 50 fully reviewed manufacturer-device profiles and 67 partial profiles. Exact variants, source revisions and profile status remain separate from the 5,987 unverified physical records. [Coverage evidence](verification/electrical-profile-coverage-2026-12-27/README.md) and the new regression gate preserve this count without fabricating missing specifications.

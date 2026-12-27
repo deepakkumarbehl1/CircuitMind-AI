@@ -172,3 +172,7 @@ The previous assistant response and the current thread’s prior prompts are par
 ## Configurable origins and Pre-built Studio integration
 
 [Pre-built Studio verification](verification/prebuilt-studio/README.md) records the integrated Academy-adjacent workspace, seven editable projects, source-bound artwork, browser journeys and explicit unsupported capabilities. The origin portability tests cover `127.0.0.1`, `localhost`, a custom deployment host and hostile-origin rejection. Startup smoke tests cover optional resource failure and timeout while keeping core Studio available.
+
+## Electrical profile coverage
+
+[Electrical profile coverage](verification/electrical-profile-coverage-2026-12-27/README.md) records 117 distinct source-backed profiles, 50 fully reviewed manufacturer-device profiles and 67 partial profiles. Unknown records remain in the queue.

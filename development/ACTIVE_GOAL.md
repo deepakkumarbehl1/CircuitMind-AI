@@ -24,6 +24,10 @@ Four EYESPI variants add source-backed signal guidance without assuming the atta
 
 # Active Goal
 
+## Electrical profile coverage checkpoint — 2026-12-27
+
+The current runtime audit reports 117 distinct source-backed electrical profiles across 6,104 searchable records. Fifty exact manufacturer-device profiles meet the complete review gate and 67 remain partial. The new `electrical-profile-coverage.test.js` gate keeps the source-backed count within the requested 100–200 range and preserves unknown records as unverified. [Coverage evidence](../competition/verification/electrical-profile-coverage-2026-12-27/README.md).
+
 ## Source-backed simulation follow-up
 
 The [simulation evidence](../competition/sessions/source-backed-signal-simulation.md) records partial manufacturer-PCB passive models and an ideal pulse-echo test integrated into Simulation Lab. Full manufacturer verification and module simulation remain open.
