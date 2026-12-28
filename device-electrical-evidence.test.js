@@ -452,3 +452,12 @@ test('ST analog SOIC batch accepts repaired runtime labels and rejects unresolve
  assert.equal(evidenceFor(conflict)?.status,'partial')
  assert.ok(evidenceFor(conflict)?.conflicts?.length)
 })
+
+test('ON Semiconductor DIP analog batch binds exact comparator and op-amp variants',()=>{
+ for(const [name,id,pin] of [['LM393N','physical:8bb13c395ee3105f51e7','1OUT'],['LM324N','physical:591eabb9d64858da14a8','1OUT']]){
+  const p=lib.search(name).find(x=>x.id===id),e=evidenceFor(p)
+  assert.equal(e?.status,'verified',name)
+  assert.equal(e.fields.pinFunctions.value['1'],pin)
+  assert.equal(e.verification.checks.pinout.result,'verified')
+ }
+})

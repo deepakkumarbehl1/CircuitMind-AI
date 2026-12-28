@@ -651,7 +651,7 @@
   const asset=b?.count===8?'27223de69b07ad1f56719e176efa896f8e93b681c57554ddcf77d0e008a827a1':'59f0a9cd7525845b230a2878f260744ae205894be31c28786c5c24ae22beb5e4'
   if(!b||!sig||p.name!==b.name||p.variant!=='digikey-kicad:ON Semiconductor:'+b.name+':digikey-footprints:DIP-'+b.count+'_W'+(b.count===8?'7.62mm':'3mm')||
    p.assetStatus!=='generated-package'||p.asset!=='/assets/parts/'+asset+'.svg'||p.pads.length!==b.count||
-   sig(p.pads.map(q=>[q.id,q.label,q.x,q.y]))!==b.signature)return null
+   ![b.signature,b.runtimeSignature].includes(sig(p.pads.map(q=>[q.id,q.label,q.x,q.y]))))return null
   const pins=b.source+'#page='+(b.comparator?1:2),limits=b.source+'#page='+(b.comparator?1:2),
    characteristics=b.source+'#page='+(b.comparator?3:5)
   const labels=Object.fromEntries(b.labels.map((n,i)=>[String(i+1),n]))
