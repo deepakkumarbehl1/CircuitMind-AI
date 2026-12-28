@@ -429,3 +429,6 @@ The reusable BJT path now verifies Nexperia `BC817-40,215`, MCC `BC817-25-TP` an
 ### Grouped BC807 PNP batch
 
 The reusable BJT route now verifies Nexperia `BC807-40,215` with exact SOT-23 Base/Collector/Emitter mapping, polarity-aware rail direction, 45 V VCEO and 500 mA collector-current guidance. Browser verification passed the 10 review checks with persistence and zero page errors; current coverage is 137 fully verified profiles (129 devices and 8 boards), 1,079 partial and 4,888 unverified records. See [`competition/sessions/bc807-profile-batch.md`](sessions/bc807-profile-batch.md).
+### Grouped MMBT2222A SOT-23 batch
+
+The reusable BJT route now verifies onsemi/Fairchild `MMBT2222A`, Diodes `MMBT2222A-7-F` and MCC `MMBT2222A-TP` together. All three exact variants have source-backed Base/Emitter/Collector mapping, 40 V VCEO, 600 mA collector-current guidance and package geometry integrated with CircuitGuard. Browser verification passed 3 profiles × 10 checks with persistence and zero page errors; current coverage is 140 fully verified profiles (132 devices and 8 boards), 1,076 partial and 4,888 unverified records. See [`competition/sessions/mmbt2222-profile-batch.md`](sessions/mmbt2222-profile-batch.md).

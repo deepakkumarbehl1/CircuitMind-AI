@@ -400,3 +400,15 @@ test('BC807 PNP package binds source-backed polarity and rail direction',()=>{
  assert.equal(e.terminalVoltageLimits[0].maximum,45)
  assert.equal(evidenceFor({...p,variant:'other'}),null)
 })
+
+test('grouped MMBT2222A SOT-23 variants bind exact manufacturer limits',()=>{
+ for(const [name,id] of [['MMBT2222A','physical:2d7789eddf626fa36b9f'],['MMBT2222A-7-F','physical:9157c0ea40bf6cfba1ca'],['MMBT2222A-TP','physical:f64d1198a62cc073fd9f']]){
+  const p=lib.search(name).find(x=>x.id===id),e=p.libraryElectricalEvidence
+  assert.equal(summarize(p).status,'verified')
+  assert.equal(e.fields.pinFunctions.value['1'],'Base')
+  assert.equal(e.fields.pinFunctions.value['2'],'Emitter')
+  assert.equal(e.fields.pinFunctions.value['3'],'Collector')
+  assert.equal(e.terminalVoltageLimits[0].maximum,40)
+  assert.equal(evidenceFor({...p,variant:'other'}),null)
+ }
+})
