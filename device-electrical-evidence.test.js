@@ -576,6 +576,19 @@ test('TI SN74AHCT125N binds the exact PDIP-14 tri-state buffer pinout',()=>{
  assert.equal(e.fields.pinFunctions.value[p.pads.find(q=>q.number==='14').id],'VCC')
  assert.match(e.source,/sn74ahct125\.pdf/)
 })
+test('TI SN74LS14N binds the exact PDIP-14 Schmitt-trigger inverter pinout',()=>{
+ const p=registry().search('SN74LS14N').find(p=>p.id==='physical:5a49a8b7fab04398fcfa')
+ assert.ok(p)
+ const e=evidenceFor(p)
+ assert.equal(e.status,'verified')
+ assert.equal(e.identity,'SN74LS14N')
+ assert.equal(e.packagePinout.matchedPins,14)
+ assert.equal(e.fields.pinFunctions.value.connector0,'1A')
+ assert.equal(e.fields.pinFunctions.value.connector1,'1Y')
+ assert.equal(e.fields.pinFunctions.value.connector6,'GND')
+ assert.equal(e.fields.pinFunctions.value.connector13,'VCC')
+ assert.match(e.source,/sn74ls14\.pdf/)
+})
 
 test('TI ULN2003ADR binds the exact SOIC-16 sink-driver package',()=>{
  const p=registry().search('ULN2003ADR').find(p=>p.id==='physical:7369a43a265bb1ef1ae4')

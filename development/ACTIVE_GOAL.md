@@ -690,6 +690,10 @@ The [production verification](../competition/verification/visual-usability/final
 
 [Grouped digital FET batch](../competition/sessions/digital-fet-profile-batch.md) adds exact onsemi BSS123, FDV301N and FDV303N SOT-23 variants. Focused tests passed 25/25 and the isolated browser inspector/save/reload batch passed all three profiles with 30 review checks and zero page errors. Current audit: 127 fully verified profiles (119 devices, 8 boards), 1,089 partial and 4,888 unverified across 6,104 searchable records.
 
+### Latest grouped continuation — SN74LS14N
+
+TI SN74LS14N PDIP-14 is now verified from the official SN74LS14 datasheet. Focused device-profile tests are 47/47; isolated browser verification covers 32 exact profiles, ten review checks per profile, save/reload persistence and zero page errors. Latest audit: 6,104 searchable, 1,225 source-backed, 157 fully verified (149 devices, 8 boards), 1,068 partial and 4,879 unverified, with 150 package pinout matches. Continue grouped authoritative verification; do not claim full-library electrical verification.
+
 
 ## Release integration follow-up
 
