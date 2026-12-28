@@ -153,6 +153,18 @@ test('LM7805CT binds exact TO-220 regulator pins, headroom and thermal limits',(
  assert.equal(evidenceFor({...p,variant:'other'}),null)
 })
 
+test('NCP1117ST33T3G binds duplicated output tab geometry and fixed 3.3 V limits',()=>{
+ const p=lib.search('NCP1117ST33T3G').find(p=>p.id==='physical:f55ed2f2a7818e2d1419'),e=p.libraryElectricalEvidence
+ assert.equal(summarize(p).status,'verified')
+ assert.equal(e.verification.scope,'manufacturer-device-profile')
+ assert.equal(Object.keys(e.verification.checks).length,10)
+ assert.equal(e.fields.pinFunctions.value['4'],'Output')
+ assert.equal(e.fields.outputVoltage.value,'3.3 V nominal')
+ assert.equal(e.supplyRails[0].minimum,4.5)
+ assert.match(e.fields.supportingCircuitry.value,/tab isolation/i)
+ assert.equal(evidenceFor({...p,variant:'other'}),null)
+})
+
 test('instrumentation amplifiers retain exact pinout, distinct rails and source scope',()=>{
  for(const [name,min,max,gain] of [['AD620ANZ',4.6,36,'49.4 kΩ'],['AD623ANZ',2.7,12,'100 kΩ']]){
   const p=lib.search(name).find(p=>p.name===name),e=p.libraryElectricalEvidence

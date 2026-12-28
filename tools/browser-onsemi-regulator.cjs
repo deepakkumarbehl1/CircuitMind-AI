@@ -26,7 +26,8 @@ async function main(){
    ['BC547BTA','physical:e2064fadb63bf7d1fd8d'],
    ['2N7000','physical:a08059010e77b0f15089'],
    ['FQP30N06L','physical:d431c9425a6d64b0c30f'],
-   ['LM7805CT','physical:f91358d15b6516588345']]
+   ['LM7805CT','physical:f91358d15b6516588345'],
+   ['NCP1117ST33T3G','physical:f55ed2f2a7818e2d1419']]
    .filter(([name])=>!process.argv[2]||process.argv.slice(2).includes(name))
   assert.ok(cases.length)
   for(const [name,id] of cases){
@@ -46,6 +47,7 @@ async function main(){
     name==='2N7000'?'2N7000/D Rev 14, February 2025':
     name==='FQP30N06L'?'FQP30N06L Rev 7, November 2021':
     name==='LM7805CT'?'LM7805CT/D Rev 17, January 2023':
+    name==='NCP1117ST33T3G'?'NCP1117 Rev 15, September 2024':
     name==='LD1117V33'?'DocID2572 Rev 38':
     '')), 'Inspector should show the reviewed document revision')
    assert.ok((await review.locator('a').first().getAttribute('href')).startsWith(
