@@ -540,6 +540,18 @@ test('Microchip ATTINY84A-PU binds the exact PDIP-14 pinout',()=>{
  assert.equal(e.fields.pinFunctions.value[p.pads.find(q=>q.number==='13').id],'PA0')
  assert.match(e.source,/DS40002269A\.pdf/)
 })
+test('TI ADS1115IDGST binds the exact MSOP-10 ADC and I2C pinout',()=>{
+ const p=registry().search('ADS1115IDGST').find(p=>p.id==='physical:eb3bcd969d1b69e94cfa')
+ assert.ok(p)
+ const e=evidenceFor(p)
+ assert.equal(e.status,'verified')
+ assert.equal(e.identity,'ADS1115IDGST')
+ assert.equal(e.packagePinout.matchedPins,10)
+ assert.equal(e.fields.pinFunctions.value[p.pads.find(q=>q.number==='9').id],'SDA')
+ assert.equal(e.fields.pinFunctions.value[p.pads.find(q=>q.number==='10').id],'SCL')
+ assert.equal(e.adcInputs.pinIds.length,4)
+ assert.match(e.source,/ads1115\.pdf/)
+})
 
 test('TI ULN2003ADR binds the exact SOIC-16 sink-driver package',()=>{
  const p=registry().search('ULN2003ADR').find(p=>p.id==='physical:7369a43a265bb1ef1ae4')
