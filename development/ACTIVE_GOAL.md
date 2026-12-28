@@ -1,5 +1,7 @@
 # Current analog and thermal module follow-up
 
+**Latest measured batch:** exact IC verification now reports 145 fully verified profiles (137 devices, 8 boards), 1,071 partial and 4,888 unverified records across 6,104 searchable records; 1,216 source-backed profiles and 140 package pinout matches. See [exact IC batch evidence](../competition/sessions/exact-ic-profile-batch.md). The grouped verification Goal remains active.
+
 ## Current manufacturer-profile batch
 
 **Current batch update:** the grouped MMBT3904 SOT-23 replay brings live coverage to 144 fully verified profiles (136 exact devices and 8 exact boards), with 1,072 partial and 4,888 unverified records across 6,104 searchable records and 1,216 source-backed variants. Four exact manufacturer order codes were verified together through the reusable BJT evidence path; see [MMBT3904 batch evidence](../competition/sessions/mmbt3904-profile-batch.md). The broader manufacturer-verification Goal remains open.
