@@ -1,0 +1,19 @@
+{
+  "transport": "server-handler",
+  "finding": "UNKNOWN · CM-PIN-001\nWARNING · pull-up",
+  "correction": {
+    "unsafeWireRemoved": true,
+    "activeFindingCleared": true
+  },
+  "firmware": {
+    "generated": true,
+    "target": "Adafruit ESP32-S3 Reverse TFT Feather · esp32:esp32:adafruit_feather_esp32s3_reversetft",
+    "controllerSketch": true
+  },
+  "screenshots": [
+    "01-fault-circuitguard.png",
+    "02-corrected-circuit.png",
+    "03-firmware-generated.png"
+  ],
+  "pageErrors": []
+}

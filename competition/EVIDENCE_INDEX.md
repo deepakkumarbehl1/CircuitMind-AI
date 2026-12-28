@@ -10,6 +10,8 @@ This is the central additive index for the final Evidence Pack. Detailed records
 
 [Development workflow audit](../development/DEVELOPMENT_WORKFLOW_AUDIT_2026-12-22.md) records the confirmed runtime fixes, stale/unproven audit claims, focused tests and remaining packaging/browser limitations.
 
+[Judge walkthrough](verification/visual-usability/judge-walkthrough/README.md) records the faulty-circuit finding, physical correction and supported firmware generation. [Release ZIP reproduction](../development/RELEASE_ZIP_REPRODUCTION_2026-12-28.md) records the archive hash, clean install commands and socket limitation.
+
 ## Current repository and records
 
 | Canonical master pack | [`CODEX_EVIDENCE_PACK.md`](CODEX_EVIDENCE_PACK.md) | Authoritative consolidated pack; reconciliation from preliminary checkpoint `789cba5` is included here |

@@ -6,6 +6,23 @@ CircuitMind AI is an offline-first physical circuit workspace. The user-facing w
 
 The 2026-12-22 workflow audit confirmed and corrected bracketed IPv6 host parsing and added a bounded `/health` liveness response with focused server tests. Cache ordering, scrypt bounds, cookie policy, rate limits and Arduino CLI detection were inspected and retained because existing tests and implementation evidence support them. The repository root now carries the owner-selected Apache License 2.0 while third-party component licenses remain separately attributed.
 
+## Judge-facing lifecycle evidence
+
+| Lifecycle stage | Codex capability used | Model / reasoning | Evidence and rationale | GitHub commit link |
+|---|---|---|---|---|
+| Define | Requirements synthesis and deterministic scope control | Not captured | [master requirements and acceptance records](../development/REQUIREMENTS_REGISTRY.md) preserve the product scope | Not published |
+| Discover | Component registry search and source-backed variant matching | Not captured | [registry and source verification](verification/visual-usability/registry-followup/README.md) records searchable physical variants and limits | Not published |
+| Architect | Interactive canvas placement, pin loading and topology editing | Not captured | [current Studio verification](verification/visual-usability/current-goal/README.md) records placement, wiring, movement and persistence | Not published |
+| Build | Hardware advice, BOM and project assembly | Not captured | [Pre-built Studio verification](verification/prebuilt-studio/README.md) records editable projects and source references | Not published |
+| Verify | Deterministic CircuitGuard findings and correction/reassessment | Not captured | [judge walkthrough](verification/visual-usability/judge-walkthrough/README.md) shows the faulty signal, visible `CM-PIN-001` finding and physical correction | Not published |
+| Simulate | Bounded virtual instruments and supported numerical models | Not captured | [simulation session](sessions/board-simulation-expansion.md) records supported probes and explicit limitations | Not published |
+| Generate | Firmware preflight and supported sketch generation | Not captured | [judge walkthrough report](verification/visual-usability/judge-walkthrough/report.json) records generated ESP32-S3 firmware; compilation/hardware flashing remain separate | Not published |
+| Export and learn | Project export, Academy guidance and reload | Not captured | [Pre-built learning evidence](verification/prebuilt-learning/README.md) and [release integration audit](RELEASE_INTEGRATION_AUDIT.md) record the user-facing workflow | Not published |
+
+Model identity and reasoning effort were not captured consistently in historical records; the table does not infer them. No commit link is presented as a GitHub link because the remote was unreachable and no public commit URL was verified.
+
+The reproducible release archive procedure and clean-checkout result are recorded in [`development/RELEASE_ZIP_REPRODUCTION_2026-12-28.md`](../development/RELEASE_ZIP_REPRODUCTION_2026-12-28.md). The ZIP is explicitly an older `e95de30` artifact; it is not presented as the latest main branch.
+
 ## Main runtime and external audit follow-up
 
 Starting from `be8696fb`, the production-only dependency failure was reproduced and `fflate` moved into runtime dependencies. Physical library data now loads on demand; static responses support gzip and ETag revalidation while private API responses remain uncached. Three local Chrome cold/warm samples gave median dashboard times of 3,151 / 1,677 ms before and 974 / 467 ms after. The full suite passed 537 tests, and Studio, release, purchasing and demo journeys passed. The historical audit's 968 source rows matched identity and terminal counts; ten priority artwork cases were browser checked. This does not certify all artwork or electrical specifications. The [audit record](verification/main-runtime-audit/README.md) contains measured results, reproduction details and the clean-checkout disk limitation.
