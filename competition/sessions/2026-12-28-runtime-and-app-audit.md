@@ -8,6 +8,7 @@ Branch: `main`
 - `require('./physical-assets.js')` succeeds and exposes `manifest`, `sanitizeSvg`, `assetRecord`, `fritzing` and `selectAsset`.
 - `require('./virtual-lab.js')` succeeds and exposes the guarded Node-safe API.
 - `require('./static-assets.js')` succeeds.
+- `require('./account.js')` now succeeds from Node tooling; its browser-only DOM wiring is guarded and covered by `account-runtime.test.js`.
 - `node --test static-assets.test.js`: 4/4 passed, including compressed-buffer cache accounting.
 - Root JavaScript syntax audit: 200 files checked, 0 failures.
 - `tools/` JavaScript/CommonJS syntax audit: 210 files checked, 0 failures.
