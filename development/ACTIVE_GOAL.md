@@ -2,7 +2,7 @@
 
 ## Current manufacturer-profile batch
 
-**Current batch update:** the grouped BSS138LT1G/2N7002K replay raises live coverage to 124 fully verified profiles (116 exact devices and 8 exact boards), with 1,092 partial and 4,888 unverified records across 6,104 searchable records and 1,216 source-backed variants. Two exact order codes were verified together through the reusable MOSFET evidence path; see [MOSFET variant batch evidence](../competition/sessions/mosfet-variant-profile-batch.md).
+**Current batch update:** the grouped BSS123/FDV digital-FET replay raises live coverage to 127 fully verified profiles (119 exact devices and 8 exact boards), with 1,089 partial and 4,888 unverified records across 6,104 searchable records and 1,216 source-backed variants. Three exact order codes were verified together through the reusable MOSFET evidence path; see [digital FET batch evidence](../competition/sessions/digital-fet-profile-batch.md).
 
 The latest independent mapping replay covers five pinned Adafruit PCB variants (AHT20, DS3231 STEMMA QT, ESP32-S3 Reverse TFT Feather, INA219 and PCF8523). All five source maps and browser placement/save/reload checks passed; port-net contacts remain explicitly location-unverified and are not counted as fully verified profiles. See [five-board mapping evidence](../competition/sessions/board-terminal-mapping-batch-5.md).
 
@@ -683,6 +683,8 @@ The [production verification](../competition/verification/visual-usability/final
 [Grouped onsemi MOSFET batch](../competition/sessions/onsemi-mosfet-profile-batch.md) adds exact BSS138 SOT-23-3 and BS170 TO-92-3 variants. Focused tests passed 23/23 and the isolated browser inspector/save/reload batch passed two profiles with 20 review checks and zero page errors. Current audit: 123 fully verified profiles (115 devices, 8 boards), 1,092 partial and 4,889 unverified across 6,104 searchable records.
 
 [Grouped MOSFET variant batch](../competition/sessions/mosfet-variant-profile-batch.md) adds exact onsemi BSS138LT1G and Vishay 2N7002K-T1-E3 SOT-23 variants. Focused tests passed 24/24 and the isolated browser inspector/save/reload batch passed both profiles with 20 review checks and zero page errors. Current audit: 124 fully verified profiles (116 devices, 8 boards), 1,092 partial and 4,888 unverified across 6,104 searchable records.
+
+[Grouped digital FET batch](../competition/sessions/digital-fet-profile-batch.md) adds exact onsemi BSS123, FDV301N and FDV303N SOT-23 variants. Focused tests passed 25/25 and the isolated browser inspector/save/reload batch passed all three profiles with 30 review checks and zero page errors. Current audit: 127 fully verified profiles (119 devices, 8 boards), 1,089 partial and 4,888 unverified across 6,104 searchable records.
 
 
 ## Release integration follow-up

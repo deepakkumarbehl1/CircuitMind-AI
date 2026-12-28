@@ -82,6 +82,11 @@ test('BSS138LT1G and Vishay 2N7002K manufacturer batch binds exact SOT-23 limits
  for(const [name,id,vds] of cases){const p=lib.search(name).find(x=>x.id===id),e=p.libraryElectricalEvidence;assert.equal(summarize(p).status,'verified');assert.equal(e.fields.drainSourceVoltage.value,vds+' V maximum VDS');assert.equal(e.fields.pinFunctions.value['1'],'Gate');assert.equal(evidenceFor({...p,variant:'other'}),null)}
 })
 
+test('BSS123 and FDV digital FET batch binds exact source-backed limits',()=>{
+ const cases=[['BSS123','physical:dc02b9ab569b003bbd47',100],['FDV301N','physical:1ba27466fbb4fcf7f5d2',25],['FDV303N','physical:d03141569336c50ad841',25]]
+ for(const [name,id,vds] of cases){const p=lib.search(name).find(x=>x.id===id),e=p.libraryElectricalEvidence;assert.equal(summarize(p).status,'verified');assert.equal(e.fields.drainSourceVoltage.value,vds+' V maximum VDS');assert.equal(e.fields.pinFunctions.value['1'],'Gate');assert.equal(evidenceFor({...p,variant:'other'}),null)}
+})
+
 test('Diodes Incorporated 1N4007-T exact rectifier review affects CircuitGuard and rejects package drift',()=>{
  const {applyElectricalEvidence}=require('./electrical-bridge')
  const p=lib.search('1N4007-T').find(p=>p.id==='physical:0c8910cd50c5bfc866ea'),e=p.libraryElectricalEvidence
