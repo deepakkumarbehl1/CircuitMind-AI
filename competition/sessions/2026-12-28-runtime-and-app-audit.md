@@ -29,6 +29,8 @@ The existing browser performance artifact remains the authoritative UI measureme
 
 The runtime audit and committed `coverage.json` now agree exactly: 6,104 searchable records, 1,211 source-backed profiles and 59 fully verified profiles.
 
+After the subsequent account portability guard, release-snapshot regression and URL-normalization fixes, the current full local regression suite completed **569/569 passing** with exit code 0 (about 313 seconds). This is the current verification result; earlier 567-test results remain historical.
+
 Local `npm ls --depth=0` resolves all seven declared dependencies from the committed lockfile. The `npm ls --all` notices are expected cross-platform optional binaries for resvg, esbuild and sharp; the Windows-native packages required by this checkout are installed. No invalid dependency-tree error was reported.
 
 The remaining LM339DT review was inspected directly. Its package pinout is complete, but the same ST datasheet gives 2–32 V in the operating table and 36 V in the feature/absolute-limit material. CircuitGuard therefore retains the narrower 32 V operating bound and keeps the profile partial; no promotion or fabricated resolution was made.
