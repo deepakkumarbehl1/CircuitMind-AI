@@ -113,6 +113,19 @@ test('TI ULN2003AN binds Darlington channel pinout and clamp-support limits',()=
  assert.ok(inspectElectricalSafety({loads:[load]}).findings.some(f=>f.rule==='CM-VOLT-002'))
 })
 
+test('discrete transistor profiles retain asymmetric TO-18 and linear TO-92 geometry',()=>{
+ for(const [name,id,maxCurrent,maxVoltage] of [['2N2222A','physical:bc4907d0decd17da7427','600 mA',30],['BC547BTA','physical:e2064fadb63bf7d1fd8d','100 mA',45]]){
+  const p=lib.search(name).find(p=>p.id===id),e=p.libraryElectricalEvidence
+  assert.equal(summarize(p).status,'verified')
+  assert.equal(e.verification.scope,'manufacturer-device-profile')
+  assert.equal(Object.keys(e.verification.checks).length,10)
+  assert.equal(e.fields.pinFunctions.value['2'],'Base')
+  assert.equal(e.fields.collectorCurrent.value,maxCurrent)
+  assert.equal(e.terminalVoltageLimits[0].maximum,maxVoltage)
+  assert.equal(evidenceFor({...p,variant:'other'}),null)
+ }
+})
+
 test('instrumentation amplifiers retain exact pinout, distinct rails and source scope',()=>{
  for(const [name,min,max,gain] of [['AD620ANZ',4.6,36,'49.4 kΩ'],['AD623ANZ',2.7,12,'100 kΩ']]){
   const p=lib.search(name).find(p=>p.name===name),e=p.libraryElectricalEvidence

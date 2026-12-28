@@ -210,3 +210,5 @@ The previous assistant response and the current thread’s prior prompts are par
 [ST LD1117V33 regulator batch](sessions/st-ld1117-profile-batch.md) records the next exact order-code review, TO-220 terminal proof, characterized rail limits and combined three-profile browser persistence. Its 70 verified-profile count supersedes the earlier runtime snapshot without replacing historical evidence.
 
 [TI TLV62569 and ULN2003AN profile batch](sessions/ti-tlv62569-uln2003-profile-batch.md) records exact SOT23-5 and PDIP-16 package geometry, TI datasheet limits, CircuitGuard assertions and browser save/reload evidence. It raises the live audit to 74 verified profiles (66 devices, 8 boards).
+
+[Discrete transistor profile batch](sessions/discrete-transistor-profile-batch.md) records exact Central Semiconductor 2N2222A TO-18 and onsemi BC547BTA TO-92 evidence, including the reusable asymmetric three-lead geometry validator, CircuitGuard profile limits and browser persistence. It raises the live audit to 76 verified profiles (68 devices, 8 boards).
