@@ -1,6 +1,6 @@
 # Current analog and thermal module follow-up
 
-**Latest measured batch:** exact IC verification now reports 148 fully verified profiles (140 devices, 8 boards), 1,068 partial and 4,888 unverified records across 6,104 searchable records; 1,216 source-backed profiles and 141 package pinout matches. This includes LM7812CT and runtime evidence is now consumed by the canonical audit. See [exact IC batch evidence](../competition/sessions/exact-ic-profile-batch.md). The grouped verification Goal remains active.
+**Latest measured batch:** exact IC verification now reports 148 fully verified profiles (140 devices, 8 boards), 1,068 partial and 4,888 unverified records across 6,104 searchable records; 1,216 source-backed profiles and 141 package pinout matches. The batch now includes LM7812CT plus ST LM324DT, LM358DT and LM393DT; LM339DT remains partial because its source contains conflicting voltage evidence. Runtime evidence is consumed by the canonical audit. See [exact IC batch evidence](../competition/sessions/exact-ic-profile-batch.md). The grouped verification Goal remains active.
 
 ## Current manufacturer-profile batch
 

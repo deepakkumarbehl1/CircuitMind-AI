@@ -589,7 +589,7 @@
   const asset='/assets/parts/'+(quad?'25f440447634a6f2bc6a595a49ce136f5ca546e058daec823ba68b62d01df1bd':'e984a5cf214ce58e3a6d5c8b7a1dba43979946c2790a46586f557d694650b5de')+'.svg'
   const variant='digikey-kicad:STMicroelectronics:'+b.name+':digikey-footprints:SOIC-'+b.count+'_W3.9mm'
   if(p.name!==b.name||p.variant!==variant||p.asset!==asset||p.assetStatus!=='generated-package'||
-   p.pads.length!==b.count||sig(p.pads.map(q=>[q.id,q.label,q.x,q.y]))!==b.signature)return null
+   p.pads.length!==b.count||![b.signature,b.runtimeSignature].includes(sig(p.pads.map(q=>[q.id,q.label,q.x,q.y]))))return null
   const labels=b.family==='lm324'?['1OUT','1IN−','1IN+','VCC+','2IN+','2IN−','2OUT','3OUT','3IN−','3IN+','VCC−','4IN+','4IN−','4OUT']:
    b.family==='lm339'?['OUT2','OUT1','VCC','IN1−','IN1+','IN2−','IN2+','IN3−','IN3+','IN4−','IN4+','GND','OUT4','OUT3']:
    ['1OUT','1IN−','1IN+','VCC−','2IN+','2IN−','2OUT','VCC+'].map(v=>comparator&&v==='VCC−'?'GND':comparator&&v==='VCC+'?'VCC':v)

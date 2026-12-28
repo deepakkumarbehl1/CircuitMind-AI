@@ -440,3 +440,15 @@ test('grouped exact IC batch binds manufacturer pinouts, rails and package geome
   assert.equal(evidenceFor({...p,variant:'other'}),null)
  }
 })
+
+test('ST analog SOIC batch accepts repaired runtime labels and rejects unresolved LM339 conflict',()=>{
+ for(const [name,id,pin] of [['LM324DT','physical:15a8f8e9bce7edc50cea','1OUT'],['LM358DT','physical:d95e653910d29e5c3de7','1OUT'],['LM393DT','physical:d1d4bbaea73e35fcb367','1OUT']]){
+  const p=lib.search(name).find(x=>x.id===id),e=evidenceFor(p)
+  assert.equal(e?.status,'verified',name)
+  assert.equal(e.fields.pinFunctions.value['1'],pin)
+  assert.equal(e.verification.checks.pinout.result,'verified')
+ }
+ const conflict=lib.search('LM339DT').find(x=>x.id==='physical:c1e8f96384b1cc5425ae')
+ assert.equal(evidenceFor(conflict)?.status,'partial')
+ assert.ok(evidenceFor(conflict)?.conflicts?.length)
+})
