@@ -62,6 +62,11 @@ test('1N4001 and 1N4004 rectifier batch preserves exact reverse limits',()=>{
  for(const [name,id,reverse] of cases){const p=lib.search(name).find(x=>x.id===id),e=p.libraryElectricalEvidence;assert.equal(summarize(p).status,'verified');assert.equal(e.fields.reverseVoltageMax.value,reverse);assert.equal(e.documentedLabels.K,'Cathode');assert.equal(e.documentedLabels.A,'Anode');assert.equal(evidenceFor({...p,variant:'other'}),null)}
 })
 
+test('2N7000TA and BSS138-7-F MOSFET batch binds exact package and drive limits',()=>{
+ const cases=[['2N7000TA','physical:52d76be5f5fcdfda0637',60],['BSS138-7-F','physical:157c4e4986e8e07a03f2',50]]
+ for(const [name,id,vds] of cases){const p=lib.search(name).find(x=>x.id===id),e=p.libraryElectricalEvidence;assert.equal(summarize(p).status,'verified');assert.equal(e.fields.drainSourceVoltage.value,vds+' V maximum VDS');assert.equal(e.fields.pinFunctions.value['1'],name==='2N7000TA'?'Source':'Gate');assert.equal(evidenceFor({...p,variant:'other'}),null)}
+})
+
 test('Diodes Incorporated 1N4007-T exact rectifier review affects CircuitGuard and rejects package drift',()=>{
  const {applyElectricalEvidence}=require('./electrical-bridge')
  const p=lib.search('1N4007-T').find(p=>p.id==='physical:0c8910cd50c5bfc866ea'),e=p.libraryElectricalEvidence

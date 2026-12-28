@@ -14,10 +14,10 @@ Current measured counts:
 | --- | ---: |
 | Searchable physical records | 6,104 |
 | Source-backed exact variants | 1,215 |
-| Fully verified manufacturer-device profiles | 107 |
+| Fully verified manufacturer-device profiles | 109 |
 | Fully verified manufacturer-board profiles | 8 |
-| Fully verified profiles (device + board) | 115 |
-| Partial source-backed profiles | 1,100 |
+| Fully verified profiles (device + board) | 117 |
+| Partial source-backed profiles | 1,098 |
 | Unverified records | 4,889 |
 
 “Source-backed” means at least one profile field has a traceable HTTPS source. “Fully verified” additionally requires exact identity and revision, complete documented checks, manufacturer evidence, matching pin signatures and physical package or PCB proof. The eight board profiles are exact Adafruit breakout variants with pinned PCB revisions and terminal geometry; their IC absolute limits, total board current and thermal behavior remain explicitly unknown where the source does not publish them. Unknown fields remain unknown; no supplier listing or generic footprint is promoted to verified status.
@@ -37,3 +37,5 @@ The TI batch verifies the exact LM741CN/NOPB PDIP-8 operational amplifier, inclu
 The grouped fast-diode batch verifies six exact manufacturer variants: 1N4148TA, 1N4148W-7-F, 1N4148WS, 1N4148WS-7-F, 1N4148X-TP and 1N5819HW-7-F. Each binds cathode/anode terminals, reverse-voltage and forward-current limits, package geometry, revision evidence and conditional surge guidance. Focused CircuitGuard tests passed 19/19 and the isolated Chrome inspector/save/reload journey passed for all six variants with zero page errors. See [fast-diode batch evidence](../competition/sessions/fast-diode-profile-batch.md).
 
 The following rectifier batch adds exact 1N4001-TP and 1N4004-T DO-41 variants from Micro Commercial Co. and Diodes Incorporated. The two profiles preserve distinct 50 V and 400 V reverse limits and are verified through the same shared CircuitGuard and browser persistence path. See [rectifier batch evidence](../competition/sessions/rectifier-profile-batch.md).
+
+The MOSFET batch adds exact 2N7000TA and BSS138-7-F variants from onsemi and Diodes Incorporated. Both bind gate/drain/source roles, package geometry, VDS/current limits and gate-drive conditions through the reusable MOSFET reviewer. See [MOSFET batch evidence](../competition/sessions/mosfet-profile-batch.md).

@@ -676,6 +676,8 @@ The [production verification](../competition/verification/visual-usability/final
 
 [1N400x rectifier batch](../competition/sessions/rectifier-profile-batch.md) adds exact 1N4001-TP and 1N4004-T DO-41 variants with distinct source-backed reverse-voltage limits. Focused tests passed 20/20 and browser persistence passed for both profiles. Current audit: 115 fully verified profiles (107 devices, 8 boards), 1,100 partial and 4,889 unverified.
 
+[MOSFET manufacturer batch](../competition/sessions/mosfet-profile-batch.md) adds exact 2N7000TA and BSS138-7-F variants with source-backed gate/drain/source roles, VDS/current limits and gate-drive conditions. Focused tests passed 21/21 and browser persistence passed for both profiles. Current audit: 117 fully verified profiles (109 devices, 8 boards), 1,098 partial and 4,889 unverified.
+
 
 ## Release integration follow-up
 
