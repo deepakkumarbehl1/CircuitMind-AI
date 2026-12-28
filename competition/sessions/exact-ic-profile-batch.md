@@ -14,13 +14,14 @@ This batch adds source-backed electrical reviews for three exact KiCad-derived p
 | LM324N, LM324AN, LM324ADR, LM358P, LM358DR | Texas Instruments PDIP/SOIC op-amps | SLOS066AE and SLOS068AB order-code datasheets | Exact package pin mappings, supply rails, common-mode limits and runtime-label reconciliation |
 | MCP6002-I/P, MCP6004-I/P | Microchip PDIP-8/PDIP-14 | [Microchip MCP600x datasheet](https://www.microchip.com/content/dam/mchp/documents/MSLD/ProductDocuments/DataSheets/MCP6001-1R-1U-2-4-1-MHz-Low-Power-Op-Amp-DS20001733L.pdf) | Exact amplifier channels, supply pins, package geometry and industrial-grade operating evidence |
 | MCP3008-I/P | Microchip PDIP-16 ADC | [Microchip MCP3008 datasheet](https://ww1.microchip.com/downloads/aemDocuments/documents/OTH/ProductDocuments/DataSheets/21295d.pdf) | Eight analog channels, SPI pins, VREF/AGND relationship, VDD limits and reference bypass guidance |
+| ATMEGA328-PU | Microchip PDIP-28 microcontroller | [Microchip ATmega48A/88A/168A/328/P datasheet](https://ww1.microchip.com/downloads/aemDocuments/documents/MCU08/ProductDocuments/DataSheets/ATmega48A-PA-88A-PA-168A-PA-328-P-DS-DS40002061B.pdf) | Exact non-P order code, 28-pin GPIO/ADC/USART/SPI/TWI/PWM mapping, supply and package limits |
 
 The importer keeps package coordinates from the physical registry and validates pitch, row spacing, pin count and label order before the profile becomes `verified`. The TB6612 review uses the measured 7.15 mm row spacing of the imported LSSOP artwork; this is not a generic package assumption.
 
 Verification:
 
-- `node --test device-electrical-evidence.test.js` — 39/39 passed.
-- `node tools/browser-exact-ic-batch.cjs` — twenty-four profiles opened in Circuit Studio, ten review checks per profile, screenshots generated, saved and reloaded with all twenty-four verified, zero page errors.
-- Measured audit after this batch: 6,104 searchable records; 1,217 source-backed profiles; 149 fully verified profiles (141 devices, 8 boards); 1,068 partial; 4,887 unverified; 142 package pinout matches.
+- `node --test device-electrical-evidence.test.js` — 40/40 passed.
+- `node tools/browser-exact-ic-batch.cjs` — twenty-five profiles opened in Circuit Studio, ten review checks per profile, screenshots generated, saved and reloaded with all twenty-five verified, zero page errors.
+- Measured audit after this batch: 6,104 searchable records; 1,218 source-backed profiles; 150 fully verified profiles (142 devices, 8 boards); 1,068 partial; 4,886 unverified; 143 package pinout matches.
 
 These figures are a current audit snapshot, not a claim that every library record has been electrically verified. The remaining unverified queue is intentionally preserved for later grouped source review.

@@ -299,7 +299,7 @@ test('instrumentation amplifiers retain exact pinout, distinct rails and source 
  }
 })
 test('exact TQFP and DIP variants match every manufacturer pin and reject identity or geometry drift',()=>{
- assert.equal(devices.length,4)
+ assert.equal(devices.length,5)
  for(const p of devices){
   const e=p.libraryElectricalEvidence,dip=p.name.endsWith('-PU'),count=dip?28:32
   assert.equal(e.packagePinout.matchedPins,count)
@@ -503,4 +503,17 @@ test('Microchip MCP3008 binds the exact ADC package and SPI interface',()=>{
  assert.deepEqual(e.interfacesData.pins,{chipSelect:'10',mosi:'11',miso:'12',clock:'13'})
  assert.equal(e.terminalVoltageLimits[1].positiveId,'15')
  assert.equal(e.terminalVoltageLimits[1].negativeId,'14')
+})
+
+test('Microchip ATMEGA328-PU binds the exact non-P DIP-28 order code',()=>{
+ const p=registry().search('ATMEGA328-PU').find(p=>p.id==='physical:c9d286f532d20b820760')
+ assert.ok(p)
+ const e=evidenceFor(p)
+ assert.equal(e.status,'verified')
+ assert.equal(e.identity,'ATMEGA328-PU')
+ assert.equal(e.verification.scope,'manufacturer-device-profile')
+ assert.equal(e.packagePinout.matchedPins,28)
+ assert.equal(e.fields.pinFunctions.value['1'],'PC6 · RESET')
+ assert.equal(e.fields.pinFunctions.value['23'],'PC0 · ADC0')
+ assert.ok(e.fields.interfaces.value.includes('SPI'))
 })

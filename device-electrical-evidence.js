@@ -345,6 +345,8 @@
   'physical:9f41d7fb6bcd6710b7c3':{name:'ATMEGA328P-AUR',variant:'digikey-kicad:Microchip Technology:ATMEGA328P-AUR:digikey-footprints:TQFP-32_7x7mm',
    asset:'/assets/parts/2d4a2ba2b01c72397c83a9ea07311cbacc078bed05392aa93def52af98dac56f.svg',signature:'3bb3c64d02d8ce5f'},
   'physical:d4830455fe537033ec91':{name:'ATMEGA328P-PU',package:'DIP',variant:'digikey-kicad:Microchip Technology:ATMEGA328P-PU:digikey-footprints:DIP-28_W7.62mm',
+   asset:'/assets/parts/ec5b662efd8a984d68d8be7d31a378d31837515ea159c30e0e234d0c7b91385b.svg',signature:'e65af7cc3eb41066'},
+  'physical:c9d286f532d20b820760':{name:'ATMEGA328-PU',package:'DIP',variant:'digikey-kicad:Microchip Technology:ATMEGA328-PU:digikey-footprints:DIP-28_W7.62mm',
    asset:'/assets/parts/ec5b662efd8a984d68d8be7d31a378d31837515ea159c30e0e234d0c7b91385b.svg',signature:'e65af7cc3eb41066'}
  }
  // TQFP top-view pin numbers, from Microchip DS40002061B, pinout figure.
@@ -354,7 +356,7 @@
   'PB3','PB4','PB5','AVCC','AREF','GND','PC0','PC1','PC2','PC3','PC4','PC5']
  const alternate={1:'INT1 / OC2B',2:'XCK / T0',7:'XTAL1 / TOSC1',8:'XTAL2 / TOSC2',9:'OC0B / T1',
   10:'OC0A / AIN0',11:'AIN1',12:'ICP1 / CLKO',13:'OC1A',14:'SS / OC1B',15:'MOSI / OC2A',16:'MISO',17:'SCK',
-  23:'ADC1',24:'ADC0',25:'ADC2',26:'ADC3',27:'ADC4 / SDA',28:'ADC5 / SCL',29:'RESET',30:'RXD',31:'TXD',32:'INT0'}
+  23:'ADC0',24:'ADC1',25:'ADC2',26:'ADC3',27:'ADC4 / SDA',28:'ADC5 / SCL',29:'RESET',30:'RXD',31:'TXD',32:'INT0'}
  // Original non-B comparator variants. Bind the source artwork and raw terminal
  // signature before replacing incomplete imported labels with documented names.
  const comparators={
@@ -2231,6 +2233,7 @@
    supportingCircuitry:{section:'ADC and analog supply guidance, page 246',detail:'AVCC filtering and AREF decoupling depend on the selected reference and ADC use'}
   }
  }
+ manufacturerReviews['physical:c9d286f532d20b820760']={...manufacturerReviews['physical:d4830455fe537033ec91'],name:'ATMEGA328-PU',variant:'digikey-kicad:Microchip Technology:ATMEGA328-PU:digikey-footprints:DIP-28_W7.62mm',signature:'e65af7cc3eb41066',runtimeSignature:'e65af7cc3eb41066',checks:{...manufacturerReviews['physical:d4830455fe537033ec91'].checks,identity:{section:'Device summary and ordering information',detail:'ATmega328-PU, PDIP-28 orderable; exact non-P order code retained'}}}
  // Exact TQFP-32 ATmega328P order codes share the same Microchip pinout and
  // documented absolute package dissipation. Their artwork and terminal
  // coordinates remain bound independently to each imported source record.
