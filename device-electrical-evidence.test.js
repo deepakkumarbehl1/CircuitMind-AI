@@ -140,6 +140,19 @@ test('MOSFET profiles retain exact gate-drain-source limits and reject unproven 
  }
 })
 
+test('LM7805CT binds exact TO-220 regulator pins, headroom and thermal limits',()=>{
+ const p=lib.search('LM7805CT').find(p=>p.id==='physical:f91358d15b6516588345'),e=p.libraryElectricalEvidence
+ assert.equal(summarize(p).status,'verified')
+ assert.equal(e.verification.scope,'manufacturer-device-profile')
+ assert.equal(Object.keys(e.verification.checks).length,10)
+ assert.equal(e.fields.pinFunctions.value['1'],'Input')
+ assert.equal(e.fields.outputVoltage.value,'5 V nominal')
+ assert.equal(e.supplyRails[0].minimum,7)
+ assert.equal(e.supplyRails[0].maximum,20)
+ assert.match(e.fields.supportingCircuitry.value,/bypass/i)
+ assert.equal(evidenceFor({...p,variant:'other'}),null)
+})
+
 test('instrumentation amplifiers retain exact pinout, distinct rails and source scope',()=>{
  for(const [name,min,max,gain] of [['AD620ANZ',4.6,36,'49.4 kΩ'],['AD623ANZ',2.7,12,'100 kΩ']]){
   const p=lib.search(name).find(p=>p.name===name),e=p.libraryElectricalEvidence
