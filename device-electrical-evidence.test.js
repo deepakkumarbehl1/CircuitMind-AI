@@ -529,6 +529,17 @@ test('Microchip ATMEGA328PB-AU binds the exact PB TQFP-32 pinout',()=>{
  assert.equal(e.fields.pinFunctions.value[p.pads.find(q=>q.number==='23').id].startsWith('PC0'),true)
  assert.match(e.source,/40001906A\.pdf/)
 })
+test('Microchip ATTINY84A-PU binds the exact PDIP-14 pinout',()=>{
+ const p=registry().search('ATTINY84A-PU').find(p=>p.id==='physical:08cacf54abf58bb7fe0d')
+ assert.ok(p)
+ const e=evidenceFor(p)
+ assert.equal(e.status,'verified')
+ assert.equal(e.identity,'ATTINY84A-PU')
+ assert.equal(e.packagePinout.matchedPins,14)
+ assert.equal(e.fields.pinFunctions.value[p.pads.find(q=>q.number==='2').id],'PB0')
+ assert.equal(e.fields.pinFunctions.value[p.pads.find(q=>q.number==='13').id],'PA0')
+ assert.match(e.source,/DS40002269A\.pdf/)
+})
 
 test('TI ULN2003ADR binds the exact SOIC-16 sink-driver package',()=>{
  const p=registry().search('ULN2003ADR').find(p=>p.id==='physical:7369a43a265bb1ef1ae4')
