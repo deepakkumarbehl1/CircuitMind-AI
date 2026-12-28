@@ -423,3 +423,6 @@ The reusable BJT evidence path now also verifies Nexperia `BC847B,215` and `BC84
 ### Grouped MCC BJT batch
 
 The reusable BJT evidence route now includes MCC `2N3904-AP` and `2N3906-AP`, with exact TO-92 formed-lead geometry, source-backed emitter/base/collector labels and polarity-aware PNP handling. The browser batch exercised six exact BJT profiles with 60 review checks, save/reload persistence and zero page errors; current coverage is 133 fully verified profiles (125 devices and 8 boards), 1,083 partial and 4,888 unverified records. See [`competition/sessions/mcc-bjt-profile-batch.md`](sessions/mcc-bjt-profile-batch.md).
+### Grouped BC817 SOT-23 batch
+
+The reusable BJT path now verifies Nexperia `BC817-40,215`, MCC `BC817-25-TP` and onsemi `BC817-25LT1G` together. Each exact variant has source-backed Base/Emitter/Collector mapping, 45 V VCEO, 500 mA collector-current guidance and package geometry integrated with CircuitGuard. Browser verification passed 3 profiles × 10 review checks with persistence and zero page errors; current coverage is 136 fully verified profiles (128 devices and 8 boards), 1,080 partial and 4,888 unverified records. See [`competition/sessions/bc817-profile-batch.md`](sessions/bc817-profile-batch.md).

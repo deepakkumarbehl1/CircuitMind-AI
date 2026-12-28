@@ -376,3 +376,15 @@ test('grouped MCC formed-lead BJT variants preserve NPN and PNP polarity',()=>{
   assert.equal(evidenceFor({...p,variant:'other'}),null)
  }
 })
+
+test('grouped SOT-23 BC817 variants preserve exact Base/Emitter/Collector roles',()=>{
+ for(const [name,id] of [['BC817-40,215','physical:35bfd96e528f6071f364'],['BC817-25-TP','physical:cd1b18253507cc68b1cb'],['BC817-25LT1G','physical:af315b093d4d2ae42bcd']]){
+  const p=lib.search(name).find(x=>x.id===id),e=p.libraryElectricalEvidence
+  assert.equal(summarize(p).status,'verified')
+  assert.equal(e.fields.pinFunctions.value['1'],'Base')
+  assert.equal(e.fields.pinFunctions.value['2'],'Emitter')
+  assert.equal(e.fields.pinFunctions.value['3'],'Collector')
+  assert.equal(e.terminalVoltageLimits[0].maximum,45)
+  assert.equal(evidenceFor({...p,variant:'other'}),null)
+ }
+})
