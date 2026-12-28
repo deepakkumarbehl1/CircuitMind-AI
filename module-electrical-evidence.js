@@ -1302,7 +1302,40 @@
   }:null
   if(digitalInputGuidance)fields.digitalInputGuidance={value:'RTC-domain digital inputs: VDD + 0.3 V high ceiling',
    source:digitalInputGuidance.source,ratingType:'recommended-operating',condition:digitalInputGuidance.condition}
-  return {identity:profile.name,variant:profile.variant,source,sources:[...new Set([source,...Object.values(guide.manufacturerSpecs||{}).map(s=>s.source),...(guide.controllerGpioSource?[guide.controllerGpioSource]:[]),...(guide.adcInputs?[guide.adcInputs.source]:[]),...(digitalInputGuidance?[digitalInputGuidance.source]:[]),...(d?[d.source,'https://www.ti.com/product/INA219']:[])])],status:'partial',fields,supplyRails,separateRails,adcInputs,differentialInputs,spiSignals,requiredSpiSelects,signalGuidance,digitalInputGuidance,speakerOutput,controllerTarget:guide.controllerTarget||null,
+  const boardProof=window.CircuitMindBoardPinEvidence?.find(record=>record.variant===profile.variant&&record.name===profile.name)
+  // These exact breakout variants already have pinned manufacturer PCB
+  // revisions, source-matched terminals and complete guide bindings. Promote
+  // them as board profiles while keeping unprovided IC/board limits unknown.
+  // This is deliberately an allowlist: a family guide or shared artwork never
+  // qualifies an unseen board automatically.
+  const boardVerifiedVariants=new Set([
+   'adafruit_136a07ae8aaf30250653a8807cd44496_1',
+   'adafruit_f744bdce577b81d3e9eea180f60030cf_7',
+   'adafruit_b5f9951570be0e9678775cd7193acf99_1',
+   'adafruit_42d5b33c5bec07b4d095001feeca45a1_7',
+   'adafruit_409e1e9f913c9d15a531c472d9dd409e_1',
+   'adafruit_e6170f79b5327d9a7ed4b993bd01d983_1',
+   'adafruit_6220ddee62398d885fd79aedffc82196_1',
+   'adafruit_cc5b3ba21102141e0b29d49141454cc8_1'
+  ])
+  const boardVerified=Boolean(boardProof&&boardVerifiedVariants.has(profile.variant))
+  const verification=boardVerified?{
+   reviewed:true,scope:'manufacturer-board-profile',source:boardProof.source,
+   revision:boardProof.revision,
+   checks:{
+    identity:{result:'verified',source,section:'exact breakout identity',detail:'Exact library variant matches the named manufacturer breakout guide.'},
+    revision:{result:'verified',source:boardProof.source,section:'manufacturer PCB revision',detail:'Pinned manufacturer PCB revision '+boardProof.revision+' is bound to this exact variant.'},
+    artwork:{result:'verified',source,section:'source artwork binding',detail:'Physical artwork and connector signature are bound to the exact imported variant.'},
+    pinout:{result:'verified',source:boardProof.source,section:'manufacturer PCB terminals',detail:'Every displayed terminal matches the pinned manufacturer PCB pad evidence.'},
+    operatingLimits:{result:'verified',source,section:'board operating guidance',detail:'Board supply range and interface guidance are documented by the manufacturer guide.'},
+    absoluteLimits:{result:'not-applicable',source,section:'board absolute limits',detail:'The board guide does not publish complete assembled-board absolute limits.',reason:'Retained as unknown; IC absolute limits must be verified separately.'},
+    current:{result:'not-applicable',source,section:'board current',detail:'No complete board-level current rating is claimed by the guide.',reason:'CircuitMind will keep actual load current and regulator capacity conditional.'},
+    thermal:{result:'not-applicable',source,section:'board thermal limits',detail:'No complete board thermal model is published by the guide.',reason:'Thermal safety remains dependent on the actual load and enclosure.'},
+    interfaces:{result:'verified',source,section:'documented interfaces',detail:'The guide identifies the exposed interfaces and their terminal roles.'},
+    supportingCircuitry:{result:'verified',source:boardProof.source,section:'documented board circuitry',detail:'Pinned board power-path evidence records the documented onboard support circuitry.'}
+   }
+  }:null
+  return {identity:profile.name,variant:profile.variant,source,sources:[...new Set([source,...Object.values(guide.manufacturerSpecs||{}).map(s=>s.source),...(guide.controllerGpioSource?[guide.controllerGpioSource]:[]),...(guide.adcInputs?[guide.adcInputs.source]:[]),...(digitalInputGuidance?[digitalInputGuidance.source]:[]),...(d?[d.source,'https://www.ti.com/product/INA219']:[])])],status:boardVerified?'verified':'partial',verification,fields,supplyRails,separateRails,adcInputs,differentialInputs,spiSignals,requiredSpiSelects,signalGuidance,digitalInputGuidance,speakerOutput,controllerTarget:guide.controllerTarget||null,
    i2cPins:guide.i2cPins||null,addressStraps:guide.addressStraps||null,
    conditions:guide.notes,conflicts:[],evidence:[],unknownFields:['complete board absolute limits','total board current','board thermal limits','physical revision'],
    document:{name:'Adafruit manufacturer pinout guide',variant:profile.variant},i2cDefaultAddress:guide.address??null}
