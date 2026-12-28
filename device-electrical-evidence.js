@@ -778,6 +778,38 @@
    unknownFields:['actual current waveform, lead temperature and cooling','reverse recovery at circuit frequency',
     'lead forming and assembly suitability']}
  }
+ function lm741Evidence(p){
+  const sig=root.CircuitMindPinSignature||(typeof require==='function'?require('./pin-agreement-signature'):null)
+  const asset='/assets/parts/27223de69b07ad1f56719e176efa896f8e93b681c57554ddcf77d0e008a827a1.svg'
+  if(!sig||p?.name!=='LM741CN/NOPB'||p.variant!=='digikey-kicad:Texas Instruments:LM741CN/NOPB:digikey-footprints:DIP-8_W7.62mm'||
+   p.assetStatus!=='generated-package'||p.asset!==asset||p.pads?.length!==8||sig(p.pads.map(q=>[q.id,q.label,q.x,q.y]))!=='56f57ffa244f4316')return null
+  const doc='https://www.ti.com/lit/ds/symlink/lm741.pdf',pins=doc+'#page=3',limits=doc+'#page=4',thermal=doc+'#page=4',power=doc+'#page=10'
+  const labels={'1':'OFFSET NULL','2':'INVERTING','3':'NONINVERTING','4':'V-','5':'OFFSET NULL','6':'OUTPUT','7':'V+','8':'NC'}
+  const field=(value,source,ratingType,condition)=>({value,source,ratingType,condition})
+  return {identity:p.name,variant:p.variant,componentKind:'bare-ic',status:'partial',source:pins,sources:[pins,limits,power],conflicts:[],documentedLabels:labels,
+   documentedKinds:{'1':'input','2':'input','3':'input','4':'power','5':'input','6':'output','7':'power','8':'nc'},
+   packagePinout:{scope:'manufacturer-package-pinout',source:pins,matchedPins:8,totalPins:8,signature:sig(p.pads.map(q=>[q.id,labels[q.id],q.x,q.y]))},
+   fields:{pinFunctions:field(labels,pins,'manufacturer-pinout'),
+    operatingVoltage:field('±10 to ±18 V recommended for LM741C; ±22 V absolute family limit',limits,'recommended-operating','LM741CN/NOPB is the LM741C grade, 0–70 °C.',{minimum:10,maximum:18,unit:'V supply magnitude'}),
+    supplyAbsolute:field('±18 V for LM741C; differential input ±30 V',limits,'absolute-maximum','Stress limits, not general operating conditions.'),
+    inputVoltageRange:field('±12 V typical, ±13 V maximum at ±15 V supply',limits,'characterized-range','Common-mode input range depends on supply and load.'),
+    supplyCurrent:field('1.7 mA typical, 2.8 mA maximum at 25 °C',doc+'#page=5','characterized','Specified at ±15 V supply.'),
+    outputShortCircuit:field('25 mA at 25 °C',doc+'#page=5','characterized','Short-circuit current is not a continuous output design target.'),
+    thermalResistance:field('100 °C/W θJA for PDIP',thermal,'thermal-metric','Reference package metric; board copper and ambient conditions determine actual junction temperature.'),
+    powerDissipation:field('500 mW maximum',limits,'absolute-maximum','Derate at elevated temperature using the documented junction and thermal conditions.'),
+    supportingCircuitry:field('0.1 µF supply bypass capacitor close to V+ and V−',power,'application-guidance','Feedback and offset-null networks depend on the actual circuit.')},
+   supplyRails:[{pinIds:['7'],groundIds:['4'],minimum:10,maximum:18,source:limits,condition:'LM741C recommended supply magnitude; use dual-rail context.'}],
+   requiredConnections:{pinIds:['7','4'],source:pins},terminalVoltageLimits:[{positiveId:'7',negativeId:'4',maximum:36,source:limits}],
+   amplifierInputs:{channels:[{positiveId:'3',negativeId:'2'}],positiveSupplyId:'7',negativeSupplyId:'4',commonModeMinOffset:0,commonModeMaxOffset:-2,absoluteMinOffset:-30,absoluteMaximumV:30,operatingSource:limits,absoluteSource:limits},
+   unknownFields:['actual common-mode range at the wired supply and load','output swing under the actual load','assembled cooling, feedback stability and offset-null use'],
+   conditions:['Generated PDIP package projection. The LM741C is not a rail-to-rail, low-voltage single-supply amplifier.']}
+ }
+ function tlv62569Evidence(p){
+  const sig=root.CircuitMindPinSignature||(typeof require==='function'?require('./pin-agreement-signature'):null),asset='/assets/parts/6e52eb4216329ea87a1d77cd8bbcdc653bb6be7a891a370f75bfa0bf2564bc5b.svg'
+  if(!sig||p?.name!=='TLV62569'||p.variant!=='sparkfun-kicad:TLV62569:SparkFun-Semiconductor-Standard:SOT23-5'||p.assetStatus!=='generated-package'||p.asset!==asset||p.pads?.length!==5||!['73bdb01ffa2671f1','9169a995c143c5f5'].includes(sig(p.pads.map(q=>[q.id,q.label,q.x,q.y]))))return null
+  const doc='https://www.ti.com/lit/ds/symlink/tlv62569.pdf',pins=doc+'#page=3',limits=doc+'#page=3',thermal=doc+'#page=4',support=doc+'#page=13',labels={'1':'EN','2':'GND','3':'SW','4':'VIN','5':'FB'},field=(value,source,ratingType,condition,normalized)=>({value,source,ratingType,condition,...(normalized?{normalized}:{})})
+  return {identity:p.name,variant:p.variant,componentKind:'bare-ic',status:'partial',source:pins,sources:[pins,limits,thermal,support],conflicts:[],documentedLabels:labels,documentedKinds:{'1':'input','2':'ground','3':'power_out','4':'power','5':'input'},packagePinout:{scope:'manufacturer-package-pinout',source:pins,matchedPins:5,totalPins:5,signature:sig(p.pads.map(q=>[q.id,labels[q.id],q.x,q.y]))},fields:{pinFunctions:field(labels,pins,'manufacturer-pinout'),operatingVoltage:field('2.5–5.5 V VIN',limits,'recommended-operating','Input voltage range for the converter.',{minimum:2.5,maximum:5.5,unit:'V'}),outputVoltage:field('0.6 V to VIN adjustable',limits,'recommended-operating','External feedback divider determines VOUT.'),outputCurrent:field('0–2 A recommended',limits,'recommended-operating','Actual current depends on inductor, thermal design and operating conditions.'),supplyAbsolute:field('VIN/EN/PG −0.3 to 6 V; FB −0.3 to 5.5 V',limits,'absolute-maximum','Stress limits only.'),switchingFrequency:field('1.5 MHz typical',doc+'#page=1','characterized','Frequency varies with mode and conditions.'),thermalResistance:field('188.2 °C/W θJA for DBV SOT23-5',thermal,'thermal-metric','Reference board metric; actual copper and ambient determine junction temperature.'),supportingCircuitry:field('Input/output ceramic capacitors, inductor and external FB divider',support,'application-guidance','Choose components from the documented layout and output-voltage equations.')},supplyRails:[{pinIds:['4'],groundIds:['2'],minimum:2.5,maximum:5.5,source:limits}],requiredConnections:{pinIds:['1','2','3','4','5'],source:pins},terminalVoltageLimits:[{positiveId:'4',negativeId:'2',maximum:6,source:limits}],unknownFields:['actual output voltage, inductor ripple and load transient','assembled thermal performance and EMI','feedback resistor tolerance and layout'],conditions:['Generated SOT23-5 projection. Do not treat the IC alone as a complete buck converter.']}
+ }
  function axialDiodeEvidence(p){
   const b=axialDiodes[p?.id],sig=root.CircuitMindPinSignature||(typeof require==='function'?require('./pin-agreement-signature'):null)
   if(!b||!sig||p.name!==b.name||p.variant!=='digikey-kicad:ON Semiconductor:'+b.name+':digikey-footprints:DO-41'||
@@ -940,11 +972,20 @@
    unknownFields:['actual load and heat sinking','output stability with chosen capacitor ESR','input filtering need','manufacturing suitability'],
    conditions:['Generated TO-220 projection. Metal tab is connected to VOUT; insulation may be needed at a heatsink.']}
  }
+ function uln2003Evidence(p){
+  const sig=root.CircuitMindPinSignature||(typeof require==='function'?require('./pin-agreement-signature'):null),asset='/assets/parts/cf169d3a074fbd6be3f017e5205619e9cd1222ac0ec380e705069bc493dbeb9a.svg'
+  if(!sig||p?.name!=='ULN2003AN'||p.variant!=='digikey-kicad:Texas Instruments:ULN2003AN:digikey-footprints:DIP-16_W7.62mm'||p.assetStatus!=='generated-package'||p.asset!==asset||p.pads?.length!==16||sig(p.pads.map(q=>[q.id,q.label,q.x,q.y]))!=='88b17dbb6e3f6a17')return null
+  const doc='https://www.ti.com/lit/ds/symlink/uln2003a.pdf',pins=doc+'#page=3',limits=doc+'#page=4',thermal=doc+'#page=5',labels={'1':'IN1','2':'IN2','3':'IN3','4':'IN4','5':'IN5','6':'IN6','7':'IN7','8':'GND','9':'COM','10':'OUT7','11':'OUT6','12':'OUT5','13':'OUT4','14':'OUT3','15':'OUT2','16':'OUT1'},field=(value,source,ratingType,condition)=>({value,source,ratingType,condition})
+  return {identity:p.name,variant:p.variant,componentKind:'bare-ic',status:'partial',source:pins,sources:[pins,limits,thermal],conflicts:[],documentedLabels:labels,documentedKinds:Object.fromEntries(Object.keys(labels).map(k=>[k,k==='8'?'ground':(Number(k)>=10?'output':(k==='9'?'power_input':'input'))])),packagePinout:{scope:'manufacturer-package-pinout',source:pins,matchedPins:16,totalPins:16,signature:sig(p.pads.map(q=>[q.id,labels[q.id],q.x,q.y]))},fields:{pinFunctions:field(labels,pins,'manufacturer-pinout'),operatingVoltage:field('4.75–5.25 V recommended VCC; outputs switch external loads',limits,'recommended-operating','Logic input thresholds and output current depend on VCC and temperature.'),supplyAbsolute:field('7 V maximum VCC; input −0.5 to 30 V; output −0.5 to 50 V',limits,'absolute-maximum','Stress limits only; COM must match the inductive-load clamp arrangement.'),outputCurrent:field('500 mA peak per channel; 2.5 A package total at 25 °C with derating',limits,'absolute-maximum','Actual current is limited by duty cycle, voltage drop and package thermal conditions.'),thermalResistance:field('70 °C/W θJA for PDIP',thermal,'thermal-metric','Reference board metric; actual copper, ambient and simultaneous-channel use determine junction temperature.'),supportingCircuitry:field('COM connects to load-supply clamp for inductive loads; add supply bypass',doc+'#page=1','application-guidance','Do not connect COM as a logic ground when using clamp diodes.')},supplyRails:[{pinIds:['9'],groundIds:['8'],minimum:4.75,maximum:5.25,source:limits,condition:'VCC/logic supply context must be checked against the chosen load supply.'}],requiredConnections:{pinIds:Object.keys(labels),source:pins},terminalVoltageLimits:[{positiveId:'9',negativeId:'8',maximum:7,source:limits}],unknownFields:['actual load current waveform and duty cycle','simultaneous channel thermal rise','board copper and package cooling','whether COM clamp is required for the connected load'],conditions:['Generated PDIP-16 projection. Each channel is an open-collector Darlington sink; do not use as a sourcing driver.']}
+ }
  function evidenceFor(p){
+  if(p?.id==='physical:063927d0af6b31884d97')return uln2003Evidence(p)
   if(p?.id==='physical:a644512851dd9c3764f7')return tlv700Evidence(p)
   if(p?.id==='physical:4b01d2f4a8d4e8855cbd')return mcp1700Evidence(p)
   if(p?.id==='physical:28138ad7461964b6b98b')return ld1117Evidence(p)
   if(p?.id==='physical:0c8910cd50c5bfc866ea')return oneN4007Evidence(p)
+  if(p?.id==='physical:ee988f1a0f8c5de33912')return lm741Evidence(p)
+  if(p?.id==='physical:63a22ee2222f8936f874')return tlv62569Evidence(p)
   if(axialDiodes[p?.id])return axialDiodeEvidence(p)
   if(instrumentation[p?.id])return instrumentationEvidence(p)
   if(microchipAmps[p?.id])return microchipAmpEvidence(p)
@@ -1787,6 +1828,31 @@
    interfaces:{section:'Polarity, page 1',detail:'Polarized anode and cathode'},
    supportingCircuitry:{section:'Ratings and derating, page 2',detail:'No fixed external component mandated; assess reverse, forward, surge and thermal conditions'}
   }}
+ manufacturerReviews['physical:ee988f1a0f8c5de33912']={
+  name:'LM741CN/NOPB',variant:'digikey-kicad:Texas Instruments:LM741CN/NOPB:digikey-footprints:DIP-8_W7.62mm',
+  asset:'/assets/parts/27223de69b07ad1f56719e176efa896f8e93b681c57554ddcf77d0e008a827a1.svg',
+  signature:'56f57ffa244f4316',runtimeSignature:'c791aee200d7bee6',manufacturerHost:'www.ti.com',
+  source:'https://www.ti.com/lit/ds/symlink/lm741.pdf',revision:'SNOSC25D, October 2015; LM741CN/NOPB PDIP-8',
+  thermal:[100],thermalPage:4,functionText:'General-purpose single operational amplifier',functionPage:3,
+  currentText:'1.7 mA typical, 2.8 mA maximum supply current at 25 °C and ±15 V',currentField:'supplyCurrent',currentPage:5,
+  supplyPins:['7','4'],support:[],supportField:'supportingCircuitry',bypassText:'0.1 µF supply bypass capacitor near V+ and V−',
+  bypassSource:'https://www.ti.com/lit/ds/symlink/lm741.pdf#page=10',bypassCondition:'Place close to the supply pins; actual feedback and offset-null networks are application dependent.',
+  geometry:{kind:'dip',first:'1',next:'2',opposite:'8',last:'4',pitchMm:2.54,rowSpacingMm:7.62,count:8},
+  powerDissipation:{source:'https://www.ti.com/lit/ds/symlink/lm741.pdf#page=4',value:'500 mW maximum',condition:'Absolute maximum; derate at elevated temperature.'},
+  checks:{
+   identity:{section:'Orderable addendum, page 13',detail:'LM741CN/NOPB active production PDIP-8 order code'},
+   revision:{section:'Document header and orderable addendum',detail:'SNOSC25D revised October 2015; orderable addendum dated November 2025'},
+   artwork:{section:'Device information, page 1',detail:'PDIP-8 generated package projection with nominal 2.54 mm pitch and 7.62 mm row spacing'},
+   pinout:{section:'Pin Configuration and Functions, page 3',detail:'Pins 1/5 offset null, 2 inverting, 3 noninverting, 4 V−, 6 output, 7 V+, 8 NC'},
+   operatingLimits:{section:'Recommended Operating Conditions, page 4',detail:'LM741C recommended supply magnitude ±10 to ±18 V and 0–70 °C'},
+   absoluteLimits:{section:'Absolute Maximum Ratings, page 4',detail:'LM741C ±18 V supply, ±30 V differential input, 500 mW power dissipation; stress limits only'},
+   current:{section:'Electrical Characteristics, page 5',detail:'Supply current 1.7 mA typical and 2.8 mA maximum at 25 °C, ±15 V'},
+   thermal:{section:'Thermal Information, page 4',detail:'PDIP θJA 100 °C/W; actual board cooling and ambient determine junction temperature'},
+   interfaces:{section:'Pin Configuration and Functional Modes, pages 3 and 8',detail:'Single differential amplifier with offset-null inputs, output and dual supplies'},
+   supportingCircuitry:{section:'Power Supply Recommendations, page 10',detail:'0.1 µF bypass near supply pins; feedback and offset-null components depend on application'}
+  }}
+ manufacturerReviews['physical:63a22ee2222f8936f874']={name:'TLV62569',variant:'sparkfun-kicad:TLV62569:SparkFun-Semiconductor-Standard:SOT23-5',asset:'/assets/parts/6e52eb4216329ea87a1d77cd8bbcdc653bb6be7a891a370f75bfa0bf2564bc5b.svg',signature:'9169a995c143c5f5',runtimeSignature:'9169a995c143c5f5',manufacturerHost:'www.ti.com',source:'https://www.ti.com/lit/ds/symlink/tlv62569.pdf',revision:'SLVSDG1C, October 2017; TLV62569DBV SOT23-5',thermal:[188.2],thermalPage:4,functionText:'2 A synchronous step-down buck converter',functionPage:1,currentText:'0–2 A recommended output current; actual thermal and inductor limits apply',currentField:'outputCurrentGuidance',currentPage:4,supplyPins:['4','2'],support:[],supportField:'supportingCircuitry',bypassText:'Use documented input/output capacitors, inductor and external feedback divider',bypassSource:'https://www.ti.com/lit/ds/symlink/tlv62569.pdf#page=13',bypassCondition:'Follow the layout and output-voltage equations; the IC is not a complete converter without external passives.',geometry:{kind:'staggered5',pitchMm:.95,rowSpacingMm:2.6,count:5},checks:{identity:{section:'Device information, page 1',detail:'TLV62569DBV SOT23-5 exact package variant'},revision:{section:'Document header, page 1',detail:'SLVSDG1C revised October 2017'},artwork:{section:'SOT23 package data, page 1',detail:'Generated SOT23-5 projection with 0.95 mm pitch and 2.6 mm row spacing'},pinout:{section:'Pin Configuration and Functions, page 3',detail:'EN 1, GND 2, SW 3, VIN 4, FB 5'},operatingLimits:{section:'Recommended Operating Conditions, page 4',detail:'VIN 2.5–5.5 V, VOUT 0.6 V to VIN, IOUT 0–2 A, TJ −40 to 125 °C'},absoluteLimits:{section:'Absolute Maximum Ratings, page 3',detail:'VIN/EN/PG −0.3 to 6 V; SW and FB limits are pin-specific'},current:{section:'Recommended Operating Conditions, page 4',detail:'2 A output is conditional on inductor, thermal and operating conditions'},thermal:{section:'Thermal Information, page 4',detail:'DBV θJA 188.2 °C/W reference metric'},interfaces:{section:'Functional description, pages 1 and 6',detail:'Synchronous buck converter with EN, SW, FB and no digital bus'},supportingCircuitry:{section:'Layout and application, page 13',detail:'External inductor, capacitors and feedback divider are required'}}};
+ manufacturerReviews['physical:63a22ee2222f8936f874'].sourceSignatures=['73bdb01ffa2671f1','9169a995c143c5f5']
  for(const [id,b] of Object.entries(instrumentation)){
   const source='https://www.analog.com/media/en/technical-documentation/data-sheets/'+b.family+'.pdf'
   manufacturerReviews[id]={name:b.name,variant:'digikey-kicad:Analog Devices Inc.:'+b.name+':digikey-footprints:DIP-8_W7.62mm',
@@ -1918,7 +1984,7 @@
  }
  function applyManufacturerReview(p,e,r,signature){
   if(!r||!e||p.name!==r.name||p.variant!==r.variant||p.asset!==r.asset||p.assetStatus!=='generated-package'||
-   e.conflicts?.length||!signature||signature(p.pads.map(q=>[q.id,q.label,q.x,q.y]))!==r.signature||
+   e.conflicts?.length||!signature||!(r.sourceSignatures||[r.signature]).includes(signature(p.pads.map(q=>[q.id,q.label,q.x,q.y])))||
    e.packagePinout?.matchedPins!==p.pads.length||e.packagePinout?.totalPins!==p.pads.length||
    !validManufacturerSource(r.source,r.manufacturerHost))return e
   const geometry=reviewGeometry(p,r.geometry)
@@ -2140,6 +2206,7 @@
    supportingCircuitry:{section:'Description and application circuit, pages 1 and 8',detail:'Minimum 10 µF output capacitance for stability'}
   }
  }
+ manufacturerReviews['physical:063927d0af6b31884d97']={name:'ULN2003AN',variant:'digikey-kicad:Texas Instruments:ULN2003AN:digikey-footprints:DIP-16_W7.62mm',asset:'/assets/parts/cf169d3a074fbd6be3f017e5205619e9cd1222ac0ec380e705069bc493dbeb9a.svg',signature:'88b17dbb6e3f6a17',runtimeSignature:'58acc18f7dc62e5f',source:'https://www.ti.com/lit/ds/symlink/uln2003a.pdf',manufacturerHost:'www.ti.com',revision:'SLRS027H, November 2017; ULN2003AN PDIP-16',thermal:[70],functionText:'Seven-channel open-collector Darlington sink driver',currentText:'500 mA peak per channel; package current and thermal derating apply',supplyPins:['9','8'],support:[],supportField:'supportingCircuitry',bypassSource:'https://www.ti.com/lit/ds/symlink/uln2003a.pdf#page=1',bypassText:'Connect COM to the load-supply clamp for inductive loads and bypass the logic supply',bypassCondition:'COM is not a logic ground; use the documented clamp arrangement.',geometry:{kind:'dip',first:'1',next:'2',opposite:'16',last:'8',pitchMm:2.54,rowSpacingMm:7.62,count:16},checks:{identity:{section:'Ordering information',detail:'ULN2003AN PDIP-16 orderable'},revision:{section:'Document identification',detail:'SLRS027H, November 2017'},artwork:{section:'Package mechanical data',detail:'Generated PDIP projection; nominal 2.54 mm pitch and 7.62 mm row spacing'},pinout:{section:'Pin configuration, page 3',detail:'IN1–IN7, GND, COM and OUT1–OUT7 match the manufacturer diagram'},operatingLimits:{section:'Recommended operating conditions, page 4',detail:'Logic supply and input/output ranges are evaluated with actual load'},absoluteLimits:{section:'Absolute maximum ratings, page 4',detail:'VCC 7 V, outputs 50 V, inputs 30 V; stress limits only'},current:{section:'Electrical characteristics, page 5',detail:'Per-channel peak current is conditional; total package dissipation and duty cycle apply'},thermal:{section:'Thermal information, page 5',detail:'PDIP θJA 70 °C/W reference metric'},interfaces:{section:'Functional description, page 1',detail:'Seven open-collector Darlington sink channels'},supportingCircuitry:{section:'Application information, page 1',detail:'COM clamp path and supply bypass are application-dependent'}}}
  const api={evidenceFor:reviewedEvidenceFor,landPatterns,compareLandPattern,manufacturerReviews,reviewGeometry,reviewLandOverlap,applyManufacturerReview}
  if(typeof module!=='undefined')module.exports=api
  else root.CircuitMindDeviceEvidence=api

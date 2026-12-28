@@ -61,6 +61,58 @@ test('Diodes Incorporated 1N4007-T exact rectifier review affects CircuitGuard a
  assert.ok(!scan().some(f=>f.rule==='CM-DIODE-001'||f.rule==='CM-DIODE-002'))
 })
 
+test('TI LM741CN/NOPB binds exact PDIP pin functions and rail-relative input limits',()=>{
+ const {applyElectricalEvidence}=require('./electrical-bridge')
+ const p=lib.search('LM741CN/NOPB').find(p=>p.id==='physical:ee988f1a0f8c5de33912'),e=p.libraryElectricalEvidence
+ assert.equal(summarize(p).status,'verified')
+ assert.equal(e.verification.scope,'manufacturer-device-profile')
+ assert.equal(Object.keys(e.verification.checks).length,10)
+ assert.equal(e.fields.pinFunctions.value['2'],'INVERTING')
+ assert.equal(e.fields.pinFunctions.value['3'],'NONINVERTING')
+ assert.equal(e.fields.powerDissipation.value,'500 mW maximum')
+ assert.match(e.fields.thermalResistance.value,/100 °C\/W θJA/)
+ assert.equal(evidenceFor({...p,variant:'other'}),null)
+ const load={name:p.name,definition:p,electricalEvidence:e,stressOperating:{terminalVoltages:{
+  '7':{volts:15,reference:'bench'},'4':{volts:0,reference:'bench'},'3':{volts:2,reference:'bench'},'2':{volts:2,reference:'bench'}}}}
+ applyElectricalEvidence(load)
+ load.minimumVoltage=e.supplyRails[0].minimum
+ load.maximumVoltage=e.supplyRails[0].maximum
+ load.absoluteMaximum=18
+ assert.equal(load.minimumVoltage,10)
+ assert.equal(load.maximumVoltage,18)
+ assert.equal(load.electricalProfile.source,e.source)
+ load.actualVoltage=19
+ const findings=inspectElectricalSafety({loads:[load]}).findings
+ assert.ok(findings.some(f=>f.rule==='CM-VOLT-002'))
+})
+
+test('TI TLV62569 exact SOT23-5 profile retains converter limits and required external support',()=>{
+ const p=lib.search('TLV62569').find(p=>p.id==='physical:63a22ee2222f8936f874'),e=p.libraryElectricalEvidence
+ assert.equal(summarize(p).status,'verified')
+ assert.equal(e.verification.scope,'manufacturer-device-profile')
+ assert.equal(Object.keys(e.verification.checks).length,10)
+ assert.equal(e.fields.pinFunctions.value['3'],'SW')
+ assert.equal(e.fields.operatingVoltage.normalized.maximum,5.5)
+ assert.equal(e.fields.outputCurrent.value,'0–2 A recommended')
+ assert.match(e.fields.supportingCircuitry.value,/inductor/i)
+ assert.equal(evidenceFor({...p,variant:'other'}),null)
+ const load={name:p.name,electricalEvidence:e,minimumVoltage:2.5,maximumVoltage:5.5,absoluteMaximum:6,actualVoltage:6.1}
+ assert.ok(inspectElectricalSafety({loads:[load]}).findings.some(f=>f.rule==='CM-VOLT-002'))
+})
+
+test('TI ULN2003AN binds Darlington channel pinout and clamp-support limits',()=>{
+ const p=lib.search('ULN2003AN').find(p=>p.id==='physical:063927d0af6b31884d97'),e=p.libraryElectricalEvidence
+ assert.equal(summarize(p).status,'verified')
+ assert.equal(e.verification.scope,'manufacturer-device-profile')
+ assert.equal(Object.keys(e.verification.checks).length,10)
+ assert.equal(e.fields.pinFunctions.value['1'],'IN1')
+ assert.equal(e.fields.pinFunctions.value['16'],'OUT1')
+ assert.match(e.fields.supportingCircuitry.value,/COM .*clamp/i)
+ assert.equal(evidenceFor({...p,variant:'other'}),null)
+ const load={name:p.name,definition:p,electricalEvidence:e,minimumVoltage:4.75,maximumVoltage:5.25,absoluteMaximum:7,actualVoltage:7.1}
+ assert.ok(inspectElectricalSafety({loads:[load]}).findings.some(f=>f.rule==='CM-VOLT-002'))
+})
+
 test('instrumentation amplifiers retain exact pinout, distinct rails and source scope',()=>{
  for(const [name,min,max,gain] of [['AD620ANZ',4.6,36,'49.4 kΩ'],['AD623ANZ',2.7,12,'100 kΩ']]){
   const p=lib.search(name).find(p=>p.name===name),e=p.libraryElectricalEvidence

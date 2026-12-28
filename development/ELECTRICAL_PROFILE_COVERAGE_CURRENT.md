@@ -13,12 +13,12 @@ Current measured counts:
 | Measure | Count |
 | --- | ---: |
 | Searchable physical records | 6,104 |
-| Source-backed exact variants | 1,213 |
-| Fully verified manufacturer-device profiles | 63 |
+| Source-backed exact variants | 1,214 |
+| Fully verified manufacturer-device profiles | 66 |
 | Fully verified manufacturer-board profiles | 8 |
-| Fully verified profiles (device + board) | 71 |
-| Partial source-backed profiles | 1,142 |
-| Unverified records | 4,891 |
+| Fully verified profiles (device + board) | 74 |
+| Partial source-backed profiles | 1,140 |
+| Unverified records | 4,890 |
 
 “Source-backed” means at least one profile field has a traceable HTTPS source. “Fully verified” additionally requires exact identity and revision, complete documented checks, manufacturer evidence, matching pin signatures and physical package or PCB proof. The eight board profiles are exact Adafruit breakout variants with pinned PCB revisions and terminal geometry; their IC absolute limits, total board current and thermal behavior remain explicitly unknown where the source does not publish them. Unknown fields remain unknown; no supplier listing or generic footprint is promoted to verified status.
 
@@ -31,3 +31,5 @@ The latest incremental batch verifies the exact TI TLV70018DCKR SC70 and Microch
 The following STMicroelectronics batch verifies the exact standard-grade LD1117V33 TO-220 variant, including its output tab, characterized 3.3 V range and required 10 µF output capacitor. See [ST batch evidence](../competition/sessions/st-ld1117-profile-batch.md).
 
 The Diodes Incorporated batch verifies the exact 1N4007-T DO-41 rectifier from DS28002 Rev. 11-3. Its manufacturer lifecycle status remains “not recommended for new designs.” See [rectifier batch evidence](../competition/sessions/diodes-1n4007-profile-batch.md).
+
+The TI batch verifies the exact LM741CN/NOPB PDIP-8 operational amplifier, including the LM741C grade limits, pin functions, package geometry, thermal metric and supply bypass guidance. See [LM741 batch evidence](../competition/sessions/ti-lm741-profile-batch.md).

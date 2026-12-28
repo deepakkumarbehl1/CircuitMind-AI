@@ -2,6 +2,8 @@
 
 [Diodes Incorporated 1N4007-T profile batch](sessions/diodes-1n4007-profile-batch.md) records the exact rectifier datasheet review, physical package check, CircuitGuard test and Studio persistence.
 
+[Texas Instruments LM741CN/NOPB profile batch](sessions/ti-lm741-profile-batch.md) records the exact PDIP-8 operational amplifier review, CircuitGuard rail reassessment and Studio persistence.
+
 [Main runtime and external audit follow-up](verification/main-runtime-audit/README.md) records startup measurements, dependency and cache fixes, browser journeys and remaining coverage limits.
 
 [Analog, thermal and ADC modules](sessions/analog-thermal-adc-evidence.md) records five source-bound variants and the ADS1015 wired simulation journey.
@@ -206,3 +208,5 @@ The previous assistant response and the current thread’s prior prompts are par
 [TI and Microchip regulator profile batch](sessions/ti-microchip-regulator-profile-batch.md) records two additional exact manufacturer-device reviews, physical package checks, CircuitGuard rail behavior and Studio persistence. Its 69 verified-profile count is an incremental runtime snapshot; earlier counts remain dated evidence.
 
 [ST LD1117V33 regulator batch](sessions/st-ld1117-profile-batch.md) records the next exact order-code review, TO-220 terminal proof, characterized rail limits and combined three-profile browser persistence. Its 70 verified-profile count supersedes the earlier runtime snapshot without replacing historical evidence.
+
+[TI TLV62569 and ULN2003AN profile batch](sessions/ti-tlv62569-uln2003-profile-batch.md) records exact SOT23-5 and PDIP-16 package geometry, TI datasheet limits, CircuitGuard assertions and browser save/reload evidence. It raises the live audit to 74 verified profiles (66 devices, 8 boards).
