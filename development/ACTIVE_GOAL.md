@@ -2,6 +2,8 @@
 
 **Latest measured batch:** exact IC verification now reports 148 fully verified profiles (140 devices, 8 boards), 1,068 partial and 4,888 unverified records across 6,104 searchable records; 1,216 source-backed profiles and 141 package pinout matches. The batch now includes the ST/ON Semiconductor/TI analog groups plus Microchip MCP6002-I/P and MCP6004-I/P. LM339DT remains partial because its source contains conflicting voltage evidence. Runtime evidence is consumed by the canonical audit. See [exact IC batch evidence](../competition/sessions/exact-ic-profile-batch.md). The grouped verification Goal remains active.
 
+Checkpoint `fedc1a05` also closes the BSS138LT1G signed gate/drain voltage gap and preserves negative audit overrides. Full regression is 612/612, semiconductor safety 29/29, profile tests 38/38 and acceptance gates 132/132. The registry-wide browser replay is retained but pending because startup readiness did not occur in two bounded attempts; deterministic registry counts remain authoritative for the local audit.
+
 ## Current manufacturer-profile batch
 
 **Current batch update:** the grouped MMBT3904 SOT-23 replay brings live coverage to 144 fully verified profiles (136 exact devices and 8 exact boards), with 1,072 partial and 4,888 unverified records across 6,104 searchable records and 1,216 source-backed variants. Four exact manufacturer order codes were verified together through the reusable BJT evidence path; see [MMBT3904 batch evidence](../competition/sessions/mmbt3904-profile-batch.md). The broader manufacturer-verification Goal remains open.
