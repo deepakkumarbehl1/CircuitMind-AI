@@ -16,7 +16,7 @@ Scope: current `main` checkout at the start of the workflow audit. Claims below 
 | Arduino CLI detection | Verified | `compiler.js:toolchainStatus`, `validateCompilerInvocation`; compiler and firmware tests cover unavailable toolchain states | Compilation still needs a locally installed CLI/core |
 | Silent catches | Partial | Security-sensitive paths return bounded errors; some optional UI cleanup catches intentionally degrade | A repository-wide catch cleanup would be a broad refactor |
 | Unsafe HTML | Partial / reviewed | Architecture and interactive values use escaping/DOM APIs; remaining static templates are trusted UI strings | Future imported markup must continue through sanitizers/DOM APIs |
-| License | Unchanged by policy | No root `LICENSE`; existing component/third-party notices remain | Adding a project license requires owner approval |
+| License | Implemented | Root `LICENSE` now contains the standard Apache License 2.0 text; existing component/third-party notices remain | Component sources retain their own licenses and attribution requirements |
 | Repository size/lint | Known limitation | `git count-objects -vH` reports ~139 MiB pack plus generated local artifacts; `package.json` has no lint script | Packaging improvements require a separate approval; no assets were deleted |
 
 Focused verification: `node --test server.test.js static-assets.test.js access.test.js` — 25/25 passed. The pre-existing full suite and browser evidence remain linked from `competition/EVIDENCE_INDEX.md`; browser-only stale harnesses are not relabelled as passes.
