@@ -830,6 +830,28 @@
    stressProfile:{kind:'diode',pins:['A','K']},
    unknownFields:['actual current waveform and cooling','reverse leakage and thermal runaway under actual conditions','lead forming and assembly suitability']}
  }
+ const fastDiodeBatch={
+  'physical:9d7aae22de718cadb902':{name:'1N4148TA',variant:'digikey-kicad:ON Semiconductor:1N4148TA:digikey-footprints:DO-35',asset:'/assets/parts/c919b2a3d19d1c60354d482db6050aff67f994f93e426cedefe67ec549eb400c.svg',signature:'b67e6d3223b85b30',source:'https://www.onsemi.com/pub/Collateral/1N914-D.PDF',host:'www.onsemi.com',reverse:100,current:.15,forward:'1.0 V max at IF = 10 mA',surge:'2 A for 1 µs',spanMm:8.56,package:'DO-35',revision:'1N914 Rev 10; 1N4148TA DO-35 orderable'},
+  'physical:332f14c41ad0337186b0':{name:'1N4148W-7-F',variant:'digikey-kicad:Diodes Incorporated:1N4148W-7-F:digikey-footprints:SOD-123',asset:'/assets/parts/e227630d8be411e191348877c6abcd31e0b02cb597c995ddd0a2873358202631.svg',signature:'cfcf1c1368837c6f',source:'https://www.diodes.com/assets/Datasheets/ds30086.pdf',host:'www.diodes.com',reverse:100,current:.15,forward:'1.25 V max at IF = 150 mA',surge:'2 A for 1 µs',spanMm:3.145,package:'SOD-123',revision:'DS30086 Rev 10-3; 1N4148W-7-F SOD-123 orderable'},
+  'physical:8e9ea57014c68a381266':{name:'1N4148WS',variant:'digikey-kicad:ON Semiconductor:1N4148WS:digikey-footprints:SOD-323F',asset:'/assets/parts/ba6b444464ea8f065c651439a7e5e26c8ee1c43ca3c5fc76ecb7027c280f1178.svg',signature:'25a1bd27ecd2d029',source:'https://www.onsemi.com/pub/Collateral/1N914BWS-D.pdf',host:'www.onsemi.com',reverse:100,current:.15,forward:'1.25 V max at IF = 150 mA',surge:'2 A for 1 µs',spanMm:2.10,package:'SOD-323F',revision:'1N914BWS Rev 5; 1N4148WS SOD-323F orderable'},
+  'physical:f9ac42514f3b34eec819':{name:'1N4148WS-7-F',variant:'digikey-kicad:Diodes Incorporated:1N4148WS-7-F:digikey-footprints:SOD-323',asset:'/assets/parts/22875037ee186beda04de7004f90836032f884c721a11d1fa4763c48a4875212.svg',signature:'e99184a81ee85356',source:'https://www.diodes.com/assets/Datasheets/ds30097.pdf',host:'www.diodes.com',reverse:100,current:.15,forward:'1.25 V max at IF = 150 mA',surge:'2 A for 1 µs',spanMm:3.29,package:'SOD-323',revision:'DS30097 Rev 10-3; 1N4148WS-7-F SOD-323 orderable'},
+  'physical:974a69d4f7b6bdf0cf66':{name:'1N4148X-TP',variant:'digikey-kicad:Micro Commercial Co:1N4148X-TP:digikey-footprints:SOD-523',asset:'/assets/parts/b4afb86df46505e5c8eb38d7b127a9619bcb11f5f0b00a675202ca8a61995140.svg',signature:'cb34c7005f70f2b6',source:'https://www.mccsemi.com/pdf/Products/1N4148X(SOD-523).PDF',host:'www.mccsemi.com',reverse:100,current:.15,forward:'1.25 V max at IF = 150 mA',surge:'2 A for 1 µs',spanMm:1.70,package:'SOD-523',revision:'MCC 1N4148X; SOD-523 orderable'},
+  'physical:4d967ee70294e73a689e':{name:'1N5819HW-7-F',variant:'digikey-kicad:Diodes Incorporated:1N5819HW-7-F:digikey-footprints:SOD-123',asset:'/assets/parts/e227630d8be411e191348877c6abcd31e0b02cb597c995ddd0a2873358202631.svg',signature:'cfcf1c1368837c6f',source:'https://www.diodes.com/assets/Datasheets/ds30217.pdf',host:'www.diodes.com',reverse:40,current:1,forward:'0.60 V max at IF = 1 A',surge:'25 A for one 8.3 ms half sine wave',spanMm:3.145,package:'SOD-123',revision:'DS30217 Rev 11-2; 1N5819HW-7-F SOD-123 orderable'}
+ }
+ const fastDiodeSourceSignatures={
+  'physical:9d7aae22de718cadb902':'ffbc6cb3224c004f',
+  'physical:332f14c41ad0337186b0':'ce51057e542c29a0',
+  'physical:8e9ea57014c68a381266':'522112fa6387a996',
+  'physical:f9ac42514f3b34eec819':'8e9dae89acb74921',
+  'physical:974a69d4f7b6bdf0cf66':'26203b4960c2d029',
+  'physical:4d967ee70294e73a689e':'ce51057e542c29a0'
+ }
+ function fastDiodeEvidence(p){
+  const b=fastDiodeBatch[p?.id],sig=root.CircuitMindPinSignature||(typeof require==='function'?require('./pin-agreement-signature'):null)
+  if(!b||!sig||p.name!==b.name||p.variant!==b.variant||p.assetStatus!=='generated-package'||p.asset!==b.asset||p.pads?.length!==2||![b.signature,b.runtimeSignature,fastDiodeSourceSignatures[p.id]].includes(sig(p.pads.map(q=>[q.id,q.label,q.x,q.y]))))return null
+  const pins=b.source+'#page=1',ratings=b.source+'#page=2',field=(value,source,ratingType,condition)=>({value,source,ratingType,condition})
+  return {identity:p.name,variant:p.variant,componentKind:'discrete-component',status:'partial',source:pins,sources:[pins,ratings],conflicts:[],documentedLabels:{K:'Cathode',A:'Anode'},documentedKinds:{K:'passive',A:'passive'},packagePinout:{scope:'manufacturer-package-pinout',source:pins,matchedPins:2,totalPins:2,signature:sig(p.pads.map(q=>[q.id,q.id==='K'?'Cathode':'Anode',q.x,q.y]))},fields:{pinFunctions:field({K:'Cathode',A:'Anode'},pins,'manufacturer-pinout'),reverseVoltageMax:field(b.reverse,ratings,'absolute-maximum','DC blocking and repetitive reverse voltage.'),forwardCurrentMaxA:field(b.current,ratings,'absolute-maximum','Average forward/rectified current under the datasheet thermal conditions; derate for the actual board.'),forwardVoltage:field(b.forward,ratings,'characterized','Forward drop is specified only at the stated test current and temperature.'),surgeCurrent:field(b.surge,ratings,'nonrepetitive-surge','Single-pulse or half-sine surge rating; do not treat it as continuous current.'),supportingCircuitry:field('Use a current-limited source and assess reverse, forward, surge and thermal conditions.',ratings,'application-guidance','No fixed external component is mandated by the device datasheet.')},stressProfile:{kind:'diode',pins:['A','K']},unknownFields:['actual current waveform, reverse recovery at circuit frequency and cooling','lead forming and assembly suitability'],conditions:['Generated '+b.package+' projection. Ratings remain conditional on the manufacturer test conditions.']}
+ }
  const instrumentation={
   'physical:2029032344fcba30ec18':{name:'AD620ANZ',signature:'ab61f5334402fe3b',family:'AD620',
    labels:['RG','−IN','+IN','−VS','REF','OUTPUT','+VS','RG'],range:[4.6,36],absolute:36,theta:95,
@@ -1038,6 +1060,7 @@
   if(p?.id==='physical:0c8910cd50c5bfc866ea')return oneN4007Evidence(p)
   if(p?.id==='physical:ee988f1a0f8c5de33912')return lm741Evidence(p)
   if(p?.id==='physical:63a22ee2222f8936f874')return tlv62569Evidence(p)
+  if(fastDiodeBatch[p?.id])return fastDiodeEvidence(p)
   if(axialDiodes[p?.id])return axialDiodeEvidence(p)
   if(instrumentation[p?.id])return instrumentationEvidence(p)
   if(microchipAmps[p?.id])return microchipAmpEvidence(p)
@@ -1855,6 +1878,11 @@
     supportingCircuitry:{section:'Note 3',detail:'Thermal derating and reverse dissipation depend on application; no fixed external component specified'}
    }}
  }
+ for(const [id,b] of Object.entries(fastDiodeBatch)){
+  manufacturerReviews[id]={name:b.name,variant:b.variant,asset:b.asset,signature:b.signature,runtimeSignature:b.signature,manufacturerHost:b.host,source:b.source,revision:b.revision,thermal:[],powerDissipation:{source:b.source+'#page=2',value:'Package dissipation is limited by the manufacturer current and temperature conditions',condition:'The datasheet rating is conditional; actual board thermal performance remains unknown.'},thermalPage:2,functionText:'High-speed switching diode',functionPage:1,currentText:b.current+' A average/rectified under the documented conditions',currentField:'forwardCurrentMaxA',currentPage:2,terminalPins:['A','K'],support:[],supportField:'supportingCircuitry',bypassText:b.surge,bypassSource:b.source+'#page=2',bypassCondition:'Treat surge as a nonrepetitive rating and evaluate the actual current waveform and thermal state.',geometry:{kind:'axial',first:'K',last:'A',spanMm:b.spanMm,count:2},checks:{identity:{section:'Ordering information',detail:b.name+' exact '+b.package+' orderable'},revision:{section:'Document revision',detail:b.revision},artwork:{section:'Package outline',detail:'Generated '+b.package+' projection bound to the exact asset hash and terminal geometry'},pinout:{section:'Polarity marking and package drawing',detail:'Cathode K and anode A match the manufacturer polarity marking'},operatingLimits:{section:'Maximum ratings',detail:b.reverse+' V repetitive reverse and '+b.current+' A average forward under stated conditions'},absoluteLimits:{section:'Maximum ratings',detail:'Voltage and current values are stress limits; do not treat them as a recommended rail'},current:{section:'Electrical characteristics / maximum ratings',detail:b.current+' A forward and '+b.surge+' nonrepetitive surge'},thermal:{section:'Thermal conditions',detail:'The source conditions are retained; assembled-board thermal performance remains an explicit unknown'},interfaces:{section:'Polarity and switching behavior',detail:'Two-terminal polarized diode; cathode and anode are distinct electrical terminals'},supportingCircuitry:{section:'Application and derating notes',detail:'No fixed external component is mandated; use current limiting and evaluate reverse, surge and thermal conditions'}}}
+ }
+ for(const id of Object.keys(fastDiodeBatch))manufacturerReviews[id].sourceSignatures=[fastDiodeBatch[id].signature,fastDiodeSourceSignatures[id]]
+ for(const id of Object.keys(fastDiodeBatch))manufacturerReviews[id].currentText=fastDiodeBatch[id].current
  manufacturerReviews['physical:0c8910cd50c5bfc866ea']={
   name:'1N4007-T',variant:'digikey-kicad:Diodes Incorporated:1N4007-T:digikey-footprints:DO-41',
   asset:'/assets/parts/65d464efb48ebf6c70959a56779401e5e4a91d92f421708749abd403689daf06.svg',

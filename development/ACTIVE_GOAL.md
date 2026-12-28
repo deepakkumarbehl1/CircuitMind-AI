@@ -672,6 +672,8 @@ The [production verification](../competition/verification/visual-usability/final
 
 [Axial Schottky review](../competition/sessions/axial-schottky-review.md) adds two reviewed device profiles and fixes conditioned-rating saves. Actual cooling remains unverified.
 
+[Fast diode manufacturer batch](../competition/sessions/fast-diode-profile-batch.md) adds six exact 1N4148/1N5819 variants across three manufacturers. Focused CircuitGuard tests (19/19) and six-profile Chrome persistence checks pass with zero page errors. Current audit: 113 fully verified profiles (105 devices, 8 boards), 1,102 partial and 4,889 unverified across 6,104 searchable records. Continue in grouped, source-backed batches; do not inflate counts for generic footprints or incomplete topology.
+
 
 ## Release integration follow-up
 

@@ -35,6 +35,28 @@ test('reviewed axial Schottky variants bind polarity and distinct reverse limits
  }
 })
 
+test('fast diode package batch binds exact manufacturer variants and enforces voltage/current limits',()=>{
+ const {applyElectricalEvidence}=require('./electrical-bridge')
+ const cases=[['1N4148TA','physical:9d7aae22de718cadb902',100,.15],['1N4148W-7-F','physical:332f14c41ad0337186b0',100,.15],['1N4148WS','physical:8e9ea57014c68a381266',100,.15],['1N4148WS-7-F','physical:f9ac42514f3b34eec819',100,.15],['1N4148X-TP','physical:974a69d4f7b6bdf0cf66',100,.15],['1N5819HW-7-F','physical:4d967ee70294e73a689e',40,1]]
+ for(const [name,id,reverse,current] of cases){
+  const p=lib.search(name).find(x=>x.id===id),e=p.libraryElectricalEvidence
+  assert.equal(summarize(p).status,'verified',name)
+  assert.equal(e.verification.scope,'manufacturer-device-profile')
+  assert.equal(e.fields.reverseVoltageMax.value,reverse)
+  assert.equal(e.fields.forwardCurrentMaxA.value,current)
+  assert.equal(e.documentedLabels.K,'Cathode');assert.equal(e.documentedLabels.A,'Anode')
+  assert.equal(evidenceFor({...p,variant:'other'}),null)
+  const load={id:name,name,definition:p,electricalEvidence:e,stressOperating:{forwardCurrentA:current,reference:'bench'}}
+  applyElectricalEvidence(load)
+  const nets=[{actualVoltage:0,reference:'bench',terminals:[{component:name,pin:'A'}]},{actualVoltage:reverse,reference:'bench',terminals:[{component:name,pin:'K'}]}]
+  assert.equal(inspectElectricalSafety({loads:[load],nets}).findings.filter(f=>f.rule.startsWith('CM-DIODE-')).length,0)
+  nets[1].actualVoltage=reverse+1;load.stressOperating.forwardCurrentA=current+0.01
+  const findings=inspectElectricalSafety({loads:[load],nets}).findings
+  assert.ok(findings.some(f=>f.rule==='CM-DIODE-001'),name+' reverse')
+  assert.ok(findings.some(f=>f.rule==='CM-DIODE-002'),name+' current')
+ }
+})
+
 test('Diodes Incorporated 1N4007-T exact rectifier review affects CircuitGuard and rejects package drift',()=>{
  const {applyElectricalEvidence}=require('./electrical-bridge')
  const p=lib.search('1N4007-T').find(p=>p.id==='physical:0c8910cd50c5bfc866ea'),e=p.libraryElectricalEvidence

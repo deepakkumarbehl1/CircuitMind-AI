@@ -1,0 +1,14 @@
+const net=require('node:net'),fs=require('node:fs'),assert=require('node:assert/strict'),{chromium}=require('playwright')
+async function main(){
+ const probe=net.createServer();await new Promise(ok=>probe.listen(0,'127.0.0.1',ok));const port=probe.address().port;await new Promise(ok=>probe.close(ok))
+ process.env.CIRCUITMIND_HOST='127.0.0.1:'+port;const server=require('../server')('');await new Promise((ok,fail)=>server.once('error',fail).listen(port,'127.0.0.1',ok));let browser
+ const cases=[['1N4148TA','physical:9d7aae22de718cadb902','1N914 Rev 10'],['1N4148W-7-F','physical:332f14c41ad0337186b0','DS30086 Rev 10-3'],['1N4148WS','physical:8e9ea57014c68a381266','1N914BWS Rev 5'],['1N4148WS-7-F','physical:f9ac42514f3b34eec819','DS30097 Rev 10-3'],['1N4148X-TP','physical:974a69d4f7b6bdf0cf66','MCC 1N4148X'],['1N5819HW-7-F','physical:4d967ee70294e73a689e','DS30217 Rev 11-2']]
+ try{
+  browser=await chromium.launch(process.env.CHROME_PATH?{executablePath:process.env.CHROME_PATH}:{channel:'chrome'});const page=await browser.newPage({viewport:{width:1440,height:900},reducedMotion:'reduce'}),errors=[];page.on('pageerror',e=>errors.push(e.message))
+  await page.goto('http://127.0.0.1:'+port);await page.waitForFunction(()=>document.documentElement.dataset.startup==='ready');await page.locator('#nav [data-go="Architect"]').click()
+  const out=process.env.CIRCUITMIND_EVIDENCE_DIR||'.review/fast-diode-batch';fs.mkdirSync(out,{recursive:true})
+  for(const [name,id,revision] of cases){if(!(await page.locator('#filter').isVisible()))await page.locator('#studioAdd').click();await page.locator('#filter').fill(name);await page.locator('[data-profile-id="'+id+'"]:visible').first().click();const panel=page.locator('#studioSelectedEvidence');await panel.waitFor({state:'visible'});if(!(await panel.evaluate(el=>el.open)))await panel.locator('summary').first().click();const review=panel.locator('details').filter({hasText:'Manufacturer profile review'}).first();if(!(await review.evaluate(el=>el.open)))await review.locator('summary').click();assert.equal(await review.locator('li').count(),10);assert.ok((await panel.textContent()).includes('Revision: '+revision));await page.screenshot({path:out+'/'+name+'.png'})}
+  assert.ok(await page.evaluate(()=>window.CircuitMindStudio.save()));await page.reload();await page.waitForFunction(()=>document.documentElement.dataset.startup==='ready');assert.equal(await page.evaluate(ids=>window.CircuitMindStudio.getCircuit().loads.filter(l=>ids.includes(l.definition.id)&&l.electricalEvidence?.status==='verified').length,cases.map(x=>x[1])),cases.length);assert.deepEqual(errors,[]);fs.writeFileSync(out+'/report.json',JSON.stringify({profiles:cases.map(x=>x[0]),checksPerProfile:10,persisted:true,errors},null,2)+'\n')
+ }finally{await browser?.close();await new Promise(ok=>server.close(ok))}
+}
+main().catch(e=>{console.error(e);process.exitCode=1})
