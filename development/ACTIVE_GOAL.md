@@ -2,7 +2,7 @@
 
 ## Current manufacturer-profile batch
 
-**Current batch update:** the grouped onsemi PNP TO-92/SOT-23 replay raises live coverage to 107 fully verified profiles (99 exact devices and 8 exact boards), with 1,108 partial and 4,889 unverified records across 6,104 searchable records and 1,215 source-backed variants.
+**Current batch update:** the grouped 2N7002 SOT-23 replay raises live coverage to 121 fully verified profiles (113 exact devices and 8 exact boards), with 1,094 partial and 4,889 unverified records across 6,104 searchable records and 1,215 source-backed variants. Four exact order codes were verified together from onsemi, Diodes Incorporated and Nexperia through the reusable MOSFET evidence path; see [2N7002 batch evidence](../competition/sessions/2n7002-profile-batch.md).
 
 The latest independent mapping replay covers five pinned Adafruit PCB variants (AHT20, DS3231 STEMMA QT, ESP32-S3 Reverse TFT Feather, INA219 and PCF8523). All five source maps and browser placement/save/reload checks passed; port-net contacts remain explicitly location-unverified and are not counted as fully verified profiles. See [five-board mapping evidence](../competition/sessions/board-terminal-mapping-batch-5.md).
 
@@ -677,6 +677,8 @@ The [production verification](../competition/verification/visual-usability/final
 [1N400x rectifier batch](../competition/sessions/rectifier-profile-batch.md) adds exact 1N4001-TP and 1N4004-T DO-41 variants with distinct source-backed reverse-voltage limits. Focused tests passed 20/20 and browser persistence passed for both profiles. Current audit: 115 fully verified profiles (107 devices, 8 boards), 1,100 partial and 4,889 unverified.
 
 [MOSFET manufacturer batch](../competition/sessions/mosfet-profile-batch.md) adds exact 2N7000TA and BSS138-7-F variants with source-backed gate/drain/source roles, VDS/current limits and gate-drive conditions. Focused tests passed 21/21 and browser persistence passed for both profiles. Current audit: 117 fully verified profiles (109 devices, 8 boards), 1,098 partial and 4,889 unverified.
+
+[Grouped 2N7002 manufacturer batch](../competition/sessions/2n7002-profile-batch.md) adds exact 2N7002, 2N7002-7-F, 2N7002LT1G and 2N7002P,215 SOT-23 variants. Focused tests passed 22/22 and the isolated browser inspector/save/reload batch passed four profiles with 40 review checks and zero page errors. Current audit: 121 fully verified profiles (113 devices, 8 boards), 1,094 partial and 4,889 unverified across 6,104 searchable records.
 
 
 ## Release integration follow-up
