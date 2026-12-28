@@ -564,6 +564,18 @@ test('TI ADS1015IDGST binds the exact MSOP-10 ADC and I2C pinout',()=>{
  assert.equal(e.adcInputs.pinIds.length,4)
  assert.match(e.source,/ads1015\.pdf/)
 })
+test('TI SN74AHCT125N binds the exact PDIP-14 tri-state buffer pinout',()=>{
+ const p=registry().search('SN74AHCT125N').find(p=>p.id==='physical:bab4f399b7ed8734b795')
+ assert.ok(p)
+ const e=evidenceFor(p)
+ assert.equal(e.status,'verified')
+ assert.equal(e.identity,'SN74AHCT125N')
+ assert.equal(e.packagePinout.matchedPins,14)
+ assert.equal(e.fields.pinFunctions.value[p.pads.find(q=>q.number==='1').id],'1~OE')
+ assert.equal(e.fields.pinFunctions.value[p.pads.find(q=>q.number==='3').id],'1Y')
+ assert.equal(e.fields.pinFunctions.value[p.pads.find(q=>q.number==='14').id],'VCC')
+ assert.match(e.source,/sn74ahct125\.pdf/)
+})
 
 test('TI ULN2003ADR binds the exact SOIC-16 sink-driver package',()=>{
  const p=registry().search('ULN2003ADR').find(p=>p.id==='physical:7369a43a265bb1ef1ae4')
