@@ -16,7 +16,7 @@ Branch: `main`
 
 ## Evidence and limitations
 
-The project records model/session usage only where evidence exists in `competition/MODEL_USAGE.md`; model identity and reasoning effort remain unavailable for most historical sessions and are not fabricated here. There is no root `LICENSE` file in the current repository; license inventories and third-party notices remain under `competition/` and existing component directories. The project license was not changed.
+The project records model/session usage only where evidence exists in `MODEL_USAGE.md` and its canonical `competition/MODEL_USAGE.md` record; model identity and reasoning effort remain unavailable for most historical sessions and are not fabricated here. There is no root `LICENSE` file in the current repository; license inventories and third-party notices remain under `competition/` and existing component directories. The project license was not changed.
 
 The first full regression run reached 566 tests and exposed two stale expectations after the five Trinamic reviews were correctly promoted from partial to verified. Those assertions were updated to reflect the new source-backed behavior. The post-fix full regression then passed **567/567** tests, and the focused checks confirm all five Trinamic records are verified while intentionally corrupted surface-mount evidence remains partial. GitHub push remains subject to the previously documented DNS/network blocker and was not retried.
 
