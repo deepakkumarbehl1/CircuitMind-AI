@@ -339,3 +339,18 @@ test('Trinamic exposed-pad packages use the reusable perimeter review',()=>{
   assert.equal(evidenceFor({...p,variant:'different'}),null)
  }
 })
+
+test('grouped BJT batch binds exact MCC and Nexperia source-backed limits',()=>{
+ const cases=[
+  ['2N4401-AP','physical:49cffff7e95e94813c2d',40,'500 mA'],
+  ['BC847C,215','physical:22b83dd91761b1f27351',45,'100 mA']
+ ]
+ for(const [name,id,vce,current] of cases){
+  const p=lib.search(name).find(x=>x.id===id),e=p.libraryElectricalEvidence
+  assert.equal(summarize(p).status,'verified')
+  assert.equal(e.fields.pinFunctions.value['1'],'Emitter')
+  assert.match(e.fields.operatingVoltage.value,new RegExp(vce+' V'))
+  assert.match(e.fields.collectorCurrent.value,new RegExp(current.replace(' ','\\s*')))
+  assert.equal(evidenceFor({...p,variant:'other'}),null)
+ }
+})
