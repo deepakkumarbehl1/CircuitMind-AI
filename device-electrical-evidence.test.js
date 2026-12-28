@@ -474,3 +474,11 @@ test('grouped legacy op-amp variants accept source/runtime label signatures',()=
   assert.equal(e.verification.checks.pinout.result,'verified')
  }
 })
+
+test('TI LM324 and LM358 order-code batch binds repaired runtime labels',()=>{
+ for(const [name,id] of [['LM324N','physical:6bc2079098053836bd90'],['LM324AN','physical:2175694b7550da13504c'],['LM324ADR','physical:83b05c89de74fa622035'],['LM358P','physical:bd0aa1b8cce05bb495cc'],['LM358DR','physical:eac06cbdea6286bafb5a']]){
+  const p=lib.search(name).find(x=>x.id===id),e=evidenceFor(p)
+  assert.equal(e?.status,'verified',name)
+  assert.equal(e.verification.checks.pinout.result,'verified')
+ }
+})

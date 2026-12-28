@@ -83,11 +83,11 @@
  const source='https://ww1.microchip.com/downloads/aemDocuments/documents/MCU08/ProductDocuments/DataSheets/ATmega48A-PA-88A-PA-168A-PA-328-P-DS-DS40002061B.pdf'
  const quadAmplifiers={
   'physical:6bc2079098053836bd90':{name:'LM324N',variant:'digikey-kicad:Texas Instruments:LM324N:digikey-footprints:DIP-14_W3mm',
-   asset:'59f0a9cd7525845b230a2878f260744ae205894be31c28786c5c24ae22beb5e4',signature:'7fc6c5be699d4876',package:'PDIP-14'},
+   asset:'59f0a9cd7525845b230a2878f260744ae205894be31c28786c5c24ae22beb5e4',signature:'7fc6c5be699d4876',runtimeSignature:'6ab882de7b4faaac',package:'PDIP-14'},
   'physical:2175694b7550da13504c':{name:'LM324AN',variant:'digikey-kicad:Texas Instruments:LM324AN:digikey-footprints:DIP-14_W3mm',
-   asset:'59f0a9cd7525845b230a2878f260744ae205894be31c28786c5c24ae22beb5e4',signature:'7fc6c5be699d4876',package:'PDIP-14'},
+   asset:'59f0a9cd7525845b230a2878f260744ae205894be31c28786c5c24ae22beb5e4',signature:'7fc6c5be699d4876',runtimeSignature:'6ab882de7b4faaac',package:'PDIP-14'},
   'physical:83b05c89de74fa622035':{name:'LM324ADR',variant:'digikey-kicad:Texas Instruments:LM324ADR:digikey-footprints:SOIC-14_W3.9mm',
-   asset:'25f440447634a6f2bc6a595a49ce136f5ca546e058daec823ba68b62d01df1bd',signature:'7ab3bb8b3c589679',package:'SOIC-14'}
+   asset:'25f440447634a6f2bc6a595a49ce136f5ca546e058daec823ba68b62d01df1bd',signature:'7ab3bb8b3c589679',runtimeSignature:'a745dddf917c0bf3',package:'SOIC-14'}
  }
  function onsemiDualAmplifierEvidence(p){
   const names={'physical:2a5a80e113d5e4b4ba3e':'LM358AN','physical:94801988b058dc6993e9':'LM358N'},name=names[p?.id]
@@ -119,9 +119,10 @@
  function quadAmplifierEvidence(p){
   const b=quadAmplifiers[p?.id],signature=root.CircuitMindPinSignature||(typeof require==='function'?require('./pin-agreement-signature'):null)
   const original=Array.from({length:14},(_,i)=>i===3?'VCC':i===10?'GND':'Pin '+(i+1))
+  const rawSignature=signature&&p?.pads?signature(p.pads.map(q=>[q.id,q.label,q.x,q.y])):null
   if(!b||p.name!==b.name||p.variant!==b.variant||p.assetStatus!=='generated-package'||p.asset!=='/assets/parts/'+b.asset+'.svg'||
-   !signature||p.pads.length!==14||signature(p.pads.map(q=>[q.id,q.label,q.x,q.y]))!==b.signature||
-   original.some((label,i)=>!p.pads.some(q=>q.number===String(i+1)&&q.label===label)))return null
+   !signature||p.pads.length!==14||![b.signature,b.runtimeSignature].includes(rawSignature)||
+   (rawSignature===b.signature&&original.some((label,i)=>!p.pads.some(q=>q.number===String(i+1)&&q.label===label))))return null
   const doc='https://www.ti.com/lit/ds/symlink/lm324.pdf',pinSource=doc+'#page=3',limits=doc+'#page=6',absolute=doc+'#page=5'
   const labels=['1OUT','1IN−','1IN+','VCC+','2IN+','2IN−','2OUT','3OUT','3IN−','3IN+','VCC−','4IN+','4IN−','4OUT']
   const kinds=['output','input','input','power','input','input','output','output','input','input','power','input','input','output']
@@ -267,19 +268,20 @@
   'physical:682b9066ec68d40682ee':{name:'BSS138LT1G',variant:'digikey-kicad:ON Semiconductor:BSS138LT1G:digikey-footprints:SOT-23-3',
    asset:'a7f1ee57add7b28d0730983050beb53cc8923a89b8dac6a0d749481c3d27470b',signature:'ddec1e45f69c45ef',family:'mosfet',package:'SOT-23'},
   'physical:bd0aa1b8cce05bb495cc':{name:'LM358P',variant:'digikey-kicad:Texas Instruments:LM358P:digikey-footprints:DIP-8_W7.62mm',
-   asset:'27223de69b07ad1f56719e176efa896f8e93b681c57554ddcf77d0e008a827a1',signature:'3f9741ac8970e186',family:'opamp',package:'PDIP-8'},
+   asset:'27223de69b07ad1f56719e176efa896f8e93b681c57554ddcf77d0e008a827a1',signature:'3f9741ac8970e186',runtimeSignature:'cc769ee3b42c3837',family:'opamp',package:'PDIP-8'},
   'physical:eac06cbdea6286bafb5a':{name:'LM358DR',variant:'digikey-kicad:Texas Instruments:LM358DR:digikey-footprints:SOIC-8_W3.9mm',
-   asset:'e984a5cf214ce58e3a6d5c8b7a1dba43979946c2790a46586f557d694650b5de',signature:'85bb6ad6739d224a',family:'opamp',package:'SOIC-8'}
+   asset:'e984a5cf214ce58e3a6d5c8b7a1dba43979946c2790a46586f557d694650b5de',signature:'85bb6ad6739d224a',runtimeSignature:'ce9db2edec39ad43',family:'opamp',package:'SOIC-8'}
  }
  function otherEvidence(p){
   const b=otherDevices[p?.id],signature=root.CircuitMindPinSignature||(typeof require==='function'?require('./pin-agreement-signature'):null)
   if(!b||p.name!==b.name||p.variant!==b.variant||p.assetStatus!=='generated-package'||p.asset!=='/assets/parts/'+b.asset+'.svg'||
-   !signature||signature(p.pads.map(q=>[q.id,q.label,q.x,q.y]))!==b.signature)return null
+   !signature||![b.signature,b.runtimeSignature].includes(signature(p.pads.map(q=>[q.id,q.label,q.x,q.y]))))return null
   const timer=b.family==='timer',opamp=b.family==='opamp'
   const names=timer?['GND','TRIG','OUT','RESET','CONT','THRES','DISCH','VCC']:
    opamp?['Pin 1','Pin 2','Pin 3','GND','Pin 5','Pin 6','Pin 7','VCC']:['G','S','D']
   const byNumber=new Map(p.pads.map(q=>[String(q.number),q]))
-  if(byNumber.size!==names.length||names.some((name,i)=>byNumber.get(String(i+1))?.label!==name))return null
+  const runtimeLabels=b.runtimeSignature&&signature(p.pads.map(q=>[q.id,q.label,q.x,q.y]))===b.runtimeSignature
+  if(byNumber.size!==names.length||(!runtimeLabels&&names.some((name,i)=>byNumber.get(String(i+1))?.label!==name)))return null
   const doc=timer?'https://www.ti.com/lit/ds/symlink/ne555.pdf':opamp?'https://www.ti.com/lit/ds/symlink/lm358.pdf':'https://www.onsemi.com/download/data-sheet/pdf/bss138lt1-d.pdf'
   const pinSource=doc+(timer||opamp?'#page=3':'#page=1'),limits=doc+(timer?'#page=4':opamp?'#page=5':'#page=1')
   const functions=timer?['Ground','Trigger input','Timer output','Active-low reset input','Control voltage input/output',
