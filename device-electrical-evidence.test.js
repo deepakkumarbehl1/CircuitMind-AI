@@ -517,3 +517,16 @@ test('Microchip ATMEGA328-PU binds the exact non-P DIP-28 order code',()=>{
  assert.equal(e.fields.pinFunctions.value['23'],'PC0 · ADC0')
  assert.ok(e.fields.interfaces.value.includes('SPI'))
 })
+
+test('TI ULN2003ADR binds the exact SOIC-16 sink-driver package',()=>{
+ const p=registry().search('ULN2003ADR').find(p=>p.id==='physical:7369a43a265bb1ef1ae4')
+ assert.ok(p)
+ const e=evidenceFor(p)
+ assert.equal(e.status,'verified')
+ assert.equal(e.verification.scope,'manufacturer-device-profile')
+ assert.equal(e.packagePinout.matchedPins,16)
+ assert.equal(e.fields.pinFunctions.value['1'],'IN1')
+ assert.equal(e.fields.pinFunctions.value['16'],'OUT1')
+ assert.equal(e.fields.thermalResistance.value,'95 °C/W θJA')
+ assert.equal(e.terminalVoltageLimits[0].positiveId,'9')
+})
