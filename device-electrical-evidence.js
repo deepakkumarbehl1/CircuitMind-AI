@@ -1035,6 +1035,7 @@
  exactIcBatch['physical:13d98bc237d4487b2cc1'].signature='1c83aef1b92f25a1'
  function exactIcEvidence(p){
   const c=exactIcBatch[p?.id],sig=root.CircuitMindPinSignature||(typeof require==='function'?require('./pin-agreement-signature'):null)
+  if(!p?.pads||!Array.isArray(p.pads))return null
   const rawSignature=sig&&sig(p.pads.map(q=>[q.id,q.label,q.x,q.y]))
   if(!c||!sig||p.name!==c.name||p.variant!==c.variant||p.asset!==c.asset||p.assetStatus!=='generated-package'||p.pads?.length!==Object.keys(c.labels).length||![c.signature,'7c470226e7a0573a'].includes(rawSignature))return null
   const pins=c.source+'#page=3',limits=c.source+'#page=4',field=(value,source,ratingType,condition,normalized)=>({value,source,ratingType,condition,...(normalized?{normalized}:{})})
