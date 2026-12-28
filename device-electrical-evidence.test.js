@@ -57,6 +57,11 @@ test('fast diode package batch binds exact manufacturer variants and enforces vo
  }
 })
 
+test('1N4001 and 1N4004 rectifier batch preserves exact reverse limits',()=>{
+ const cases=[['1N4001-TP','physical:270c160f4869751e9920',50],['1N4004-T','physical:b2eaf939d50be944b61a',400]]
+ for(const [name,id,reverse] of cases){const p=lib.search(name).find(x=>x.id===id),e=p.libraryElectricalEvidence;assert.equal(summarize(p).status,'verified');assert.equal(e.fields.reverseVoltageMax.value,reverse);assert.equal(e.documentedLabels.K,'Cathode');assert.equal(e.documentedLabels.A,'Anode');assert.equal(evidenceFor({...p,variant:'other'}),null)}
+})
+
 test('Diodes Incorporated 1N4007-T exact rectifier review affects CircuitGuard and rejects package drift',()=>{
  const {applyElectricalEvidence}=require('./electrical-bridge')
  const p=lib.search('1N4007-T').find(p=>p.id==='physical:0c8910cd50c5bfc866ea'),e=p.libraryElectricalEvidence

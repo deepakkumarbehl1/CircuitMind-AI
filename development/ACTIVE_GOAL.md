@@ -674,6 +674,8 @@ The [production verification](../competition/verification/visual-usability/final
 
 [Fast diode manufacturer batch](../competition/sessions/fast-diode-profile-batch.md) adds six exact 1N4148/1N5819 variants across three manufacturers. Focused CircuitGuard tests (19/19) and six-profile Chrome persistence checks pass with zero page errors. Current audit: 113 fully verified profiles (105 devices, 8 boards), 1,102 partial and 4,889 unverified across 6,104 searchable records. Continue in grouped, source-backed batches; do not inflate counts for generic footprints or incomplete topology.
 
+[1N400x rectifier batch](../competition/sessions/rectifier-profile-batch.md) adds exact 1N4001-TP and 1N4004-T DO-41 variants with distinct source-backed reverse-voltage limits. Focused tests passed 20/20 and browser persistence passed for both profiles. Current audit: 115 fully verified profiles (107 devices, 8 boards), 1,100 partial and 4,889 unverified.
+
 
 ## Release integration follow-up
 
