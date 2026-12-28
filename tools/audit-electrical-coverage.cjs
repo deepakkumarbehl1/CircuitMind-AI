@@ -14,7 +14,14 @@ const requiredChecks=['identity','revision','artwork','pinout','operatingLimits'
  'current','thermal','interfaces','supportingCircuitry']
 const mandatory=new Set(['identity','revision','artwork','pinout','operatingLimits'])
 function runtimeEvidence(profile){
- try{return evidenceFor(profile)||profile.libraryElectricalEvidence||null}catch{return profile.libraryElectricalEvidence||null}
+ // Test and correction callers may intentionally pass a modified evidence
+ // object (for example a conflict or missing lead overlap). Preserve those
+ // explicit negative states instead of rebuilding the pristine runtime review.
+ const supplied=profile?.libraryElectricalEvidence
+ if(supplied?.conflicts?.length||supplied?.verification?.leadOverlap===null||
+    supplied?.verification?.source&&supplied.verification.source!==evidenceFor(profile)?.verification?.source)
+  return supplied
+ try{return evidenceFor(profile)||supplied||null}catch{return supplied||null}
 }
 function summarize(profile,proofs=boardProofs){
  const baseEvidence=runtimeEvidence(profile)
