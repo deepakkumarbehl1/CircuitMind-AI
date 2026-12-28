@@ -9,6 +9,8 @@ Branch: `main`
 - `require('./virtual-lab.js')` succeeds and exposes the guarded Node-safe API.
 - `require('./static-assets.js')` succeeds.
 - `require('./account.js')` now succeeds from Node tooling; its browser-only DOM wiring is guarded and covered by `account-runtime.test.js`.
+
+The broader import probe intentionally leaves `catalog.js`, `enrichment.js` and `enrichment-dashboard.js` as browser-only resources: they construct the DOM, `MutationObserver` and the browser registry at load time and are served as scripts, not Node modules. Their import failures under bare Node are therefore expected and were not “fixed” by adding artificial server-side shims.
 - `node --test static-assets.test.js`: 4/4 passed, including compressed-buffer cache accounting.
 - Root JavaScript syntax audit: 200 files checked, 0 failures.
 - `tools/` JavaScript/CommonJS syntax audit: 210 files checked, 0 failures.
