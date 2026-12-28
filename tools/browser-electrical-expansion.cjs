@@ -23,7 +23,7 @@ async function main(){
    const panel=page.locator('#studioSelectedEvidence')
    await panel.waitFor({state:'visible'})
    if(!(await panel.evaluate(el=>el.open)))await panel.locator('summary').click()
-   assert.equal(await panel.locator('a').getAttribute('href'),p.libraryElectricalEvidence.source)
+   assert.equal(await panel.getByRole('link',{name:'Manufacturer guide ↗'}).getAttribute('href'),p.libraryElectricalEvidence.source)
    assert.match(await panel.innerText(),/operatingVoltage/)
    const load=await page.evaluate(id=>window.CircuitMindStudio.getCircuit().loads.find(l=>l.profile===id),p.id)
    assert.equal(load.electricalEvidence.source,p.libraryElectricalEvidence.source)
