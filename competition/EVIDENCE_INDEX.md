@@ -212,3 +212,5 @@ The previous assistant response and the current thread’s prior prompts are par
 [TI TLV62569 and ULN2003AN profile batch](sessions/ti-tlv62569-uln2003-profile-batch.md) records exact SOT23-5 and PDIP-16 package geometry, TI datasheet limits, CircuitGuard assertions and browser save/reload evidence. It raises the live audit to 74 verified profiles (66 devices, 8 boards).
 
 [Discrete transistor profile batch](sessions/discrete-transistor-profile-batch.md) records exact Central Semiconductor 2N2222A TO-18 and onsemi BC547BTA TO-92 evidence, including the reusable asymmetric three-lead geometry validator, CircuitGuard profile limits and browser persistence. It raises the live audit to 76 verified profiles (68 devices, 8 boards).
+
+[MOSFET profile batch](sessions/mosfet-profile-batch.md) records exact onsemi 2N7000 and FQP30N06L package geometry, gate/drain/source mappings, VDS/current/thermal limits, documented gate-drive conditions and browser persistence. It raises the live audit to 78 verified profiles (70 devices, 8 boards).

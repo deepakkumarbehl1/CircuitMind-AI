@@ -23,7 +23,9 @@ async function main(){
    ['TLV62569','physical:63a22ee2222f8936f874'],
    ['ULN2003AN','physical:063927d0af6b31884d97'],
    ['2N2222A','physical:bc4907d0decd17da7427'],
-   ['BC547BTA','physical:e2064fadb63bf7d1fd8d']]
+   ['BC547BTA','physical:e2064fadb63bf7d1fd8d'],
+   ['2N7000','physical:a08059010e77b0f15089'],
+   ['FQP30N06L','physical:d431c9425a6d64b0c30f']]
    .filter(([name])=>!process.argv[2]||process.argv.slice(2).includes(name))
   assert.ok(cases.length)
   for(const [name,id] of cases){
@@ -40,6 +42,8 @@ async function main(){
     name==='ULN2003AN'?'SLRS027H, November 2017':
     name==='2N2222A'?'Central Semiconductor 2N2222A TO-18':
     name==='BC547BTA'?'BC546/BC547 Rev 12, October 2021; BC547BTA TO-92':
+    name==='2N7000'?'2N7000/D Rev 14, February 2025':
+    name==='FQP30N06L'?'FQP30N06L Rev 7, November 2021':
     name==='LD1117V33'?'DocID2572 Rev 38':
     '')), 'Inspector should show the reviewed document revision')
    assert.ok((await review.locator('a').first().getAttribute('href')).startsWith(
