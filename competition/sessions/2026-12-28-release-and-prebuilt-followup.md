@@ -12,6 +12,7 @@ Branch: `main`
 
 - `node tools/release-snapshot-acceptance.cjs`: passed; 105 server entries, 0 missing, 0 untracked, status `clean-tracked-runtime`.
 - `node --test release-snapshot-acceptance.test.js`: **1/1 passed**, permanently guarding the missing-versus-untracked distinction and tracked runtime snapshot.
+- The same regression now asserts every emitted runtime URL begins with `/`; the audit previously emitted malformed relative URLs for loop-generated artwork even though the server route was valid. This was corrected and the test remains **1/1 passed**.
 - Focused regression: `node --test prebuilt-guided.test.js static-assets.test.js startup.test.js`: **8/8 passed**.
 - Browser Pre-built Studio acceptance: **passed**. 11 Beginner guides, 3 source links, 11 mobile cards at 336px with no horizontal overflow, 8 teaching projects opened, and 0 page errors.
 - Browser screenshots remain in `.review/prebuilt-learning/` (`prebuilt-learning-dark.png`, `prebuilt-learning-nature.png`, `prebuilt-learning-mobile.png`, `breadboard-article.png`, `breadboard-guided.png`).
