@@ -192,3 +192,5 @@ The previous assistant response and the current thread’s prior prompts are par
 [Pre-built Studio guided learning](sessions/2026-12-28-prebuilt-guided-learning.md) records the scoped teal/sage/navy beginner redesign, reduced-motion-safe card animation, five-phase guided project mode, local progress persistence, knowledge checks, “What went wrong?” guidance and browser evidence across dark, nature and mobile views.
 
 [Release snapshot and Pre-built Studio follow-up](sessions/2026-12-28-release-and-prebuilt-followup.md) records the corrected tracked-artwork route, release-snapshot audit, focused regression and fresh browser learning-flow results.
+
+[Electrical profile follow-up audit](sessions/2026-12-28-electrical-profile-followup.md) records the current registry-wide counts and why no additional partial profile could be safely promoted.
