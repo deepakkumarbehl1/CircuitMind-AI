@@ -94,7 +94,7 @@
   const sig=root.CircuitMindPinSignature||(typeof require==='function'?require('./pin-agreement-signature'):null)
   if(!name||p.name!==name||p.variant!=='digikey-kicad:ON Semiconductor:'+name+':digikey-footprints:DIP-8_W7.62mm'||
    p.assetStatus!=='generated-package'||p.asset!=='/assets/parts/27223de69b07ad1f56719e176efa896f8e93b681c57554ddcf77d0e008a827a1.svg'||
-   !sig||sig(p.pads.map(q=>[q.id,q.label,q.x,q.y]))!=='3f9741ac8970e186')return null
+   !sig||!['3f9741ac8970e186','dbc0161d2c1e481b'].includes(sig(p.pads.map(q=>[q.id,q.label,q.x,q.y]))))return null
   const doc='https://www.onsemi.com/download/data-sheet/pdf/lm358a-d.pdf',pins=doc+'#page=1',limits=doc+'#page=3',absolute=doc+'#page=2'
   const labels=['1OUT','1IN−','1IN+','VCC−','2IN+','2IN−','2OUT','VCC+']
   const documentedLabels=Object.fromEntries(labels.map((v,i)=>[String(i+1),v]))
@@ -546,7 +546,7 @@
   const asset=quad?'59f0a9cd7525845b230a2878f260744ae205894be31c28786c5c24ae22beb5e4':'27223de69b07ad1f56719e176efa896f8e93b681c57554ddcf77d0e008a827a1'
   if(p.name!==b[0]||p.variant!=='digikey-kicad:Texas Instruments:'+b[0]+':digikey-footprints:'+packageName||
    p.assetStatus!=='generated-package'||p.asset!=='/assets/parts/'+asset+'.svg'||p.pads.length!==count||
-   sig(p.pads.map(q=>[q.id,q.label,q.x,q.y]))!==b[1])return null
+   ![b[1],b[2]].includes(sig(p.pads.map(q=>[q.id,q.label,q.x,q.y]))))return null
   const labels=quad?['1OUT','1IN−','1IN+','VCC+','2IN+','2IN−','2OUT','3OUT','3IN−','3IN+','VCC−','4IN+','4IN−','4OUT']:
    ['1OUT','1IN−','1IN+','VCC−','2IN+','2IN−','2OUT','VCC+']
   const documentedLabels=Object.fromEntries(labels.map((v,i)=>[String(i+1),v]))

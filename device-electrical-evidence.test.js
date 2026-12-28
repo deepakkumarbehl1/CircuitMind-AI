@@ -461,3 +461,16 @@ test('ON Semiconductor DIP analog batch binds exact comparator and op-amp varian
   assert.equal(e.verification.checks.pinout.result,'verified')
  }
 })
+
+test('grouped legacy op-amp variants accept source/runtime label signatures',()=>{
+ for(const [name,id] of [
+  ['LM358AN','physical:2a5a80e113d5e4b4ba3e'],['LM358N','physical:94801988b058dc6993e9'],
+  ['TL072IP','physical:2a1b3331b794b8c60f79'],['TL072CP','physical:01f39e5f520c33e10518'],
+  ['TL082IP','physical:61eb3c901f2398bb04e1'],['TL074CN','physical:1304cf6990b906a10d71'],
+  ['TL084CN','physical:23debbd95dd905287946']
+ ]){
+  const p=lib.search(name).find(x=>x.id===id),e=evidenceFor(p)
+  assert.equal(e?.status,'verified',name)
+  assert.equal(e.verification.checks.pinout.result,'verified')
+ }
+})
