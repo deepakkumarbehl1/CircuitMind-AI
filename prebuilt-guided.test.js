@@ -23,5 +23,7 @@ test('guided project mode persists progress and exposes each learning phase',()=
 
 test('Pre-built learning motion is scoped and reduced-motion safe',()=>{
  assert.match(css,/#Prebuilt[\s\S]*@keyframes prebuiltRise/)
+ assert.match(css,/main\[data-route=Prebuilt\] #workspaceSurface\{overflow:auto!important/)
+ assert.match(css,/main\[data-route=Prebuilt\] #workspaceViews\{overflow:visible!important/)
  assert.match(css,/@media\(prefers-reduced-motion:reduce\)[\s\S]*prebuilt-article-card/)
 })

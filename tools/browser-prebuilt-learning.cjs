@@ -14,6 +14,9 @@ async function main(){
   page.on('pageerror',e=>errors.push(e.message));page.on('response',r=>{if(r.status()>=400)errors.push(r.status()+' '+new URL(r.url()).pathname)})
   await page.goto('http://'+process.env.CIRCUITMIND_HOST,{waitUntil:'domcontentloaded'});await page.waitForFunction(()=>document.documentElement.dataset.startup==='ready')
   await page.locator('#nav [data-go=Prebuilt]').click();await page.locator('#Prebuilt').waitFor({state:'visible'})
+  const scroll=await page.evaluate(()=>{const host=document.querySelector('#workspaceSurface'),before=host.scrollTop;host.scrollTop=host.scrollHeight;return {clientHeight:host.clientHeight,scrollHeight:host.scrollHeight,before,after:host.scrollTop}})
+  assert.ok(scroll.scrollHeight>scroll.clientHeight,'Pre-built Studio has vertical content to scroll')
+  assert.ok(scroll.after>scroll.before,'Pre-built Studio scroll container accepts scrolling')
   const count=await page.locator('.prebuilt-article-card').count();assert.ok(count>=3,'beginner guide cards are visible')
  await page.locator('.prebuilt-article-card[data-article-id="breadboard-basics"]').click();await page.locator('.prebuilt-dialog[open]').waitFor()
  await page.screenshot({path:path.join(out,'breadboard-article.png'),fullPage:false})
@@ -45,7 +48,7 @@ async function main(){
  await page.locator('#Prebuilt [data-level=Beginner]').click();assert.ok(await page.locator('.prebuilt-article-card').count()>=11)
  const teachingProjects=['breadboard-basics','led-resistor','push-button','capacitor-smoothing','sensor-reading','safe-low-voltage','potentiometer-input','serial-monitor'];const opened=[]
  for(const id of teachingProjects){await page.evaluate(()=>go('Prebuilt'));await page.locator('.prebuilt-article-card[data-article-id="'+id+'"]').click();await page.locator('.prebuilt-dialog[open]').waitFor();await page.locator('.prebuilt-open').click();await page.waitForFunction(expected=>window.CircuitMindStudio?.getCircuit()?.prebuilt?.id===expected,id);opened.push(id)}
- const report={guides:count,beginnerGuides:await page.locator('.prebuilt-article-card').count(),sourceLinks:sources.length,mobile,openedTeachingProjects:opened,errors};fs.writeFileSync(path.join(out,'report.json'),JSON.stringify(report,null,2)+'\n');console.log(JSON.stringify(report));
+ const report={guides:count,beginnerGuides:await page.locator('.prebuilt-article-card').count(),sourceLinks:sources.length,scroll,mobile,openedTeachingProjects:opened,errors};fs.writeFileSync(path.join(out,'report.json'),JSON.stringify(report,null,2)+'\n');console.log(JSON.stringify(report));
  }finally{await browser?.close();await new Promise(resolve=>server.close(resolve))}
 }
 main().catch(error=>{console.error(error.stack||error);process.exitCode=1})

@@ -1,5 +1,11 @@
 /* Pre-built Studio uses the same appearance tokens as the workspace. */
 #Prebuilt:not([hidden]){display:block!important}
+/* Pre-built Studio is a document-like learning page, not a fixed canvas. The
+   shell intentionally clips other workspaces, so give this route its own
+   scroll owner while keeping the global app viewport stable. */
+main[data-route=Prebuilt] #workspaceSurface{overflow:auto!important;min-height:0}
+main[data-route=Prebuilt] #workspaceViews{overflow:visible!important;min-height:100%}
+main[data-route=Prebuilt] #Prebuilt{min-height:max-content}
 #Prebuilt{width:min(1240px,100%);margin:0 auto;padding:clamp(18px,3vw,40px);color:var(--text);box-sizing:border-box;--prebuilt-teal:#2f8f83;--prebuilt-sage:#b8d8c5;--prebuilt-navy:#102a43;--prebuilt-wash:color-mix(in srgb,var(--prebuilt-sage) 16%,var(--surface));--prebuilt-shadow:0 18px 45px color-mix(in srgb,var(--prebuilt-navy) 15%,transparent);background:linear-gradient(180deg,color-mix(in srgb,var(--prebuilt-sage) 9%,transparent),transparent 34%)}
 #Prebuilt .prebuilt-view{background:transparent}
 #Prebuilt .prebuilt-hero,#Prebuilt .prebuilt-level,#Prebuilt .prebuilt-card,#Prebuilt .prebuilt-article-card,.prebuilt-dialog{--accent:var(--prebuilt-teal)}
