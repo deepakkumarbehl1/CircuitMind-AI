@@ -581,91 +581,91 @@
     },
     {
       "file": "assets/components/ds3231-breakout.svg",
-      "url": "assets/components/ds3231-breakout.svg",
+      "url": "/assets/components/ds3231-breakout.svg",
       "tracked": true,
       "exists": true,
       "class": "runtime-artwork"
     },
     {
       "file": "assets/components/drv8833-breakout.svg",
-      "url": "assets/components/drv8833-breakout.svg",
+      "url": "/assets/components/drv8833-breakout.svg",
       "tracked": true,
       "exists": true,
       "class": "runtime-artwork"
     },
     {
       "file": "assets/components/resistor-axial.svg",
-      "url": "assets/components/resistor-axial.svg",
+      "url": "/assets/components/resistor-axial.svg",
       "tracked": true,
       "exists": true,
       "class": "runtime-artwork"
     },
     {
       "file": "assets/components/liion-2s-pack.svg",
-      "url": "assets/components/liion-2s-pack.svg",
+      "url": "/assets/components/liion-2s-pack.svg",
       "tracked": true,
       "exists": true,
       "class": "runtime-artwork"
     },
     {
       "file": "assets/components/hc-sr04-module.svg",
-      "url": "assets/components/hc-sr04-module.svg",
+      "url": "/assets/components/hc-sr04-module.svg",
       "tracked": true,
       "exists": true,
       "class": "runtime-artwork"
     },
     {
       "file": "assets/components/xl6009-ane.svg",
-      "url": "assets/components/xl6009-ane.svg",
+      "url": "/assets/components/xl6009-ane.svg",
       "tracked": true,
       "exists": true,
       "class": "runtime-artwork"
     },
     {
       "file": "assets/components/teaching-led.svg",
-      "url": "assets/components/teaching-led.svg",
+      "url": "/assets/components/teaching-led.svg",
       "tracked": true,
       "exists": true,
       "class": "runtime-artwork"
     },
     {
       "file": "assets/components/teaching-resistor.svg",
-      "url": "assets/components/teaching-resistor.svg",
+      "url": "/assets/components/teaching-resistor.svg",
       "tracked": true,
       "exists": true,
       "class": "runtime-artwork"
     },
     {
       "file": "assets/components/teaching-button.svg",
-      "url": "assets/components/teaching-button.svg",
+      "url": "/assets/components/teaching-button.svg",
       "tracked": true,
       "exists": true,
       "class": "runtime-artwork"
     },
     {
       "file": "assets/components/teaching-capacitor.svg",
-      "url": "assets/components/teaching-capacitor.svg",
+      "url": "/assets/components/teaching-capacitor.svg",
       "tracked": true,
       "exists": true,
       "class": "runtime-artwork"
     },
     {
       "file": "assets/components/teaching-breadboard.svg",
-      "url": "assets/components/teaching-breadboard.svg",
+      "url": "/assets/components/teaching-breadboard.svg",
       "tracked": true,
       "exists": true,
       "class": "runtime-artwork"
     },
     {
       "file": "assets/components/teaching-supply.svg",
-      "url": "assets/components/teaching-supply.svg",
+      "url": "/assets/components/teaching-supply.svg",
       "tracked": true,
       "exists": true,
       "class": "runtime-artwork"
     },
     {
       "file": "assets/components/teaching-potentiometer.svg",
-      "url": "assets/components/teaching-potentiometer.svg",
+      "url": "/assets/components/teaching-potentiometer.svg",
       "tracked": true,
       "exists": true,
       "class": "runtime-artwork"

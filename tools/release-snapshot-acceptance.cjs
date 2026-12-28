@@ -9,7 +9,7 @@ for(const match of server.matchAll(/files\.set\(['"]([^'"]+)['"],['"]([^'"]+)['"
 for(const match of server.matchAll(/for\(const asset of \[([^\]]+)\]\)files\.set\(([^\n]+)\)/g)){
  const names=[...match[1].matchAll(/['"]([^'"]+)['"]/g)].map(item=>item[1]),expr=match[2]
  const prefix=expr.includes("'/assets/components/'")?'assets/components/':expr.includes("'/'+asset")?'':''
- for(const name of names)entries.push({url:prefix?prefix+name:'/'+name,file:prefix+name})
+ for(const name of names){const file=prefix+name;entries.push({url:'/'+file,file})}
 }
 const unique=[...new Map(entries.map(item=>[item.file,item])).values()],missing=unique.filter(item=>!fs.existsSync(path.join(root,item.file))),dependencyFiles=unique.filter(item=>item.file.startsWith('node_modules/')),untracked=unique.filter(item=>fs.existsSync(path.join(root,item.file))&&!tracked.has(item.file)&&!item.file.startsWith('node_modules/')),runtime=unique.map(item=>({file:item.file,url:item.url,tracked:tracked.has(item.file)||item.file.startsWith('node_modules/'),exists:fs.existsSync(path.join(root,item.file)),class:item.file.startsWith('node_modules/')?'installed-dependency':/^assets\/(?:parts|components)\//.test(item.file)?'runtime-artwork':'runtime-code'}))
 const pkg=JSON.parse(fs.readFileSync(path.join(root,'package.json'),'utf8')),lock=fs.existsSync(path.join(root,'package-lock.json')),result={snapshot:'git-tracked-working-tree',startScript:pkg.scripts?.start||null,packageLock:lock,serverEntries:runtime.length,dependencyFiles:dependencyFiles.map(item=>item.file),runtime,missing:missing.map(item=>item.file),untracked:untracked.map(item=>item.file),status:missing.length||untracked.length||!lock||pkg.scripts?.start!=='node server.js'?'incomplete':'clean-tracked-runtime'}

@@ -13,4 +13,5 @@ test('release snapshot exposes only existing tracked runtime files',()=>{
   assert.deepEqual(summary.untracked,[])
   const snapshot=JSON.parse(fs.readFileSync(path.join(root,'browser-release-snapshot.json'),'utf8'))
   assert.equal(snapshot.serverEntries,summary.serverEntries)
+  assert.ok(snapshot.runtime.every(item=>item.url.startsWith('/')))
 })
