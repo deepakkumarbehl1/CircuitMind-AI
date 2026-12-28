@@ -70,7 +70,10 @@ files.set('/reference-modules.js','reference-modules.js')
 files.set('/universal.js','universal.js')
 files.set('/universal-canvas.js','universal-canvas.js')
 files.set('/assets/components/esp32-s3-generated.png','assets/components/esp32-s3-generated.png')
-files.set('/assets/components/esp32-s3-devkitc-1-v11-layout.png','assets/components/esp32-s3-devkitc-1-v11-layout.png')
+// Keep the public route aligned with the tracked production artwork.  The old
+// devkitc filename was never shipped and caused clean-release audits to report
+// a phantom runtime dependency.
+files.set('/assets/components/espressif-s3-layout.png','assets/components/espressif-s3-layout.png')
 for(const asset of ['ds3231-breakout.svg','drv8833-breakout.svg','resistor-axial.svg','liion-2s-pack.svg','hc-sr04-module.svg','xl6009-ane.svg','teaching-led.svg','teaching-resistor.svg','teaching-button.svg','teaching-capacitor.svg','teaching-breadboard.svg','teaching-supply.svg','teaching-potentiometer.svg'])files.set('/assets/components/'+asset,'assets/components/'+asset)
 files.set('/editor.js','editor.js')
 for(const asset of ['pdf.min.mjs','pdf.worker.min.mjs','sheets.js','evelta.js'])files.set('/'+asset,asset)

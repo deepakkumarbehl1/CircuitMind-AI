@@ -2,12 +2,19 @@
   "snapshot": "git-tracked-working-tree",
   "startScript": "node server.js",
   "packageLock": true,
-  "serverEntries": 55,
+  "serverEntries": 105,
   "dependencyFiles": [],
   "runtime": [
     {
       "file": "index.html",
-      "url": "/",
+      "url": "/index.html",
+      "tracked": true,
+      "exists": true,
+      "class": "runtime-code"
+    },
+    {
+      "file": "assets/favicon.svg",
+      "url": "/assets/favicon.svg",
       "tracked": true,
       "exists": true,
       "class": "runtime-code"
@@ -15,6 +22,13 @@
     {
       "file": "glass.css",
       "url": "/glass.css",
+      "tracked": true,
+      "exists": true,
+      "class": "runtime-code"
+    },
+    {
+      "file": "ui-redesign.css",
+      "url": "/ui-redesign.css",
       "tracked": true,
       "exists": true,
       "class": "runtime-code"
@@ -41,8 +55,29 @@
       "class": "runtime-code"
     },
     {
+      "file": "physical-firmware.js",
+      "url": "/physical-firmware.js",
+      "tracked": true,
+      "exists": true,
+      "class": "runtime-code"
+    },
+    {
+      "file": "runtime-origin.js",
+      "url": "/runtime-origin.js",
+      "tracked": true,
+      "exists": true,
+      "class": "runtime-code"
+    },
+    {
       "file": "documentation.js",
       "url": "/documentation.js",
+      "tracked": true,
+      "exists": true,
+      "class": "runtime-code"
+    },
+    {
+      "file": "confirm-dialog.js",
+      "url": "/confirm-dialog.js",
       "tracked": true,
       "exists": true,
       "class": "runtime-code"
@@ -106,6 +141,62 @@
     {
       "file": "electrical-profiles.js",
       "url": "/electrical-profiles.js",
+      "tracked": true,
+      "exists": true,
+      "class": "runtime-code"
+    },
+    {
+      "file": "module-electrical-evidence.js",
+      "url": "/module-electrical-evidence.js",
+      "tracked": true,
+      "exists": true,
+      "class": "runtime-code"
+    },
+    {
+      "file": "device-electrical-evidence.js",
+      "url": "/device-electrical-evidence.js",
+      "tracked": true,
+      "exists": true,
+      "class": "runtime-code"
+    },
+    {
+      "file": "board-power-paths.js",
+      "url": "/board-power-paths.js",
+      "tracked": true,
+      "exists": true,
+      "class": "runtime-code"
+    },
+    {
+      "file": "package-art-evidence.js",
+      "url": "/package-art-evidence.js",
+      "tracked": true,
+      "exists": true,
+      "class": "runtime-code"
+    },
+    {
+      "file": "package-art-manifest.js",
+      "url": "/package-art-manifest.js",
+      "tracked": true,
+      "exists": true,
+      "class": "runtime-code"
+    },
+    {
+      "file": "shared-module-art-manifest.js",
+      "url": "/shared-module-art-manifest.js",
+      "tracked": true,
+      "exists": true,
+      "class": "runtime-code"
+    },
+    {
+      "file": "shared-source-illustrations.js",
+      "url": "/shared-source-illustrations.js",
+      "tracked": true,
+      "exists": true,
+      "class": "runtime-code"
+    },
+    {
+      "file": "source-backed-profile-fallback.js",
+      "url": "/source-backed-profile-fallback.js",
       "tracked": true,
       "exists": true,
       "class": "runtime-code"
@@ -195,6 +286,90 @@
       "class": "runtime-code"
     },
     {
+      "file": "package-body.js",
+      "url": "/package-body.js",
+      "tracked": true,
+      "exists": true,
+      "class": "runtime-code"
+    },
+    {
+      "file": "board-pin-evidence.js",
+      "url": "/board-pin-evidence.js",
+      "tracked": true,
+      "exists": true,
+      "class": "runtime-code"
+    },
+    {
+      "file": "board-layouts.js",
+      "url": "/board-layouts.js",
+      "tracked": true,
+      "exists": true,
+      "class": "runtime-code"
+    },
+    {
+      "file": "board-art-layouts.js",
+      "url": "/board-art-layouts.js",
+      "tracked": true,
+      "exists": true,
+      "class": "runtime-code"
+    },
+    {
+      "file": "header-documentation.js",
+      "url": "/header-documentation.js",
+      "tracked": true,
+      "exists": true,
+      "class": "runtime-code"
+    },
+    {
+      "file": "source-pin-repairs.js",
+      "url": "/source-pin-repairs.js",
+      "tracked": true,
+      "exists": true,
+      "class": "runtime-code"
+    },
+    {
+      "file": "workspace-polish.css",
+      "url": "/workspace-polish.css",
+      "tracked": true,
+      "exists": true,
+      "class": "runtime-code"
+    },
+    {
+      "file": "workspace-polish.js",
+      "url": "/workspace-polish.js",
+      "tracked": true,
+      "exists": true,
+      "class": "runtime-code"
+    },
+    {
+      "file": "source-internal-buses.js",
+      "url": "/source-internal-buses.js",
+      "tracked": true,
+      "exists": true,
+      "class": "runtime-code"
+    },
+    {
+      "file": "source-label-repairs.js",
+      "url": "/source-label-repairs.js",
+      "tracked": true,
+      "exists": true,
+      "class": "runtime-code"
+    },
+    {
+      "file": "pin-map.js",
+      "url": "/pin-map.js",
+      "tracked": true,
+      "exists": true,
+      "class": "runtime-code"
+    },
+    {
+      "file": "reference-modules.js",
+      "url": "/reference-modules.js",
+      "tracked": true,
+      "exists": true,
+      "class": "runtime-code"
+    },
+    {
       "file": "universal.js",
       "url": "/universal.js",
       "tracked": true,
@@ -211,6 +386,13 @@
     {
       "file": "assets/components/esp32-s3-generated.png",
       "url": "/assets/components/esp32-s3-generated.png",
+      "tracked": true,
+      "exists": true,
+      "class": "runtime-artwork"
+    },
+    {
+      "file": "assets/components/espressif-s3-layout.png",
+      "url": "/assets/components/espressif-s3-layout.png",
       "tracked": true,
       "exists": true,
       "class": "runtime-artwork"
@@ -258,6 +440,104 @@
       "class": "runtime-code"
     },
     {
+      "file": "board-passive-models.js",
+      "url": "/board-passive-models.js",
+      "tracked": true,
+      "exists": true,
+      "class": "runtime-code"
+    },
+    {
+      "file": "board-pullups.js",
+      "url": "/board-pullups.js",
+      "tracked": true,
+      "exists": true,
+      "class": "runtime-code"
+    },
+    {
+      "file": "board-passive-lookup.js",
+      "url": "/board-passive-lookup.js",
+      "tracked": true,
+      "exists": true,
+      "class": "runtime-code"
+    },
+    {
+      "file": "i2c-probe.js",
+      "url": "/i2c-probe.js",
+      "tracked": true,
+      "exists": true,
+      "class": "runtime-code"
+    },
+    {
+      "file": "i2c-probe-ui.js",
+      "url": "/i2c-probe-ui.js",
+      "tracked": true,
+      "exists": true,
+      "class": "runtime-code"
+    },
+    {
+      "file": "adc-probe.js",
+      "url": "/adc-probe.js",
+      "tracked": true,
+      "exists": true,
+      "class": "runtime-code"
+    },
+    {
+      "file": "adc-probe-ui.js",
+      "url": "/adc-probe-ui.js",
+      "tracked": true,
+      "exists": true,
+      "class": "runtime-code"
+    },
+    {
+      "file": "bme280-probe.js",
+      "url": "/bme280-probe.js",
+      "tracked": true,
+      "exists": true,
+      "class": "runtime-code"
+    },
+    {
+      "file": "bme280-probe-ui.js",
+      "url": "/bme280-probe-ui.js",
+      "tracked": true,
+      "exists": true,
+      "class": "runtime-code"
+    },
+    {
+      "file": "ideal-model-ui.js",
+      "url": "/ideal-model-ui.js",
+      "tracked": true,
+      "exists": true,
+      "class": "runtime-code"
+    },
+    {
+      "file": "component-preview.js",
+      "url": "/component-preview.js",
+      "tracked": true,
+      "exists": true,
+      "class": "runtime-code"
+    },
+    {
+      "file": "assets/components/virtual-dc-supply.svg",
+      "url": "/assets/components/virtual-dc-supply.svg",
+      "tracked": true,
+      "exists": true,
+      "class": "runtime-artwork"
+    },
+    {
+      "file": "pulse-echo.js",
+      "url": "/pulse-echo.js",
+      "tracked": true,
+      "exists": true,
+      "class": "runtime-code"
+    },
+    {
+      "file": "pulse-echo-ui.js",
+      "url": "/pulse-echo-ui.js",
+      "tracked": true,
+      "exists": true,
+      "class": "runtime-code"
+    },
+    {
       "file": "virtual-lab.js",
       "url": "/virtual-lab.js",
       "tracked": true,
@@ -281,6 +561,13 @@
     {
       "file": "warning-coordinator.js",
       "url": "/warning-coordinator.js",
+      "tracked": true,
+      "exists": true,
+      "class": "runtime-code"
+    },
+    {
+      "file": "architect.js",
+      "url": "/architect.js",
       "tracked": true,
       "exists": true,
       "class": "runtime-code"
@@ -323,6 +610,62 @@
     {
       "file": "assets/components/hc-sr04-module.svg",
       "url": "assets/components/hc-sr04-module.svg",
+      "tracked": true,
+      "exists": true,
+      "class": "runtime-artwork"
+    },
+    {
+      "file": "assets/components/xl6009-ane.svg",
+      "url": "assets/components/xl6009-ane.svg",
+      "tracked": true,
+      "exists": true,
+      "class": "runtime-artwork"
+    },
+    {
+      "file": "assets/components/teaching-led.svg",
+      "url": "assets/components/teaching-led.svg",
+      "tracked": true,
+      "exists": true,
+      "class": "runtime-artwork"
+    },
+    {
+      "file": "assets/components/teaching-resistor.svg",
+      "url": "assets/components/teaching-resistor.svg",
+      "tracked": true,
+      "exists": true,
+      "class": "runtime-artwork"
+    },
+    {
+      "file": "assets/components/teaching-button.svg",
+      "url": "assets/components/teaching-button.svg",
+      "tracked": true,
+      "exists": true,
+      "class": "runtime-artwork"
+    },
+    {
+      "file": "assets/components/teaching-capacitor.svg",
+      "url": "assets/components/teaching-capacitor.svg",
+      "tracked": true,
+      "exists": true,
+      "class": "runtime-artwork"
+    },
+    {
+      "file": "assets/components/teaching-breadboard.svg",
+      "url": "assets/components/teaching-breadboard.svg",
+      "tracked": true,
+      "exists": true,
+      "class": "runtime-artwork"
+    },
+    {
+      "file": "assets/components/teaching-supply.svg",
+      "url": "assets/components/teaching-supply.svg",
+      "tracked": true,
+      "exists": true,
+      "class": "runtime-artwork"
+    },
+    {
+      "file": "assets/components/teaching-potentiometer.svg",
+      "url": "assets/components/teaching-potentiometer.svg",
       "tracked": true,
       "exists": true,
       "class": "runtime-artwork"
@@ -379,6 +722,13 @@
     {
       "file": "symbol-data.js",
       "url": "/symbol-data.js",
+      "tracked": true,
+      "exists": true,
+      "class": "runtime-code"
+    },
+    {
+      "file": "wire-router.js",
+      "url": "/wire-router.js",
       "tracked": true,
       "exists": true,
       "class": "runtime-code"

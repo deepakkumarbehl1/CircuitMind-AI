@@ -190,3 +190,5 @@ The previous assistant response and the current thread’s prior prompts are par
 [Node/runtime and Pre-built Studio audit](sessions/2026-12-27-node-runtime-prebuilt-audit.md) records the guarded Node imports, compressed-buffer cache accounting fix, root-license status, model-evidence boundary, focused regression results and current Pre-built Studio/article browser screenshots.
 
 [Pre-built Studio guided learning](sessions/2026-12-28-prebuilt-guided-learning.md) records the scoped teal/sage/navy beginner redesign, reduced-motion-safe card animation, five-phase guided project mode, local progress persistence, knowledge checks, “What went wrong?” guidance and browser evidence across dark, nature and mobile views.
+
+[Release snapshot and Pre-built Studio follow-up](sessions/2026-12-28-release-and-prebuilt-followup.md) records the corrected tracked-artwork route, release-snapshot audit, focused regression and fresh browser learning-flow results.
