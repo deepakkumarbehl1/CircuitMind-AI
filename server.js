@@ -122,7 +122,10 @@ files.set('/mentor.js','mentor.js')
 function createServer(key=process.env.OPENROUTER_API_KEY,request=fetch,guard=require('./access')()){
  const lookup=makeLookup(request,{local:discoveryFixtures,cachePath:__dirname+'/.review/physical/discovery-cache.json'})
  const server=http.createServer(async(req,res)=>{
- res.setHeader?.('Content-Security-Policy',"default-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self' http://localhost:11434; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'; img-src 'self' data: blob:")
+ // Local AI may be configured on a non-default loopback port. Keep the
+ // browser policy restricted to loopback hosts while matching studio.js's
+ // validated http/https endpoint handling.
+ res.setHeader?.('Content-Security-Policy',"default-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self' http://localhost:* https://localhost:* http://127.0.0.1:* https://127.0.0.1:*; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'; img-src 'self' data: blob:")
  res.setHeader?.('X-Frame-Options','DENY')
  res.setHeader?.('Referrer-Policy','no-referrer')
  res.setHeader?.('X-Content-Type-Options','nosniff')
