@@ -2,7 +2,7 @@
 const fs=require('node:fs'),vm=require('node:vm'),path=require('node:path')
 const boardProofs=require('../board-pin-evidence')
 const pinSignature=require('../pin-agreement-signature')
-const {manufacturerReviews,reviewGeometry,reviewLandOverlap,applyManufacturerReview}=require('../device-electrical-evidence')
+const {evidenceFor,manufacturerReviews,reviewGeometry,reviewLandOverlap,applyManufacturerReview}=require('../device-electrical-evidence')
 const root=path.resolve(__dirname,'..')
 function publicSource(value){
  try{return new URL(value).protocol==='https:'}catch{return false}
@@ -13,8 +13,11 @@ function sourceEquivalent(a,b){
 const requiredChecks=['identity','revision','artwork','pinout','operatingLimits','absoluteLimits',
  'current','thermal','interfaces','supportingCircuitry']
 const mandatory=new Set(['identity','revision','artwork','pinout','operatingLimits'])
+function runtimeEvidence(profile){
+ try{return evidenceFor(profile)||profile.libraryElectricalEvidence||null}catch{return profile.libraryElectricalEvidence||null}
+}
 function summarize(profile,proofs=boardProofs){
- const baseEvidence=profile.libraryElectricalEvidence
+ const baseEvidence=runtimeEvidence(profile)
  const e=baseEvidence&&baseEvidence.status!=='verified'&&manufacturerReviews[profile.id]
   ?applyManufacturerReview(profile,baseEvidence,manufacturerReviews[profile.id],pinSignature)
   :baseEvidence
@@ -61,7 +64,7 @@ function summarize(profile,proofs=boardProofs){
 // A source-backed field or a matching drawing alone cannot certify hardware.
 // Keep the missing evidence attached to each exact searchable record.
 function verificationWorkItem(profile,summary=summarize(profile)){
- const e=profile.libraryElectricalEvidence,proof=boardProofs.find(p=>p.variant===profile.variant&&p.name===profile.name)
+ const e=runtimeEvidence(profile),proof=boardProofs.find(p=>p.variant===profile.variant&&p.name===profile.name)
  const blockers=[]
  if(!e)blockers.push('no-source-backed-electrical-profile')
  else if(summary?.status!=='verified')blockers.push('electrical-review-incomplete')

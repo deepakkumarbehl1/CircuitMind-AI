@@ -429,7 +429,8 @@ test('grouped exact IC batch binds manufacturer pinouts, rails and package geome
  for(const [name,id,pin,voltage] of [
   ['74HC595D,118','physical:13d98bc237d4487b2cc1','QB','2–6'],
   ['TB6612FNG,C,8,EL','physical:65ca8e738e8f62cc9cfa','AO1','2.7–5.5'],
-  ['L293D','physical:60f2797fa8f22aae0864','EN1','4.5–36']
+  ['L293D','physical:60f2797fa8f22aae0864','EN1','4.5–36'],
+  ['LM7812CT','physical:c7dde2af7207b4949035','IN','14–35']
  ]){
   const p=lib.search(name).find(x=>x.id===id),e=evidenceFor(p)
   assert.equal(e?.status,'verified',name)
