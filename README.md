@@ -17,6 +17,19 @@ When deploying behind a reverse proxy, preserve the public `Host` header and set
 
 See [installation](INSTALLATION.md), [security](SECURITY.md) and [competition submission records](competition/FINAL_SUBMISSION_PACKAGE.md).
 
+## Cloud demo versus Local Mode
+
+| Capability | Cloud/demo environment | Local Mode |
+|---|---|---|
+| Circuit Studio, physical library, CircuitGuard and supported simulations | Available offline after the app loads | Available offline |
+| Search, placement, wiring, project export and Academy | Available | Available |
+| Cloud Mentor and quota | Requires a user-configured OpenRouter key and network access | Optional; offline explanations remain available |
+| PDF/document retrieval and online discovery | Requires outbound HTTPS | Optional; import local documents or use the offline registry |
+| Arduino compilation | Not provided by the hosted demo | Requires Arduino CLI, board core and libraries installed locally |
+| Hardware measurements and flashing | Never implied by the demo | Require the user's own hardware and tools |
+
+Before: the same interface could appear to offer online tutoring, compilation and manufacturer evidence without stating which environment supplied them. After: each capability is labelled by its local or optional dependency, and unknown electrical values remain review items rather than safety claims.
+
 ## Workspaces
 
 - **Circuit Studio** provides searchable physical components, placement, pin inspection, wiring, movement, rotation, undo and project export.

@@ -2,6 +2,22 @@ const {sendStatic}=require('./static-assets')
 const http=require('node:http'),fs=require('node:fs'),path=require('node:path')
 const files=new Map([['/','index.html'],['/index.html','index.html'],['/assets/favicon.svg','assets/favicon.svg'],['/glass.css','glass.css'],['/ui-redesign.css','ui-redesign.css'],['/engine.js','engine.js'],['/studio.js','studio.js']])
 const host=process.env.CIRCUITMIND_HOST||'127.0.0.1:4178'
+function parseBindHost(value){
+ const text=String(value||'').trim()
+ if(text.startsWith('[')){
+  const close=text.indexOf(']')
+  if(close>0)return {hostname:text.slice(1,close),port:Number(text.slice(close+1).replace(/^:/,''))||0,display:text}
+ }
+ const match=text.match(/^(.*):([0-9]+)$/)
+ return match?{hostname:match[1],port:Number(match[2]),display:text}:{hostname:text,port:0,display:text}
+}
+function allowedHostNames(value){
+ const parsed=parseBindHost(value),names=new Set([parsed.display])
+ if(parsed.port&&/^(?:127\.0\.0\.1|localhost|::1)$/.test(parsed.hostname)){
+  names.add('127.0.0.1:'+parsed.port);names.add('localhost:'+parsed.port);names.add('[::1]:'+parsed.port)
+ }
+ return names
+}
 const {makeLookup,documents}=require('./lookup')
 const discoveryFixtures=JSON.parse(fs.readFileSync(__dirname+'/discovery-fixtures.json','utf8'))
 const {compile,compileProject}=require('./compiler')
@@ -111,13 +127,8 @@ function createServer(key=process.env.OPENROUTER_API_KEY,request=fetch,guard=req
  res.setHeader?.('Referrer-Policy','no-referrer')
  res.setHeader?.('X-Content-Type-Options','nosniff')
  const send=(status,obj)=>{res.writeHead(status,{'Content-Type':'application/json','Cache-Control':'no-store'});res.end(JSON.stringify(obj))}
- const configuredHost=String(host)
- const configuredPort=configuredHost.includes(':')?configuredHost.slice(configuredHost.lastIndexOf(':')+1):''
- const allowedHosts=new Set([configuredHost])
- if(configuredPort&&/^(?:127\.0\.0\.1|localhost)$/.test(configuredHost.split(':')[0])){
-  allowedHosts.add('127.0.0.1:'+configuredPort)
-  allowedHosts.add('localhost:'+configuredPort)
- }
+ const configuredHost=String(host),parsedHost=parseBindHost(configuredHost)
+ const allowedHosts=allowedHostNames(configuredHost)
  if(!allowedHosts.has(req.headers.host))return send(403,{})
  // Route by the URL path, not the query string. Forwarded host/protocol headers
  // are deliberately ignored; a reverse proxy must preserve Host and configure
@@ -136,7 +147,8 @@ function createServer(key=process.env.OPENROUTER_API_KEY,request=fetch,guard=req
   if(!/^[a-f0-9]{64}\.(?:svg|png)$/.test(name))return send(404,{})
   try{let assetPath=__dirname+'/assets/parts/'+name;if(!fs.existsSync(assetPath))assetPath=assetPath.slice(0,-4)+(name.endsWith('.png')?'.svg':'.png');const type=assetPath.endsWith('.png')?'image/png':'image/svg+xml';return await sendStatic(req,res,assetPath,type,{immutable:true})}catch{return send(404,{})}
  }
-if(!['/session','/login','/register','/logout','/compile','/compile-project','/quota','/explain','/discover','/datasheet','/document','/enrich','/enrich-rows'].includes(req.url))return send(404,{})
+ if(req.url==='/health')return send(200,{ok:true,service:'circuitmind',version:1})
+ if(!['/session','/login','/register','/logout','/compile','/compile-project','/quota','/explain','/discover','/datasheet','/document','/enrich','/enrich-rows'].includes(req.url))return send(404,{})
  const mediaType=String(req.headers['content-type']||'').split(';',1)[0].trim().toLowerCase()
 if(req.method!=='POST'||!allowedHosts.has(String(req.headers.origin||'').replace(/^https?:\/\//,''))||mediaType!=='application/json')return send(403,{})
  try{if(await guard(req,res,send)!==true)return}catch{return send(500,{error:'Local access unavailable.'})}
@@ -242,5 +254,7 @@ if(req.method!=='POST'||!allowedHosts.has(String(req.headers.origin||'').replace
  server.headersTimeout=10000
  return server
 }
-if(require.main===module){const [bindHost,bindPort]=host.split(':');createServer().listen(Number(bindPort),bindHost,()=>console.log('http://'+host))}
+if(require.main===module){const bind=parseBindHost(host);const server=createServer();server.on('error',error=>{console.error('CircuitMind server error:',error.message);process.exitCode=1});server.listen(bind.port,bind.hostname,()=>console.log('http://'+host));const close=()=>server.close(()=>process.exit(0));process.once('SIGINT',close);process.once('SIGTERM',close)}
 module.exports=createServer
+module.exports.parseBindHost=parseBindHost
+module.exports.allowedHostNames=allowedHostNames

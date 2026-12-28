@@ -1,5 +1,11 @@
 # Codex evidence
 
+## Executive summary and evidence map
+
+CircuitMind AI is an offline-first physical circuit workspace. The user-facing workflow is evidenced by the [production Studio verification](verification/visual-usability/current-goal/README.md), [Pre-built Studio journey](verification/prebuilt-studio/README.md), [virtual laboratory record](sessions/board-simulation-expansion.md), [firmware acceptance records](verification/visual-usability/physical-firmware/README.md), and [release integration audit](RELEASE_INTEGRATION_AUDIT.md). Deterministic CircuitGuard, power and dependency checks are source-backed in the [electrical acceptance matrix](../development/ELECTRICAL_SAFETY_ACCEPTANCE_MATRIX.md); Mentor and purchasing features are advisory and approval-gated. Browser, hardware, outbound-network and manufacturer-verification limits remain explicit in the linked records. The [Evidence Index](EVIDENCE_INDEX.md) is the navigation record; this pack is the consolidated narrative, not a second competing source of truth.
+
+The 2026-12-22 workflow audit confirmed and corrected bracketed IPv6 host parsing and added a bounded `/health` liveness response with focused server tests. Cache ordering, scrypt bounds, cookie policy, rate limits and Arduino CLI detection were inspected and retained because existing tests and implementation evidence support them; no license was added or replaced.
+
 ## Main runtime and external audit follow-up
 
 Starting from `be8696fb`, the production-only dependency failure was reproduced and `fflate` moved into runtime dependencies. Physical library data now loads on demand; static responses support gzip and ETag revalidation while private API responses remain uncached. Three local Chrome cold/warm samples gave median dashboard times of 3,151 / 1,677 ms before and 974 / 467 ms after. The full suite passed 537 tests, and Studio, release, purchasing and demo journeys passed. The historical audit's 968 source rows matched identity and terminal counts; ten priority artwork cases were browser checked. This does not certify all artwork or electrical specifications. The [audit record](verification/main-runtime-audit/README.md) contains measured results, reproduction details and the clean-checkout disk limitation.

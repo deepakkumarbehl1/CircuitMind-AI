@@ -6,3 +6,7 @@
 ## 2026-12-22 release session
 
 Codex performed repository and branch inspection, source review, targeted fixes, browser automation, security checks and evidence packaging. A separately verifiable model configuration, reasoning setting and per-session token count were unavailable for this run.
+
+## Forward task-to-model policy
+
+This is a planning policy for future sessions, not historical usage evidence. Use a general coding model with standard reasoning for bounded UI, documentation and test maintenance. Use a high-reasoning coding model for security-sensitive server changes, electrical validation, importer correctness and migration work; require focused tests and an independent read-only diff review. Use a multimodal-capable model only when screenshots, diagrams or video comparison are part of acceptance. Keep deterministic calculations, CircuitGuard findings, identity/variant matching and approval decisions in code; an LLM may summarize evidence or propose actions but may not certify safety or silently mutate a project. Historical sessions whose model, reasoning effort or token telemetry was not captured remain explicitly unknown.

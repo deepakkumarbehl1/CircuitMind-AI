@@ -1,5 +1,10 @@
 const test=require('node:test'),assert=require('node:assert/strict')
 const server=require('./server')
+test('configured bind hosts preserve bracketed IPv6 syntax',()=>{
+ assert.deepEqual(server.parseBindHost('[::1]:4178'),{hostname:'::1',port:4178,display:'[::1]:4178'})
+ assert.ok(server.allowedHostNames('[::1]:4178').has('[::1]:4178'))
+ assert.ok(server.allowedHostNames('[::1]:4178').has('localhost:4178'))
+})
 async function call(url,request,origin='http://127.0.0.1:4178'){
  const handler=server('fake',request,()=>true).listeners('request')[0]
  const req=Object.assign([JSON.stringify({summary:'test'})],{url,method:'POST',headers:{host:'127.0.0.1:4178',origin,'content-type':'application/json'}})
@@ -16,6 +21,12 @@ test('free model only',async()=>{
  assert.equal(payload.model,'openrouter/free')
  assert.equal(payload.provider.data_collection,'deny')
  assert.equal(r.data.text,'ok')
+})
+test('health endpoint is a bounded no-store liveness response',async()=>{
+ const handler=server('',()=>{},()=>true).listeners('request')[0]
+ let code,headers={},body
+ await handler({url:'/health',method:'GET',headers:{host:'127.0.0.1:4178'}},{setHeader(k,v){headers[k]=v},writeHead(status,h){code=status;Object.assign(headers,h||{})},end(value){body=value}})
+ assert.equal(code,200);assert.equal(headers['Cache-Control'],'no-store');assert.deepEqual(JSON.parse(body),{ok:true,service:'circuitmind',version:1})
 })
 test('quota exposes counters only',async()=>{
  const r=await call('/quota',async()=>({ok:true,json:async()=>({data:{secret:'hidden',free_model_daily_requests:{limit:50,remaining:8}}})}))

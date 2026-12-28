@@ -8,6 +8,8 @@
 
 This is the central additive index for the final Evidence Pack. Detailed records remain in their original locations; this index prevents accidental overwrites and records unavailable metadata explicitly.
 
+[Development workflow audit](../development/DEVELOPMENT_WORKFLOW_AUDIT_2026-12-22.md) records the confirmed runtime fixes, stale/unproven audit claims, focused tests and remaining packaging/browser limitations.
+
 ## Current repository and records
 
 | Canonical master pack | [`CODEX_EVIDENCE_PACK.md`](CODEX_EVIDENCE_PACK.md) | Authoritative consolidated pack; reconciliation from preliminary checkpoint `789cba5` is included here |
