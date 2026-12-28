@@ -72,6 +72,11 @@ test('2N7002 manufacturer batch binds four exact SOT-23 variants and rejects dri
  for(const [name,id,current] of cases){const p=lib.search(name).find(x=>x.id===id),e=p.libraryElectricalEvidence;assert.equal(summarize(p).status,'verified');assert.equal(e.fields.drainSourceVoltage.value,'60 V maximum VDS');assert.match(e.fields.continuousDrainCurrent.value,new RegExp(String(current)));assert.equal(e.fields.pinFunctions.value['1'],'Gate');assert.equal(e.fields.pinFunctions.value['2'],'Source');assert.equal(e.fields.pinFunctions.value['3'],'Drain');assert.equal(evidenceFor({...p,variant:'other'}),null);assert.equal(evidenceFor({...p,pads:p.pads.map((q,i)=>i?{...q,x:q.x+1}:q)}),null)}
 })
 
+test('onsemi BSS138 and BS170 MOSFET batch binds exact package limits',()=>{
+ const cases=[['BSS138','physical:c10a533eee70cc059e52',50,'Gate','Source','Drain'],['BS170','physical:e481923a54d5682a7a0b',60,'Drain','Gate','Source']]
+ for(const [name,id,vds,p1,p2,p3] of cases){const p=lib.search(name).find(x=>x.id===id),e=p.libraryElectricalEvidence;assert.equal(summarize(p).status,'verified');assert.equal(e.fields.drainSourceVoltage.value,vds+' V maximum VDS');assert.equal(e.fields.pinFunctions.value['1'],p1);assert.equal(e.fields.pinFunctions.value['2'],p2);assert.equal(e.fields.pinFunctions.value['3'],p3);assert.equal(evidenceFor({...p,variant:'other'}),null)}
+})
+
 test('Diodes Incorporated 1N4007-T exact rectifier review affects CircuitGuard and rejects package drift',()=>{
  const {applyElectricalEvidence}=require('./electrical-bridge')
  const p=lib.search('1N4007-T').find(p=>p.id==='physical:0c8910cd50c5bfc866ea'),e=p.libraryElectricalEvidence
