@@ -13,12 +13,12 @@ Current measured counts:
 | Measure | Count |
 | --- | ---: |
 | Searchable physical records | 6,104 |
-| Source-backed exact variants | 1,212 |
-| Fully verified manufacturer-device profiles | 61 |
+| Source-backed exact variants | 1,213 |
+| Fully verified manufacturer-device profiles | 62 |
 | Fully verified manufacturer-board profiles | 8 |
-| Fully verified profiles (device + board) | 69 |
+| Fully verified profiles (device + board) | 70 |
 | Partial source-backed profiles | 1,143 |
-| Unverified records | 4,892 |
+| Unverified records | 4,891 |
 
 “Source-backed” means at least one profile field has a traceable HTTPS source. “Fully verified” additionally requires exact identity and revision, complete documented checks, manufacturer evidence, matching pin signatures and physical package or PCB proof. The eight board profiles are exact Adafruit breakout variants with pinned PCB revisions and terminal geometry; their IC absolute limits, total board current and thermal behavior remain explicitly unknown where the source does not publish them. Unknown fields remain unknown; no supplier listing or generic footprint is promoted to verified status.
 
@@ -27,3 +27,5 @@ The older counts of 3, 37, 54 or 59 partial profiles in dated session records ar
 The complete current queue is generated in `.review/electrical-coverage-current/` (ignored runtime evidence). The committed reproducible baseline is [`competition/verification/electrical-profile-coverage-2026-12-27/coverage.json`](../competition/verification/electrical-profile-coverage-2026-12-27/coverage.json).
 
 The latest incremental batch verifies the exact TI TLV70018DCKR SC70 and Microchip MCP1700-3302E/TO TO-92 variants using their manufacturer datasheets, package geometry and runtime CircuitGuard rail checks. The older committed baseline remains a dated snapshot. See [batch evidence](../competition/sessions/ti-microchip-regulator-profile-batch.md).
+
+The following STMicroelectronics batch verifies the exact standard-grade LD1117V33 TO-220 variant, including its output tab, characterized 3.3 V range and required 10 µF output capacitor. See [ST batch evidence](../competition/sessions/st-ld1117-profile-batch.md).

@@ -2,7 +2,7 @@
 
 ## Current manufacturer-profile batch
 
-The runtime audit now reports 69 fully verified profiles (61 exact devices and 8 exact boards) and 1,143 partial profiles. The latest batch verifies TI TLV70018DCKR and Microchip MCP1700-3302E/TO through manufacturer pin tables, package geometry, limits, supporting capacitors, CircuitGuard rail tests and Studio save/reload. The five Adafruit source-to-terminal mappings from the previous checkpoint still lack complete physical-position proof and remain partial. The broader manufacturer-verification Goal remains open. [Batch evidence](../competition/sessions/ti-microchip-regulator-profile-batch.md).
+The runtime audit now reports 70 fully verified profiles (62 exact devices and 8 exact boards) and 1,143 partial profiles. Two completed batches verify TI TLV70018DCKR, Microchip MCP1700-3302E/TO and ST LD1117V33 through manufacturer pin tables, package geometry, limits, supporting capacitors, CircuitGuard rail tests and Studio save/reload. The five Adafruit source-to-terminal mappings from the previous checkpoint still lack complete physical-position proof and remain partial. The broader manufacturer-verification Goal remains open. [TI/Microchip evidence](../competition/sessions/ti-microchip-regulator-profile-batch.md); [ST evidence](../competition/sessions/st-ld1117-profile-batch.md).
 
 > **Canonical current coverage:** see [ELECTRICAL_PROFILE_COVERAGE_CURRENT.md](ELECTRICAL_PROFILE_COVERAGE_CURRENT.md). The live audit currently reports 1,211 source-backed variants, 59 fully verified manufacturer-device profiles, 1,152 partial profiles and 4,893 unverified records. Counts below are preserved dated session snapshots.
 

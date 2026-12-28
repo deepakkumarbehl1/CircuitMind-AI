@@ -15,7 +15,7 @@ Each profile is bound to the exact registry identity, variant, asset hash, pin s
 
 - `node --test --test-name-pattern="TLV70018DCKR|MCP1700-3302E" semiconductor-evidence.test.js`: 2 pass, 0 fail. Tests reject wrong identity and changed coordinates, check supporting capacitor evidence, and show a source-backed CircuitGuard rail finding appear and disappear when the applied input voltage changes.
 - `node tools/verify-manufacturer-profiles.cjs TLV70018DCKR MCP1700-3302E/TO`: 2 exact package projections verified, all artwork hashes and terminal coordinates matched.
-- `node tools/browser-onsemi-regulator.cjs TLV70018DCKR MCP1700-3302E/TO`: both searched, placed, inspected and retained as verified after save/reload; 0 page errors. Local report and screenshots are in `.review/onsemi-regulator/`.
+- `node tools/browser-onsemi-regulator.cjs TLV70018DCKR MCP1700-3302E/TO`: both searched, placed, inspected and retained as verified after save/reload; 0 page errors. Its original local output path was `.review/onsemi-regulator/`; the later combined three-profile browser run is retained at `.review/regulator-batches/`.
 - `node tools/audit-electrical-coverage.cjs`: 6,104 searchable records; 1,212 source-backed exact variants; 61 fully verified device profiles, 8 fully verified board profiles, 1,143 partial source-backed profiles and 4,892 unverified records. Source-backed is not synonymous with fully verified.
 - `node tools/verify-acceptance-gates.cjs`: 111 unique gate records valid and 41 focused acceptance checks passed.
 - `node --test --test-concurrency=1`: 578 tests passed, 0 failed in 475.8 seconds. The output log is retained locally at `.review/electrical-profile-batch/full-suite.log`.

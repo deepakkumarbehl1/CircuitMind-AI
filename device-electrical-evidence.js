@@ -879,9 +879,46 @@
    unknownFields:['actual input headroom and load-dependent dropout','assembled board cooling','manufacturing suitability'],
    conditions:['Generated TO-92 projection. The 2.3 V family minimum does not guarantee 3.3 V output regulation.']}
  }
+ function ld1117Evidence(p){
+  const signature=root.CircuitMindPinSignature||(typeof require==='function'?require('./pin-agreement-signature'):null)
+  const asset='/assets/parts/99111b97c2edb081296369995ea5c2a4060720b62b7b04a1c710b10b3e4b5ea8.svg'
+  if(!signature||p.name!=='LD1117V33'||p.variant!=='digikey-kicad:STMicroelectronics:LD1117V33:digikey-footprints:TO-220-3'||
+   p.assetStatus!=='generated-package'||p.asset!==asset||p.pads.length!==3||
+   signature(p.pads.map(q=>[q.id,q.label,q.x,q.y]))!=='6e20fcde64055f12'||
+   [['1','GND'],['2','VOUT'],['3','VIN']].some(([id,label])=>p.pads.find(q=>q.id===id)?.label!==label))return null
+  const doc='https://www.st.com/resource/en/datasheet/ld1117.pdf',pins=doc+'#page=6',limits=doc+'#page=12',absolute=doc+'#page=7'
+  const field=(value,source,ratingType,condition,normalized)=>({value,source,ratingType,condition,...(normalized?{normalized}:{})})
+  return {identity:p.name,variant:p.variant,componentKind:'bare-ic',source:pins,
+   sources:[pins,limits,absolute,doc+'#page=1',doc+'#page=27',doc+'#page=44'],status:'partial',conflicts:[],
+   documentedLabels:{'1':'GND','2':'VOUT','3':'VIN'},documentedKinds:{'1':'ground','2':'power','3':'power'},
+   packagePinout:{scope:'manufacturer-package-pinout',source:pins,matchedPins:3,totalPins:3,
+    signature:signature(p.pads.map(q=>[q.id,q.label,q.x,q.y]))},
+   fields:{pinFunctions:field({'1':'GND','2':'VOUT','3':'VIN'},pins,'manufacturer-pinout'),
+    operatingVoltage:field('4.75–10 V for specified 0–800 mA 3.3 V output range',limits,'characterized-range',
+     'Other input/load combinations are not certified by this range; the family has a 15 V upper operating statement.',
+     {minimum:4.75,maximum:10,unit:'V'}),
+    outputVoltage:field('3.235–3.365 V at VIN 4.75–10 V, IOUT 0–800 mA, TJ 0–125 °C',limits,'characterized-range',
+     'Standard LD1117V33, not the C grade.'),
+    outputCurrent:field('Up to 800 mA under documented load and cooling conditions',limits,'characterized-range',
+     'Thermal derating depends on VIN−VOUT and cooling.'),
+    supplyAbsolute:field('15 V input; 18 V only when IOUT <20 mA',absolute,'absolute-maximum','Stress limits, not general operating conditions.'),
+    junctionOperating:field('0–125 °C',absolute,'recommended-operating','Standard version.'),
+    interfaces:field(['Analog fixed-output linear regulator'],pins,'manufacturer-interface'),
+    supportingCircuitry:field('Minimum 10 µF output capacitor for stability; input filtering depends on source and layout.',doc+'#page=1','application-guidance'),
+    tabConnection:field('Metal tab is electrically connected to VOUT',pins,'manufacturer-pinout')},
+   supplyRails:[{pinIds:['3'],groundIds:['1'],minimum:4.75,maximum:10,source:limits,
+    condition:'Full 0–800 mA characterized 3.3 V output range; other conditions require review.'}],
+   requiredConnections:{pinIds:['1','2','3'],source:pins},
+   terminalVoltageLimits:[{positiveId:'3',negativeId:'1',maximum:15,source:absolute}],
+   supportingRequirements:[{kind:'decoupling-capacitor',classification:'required',value:'≥10 µF',requiredPads:['2','1'],nonpolar:true,
+    source:doc+'#page=1',specification:'Output capacitance at least 10 µF for stability'}],
+   unknownFields:['actual load and heat sinking','output stability with chosen capacitor ESR','input filtering need','manufacturing suitability'],
+   conditions:['Generated TO-220 projection. Metal tab is connected to VOUT; insulation may be needed at a heatsink.']}
+ }
  function evidenceFor(p){
   if(p?.id==='physical:a644512851dd9c3764f7')return tlv700Evidence(p)
   if(p?.id==='physical:4b01d2f4a8d4e8855cbd')return mcp1700Evidence(p)
+  if(p?.id==='physical:28138ad7461964b6b98b')return ld1117Evidence(p)
   if(axialDiodes[p?.id])return axialDiodeEvidence(p)
   if(instrumentation[p?.id])return instrumentationEvidence(p)
   if(microchipAmps[p?.id])return microchipAmpEvidence(p)
@@ -2022,6 +2059,34 @@
    thermal:{section:'Temperature specifications, page 5',detail:'TO-92 θJA 92 °C/W and θJC(top) 74 °C/W on reference test board'},
    interfaces:{section:'Table 3-1, page 11',detail:'Three-terminal analog linear regulator'},
    supportingCircuitry:{section:'Sections 5.1 and 5.2, pages 13–14',detail:'Output capacitor at least 1 µF, ESR 0–2 Ω; input capacitance is contextual'}
+  }
+ }
+ manufacturerReviews['physical:28138ad7461964b6b98b']={
+  name:'LD1117V33',variant:'digikey-kicad:STMicroelectronics:LD1117V33:digikey-footprints:TO-220-3',
+  asset:'/assets/parts/99111b97c2edb081296369995ea5c2a4060720b62b7b04a1c710b10b3e4b5ea8.svg',
+  signature:'6e20fcde64055f12',manufacturerHost:'www.st.com',source:'https://www.st.com/resource/en/datasheet/ld1117.pdf',
+  revision:'DocID2572 Rev 38; LD1117V33 standard TO-220 fixed 3.3 V order code',
+  thermal:[50,5],thermalMetric:'θJC',thermalPage:7,functionPage:1,
+  functionText:'Fixed 3.3 V positive linear regulator; metal tab tied to VOUT',
+  currentField:'outputCurrentGuidance',currentPage:12,
+  currentText:'0–800 mA characterized at VIN 4.75–10 V; continuous capability depends on dissipation and heat sinking',
+  supplyPins:['3','1'],supportField:'supportingCircuitry',bypassSource:'https://www.st.com/resource/en/datasheet/ld1117.pdf#page=1',
+  bypassText:'At least 10 µF output capacitance is needed for stability; input filtering depends on the source',
+  bypassCondition:'Verify output capacitor characteristics and actual VIN, load and thermal conditions.',
+  support:[{kind:'decoupling-capacitor',classification:'required',value:'≥10 µF',requiredPads:['2','1'],nonpolar:true,
+   specification:'At least 10 µF output capacitance for stability'}],
+  geometry:{kind:'linear',first:'1',next:'2',last:'3',pitchMm:2.54,count:3},
+  checks:{
+   identity:{section:'Table 26, page 44',detail:'LD1117V33 is the standard 3.3 V TO-220 option; distinct from V33C'},
+   revision:{section:'Datasheet header',detail:'DocID2572 Rev 38'},
+   artwork:{section:'TO-220 single-gauge drawing, pages 27–28',detail:'Generated package projection; 2.54 mm pin pitch lies within ST 2.40–2.70 mm lead pitch range'},
+   pinout:{section:'Figure 2, page 6',detail:'Pin 1 GND, pin 2 VOUT, pin 3 VIN; metal tab electrically joins VOUT'},
+   operatingLimits:{section:'Table 6, page 12',detail:'3.235–3.365 V at 0–800 mA and VIN 4.75–10 V for standard grade'},
+   absoluteLimits:{section:'Table 1, page 7',detail:'15 V input stress limit; 18 V only at output current below 20 mA'},
+   current:{section:'Table 6, page 12',detail:'800 mA characterized at stated VIN and junction range; thermal conditions still apply'},
+   thermal:{section:'Table 2, page 7',detail:'TO-220 θJA 50 °C/W and θJC 5 °C/W reference package metrics'},
+   interfaces:{section:'Figure 2, page 6',detail:'Three-terminal analog linear regulator with electrically live output tab'},
+   supportingCircuitry:{section:'Description and application circuit, pages 1 and 8',detail:'Minimum 10 µF output capacitance for stability'}
   }
  }
  const api={evidenceFor:reviewedEvidenceFor,landPatterns,compareLandPattern,manufacturerReviews,reviewGeometry,reviewLandOverlap,applyManufacturerReview}

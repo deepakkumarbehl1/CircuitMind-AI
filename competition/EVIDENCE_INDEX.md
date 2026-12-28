@@ -202,3 +202,5 @@ The previous assistant response and the current thread’s prior prompts are par
 [Electrical profile follow-up audit](sessions/2026-12-28-electrical-profile-followup.md) records the current registry-wide counts and why no additional partial profile could be safely promoted.
 
 [TI and Microchip regulator profile batch](sessions/ti-microchip-regulator-profile-batch.md) records two additional exact manufacturer-device reviews, physical package checks, CircuitGuard rail behavior and Studio persistence. Its 69 verified-profile count is an incremental runtime snapshot; earlier counts remain dated evidence.
+
+[ST LD1117V33 regulator batch](sessions/st-ld1117-profile-batch.md) records the next exact order-code review, TO-220 terminal proof, characterized rail limits and combined three-profile browser persistence. Its 70 verified-profile count supersedes the earlier runtime snapshot without replacing historical evidence.

@@ -258,6 +258,32 @@ test('Microchip MCP1700-3302E/TO binds reversed TO-92 pin order and operating ra
  load.stressOperating.terminalVoltages['2'].volts=5
  assert.ok(!scan().some(f=>f.rule==='CM-RAIL-001'))
 })
+test('ST LD1117V33 binds standard TO-220 pinout and characterized rail without C-grade substitution',()=>{
+ const p=registry().search('LD1117V33').find(q=>q.id==='physical:28138ad7461964b6b98b')
+ assert.ok(p)
+ const e=p.libraryElectricalEvidence
+ assert.equal(summarize(p).status,'verified')
+ assert.equal(summarize(p).packagePinoutMatches,3)
+ assert.deepEqual(Array.from(p.pads,q=>q.id+':'+q.label).sort(),['1:GND','2:VOUT','3:VIN'])
+ assert.match(e.fields.outputVoltage.value,/3\.235–3\.365 V/)
+ assert.equal(e.supplyRails[0].minimum,4.75)
+ assert.equal(e.supplyRails[0].maximum,10)
+ assert.equal(e.supportingRequirements[0].value,'≥10 µF')
+ assert.match(e.fields.tabConnection.value,/VOUT/)
+ assert.equal(evidenceFor({...p,name:'LD1117V33C'}),null)
+ assert.equal(evidenceFor({...p,pads:p.pads.map((q,i)=>i? q:{...q,x:q.x+1})}),null)
+ const load={name:p.name,definition:p,electricalEvidence:e,stressOperating:{terminalVoltages:{
+  '3':{volts:5,reference:'bench'},'1':{volts:0,reference:'bench'},'2':{volts:3.3,reference:'bench'}}}}
+ const other={definition:{pads:['a','b','c'].map(id=>({id}))}}
+ const wires=['3','1','2'].map((pad,i)=>[{i:0,pad},{i:1,pad:['a','b','c'][i]}])
+ const resolve=n=>[load,other][n.i].definition.pads.find(q=>q.id===n.pad)
+ const scan=()=>inspectElectricalSafety(studioSafetyTopology({loads:[load,other]},wires,resolve)).findings
+ assert.ok(!scan().some(f=>f.rule==='CM-RAIL-001'))
+ load.stressOperating.terminalVoltages['3'].volts=4.5
+ assert.ok(scan().some(f=>f.rule==='CM-RAIL-001'&&f.source.includes('st.com')))
+ load.stressOperating.terminalVoltages['3'].volts=5
+ assert.ok(!scan().some(f=>f.rule==='CM-RAIL-001'))
+})
 test('additional TI logic and amplifier packages retain exact pin functions and channel limits',()=>{
  const lib=registry()
  for(const [name,id,count] of [['SN74HC04N','1cecf9e6aa1a5f7998f5',14],['SN74HC08N','02734db0489704292b37',14],
