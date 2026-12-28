@@ -1,3 +1,8 @@
+// This file is also inspected by Node-side audits.  Keep all DOM work behind
+// the browser boundary so importing it in tooling cannot throw at module load.
+if(typeof document==='undefined'){
+ if(typeof module!=='undefined')module.exports={}
+}else{
 const account=document.getElementById('account'),panel=document.getElementById('ownerDialog'),form=document.getElementById('ownerForm')
 async function accountRequest(path,data={}){
  const response=await fetch('/'+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)})
@@ -29,4 +34,5 @@ if(window.CircuitMindRuntime?.canUseServer?.()){
   finally{$('ownerSubmit').disabled=false}
  }
  $('cancelOwner').onclick=()=>panel.close()
+}
 }
