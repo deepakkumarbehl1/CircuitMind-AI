@@ -14,11 +14,11 @@ Current measured counts:
 | --- | ---: |
 | Searchable physical records | 6,104 |
 | Source-backed exact variants | 1,215 |
-| Fully verified manufacturer-device profiles | 115 |
+| Fully verified manufacturer-device profiles | 116 |
 | Fully verified manufacturer-board profiles | 8 |
-| Fully verified profiles (device + board) | 123 |
+| Fully verified profiles (device + board) | 124 |
 | Partial source-backed profiles | 1,092 |
-| Unverified records | 4,889 |
+| Unverified records | 4,888 |
 
 “Source-backed” means at least one profile field has a traceable HTTPS source. “Fully verified” additionally requires exact identity and revision, complete documented checks, manufacturer evidence, matching pin signatures and physical package or PCB proof. The eight board profiles are exact Adafruit breakout variants with pinned PCB revisions and terminal geometry; their IC absolute limits, total board current and thermal behavior remain explicitly unknown where the source does not publish them. Unknown fields remain unknown; no supplier listing or generic footprint is promoted to verified status.
 

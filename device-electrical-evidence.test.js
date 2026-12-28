@@ -77,6 +77,11 @@ test('onsemi BSS138 and BS170 MOSFET batch binds exact package limits',()=>{
  for(const [name,id,vds,p1,p2,p3] of cases){const p=lib.search(name).find(x=>x.id===id),e=p.libraryElectricalEvidence;assert.equal(summarize(p).status,'verified');assert.equal(e.fields.drainSourceVoltage.value,vds+' V maximum VDS');assert.equal(e.fields.pinFunctions.value['1'],p1);assert.equal(e.fields.pinFunctions.value['2'],p2);assert.equal(e.fields.pinFunctions.value['3'],p3);assert.equal(evidenceFor({...p,variant:'other'}),null)}
 })
 
+test('BSS138LT1G and Vishay 2N7002K manufacturer batch binds exact SOT-23 limits',()=>{
+ const cases=[['BSS138LT1G','physical:682b9066ec68d40682ee',50],['2N7002K-T1-E3','physical:560067dafcfae66af56f',60]]
+ for(const [name,id,vds] of cases){const p=lib.search(name).find(x=>x.id===id),e=p.libraryElectricalEvidence;assert.equal(summarize(p).status,'verified');assert.equal(e.fields.drainSourceVoltage.value,vds+' V maximum VDS');assert.equal(e.fields.pinFunctions.value['1'],'Gate');assert.equal(evidenceFor({...p,variant:'other'}),null)}
+})
+
 test('Diodes Incorporated 1N4007-T exact rectifier review affects CircuitGuard and rejects package drift',()=>{
  const {applyElectricalEvidence}=require('./electrical-bridge')
  const p=lib.search('1N4007-T').find(p=>p.id==='physical:0c8910cd50c5bfc866ea'),e=p.libraryElectricalEvidence
