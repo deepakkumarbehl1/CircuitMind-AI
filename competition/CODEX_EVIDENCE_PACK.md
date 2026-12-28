@@ -458,3 +458,7 @@ Checkpoint `fedc1a05` closes two regression gaps found during the grouped audit:
 ### Latest grouped electrical-profile continuation — SN74LS14N
 
 TI `SN74LS14N` PDIP-14 is source-verified from the official SN74LS14 datasheet. Six Schmitt-trigger inverter channels, VCC/GND, exact source-backed artwork and documented PDIP geometry are bound through the generic review path. Focused verification passed 47/47; isolated Chrome verification covers 32 exact profiles with ten review checks each, save/reload persistence and zero page errors. Latest audit: 6,104 searchable records, 1,225 source-backed profiles, 157 fully verified (149 devices and 8 boards), 1,068 partial, 4,879 unverified and 150 package pinout matches. Remaining unverified records stay explicitly unpromoted.
+
+### Latest grouped logic continuation — SN74LS00N / SN74LS02N / SN74LS08N / SN74LS32N
+
+Four TI PDIP-14 logic variants are now source-verified through the reusable configuration-driven review path: NAND, NOR, AND and OR gate families. Exact gate pin labels, VCC/GND rails, TTL supply limits, thermal references and package geometry are bound to the physical definitions and participate in CircuitGuard. Focused verification passed 48/48. The dedicated browser batch passed all four profiles with ten review checks each, save/reload persistence and zero page errors. Latest audit: 6,104 searchable records, 1,229 source-backed profiles, 161 fully verified (153 devices and 8 boards), 1,068 partial, 4,875 unverified and 154 package pinout matches.

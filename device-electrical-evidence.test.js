@@ -589,6 +589,13 @@ test('TI SN74LS14N binds the exact PDIP-14 Schmitt-trigger inverter pinout',()=>
  assert.equal(e.fields.pinFunctions.value.connector13,'VCC')
  assert.match(e.source,/sn74ls14\.pdf/)
 })
+test('TI SN74LS logic batch binds exact PDIP-14 gate pinouts',()=>{
+ for(const [name,id,source,first] of [['SN74LS00N','physical:c3a368348a964c381c7d','sn74ls00', '1A'],['SN74LS02N','physical:130909000043050342bd','sn74ls02','1Y'],['SN74LS08N','physical:2ec5bde7ba3152e63e36','sn74ls08','1A'],['SN74LS32N','physical:57a80efe4fbff95308cd','sn74ls32','1A']]){
+  const p=registry().search(name).find(p=>p.id===id);assert.ok(p)
+  const e=evidenceFor(p);assert.equal(e.status,'verified');assert.equal(e.identity,name);assert.equal(e.packagePinout.matchedPins,14)
+  assert.equal(e.fields.pinFunctions.value[p.pads[0].id],first);assert.equal(e.fields.pinFunctions.value[p.pads[6].id],'GND');assert.equal(e.fields.pinFunctions.value[p.pads[13].id],'VCC');assert.match(e.source,new RegExp(source+'\\.pdf'))
+ }
+})
 
 test('TI ULN2003ADR binds the exact SOIC-16 sink-driver package',()=>{
  const p=registry().search('ULN2003ADR').find(p=>p.id==='physical:7369a43a265bb1ef1ae4')

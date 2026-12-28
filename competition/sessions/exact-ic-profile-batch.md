@@ -4,6 +4,10 @@
 
 TI `SN74LS14N` PDIP-14 is now source-verified from the official [SN74LS14 datasheet](https://www.ti.com/lit/ds/symlink/sn74ls14.pdf). Six Schmitt-trigger inverter channels, VCC/GND, exact source-backed artwork and PDIP geometry are bound through the universal review path. Focused verification passed 47/47; the isolated Chrome batch covers 32 exact profiles with ten review checks each, save/reload persistence and zero page errors. Latest audit: 6,104 searchable records, 1,225 source-backed profiles, 157 fully verified (149 devices and 8 boards), 1,068 partial, 4,879 unverified and 150 package pinout matches.
 
+### TI SN74LS gate batch
+
+The reusable exact-package path now verifies four additional TI PDIP-14 order codes: `SN74LS00N` (NAND), `SN74LS02N` (NOR), `SN74LS08N` (AND) and `SN74LS32N` (OR). Their documented gate pin maps, VCC/GND rails, TTL supply limits, thermal reference and exact package geometry are source-bound through one generic configuration-driven review path. Focused verification passed 48/48. `node tools/browser-ls-logic-batch.cjs` exercised all four profiles, ten review checks each, save/reload persistence and zero page errors. Latest audit: 6,104 searchable records, 1,229 source-backed profiles, 161 fully verified (153 devices and 8 boards), 1,068 partial, 4,875 unverified and 154 package pinout matches.
+
 This batch adds source-backed electrical reviews for three exact KiCad-derived package variants through the shared manufacturer-review path.
 
 | Component | Exact variant | Source | Review scope |
