@@ -753,6 +753,31 @@
   'physical:14349dea0a8d03c8b0cc':{name:'1N5817',reverse:20},
   'physical:74ffcd61e9d82aaaffd9':{name:'1N5819',reverse:40}
  }
+ function oneN4007Evidence(p){
+  const sig=root.CircuitMindPinSignature||(typeof require==='function'?require('./pin-agreement-signature'):null)
+  const asset='/assets/parts/65d464efb48ebf6c70959a56779401e5e4a91d92f421708749abd403689daf06.svg'
+  if(!sig||p?.name!=='1N4007-T'||p.variant!=='digikey-kicad:Diodes Incorporated:1N4007-T:digikey-footprints:DO-41'||
+   p.assetStatus!=='generated-package'||p.asset!==asset||p.pads?.length!==2||
+   sig(p.pads.map(q=>[q.id,q.label,q.x,q.y]))!=='d648e00bbc02ef2f')return null
+  const doc='https://www.diodes.com/datasheet/download/1N4007.pdf',ratings=doc+'#page=2',pins=doc+'#page=1'
+  const field=(value,source,ratingType,condition)=>({value,source,ratingType,condition})
+  return {identity:p.name,variant:p.variant,componentKind:'discrete-component',status:'partial',source:pins,
+   sources:[pins,ratings,doc+'#page=4'],conflicts:[],documentedLabels:{K:'Cathode',A:'Anode'},
+   documentedKinds:{K:'passive',A:'passive'},
+   packagePinout:{scope:'manufacturer-package-pinout',source:pins,matchedPins:2,totalPins:2,
+    signature:sig(p.pads.map(q=>[q.id,({K:'Cathode',A:'Anode'})[q.id],q.x,q.y]))},
+   fields:{pinFunctions:field({K:'Cathode',A:'Anode'},pins,'manufacturer-pinout'),
+    reverseVoltageMax:field(1000,ratings,'absolute-maximum','DC blocking and repetitive peak reverse voltage.'),
+    reverseRmsVoltageMax:field('700 V RMS',ratings,'absolute-maximum','RMS reverse voltage.'),
+    forwardCurrentMaxA:field(1,ratings,'absolute-maximum','Average rectified current at Ta = 75 °C with leads 9.5 mm from case maintained at ambient. The datasheet requires 20% current derating for capacitive loads; derate for other conditions.'),
+    surgeCurrent:field('30 A for one 8.3 ms half sine wave',ratings,'nonrepetitive-surge','Single pulse; not a continuous current rating.'),
+    forwardVoltage:field('1.0 V maximum at IF = 1 A',ratings,'characterized','Instantaneous forward voltage at stated test current.'),
+    thermalResistance:field('100 °C/W θJA typical',ratings,'thermal-metric','Actual mounting and cooling may differ.'),
+    lifecycle:field('Not recommended for new designs',pins,'manufacturer-lifecycle','Order code 1N4007-T remains an exact documented variant; lifecycle is not a purchasing recommendation.')},
+   stressProfile:{kind:'diode',pins:['A','K']},
+   unknownFields:['actual current waveform, lead temperature and cooling','reverse recovery at circuit frequency',
+    'lead forming and assembly suitability']}
+ }
  function axialDiodeEvidence(p){
   const b=axialDiodes[p?.id],sig=root.CircuitMindPinSignature||(typeof require==='function'?require('./pin-agreement-signature'):null)
   if(!b||!sig||p.name!==b.name||p.variant!=='digikey-kicad:ON Semiconductor:'+b.name+':digikey-footprints:DO-41'||
@@ -919,6 +944,7 @@
   if(p?.id==='physical:a644512851dd9c3764f7')return tlv700Evidence(p)
   if(p?.id==='physical:4b01d2f4a8d4e8855cbd')return mcp1700Evidence(p)
   if(p?.id==='physical:28138ad7461964b6b98b')return ld1117Evidence(p)
+  if(p?.id==='physical:0c8910cd50c5bfc866ea')return oneN4007Evidence(p)
   if(axialDiodes[p?.id])return axialDiodeEvidence(p)
   if(instrumentation[p?.id])return instrumentationEvidence(p)
   if(microchipAmps[p?.id])return microchipAmpEvidence(p)
@@ -1736,6 +1762,31 @@
     supportingCircuitry:{section:'Note 3',detail:'Thermal derating and reverse dissipation depend on application; no fixed external component specified'}
    }}
  }
+ manufacturerReviews['physical:0c8910cd50c5bfc866ea']={
+  name:'1N4007-T',variant:'digikey-kicad:Diodes Incorporated:1N4007-T:digikey-footprints:DO-41',
+  asset:'/assets/parts/65d464efb48ebf6c70959a56779401e5e4a91d92f421708749abd403689daf06.svg',
+  signature:'d648e00bbc02ef2f',runtimeSignature:'0e1410a22d8a5290',
+  manufacturerHost:'www.diodes.com',source:'https://www.diodes.com/datasheet/download/1N4007.pdf',
+  revision:'DS28002 Rev. 11-3, July 2024; 1N4007-T DO-41',thermal:[100],thermalPage:2,
+  functionText:'Standard recovery rectifier diode',functionPage:1,
+  currentText:'1 A average rectified at Ta = 75 °C with leads 9.5 mm from case at ambient; derating applies',
+  currentField:'forwardCurrentGuidance',currentPage:2,terminalPins:['A','K'],support:[],
+  supportField:'surgeGuidance',bypassText:'30 A nonrepetitive 8.3 ms single half sine-wave surge',
+  bypassSource:'https://www.diodes.com/datasheet/download/1N4007.pdf#page=2',
+  bypassCondition:'Assess actual surge waveform, repetition and thermal state.',
+  geometry:{kind:'axial',first:'K',last:'A',spanMm:9.2,count:2},
+  checks:{
+   identity:{section:'Ordering information, page 1',detail:'1N4007-T, DO-41 tape and reel order code'},
+   revision:{section:'Document footer',detail:'DS28002 Rev. 11-3, July 2024'},
+   artwork:{section:'DO-41 package drawing, page 4',detail:'Generated package projection with 9.2 mm footprint pad spacing; lead forming is assembly dependent'},
+   pinout:{section:'Polarity marking, page 1',detail:'Band marks cathode K; opposite lead is anode A'},
+   operatingLimits:{section:'Maximum ratings, page 2',detail:'1000 V DC blocking and repetitive reverse; 700 V RMS reverse'},
+   absoluteLimits:{section:'Maximum ratings, page 2',detail:'1 A average forward under stated thermal conditions; 1000 V reverse'},
+   current:{section:'Maximum ratings, page 2',detail:'1 A average rectified; 30 A nonrepetitive 8.3 ms surge'},
+   thermal:{section:'Thermal characteristics, page 2',detail:'Typical 100 °C/W θJA; actual mounting affects cooling'},
+   interfaces:{section:'Polarity, page 1',detail:'Polarized anode and cathode'},
+   supportingCircuitry:{section:'Ratings and derating, page 2',detail:'No fixed external component mandated; assess reverse, forward, surge and thermal conditions'}
+  }}
  for(const [id,b] of Object.entries(instrumentation)){
   const source='https://www.analog.com/media/en/technical-documentation/data-sheets/'+b.family+'.pdf'
   manufacturerReviews[id]={name:b.name,variant:'digikey-kicad:Analog Devices Inc.:'+b.name+':digikey-footprints:DIP-8_W7.62mm',

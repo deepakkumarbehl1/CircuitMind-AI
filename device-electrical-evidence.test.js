@@ -35,6 +35,32 @@ test('reviewed axial Schottky variants bind polarity and distinct reverse limits
  }
 })
 
+test('Diodes Incorporated 1N4007-T exact rectifier review affects CircuitGuard and rejects package drift',()=>{
+ const {applyElectricalEvidence}=require('./electrical-bridge')
+ const p=lib.search('1N4007-T').find(p=>p.id==='physical:0c8910cd50c5bfc866ea'),e=p.libraryElectricalEvidence
+ assert.equal(summarize(p).status,'verified')
+ assert.equal(e.verification.scope,'manufacturer-device-profile')
+ assert.equal(Object.keys(e.verification.checks).length,10)
+ assert.equal(e.fields.lifecycle.value,'Not recommended for new designs')
+ assert.equal(e.fields.forwardCurrentMaxA.value,1)
+ assert.equal(e.fields.reverseVoltageMax.value,1000)
+ assert.equal(p.pads.find(q=>q.id==='K').label,'Cathode')
+ assert.equal(evidenceFor({...p,variant:'other'}),null)
+ assert.equal(evidenceFor({...p,pads:p.pads.map((q,i)=>i?q:{...q,x:q.x+1})}),null)
+ const load={id:'rectifier',name:p.name,definition:p,electricalEvidence:e,
+  stressOperating:{forwardCurrentA:.5,reference:'bench'}}
+ applyElectricalEvidence(load)
+ const nets=[{actualVoltage:0,reference:'bench',terminals:[{component:'rectifier',pin:'A'}]},
+  {actualVoltage:1000,reference:'bench',terminals:[{component:'rectifier',pin:'K'}]}]
+ const scan=()=>inspectElectricalSafety({loads:[load],nets}).findings
+ assert.ok(!scan().some(f=>f.rule==='CM-DIODE-001'||f.rule==='CM-DIODE-002'))
+ nets[1].actualVoltage=1001;load.stressOperating.forwardCurrentA=1.1
+ assert.ok(scan().some(f=>f.rule==='CM-DIODE-001'))
+ assert.ok(scan().some(f=>f.rule==='CM-DIODE-002'))
+ nets[1].actualVoltage=1000;load.stressOperating.forwardCurrentA=.5
+ assert.ok(!scan().some(f=>f.rule==='CM-DIODE-001'||f.rule==='CM-DIODE-002'))
+})
+
 test('instrumentation amplifiers retain exact pinout, distinct rails and source scope',()=>{
  for(const [name,min,max,gain] of [['AD620ANZ',4.6,36,'49.4 kΩ'],['AD623ANZ',2.7,12,'100 kΩ']]){
   const p=lib.search(name).find(p=>p.name===name),e=p.libraryElectricalEvidence

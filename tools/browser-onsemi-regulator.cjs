@@ -17,7 +17,8 @@ async function main(){
    ['MCP6004-I/P','physical:197c76992d0e8eb0fe09'],
    ['TLV70018DCKR','physical:a644512851dd9c3764f7'],
    ['MCP1700-3302E/TO','physical:4b01d2f4a8d4e8855cbd'],
-   ['LD1117V33','physical:28138ad7461964b6b98b']]
+   ['LD1117V33','physical:28138ad7461964b6b98b'],
+   ['1N4007-T','physical:0c8910cd50c5bfc866ea']]
    .filter(([name])=>!process.argv[2]||process.argv.slice(2).includes(name))
   assert.ok(cases.length)
   for(const [name,id] of cases){
@@ -28,8 +29,12 @@ async function main(){
    const review=panel.locator('details').filter({hasText:'Manufacturer profile review'}).first()
    if(!(await review.evaluate(el=>el.open)))await review.locator('summary').click()
    assert.equal(await review.locator('li').count(),10)
+   assert.ok((await panel.textContent()).includes('Revision: '+(name==='1N4007-T'?'DS28002 Rev. 11-3, July 2024':
+    name==='LD1117V33'?'DocID2572 Rev 38':
+    '')), 'Inspector should show the reviewed document revision')
    assert.ok((await review.locator('a').first().getAttribute('href')).startsWith(
     name.startsWith('MCP')?'https://www.microchip.com/':
+     name==='1N4007-T'?'https://www.diodes.com/':
      name==='LD1117V33'?'https://www.st.com/':
     ['CD4093BE','LM317DCYR','TLV70018DCKR'].includes(name)?'https://www.ti.com/':'https://www.onsemi.com/'))
    await page.screenshot({path:out+'/'+name.replace(/[^a-zA-Z0-9.-]/g,'_')+'.png'})

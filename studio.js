@@ -1102,7 +1102,7 @@ function edit(){
      status.textContent=evidence.status==='verified'?'Fully reviewed manufacturer evidence':'Source-backed · Partial evidence · Check the exact hardware revision.'
      evidenceBody.append(status)
      const identity=document.createElement('p')
-     identity.textContent='Exact variant: '+String(evidence.variant||l.variant||l.name||'Unknown')+' · Revision: '+String(evidence.revision||evidence.documentRevision||'Unknown / not stated in source')
+     identity.textContent='Exact variant: '+String(evidence.variant||l.variant||l.name||'Unknown')+' · Revision: '+String(evidence.verification?.revision||evidence.revision||evidence.documentRevision||'Unknown / not stated in source')
      evidenceBody.append(identity)
      const checked=document.createElement('p')
      checked.textContent='Checked fields: '+(Object.keys(evidence.fields||{}).length?Object.keys(evidence.fields).join(', '):'None')

@@ -1,5 +1,7 @@
 # Competition Evidence Index
 
+[Diodes Incorporated 1N4007-T profile batch](sessions/diodes-1n4007-profile-batch.md) records the exact rectifier datasheet review, physical package check, CircuitGuard test and Studio persistence.
+
 [Main runtime and external audit follow-up](verification/main-runtime-audit/README.md) records startup measurements, dependency and cache fixes, browser journeys and remaining coverage limits.
 
 [Analog, thermal and ADC modules](sessions/analog-thermal-adc-evidence.md) records five source-bound variants and the ADS1015 wired simulation journey.
