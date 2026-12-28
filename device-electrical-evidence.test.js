@@ -299,7 +299,7 @@ test('instrumentation amplifiers retain exact pinout, distinct rails and source 
  }
 })
 test('exact TQFP and DIP variants match every manufacturer pin and reject identity or geometry drift',()=>{
- assert.equal(devices.length,5)
+ assert.equal(devices.length,6)
  for(const p of devices){
   const e=p.libraryElectricalEvidence,dip=p.name.endsWith('-PU'),count=dip?28:32
   assert.equal(e.packagePinout.matchedPins,count)
@@ -516,6 +516,18 @@ test('Microchip ATMEGA328-PU binds the exact non-P DIP-28 order code',()=>{
  assert.equal(e.fields.pinFunctions.value['1'],'PC6 · RESET')
  assert.equal(e.fields.pinFunctions.value['23'],'PC0 · ADC0')
  assert.ok(e.fields.interfaces.value.includes('SPI'))
+})
+test('Microchip ATMEGA328PB-AU binds the exact PB TQFP-32 pinout',()=>{
+ const p=registry().search('ATMEGA328PB-AU').find(p=>p.id==='physical:4f17387e6427cf2fe4f5')
+ assert.ok(p)
+ const e=evidenceFor(p)
+ assert.equal(e.status,'verified')
+ assert.equal(e.identity,'ATMEGA328PB-AU')
+ assert.equal(e.packagePinout.matchedPins,32)
+ assert.equal(e.fields.pinFunctions.value[p.pads.find(q=>q.number==='3').id].startsWith('PE0'),true)
+ assert.equal(e.fields.pinFunctions.value[p.pads.find(q=>q.number==='19').id].startsWith('PE2'),true)
+ assert.equal(e.fields.pinFunctions.value[p.pads.find(q=>q.number==='23').id].startsWith('PC0'),true)
+ assert.match(e.source,/40001906A\.pdf/)
 })
 
 test('TI ULN2003ADR binds the exact SOIC-16 sink-driver package',()=>{

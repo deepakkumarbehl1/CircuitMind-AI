@@ -26,3 +26,7 @@ Verification:
 - Measured audit after this batch: 6,104 searchable records; 1,219 source-backed profiles; 151 fully verified profiles (143 devices, 8 boards); 1,068 partial; 4,885 unverified; 144 package pinout matches.
 
 These figures are a current audit snapshot, not a claim that every library record has been electrically verified. The remaining unverified queue is intentionally preserved for later grouped source review.
+
+## ATmega328PB-AU continuation — current batch
+
+The exact Microchip `ATMEGA328PB-AU` TQFP-32 order code was added using the official [DS40001906A datasheet](https://ww1.microchip.com/downloads/en/DeviceDoc/40001906A.pdf). Its 32 physical terminals, including the PB-only PE0–PE3 pins, are bound to the imported footprint signature and routed through the generic electrical evidence path. Focused verification passed 42/42 tests. The isolated Chrome batch now exercises 27 exact profiles, ten review checks per profile, save/reload persistence and zero page errors. The current audit reports 6,104 searchable records, 1,220 source-backed profiles, 152 fully verified profiles (144 devices and 8 boards), 1,068 partial, 4,884 unverified and 145 package pinout matches. The grouped Goal remains active; these numbers do not certify the remaining unverified records.
