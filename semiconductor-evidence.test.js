@@ -206,6 +206,58 @@ test('TI NAND and ST regulator bind exact packages and enforce sourced electrica
  load.stressOperating.terminalVoltages['1'].reference='different'
  assert.ok(scan().some(f=>f.rule==='CM-LOGIC-006'&&f.verification==='unknown'))
 })
+test('TI TLV70018DCKR exact SC70 regulator profile participates in rail checks',()=>{
+ const p=registry().search('TLV70018DCKR').find(q=>q.id==='physical:a644512851dd9c3764f7')
+ assert.ok(p)
+ const e=p.libraryElectricalEvidence
+ assert.equal(summarize(p).status,'verified')
+ assert.equal(summarize(p).packagePinoutMatches,5)
+ assert.equal(e.fields.outputVoltage.value.startsWith('1.8 V'),true)
+ assert.equal(e.supplyRails[0].maximum,5.5)
+ assert.deepEqual(Array.from(e.supportingRequirements,r=>[r.classification,Array.from(r.requiredPads)]),
+  [['required',['5','2']],['conditional',['1','2']]])
+ assert.equal(e.supportingRequirements[1].source.endsWith('#page=14'),true)
+ assert.equal(e.fields.thermalResistance.value.startsWith('307.6 °C/W'),true)
+ assert.equal(evidenceFor({...p,variant:'other'}),null)
+ assert.equal(evidenceFor({...p,pads:p.pads.map((q,i)=>i? q:{...q,x:q.x+1})}),null)
+ const load={name:p.name,definition:p,electricalEvidence:e,stressOperating:{terminalVoltages:{
+  '1':{volts:3.3,reference:'bench'},'2':{volts:0,reference:'bench'},'5':{volts:1.8,reference:'bench'}}}}
+ const other={definition:{pads:['a','b','c'].map(id=>({id}))}}
+ const wires=['1','2','5'].map((pad,i)=>[{i:0,pad},{i:1,pad:['a','b','c'][i]}])
+ const resolve=n=>[load,other][n.i].definition.pads.find(q=>q.id===n.pad)
+ const scan=()=>inspectElectricalSafety(studioSafetyTopology({loads:[load,other]},wires,resolve)).findings
+ assert.ok(!scan().some(f=>f.rule==='CM-RAIL-001'))
+ load.stressOperating.terminalVoltages['1'].volts=5.6
+ assert.ok(scan().some(f=>f.rule==='CM-RAIL-001'&&f.source.includes('tlv700.pdf')))
+ load.stressOperating.terminalVoltages['1'].volts=3.3
+ assert.ok(!scan().some(f=>f.rule==='CM-RAIL-001'))
+})
+test('Microchip MCP1700-3302E/TO binds reversed TO-92 pin order and operating rail',()=>{
+ const p=registry().search('MCP1700-3302E/TO').find(q=>q.id==='physical:4b01d2f4a8d4e8855cbd')
+ assert.ok(p)
+ const e=p.libraryElectricalEvidence
+ assert.equal(summarize(p).status,'verified')
+ assert.equal(summarize(p).packagePinoutMatches,3)
+ assert.deepEqual(Array.from(p.pads,q=>q.id+':'+q.label).sort(),['1:GND','2:VIN','3:VOUT'])
+ assert.equal(e.fields.outputVoltage.value.startsWith('3.3 V'),true)
+ assert.equal(e.fields.operatingVoltage.normalized.maximum,6)
+ assert.match(e.fields.operatingVoltage.condition,/headroom|dropout/i)
+ assert.equal(e.supportingRequirements[0].classification,'required')
+ assert.equal(e.supportingRequirements[0].value,'≥1 µF')
+ assert.equal(evidenceFor({...p,name:'another part'}),null)
+ assert.equal(evidenceFor({...p,pads:p.pads.map((q,i)=>i? q:{...q,y:q.y+1})}),null)
+ const load={name:p.name,definition:p,electricalEvidence:e,stressOperating:{terminalVoltages:{
+  '2':{volts:5,reference:'bench'},'1':{volts:0,reference:'bench'},'3':{volts:3.3,reference:'bench'}}}}
+ const other={definition:{pads:['a','b','c'].map(id=>({id}))}}
+ const wires=['2','1','3'].map((pad,i)=>[{i:0,pad},{i:1,pad:['a','b','c'][i]}])
+ const resolve=n=>[load,other][n.i].definition.pads.find(q=>q.id===n.pad)
+ const scan=()=>inspectElectricalSafety(studioSafetyTopology({loads:[load,other]},wires,resolve)).findings
+ assert.ok(!scan().some(f=>f.rule==='CM-RAIL-001'))
+ load.stressOperating.terminalVoltages['2'].volts=6.1
+ assert.ok(scan().some(f=>f.rule==='CM-RAIL-001'&&f.source.includes('microchip.com')))
+ load.stressOperating.terminalVoltages['2'].volts=5
+ assert.ok(!scan().some(f=>f.rule==='CM-RAIL-001'))
+})
 test('additional TI logic and amplifier packages retain exact pin functions and channel limits',()=>{
  const lib=registry()
  for(const [name,id,count] of [['SN74HC04N','1cecf9e6aa1a5f7998f5',14],['SN74HC08N','02734db0489704292b37',14],

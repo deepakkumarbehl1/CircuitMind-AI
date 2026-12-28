@@ -14,7 +14,9 @@ async function main(){
    ['LM358AN','physical:2a5a80e113d5e4b4ba3e'],['LM358N','physical:94801988b058dc6993e9'],
    ['LM393N','physical:8bb13c395ee3105f51e7'],['LM324N','physical:591eabb9d64858da14a8'],
    ['LM317DCYR','physical:b8a2b42ef4d1b6b07f3a'],['MCP6002-I/P','physical:90f96ed7fb91440f9dcb'],
-   ['MCP6004-I/P','physical:197c76992d0e8eb0fe09']]
+   ['MCP6004-I/P','physical:197c76992d0e8eb0fe09'],
+   ['TLV70018DCKR','physical:a644512851dd9c3764f7'],
+   ['MCP1700-3302E/TO','physical:4b01d2f4a8d4e8855cbd']]
    .filter(([name])=>!process.argv[2]||process.argv.slice(2).includes(name))
   assert.ok(cases.length)
   for(const [name,id] of cases){
@@ -27,7 +29,7 @@ async function main(){
    assert.equal(await review.locator('li').count(),10)
    assert.ok((await review.locator('a').first().getAttribute('href')).startsWith(
     name.startsWith('MCP')?'https://www.microchip.com/':
-     ['CD4093BE','LM317DCYR'].includes(name)?'https://www.ti.com/':'https://www.onsemi.com/'))
+    ['CD4093BE','LM317DCYR','TLV70018DCKR'].includes(name)?'https://www.ti.com/':'https://www.onsemi.com/'))
    await page.screenshot({path:out+'/'+name.replace(/[^a-zA-Z0-9.-]/g,'_')+'.png'})
   }
   assert.ok(await page.evaluate(()=>window.CircuitMindStudio.save()))

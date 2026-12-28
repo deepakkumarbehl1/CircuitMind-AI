@@ -1302,7 +1302,8 @@
   }:null
   if(digitalInputGuidance)fields.digitalInputGuidance={value:'RTC-domain digital inputs: VDD + 0.3 V high ceiling',
    source:digitalInputGuidance.source,ratingType:'recommended-operating',condition:digitalInputGuidance.condition}
-  const boardProof=window.CircuitMindBoardPinEvidence?.find(record=>record.variant===profile.variant&&record.name===profile.name)
+  const boardProof=(typeof window!=='undefined'?window.CircuitMindBoardPinEvidence:null)
+   ?.find(record=>record.variant===profile.variant&&record.name===profile.name)
   // These exact breakout variants already have pinned manufacturer PCB
   // revisions, source-matched terminals and complete guide bindings. Promote
   // them as board profiles while keeping unprovided IC/board limits unknown.

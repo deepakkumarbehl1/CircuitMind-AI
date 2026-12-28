@@ -355,7 +355,7 @@ test('dual-interface BME280 boards participate only when SPI selection is unwire
  assert.ok(!findings([...bus,wire('CS')]).some(f=>f.rule==='CM-I2C-002'))
 })
 
-test('all reviewed variants expose bound, source-backed partial profiles and reject identity drift',()=>{
+test('all reviewed variants expose bound, source-backed profiles and reject identity drift',()=>{
  const w=registry(),lib=w.CircuitMindPhysicalLibrary,found=[]
  for(let offset=0;;offset+=500){
   const page=lib.page('',{offset,limit:500})
@@ -364,9 +364,16 @@ test('all reviewed variants expose bound, source-backed partial profiles and rej
  }
  assert.equal(found.length,57)
  assert.equal(new Set(found.map(p=>p.variant)).size,57)
+ assert.equal(found.filter(p=>p.libraryElectricalEvidence.status==='verified').length,8)
  for(const p of found){
   const e=p.libraryElectricalEvidence
-  assert.equal(e.status,'partial')
+  if(e.status==='verified'){
+   assert.equal(e.verification?.scope,'manufacturer-board-profile')
+   assert.equal(e.verification?.reviewed,true)
+   assert.equal(e.verification.checks.pinout.result,'verified')
+   assert.equal(e.verification.checks.identity.result,'verified')
+   assert.ok(Object.values(e.verification.checks).every(check=>['verified','not-applicable'].includes(check.result)&&check.source))
+  }else assert.equal(e.status,'partial')
   assert.match(e.source,/^https:\/\/learn\.adafruit\.com\//)
   if(e.fields.operatingVoltage)assert.ok(e.fields.operatingVoltage.normalized.minimum<=e.fields.operatingVoltage.normalized.maximum)
   else assert.ok(e.supplyRails.length>0||e.fields.controllerGpios||e.fields.passThrough||e.fields.measurementRange||e.fields.boardSupply)

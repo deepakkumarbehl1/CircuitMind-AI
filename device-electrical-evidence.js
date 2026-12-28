@@ -809,7 +809,79 @@
    terminalVoltageLimits:[{positiveId:'7',negativeId:'4',maximum:b.absolute,source:absolute}],
    unknownFields:['actual input common-mode and output headroom','application gain and loading','assembled board cooling']}
  }
+ function tlv700Evidence(p){
+  const signature=root.CircuitMindPinSignature||(typeof require==='function'?require('./pin-agreement-signature'):null)
+  const names=['VIN','GND','EN','NC','VOUT'],asset='/assets/parts/e46d060954de459990cab379a39897c13e48786f473aade1aa66acf8b739aeb0.svg'
+  if(!signature||p.name!=='TLV70018DCKR'||p.variant!=='sparkfun-kicad:TLV70018DCKR:SparkFun-Semiconductor-Standard:SOT-353'||
+   p.assetStatus!=='generated-package'||p.asset!==asset||p.pads.length!==5||
+   signature(p.pads.map(q=>[q.id,q.label,q.x,q.y]))!=='686ebb6541e1fe9b'||
+   names.some((name,i)=>p.pads.find(q=>q.id===String(i+1))?.label!==name))return null
+  const doc='https://www.ti.com/lit/ds/symlink/tlv700.pdf',pins=doc+'#page=4',limits=doc+'#page=5',capacitors=doc+'#page=13'
+  const field=(value,source,ratingType,condition,normalized)=>({value,source,ratingType,condition,...(normalized?{normalized}:{})})
+  return {identity:p.name,variant:p.variant,componentKind:'bare-ic',source:pins,
+   sources:[pins,limits,doc+'#page=6',capacitors,doc+'#page=33'],status:'partial',conflicts:[],
+   documentedLabels:Object.fromEntries(names.map((name,i)=>[String(i+1),name])),
+   documentedKinds:{'1':'power','2':'ground','3':'input','4':'nc','5':'power'},
+   packagePinout:{scope:'manufacturer-package-pinout',source:pins,matchedPins:5,totalPins:5,
+    signature:signature(p.pads.map(q=>[q.id,names[Number(q.id)-1],q.x,q.y]))},
+   fields:{pinFunctions:field(Object.fromEntries(names.map((name,i)=>[String(i+1),name])),pins,'manufacturer-pinout'),
+    operatingVoltage:field('2–5.5 V',limits,'recommended-operating','VIN to GND.',{minimum:2,maximum:5.5,unit:'V'}),
+    outputVoltage:field('1.8 V nominal; ±2% over specified junction temperature',doc+'#page=6','characterized-range','Requires sufficient input headroom and specified output capacitance.'),
+    outputCurrent:field('0–200 mA',limits,'recommended-operating','Output load current; current limit is not a continuous load rating.'),
+    supplyAbsolute:field('VIN −0.3 to 6 V',limits,'absolute-maximum','Stress limit only.'),
+    enableThresholds:field('EN high ≥0.9 V; low ≤0.4 V',pins,'manufacturer-pinout','EN maximum also depends on VIN.'),
+    junctionOperating:field('−40 to 125 °C',doc+'#page=6','recommended-operating'),
+    interfaces:field(['Analog fixed-output linear regulator','Active-high enable'],pins,'manufacturer-interface'),
+    supportingCircuitry:field('Output capacitor effective capacitance ≥0.1 µF and ESR <200 mΩ; 1 µF ceramic recommended. Input bypass is conditional.',capacitors,'application-guidance')},
+   supplyRails:[{pinIds:['1'],groundIds:['2'],minimum:2,maximum:5.5,source:limits}],
+   requiredConnections:{pinIds:['1','2','5'],source:pins},
+   terminalVoltageLimits:[{positiveId:'1',negativeId:'2',minimum:-.3,maximum:6,source:limits}],
+   supportingRequirements:[{kind:'decoupling-capacitor',classification:'required',value:'≥0.1 µF effective',requiredPads:['5','2'],nonpolar:true,
+    source:capacitors,specification:'Effective output capacitance ≥0.1 µF under bias and temperature; ESR <200 mΩ'},
+    {kind:'decoupling-capacitor',classification:'conditional',value:'0.1–1 µF',requiredPads:['1','2'],nonpolar:true,
+     source:doc+'#page=14',condition:'Input source impedance >2 Ω or long supply wiring / fast load transients',
+     specification:'Input bypass near IN when input network requires it'}],
+   unknownFields:['actual input headroom and output load','assembled board cooling','input source impedance','manufacturing suitability'],
+   conditions:['Generated package projection; regulator stability depends on effective capacitor value and ESR.']}
+ }
+ function mcp1700Evidence(p){
+  const signature=root.CircuitMindPinSignature||(typeof require==='function'?require('./pin-agreement-signature'):null)
+  const asset='/assets/parts/a2569bcd7bbefcec6526477a9661c143e539e14719c160c299ffabd4483ad0fd.svg'
+  if(!signature||p.name!=='MCP1700-3302E/TO'||p.variant!=='digikey-kicad:Microchip Technology:MCP1700-3302E/TO:digikey-footprints:TO-92-3'||
+   p.assetStatus!=='generated-package'||p.asset!==asset||p.pads.length!==3||
+   signature(p.pads.map(q=>[q.id,q.label,q.x,q.y]))!=='1351fa93b1a00739'||
+   [['1','GND'],['2','VIN'],['3','VOUT']].some(([id,label])=>p.pads.find(q=>q.id===id)?.label!==label))return null
+  const doc='https://www.microchip.com/content/dam/mchp/documents/APID/ProductDocuments/DataSheets/MCP1700-Data-Sheet-20001826F.pdf'
+  const pins=doc+'#page=11',limits=doc+'#page=3',support=doc+'#page=14'
+  const field=(value,source,ratingType,condition,normalized)=>({value,source,ratingType,condition,...(normalized?{normalized}:{})})
+  return {identity:p.name,variant:p.variant,componentKind:'bare-ic',source:pins,
+   sources:[pins,limits,doc+'#page=5',support,doc+'#page=24',doc+'#page=29'],status:'partial',conflicts:[],
+   documentedLabels:{'1':'GND','2':'VIN','3':'VOUT'},documentedKinds:{'1':'ground','2':'power','3':'power'},
+   packagePinout:{scope:'manufacturer-package-pinout',source:pins,matchedPins:3,totalPins:3,
+    signature:signature(p.pads.map(q=>[q.id,q.label,q.x,q.y]))},
+   fields:{pinFunctions:field({'1':'GND','2':'VIN','3':'VOUT'},pins,'manufacturer-pinout'),
+    operatingVoltage:field('2.3–6 V',limits,'recommended-operating','3.3 V regulation additionally requires VIN ≥ 3.3 V + output tolerance + load-dependent dropout.',
+     {minimum:2.3,maximum:6,unit:'V'}),
+    outputVoltage:field('3.3 V nominal; ±3% over specified junction range',doc+'#page=29','characterized-range','Requires adequate input headroom.'),
+    outputCurrent:field('0–250 mA continuous for output ≥2.5 V',support,'recommended-operating','Thermal derating and input/output differential apply.'),
+    supplyAbsolute:field('6.5 V maximum input',limits,'absolute-maximum','Stress limit only.'),
+    junctionOperating:field('−40 to 125 °C',doc+'#page=5','recommended-operating'),
+    interfaces:field(['Analog fixed-output linear regulator'],pins,'manufacturer-interface'),
+    supportingCircuitry:field('At least 1 µF output capacitor, ESR 0–2 Ω; input capacitance depends on source impedance and load.',support,'application-guidance')},
+   supplyRails:[{pinIds:['2'],groundIds:['1'],minimum:2.3,maximum:6,source:limits}],
+   requiredConnections:{pinIds:['1','2','3'],source:pins},
+   terminalVoltageLimits:[{positiveId:'2',negativeId:'1',maximum:6.5,source:limits}],
+   supportingRequirements:[{kind:'decoupling-capacitor',classification:'required',value:'≥1 µF',requiredPads:['3','1'],nonpolar:true,
+    source:support,specification:'Output capacitor at least 1 µF, ESR 0–2 Ω'},
+    {kind:'decoupling-capacitor',classification:'conditional',value:'1 µF typical',requiredPads:['2','1'],nonpolar:true,
+     source:support,condition:'Input source impedance, proximity and load current require local capacitance',
+     specification:'Input capacitor sized for source and load'}],
+   unknownFields:['actual input headroom and load-dependent dropout','assembled board cooling','manufacturing suitability'],
+   conditions:['Generated TO-92 projection. The 2.3 V family minimum does not guarantee 3.3 V output regulation.']}
+ }
  function evidenceFor(p){
+  if(p?.id==='physical:a644512851dd9c3764f7')return tlv700Evidence(p)
+  if(p?.id==='physical:4b01d2f4a8d4e8855cbd')return mcp1700Evidence(p)
   if(axialDiodes[p?.id])return axialDiodeEvidence(p)
   if(instrumentation[p?.id])return instrumentationEvidence(p)
   if(microchipAmps[p?.id])return microchipAmpEvidence(p)
@@ -1683,6 +1755,16 @@
    if(Math.abs(pitchMm-g.pitchMm)>.02||Math.abs(ac-expected)>.02||Math.abs(bc-expected)>.02)return null
    return {pitchMm,landRowMm:g.landRowMm}
   }
+  if(g.kind==='staggered5'){
+   if(g.count!==5||p.pads.length!==5||![g.pitchMm,g.rowSpacingMm].every(n=>Number.isFinite(n)&&n>0))return null
+   const [a,b,c,d,e]=['1','2','3','4','5'].map(pad)
+   if([a,b,c,d,e].some(v=>!v))return null
+   const leftPitch=distance(a,b),leftPitch2=distance(b,c),rightPitch=distance(d,e)
+   const rowSpacingMm=distance(a,e),centerError=distance(b,{x:d.x,y:(d.y+e.y)/2})
+   if([leftPitch,leftPitch2].some(v=>Math.abs(v-g.pitchMm)>.02)||Math.abs(rightPitch-2*g.pitchMm)>.02||
+    Math.abs(rowSpacingMm-g.rowSpacingMm)>.02||Math.abs(centerError-g.rowSpacingMm)>.02)return null
+   return {pitchMm:leftPitch,rowSpacingMm,centerSpanMm:centerError}
+  }
   if(g.kind==='linear'){
    const a=pad(g.first),b=pad(g.next),c=pad(g.last)
    if(g.count!==3||!a||!b||!c||!Number.isFinite(g.pitchMm)||g.pitchMm<=0)return null
@@ -1777,7 +1859,7 @@
    'current-guidance','Check absolute limits and characterized operating conditions separately.')
   e.fields.function=field(r.functionText,r.source+'#page='+(r.functionPage||3),'manufacturer-function','Device function.')
   e.fields[r.supportField||'bypass']=field(r.bypassText||'0.1 µF local supply bypass recommended',r.bypassSource||r.source,'application-guidance',r.bypassCondition||'Place near VCC and return.')
-  e.supportingRequirements=r.support?r.support.map(s=>({...s,source:r.bypassSource})):[{kind:'decoupling-capacitor',classification:'recommended',value:'100 nF',
+  e.supportingRequirements=r.support?r.support.map(s=>({...s,source:s.source||r.bypassSource})):[{kind:'decoupling-capacitor',classification:'recommended',value:'100 nF',
    requiredPads:r.supplyPins.slice(),nonpolar:true,source:r.bypassSource||r.source,
    condition:r.bypassCondition,specification:'Local 0.1 µF bypass capacitor'}]
   e.status='verified'
@@ -1880,6 +1962,67 @@
  for(const [id,exposedPadId] of [['physical:50f47ca62de42eec2b86','37'],['physical:aa42ce021db37ca55f34','49'],['physical:59bbe971a7f1aa5c3084','29'],['physical:43709ce3cc5aedaa30e2','29'],['physical:0e8a93f6de1efd325064','49']]){
   if(manufacturerReviews[id]?.geometry)Object.assign(manufacturerReviews[id].geometry,{allowIrregularPerimeter:true,exposedPadId})
   if(manufacturerReviews[id])manufacturerReviews[id].signature=manufacturerReviews[id].runtimeSignature
+ }
+ manufacturerReviews['physical:a644512851dd9c3764f7']={
+  name:'TLV70018DCKR',variant:'sparkfun-kicad:TLV70018DCKR:SparkFun-Semiconductor-Standard:SOT-353',
+  asset:'/assets/parts/e46d060954de459990cab379a39897c13e48786f473aade1aa66acf8b739aeb0.svg',
+  signature:'686ebb6541e1fe9b',manufacturerHost:'www.ti.com',source:'https://www.ti.com/lit/ds/symlink/tlv700.pdf',
+  revision:'SLVSA00E Rev E, April 2015; TLV70018DCKR SC70 (DCK) 5-pin; DCK0005A drawing 4214834/G, November 2024',
+  thermal:[307.6,79.1],thermalPage:5,functionPage:1,functionText:'Fixed 1.8 V, 200 mA low-dropout regulator with enable',
+  currentField:'outputCurrentGuidance',currentPage:5,
+  currentText:'0–200 mA recommended output load; 220–860 mA current limit is not a continuous operating rating',
+  supplyPins:['1','2'],supportField:'supportingCircuitry',bypassSource:'https://www.ti.com/lit/ds/symlink/tlv700.pdf#page=13',
+  bypassText:'Effective output capacitance at least 0.1 µF with ESR below 200 mΩ; input bypass depends on source impedance',
+  bypassCondition:'Account for capacitor bias, temperature and ESR. Input bypass is conditional on the supply network.',
+  support:[{kind:'decoupling-capacitor',classification:'required',value:'≥0.1 µF effective',requiredPads:['5','2'],nonpolar:true,
+   specification:'Effective output capacitance ≥0.1 µF under bias and temperature; ESR <200 mΩ'},
+   {kind:'decoupling-capacitor',classification:'conditional',value:'0.1–1 µF',requiredPads:['1','2'],nonpolar:true,
+    source:'https://www.ti.com/lit/ds/symlink/tlv700.pdf#page=14',
+    condition:'Input source impedance >2 Ω or long supply wiring / fast load transients',specification:'Input bypass near IN when required'}],
+  geometry:{kind:'staggered5',pitchMm:.65,rowSpacingMm:1.6,count:5},
+  checks:{
+   identity:{section:'Package option addendum, orderable devices',detail:'TLV70018DCKR is the 1.8 V, SC70 DCK five-pin tape-and-reel option'},
+   revision:{section:'Datasheet cover and DCK drawing',detail:'SLVSA00E Rev E; package drawing DCK0005A 4214834/G'},
+   artwork:{section:'DCK0005A package outline, page 33',detail:'Generated SOT-353 package projection; 0.65 mm pitch and five terminal centers checked; assembly land pattern remains separate'},
+   pinout:{section:'Section 5, pin functions, page 4',detail:'Pins 1 IN, 2 GND, 3 EN, 4 NC, 5 OUT'},
+   operatingLimits:{section:'Section 6.3, page 5',detail:'VIN 2–5.5 V, output 0–200 mA; 1.8 V fixed order code'},
+   absoluteLimits:{section:'Section 6.1, page 5',detail:'VIN −0.3 to 6 V is an absolute stress limit'},
+   current:{section:'Sections 6.3 and 6.5, pages 5–6',detail:'200 mA recommended load; current-limit threshold is not a load rating'},
+   thermal:{section:'Section 6.4, page 5',detail:'DCK θJA 307.6 °C/W and θJC(top) 79.1 °C/W, reference package conditions'},
+   interfaces:{section:'Section 5, page 4',detail:'Analog linear regulator with active-high enable; no digital bus'},
+   supportingCircuitry:{section:'Section 8.2.2.1, pages 13–14',detail:'Effective output capacitance at least 0.1 µF and ESR below 200 mΩ; input bypass conditional'}
+  }
+ }
+ manufacturerReviews['physical:4b01d2f4a8d4e8855cbd']={
+  name:'MCP1700-3302E/TO',variant:'digikey-kicad:Microchip Technology:MCP1700-3302E/TO:digikey-footprints:TO-92-3',
+  asset:'/assets/parts/a2569bcd7bbefcec6526477a9661c143e539e14719c160c299ffabd4483ad0fd.svg',
+  signature:'1351fa93b1a00739',manufacturerHost:'www.microchip.com',
+  source:'https://www.microchip.com/content/dam/mchp/documents/APID/ProductDocuments/DataSheets/MCP1700-Data-Sheet-20001826F.pdf',
+  revision:'DS20001826F Rev F, December 2020; MCP1700-3302E/TO 3.3 V TO-92, drawing C04-101 Rev C',
+  thermal:[92,74],thermalPage:5,functionPage:1,functionText:'Fixed 3.3 V low-quiescent-current linear regulator',
+  currentField:'outputCurrentGuidance',currentPage:14,
+  currentText:'Up to 250 mA continuous for output ≥2.5 V, subject to input/output differential and junction temperature',
+  supplyPins:['2','1'],supportField:'supportingCircuitry',
+  bypassSource:'https://www.microchip.com/content/dam/mchp/documents/APID/ProductDocuments/DataSheets/MCP1700-Data-Sheet-20001826F.pdf#page=14',
+  bypassText:'Minimum 1 µF output capacitor with ESR 0–2 Ω; input capacitor depends on source and load',
+  bypassCondition:'Determine actual input capacitance from source impedance, proximity and load current.',
+  support:[{kind:'decoupling-capacitor',classification:'required',value:'≥1 µF',requiredPads:['3','1'],nonpolar:true,
+   specification:'Output capacitor at least 1 µF, ESR 0–2 Ω'},
+   {kind:'decoupling-capacitor',classification:'conditional',value:'1 µF typical',requiredPads:['2','1'],nonpolar:true,
+    condition:'Input source impedance, proximity and load current require local capacitance',specification:'Input capacitor sized for source and load'}],
+  geometry:{kind:'linear',first:'1',next:'2',last:'3',pitchMm:1.27,count:3},
+  checks:{
+   identity:{section:'Product identification, page 29',detail:'MCP1700-3302E/TO is 3.3 V, extended grade, TO-92 three-lead'},
+   revision:{section:'Appendix A and package drawing, pages 24 and 27',detail:'DS20001826F Rev F; TO-92 drawing C04-101 Rev C'},
+   artwork:{section:'TO-92 outline, pages 23–24',detail:'Generated TO-92 projection; 0.050 inch (1.27 mm) lead pitch checked against package outline'},
+   pinout:{section:'Table 3-1, page 11',detail:'TO-92 pin 1 GND, pin 2 VIN, pin 3 VOUT'},
+   operatingLimits:{section:'Electrical characteristics, page 3',detail:'VIN 2.3–6 V; 3.3 V output needs additional load-dependent dropout headroom'},
+   absoluteLimits:{section:'Absolute maximum ratings, page 3',detail:'6.5 V input is a stress limit, not operating voltage'},
+   current:{section:'Section 5.2, page 14',detail:'250 mA continuous for output ≥2.5 V; thermal conditions still matter'},
+   thermal:{section:'Temperature specifications, page 5',detail:'TO-92 θJA 92 °C/W and θJC(top) 74 °C/W on reference test board'},
+   interfaces:{section:'Table 3-1, page 11',detail:'Three-terminal analog linear regulator'},
+   supportingCircuitry:{section:'Sections 5.1 and 5.2, pages 13–14',detail:'Output capacitor at least 1 µF, ESR 0–2 Ω; input capacitance is contextual'}
+  }
  }
  const api={evidenceFor:reviewedEvidenceFor,landPatterns,compareLandPattern,manufacturerReviews,reviewGeometry,reviewLandOverlap,applyManufacturerReview}
  if(typeof module!=='undefined')module.exports=api
