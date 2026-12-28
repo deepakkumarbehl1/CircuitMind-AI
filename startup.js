@@ -87,6 +87,23 @@ $('scanProject').onclick=()=>{
 
 startCircuitMind()
 
+// The shell can finish mounting before a slow canvas script has painted. Do a
+// bounded recovery pass so a valid empty project never looks like a dead page.
+function verifyCanvasMount(){
+ const map=document.getElementById('map')
+ if(!map||document.documentElement.dataset.startup!=='ready')return
+ const ready=Boolean(window.CircuitMindCanvasReady),painted=Boolean(map.querySelector('svg'))
+ if(ready&&!painted){
+  try{window.renderCanvas?.();window.fitCanvas?.()}catch(error){console.warn('CircuitMind canvas recovery failed',error)}
+ }
+ if(!map.querySelector('svg')){
+  document.documentElement.dataset.canvas='degraded'
+  const status=document.getElementById('startupStatus')
+  if(status){status.hidden=false;status.textContent=window.CircuitMindCanvasStarted?'Canvas could not finish drawing. Reload to retry; saved project data is unchanged.':'Canvas module is still loading. Reload to retry; saved project data is unchanged.'}
+ }else document.documentElement.dataset.canvas='ready'
+}
+requestAnimationFrame(()=>setTimeout(verifyCanvasMount,0))
+
 requestAnimationFrame(()=>setTimeout(async()=>{
  if(document.documentElement.dataset.startup!=='ready')return
  const failures=[]

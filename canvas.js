@@ -1,4 +1,5 @@
 // One canvas for documented boards, imported symbols and legacy projects.
+if(typeof window!=='undefined')window.CircuitMindCanvasStarted=true
 let gesture=null,selectedPad=null,previewPoint=null,previewTarget=null,selectionBox=null,selectedWire=null,multiSelectMode=false
 const selectedParts=new Set()
 if(typeof window!=='undefined')window.CircuitMindCanvasSelection=selectedParts
@@ -993,5 +994,10 @@ if($('boardMenu'))for(const p of Parts.definitions)$('boardMenu').add(new Option
 if($('viewBoards'))$('viewBoards').onclick=()=>{$('library').open=true;$('filter').value='ESP32';$('vendor').value='built';library();$('filter').focus();$('filter').select()}
 
 renderCanvas()
-if(typeof window!=='undefined')window.chooseHardware=chooseHardware
+if(typeof window!=='undefined'){
+ window.chooseHardware=chooseHardware
+ window.renderCanvas=renderCanvas
+ window.fitCanvas=fit
+ window.CircuitMindCanvasReady=true
+}
 
