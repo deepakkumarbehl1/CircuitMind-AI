@@ -1,6 +1,6 @@
 # Current analog and thermal module follow-up
 
-**Latest measured batch:** exact IC verification now reports 148 fully verified profiles (140 devices, 8 boards), 1,068 partial and 4,888 unverified records across 6,104 searchable records; 1,216 source-backed profiles and 141 package pinout matches. The batch now includes LM7812CT, ST and ON Semiconductor analog variants, seven grade-specific legacy op-amps and the TI LM324/LM358 order-code batch. LM339DT remains partial because its source contains conflicting voltage evidence. Runtime evidence is consumed by the canonical audit. See [exact IC batch evidence](../competition/sessions/exact-ic-profile-batch.md). The grouped verification Goal remains active.
+**Latest measured batch:** exact IC verification now reports 148 fully verified profiles (140 devices, 8 boards), 1,068 partial and 4,888 unverified records across 6,104 searchable records; 1,216 source-backed profiles and 141 package pinout matches. The batch now includes the ST/ON Semiconductor/TI analog groups plus Microchip MCP6002-I/P and MCP6004-I/P. LM339DT remains partial because its source contains conflicting voltage evidence. Runtime evidence is consumed by the canonical audit. See [exact IC batch evidence](../competition/sessions/exact-ic-profile-batch.md). The grouped verification Goal remains active.
 
 ## Current manufacturer-profile batch
 

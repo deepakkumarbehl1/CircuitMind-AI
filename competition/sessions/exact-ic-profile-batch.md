@@ -12,13 +12,14 @@ This batch adds source-backed electrical reviews for three exact KiCad-derived p
 | LM393N, LM324N | ON Semiconductor PDIP-8/PDIP-14 | [ON Semiconductor LM393](https://www.onsemi.com/download/data-sheet/pdf/lm393-d.pdf), [ON Semiconductor LM324](https://www.onsemi.com/download/data-sheet/pdf/lm2902a-d.pdf) | Exact DIP comparator/op-amp pin maps, supply rails and source-backed limits |
 | LM358AN, LM358N, TL072IP, TL072CP, TL082IP, TL074CN, TL084CN | ON Semiconductor/TI PDIP op-amps | Manufacturer order-code datasheets recorded in the profile reviews | Exact dual/quad op-amp pin maps, package geometry and grade-specific supply/thermal evidence |
 | LM324N, LM324AN, LM324ADR, LM358P, LM358DR | Texas Instruments PDIP/SOIC op-amps | SLOS066AE and SLOS068AB order-code datasheets | Exact package pin mappings, supply rails, common-mode limits and runtime-label reconciliation |
+| MCP6002-I/P, MCP6004-I/P | Microchip PDIP-8/PDIP-14 | [Microchip MCP600x datasheet](https://www.microchip.com/content/dam/mchp/documents/MSLD/ProductDocuments/DataSheets/MCP6001-1R-1U-2-4-1-MHz-Low-Power-Op-Amp-DS20001733L.pdf) | Exact amplifier channels, supply pins, package geometry and industrial-grade operating evidence |
 
 The importer keeps package coordinates from the physical registry and validates pitch, row spacing, pin count and label order before the profile becomes `verified`. The TB6612 review uses the measured 7.15 mm row spacing of the imported LSSOP artwork; this is not a generic package assumption.
 
 Verification:
 
-- `node --test device-electrical-evidence.test.js` — 37/37 passed.
-- `node tools/browser-exact-ic-batch.cjs` — twenty-one profiles opened in Circuit Studio, ten review checks per profile, screenshots generated, saved and reloaded with all twenty-one verified, zero page errors.
+- `node --test device-electrical-evidence.test.js` — 38/38 passed.
+- `node tools/browser-exact-ic-batch.cjs` — twenty-three profiles opened in Circuit Studio, ten review checks per profile, screenshots generated, saved and reloaded with all twenty-three verified, zero page errors.
 - Measured audit after this batch: 6,104 searchable records; 1,216 source-backed profiles; 148 fully verified profiles (140 devices, 8 boards); 1,068 partial; 4,888 unverified; 141 package pinout matches.
 
 These figures are a current audit snapshot, not a claim that every library record has been electrically verified. The remaining unverified queue is intentionally preserved for later grouped source review.

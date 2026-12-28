@@ -482,3 +482,11 @@ test('TI LM324 and LM358 order-code batch binds repaired runtime labels',()=>{
   assert.equal(e.verification.checks.pinout.result,'verified')
  }
 })
+
+test('Microchip MCP6002 and MCP6004 batches bind exact amplifier packages',()=>{
+ for(const [name,id] of [['MCP6002-I/P','physical:90f96ed7fb91440f9dcb'],['MCP6004-I/P','physical:197c76992d0e8eb0fe09']]){
+  const p=lib.search(name).find(x=>x.id===id),e=evidenceFor(p)
+  assert.equal(e?.status,'verified',name)
+  assert.equal(e.verification.checks.pinout.result,'verified')
+ }
+})
