@@ -27,7 +27,10 @@ async function main(){
    ['2N7000','physical:a08059010e77b0f15089'],
    ['FQP30N06L','physical:d431c9425a6d64b0c30f'],
    ['LM7805CT','physical:f91358d15b6516588345'],
-   ['NCP1117ST33T3G','physical:f55ed2f2a7818e2d1419']]
+   ['NCP1117ST33T3G','physical:f55ed2f2a7818e2d1419'],
+   ['2N3904BU','physical:d8680c274b94814bbd69'],['2N3904TA','physical:5099401afb40a82f0b91'],
+   ['2N3904TF','physical:85384ec553ab5ad6a872'],['BC33725TA','physical:501e863c2210172bbec4'],
+   ['BC33740TA','physical:aa05acad1d1ffb52f1c3']]
    .filter(([name])=>!process.argv[2]||process.argv.slice(2).includes(name))
   assert.ok(cases.length)
   for(const [name,id] of cases){
@@ -48,6 +51,8 @@ async function main(){
     name==='FQP30N06L'?'FQP30N06L Rev 7, November 2021':
     name==='LM7805CT'?'LM7805CT/D Rev 17, January 2023':
     name==='NCP1117ST33T3G'?'NCP1117 Rev 15, September 2024':
+    name.startsWith('2N3904')?'2N3904 Rev 12, January 2025; '+name+' TO-92':
+    name.startsWith('BC337')?'BC337 Rev 12, October 2021; '+name+' TO-92':
     name==='LD1117V33'?'DocID2572 Rev 38':
     '')), 'Inspector should show the reviewed document revision')
    assert.ok((await review.locator('a').first().getAttribute('href')).startsWith(

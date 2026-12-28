@@ -126,6 +126,24 @@ test('discrete transistor profiles retain asymmetric TO-18 and linear TO-92 geom
  }
 })
 
+test('onsemi 2N3904 and BC337 batches retain exact TO-92 mappings and source-backed limits',()=>{
+ for(const [name,id,current,voltage] of [
+  ['2N3904BU','physical:d8680c274b94814bbd69','200 mA',40],
+  ['2N3904TA','physical:5099401afb40a82f0b91','200 mA',40],
+  ['2N3904TF','physical:85384ec553ab5ad6a872','200 mA',40],
+  ['BC33725TA','physical:501e863c2210172bbec4','800 mA',45],
+  ['BC33740TA','physical:aa05acad1d1ffb52f1c3','800 mA',45]]){
+  const p=lib.search(name).find(p=>p.id===id),e=p.libraryElectricalEvidence
+  assert.equal(summarize(p).status,'verified')
+  assert.equal(e.verification.scope,'manufacturer-device-profile')
+  assert.equal(Object.keys(e.verification.checks).length,10)
+  assert.equal(e.fields.pinFunctions.value['2'],'Base')
+  assert.equal(e.fields.collectorCurrent.value,current)
+  assert.equal(e.terminalVoltageLimits[0].maximum,voltage)
+  assert.equal(evidenceFor({...p,variant:'other'}),null)
+ }
+})
+
 test('MOSFET profiles retain exact gate-drain-source limits and reject unproven gate drive',()=>{
  for(const [name,id,vds,current] of [['2N7000','physical:a08059010e77b0f15089',60,'200 mA'],['FQP30N06L','physical:d431c9425a6d64b0c30f',60,'32 A']]){
   const p=lib.search(name).find(p=>p.id===id),e=p.libraryElectricalEvidence
