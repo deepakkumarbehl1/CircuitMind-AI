@@ -2,7 +2,7 @@
 
 ## Current manufacturer-profile batch
 
-**Current batch update:** the grouped MCC 2N3904-AP/2N3906-AP BJT replay brings live coverage to 132 fully verified profiles (124 exact devices and 8 exact boards), with 1,084 partial and 4,888 unverified records across 6,104 searchable records and 1,216 source-backed variants. The browser batch now exercises six exact BJT order codes through the reusable evidence path; see [MCC BJT batch evidence](../competition/sessions/mcc-bjt-profile-batch.md).
+**Current batch update:** the grouped MCC 2N3904-AP/2N3906-AP BJT replay brings live coverage to 133 fully verified profiles (125 exact devices and 8 exact boards), with 1,083 partial and 4,888 unverified records across 6,104 searchable records and 1,216 source-backed variants. The browser batch now exercises six exact BJT order codes through the reusable evidence path; see [MCC BJT batch evidence](../competition/sessions/mcc-bjt-profile-batch.md).
 
 The latest independent mapping replay covers five pinned Adafruit PCB variants (AHT20, DS3231 STEMMA QT, ESP32-S3 Reverse TFT Feather, INA219 and PCF8523). All five source maps and browser placement/save/reload checks passed; port-net contacts remain explicitly location-unverified and are not counted as fully verified profiles. See [five-board mapping evidence](../competition/sessions/board-terminal-mapping-batch-5.md).
 
