@@ -10,6 +10,8 @@ This is the central additive index for the final Evidence Pack. Detailed records
 
 [Development workflow audit](../development/DEVELOPMENT_WORKFLOW_AUDIT_2026-12-22.md) records the confirmed runtime fixes, stale/unproven audit claims, focused tests and remaining packaging/browser limitations.
 
+[Canonical current electrical coverage](../development/ELECTRICAL_PROFILE_COVERAGE_CURRENT.md) separates the live 1,211/59/1,152/4,893 profile counts from preserved historical session snapshots.
+
 [Judge walkthrough](verification/visual-usability/judge-walkthrough/README.md) records the faulty-circuit finding, physical correction and supported firmware generation. [Release ZIP reproduction](../development/RELEASE_ZIP_REPRODUCTION_2026-12-28.md) records the archive hash, clean install commands and socket limitation.
 
 ## Current repository and records

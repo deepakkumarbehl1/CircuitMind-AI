@@ -73,7 +73,8 @@ else{
  if(i>=0&&!(await window.CircuitMindConfirm?.('Attach the selected evidence to this existing part and replace any earlier evidence?',{acceptLabel:'Replace evidence'})))return false
  const next=saved.slice()
  next[i<0?next.length:i]={role:0,url:profile.url,...next[i],name:profile.name,profile}
- localStorage.cmParts=JSON.stringify(next);saved=next
+ try{localStorage.cmParts=JSON.stringify(next)}catch{const notice=el('notice');if(notice)notice.textContent='Browser storage unavailable. Evidence was not saved.';return false}
+ saved=next
  el('vendor').value='saved';el('filter').value=profile.name.slice(0,120);library()
  return true
  }

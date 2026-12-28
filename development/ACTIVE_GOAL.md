@@ -1,5 +1,7 @@
 # Current analog and thermal module follow-up
 
+> **Canonical current coverage:** see [ELECTRICAL_PROFILE_COVERAGE_CURRENT.md](ELECTRICAL_PROFILE_COVERAGE_CURRENT.md). The live audit currently reports 1,211 source-backed variants, 59 fully verified manufacturer-device profiles, 1,152 partial profiles and 4,893 unverified records. Counts below are preserved dated session snapshots.
+
 Five exact Adafruit module variants now have source-bound pin guidance, including ADS1015 simulation. The audit reports 63 partial profiles, 33 verified devices and zero fully verified boards. The full manufacturer-verification goal remains open. [Evidence](../competition/sessions/analog-thermal-adc-evidence.md).
 
 # Current breakout supply follow-up

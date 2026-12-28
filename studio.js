@@ -1401,8 +1401,17 @@ $('cancelRecovery')?.addEventListener('click',()=>$('recoveryDialog')?.close())
 $('recoveryForm')?.addEventListener('submit',event=>{
  event.preventDefault();try{const snapshots=readSnapshots(),item=snapshots[Number($('snapshotPick').value)];if(!item)throw Error('Choose a saved snapshot.');const restored=decodeWorkspace(item.data);if(!isValidWorkspace(restored))throw Error('Snapshot failed workspace validation.');const source=restored.projects[restored.active];window.CircuitMindStudio.importProject(source);$('recoveryDialog').close();$('status').textContent='● Restored snapshot as '+project.name}catch(error){$('recoveryStatus').textContent='Recovery rejected: '+error.message}
 })
+function localAiOrigin(){
+ let candidate='http://localhost:11434'
+ try{candidate=window.localStorage?.cmOllamaEndpoint||candidate}catch{}
+ try{
+  const url=new URL(candidate)
+  if(!['http:','https:'].includes(url.protocol)||!['localhost','127.0.0.1','[::1]','::1'].includes(url.hostname))throw Error()
+  return url.origin
+ }catch{return 'http://localhost:11434'}
+}
 async function local(path,body){
- const res=await fetch('http://localhost:11434/api/'+path,{method:body?'POST':'GET',headers:body?{'Content-Type':'application/json'}:{},body:JSON.stringify(body),signal:AbortSignal.timeout(60000)})
+ const res=await fetch(localAiOrigin()+'/api/'+path,{method:body?'POST':'GET',headers:body?{'Content-Type':'application/json'}:{},body:body?JSON.stringify(body):undefined,signal:AbortSignal.timeout(60000)})
  if(!res.ok)throw Error()
  return res.json()
 }
