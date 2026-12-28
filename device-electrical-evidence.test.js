@@ -596,6 +596,9 @@ test('TI SN74LS logic batch binds exact PDIP-14 gate pinouts',()=>{
   assert.equal(e.fields.pinFunctions.value[p.pads[0].id],first);assert.equal(e.fields.pinFunctions.value[p.pads[6].id],'GND');assert.equal(e.fields.pinFunctions.value[p.pads[13].id],'VCC');assert.match(e.source,new RegExp(source+'\\.pdf'))
  }
 })
+test('Microchip MCP23017-E/SP binds the exact DIP-28 GPIO and I2C pinout',()=>{
+ const p=registry().search('MCP23017-E/SP').find(p=>p.id==='physical:2e413af9c91e910f65d5');assert.ok(p);const e=evidenceFor(p);assert.equal(e.status,'verified');assert.equal(e.identity,'MCP23017-E/SP');assert.equal(e.packagePinout.matchedPins,28);assert.equal(e.fields.pinFunctions.value[p.pads.find(q=>q.number==='9').id],'VDD');assert.equal(e.fields.pinFunctions.value[p.pads.find(q=>q.number==='10').id],'VSS');assert.equal(e.i2cPins.sdaId,p.pads.find(q=>q.number==='13').id);assert.equal(e.i2cPins.sclId,p.pads.find(q=>q.number==='12').id);assert.match(e.source,/20001952C\.pdf/)
+})
 
 test('TI ULN2003ADR binds the exact SOIC-16 sink-driver package',()=>{
  const p=registry().search('ULN2003ADR').find(p=>p.id==='physical:7369a43a265bb1ef1ae4')

@@ -462,3 +462,7 @@ TI `SN74LS14N` PDIP-14 is source-verified from the official SN74LS14 datasheet. 
 ### Latest grouped logic continuation — SN74LS00N / SN74LS02N / SN74LS08N / SN74LS32N
 
 Four TI PDIP-14 logic variants are now source-verified through the reusable configuration-driven review path: NAND, NOR, AND and OR gate families. Exact gate pin labels, VCC/GND rails, TTL supply limits, thermal references and package geometry are bound to the physical definitions and participate in CircuitGuard. Focused verification passed 48/48. The dedicated browser batch passed all four profiles with ten review checks each, save/reload persistence and zero page errors. Latest audit: 6,104 searchable records, 1,229 source-backed profiles, 161 fully verified (153 devices and 8 boards), 1,068 partial, 4,875 unverified and 154 package pinout matches.
+
+### Microchip MCP23017 exact-profile continuation
+
+Microchip `MCP23017-E/SP` PDIP-28 is now source-verified from the official MCP23017 datasheet. Its 16 GPIO terminals, VDD/VSS, serial interface, address straps, reset and interrupt pins are mapped to the exact footprint and integrated with CircuitGuard. Focused verification passed 49/49; the dedicated browser profile passed ten review checks, save/reload persistence and zero page errors. Latest audit: 6,104 searchable records, 1,230 source-backed profiles, 162 fully verified (154 devices and 8 boards), 1,068 partial, 4,874 unverified and 155 package pinout matches.

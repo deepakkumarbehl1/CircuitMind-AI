@@ -8,6 +8,10 @@ TI `SN74LS14N` PDIP-14 is now source-verified from the official [SN74LS14 datash
 
 The reusable exact-package path now verifies four additional TI PDIP-14 order codes: `SN74LS00N` (NAND), `SN74LS02N` (NOR), `SN74LS08N` (AND) and `SN74LS32N` (OR). Their documented gate pin maps, VCC/GND rails, TTL supply limits, thermal reference and exact package geometry are source-bound through one generic configuration-driven review path. Focused verification passed 48/48. `node tools/browser-ls-logic-batch.cjs` exercised all four profiles, ten review checks each, save/reload persistence and zero page errors. Latest audit: 6,104 searchable records, 1,229 source-backed profiles, 161 fully verified (153 devices and 8 boards), 1,068 partial, 4,875 unverified and 154 package pinout matches.
 
+### Microchip MCP23017 continuation
+
+The same exact-package path now verifies Microchip `MCP23017-E/SP` PDIP-28 from the official [MCP23017 datasheet](https://ww1.microchip.com/downloads/aemDocuments/documents/OTH/ProductDocuments/DataSheets/20001952C.pdf). Its 16 GPIO terminals, VDD/VSS, serial pins, address straps and reset/interrupt pins are mapped to the exact footprint and integrated with CircuitGuard. Focused verification passed 49/49. `node tools/browser-mcp23017-profile.cjs` passed the inspector review, ten checks, save/reload persistence and zero page errors. Latest audit: 6,104 searchable records, 1,230 source-backed profiles, 162 fully verified (154 devices and 8 boards), 1,068 partial, 4,874 unverified and 155 package pinout matches.
+
 This batch adds source-backed electrical reviews for three exact KiCad-derived package variants through the shared manufacturer-review path.
 
 | Component | Exact variant | Source | Review scope |

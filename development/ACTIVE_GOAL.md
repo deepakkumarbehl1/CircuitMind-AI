@@ -696,6 +696,8 @@ TI SN74LS14N PDIP-14 is now verified from the official SN74LS14 datasheet. Focus
 
 Latest grouped logic batch: TI SN74LS00N, SN74LS02N, SN74LS08N and SN74LS32N PDIP-14 variants are verified through one reusable configuration-driven path. Focused tests are 48/48; the dedicated browser batch passed all four profiles with persistence, ten review checks each and zero page errors. Latest audit: 6,104 searchable, 1,229 source-backed, 161 fully verified (153 devices, 8 boards), 1,068 partial and 4,875 unverified, with 154 package pinout matches. The broader queue remains active and unverified records remain unpromoted.
 
+Latest continuation: Microchip MCP23017-E/SP PDIP-28 is verified from the official datasheet, including 16 GPIO, VDD/VSS, serial pins, address straps, reset and interrupt terminals. Focused tests are 49/49; the dedicated browser profile passed review, persistence and zero page errors. Latest audit: 6,104 searchable, 1,230 source-backed, 162 fully verified (154 devices, 8 boards), 1,068 partial and 4,874 unverified, with 155 package pinout matches. Continue grouped authoritative verification; do not claim full-library electrical verification.
+
 
 ## Release integration follow-up
 
