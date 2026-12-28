@@ -144,6 +144,16 @@ test('onsemi 2N3904 and BC337 batches retain exact TO-92 mappings and source-bac
  }
 })
 
+test('additional onsemi BJT batch uses lazy registry refresh and exact TO-92 evidence',()=>{
+ for(const [name,id,current,voltage] of [['2N3904TFR','physical:29da1ef1a604c8dba1b0','200 mA',40],['BC546BTA','physical:fc497550bcdf75ce7233','100 mA',65],['BC548BTA','physical:9ab2b7e33fede09bcccd','100 mA',30],['BC548CTA','physical:37bfa1dbd3bd638a930e','100 mA',30]]){
+  const p=lib.search(name).find(p=>p.id===id),e=p.libraryElectricalEvidence
+  assert.equal(summarize(p).status,'verified');assert.equal(e.verification.scope,'manufacturer-device-profile')
+  assert.equal(Object.keys(e.verification.checks).length,10);assert.equal(e.fields.pinFunctions.value['2'],'Base')
+  assert.equal(e.fields.collectorCurrent.value,current);assert.equal(e.terminalVoltageLimits[0].maximum,voltage)
+  assert.equal(evidenceFor({...p,variant:'other'}),null)
+ }
+})
+
 test('MOSFET profiles retain exact gate-drain-source limits and reject unproven gate drive',()=>{
  for(const [name,id,vds,current] of [['2N7000','physical:a08059010e77b0f15089',60,'200 mA'],['FQP30N06L','physical:d431c9425a6d64b0c30f',60,'32 A']]){
   const p=lib.search(name).find(p=>p.id===id),e=p.libraryElectricalEvidence
