@@ -24,6 +24,8 @@ The grouped [Central/MCC PNP batch](sessions/bjt-profile-batch-pnp-external.md) 
 
 The grouped [onsemi PNP TO-92/SOT-23 batch](sessions/bjt-profile-batch-pnp-sot23.md) adds exact BC32725TA, BC557BTA and MMBT3906 variants with source-backed pin functions, polarity-aware emitter/collector limits and measured package geometry. All three package audits and browser persistence checks passed. Live coverage is now 107 verified profiles (99 devices, 8 boards).
 
+The [five-board terminal-mapping batch](sessions/board-terminal-mapping-batch-5.md) replays the pinned AHT20, DS3231 STEMMA QT, ESP32-S3 Reverse TFT Feather, INA219 and PCF8523 PCB sources. Source tests passed 5/5 and the browser placed, inspected, saved and reloaded all five exact variants. Header positions are source-matched; port-net contacts remain explicitly location-unverified and therefore do not inflate the fully verified electrical-profile count.
+
 The 2026-12-22 workflow audit confirmed and corrected bracketed IPv6 host parsing and added a bounded `/health` liveness response with focused server tests. Cache ordering, scrypt bounds, cookie policy, rate limits and Arduino CLI detection were inspected and retained because existing tests and implementation evidence support them. The repository root now carries the owner-selected Apache License 2.0 while third-party component licenses remain separately attributed.
 
 ## Judge-facing lifecycle evidence
