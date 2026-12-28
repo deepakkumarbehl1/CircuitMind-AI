@@ -365,3 +365,14 @@ test('grouped Nexperia SOT-23 BJT variants preserve their exact base/emitter map
   assert.equal(evidenceFor({...p,variant:'other'}),null)
  }
 })
+
+test('grouped MCC formed-lead BJT variants preserve NPN and PNP polarity',()=>{
+ for(const [name,id] of [['2N3904-AP','physical:675b029373401d65cb03'],['2N3906-AP','physical:8c4e32137430947dedbd']]){
+  const p=lib.search(name).find(x=>x.id===id),e=p.libraryElectricalEvidence
+  assert.equal(summarize(p).status,'verified')
+  assert.equal(e.fields.pinFunctions.value['2'],'Base')
+  assert.equal(e.fields.pinFunctions.value['3'],'Collector')
+  assert.equal(e.fields.pinFunctions.value['1'],'Emitter')
+  assert.equal(evidenceFor({...p,variant:'other'}),null)
+ }
+})

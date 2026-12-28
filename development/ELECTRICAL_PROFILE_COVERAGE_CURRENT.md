@@ -14,10 +14,10 @@ Current measured counts:
 | --- | ---: |
 | Searchable physical records | 6,104 |
 | Source-backed exact variants | 1,215 |
-| Fully verified manufacturer-device profiles | 123 |
+| Fully verified manufacturer-device profiles | 124 |
 | Fully verified manufacturer-board profiles | 8 |
-| Fully verified profiles (device + board) | 131 |
-| Partial source-backed profiles | 1,085 |
+| Fully verified profiles (device + board) | 132 |
+| Partial source-backed profiles | 1,084 |
 | Unverified records | 4,888 |
 
 “Source-backed” means at least one profile field has a traceable HTTPS source. “Fully verified” additionally requires exact identity and revision, complete documented checks, manufacturer evidence, matching pin signatures and physical package or PCB proof. The eight board profiles are exact Adafruit breakout variants with pinned PCB revisions and terminal geometry; their IC absolute limits, total board current and thermal behavior remain explicitly unknown where the source does not publish them. Unknown fields remain unknown; no supplier listing or generic footprint is promoted to verified status.
@@ -31,6 +31,8 @@ The latest incremental batch verifies the exact TI TLV70018DCKR SC70 and Microch
 The latest grouped [BJT batch](../competition/sessions/bjt-profile-batch.md) verifies MCC 2N4401-AP and Nexperia BC847C,215 together. Both exact package mappings bind source-backed emitter/base/collector roles, voltage/current limits, thermal references and manufacturer review checks through the shared CircuitGuard bridge. The current audit is 129 fully verified profiles (121 devices and 8 boards), 1,087 partial and 4,888 unverified records.
 
 The follow-on [Nexperia BJT batch](../competition/sessions/nexperia-bjt-profile-batch.md) adds BC847B,215 and BC846B,215 with their distinct 45 V and 65 V VCEO limits and exact SOT-23 Base/Emitter/Collector mapping. The current audit is 131 fully verified profiles (123 devices and 8 boards), 1,085 partial and 4,888 unverified records.
+
+The grouped [MCC BJT batch](../competition/sessions/mcc-bjt-profile-batch.md) adds 2N3904-AP and 2N3906-AP with exact TO-92 formed-lead mapping and polarity-aware evidence. The current audit is 132 fully verified profiles (124 devices and 8 boards), 1,084 partial and 4,888 unverified records.
 
 The following STMicroelectronics batch verifies the exact standard-grade LD1117V33 TO-220 variant, including its output tab, characterized 3.3 V range and required 10 µF output capacitor. See [ST batch evidence](../competition/sessions/st-ld1117-profile-batch.md).
 
