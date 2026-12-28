@@ -417,3 +417,6 @@ The grouped [digital FET batch](sessions/digital-fet-profile-batch.md) verifies 
 ### Grouped BJT electrical-profile batch
 
 The reusable BJT review path now verifies MCC `2N4401-AP` and Nexperia `BC847C,215` together, with exact package geometry, source-backed emitter/base/collector labels, voltage/current limits and thermal references. Focused verification passed 26/26 and the isolated browser inspector/save/reload journey passed both profiles with 20 review checks and zero page errors. The current audit is 129 fully verified profiles (121 devices and 8 boards), 1,087 partial and 4,888 unverified records across 6,104 searchable records. See [`competition/sessions/bjt-profile-batch.md`](sessions/bjt-profile-batch.md).
+### Grouped Nexperia BJT variant batch
+
+The reusable BJT evidence path now also verifies Nexperia `BC847B,215` and `BC846B,215` together. Their distinct 45 V and 65 V VCEO limits, exact SOT-23 Base/Emitter/Collector mapping and source-backed manufacturer checks are integrated with CircuitGuard. The browser batch passed four total BJT profiles with persistence and zero page errors; current coverage is 131 fully verified profiles (123 devices and 8 boards), 1,085 partial and 4,888 unverified records. See [`competition/sessions/nexperia-bjt-profile-batch.md`](sessions/nexperia-bjt-profile-batch.md).

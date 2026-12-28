@@ -354,3 +354,14 @@ test('grouped BJT batch binds exact MCC and Nexperia source-backed limits',()=>{
   assert.equal(evidenceFor({...p,variant:'other'}),null)
  }
 })
+
+test('grouped Nexperia SOT-23 BJT variants preserve their exact base/emitter mapping',()=>{
+ for(const [name,id,vce] of [['BC847B,215','physical:125ceecfff7275133548',45],['BC846B,215','physical:cc7681bb5f6eac1bc6d7',65]]){
+  const p=lib.search(name).find(x=>x.id===id),e=p.libraryElectricalEvidence
+  assert.equal(summarize(p).status,'verified')
+  assert.equal(e.fields.pinFunctions.value['1'],'Base')
+  assert.equal(e.fields.pinFunctions.value['2'],'Emitter')
+  assert.match(e.fields.operatingVoltage.value,new RegExp(vce+' V'))
+  assert.equal(evidenceFor({...p,variant:'other'}),null)
+ }
+})

@@ -2,7 +2,7 @@
 
 ## Current manufacturer-profile batch
 
-**Current batch update:** the grouped 2N4401-AP / BC847C BJT replay raises live coverage to 129 fully verified profiles (121 exact devices and 8 exact boards), with 1,087 partial and 4,888 unverified records across 6,104 searchable records and 1,216 source-backed variants. Two exact order codes were verified together through the reusable BJT evidence path; see [BJT batch evidence](../competition/sessions/bjt-profile-batch.md).
+**Current batch update:** the grouped Nexperia BC847B/BC846B BJT replay raises live coverage to 131 fully verified profiles (123 exact devices and 8 exact boards), with 1,085 partial and 4,888 unverified records across 6,104 searchable records and 1,216 source-backed variants. Two exact order codes were verified together through the reusable BJT evidence path; see [Nexperia BJT batch evidence](../competition/sessions/nexperia-bjt-profile-batch.md).
 
 The latest independent mapping replay covers five pinned Adafruit PCB variants (AHT20, DS3231 STEMMA QT, ESP32-S3 Reverse TFT Feather, INA219 and PCF8523). All five source maps and browser placement/save/reload checks passed; port-net contacts remain explicitly location-unverified and are not counted as fully verified profiles. See [five-board mapping evidence](../competition/sessions/board-terminal-mapping-batch-5.md).
 
