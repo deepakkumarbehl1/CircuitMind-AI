@@ -4,7 +4,7 @@
 
 CircuitMind AI is an offline-first physical circuit workspace. The user-facing workflow is evidenced by the [production Studio verification](verification/visual-usability/current-goal/README.md), [Pre-built Studio journey](verification/prebuilt-studio/README.md), [virtual laboratory record](sessions/board-simulation-expansion.md), [firmware acceptance records](verification/visual-usability/physical-firmware/README.md), and [release integration audit](RELEASE_INTEGRATION_AUDIT.md). Deterministic CircuitGuard, power and dependency checks are source-backed in the [electrical acceptance matrix](../development/ELECTRICAL_SAFETY_ACCEPTANCE_MATRIX.md); Mentor and purchasing features are advisory and approval-gated. Browser, hardware, outbound-network and manufacturer-verification limits remain explicit in the linked records. The [Evidence Index](EVIDENCE_INDEX.md) is the navigation record; this pack is the consolidated narrative, not a second competing source of truth.
 
-**Current-count clarification:** the live electrical coverage audit is summarized in [ELECTRICAL_PROFILE_COVERAGE_CURRENT.md](../development/ELECTRICAL_PROFILE_COVERAGE_CURRENT.md): 6,104 searchable records, 1,214 source-backed variants, 89 fully verified manufacturer-device profiles, 8 fully verified boards, 1,117 partial profiles and 4,890 unverified records. Older counts in dated evidence entries remain historical snapshots and are not overwritten.
+**Current-count clarification:** the live electrical coverage audit is summarized in [ELECTRICAL_PROFILE_COVERAGE_CURRENT.md](../development/ELECTRICAL_PROFILE_COVERAGE_CURRENT.md): 6,104 searchable records, 1,214 source-backed variants, 93 fully verified manufacturer-device profiles, 8 fully verified boards, 1,113 partial profiles and 4,890 unverified records. Older counts in dated evidence entries remain historical snapshots and are not overwritten.
 
 The grouped [onsemi BJT batch](sessions/bjt-profile-batch.md) adds five exact 2N3904/BC337 variants with 5 package audits, 50 browser inspector/save/reload checks and zero page errors. Their voltage/current/thermal fields are source-backed, while actual base drive, duty cycle, SOA and thermal rise remain topology-dependent.
 
@@ -17,6 +17,8 @@ The third grouped [onsemi BJT batch](sessions/bjt-profile-batch-3.md) adds four 
 The post-batch full regression run passed 590/590 tests with zero failures; acceptance-gate validation reports 124 unique valid gates.
 
 The fourth grouped [onsemi NPN batch](sessions/bjt-profile-batch-4.md) adds four exact variants and passes 4/4 package audits plus 40/40 browser checks with persistence and zero page errors; live coverage is now 97 verified profiles (89 devices, 8 boards).
+
+The grouped [onsemi PNP batch](sessions/bjt-profile-batch-pnp.md) adds four polarity-aware exact variants and passes 4/4 package audits plus 40/40 browser checks with persistence and zero page errors; live coverage is now 101 verified profiles (93 devices, 8 boards).
 
 The 2026-12-22 workflow audit confirmed and corrected bracketed IPv6 host parsing and added a bounded `/health` liveness response with focused server tests. Cache ordering, scrypt bounds, cookie policy, rate limits and Arduino CLI detection were inspected and retained because existing tests and implementation evidence support them. The repository root now carries the owner-selected Apache License 2.0 while third-party component licenses remain separately attributed.
 

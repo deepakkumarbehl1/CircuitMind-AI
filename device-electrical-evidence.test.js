@@ -174,6 +174,17 @@ test('additional NPN package batch preserves exact TO-92 limits',()=>{
  }
 })
 
+test('PNP package batch preserves polarity-aware emitter/collector limits',()=>{
+ for(const [name,id,current,voltage] of [['2N3906TA','physical:21095d6b51caa67db377','200 mA',40],['2N3906TFR','physical:3b8ccc7b3b598ad822b7','200 mA',40],['2N4403BU','physical:761d67898f365455e481','600 mA',40],['2N4403TFR','physical:86d7e63c8004ee926100','600 mA',40]]){
+  const p=lib.search(name).find(p=>p.id===id),e=p.libraryElectricalEvidence
+  assert.equal(summarize(p).status,'verified');assert.equal(e.verification.scope,'manufacturer-device-profile')
+  assert.equal(Object.keys(e.verification.checks).length,10);assert.equal(e.fields.pinFunctions.value['2'],'Base')
+  assert.equal(e.fields.collectorCurrent.value,current);assert.equal(e.terminalVoltageLimits[0].positiveId,'1')
+  assert.equal(e.terminalVoltageLimits[0].negativeId,'3');assert.equal(e.terminalVoltageLimits[0].maximum,voltage)
+  assert.equal(evidenceFor({...p,variant:'other'}),null)
+ }
+})
+
 test('MOSFET profiles retain exact gate-drain-source limits and reject unproven gate drive',()=>{
  for(const [name,id,vds,current] of [['2N7000','physical:a08059010e77b0f15089',60,'200 mA'],['FQP30N06L','physical:d431c9425a6d64b0c30f',60,'32 A']]){
   const p=lib.search(name).find(p=>p.id===id),e=p.libraryElectricalEvidence
