@@ -72,3 +72,55 @@
   new MutationObserver(schedule).observe(findings,{childList:true,subtree:true});schedule()
  }
 })()
+
+/* Desktop rail resizing is intentionally generic: it operates on the shared
+   shell rails, not on any individual component or workspace. */
+;(function(){
+ const frame=document.getElementById('ideFrame'),component=document.getElementById('componentRail'),inspector=document.getElementById('inspectorRail')
+ if(!frame)return
+ const read=(key,fallback)=>{try{const value=Number(localStorage.getItem(key));return Number.isFinite(value)?value:fallback}catch{return fallback}}
+ const write=(key,value)=>{try{localStorage.setItem(key,String(Math.round(value)))}catch{} }
+ const clamp=(value,min,max)=>Math.max(min,Math.min(max,value))
+ const handle=(rail,side,config)=>{
+  if(!rail||rail.querySelector(':scope>.panel-resize-handle'))return
+  const control=document.createElement('div');control.className='panel-resize-handle';control.tabIndex=0
+  control.setAttribute('role','separator');control.setAttribute('aria-orientation','vertical');control.setAttribute('aria-label',config.label)
+  rail.append(control)
+  const set=value=>{
+   const next=Math.round(clamp(value,config.min,config.max))
+   if(config.kind==='inspector'){
+    document.documentElement.style.setProperty('--inspector-rail-width',next+'px');
+    frame.style.setProperty('grid-template-columns','minmax(0,1fr) '+next+'px','important');
+    control.setAttribute('aria-valuenow',String(next));write('cmInspectorRailWidth',next)
+   }else{
+    rail.style.width=next+'px';control.setAttribute('aria-valuenow',String(next));write('cmComponentRailWidth',next)
+   }
+  }
+  const initial=read(config.storage,config.initial);set(initial)
+  let drag=null
+  const stop=()=>{if(drag){drag=null;document.body.classList.remove('is-resizing-panel')}}
+  control.addEventListener('pointerdown',event=>{
+   if(event.button!==0)return
+   const start=rail.getBoundingClientRect();drag={pointer:event.pointerId,start:side==='left'?start.right:start.left,initial:config.kind==='inspector'?start.width:start.width}
+   control.setPointerCapture?.(event.pointerId);document.body.classList.add('is-resizing-panel');event.preventDefault()
+  })
+  control.addEventListener('pointermove',event=>{
+   if(!drag)return
+   const delta=event.clientX-(side==='left'?drag.start:drag.start)
+   set(side==='left'?drag.initial-delta:drag.initial+delta)
+  })
+  control.addEventListener('pointerup',stop);control.addEventListener('pointercancel',stop);control.addEventListener('lostpointercapture',stop)
+  control.addEventListener('keydown',event=>{
+   const step=event.shiftKey?32:8
+   if(event.key==='ArrowLeft'||event.key==='ArrowRight'){
+    event.preventDefault();const current=rail.getBoundingClientRect().width;const direction=side==='left'?-1:1;const amount=(event.key==='ArrowLeft'?-step:step)*direction;set(current+amount)
+   }else if(event.key==='Home'){event.preventDefault();set(config.min)}else if(event.key==='End'){event.preventDefault();set(config.max)}
+  })
+ }
+ handle(component,'right',{kind:'component',label:'Resize component library',storage:'cmComponentRailWidth',initial:344,min:250,max:520})
+ handle(inspector,'left',{kind:'inspector',label:'Resize inspector',storage:'cmInspectorRailWidth',initial:360,min:280,max:520})
+ window.addEventListener('resize',()=>{
+  const max=Math.max(280,Math.min(520,window.innerWidth-420));const current=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--inspector-rail-width'))||360
+  if(current>max)document.documentElement.style.setProperty('--inspector-rail-width',max+'px')
+ })
+})()
