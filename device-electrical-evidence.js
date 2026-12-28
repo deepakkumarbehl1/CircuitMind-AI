@@ -1107,6 +1107,7 @@
   if(p?.id==='physical:0c8910cd50c5bfc866ea')return oneN4007Evidence(p)
   if(p?.id==='physical:ee988f1a0f8c5de33912')return lm741Evidence(p)
   if(p?.id==='physical:63a22ee2222f8936f874')return tlv62569Evidence(p)
+  if(p?.id==='physical:4e4378813ed654563017')return mcp3008Evidence(p)
   if(fastDiodeBatch[p?.id])return fastDiodeEvidence(p)
   if(rectifierBatch[p?.id])return rectifierEvidence(p)
   if(axialDiodes[p?.id])return axialDiodeEvidence(p)
@@ -2160,6 +2161,30 @@
   return e
  }
  const deviceEvidenceFor=evidenceFor
+ function mcp3008Evidence(p){
+  const sig=root.CircuitMindPinSignature||(typeof require==='function'?require('./pin-agreement-signature'):null)
+  const asset='/assets/parts/cf169d3a074fbd6be3f017e5205619e9cd1222ac0ec380e705069bc493dbeb9a.svg'
+  const rawSignatures=['750d24595b4db935','d6c16075f2d711b5']
+  if(!sig||p?.id!=='physical:4e4378813ed654563017'||p.name!=='MCP3008-I/P'||p.variant!=='digikey-kicad:Microchip Technology:MCP3008-I/P:digikey-footprints:DIP-16_W7.62mm'||p.asset!==asset||p.assetStatus!=='generated-package'||p.pads?.length!==16||!rawSignatures.includes(sig(p.pads.map(q=>[q.id,q.label,q.x,q.y]))))return null
+  const doc='https://ww1.microchip.com/downloads/aemDocuments/documents/OTH/ProductDocuments/DataSheets/21295d.pdf',pins=doc+'#page=3',limits=doc+'#page=4',thermal=doc+'#page=24'
+  const labels={'1':'CH0','2':'CH1','3':'CH2','4':'CH3','5':'CH4','6':'CH5','7':'CH6','8':'CH7','9':'DGND','10':'CS/SHDN','11':'DIN','12':'DOUT','13':'CLK','14':'AGND','15':'VREF','16':'VDD'}
+  const field=(value,source,ratingType,condition,normalized)=>({value,source,ratingType,condition,...(normalized?{normalized}:{})})
+  return {identity:p.name,variant:p.variant,componentKind:'bare-ic',status:'partial',source:pins,sources:[pins,limits,thermal],conflicts:[],documentedLabels:labels,
+   documentedKinds:Object.fromEntries(Object.keys(labels).map(k=>[k,['9','14'].includes(k)?'ground':['15','16'].includes(k)?'power':['10','11','13'].includes(k)?'input':k==='12'?'output':'input'])),
+   packagePinout:{scope:'manufacturer-package-pinout',source:pins,matchedPins:16,totalPins:16,signature:sig(p.pads.map(q=>[q.id,labels[q.id],q.x,q.y]))},
+   fields:{pinFunctions:field(labels,pins,'manufacturer-pinout'),operatingVoltage:field('2.7–5.5 V VDD',limits,'recommended-operating','ADC conversion and digital interface require the documented supply range.',{minimum:2.7,maximum:5.5,unit:'V'}),
+    supplyAbsolute:field('−0.6 V to VDD + 0.6 V on analog/digital inputs; 6.5 V VDD maximum',limits,'absolute-maximum','Stress limits; input current and clamp behavior must be evaluated separately.'),
+    analogInputRange:field('AGND to VREF; VREF must not exceed VDD',limits,'recommended-operating','Each channel voltage must remain within the reference-to-ground conversion range.'),
+    referenceVoltage:field('VREF is the ADC reference input; 0.1 µF bypass recommended',doc+'#page=9','application-guidance','Reference accuracy and source impedance affect conversion results.'),
+    interfaces:field(['SPI-compatible serial interface: CS/SHDN, DIN, DOUT and CLK'],pins,'manufacturer-interface'),
+    currentGuidance:field('520 µA typical operating current at 5 V; shutdown current 1 µA maximum',limits,'characterized','Current depends on clock, conversion rate and supply conditions.'),
+    thermalResistance:field('85 °C/W θJA reference for PDIP',thermal,'thermal-metric','Actual board copper and ambient conditions determine junction temperature.'),
+    supportingCircuitry:field('Reference bypass capacitor and separate analog/digital return layout',doc+'#page=9','application-guidance','Keep VREF quiet and connect AGND/DGND according to the manufacturer layout guidance.')},
+   supplyRails:[{pinIds:['16'],groundIds:['9'],minimum:2.7,maximum:5.5,source:limits}],requiredConnections:{pinIds:Object.keys(labels),source:pins},
+   terminalVoltageLimits:[{positiveId:'16',negativeId:'9',maximum:6.5,source:limits},{positiveId:'15',negativeId:'14',maximum:5.5,source:limits}],
+   interfacesData:{bus:'SPI',pins:{chipSelect:'10',mosi:'11',miso:'12',clock:'13'},channels:['1','2','3','4','5','6','7','8']},
+   unknownFields:['actual VREF source impedance and noise','sample-and-hold acquisition settling for each source','assembled thermal rise and conversion accuracy'],conditions:['Generated PDIP-16 projection. Analog input limits are relative to AGND and VREF, not automatically safe for arbitrary sensor outputs.']}
+ }
  function reviewedEvidenceFor(p){
   const e=deviceEvidenceFor(p)
   if(!e)return null
@@ -2428,6 +2453,18 @@
  manufacturerReviews['physical:682b9066ec68d40682ee'].geometry.leadEnvelope={span:[2.1,2.64],length:[.3,.55],width:[.37,.5],source:'https://www.onsemi.com/download/data-sheet/pdf/bss138lt1-d.pdf#page=4'}
  manufacturerReviews['physical:e481923a54d5682a7a0b']={name:'BS170',variant:'digikey-kicad:ON Semiconductor:BS170:digikey-footprints:TO-92-3',asset:'/assets/parts/a2569bcd7bbefcec6526477a9661c143e539e14719c160c299ffabd4483ad0fd.svg',signature:'8a1c1a2de64e0b21',runtimeSignature:'5e777bd1f2f6bb27',sourceSignatures:['8a1c1a2de64e0b21','5e777bd1f2f6bb27'],source:'https://www.onsemi.com/pdf/datasheet/mmbf170-d.pdf',manufacturerHost:'www.onsemi.com',revision:'MMBF170/D Rev. 9, February 2026; BS170 TO-92',thermal:[150],functionText:'N-channel enhancement MOSFET',currentText:'500 mA continuous drain current; 1.2 A pulsed rating is conditional',supplyPins:['1','3'],support:[],supportField:'supportingCircuitry',bypassSource:'https://www.onsemi.com/pdf/datasheet/mmbf170-d.pdf#page=2',bypassText:'Use a gate pulldown/resistor and inductive-load protection where required',bypassCondition:'RDS(on) is specified at VGS 10 V; verify actual gate drive and SOA.',geometry:{kind:'linear',first:'1',next:'2',last:'3',pitchMm:1.27,count:3},checks:mosfetChecks('BS170','TO-92-3','MMBF170/D Rev. 9, February 2026','VDS 60 V, ID 500 mA',150)}
  manufacturerReviews['physical:c7dde2af7207b4949035']={name:'LM7812CT',variant:'digikey-kicad:ON Semiconductor:LM7812CT:digikey-footprints:TO-220-3',asset:'/assets/parts/99111b97c2edb081296369995ea5c2a4060720b62b7b04a1c710b10b3e4b5ea8.svg',signature:'a5bff386de748e3a',runtimeSignature:'7e1da66823e24f96',sourceSignatures:['a5bff386de748e3a','7e1da66823e24f96'],source:'https://www.onsemi.com/download/data-sheet/pdf/lm78xx-d.pdf',manufacturerHost:'www.onsemi.com',revision:'ON Semiconductor LM78xx Rev 17, January 2023; LM7812CT TO-220',thermal:[50],functionText:'Fixed 12 V linear regulator',currentText:'1 A class output; dropout, thermal and current limits apply',supplyPins:['1','2'],support:[],supportField:'supportingCircuitry',bypassSource:'https://www.onsemi.com/download/data-sheet/pdf/lm78xx-d.pdf#page=1',bypassText:'Use input and output bypass capacitors and verify heatsinking',bypassCondition:'Maintain the documented input headroom and evaluate package dissipation at the actual load.',geometry:{kind:'linear',first:'1',next:'2',last:'3',pitchMm:2.54,count:3},checks:exactIcChecks('LM7812CT','TO-220-3','ON Semiconductor LM78xx Rev 17, January 2023','Input, ground and output match the TO-220 pin table','14–35 V input context for regulated 12 V output','35 V input stress and thermal limits are not operating targets','1 A class output is conditional on dropout and package temperature','TO-220 θJA 50 °C/W reference','Fixed-output linear regulator','Input/output bypass and heatsinking depend on the application')}
+ manufacturerReviews['physical:4e4378813ed654563017']={
+  name:'MCP3008-I/P',variant:'digikey-kicad:Microchip Technology:MCP3008-I/P:digikey-footprints:DIP-16_W7.62mm',
+  asset:'/assets/parts/cf169d3a074fbd6be3f017e5205619e9cd1222ac0ec380e705069bc493dbeb9a.svg',signature:'750d24595b4db935',runtimeSignature:'d6c16075f2d711b5',sourceSignatures:['750d24595b4db935','d6c16075f2d711b5'],
+  manufacturerHost:'ww1.microchip.com',source:'https://ww1.microchip.com/downloads/aemDocuments/documents/OTH/ProductDocuments/DataSheets/21295d.pdf',
+  revision:'DS21295D, MCP3008 8-Channel 10-Bit ADC; DIP-16 orderable',thermal:[85],functionText:'8-channel 10-bit successive-approximation ADC with SPI-compatible serial interface',
+  currentField:'currentGuidance',currentPage:4,currentText:'520 µA typical operating current at 5 V; shutdown current 1 µA maximum',supplyPins:['16','9'],supportField:'supportingCircuitry',
+  bypassSource:'https://ww1.microchip.com/downloads/aemDocuments/documents/OTH/ProductDocuments/DataSheets/21295d.pdf#page=9',
+  bypassText:'Bypass VREF and keep analog/digital return paths quiet',bypassCondition:'Reference source impedance, bypassing and layout affect conversion accuracy.',
+  support:[{kind:'decoupling-capacitor',classification:'required',value:'0.1 µF',requiredPads:['15','14'],nonpolar:true,specification:'Reference bypass capacitor near VREF/AGND'},
+   {kind:'decoupling-capacitor',classification:'recommended',value:'0.1 µF',requiredPads:['16','9'],nonpolar:true,specification:'Local VDD bypass capacitor'}],
+  geometry:{kind:'dip',first:'1',next:'2',opposite:'16',last:'8',pitchMm:2.54,rowSpacingMm:7.62,count:16},
+  checks:{identity:{section:'Ordering information, page 1',detail:'MCP3008-I/P is the industrial-grade PDIP-16 order code'},revision:{section:'Datasheet identification',detail:'DS21295D; MCP3008 8-channel 10-bit ADC'},artwork:{section:'Package outline, page 24',detail:'Generated PDIP-16 projection with nominal 2.54 mm pitch and 7.62 mm row spacing'},pinout:{section:'Pin descriptions, pages 3–4',detail:'CH0–CH7, DGND, CS/SHDN, DIN, DOUT, CLK, AGND, VREF and VDD match the package pin table'},operatingLimits:{section:'Electrical characteristics, page 4',detail:'VDD 2.7–5.5 V and analog inputs within AGND–VREF conversion range'},absoluteLimits:{section:'Absolute maximum ratings, page 4',detail:'VDD 6.5 V maximum and input clamp limits are stress limits'},current:{section:'Electrical characteristics, page 4',detail:'520 µA typical operating current at 5 V; shutdown current is not a conversion current'},thermal:{section:'Package thermal data, page 24',detail:'PDIP θJA 85 °C/W reference metric'},interfaces:{section:'Serial communication, pages 8–11',detail:'SPI-compatible CS/SHDN, DIN, DOUT and CLK interface with eight multiplexed channels'},supportingCircuitry:{section:'Application information, page 9',detail:'VREF bypass and quiet analog/digital return layout are required for accurate conversion'}}}
  const api={evidenceFor:reviewedEvidenceFor,landPatterns,compareLandPattern,manufacturerReviews,reviewGeometry,reviewLandOverlap,applyManufacturerReview}
  if(typeof module!=='undefined')module.exports=api
  else root.CircuitMindDeviceEvidence=api

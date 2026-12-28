@@ -490,3 +490,17 @@ test('Microchip MCP6002 and MCP6004 batches bind exact amplifier packages',()=>{
   assert.equal(e.verification.checks.pinout.result,'verified')
  }
 })
+
+test('Microchip MCP3008 binds the exact ADC package and SPI interface',()=>{
+ const p=registry().search('MCP3008-I/P').find(p=>p.id==='physical:4e4378813ed654563017')
+ assert.ok(p)
+ const e=evidenceFor(p)
+ assert.equal(e.status,'verified')
+ assert.equal(e.verification.scope,'manufacturer-device-profile')
+ assert.equal(e.packagePinout.matchedPins,16)
+ assert.equal(e.fields.analogInputRange.normalized,undefined)
+ assert.equal(e.interfacesData.bus,'SPI')
+ assert.deepEqual(e.interfacesData.pins,{chipSelect:'10',mosi:'11',miso:'12',clock:'13'})
+ assert.equal(e.terminalVoltageLimits[1].positiveId,'15')
+ assert.equal(e.terminalVoltageLimits[1].negativeId,'14')
+})
