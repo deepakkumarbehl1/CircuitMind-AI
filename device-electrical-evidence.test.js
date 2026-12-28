@@ -388,3 +388,15 @@ test('grouped SOT-23 BC817 variants preserve exact Base/Emitter/Collector roles'
   assert.equal(evidenceFor({...p,variant:'other'}),null)
  }
 })
+
+test('BC807 PNP package binds source-backed polarity and rail direction',()=>{
+ const p=lib.search('BC807-40,215').find(x=>x.id==='physical:b8bab70e7a1b59615644'),e=p.libraryElectricalEvidence
+ assert.equal(summarize(p).status,'verified')
+ assert.equal(e.fields.pinFunctions.value['1'],'Base')
+ assert.equal(e.fields.pinFunctions.value['2'],'Collector')
+ assert.equal(e.fields.pinFunctions.value['3'],'Emitter')
+ assert.equal(e.terminalVoltageLimits[0].positiveId,'3')
+ assert.equal(e.terminalVoltageLimits[0].negativeId,'2')
+ assert.equal(e.terminalVoltageLimits[0].maximum,45)
+ assert.equal(evidenceFor({...p,variant:'other'}),null)
+})

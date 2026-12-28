@@ -2,7 +2,7 @@
 
 ## Current manufacturer-profile batch
 
-**Current batch update:** the grouped BC817 SOT-23 replay brings live coverage to 136 fully verified profiles (128 exact devices and 8 exact boards), with 1,080 partial and 4,888 unverified records across 6,104 searchable records and 1,216 source-backed variants. Three exact manufacturer order codes were verified together through the reusable BJT evidence path; see [BC817 batch evidence](../competition/sessions/bc817-profile-batch.md).
+**Current batch update:** the grouped BC807 PNP replay brings live coverage to 137 fully verified profiles (129 exact devices and 8 exact boards), with 1,079 partial and 4,888 unverified records across 6,104 searchable records and 1,216 source-backed variants. Its exact polarity-aware SOT-23 mapping was verified through the reusable BJT evidence path; see [BC807 batch evidence](../competition/sessions/bc807-profile-batch.md).
 
 The latest independent mapping replay covers five pinned Adafruit PCB variants (AHT20, DS3231 STEMMA QT, ESP32-S3 Reverse TFT Feather, INA219 and PCF8523). All five source maps and browser placement/save/reload checks passed; port-net contacts remain explicitly location-unverified and are not counted as fully verified profiles. See [five-board mapping evidence](../competition/sessions/board-terminal-mapping-batch-5.md).
 
