@@ -34,7 +34,9 @@ async function main(){
    ['BC546BTA','physical:fc497550bcdf75ce7233'],['BC548BTA','physical:9ab2b7e33fede09bcccd'],
    ['BC548CTA','physical:37bfa1dbd3bd638a930e'],['2N4401BU','physical:43884b83708f557667dd'],
    ['2N4401TFR','physical:12069d1a7a0734dabcd5'],['2N5551TA','physical:daf0a5f2b58f4a406bee'],
-   ['MPSA42','physical:90e3370461886b190316']]
+   ['MPSA42','physical:90e3370461886b190316'],['2N5088BU','physical:e822b6e0036eda95534c'],
+   ['MPSA06','physical:c2d20d911ce87ffc56f2'],['PN2222ABU','physical:bf855969a69d30780f80'],
+   ['PN2222ATF','physical:5ea9a0aa46de66dc20d6']]
    .filter(([name])=>!process.argv[2]||process.argv.slice(2).includes(name))
   assert.ok(cases.length)
   for(const [name,id] of cases){
@@ -63,6 +65,9 @@ async function main(){
     name.startsWith('2N4401')?'2N4401 Rev 10, January 2025; '+name+' TO-92':
     name==='2N5551TA'?'2N5551 Rev 8, January 2025; 2N5551TA TO-92':
     name==='MPSA42'?'MPSA42 Rev 5, January 2025; MPSA42 TO-92':
+    name==='2N5088BU'?'2N5088 Rev 4, January 2025; 2N5088BU TO-92':
+    name==='MPSA06'?'MPSA06 Rev 7, January 2025; MPSA06 TO-92':
+    name.startsWith('PN2222A')?'PN2222A Rev 6, January 2025; '+name+' TO-92':
     name==='LD1117V33'?'DocID2572 Rev 38':
     '')), 'Inspector should show the reviewed document revision')
    assert.ok((await review.locator('a').first().getAttribute('href')).startsWith(

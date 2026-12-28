@@ -164,6 +164,16 @@ test('high-voltage onsemi BJT batch preserves exact TO-92 limits',()=>{
  }
 })
 
+test('additional NPN package batch preserves exact TO-92 limits',()=>{
+ for(const [name,id,current,voltage] of [['2N5088BU','physical:e822b6e0036eda95534c','100 mA',30],['MPSA06','physical:c2d20d911ce87ffc56f2','500 mA',80],['PN2222ABU','physical:bf855969a69d30780f80','600 mA',40],['PN2222ATF','physical:5ea9a0aa46de66dc20d6','600 mA',40]]){
+  const p=lib.search(name).find(p=>p.id===id),e=p.libraryElectricalEvidence
+  assert.equal(summarize(p).status,'verified');assert.equal(e.verification.scope,'manufacturer-device-profile')
+  assert.equal(Object.keys(e.verification.checks).length,10);assert.equal(e.fields.pinFunctions.value['2'],'Base')
+  assert.equal(e.fields.collectorCurrent.value,current);assert.equal(e.terminalVoltageLimits[0].maximum,voltage)
+  assert.equal(evidenceFor({...p,variant:'other'}),null)
+ }
+})
+
 test('MOSFET profiles retain exact gate-drain-source limits and reject unproven gate drive',()=>{
  for(const [name,id,vds,current] of [['2N7000','physical:a08059010e77b0f15089',60,'200 mA'],['FQP30N06L','physical:d431c9425a6d64b0c30f',60,'32 A']]){
   const p=lib.search(name).find(p=>p.id===id),e=p.libraryElectricalEvidence
