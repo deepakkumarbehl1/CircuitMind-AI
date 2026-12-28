@@ -38,7 +38,8 @@ async function main(){
    ['MPSA06','physical:c2d20d911ce87ffc56f2'],['PN2222ABU','physical:bf855969a69d30780f80'],
    ['PN2222ATF','physical:5ea9a0aa46de66dc20d6'],['2N3906TA','physical:21095d6b51caa67db377'],
    ['2N3906TFR','physical:3b8ccc7b3b598ad822b7'],['2N4403BU','physical:761d67898f365455e481'],
-   ['2N4403TFR','physical:86d7e63c8004ee926100']]
+   ['2N4403TFR','physical:86d7e63c8004ee926100'],['2N2907A','physical:a40aa6ffcb06ae4161b7'],
+   ['2N3906','physical:6433d9456572d67cd135'],['2N4403-AP','physical:f5c1b422dc23f0f88623']]
    .filter(([name])=>!process.argv[2]||process.argv.slice(2).includes(name))
   assert.ok(cases.length)
   for(const [name,id] of cases){
@@ -70,6 +71,9 @@ async function main(){
     name==='2N5088BU'?'2N5088 Rev 4, January 2025; 2N5088BU TO-92':
     name==='MPSA06'?'MPSA06 Rev 7, January 2025; MPSA06 TO-92':
     name.startsWith('PN2222A')?'PN2222A Rev 6, January 2025; '+name+' TO-92':
+    name==='2N2907A'?'Central Semiconductor 2N2907A TO-18':
+    name==='2N3906'?'Central Semiconductor 2N3906 TO-92':
+    name==='2N4403-AP'?'Micro Commercial Co 2N4403-AP TO-92':
     name.startsWith('2N3906')?'2N3906 Rev 9, January 2025; '+name+' TO-92':
     name.startsWith('2N4403')?'2N4403 Rev 8, January 2025; '+name+' TO-92':
     name==='LD1117V33'?'DocID2572 Rev 38':
@@ -79,7 +83,8 @@ async function main(){
      name==='1N4007-T'?'https://www.diodes.com/':
      name==='LD1117V33'?'https://www.st.com/':
     ['CD4093BE','LM317DCYR','TLV70018DCKR','LM741CN/NOPB','TLV62569','ULN2003AN'].includes(name)?'https://www.ti.com/':
-    name==='2N2222A'?'https://www.centralsemi.com/':'https://www.onsemi.com/'))
+    ['2N2222A','2N2907A','2N3906'].includes(name)?'https://my.centralsemi.com/':
+    name==='2N4403-AP'?'https://www.mccsemi.com/':'https://www.onsemi.com/'))
    await page.screenshot({path:out+'/'+name.replace(/[^a-zA-Z0-9.-]/g,'_')+'.png'})
   }
   assert.ok(await page.evaluate(()=>window.CircuitMindStudio.save()))

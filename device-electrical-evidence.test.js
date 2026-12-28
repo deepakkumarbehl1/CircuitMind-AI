@@ -175,7 +175,7 @@ test('additional NPN package batch preserves exact TO-92 limits',()=>{
 })
 
 test('PNP package batch preserves polarity-aware emitter/collector limits',()=>{
- for(const [name,id,current,voltage] of [['2N3906TA','physical:21095d6b51caa67db377','200 mA',40],['2N3906TFR','physical:3b8ccc7b3b598ad822b7','200 mA',40],['2N4403BU','physical:761d67898f365455e481','600 mA',40],['2N4403TFR','physical:86d7e63c8004ee926100','600 mA',40]]){
+ for(const [name,id,current,voltage] of [['2N3906TA','physical:21095d6b51caa67db377','200 mA',40],['2N3906TFR','physical:3b8ccc7b3b598ad822b7','200 mA',40],['2N4403BU','physical:761d67898f365455e481','600 mA',40],['2N4403TFR','physical:86d7e63c8004ee926100','600 mA',40],['2N2907A','physical:a40aa6ffcb06ae4161b7','600 mA',60],['2N3906','physical:6433d9456572d67cd135','200 mA',40],['2N4403-AP','physical:f5c1b422dc23f0f88623','600 mA',40]]){
   const p=lib.search(name).find(p=>p.id===id),e=p.libraryElectricalEvidence
   assert.equal(summarize(p).status,'verified');assert.equal(e.verification.scope,'manufacturer-device-profile')
   assert.equal(Object.keys(e.verification.checks).length,10);assert.equal(e.fields.pinFunctions.value['2'],'Base')
