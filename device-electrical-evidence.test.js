@@ -175,12 +175,12 @@ test('additional NPN package batch preserves exact TO-92 limits',()=>{
 })
 
 test('PNP package batch preserves polarity-aware emitter/collector limits',()=>{
- for(const [name,id,current,voltage] of [['2N3906TA','physical:21095d6b51caa67db377','200 mA',40],['2N3906TFR','physical:3b8ccc7b3b598ad822b7','200 mA',40],['2N4403BU','physical:761d67898f365455e481','600 mA',40],['2N4403TFR','physical:86d7e63c8004ee926100','600 mA',40],['2N2907A','physical:a40aa6ffcb06ae4161b7','600 mA',60],['2N3906','physical:6433d9456572d67cd135','200 mA',40],['2N4403-AP','physical:f5c1b422dc23f0f88623','600 mA',40]]){
+ for(const [name,id,current,voltage,base,positive,negative] of [['2N3906TA','physical:21095d6b51caa67db377','200 mA',40,'2','1','3'],['2N3906TFR','physical:3b8ccc7b3b598ad822b7','200 mA',40,'2','1','3'],['2N4403BU','physical:761d67898f365455e481','600 mA',40,'2','1','3'],['2N4403TFR','physical:86d7e63c8004ee926100','600 mA',40,'2','1','3'],['2N2907A','physical:a40aa6ffcb06ae4161b7','600 mA',60,'2','1','3'],['2N3906','physical:6433d9456572d67cd135','200 mA',40,'2','1','3'],['2N4403-AP','physical:f5c1b422dc23f0f88623','600 mA',40,'2','1','3'],['BC32725TA','physical:f9cee6b2dea9519b2867','800 mA',45,'2','3','1'],['BC557BTA','physical:2197054f5d2501058bea','100 mA',45,'2','3','1'],['MMBT3906','physical:d0763e26dd01cbf4094f','200 mA',40,'1','3','2']]){
   const p=lib.search(name).find(p=>p.id===id),e=p.libraryElectricalEvidence
   assert.equal(summarize(p).status,'verified');assert.equal(e.verification.scope,'manufacturer-device-profile')
-  assert.equal(Object.keys(e.verification.checks).length,10);assert.equal(e.fields.pinFunctions.value['2'],'Base')
-  assert.equal(e.fields.collectorCurrent.value,current);assert.equal(e.terminalVoltageLimits[0].positiveId,'1')
-  assert.equal(e.terminalVoltageLimits[0].negativeId,'3');assert.equal(e.terminalVoltageLimits[0].maximum,voltage)
+  assert.equal(Object.keys(e.verification.checks).length,10);assert.equal(e.fields.pinFunctions.value[base],'Base')
+  assert.equal(e.fields.collectorCurrent.value,current);assert.equal(e.terminalVoltageLimits[0].positiveId,positive)
+  assert.equal(e.terminalVoltageLimits[0].negativeId,negative);assert.equal(e.terminalVoltageLimits[0].maximum,voltage)
   assert.equal(evidenceFor({...p,variant:'other'}),null)
  }
 })

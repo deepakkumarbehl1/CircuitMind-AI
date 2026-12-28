@@ -39,7 +39,8 @@ async function main(){
    ['PN2222ATF','physical:5ea9a0aa46de66dc20d6'],['2N3906TA','physical:21095d6b51caa67db377'],
    ['2N3906TFR','physical:3b8ccc7b3b598ad822b7'],['2N4403BU','physical:761d67898f365455e481'],
    ['2N4403TFR','physical:86d7e63c8004ee926100'],['2N2907A','physical:a40aa6ffcb06ae4161b7'],
-   ['2N3906','physical:6433d9456572d67cd135'],['2N4403-AP','physical:f5c1b422dc23f0f88623']]
+   ['2N3906','physical:6433d9456572d67cd135'],['2N4403-AP','physical:f5c1b422dc23f0f88623'],['BC32725TA','physical:f9cee6b2dea9519b2867'],
+   ['BC557BTA','physical:2197054f5d2501058bea'],['MMBT3906','physical:d0763e26dd01cbf4094f']]
    .filter(([name])=>!process.argv[2]||process.argv.slice(2).includes(name))
   assert.ok(cases.length)
   for(const [name,id] of cases){
@@ -74,6 +75,9 @@ async function main(){
     name==='2N2907A'?'Central Semiconductor 2N2907A TO-18':
     name==='2N3906'?'Central Semiconductor 2N3906 TO-92':
     name==='2N4403-AP'?'Micro Commercial Co 2N4403-AP TO-92':
+    name==='BC32725TA'?'BC327 Rev 12, October 2021; BC32725TA TO-92':
+    name==='BC557BTA'?'BC557 Rev 12, October 2021; BC557BTA TO-92':
+    name==='MMBT3906'?'2N3906 Rev 9, January 2025; MMBT3906 SOT-23':
     name.startsWith('2N3906')?'2N3906 Rev 9, January 2025; '+name+' TO-92':
     name.startsWith('2N4403')?'2N4403 Rev 8, January 2025; '+name+' TO-92':
     name==='LD1117V33'?'DocID2572 Rev 38':
