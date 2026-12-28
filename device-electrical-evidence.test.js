@@ -412,3 +412,15 @@ test('grouped MMBT2222A SOT-23 variants bind exact manufacturer limits',()=>{
   assert.equal(evidenceFor({...p,variant:'other'}),null)
  }
 })
+
+test('grouped MMBT3904 SOT-23 variants bind exact manufacturer limits',()=>{
+ for(const [name,id] of [['MMBT3904','physical:1b5f128ca8cddf89ea7c'],['MMBT3904-7-F','physical:901561b308a1f48a7003'],['MMBT3904-TP','physical:f2928d50279bd93fc0fe'],['MMBT3904,215','physical:78256b0d7351a91117f6']]){
+  const p=lib.search(name).find(x=>x.id===id),e=p.libraryElectricalEvidence
+  assert.equal(summarize(p).status,'verified')
+  assert.equal(e.fields.pinFunctions.value['1'],'Base')
+  assert.equal(e.fields.pinFunctions.value['2'],'Emitter')
+  assert.equal(e.fields.pinFunctions.value['3'],'Collector')
+  assert.equal(e.terminalVoltageLimits[0].maximum,40)
+  assert.equal(evidenceFor({...p,variant:'other'}),null)
+ }
+})
