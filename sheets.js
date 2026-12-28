@@ -115,7 +115,7 @@ else{
  lib.GlobalWorkerOptions.workerSrc='./pdf.worker.min.mjs'
  const local=item instanceof File
  if(local&&(!/\.pdf$/i.test(item.name)||(item.type&&item.type!=='application/pdf')))throw Error('Please use a PDF file.')
- const file=local?item:await fetch(item.url?'/document':'/datasheet',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(item.url?{url:item.url,variant:item.name}:{part:item.name})})
+ const file=local?item:await fetch(item.url?'/document':'/datasheet',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(item.url?{url:item.url,variant:item.name}:{part:item.name}),signal:AbortSignal.timeout(60000)})
  if(!local&&!file.ok)throw Error('Could not retrieve this PDF. Try choosing a local copy under 25 MB.')
  const data=await file.arrayBuffer(),hash=file.headers?.get('x-document-sha256')||await documentHash(data)
  if(data.byteLength>25*1024*1024||new TextDecoder().decode(data.slice(0,5))!=='%PDF-')throw Error('Please use a valid PDF under 25 MB.')
@@ -126,9 +126,10 @@ else{
  if(id!==token){doc.destroy();return}
  pdf=doc
  source={name:item.name.replace(/\.pdf$/i,'').slice(0,150),file:item.name,url:local?'':item.url,revision:local?'':file.headers?.get('x-document-revision')||'',hash,pages:doc.numPages}
- const end=Math.min(doc.numPages,400)
+ const end=Math.min(doc.numPages,400),deadline=Date.now()+120000
  for(let n=1;n<=end;n++){
  if(id!==token)return
+ if(Date.now()>deadline)throw Error('PDF processing timed out. Try a shorter manufacturer datasheet.')
  status.textContent='Reading page '+n+' of '+end
  const p=await doc.getPage(n),content=await p.getTextContent()
  if(id!==token)return
@@ -138,7 +139,7 @@ else{
  documentCache.set(hash,{source:{...source},rows:rows.map(row=>({...row,values:row.values?.map(value=>({...value}))||[],tags:[...(row.tags||[])],pins:[...(row.pins||[])]})),bytes:data.byteLength})
  show()
  window.dispatchEvent(new CustomEvent('datasheet-extracted',{detail:{source,rows:[...rows],cached:false}}))
- }catch(e){if(id===token)status.textContent=e.message.startsWith('Run node')||e.message.startsWith('Please use')||e.message.startsWith('Could not retrieve')?e.message:'PDF could not be read. Check that the file is valid and unlocked.'}
+ }catch(e){if(id===token)status.textContent=e.message.startsWith('Run node')||e.message.startsWith('Please use')||e.message.startsWith('Could not retrieve')||e.message.startsWith('PDF processing timed out')?e.message:'PDF could not be read. Check that the file is valid and unlocked.'}
  }
  ui('closeSheet').onclick=()=>{reset();ui('pdfFile').value=''}
  ui('pdfFile').onchange=e=>{const f=e.target.files[0];if(f)readSheet(f);e.target.value=''}
