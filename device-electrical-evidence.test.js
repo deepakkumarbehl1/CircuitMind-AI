@@ -608,6 +608,9 @@ test('Microchip ATtiny85 package batch binds exact DIP and SOIC pinouts',()=>{
 test('Microchip MCP23008-E/P binds the exact DIP-18 GPIO and I2C pinout',()=>{
  const p=registry().search('MCP23008-E/P').find(p=>p.id==='physical:097e1ae70d2362ca2f3d');assert.ok(p);const e=evidenceFor(p);assert.equal(e.status,'verified');assert.equal(e.identity,'MCP23008-E/P');assert.equal(e.packagePinout.matchedPins,18);assert.equal(e.fields.pinFunctions.value[p.pads.find(q=>q.number==='18').id],'VDD');assert.equal(e.fields.pinFunctions.value[p.pads.find(q=>q.number==='9').id],'VSS');assert.equal(e.i2cPins.sdaId,p.pads.find(q=>q.number==='2').id);assert.equal(e.i2cPins.sclId,p.pads.find(q=>q.number==='1').id);assert.match(e.source,/21919e\.pdf/)
 })
+test('Microchip ATtiny84A-SS binds the exact SO-14 multifunction pinout',()=>{
+ const p=registry().search('ATtiny84A-SS').find(p=>p.id==='physical:9bd90e521599940f2f77');assert.ok(p);const e=evidenceFor(p);assert.equal(e.status,'verified');assert.equal(e.identity,'ATtiny84A-SS');assert.equal(e.packagePinout.matchedPins,14);assert.equal(e.fields.pinFunctions.value[p.pads.find(q=>q.number==='1').id],'VCC');assert.equal(e.fields.pinFunctions.value[p.pads.find(q=>q.number==='14').id],'GND');assert.equal(e.i2cPins.sdaId,p.pads.find(q=>q.number==='7').id);assert.equal(e.i2cPins.sclId,p.pads.find(q=>q.number==='9').id);assert.match(e.source,/DS40002269A\.pdf/)
+})
 
 test('TI ULN2003ADR binds the exact SOIC-16 sink-driver package',()=>{
  const p=registry().search('ULN2003ADR').find(p=>p.id==='physical:7369a43a265bb1ef1ae4')

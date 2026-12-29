@@ -22,6 +22,10 @@ The exact Microchip `ATTINY85-20PU` DIP-8 and `ATTINY85-20SU` SOIC-8 order codes
 
 The exact `MCP23008-E/P` PDIP-18 order code is now source-verified from Microchip [DS21919E](https://ww1.microchip.com/downloads/en/DeviceDoc/21919e.pdf). Its eight GPIO terminals, I²C pins, address straps, reset, interrupt and VDD/VSS are bound to the exact footprint and integrated with CircuitGuard. Focused verification passed 52/52. `node tools/browser-mcp23008-profile.cjs` passed the inspector review, ten checks, save/reload persistence and zero page errors. Latest audit: 6,104 searchable records, 1,234 source-backed profiles, 166 fully verified (158 devices and 8 boards), 1,068 partial, 4,870 unverified and 159 package pinout matches.
 
+### ATtiny84A SOIC continuation
+
+The exact SparkFun/KiCad `ATtiny84A-SS` SO-14 order code is now source-verified from Microchip DS40002269A. Its PA/PB multifunction pins, TWI/I²C, ADC, PWM, VCC and GND are mapped to the exact SO-14 footprint with measured 1.27 mm pitch and 5.6 mm row spacing. Focused verification passed 53/53. `node tools/browser-attiny84-so-profile.cjs` passed the inspector review, ten checks, save/reload persistence and zero page errors. Latest audit: 6,104 searchable records, 1,235 source-backed profiles, 167 fully verified (159 devices and 8 boards), 1,068 partial, 4,869 unverified and 160 package pinout matches.
+
 This batch adds source-backed electrical reviews for three exact KiCad-derived package variants through the shared manufacturer-review path.
 
 | Component | Exact variant | Source | Review scope |

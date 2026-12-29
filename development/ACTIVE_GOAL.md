@@ -704,6 +704,8 @@ Latest package batch: Microchip ATTINY85-20PU DIP-8 and ATTINY85-20SU SOIC-8 are
 
 Latest continuation: Microchip MCP23008-E/P PDIP-18 is source-verified from DS21919E, including eight GPIO, I²C, address, reset, interrupt and VDD/VSS mappings. Focused tests are 52/52; the browser profile passed review, persistence and zero page errors. Latest audit: 6,104 searchable, 1,234 source-backed, 166 fully verified (158 devices, 8 boards), 1,068 partial and 4,870 unverified, with 159 package pinout matches. The broader electrical queue remains active.
 
+Latest continuation: ATtiny84A-SS SO-14 is source-verified from DS40002269A with exact PA/PB multifunction, TWI/I²C, ADC, PWM, VCC and GND mappings. Focused tests are 53/53; the browser profile passed review, persistence and zero page errors. Latest audit: 6,104 searchable, 1,235 source-backed, 167 fully verified (159 devices, 8 boards), 1,068 partial and 4,869 unverified, with 160 package pinout matches. Continue grouped authoritative verification; the remaining queue is active.
+
 
 ## Release integration follow-up
 

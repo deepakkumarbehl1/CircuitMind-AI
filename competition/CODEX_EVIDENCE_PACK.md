@@ -478,3 +478,7 @@ Microchip `ATTINY85-20PU` DIP-8 and `ATTINY85-20SU` SOIC-8 are now source-verifi
 ### MCP23008 exact-profile continuation
 
 Microchip `MCP23008-E/P` PDIP-18 is now source-verified from DS21919E. Its eight GPIO terminals, I²C pins, address straps, reset, interrupt and VDD/VSS are mapped to the exact footprint and integrated with CircuitGuard. Focused verification passed 52/52; the dedicated browser profile passed ten review checks, save/reload persistence and zero page errors. Latest audit: 6,104 searchable records, 1,234 source-backed profiles, 166 fully verified (158 devices and 8 boards), 1,068 partial, 4,870 unverified and 159 package pinout matches.
+
+### ATtiny84A exact SOIC continuation
+
+The exact `ATtiny84A-SS` SO-14 variant is now source-verified from Microchip DS40002269A. Its PA/PB multifunction pins, TWI/I²C, ADC, PWM, VCC and GND are tied to the exact SO-14 footprint, including measured geometry. Focused verification passed 53/53; the dedicated browser profile passed ten review checks, save/reload persistence and zero page errors. Latest audit: 6,104 searchable records, 1,235 source-backed profiles, 167 fully verified (159 devices and 8 boards), 1,068 partial, 4,869 unverified and 160 package pinout matches.
