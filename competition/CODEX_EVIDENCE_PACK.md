@@ -530,3 +530,7 @@ The exact Adafruit MCP23017 STEMMA QT artwork variant now has a source-bound boa
 ### MCP23018 exact-device batch
 
 Microchip `MCP23018-E/SP` and Digi-Key `MCP23018-E/SP-ND` now have separate exact PDIP-28 profiles from Microchip DS20002103. The profiles distinguish MCP23018 open-drain outputs from MCP23017, bind all 28 terminals, and expose the 1.8–5.5 V rail, I²C pins, address and reset roles. Focused device verification passed 2/2; the full device regression suite passed 63/63. Latest audit: 6,104 searchable, 1,265 source-backed, 182 fully verified (174 devices and 8 boards), 1,083 partial and 4,839 unverified.
+
+### MCP23008 supplier-alias batch
+
+`MCP23008-E/P-ND` now reuses the exact Microchip MCP23008-E/P PDIP-18 evidence without conflating the Digi-Key ordering suffix with a new silicon variant. Focused alias verification passed 2/2. Latest audit: 6,104 searchable, 1,266 source-backed, 183 fully verified (175 devices and 8 boards), 1,083 partial and 4,838 unverified.
