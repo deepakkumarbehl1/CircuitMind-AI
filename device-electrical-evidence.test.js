@@ -639,3 +639,6 @@ test('TI LM386 audio-amplifier batch binds exact DIP and SOIC variants',()=>{
 test('TI flip-flop batch binds exact SN74LS74AN and CD4013BE pinouts',()=>{
  for(const [name,id,ground,supply] of [['SN74LS74AN','physical:3ced56fd109abd0459cf','GND','VCC'],['CD4013BE','physical:51c44ab3aa6df0316123','VSS','VDD']]){const p=registry().search(name).find(p=>p.id===id);assert.ok(p);const e=evidenceFor(p);assert.equal(e.status,'verified');assert.equal(e.identity,name);assert.equal(e.packagePinout.matchedPins,14);assert.equal(e.fields.pinFunctions.value[p.pads.find(q=>q.number==='7').id],ground);assert.equal(e.fields.pinFunctions.value[p.pads.find(q=>q.number==='14').id],supply);assert.match(e.source,name==='CD4013BE'?/cd4013b\.pdf/:/sn74ls74\.pdf/)}
 })
+test('Microchip ATTINY45-20PU binds the shared AVR DIP-8 pinout',()=>{
+ const p=registry().search('ATTINY45-20PU').find(p=>p.id==='physical:a7571aac461d319a4aa5');assert.ok(p);const e=evidenceFor(p);assert.equal(e.status,'verified');assert.equal(e.identity,'ATTINY45-20PU');assert.equal(e.packagePinout.matchedPins,8);assert.equal(e.fields.pinFunctions.value[p.pads.find(q=>q.number==='4').id],'GND');assert.equal(e.fields.pinFunctions.value[p.pads.find(q=>q.number==='8').id].startsWith('VCC'),true);assert.match(e.source,/ATtiny25-ATtiny45-ATtiny85_Datasheet\.pdf/)
+})

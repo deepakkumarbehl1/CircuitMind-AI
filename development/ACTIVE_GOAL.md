@@ -712,6 +712,8 @@ Latest continuation: TI SN74LS04N PDIP-14 is source-verified with six inverter c
 
 Latest continuation: four TI LM386 order codes plus SN74LS74AN and CD4013BE are source-verified with exact pin functions, rails and package geometry. Focused verification is 57/57; dedicated browser batches passed review, persistence and zero page errors. Latest audit: 6,104 searchable, 1,245 source-backed, 157 fully verified (149 devices, 8 boards), 1,088 partial and 4,859 unverified, with 170 package pinout matches. Continue grouped authoritative verification; do not claim full-library electrical verification.
 
+Latest continuation: Microchip ATTINY45-20PU PDIP-8 is source-verified using the shared ATtiny25/45/85 mapping. Focused verification is 58/58; the browser profile passed review, persistence and zero page errors. Latest audit: 6,104 searchable, 1,246 source-backed, 158 fully verified (150 devices, 8 boards), 1,088 partial and 4,858 unverified, with 171 package pinout matches. Continue grouped authoritative verification.
+
 
 ## Release integration follow-up
 
