@@ -506,7 +506,7 @@
   if(!['physical:694ca40e4e81542fa25e','physical:7f611698f36b5e5a2f1e'].includes(p?.id)||p.name!==name||
    p.variant!=='digikey-kicad:Texas Instruments:'+name+':digikey-footprints:DIP-14_W3mm'||
    p.assetStatus!=='generated-package'||p.asset!=='/assets/parts/59f0a9cd7525845b230a2878f260744ae205894be31c28786c5c24ae22beb5e4.svg'||
-   !sig||sig(p.pads.map(q=>[q.id,q.label,q.x,q.y]))!=='196125f15df8b34d')return null
+   !sig||!['196125f15df8b34d','171441b190c32e0d'].includes(sig(p.pads.map(q=>[q.id,q.label,q.x,q.y]))))return null
   const source='https://www.ti.com/lit/ds/symlink/'+(schmitt?'cd4093b':'cd4011b')+'.pdf'
   const pins=source+'#page='+(schmitt?1:3),limits=source
   const labels=['A','B','J','K','C','D','VSS','E','F','L','M','G','H','VDD']

@@ -716,6 +716,8 @@ Latest continuation: Microchip ATTINY45-20PU PDIP-8 is source-verified using the
 
 Audit reconciliation restored 20 valid sequential-logic reviews by preserving the legacy fallback to `signature` when no separate runtime signature exists. Corrected audit: 6,104 searchable, 1,246 source-backed, 178 fully verified (170 devices, 8 boards), 1,068 partial and 4,858 unverified, with 171 package pinout matches. The TI HC sequential browser batch passed review and persistence. Continue grouped authoritative verification.
 
+Latest batch: TI `CD4011BE` and `CD4093BE` PDIP-14 CMOS gates are source-verified through the same generic package path. Focused verification is 60/60; the browser batch passed both profiles with save/reload persistence and zero page errors. The reconciled audit remains 178 fully verified (170 devices, 8 boards), 1,246 source-backed, 1,068 partial and 4,858 unverified with 171 package matches; these two records were already present and were not double-counted. The grouped Goal remains active.
+
 
 ## Release integration follow-up
 
