@@ -1122,6 +1122,15 @@
   if(p?.id==='physical:63a22ee2222f8936f874')return tlv62569Evidence(p)
   if(p?.id==='physical:4e4378813ed654563017')return mcp3008Evidence(p)
   if(p?.id==='physical:d147988509476712b1de')return mcp3008NdEvidence(p)
+  if(['physical:eee63060353eed50ce6f','physical:6d16244b56e70c9ba805'].includes(p?.id))return mcp600NdEvidence(p)
+  const atmegaNdBase={
+   'physical:8467c74be5301fc08169':'physical:00dfd09769e40a47ad8e',
+   'physical:077bec71546c635c15d5':'physical:00dfd09769e40a47ad8e',
+   'physical:5e5cf3cee34c9439c4ed':'physical:c9d286f532d20b820760',
+   'physical:de020210f215c06562ac':'physical:d4830455fe537033ec91',
+   'physical:78b61d953de5bed3d6c1':'physical:4f17387e6427cf2fe4f5'
+  }[p?.id]
+  if(atmegaNdBase)return atmegaNdEvidence(p,atmegaNdBase)
   if(fastDiodeBatch[p?.id])return fastDiodeEvidence(p)
   if(rectifierBatch[p?.id])return rectifierEvidence(p)
   if(axialDiodes[p?.id])return axialDiodeEvidence(p)
@@ -2223,6 +2232,17 @@
   if(!base)return null
   return {...base,identity:p.name,variant:p.variant,conditions:['Generated PDIP-16 projection. Digi-Key -ND is a supplier ordering alias for the documented MCP3008-I/P order code; electrical limits remain from the Microchip datasheet.']}
  }
+ function mcp600NdEvidence(p){
+  const isFour=p?.id==='physical:6d16244b56e70c9ba805',baseId=isFour?'physical:197c76992d0e8eb0fe09':'physical:90f96ed7fb91440f9dcb'
+  const base=microchipAmpEvidence({...p,id:baseId,name:isFour?'MCP6004-I/P':'MCP6002-I/P',variant:'digikey-kicad:Microchip Technology:'+(isFour?'MCP6004-I/P':'MCP6002-I/P')+':digikey-footprints:DIP-'+(isFour?'14_W3mm':'8_W7.62mm')})
+  if(!base)return null
+  return {...base,identity:p.name,variant:p.variant,conditions:['Generated '+(isFour?'PDIP-14':'PDIP-8')+' projection. Digi-Key -ND is a supplier ordering alias; electrical limits remain from Microchip DS20001733L.']}
+ }
+ function atmegaNdEvidence(p,baseId){
+  const base=evidenceFor({...p,id:baseId,name:baseId==='physical:4f17387e6427cf2fe4f5'?'ATMEGA328PB-AU':baseId==='physical:d4830455fe537033ec91'?'ATMEGA328P-PU':baseId==='physical:c9d286f532d20b820760'?'ATMEGA328-PU':baseId==='physical:9f41d7fb6bcd6710b7c3'?'ATMEGA328P-AUR':'ATMEGA328P-AU',variant:baseId==='physical:4f17387e6427cf2fe4f5'?'digikey-kicad:Microchip Technology:ATMEGA328PB-AU:digikey-footprints:TQFP-32_7x7mm':baseId==='physical:d4830455fe537033ec91'?'digikey-kicad:Microchip Technology:ATMEGA328P-PU:digikey-footprints:DIP-28_W7.62mm':baseId==='physical:c9d286f532d20b820760'?'digikey-kicad:Microchip Technology:ATMEGA328-PU:digikey-footprints:DIP-28_W7.62mm':'digikey-kicad:Microchip Technology:'+(baseId==='physical:9f41d7fb6bcd6710b7c3'?'ATMEGA328P-AUR':'ATMEGA328P-AU')+':digikey-footprints:TQFP-32_7x7mm'})
+  if(!base)return null
+  return {...base,identity:p.name,variant:p.variant,conditions:['Generated '+(p.pads.length===28?'DIP-28':'TQFP-32')+' projection. Digi-Key -ND suffix is a supplier ordering alias; electrical limits remain bound to the exact Microchip order code and datasheet.']}
+ }
  function attiny84Evidence(p){
   const source='https://ww1.microchip.com/downloads/en/DeviceDoc/ATtiny24A-44A-84A-Data-Sheet-DS40002269A.pdf',names=['VCC','PB0','PB1','PB3','PB2','PA7','PA6','PA5','PA4','PA3','PA2','PA1','PA0','GND']
   const sig=root.CircuitMindPinSignature||(typeof require==='function'?require('./pin-agreement-signature'):null)
@@ -2714,6 +2734,19 @@
  ]
  const mcp23017NdLabels=['GPB0','GPB1','GPB2','GPB3','GPB4','GPB5','GPB6','GPB7','VDD','VSS','NC','SCK','SDA','NC','A0','A1','A2','~RESET','INTB','INTA','GPA0','GPA1','GPA2','GPA3','GPA4','GPA5','GPA6','GPA7']
  for(const cfg of mcp23017NdConfigs)manufacturerReviews[cfg.id]={name:cfg.name,variant:cfg.variant,asset:cfg.asset,signature:cfg.signature,runtimeSignature:cfg.signature,sourceSignatures:[cfg.signature],source:'https://ww1.microchip.com/downloads/aemDocuments/documents/OTH/ProductDocuments/DataSheets/20001952C.pdf',manufacturerHost:'ww1.microchip.com',revision:'Microchip MCP23017-E package; Digi-Key -ND supplier suffix',thermal:[cfg.pkg==='SOIC-28'?85:75],functionText:'16-bit I/O expander with I²C/SPI interface',currentText:'GPIO and supply current depend on VDD, load and operating mode',supplyPins:['9','10'],support:[],supportField:'supportingCircuitry',bypassSource:'https://ww1.microchip.com/downloads/aemDocuments/documents/OTH/ProductDocuments/DataSheets/20001952C.pdf#page=20',bypassText:'Decouple VDD to VSS and configure address/reset pins.',bypassCondition:'The -ND suffix is a supplier ordering alias; verify package and stock lot separately.',geometry:cfg.geometry,checks:exactIcChecks(cfg.name,cfg.pkg,'Microchip MCP23017 datasheet; -ND supplier alias','All 28 physical pins match the MCP23017 package pin table','1.8–5.5 V recommended VDD','6.5 V VDD maximum and input stress limits are not operating targets','GPIO and supply current depend on load and mode',''+cfg.pkg+' thermal reference; assembled-board performance remains application-dependent','I²C or SPI serial interface with 16 GPIO pins','Decoupling, address straps and reset state depend on the application')}
+ const mcp600NdConfigs=[
+  {id:'physical:eee63060353eed50ce6f',base:'physical:90f96ed7fb91440f9dcb',name:'MCP6002-I/P-ND',variant:'digikey-kicad:unknown:MCP6002-I/P-ND:digikey-footprints:DIP-8_W7.62mm'},
+  {id:'physical:6d16244b56e70c9ba805',base:'physical:197c76992d0e8eb0fe09',name:'MCP6004-I/P-ND',variant:'digikey-kicad:unknown:MCP6004-I/P-ND:digikey-footprints:DIP-14_W3mm'}
+ ]
+ for(const cfg of mcp600NdConfigs)manufacturerReviews[cfg.id]={...manufacturerReviews[cfg.base],name:cfg.name,variant:cfg.variant,revision:'Microchip MCP600x package; Digi-Key -ND supplier suffix',conditions:['The -ND suffix is a supplier ordering alias; package and electrical evidence remain bound to the documented MCP600x order code.']}
+ const atmegaNdReviews=[
+  ['physical:8467c74be5301fc08169','physical:00dfd09769e40a47ad8e','ATMEGA328P-AU-ND','digikey-kicad:unknown:ATMEGA328P-AU-ND:digikey-footprints:TQFP-32_7x7mm'],
+  ['physical:077bec71546c635c15d5','physical:9f41d7fb6bcd6710b7c3','ATMEGA328P-AURCT-ND','digikey-kicad:unknown:ATMEGA328P-AURCT-ND:digikey-footprints:TQFP-32_7x7mm'],
+  ['physical:5e5cf3cee34c9439c4ed','physical:c9d286f532d20b820760','ATMEGA328-PU-ND','digikey-kicad:unknown:ATMEGA328-PU-ND:digikey-footprints:DIP-28_W7.62mm'],
+  ['physical:de020210f215c06562ac','physical:d4830455fe537033ec91','ATMEGA328P-PU-ND','digikey-kicad:unknown:ATMEGA328P-PU-ND:digikey-footprints:DIP-28_W7.62mm'],
+  ['physical:78b61d953de5bed3d6c1','physical:4f17387e6427cf2fe4f5','ATMEGA328PB-AU-ND','digikey-kicad:unknown:ATMEGA328PB-AU-ND:digikey-footprints:TQFP-32_7x7mm']
+ ]
+ for(const [id,base,name,variant] of atmegaNdReviews)manufacturerReviews[id]={...manufacturerReviews[base],name,variant,revision:(manufacturerReviews[base]?.revision||'Microchip ATmega328 order code')+'; Digi-Key -ND supplier suffix',conditions:['The -ND suffix is a supplier ordering alias; package and electrical evidence remain bound to the exact Microchip order code.']}
  const api={evidenceFor:reviewedEvidenceFor,landPatterns,compareLandPattern,manufacturerReviews,reviewGeometry,reviewLandOverlap,applyManufacturerReview}
  if(typeof module!=='undefined')module.exports=api
  else root.CircuitMindDeviceEvidence=api

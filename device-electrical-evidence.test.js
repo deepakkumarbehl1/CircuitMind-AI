@@ -10,7 +10,7 @@ function registry(){
   'package-art-manifest.js','shared-module-art-manifest.js','reference-modules.js','catalog.js'])vm.runInContext(fs.readFileSync(f,'utf8'),c,{filename:f})
  return c.window.CircuitMindPhysicalLibrary
 }
-const lib=registry(),devices=lib.search('ATmega328P').filter(p=>p.libraryElectricalEvidence?.packagePinout)
+const lib=registry(),devices=lib.search('ATmega328P').filter(p=>p.libraryElectricalEvidence?.packagePinout&&!/-ND$/.test(p.name))
 
 test('reviewed axial Schottky variants bind polarity and distinct reverse limits to circuit stress',()=>{
  const {applyElectricalEvidence}=require('./electrical-bridge')
@@ -491,6 +491,10 @@ test('Microchip MCP6002 and MCP6004 batches bind exact amplifier packages',()=>{
  }
 })
 
+test('Microchip MCP600 Digi-Key aliases retain exact amplifier packages',()=>{
+ for(const [name,id,pin] of [['MCP6002-I/P-ND','physical:eee63060353eed50ce6f','VDD'],['MCP6004-I/P-ND','physical:6d16244b56e70c9ba805','VDD']]){const p=registry().search(name).find(p=>p.id===id);assert.ok(p);const e=evidenceFor(p);assert.equal(e.status,'verified');assert.equal(e.identity,name);assert.equal(e.packagePinout.matchedPins,p.pads.length);assert.equal(e.fields.pinFunctions.value[p.pads.find(q=>q.number==='8'&&p.pads.length===8||q.number==='4'&&p.pads.length===14).id],pin);assert.match(e.source,/DS20001733L\.pdf/);assert.match(e.conditions[0],/supplier ordering alias/)}
+})
+
 test('Microchip MCP3008 binds the exact ADC package and SPI interface',()=>{
  const p=registry().search('MCP3008-I/P').find(p=>p.id==='physical:4e4378813ed654563017')
  assert.ok(p)
@@ -537,6 +541,10 @@ test('Microchip ATMEGA328PB-AU binds the exact PB TQFP-32 pinout',()=>{
  assert.equal(e.fields.pinFunctions.value[p.pads.find(q=>q.number==='19').id].startsWith('PE2'),true)
  assert.equal(e.fields.pinFunctions.value[p.pads.find(q=>q.number==='23').id].startsWith('PC0'),true)
  assert.match(e.source,/40001906A\.pdf/)
+})
+
+test('Microchip ATmega328 Digi-Key aliases retain exact order-code profiles',()=>{
+ for(const [name,id,pins] of [['ATMEGA328P-AU-ND','physical:8467c74be5301fc08169',32],['ATMEGA328P-AURCT-ND','physical:077bec71546c635c15d5',32],['ATMEGA328-PU-ND','physical:5e5cf3cee34c9439c4ed',28],['ATMEGA328P-PU-ND','physical:de020210f215c06562ac',28],['ATMEGA328PB-AU-ND','physical:78b61d953de5bed3d6c1',32]]){const p=registry().search(name).find(p=>p.id===id);assert.ok(p);const e=evidenceFor(p);assert.equal(e.status,'verified');assert.equal(e.identity,name);assert.equal(e.packagePinout.matchedPins,pins);assert.equal(e.fields.pinFunctions.value[p.pads.find(q=>q.number==='7'||q.number==='4').id]!==undefined,true);assert.match(e.source,/40001906|DS40002061/);assert.match(e.conditions[0],/supplier ordering alias/)}
 })
 test('Microchip ATTINY84A-PU binds the exact PDIP-14 pinout',()=>{
  const p=registry().search('ATTINY84A-PU').find(p=>p.id==='physical:08cacf54abf58bb7fe0d')

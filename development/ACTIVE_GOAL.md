@@ -738,6 +738,8 @@ Latest continuation: ATTINY85-20PU-ND, ATTINY85-20SU-ND and LM386MX-1/NOPBCT-ND 
 
 Latest grouped continuation: `MCP3008-I/P-ND` now binds the exact Microchip MCP3008-I/P PDIP-16 ADC profile from DS21295D, including SPI pins, eight analog channels, VREF/AGND relationship, 2.7–5.5 V operating limits and reference-bypass guidance. Focused verification passed 2/2; the full device regression suite passed 67/67. Latest audit: 6,104 searchable, 1,270 source-backed, 186 fully verified (178 devices, 8 boards), 1,084 partial and 4,834 unverified. Browser acceptance remains pending because the known startup/loopback blocker has not changed. The grouped Goal remains active; this is not a claim that every library record has been electrically verified.
 
+Latest grouped continuation: MCP6002-I/P-ND and MCP6004-I/P-ND now reuse exact Microchip DS20001733L amplifier profiles, while five ATmega328-family Digi-Key aliases reuse their exact verified order-code profiles and package mappings. Focused verification passed 5/5; the full device regression suite passed 69/69. Latest audit: 6,104 searchable, 1,277 source-backed, 193 fully verified (185 devices, 8 boards), 1,084 partial and 4,827 unverified. ATMEGA328-AU-ND remains explicitly unverified because no exact verified base order-code profile is available. Browser acceptance remains pending under the unchanged startup/loopback blocker. The grouped Goal remains active.
+
 
 ## Release integration follow-up
 

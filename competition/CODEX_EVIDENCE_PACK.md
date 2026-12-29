@@ -539,6 +539,10 @@ Microchip `MCP23018-E/SP` and Digi-Key `MCP23018-E/SP-ND` now have separate exac
 
 `MCP3008-I/P-ND` now reuses the exact Microchip MCP3008-I/P PDIP-16 device profile from [DS21295D](https://ww1.microchip.com/downloads/aemDocuments/documents/OTH/ProductDocuments/DataSheets/21295d.pdf), while keeping its supplier alias identity. All 16 physical pins, eight ADC channels, SPI CS/SHDN/DIN/DOUT/CLK pins, VREF/AGND relationship, VDD/DGND rail and 2.7–5.5 V operating range remain source-bound. Focused verification passed 2/2; the full device regression suite passed 67/67. Latest audit: 6,104 searchable records, 1,270 source-backed profiles, 186 fully verified (178 devices and 8 boards), 1,084 partial and 4,834 unverified. Browser acceptance remains pending under the previously recorded startup/loopback blocker.
 
+### MCP600 and ATmega328 supplier-alias batch
+
+`MCP6002-I/P-ND` and `MCP6004-I/P-ND` now reuse exact Microchip DS20001733L amplifier evidence. `ATMEGA328P-AU-ND`, `ATMEGA328P-AURCT-ND`, `ATMEGA328-PU-ND`, `ATMEGA328P-PU-ND` and `ATMEGA328PB-AU-ND` now reuse their exact Microchip order-code profiles, package geometry and electrical limits. Focused verification passed 5/5; the full device regression suite passed 69/69. Latest audit: 6,104 searchable records, 1,277 source-backed profiles, 193 fully verified (185 devices and 8 boards), 1,084 partial and 4,827 unverified. `ATMEGA328-AU-ND` remains unverified because no exact verified base profile exists; it was not conflated with ATmega328P-AU. Browser acceptance remains pending under the previously recorded startup/loopback blocker.
+
 ### ATtiny85 and LM386 supplier-alias evidence
 
 `ATTINY85-20PU-ND`, `ATTINY85-20SU-ND` and `LM386MX-1/NOPBCT-ND` now bind their exact Microchip/TI package profiles through the reusable alias path. Focused alias verification passed 4/4; the full device regression suite passed 66/66. Latest audit: 6,104 searchable, 1,269 source-backed, 185 fully verified (177 devices and 8 boards), 1,084 partial and 4,835 unverified.
