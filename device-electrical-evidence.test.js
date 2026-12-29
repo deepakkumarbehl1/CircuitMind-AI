@@ -505,6 +505,15 @@ test('Microchip MCP3008 binds the exact ADC package and SPI interface',()=>{
  assert.equal(e.terminalVoltageLimits[1].negativeId,'14')
 })
 
+test('Microchip MCP3008 Digi-Key alias retains exact ADC package evidence',()=>{
+ const p=registry().search('MCP3008-I/P-ND').find(p=>p.id==='physical:d147988509476712b1de');assert.ok(p)
+ const e=evidenceFor(p)
+ assert.equal(e.status,'verified');assert.equal(e.identity,'MCP3008-I/P-ND');assert.equal(e.packagePinout.matchedPins,16)
+ assert.deepEqual(e.interfacesData.pins,{chipSelect:'10',mosi:'11',miso:'12',clock:'13'})
+ assert.equal(e.supplyRails[0].minimum,2.7);assert.equal(e.supplyRails[0].maximum,5.5);assert.match(e.source,/21295d\.pdf/)
+ assert.match(e.conditions[0],/supplier ordering alias/);assert.equal(e.variant,p.variant)
+})
+
 test('Microchip ATMEGA328-PU binds the exact non-P DIP-28 order code',()=>{
  const p=registry().search('ATMEGA328-PU').find(p=>p.id==='physical:c9d286f532d20b820760')
  assert.ok(p)

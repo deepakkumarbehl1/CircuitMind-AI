@@ -120,3 +120,7 @@ Microchip `MCP23018-E/SP` and its Digi-Key `-ND` supplier alias now bind the exa
 ### ATtiny85 and LM386 supplier-alias batch
 
 The two ATtiny85 and one LM386 Digi-Key aliases now reuse their exact package and manufacturer-limit profiles. Focused alias verification passed 4/4; the full device regression suite passed 66/66. Latest audit: 6,104 searchable records, 1,269 source-backed profiles, 185 fully verified (177 devices and 8 boards), 1,084 partial and 4,835 unverified.
+
+### MCP3008 Digi-Key supplier-alias batch
+
+`MCP3008-I/P-ND` now binds the exact Microchip MCP3008-I/P PDIP-16 profile from [DS21295D](https://ww1.microchip.com/downloads/aemDocuments/documents/OTH/ProductDocuments/DataSheets/21295d.pdf). The alias retains all eight ADC channels, CS/SHDN, DIN, DOUT, CLK, VREF/AGND and VDD/DGND relationships, 2.7–5.5 V operating rail and reference-bypass guidance. Focused verification passed 2/2 and the full device regression suite passed 67/67. Latest audit: 6,104 searchable records, 1,270 source-backed profiles, 186 fully verified (178 devices and 8 boards), 1,084 partial and 4,834 unverified. Browser acceptance remains pending under the documented startup/loopback blocker.

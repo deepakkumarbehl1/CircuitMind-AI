@@ -535,6 +535,10 @@ Microchip `MCP23018-E/SP` and Digi-Key `MCP23018-E/SP-ND` now have separate exac
 
 `MCP23008-E/P-ND` now reuses the exact Microchip MCP23008-E/P PDIP-18 evidence without conflating the Digi-Key ordering suffix with a new silicon variant. Focused alias verification passed 2/2; the full device regression suite passed 64/64. Latest audit: 6,104 searchable, 1,266 source-backed, 183 fully verified (175 devices and 8 boards), 1,083 partial and 4,838 unverified.
 
-### ATtiny85 and LM386 supplier-alias batch
+### MCP3008 Digi-Key supplier-alias batch
+
+`MCP3008-I/P-ND` now reuses the exact Microchip MCP3008-I/P PDIP-16 device profile from [DS21295D](https://ww1.microchip.com/downloads/aemDocuments/documents/OTH/ProductDocuments/DataSheets/21295d.pdf), while keeping its supplier alias identity. All 16 physical pins, eight ADC channels, SPI CS/SHDN/DIN/DOUT/CLK pins, VREF/AGND relationship, VDD/DGND rail and 2.7–5.5 V operating range remain source-bound. Focused verification passed 2/2; the full device regression suite passed 67/67. Latest audit: 6,104 searchable records, 1,270 source-backed profiles, 186 fully verified (178 devices and 8 boards), 1,084 partial and 4,834 unverified. Browser acceptance remains pending under the previously recorded startup/loopback blocker.
+
+### ATtiny85 and LM386 supplier-alias evidence
 
 `ATTINY85-20PU-ND`, `ATTINY85-20SU-ND` and `LM386MX-1/NOPBCT-ND` now bind their exact Microchip/TI package profiles through the reusable alias path. Focused alias verification passed 4/4; the full device regression suite passed 66/66. Latest audit: 6,104 searchable, 1,269 source-backed, 185 fully verified (177 devices and 8 boards), 1,084 partial and 4,835 unverified.
