@@ -119,4 +119,4 @@ Microchip `MCP23018-E/SP` and its Digi-Key `-ND` supplier alias now bind the exa
 
 ### ATtiny85 and LM386 supplier-alias batch
 
-The two ATtiny85 and one LM386 Digi-Key aliases now reuse their exact package and manufacturer-limit profiles. Focused alias verification passed 4/4. Latest audit: 6,104 searchable records, 1,269 source-backed profiles, 185 fully verified (177 devices and 8 boards), 1,084 partial and 4,835 unverified.
+The two ATtiny85 and one LM386 Digi-Key aliases now reuse their exact package and manufacturer-limit profiles. Focused alias verification passed 4/4; the full device regression suite passed 66/66. Latest audit: 6,104 searchable records, 1,269 source-backed profiles, 185 fully verified (177 devices and 8 boards), 1,084 partial and 4,835 unverified.

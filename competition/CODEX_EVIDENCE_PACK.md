@@ -537,4 +537,4 @@ Microchip `MCP23018-E/SP` and Digi-Key `MCP23018-E/SP-ND` now have separate exac
 
 ### ATtiny85 and LM386 supplier-alias batch
 
-`ATTINY85-20PU-ND`, `ATTINY85-20SU-ND` and `LM386MX-1/NOPBCT-ND` now bind their exact Microchip/TI package profiles through the reusable alias path. Focused alias verification passed 4/4. Latest audit: 6,104 searchable, 1,269 source-backed, 185 fully verified (177 devices and 8 boards), 1,084 partial and 4,835 unverified.
+`ATTINY85-20PU-ND`, `ATTINY85-20SU-ND` and `LM386MX-1/NOPBCT-ND` now bind their exact Microchip/TI package profiles through the reusable alias path. Focused alias verification passed 4/4; the full device regression suite passed 66/66. Latest audit: 6,104 searchable, 1,269 source-backed, 185 fully verified (177 devices and 8 boards), 1,084 partial and 4,835 unverified.

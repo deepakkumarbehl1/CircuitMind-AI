@@ -734,7 +734,7 @@ Latest continuation: Microchip MCP23018-E/SP and Digi-Key MCP23018-E/SP-ND now h
 
 Latest continuation: MCP23008-E/P-ND now binds the exact Microchip MCP23008-E/P PDIP-18 profile as a supplier alias. Focused alias verification passed 2/2 and the full device regression suite passed 64/64; no silicon identity was inferred from the suffix. Latest audit: 6,104 searchable, 1,266 source-backed, 183 fully verified (175 devices, 8 boards), 1,083 partial and 4,838 unverified. The grouped Goal remains active.
 
-Latest continuation: ATTINY85-20PU-ND, ATTINY85-20SU-ND and LM386MX-1/NOPBCT-ND now bind exact reusable manufacturer profiles. Focused alias verification passed 4/4; package and silicon identities remain explicit. Latest audit: 6,104 searchable, 1,269 source-backed, 185 fully verified (177 devices, 8 boards), 1,084 partial and 4,835 unverified. The grouped Goal remains active.
+Latest continuation: ATTINY85-20PU-ND, ATTINY85-20SU-ND and LM386MX-1/NOPBCT-ND now bind exact reusable manufacturer profiles. Focused alias verification passed 4/4 and the full device regression suite passed 66/66; package and silicon identities remain explicit. Latest audit: 6,104 searchable, 1,269 source-backed, 185 fully verified (177 devices, 8 boards), 1,084 partial and 4,835 unverified. The grouped Goal remains active.
 
 
 ## Release integration follow-up
