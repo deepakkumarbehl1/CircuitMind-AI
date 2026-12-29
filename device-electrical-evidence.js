@@ -976,6 +976,11 @@
    unknownFields:['actual input headroom and load-dependent dropout','assembled board cooling','manufacturing suitability'],
    conditions:['Generated TO-92 projection. The 2.3 V family minimum does not guarantee 3.3 V output regulation.']}
  }
+ function mcp1700ToAliasEvidence(p){
+  const base=mcp1700Evidence({...p,id:'physical:4b01d2f4a8d4e8855cbd',name:'MCP1700-3302E/TO',variant:'digikey-kicad:Microchip Technology:MCP1700-3302E/TO:digikey-footprints:TO-92-3'})
+  if(!base)return null
+  return {...base,identity:p.name,variant:p.variant,conditions:['Generated TO-92 projection. Digi-Key -ND is a supplier ordering alias for the documented MCP1700-3302E/TO order code; electrical limits remain bound to Microchip DS20001826F.']}
+ }
  function ld1117Evidence(p){
   const signature=root.CircuitMindPinSignature||(typeof require==='function'?require('./pin-agreement-signature'):null)
   const asset='/assets/parts/99111b97c2edb081296369995ea5c2a4060720b62b7b04a1c710b10b3e4b5ea8.svg'
@@ -1116,6 +1121,7 @@
   if(p?.id==='physical:7369a43a265bb1ef1ae4')return uln2003AdrEvidence(p)
   if(p?.id==='physical:a644512851dd9c3764f7')return tlv700Evidence(p)
   if(p?.id==='physical:4b01d2f4a8d4e8855cbd')return mcp1700Evidence(p)
+  if(p?.id==='physical:a576fdd4c90b08c1aaf5')return mcp1700ToAliasEvidence(p)
   if(p?.id==='physical:28138ad7461964b6b98b')return ld1117Evidence(p)
   if(p?.id==='physical:0c8910cd50c5bfc866ea')return oneN4007Evidence(p)
   if(p?.id==='physical:ee988f1a0f8c5de33912')return lm741Evidence(p)
@@ -2412,6 +2418,11 @@
   const lm=lm386Configs[p?.id];if(lm)return applyManufacturerReview(p,lm386Evidence(p,lm),manufacturerReviews[p.id],root.CircuitMindPinSignature||(typeof require==='function'?require('./pin-agreement-signature'):null))
   const ff=flipFlopConfigs[p?.id];if(ff)return applyManufacturerReview(p,flipFlopEvidence(p,ff),manufacturerReviews[p.id],root.CircuitMindPinSignature||(typeof require==='function'?require('./pin-agreement-signature'):null))
   if(p?.id==='physical:08cacf54abf58bb7fe0d')return applyManufacturerReview(p,attiny84Evidence(p),manufacturerReviews[p.id],root.CircuitMindPinSignature||(typeof require==='function'?require('./pin-agreement-signature'):null))
+  if(p?.id==='physical:44a50fbf503a834280f3'){
+   const e=attiny84Evidence({...p,name:'ATTINY84A-PU',variant:'digikey-kicad:Microchip Technology:ATTINY84A-PU:digikey-footprints:DIP-14_W3mm'})
+   if(e){e.identity=p.name;e.variant=p.variant;e.conditions=['Generated DIP-14 projection. Digi-Key -ND is a supplier ordering alias for the documented ATTINY84A-PU order code; electrical limits remain bound to Microchip DS40002269A.']}
+   return applyManufacturerReview(p,e,manufacturerReviews[p.id],root.CircuitMindPinSignature||(typeof require==='function'?require('./pin-agreement-signature'):null))
+  }
   if(['physical:ef71798c4c7cd5093202','physical:4be68e09487953d6139e'].includes(p?.id))return applyManufacturerReview(p,mcp23017NdEvidence(p),manufacturerReviews[p.id],root.CircuitMindPinSignature||(typeof require==='function'?require('./pin-agreement-signature'):null))
   const e=deviceEvidenceFor(p)
   if(!e)return null
@@ -2757,6 +2768,8 @@
  const mcp6001Review={name:'MCP6001T-I/OT',variant:'digikey-kicad:Microchip Technology:MCP6001T-I/OT:digikey-footprints:SOT-753',asset:'/assets/parts/f514f19eea88a01a5266a94027e9f3e32a2a6aef1f51050a434862bcdff86459.svg',signature:'2f2779b28f9c14fa',runtimeSignature:'6e5fa240ee5224a4',sourceSignatures:['2f2779b28f9c14fa','6e5fa240ee5224a4'],source:'https://www.microchip.com/content/dam/mchp/documents/MSLD/ProductDocuments/DataSheets/MCP6001-1R-1U-2-4-1-MHz-Low-Power-Op-Amp-DS20001733L.pdf',manufacturerHost:'www.microchip.com',revision:'DS20001733L; MCP6001T-I/OT, SOT-23-5 orderable',thermal:[250],functionText:'Single rail-to-rail operational amplifier',currentField:'currentGuidance',currentPage:2,currentText:'±30 mA output and supply pins absolute maximum; analog input clamp current ±2 mA',supplyPins:['5','2'],support:[],supportField:'supportingCircuitry',bypassSource:'https://www.microchip.com/content/dam/mchp/documents/MSLD/ProductDocuments/DataSheets/MCP6001-1R-1U-2-4-1-MHz-Low-Power-Op-Amp-DS20001733L.pdf#page=11',bypassText:'Bypass VDD to VSS and verify feedback stability for the application',bypassCondition:'Check actual load and circuit stability.',geometry:{kind:'staggered5',pitchMm:.95,rowSpacingMm:2.7,count:5},checks:exactIcChecks('MCP6001T-I/OT','SOT-23-5','DS20001733L','OUT, VSS, IN+, IN− and VDD match the SOT-23-5 pin table','1.8–6.0 V supply; other parameters characterized at 1.8–5.5 V','7 V supply and ±2 mA input/±30 mA output values are stress limits','Output and supply current depend on load and duty cycle','SOT-23-5 thermal metric; assembled-board cooling remains application-dependent','Single rail-to-rail operational amplifier','Bypass, feedback stability and input common-mode conditions depend on the application')}
  manufacturerReviews['physical:b74074c1a7a3c257b77c']=mcp6001Review
  manufacturerReviews['physical:8c490636e8176dc4f481']={...mcp6001Review,name:'MCP6001T-I/OTCT-ND',variant:'digikey-kicad:unknown:MCP6001T-I/OTCT-ND:digikey-footprints:SOT-753',revision:'Microchip MCP6001T-I/OT package; Digi-Key -ND supplier suffix',conditions:['The -ND suffix is a supplier ordering alias; package and electrical evidence remain bound to MCP6001T-I/OT.']}
+ manufacturerReviews['physical:a576fdd4c90b08c1aaf5']={...manufacturerReviews['physical:4b01d2f4a8d4e8855cbd'],name:'MCP1700-3302E/TO-ND',variant:'digikey-kicad:unknown:MCP1700-3302E/TO-ND:digikey-footprints:TO-92-3',revision:'Microchip MCP1700-3302E/TO package; Digi-Key -ND supplier suffix',conditions:['The -ND suffix is a supplier ordering alias; package and electrical evidence remain bound to MCP1700-3302E/TO.']}
+ manufacturerReviews['physical:44a50fbf503a834280f3']={...manufacturerReviews['physical:08cacf54abf58bb7fe0d'],name:'ATTINY84A-PU-ND',variant:'digikey-kicad:unknown:ATTINY84A-PU-ND:digikey-footprints:DIP-14_W3mm',revision:'Microchip ATTINY84A-PU package; Digi-Key -ND supplier suffix',conditions:['The -ND suffix is a supplier ordering alias; package and electrical evidence remain bound to ATTINY84A-PU.']}
  const api={evidenceFor:reviewedEvidenceFor,landPatterns,compareLandPattern,manufacturerReviews,reviewGeometry,reviewLandOverlap,applyManufacturerReview}
  if(typeof module!=='undefined')module.exports=api
  else root.CircuitMindDeviceEvidence=api

@@ -132,3 +132,7 @@ The two ATtiny85 and one LM386 Digi-Key aliases now reuse their exact package an
 ### MCP6001 SOT-23-5 supplier-alias batch
 
 `MCP6001T-I/OT` and `MCP6001T-I/OTCT-ND` now bind the exact single-amplifier SOT-23-5 pinout and operating limits from Microchip DS20001733L. OUT, VSS, IN+, IN− and VDD are mapped to the actual five terminals, and the reusable staggered-five geometry validator now correctly checks the row midpoint rather than one pad edge. Focused verification passed 1/1; the full device regression suite passed 70/70. Latest audit: 6,104 searchable records, 1,279 source-backed profiles, 195 fully verified (187 devices and 8 boards), 1,084 partial and 4,825 unverified. Browser acceptance remains pending under the documented startup/loopback blocker.
+
+### MCP1700 and ATtiny84 supplier-alias batch
+
+`MCP1700-3302E/TO-ND` and `ATTINY84A-PU-ND` now reuse exact Microchip package profiles while preserving their Digi-Key registry identities. The TO-92 regulator alias retains VIN/VOUT/GND, 2.3–6 V operating limits, thermal data and capacitor requirements from DS20001826F. The ATtiny84 PDIP alias retains all 14 physical pin functions, 1.8–5.5 V clock-conditioned supply limits, USI/ADC/PWM metadata and package evidence from DS40002269A. Focused verification passed 2/2; the full device regression suite passed 71/71. Latest audit: 6,104 searchable records, 1,281 source-backed profiles, 197 fully verified (189 devices and 8 boards), 1,084 partial and 4,823 unverified. Browser acceptance remains pending under the documented startup/loopback blocker.

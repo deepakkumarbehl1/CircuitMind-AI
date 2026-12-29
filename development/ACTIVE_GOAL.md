@@ -742,6 +742,8 @@ Latest grouped continuation: MCP6002-I/P-ND and MCP6004-I/P-ND now reuse exact M
 
 Latest grouped continuation: MCP6001T-I/OT and MCP6001T-I/OTCT-ND now bind the exact Microchip DS20001733L SOT-23-5 single-amplifier profile. The generic staggered-five geometry check was corrected to validate the row midpoint. Focused verification passed 1/1; the full device regression suite passed 70/70. Latest audit: 6,104 searchable, 1,279 source-backed, 195 fully verified (187 devices, 8 boards), 1,084 partial and 4,825 unverified. Browser acceptance remains pending under the unchanged startup/loopback blocker. The grouped Goal remains active.
 
+Latest grouped continuation: `MCP1700-3302E/TO-ND` and `ATTINY84A-PU-ND` now bind exact Microchip package evidence through reusable supplier-alias adapters. Focused verification passed 2/2; the full device regression suite passed 71/71. Latest audit: 6,104 searchable, 1,281 source-backed, 197 fully verified (189 devices, 8 boards), 1,084 partial and 4,823 unverified. Browser acceptance remains pending under the unchanged startup/loopback blocker. The grouped Goal remains active.
+
 
 ## Release integration follow-up
 

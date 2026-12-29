@@ -687,3 +687,9 @@ test('TI CMOS gate batch binds exact CD4011BE and CD4093BE rails',()=>{
 test('MCP23017 Digi-Key -ND aliases retain exact Microchip package evidence',()=>{
  for(const [name,id] of [['MCP23017-E/SO-ND','physical:ef71798c4c7cd5093202'],['MCP23017-E/SP-ND','physical:4be68e09487953d6139e']]){const p=registry().search(name).find(p=>p.id===id);assert.ok(p);const e=evidenceFor(p);assert.equal(e.status,'verified');assert.equal(e.identity,name);assert.equal(e.packagePinout.matchedPins,28);assert.equal(e.fields.pinFunctions.value[p.pads.find(q=>q.number==='9').id],'VDD');assert.equal(e.fields.pinFunctions.value[p.pads.find(q=>q.number==='10').id],'VSS');assert.equal(e.supplyRails[0].minimum,1.8);assert.equal(e.supplyRails[0].maximum,5.5);assert.match(e.source,/20001952C\.pdf/);assert.match(e.conditions[0],/supplier ordering suffix/);assert.equal(e.variant,p.variant)}
 })
+test('Microchip MCP1700 and ATtiny84 Digi-Key aliases retain exact package evidence',()=>{
+ const regulator=registry().search('MCP1700-3302E/TO-ND').find(p=>p.id==='physical:a576fdd4c90b08c1aaf5');assert.ok(regulator)
+ const re=evidenceFor(regulator);assert.equal(re.status,'verified');assert.equal(re.identity,regulator.name);assert.equal(re.packagePinout.matchedPins,3);assert.equal(re.fields.pinFunctions.value[regulator.pads.find(q=>q.number==='2').id],'VIN');assert.equal(re.supplyRails[0].minimum,2.3);assert.equal(re.supplyRails[0].maximum,6);assert.match(re.source,/20001826F\.pdf/)
+ const mcu=registry().search('ATTINY84A-PU-ND').find(p=>p.id==='physical:44a50fbf503a834280f3');assert.ok(mcu)
+ const me=evidenceFor(mcu);assert.equal(me.status,'verified');assert.equal(me.identity,mcu.name);assert.equal(me.packagePinout.matchedPins,14);assert.equal(me.fields.pinFunctions.value[mcu.pads.find(q=>q.number==='1').id],'VCC');assert.equal(me.fields.pinFunctions.value[mcu.pads.find(q=>q.number==='14').id],'GND');assert.match(me.source,/DS40002269A\.pdf/)
+})
