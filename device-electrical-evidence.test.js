@@ -713,3 +713,6 @@ test('TI SN74LVC1G Schmitt and supplier-package variants reuse the generic revie
 test('TI SN74LVC1G SC-70-5 variants retain their measured narrow-pitch geometry',()=>{
  for(const [name,id,first] of [['SN74LVC1G08DCKR','physical:301602dbc12aefb934e6','A'],['SN74LVC1G17DCKR','physical:a4a3d10d59dea5d692e7','NC']]){const p=registry().search(name).find(p=>p.id===id);assert.ok(p);const e=evidenceFor(p);assert.equal(e.status,'verified');assert.equal(e.packagePinout.matchedPins,5);assert.equal(e.fields.pinFunctions.value[p.pads.find(q=>q.number==='1').id],first);assert.equal(e.fields.pinFunctions.value[p.pads.find(q=>q.number==='3').id],'GND');assert.equal(e.supplyRails[0].maximum,5.5)}
 })
+test('TI SN74LVC1G123DCTR binds the exact MSOP-8 timing-device profile',()=>{
+ const p=registry().search('SN74LVC1G123DCTR').find(p=>p.id==='physical:b435bbc6d83d7bc6d1da');assert.ok(p);const e=evidenceFor(p);assert.equal(e.status,'verified');assert.equal(e.identity,p.name);assert.equal(e.packagePinout.matchedPins,8);assert.equal(e.fields.pinFunctions.value[p.pads.find(q=>q.number==='1').id],'~A');assert.equal(e.fields.pinFunctions.value[p.pads.find(q=>q.number==='6').id],'Cext');assert.equal(e.fields.pinFunctions.value[p.pads.find(q=>q.number==='8').id],'VCC');assert.equal(e.supplyRails[0].maximum,5.5);assert.match(e.source,/sn74lvc1g123\.pdf/)
+})

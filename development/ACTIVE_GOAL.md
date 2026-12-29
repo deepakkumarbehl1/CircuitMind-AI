@@ -758,6 +758,8 @@ Latest grouped continuation: four additional TI SN74LVC1G Schmitt/supplier-packa
 
 Latest grouped continuation: two TI SC-70-5 SN74LVC1G variants now pass the narrow-pitch geometry and electrical evidence checks. Focused verification passed 2/2; the full device regression suite passed 77/77. Latest audit: 6,104 searchable, 1,295 source-backed, 212 fully verified (204 devices, 8 boards), 1,083 partial and 4,809 unverified. Browser acceptance remains pending under the unchanged startup/loopback blocker. The grouped Goal remains active.
 
+Latest grouped continuation: TI `SN74LVC1G123DCTR` MSOP-8 is now source-verified through the reusable exact-IC adapter. Focused direct verification passed 1/1; the measured audit is 6,104 searchable, 1,296 source-backed, 213 fully verified (205 devices, 8 boards), 1,083 partial and 4,808 unverified, with 207 manufacturer package-pinout matches. Browser acceptance remains pending under the unchanged startup/loopback blocker. Continue grouped authoritative verification in batches.
+
 
 ## Release integration follow-up
 

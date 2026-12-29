@@ -153,6 +153,10 @@ The same generic adapter now verifies `SN74LVC1G14DBVR`, `SN74LVC1G17DBVR`, `SN7
 
 The generic adapter now also covers the narrow SC-70-5 `SN74LVC1G08DCKR` and `SN74LVC1G17DCKR` packages. Their 0.65 mm pitch and 2.2 mm row spacing passed the reusable staggered-five geometry validator; pin functions, rails and TI source references remain exact. Focused verification passed 2/2; the full device regression suite passed 77/77. Latest audit: 6,104 searchable records, 1,295 source-backed profiles, 212 fully verified (204 devices and 8 boards), 1,083 partial and 4,809 unverified. Browser acceptance remains pending under the documented startup/loopback blocker.
 
+### TI SN74LVC1G123DCTR MSOP-8 batch
+
+`SN74LVC1G123DCTR` now binds the exact MSOP-8 timing-device variant through the reusable exact-IC adapter. Focused direct verification passed 1/1, including all eight terminal labels, source-backed supply limits, Rext/Cext support and exact artwork signature. Latest audit: 6,104 searchable, 1,296 source-backed, 213 fully verified (205 devices, 8 boards), 1,083 partial and 4,808 unverified, with 207 manufacturer package-pinout matches. Browser acceptance remains pending under the unchanged startup/loopback blocker.
+
 ### TI SN74LVC1G logic batch
 
 `SN74LVC1G04DBVR`, `SN74LVC1G07DBVR`, `SN74LVC1G08DBVR` and `SN74LVC1G125DBVR` now bind exact TI SOT-23-5 package profiles. Their NC/A/B/~OE, GND, Y and VCC pins, 1.65–5.5 V operating rails, input stress limits, output-drive guidance and open-drain/tri-state support requirements are source-bound to the corresponding TI datasheets. Focused verification passed 4/4; the full device regression suite passed 75/75. Latest audit: 6,104 searchable records, 1,289 source-backed profiles, 206 fully verified (198 devices and 8 boards), 1,083 partial and 4,815 unverified. Browser acceptance remains pending under the documented startup/loopback blocker.
