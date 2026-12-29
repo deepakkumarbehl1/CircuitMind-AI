@@ -518,3 +518,7 @@ Arduino `NANO RP2040 CONNECT with headers`, Adafruit `QT Py RP2040` and Adafruit
 ### Additional Adafruit RP2040 board batch
 
 Adafruit `ItsyBitsy RP2040`, `MacroPad RP2040` and `Feather RP2040 Adalogger` now have exact-variant source-backed guide evidence. Their exposed rails, controls and interface aliases are integrated while undocumented GPIO mappings and complete board limits remain unknown. Focused module verification passed 3/3. Latest audit: 6,104 searchable, 1,255 source-backed, 180 fully verified (172 devices and 8 boards), 1,075 partial and 4,849 unverified.
+
+### RP2040 feature-board guide batch
+
+Seven additional Adafruit variants—Feather RP2040 DVI, RFM, SCORPIO, ThinkInk, USB Host, RP2040 CAN Bus Feather and RP2040 Prop-Maker Feather—now carry exact artwork-bound manufacturer guide evidence. Their documented rails, exposed interfaces and board-specific terminals are recorded; GPIO-number allocation, assembled-board limits, current and thermal capacity remain explicitly unknown. Focused module verification passed 4/4. Latest audit: 6,104 searchable, 1,262 source-backed, 180 fully verified (172 devices and 8 boards), 1,082 partial and 4,842 unverified.

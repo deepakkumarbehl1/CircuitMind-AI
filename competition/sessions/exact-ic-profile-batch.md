@@ -100,3 +100,7 @@ Official board-guide evidence is now attached to three additional exact variants
 ### Additional Adafruit RP2040 board batch
 
 Conservative source-backed guide evidence now also covers Adafruit `ItsyBitsy RP2040`, `MacroPad RP2040` and `Feather RP2040 Adalogger`. Their exact imported variants expose documented rails, controls and interface aliases; GPIO-number mappings and complete board power/thermal limits remain explicitly unknown. Focused module verification passed 3/3. Latest audit: 6,104 searchable records, 1,255 source-backed profiles, 180 fully verified (172 devices and 8 boards), 1,075 partial and 4,849 unverified.
+
+### RP2040 feature-board guide batch
+
+Seven additional exact Adafruit variants—Feather RP2040 DVI, RFM, SCORPIO, ThinkInk, USB Host, RP2040 CAN Bus Feather and RP2040 Prop-Maker Feather—now have conservative official-guide evidence bound to their individual artwork and terminal signatures. Focused module verification passed 4/4. Latest audit: 6,104 searchable records, 1,262 source-backed profiles, 180 fully verified (172 devices and 8 boards), 1,082 partial and 4,842 unverified.

@@ -726,6 +726,8 @@ Latest RP2040 batch: Arduino Nano RP2040 Connect, Adafruit QT Py RP2040 and Adaf
 
 Latest continuation: Adafruit ItsyBitsy RP2040, MacroPad RP2040 and Feather RP2040 Adalogger now have exact-variant guide evidence. Focused module verification passed 3/3; unknown GPIO maps and board-level current/thermal limits remain conservative. Latest audit: 6,104 searchable, 1,255 source-backed, 180 fully verified (172 devices, 8 boards), 1,075 partial and 4,849 unverified. The grouped Goal remains active.
 
+Latest continuation: seven additional Adafruit RP2040 feature boards (DVI, RFM, SCORPIO, ThinkInk, USB Host, CAN Bus Feather and Prop-Maker Feather) now have exact artwork-bound guide evidence. Focused module verification passed 4/4; unknown GPIO maps and board-level current/thermal limits remain conservative. Latest audit: 6,104 searchable, 1,262 source-backed, 180 fully verified (172 devices, 8 boards), 1,082 partial and 4,842 unverified. The grouped Goal remains active.
+
 
 ## Release integration follow-up
 
