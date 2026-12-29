@@ -630,3 +630,12 @@ test('TI ULN2003ADR binds the exact SOIC-16 sink-driver package',()=>{
  assert.equal(e.fields.thermalResistance.value,'95 °C/W θJA')
  assert.equal(e.terminalVoltageLimits[0].positiveId,'9')
 })
+
+test('TI LM386 audio-amplifier batch binds exact DIP and SOIC variants',()=>{
+ for(const [name,id,min,max] of [['LM386MX-1/NOPB','physical:5538e137459f52db55f7',4,12],['LM386N-1/NOPB','physical:9e83b04b0950dbe3a101',4,12],['LM386N-3/NOPB','physical:32d2ed88afa7472184fe',4,12],['LM386N-4/NOPB','physical:20db555731c7bdfa2f34',5,18]]){
+  const p=registry().search(name).find(p=>p.id===id);assert.ok(p);const e=evidenceFor(p);assert.equal(e.status,'verified');assert.equal(e.identity,name);assert.equal(e.packagePinout.matchedPins,8);assert.equal(e.fields.pinFunctions.value[p.pads.find(q=>q.number==='1').id],'GAIN');assert.equal(e.fields.pinFunctions.value[p.pads.find(q=>q.number==='4').id],'GND');assert.equal(e.fields.pinFunctions.value[p.pads.find(q=>q.number==='6').id],'V+');assert.equal(e.supplyRails[0].minimum,min);assert.equal(e.supplyRails[0].maximum,max);assert.match(e.source,/lm386\.pdf/)
+ }
+})
+test('TI flip-flop batch binds exact SN74LS74AN and CD4013BE pinouts',()=>{
+ for(const [name,id,ground,supply] of [['SN74LS74AN','physical:3ced56fd109abd0459cf','GND','VCC'],['CD4013BE','physical:51c44ab3aa6df0316123','VSS','VDD']]){const p=registry().search(name).find(p=>p.id===id);assert.ok(p);const e=evidenceFor(p);assert.equal(e.status,'verified');assert.equal(e.identity,name);assert.equal(e.packagePinout.matchedPins,14);assert.equal(e.fields.pinFunctions.value[p.pads.find(q=>q.number==='7').id],ground);assert.equal(e.fields.pinFunctions.value[p.pads.find(q=>q.number==='14').id],supply);assert.match(e.source,name==='CD4013BE'?/cd4013b\.pdf/:/sn74ls74\.pdf/)}
+})

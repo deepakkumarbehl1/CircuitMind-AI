@@ -34,6 +34,10 @@ The exact TI `TLC555CDR` SOIC-8, `TLC555CP` PDIP-8 and `LM555CN/NOPB` PDIP-8 ord
 
 The exact TI `SN74LS04N` PDIP-14 order code is now source-verified from the official SN74LS04 datasheet. Six inverter channels, VCC/GND, TTL supply limits and exact package geometry are bound through the same reusable logic review path. Focused verification passed 55/55. `node tools/browser-sn74ls04-profile.cjs` passed the inspector review, ten checks, save/reload persistence and zero page errors. Latest audit: 6,104 searchable records, 1,239 source-backed profiles, 171 fully verified (163 devices and 8 boards), 1,068 partial, 4,865 unverified and 164 package pinout matches.
 
+### TI LM386 and flip-flop continuation
+
+Four exact TI LM386 order codes (`LM386MX-1/NOPB`, `LM386N-1/NOPB`, `LM386N-3/NOPB`, `LM386N-4/NOPB`) and two exact storage devices (`SN74LS74AN`, `CD4013BE`) are now source-verified from the official TI datasheets. Their analog/audio or clocked-storage functions, supply/ground terminals and PDIP/SOIC geometry are bound through the reusable device review path. Focused verification passed 57/57; `node tools/browser-lm386-profile.cjs` and `node tools/browser-flipflop-profile.cjs` passed inspector review, ten checks per profile, save/reload persistence and zero page errors. Latest audit: 6,104 searchable records, 1,245 source-backed profiles, 157 fully verified (149 devices and 8 boards), 1,088 partial, 4,859 unverified and 170 package pinout matches.
+
 This batch adds source-backed electrical reviews for three exact KiCad-derived package variants through the shared manufacturer-review path.
 
 | Component | Exact variant | Source | Review scope |

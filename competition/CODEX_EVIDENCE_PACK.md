@@ -490,3 +490,7 @@ TI `TLC555CDR` SOIC-8, `TLC555CP` PDIP-8 and `LM555CN/NOPB` PDIP-8 are now sourc
 ### SN74LS04 exact-profile continuation
 
 TI `SN74LS04N` PDIP-14 is now source-verified from the official SN74LS04 datasheet. Six inverter channels, VCC/GND, TTL supply limits and exact package geometry are bound through the reusable logic path and integrated with CircuitGuard. Focused verification passed 55/55; the dedicated browser profile passed ten review checks, save/reload persistence and zero page errors. Latest audit: 6,104 searchable records, 1,239 source-backed profiles, 171 fully verified (163 devices and 8 boards), 1,068 partial, 4,865 unverified and 164 package pinout matches.
+
+### LM386 and flip-flop exact-profile continuation
+
+Four exact TI LM386 order codes and the TI `SN74LS74AN` and `CD4013BE` PDIP-14 order codes are now source-verified from official datasheets. Audio-amplifier or clocked-storage functions, supply/ground terminals and package geometry are bound through the reusable device path and integrated with CircuitGuard. Focused verification passed 57/57; both dedicated browser batches passed ten review checks per profile, save/reload persistence and zero page errors. Latest audit: 6,104 searchable records, 1,245 source-backed profiles, 157 fully verified (149 devices and 8 boards), 1,088 partial, 4,859 unverified and 170 package pinout matches.

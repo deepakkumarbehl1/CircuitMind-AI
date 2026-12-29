@@ -710,6 +710,8 @@ Latest grouped timer batch: TI TLC555CDR SOIC-8, TLC555CP PDIP-8 and LM555CN/NOP
 
 Latest continuation: TI SN74LS04N PDIP-14 is source-verified with six inverter channels, VCC/GND and exact package geometry. Focused tests are 55/55; the browser profile passed review, persistence and zero page errors. Latest audit: 6,104 searchable, 1,239 source-backed, 171 fully verified (163 devices, 8 boards), 1,068 partial and 4,865 unverified, with 164 package pinout matches. Continue grouped authoritative verification.
 
+Latest continuation: four TI LM386 order codes plus SN74LS74AN and CD4013BE are source-verified with exact pin functions, rails and package geometry. Focused verification is 57/57; dedicated browser batches passed review, persistence and zero page errors. Latest audit: 6,104 searchable, 1,245 source-backed, 157 fully verified (149 devices, 8 boards), 1,088 partial and 4,859 unverified, with 170 package pinout matches. Continue grouped authoritative verification; do not claim full-library electrical verification.
+
 
 ## Release integration follow-up
 
