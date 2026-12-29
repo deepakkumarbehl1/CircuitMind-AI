@@ -560,3 +560,5 @@ Microchip `MCP23018-E/SP` and Digi-Key `MCP23018-E/SP-ND` now have separate exac
 ### ATtiny85 and LM386 supplier-alias evidence
 
 `ATTINY85-20PU-ND`, `ATTINY85-20SU-ND` and `LM386MX-1/NOPBCT-ND` now bind their exact Microchip/TI package profiles through the reusable alias path. Focused alias verification passed 4/4; the full device regression suite passed 66/66. Latest audit: 6,104 searchable, 1,269 source-backed, 185 fully verified (177 devices and 8 boards), 1,084 partial and 4,835 unverified.
+
+`ULN2003D1013TR` now binds the exact STMicroelectronics SOIC-16 sink-driver profile. All 16 terminals, COM-clamp behavior, conditional channel current, thermal reference and open-collector interface are source-bound to the ST ULN2003 datasheet. Focused verification passed 1/1; the full device regression suite passed 74/74. Latest audit: 6,104 searchable records, 1,285 source-backed profiles, 202 fully verified (194 devices and 8 boards), 1,083 partial and 4,819 unverified. Browser acceptance remains pending under the previously recorded startup/loopback blocker.

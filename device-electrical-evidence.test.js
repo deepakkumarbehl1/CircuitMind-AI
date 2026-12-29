@@ -701,3 +701,6 @@ test('TI TL431CLPM binds the exact TO-92 shunt-reference pinout and limits',()=>
 test('Nexperia TL431AQDBZR,215 binds the exact SOT-23 shunt-reference pinout',()=>{
  const p=registry().search('TL431AQDBZR,215').find(p=>p.id==='physical:7323cdb9efc52ae91eb2');assert.ok(p);const e=evidenceFor(p);assert.equal(e.status,'verified');assert.equal(e.identity,p.name);assert.equal(e.packagePinout.matchedPins,3);assert.equal(e.fields.pinFunctions.value['1'],'K');assert.equal(e.fields.pinFunctions.value['2'],'REF');assert.equal(e.fields.pinFunctions.value['3'],'A');assert.equal(e.supplyRails[0].maximum,36);assert.match(e.source,/assets\.nexperia\.com\/documents\/data-sheet\/TL431\.pdf/)
 })
+test('ST ULN2003D1013TR binds the exact SOIC sink-driver profile',()=>{
+ const p=registry().search('ULN2003D1013TR').find(p=>p.id==='physical:b80fc153a2354f7edf53');assert.ok(p);const e=evidenceFor(p);assert.equal(e.status,'verified');assert.equal(e.identity,p.name);assert.equal(e.packagePinout.matchedPins,16);assert.equal(e.fields.pinFunctions.value['1'],'IN1');assert.equal(e.fields.pinFunctions.value['8'],'GND');assert.equal(e.fields.pinFunctions.value['9'],'COM');assert.equal(e.fields.pinFunctions.value['16'],'OUT1');assert.equal(e.supplyRails[0].maximum,5.25);assert.match(e.source,/st\.com\/resource\/en\/datasheet\/uln2003\.pdf/)
+})
