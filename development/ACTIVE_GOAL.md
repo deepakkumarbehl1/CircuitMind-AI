@@ -744,6 +744,8 @@ Latest grouped continuation: MCP6001T-I/OT and MCP6001T-I/OTCT-ND now bind the e
 
 Latest grouped continuation: `MCP1700-3302E/TO-ND` and `ATTINY84A-PU-ND` now bind exact Microchip package evidence through reusable supplier-alias adapters. Focused verification passed 2/2; the full device regression suite passed 71/71. Latest audit: 6,104 searchable, 1,281 source-backed, 197 fully verified (189 devices, 8 boards), 1,084 partial and 4,823 unverified. Browser acceptance remains pending under the unchanged startup/loopback blocker. The grouped Goal remains active.
 
+Latest grouped continuation: `MCP1700T-3302E/TT` and `MCP1700T3302ETTCT-ND` now bind exact Microchip SOT-23-3 evidence through the universal regulator adapter. Focused assertions cover both SOT-23 variants and the full device regression suite passed 71/71. Latest audit: 6,104 searchable, 1,283 source-backed, 199 fully verified (191 devices, 8 boards), 1,084 partial and 4,821 unverified. Browser acceptance remains pending under the unchanged startup/loopback blocker. The grouped Goal remains active.
+
 
 ## Release integration follow-up
 
