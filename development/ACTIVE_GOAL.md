@@ -718,6 +718,8 @@ Audit reconciliation restored 20 valid sequential-logic reviews by preserving th
 
 Latest batch: TI `CD4011BE` and `CD4093BE` PDIP-14 CMOS gates are source-verified through the same generic package path. Focused verification is 60/60; the browser batch passed both profiles with save/reload persistence and zero page errors. The reconciled audit remains 178 fully verified (170 devices, 8 boards), 1,246 source-backed, 1,068 partial and 4,858 unverified with 171 package matches; these two records were already present and were not double-counted. The grouped Goal remains active.
 
+Latest batch: `MCP23017-E/SO-ND` and `MCP23017-E/SP-ND` are verified as exact Digi-Key supplier aliases of the documented Microchip SOIC-28 and PDIP-28 packages. Focused verification is 61/61. The browser replay is preserved but pending because this environment timed out during startup; no browser pass is claimed. Latest measured audit: 6,104 searchable, 1,248 source-backed, 180 fully verified (172 devices, 8 boards), 1,068 partial, 4,856 unverified and 173 package matches. The grouped Goal remains active.
+
 
 ## Release integration follow-up
 

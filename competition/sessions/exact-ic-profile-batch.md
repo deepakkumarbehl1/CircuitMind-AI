@@ -84,3 +84,7 @@ Audit reconciliation: the shared review path now correctly preserves sequential-
 ### TI CMOS gate continuation
 
 TI `CD4011BE` and `CD4093BE` PDIP-14 variants now pass the reusable manufacturer-package review with exact gate, VSS/VDD, package geometry and 3–18 V supply evidence from official TI datasheets. Focused verification passed 60/60; `node tools/browser-cmos-gate-profile.cjs` passed both profiles with inspector review and save/reload persistence. The audit remains 6,104 searchable, 1,246 source-backed, 178 fully verified (170 devices and 8 boards), 1,068 partial, 4,858 unverified and 171 package matches because both records were already included in the reconciled count and were not double-counted.
+
+### MCP23017 Digi-Key `-ND` alias continuation
+
+The two exact supplier-suffix records `MCP23017-E/SO-ND` and `MCP23017-E/SP-ND` are now verified through the same Microchip MCP23017 package evidence, while preserving their distinct registry identities. The `-ND` suffix is recorded as a Digi-Key ordering alias, not a fabricated silicon variant; SOIC-28 and PDIP-28 pin positions, GPIO/I²C/SPI functions, VDD/VSS and 1.8–5.5 V limits remain source-bound to Microchip DS 20001952C. Focused verification passed 61/61. The isolated browser replay reached the known startup timeout in this environment, so browser acceptance is pending and no pass is claimed. Latest audit: 6,104 searchable records, 1,248 source-backed profiles, 180 fully verified (172 devices and 8 boards), 1,068 partial, 4,856 unverified and 173 package pinout matches.
