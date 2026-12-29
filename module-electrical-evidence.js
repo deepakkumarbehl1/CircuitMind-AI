@@ -79,6 +79,22 @@
   notes:['RP2040 I/O is 3.3 V logic; do not connect 5 V directly to GPIO.','VBAT/VUSB and enable behavior depend on the board power state and fitted circuitry.'],
   unknownFields:['exact GPIO number for each alias','board-level absolute limits','total board current and regulator thermal capacity','physical PCB revision and assembled connector proof']
  }
+ guides['adafruit_8106318beffe9690c151e1f455d16d09_1']={
+  name:'Adafruit ItsyBitsy RP2040',source:'https://learn.adafruit.com/adafruit-itsybitsy-rp2040/pinouts',
+  pins:{VBAT:'Battery rail alias',VBUS:'USB 5 V rail',VHI:'High-voltage input alias','+3V3':'Regulated 3.3 V rail','!RESET':'Reset input',A0:'Analog alias A0',A1:'Analog alias A1',A2:'Analog alias A2',A3:'Analog alias A3',D24:'Digital alias D24',D25:'Digital alias D25',SCK:'SPI clock alias',MOSI:'SPI data-out alias',MISO:'SPI data-in alias',D2:'Digital alias D2',EN:'Enable input',SWDIO:'Debug data alias',SWCLK:'Debug clock alias',D13:'Digital alias D13',D12:'Digital alias D12',D11:'Digital alias D11',D10:'Digital alias D10',D9:'Digital alias D9',D7:'Digital alias D7','D5_5V':'Digital alias D5; level context depends on board state',SCL:'I2C clock alias',SDA:'I2C data alias',TX:'UART transmit alias',RX:'UART receive alias',D4:'Digital alias D4',D3:'Digital alias D3',GND:'Power and logic ground'},
+  voltage:[3.3,3.3],interfaces:['GPIO','ADC','I2C','SPI','UART','SWD'],rails:[{pin:'+3V3',ground:'GND',minimum:3.0,maximum:3.6}],
+  notes:['RP2040 I/O is 3.3 V logic; do not connect 5 V directly to GPIO.','VBAT, VBUS, VHI and D5_5V behavior remain power-state dependent.'],unknownFields:['exact GPIO number for each alias','board-level absolute limits','total board current and regulator thermal capacity','physical PCB revision and assembled connector proof']
+ }
+ guides['adafruit_953cba24cbfc9f98b0f369f4c1447a22_1']={
+  name:'Adafruit MacroPad RP2040',source:'https://learn.adafruit.com/adafruit-macropad-rp2040/pinouts',
+  pins:{'3.3V':'Regulated 3.3 V rail',SDA:'I2C data alias',SCL:'I2C clock alias',ROTA:'Rotary encoder A input',ROTB:'Rotary encoder B input',BUTTON:'Button input',GND:'Power and logic ground'},
+  voltage:[3.3,3.3],interfaces:['GPIO','I2C'],rails:[{pin:'3.3V',ground:'GND',minimum:3.0,maximum:3.6}],notes:['RP2040 I/O is 3.3 V logic; attached controls are board-specific inputs.'],unknownFields:['exact RP2040 GPIO mapping for exposed controls','board-level absolute limits','total board current and thermal capacity','physical PCB revision and assembled connector proof']
+ }
+ guides['Adafruit-_f02004e68d5947250fc770f9edac7c3c_1']={
+  name:'Adafruit Feather RP2040 Adalogger',source:'https://learn.adafruit.com/adafruit-feather-rp2040-adalogger/pinouts',
+  pins:{'+3V3':'Regulated 3.3 V rail',VBAT:'Battery rail alias',VBUS:'USB 5 V rail','!RESET':'Reset input',A0:'Analog alias A0',A1:'Analog alias A1',A2:'Analog alias A2',A3:'Analog alias A3',D24:'Digital alias D24',D25:'Digital alias D25',SCK:'SPI clock alias',MOSI:'SPI data-out alias',MISO:'SPI data-in alias',RX:'UART receive alias',TX:'UART transmit alias',D4:'Digital alias D4',EN:'Enable input',D13:'Digital alias D13',D12:'Digital alias D12',D11:'Digital alias D11',D10:'Digital alias D10',D9:'Digital alias D9',D6:'Digital alias D6',D5:'Digital alias D5',SCL:'I2C clock alias',SDA:'I2C data alias',GND:'Power and logic ground'},
+  voltage:[3.3,3.3],interfaces:['GPIO','ADC','I2C','SPI','UART'],rails:[{pin:'+3V3',ground:'GND',minimum:3.0,maximum:3.6}],notes:['RP2040 I/O is 3.3 V logic; SD-card and battery paths remain board-specific.'],unknownFields:['exact GPIO number for each alias','board-level absolute limits','total board current and regulator thermal capacity','physical PCB revision and assembled connector proof']
+ }
  const reverseFeather='adafruit_b2adbcfe96d0f97ca6979475a8838735_1'
  guides[reverseFeather]={
   name:'Adafruit ESP32-S3 Reverse TFT Feather',
@@ -119,6 +135,9 @@
   ,'02_Arduino-nano-rp2040-tht_1':['1f85b69fbd6c767f26b11a0b4aebb953b0b05a7f38e7adcf03afde38543b8a9c',['8cc11b2ff06c7a99']]
   ,'adafruit_0ccad07846e4bb0c62737f85b3b43472_1':['56d5a34dc44e974f745a0627f6fe1b21c3d80165fc03266f0d95368dc0da5aca',['14000133e569ad6f']]
   ,'adafruit_2a47ed913053991b1303ab3b531a4430_1':['d2dfa2695c178b497bc3eefe9667a7d3e66a384037e8b667f612c2e044d4530a',['2caf701d75d72f87']]
+  ,'adafruit_8106318beffe9690c151e1f455d16d09_1':['542841e9228a8e45cebc411bfac5b7120f0fe827fb4d28ede771598b4e0e9e28',['fda37c7e750fa7e8']]
+  ,'adafruit_953cba24cbfc9f98b0f369f4c1447a22_1':['19ec7d342b31392fd4da9c151b8912b466da0340f0ebd50e3b779509a3bd7612',['ca5dc02d7de370dd']]
+  ,'Adafruit-_f02004e68d5947250fc770f9edac7c3c_1':['9b95b1fff892331f30940aba54d6f6b1a1ba00f596c7abd701419c27b453be89',['403ee9a9fe5365d1']]
  }
  // The EYESPI board is a passive display connector breakout. The attached
  // display determines the supply limits, so no independent voltage range is assigned.

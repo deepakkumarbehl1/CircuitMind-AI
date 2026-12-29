@@ -514,3 +514,7 @@ The `XIAO RP2040` physical variant now has a conservative source-backed profile 
 ### RP2040 board guide batch
 
 Arduino `NANO RP2040 CONNECT with headers`, Adafruit `QT Py RP2040` and Adafruit `Feather RP2040` now receive exact-variant board-guide evidence from their official documentation. Source-labelled 3.0–3.6 V rails and exposed interface aliases are integrated; GPIO-number, absolute-limit, current, thermal and power-state-dependent fields remain explicitly unknown where not proven. Focused module verification passed 2/2. Latest audit: 6,104 searchable, 1,252 source-backed, 180 fully verified (172 devices and 8 boards), 1,072 partial and 4,852 unverified.
+
+### Additional Adafruit RP2040 board batch
+
+Adafruit `ItsyBitsy RP2040`, `MacroPad RP2040` and `Feather RP2040 Adalogger` now have exact-variant source-backed guide evidence. Their exposed rails, controls and interface aliases are integrated while undocumented GPIO mappings and complete board limits remain unknown. Focused module verification passed 3/3. Latest audit: 6,104 searchable, 1,255 source-backed, 180 fully verified (172 devices and 8 boards), 1,075 partial and 4,849 unverified.

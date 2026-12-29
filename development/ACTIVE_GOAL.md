@@ -724,6 +724,8 @@ Latest continuation: Seeed `XIAO RP2040` now has conservative source-backed boar
 
 Latest RP2040 batch: Arduino Nano RP2040 Connect, Adafruit QT Py RP2040 and Adafruit Feather RP2040 now have conservative source-backed board-guide evidence. Focused module verification passed 2/2. The profiles remain partial because undocumented GPIO-number mappings and complete board power/thermal limits are not fabricated. Latest audit: 6,104 searchable, 1,252 source-backed, 180 fully verified (172 devices, 8 boards), 1,072 partial and 4,852 unverified. The grouped Goal remains active.
 
+Latest continuation: Adafruit ItsyBitsy RP2040, MacroPad RP2040 and Feather RP2040 Adalogger now have exact-variant guide evidence. Focused module verification passed 3/3; unknown GPIO maps and board-level current/thermal limits remain conservative. Latest audit: 6,104 searchable, 1,255 source-backed, 180 fully verified (172 devices, 8 boards), 1,075 partial and 4,849 unverified. The grouped Goal remains active.
+
 
 ## Release integration follow-up
 
