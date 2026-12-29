@@ -553,6 +553,8 @@ Microchip `MCP23018-E/SP` and Digi-Key `MCP23018-E/SP-ND` now have separate exac
 
 `MCP1700T-3302E/TT` and `MCP1700T3302ETTCT-ND` now bind the exact Microchip DS20001826F SOT-23-3 profile through the universal evidence adapter. Pin 3 is VIN, pin 2 is VOUT and pin 1 is GND; the profile retains the 2.3–6 V operating range, conditional 250 mA output guidance and capacitor requirement. The measured SOT-23 geometry passed the generic triangle validator. The full device regression suite passed 71/71. Latest audit: 6,104 searchable records, 1,283 source-backed profiles, 199 fully verified (191 devices and 8 boards), 1,084 partial and 4,821 unverified. Browser acceptance remains pending under the previously recorded startup/loopback blocker.
 
+`TL431CLPM` now binds the exact TI TL431 TO-92 profile. REF/A/K are mapped to physical pins 1/2/3, with source-backed shunt voltage, cathode-current, absolute-limit, thermal and supporting-resistor evidence. Focused verification passed 1/1; the full device regression suite passed 72/72. Latest audit: 6,104 searchable records, 1,284 source-backed profiles, 200 fully verified (192 devices and 8 boards), 1,084 partial and 4,820 unverified. Browser acceptance remains pending under the previously recorded startup/loopback blocker.
+
 ### ATtiny85 and LM386 supplier-alias evidence
 
 `ATTINY85-20PU-ND`, `ATTINY85-20SU-ND` and `LM386MX-1/NOPBCT-ND` now bind their exact Microchip/TI package profiles through the reusable alias path. Focused alias verification passed 4/4; the full device regression suite passed 66/66. Latest audit: 6,104 searchable, 1,269 source-backed, 185 fully verified (177 devices and 8 boards), 1,084 partial and 4,835 unverified.

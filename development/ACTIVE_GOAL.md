@@ -746,6 +746,8 @@ Latest grouped continuation: `MCP1700-3302E/TO-ND` and `ATTINY84A-PU-ND` now bin
 
 Latest grouped continuation: `MCP1700T-3302E/TT` and `MCP1700T3302ETTCT-ND` now bind exact Microchip SOT-23-3 evidence through the universal regulator adapter. Focused assertions cover both SOT-23 variants and the full device regression suite passed 71/71. Latest audit: 6,104 searchable, 1,283 source-backed, 199 fully verified (191 devices, 8 boards), 1,084 partial and 4,821 unverified. Browser acceptance remains pending under the unchanged startup/loopback blocker. The grouped Goal remains active.
 
+Latest grouped continuation: `TL431CLPM` now binds the exact TI TL431 TO-92 shunt-reference profile, including REF/A/K pin mapping and current/voltage limits. Focused verification passed 1/1; the full device regression suite passed 72/72. Latest audit: 6,104 searchable, 1,284 source-backed, 200 fully verified (192 devices, 8 boards), 1,084 partial and 4,820 unverified. Browser acceptance remains pending under the unchanged startup/loopback blocker. The grouped Goal remains active.
+
 
 ## Release integration follow-up
 
