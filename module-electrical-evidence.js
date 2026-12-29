@@ -47,6 +47,17 @@
  }
  // The Arduino variant explicitly identifies these header aliases. Other
  // digital labels remain unmapped until their GPIO numbers are documented.
+ // Seeed XIAO RP2040 guide evidence. Header aliases are source-backed, but
+ // the guide does not justify inventing a GPIO-number mapping for every Dn
+ // label, so automatic allocation remains explicitly unknown for those pins.
+ guides['prefix007_40002d857c44d9a7280d910cc59ea5ea_10']={
+  name:'XIAO RP2040',source:'https://wiki.seeedstudio.com/XIAO-RP2040/',
+  pins:{D0:'Digital/analog header alias D0',D1:'Digital/analog header alias D1',D2:'Digital/analog header alias D2',D3:'Digital/analog header alias D3',D4:'Digital header alias D4',D5:'Digital header alias D5',D6:'Digital header alias D6',D7:'Digital header alias D7',D8:'Digital header alias D8',D9:'Digital header alias D9',D10:'Digital header alias D10','3V3':'Regulated 3.3 V rail',GND:'Power and logic ground','5V':'USB/VBUS 5 V rail; direction depends on board power state'},
+  voltage:[3.3,3.3],interfaces:['GPIO','ADC','I2C','SPI','UART'],
+  rails:[{pin:'3V3',ground:'GND',minimum:3.0,maximum:3.6}],
+  notes:['The RP2040 uses 3.3 V I/O; do not connect 5 V directly to GPIO.','D0–D10 aliases are retained without assigning undocumented GPIO numbers.','5V/VBUS behavior depends on USB and external-power state; treat it as conditional until the board power path is proven.'],
+  unknownFields:['exact GPIO number for each Dn alias','board-level absolute limits','total board current and regulator thermal capacity','physical PCB revision and assembled connector proof']
+ }
  const reverseFeather='adafruit_b2adbcfe96d0f97ca6979475a8838735_1'
  guides[reverseFeather]={
   name:'Adafruit ESP32-S3 Reverse TFT Feather',
@@ -83,6 +94,7 @@
   'adafruit_136a07ae8aaf30250653a8807cd44496_1':['ba1aad378a9b1d02e50aff3cbbf8f84f92285d8f4db3919e3c829f3777420533',['55973f63897a0c21','8f9a4a7b8c990de9']],
   'adafruit_f744bdce577b81d3e9eea180f60030cf_7':['637fd60a98d158d65ae7c8cf974fbe1321771f564ac55e2d5b1386df50dbefee',['5a8d8a897eebc08d','53fa540294d5e58e']],
   'adafruit_b5f9951570be0e9678775cd7193acf99_1':['d796365a05f9021f031576eae39d9601805a40baa6781b46cada178ee500a604',['29f9526c1401a2f4','5a0871103fe504b2']]
+  ,'prefix007_40002d857c44d9a7280d910cc59ea5ea_10':['1583f5874d64653e7b0af47583991eacee0f733586649c1d524b64837dad198a',['0cdbff9356e062c3']]
  }
  // The EYESPI board is a passive display connector breakout. The attached
  // display determines the supply limits, so no independent voltage range is assigned.

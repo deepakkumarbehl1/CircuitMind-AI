@@ -506,3 +506,7 @@ TI `CD4011BE` and `CD4093BE` PDIP-14 variants were verified through the reusable
 ### MCP23017 Digi-Key `-ND` supplier aliases
 
 `MCP23017-E/SO-ND` and `MCP23017-E/SP-ND` now have exact source-backed electrical profiles. They retain separate registry identities while using the Microchip DS 20001952C pin table and limits; `-ND` is explicitly documented as a Digi-Key supplier ordering suffix rather than a new device. Focused verification passed 61/61. Browser acceptance is pending because the isolated replay hit the existing startup timeout before the page became ready. Latest audit: 6,104 searchable, 1,248 source-backed, 180 fully verified (172 devices and 8 boards), 1,068 partial, 4,856 unverified and 173 package matches.
+
+### Seeed XIAO RP2040 source-backed board evidence
+
+The `XIAO RP2040` physical variant now has a conservative source-backed profile from Seeed's official documentation. D0–D10, 3V3, GND and 5V aliases are surfaced with board roles and a 3.0–3.6 V 3V3 rail. The implementation deliberately does not invent GPIO numbers or board-level current/thermal/absolute-limit data; it remains partial until exact PCB and electrical evidence are available. Focused module verification passed 1/1. Latest audit: 6,104 searchable, 1,249 source-backed, 180 fully verified (172 devices and 8 boards), 1,069 partial and 4,855 unverified.

@@ -720,6 +720,8 @@ Latest batch: TI `CD4011BE` and `CD4093BE` PDIP-14 CMOS gates are source-verifie
 
 Latest batch: `MCP23017-E/SO-ND` and `MCP23017-E/SP-ND` are verified as exact Digi-Key supplier aliases of the documented Microchip SOIC-28 and PDIP-28 packages. Focused verification is 61/61. The browser replay is preserved but pending because this environment timed out during startup; no browser pass is claimed. Latest measured audit: 6,104 searchable, 1,248 source-backed, 180 fully verified (172 devices, 8 boards), 1,068 partial, 4,856 unverified and 173 package matches. The grouped Goal remains active.
 
+Latest continuation: Seeed `XIAO RP2040` now has conservative source-backed board-guide evidence for D0–D10, 3V3, GND and 5V aliases from the official Seeed documentation. Focused module evidence passed 1/1. Because the documentation does not prove every GPIO number, board absolute limit, total-current, thermal or VBUS-direction field, this profile remains partial by design. Latest audit: 6,104 searchable, 1,249 source-backed, 180 fully verified (172 devices, 8 boards), 1,069 partial and 4,855 unverified. The grouped Goal remains active.
+
 
 ## Release integration follow-up
 
