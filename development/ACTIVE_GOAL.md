@@ -752,6 +752,8 @@ Latest grouped continuation: `TL431AQDBZR,215` now binds the distinct Nexperia T
 
 Latest grouped continuation: `ULN2003D1013TR` now binds the exact STMicroelectronics SOIC-16 sink-driver profile and COM-clamp requirements. Focused verification passed 1/1; the full device regression suite passed 74/74. Latest audit: 6,104 searchable, 1,285 source-backed, 202 fully verified (194 devices, 8 boards), 1,083 partial and 4,819 unverified. Browser acceptance remains pending under the unchanged startup/loopback blocker. The grouped Goal remains active.
 
+Latest grouped continuation: the TI `SN74LVC1G04DBVR`, `SN74LVC1G07DBVR`, `SN74LVC1G08DBVR` and `SN74LVC1G125DBVR` SOT-23-5 logic batch is now verified through one generic adapter. Focused verification passed 4/4; the full device regression suite passed 75/75. Latest audit: 6,104 searchable, 1,289 source-backed, 206 fully verified (198 devices, 8 boards), 1,083 partial and 4,815 unverified. Browser acceptance remains pending under the unchanged startup/loopback blocker. The grouped Goal remains active.
+
 
 ## Release integration follow-up
 
