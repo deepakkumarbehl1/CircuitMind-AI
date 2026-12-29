@@ -466,3 +466,7 @@ Four TI PDIP-14 logic variants are now source-verified through the reusable conf
 ### Microchip MCP23017 exact-profile continuation
 
 Microchip `MCP23017-E/SP` PDIP-28 is now source-verified from the official MCP23017 datasheet. Its 16 GPIO terminals, VDD/VSS, serial interface, address straps, reset and interrupt pins are mapped to the exact footprint and integrated with CircuitGuard. Focused verification passed 49/49; the dedicated browser profile passed ten review checks, save/reload persistence and zero page errors. Latest audit: 6,104 searchable records, 1,230 source-backed profiles, 162 fully verified (154 devices and 8 boards), 1,068 partial, 4,874 unverified and 155 package pinout matches.
+
+### MCP23017 package continuation — exact SOIC-28 variant
+
+The exact Microchip `MCP23017-E/SO` SOIC-28 order code is now source-verified from the same official datasheet. Its GPIO, VDD/VSS, serial, address, reset and interrupt mappings are tied to the SOIC footprint signature, with measured 1.27 mm pitch and 9.4 mm row spacing validated separately from the DIP package. Focused verification passed 50/50; the dedicated browser batch passed both MCP23017 package variants with persistence, ten review checks each and zero page errors. Latest audit: 6,104 searchable records, 1,231 source-backed profiles, 163 fully verified (155 devices and 8 boards), 1,068 partial, 4,873 unverified and 156 package pinout matches.

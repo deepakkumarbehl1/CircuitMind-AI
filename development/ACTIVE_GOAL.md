@@ -698,6 +698,8 @@ Latest grouped logic batch: TI SN74LS00N, SN74LS02N, SN74LS08N and SN74LS32N PDI
 
 Latest continuation: Microchip MCP23017-E/SP PDIP-28 is verified from the official datasheet, including 16 GPIO, VDD/VSS, serial pins, address straps, reset and interrupt terminals. Focused tests are 49/49; the dedicated browser profile passed review, persistence and zero page errors. Latest audit: 6,104 searchable, 1,230 source-backed, 162 fully verified (154 devices, 8 boards), 1,068 partial and 4,874 unverified, with 155 package pinout matches. Continue grouped authoritative verification; do not claim full-library electrical verification.
 
+The MCP23017 package batch now also verifies the exact SOIC-28 MCP23017-E/SO footprint with measured package geometry. Focused tests are 50/50; the browser batch passed both package variants with persistence and zero page errors. Latest audit: 6,104 searchable, 1,231 source-backed, 163 fully verified (155 devices, 8 boards), 1,068 partial and 4,873 unverified, with 156 package pinout matches. The broader electrical queue remains active.
+
 
 ## Release integration follow-up
 

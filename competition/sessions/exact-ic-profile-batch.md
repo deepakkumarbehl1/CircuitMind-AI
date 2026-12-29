@@ -12,6 +12,8 @@ The reusable exact-package path now verifies four additional TI PDIP-14 order co
 
 The same exact-package path now verifies Microchip `MCP23017-E/SP` PDIP-28 from the official [MCP23017 datasheet](https://ww1.microchip.com/downloads/aemDocuments/documents/OTH/ProductDocuments/DataSheets/20001952C.pdf). Its 16 GPIO terminals, VDD/VSS, serial pins, address straps and reset/interrupt pins are mapped to the exact footprint and integrated with CircuitGuard. Focused verification passed 49/49. `node tools/browser-mcp23017-profile.cjs` passed the inspector review, ten checks, save/reload persistence and zero page errors. Latest audit: 6,104 searchable records, 1,230 source-backed profiles, 162 fully verified (154 devices and 8 boards), 1,068 partial, 4,874 unverified and 155 package pinout matches.
 
+The MCP23017 package continuation adds the exact Microchip `MCP23017-E/SO` SOIC-28 order code from the same official datasheet. The 16 GPIO, VDD/VSS, serial, address, reset and interrupt mappings remain tied to the SOIC footprint signature; its measured 1.27 mm pitch and 9.4 mm row spacing are validated independently from the DIP package. Focused verification passed 50/50. `node tools/browser-mcp23017-package-batch.cjs` passed both package variants with ten review checks each, save/reload persistence and zero page errors. Latest audit: 6,104 searchable records, 1,231 source-backed profiles, 163 fully verified (155 devices and 8 boards), 1,068 partial, 4,873 unverified and 156 package pinout matches.
+
 This batch adds source-backed electrical reviews for three exact KiCad-derived package variants through the shared manufacturer-review path.
 
 | Component | Exact variant | Source | Review scope |
