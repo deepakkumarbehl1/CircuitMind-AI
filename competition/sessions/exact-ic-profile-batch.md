@@ -108,3 +108,7 @@ Seven additional exact Adafruit variants—Feather RP2040 DVI, RFM, SCORPIO, Thi
 ### MCP23017 breakout guide batch
 
 The exact Adafruit MCP23017 STEMMA QT board variant now has official pinout evidence bound to its artwork and terminal signature. Focused module verification passed 5/5. Latest audit: 6,104 searchable records, 1,263 source-backed profiles, 180 fully verified (172 devices and 8 boards), 1,083 partial and 4,841 unverified.
+
+### MCP23018 exact-device batch
+
+Microchip `MCP23018-E/SP` and its Digi-Key `-ND` supplier alias now bind the exact open-drain PDIP-28 pinout and DS20002103 operating limits. Focused device verification passed 2/2. Latest audit: 6,104 searchable records, 1,265 source-backed profiles, 182 fully verified (174 devices and 8 boards), 1,083 partial and 4,839 unverified.

@@ -730,6 +730,8 @@ Latest continuation: seven additional Adafruit RP2040 feature boards (DVI, RFM, 
 
 Latest continuation: the Adafruit MCP23017 STEMMA QT exact board variant now has source-bound VCC, ground, I²C, reset, address, interrupt and GPIO alias evidence. Focused module verification passed 5/5; chip absolute limits and board-level current/thermal limits remain unknown. Latest audit: 6,104 searchable, 1,263 source-backed, 180 fully verified (172 devices, 8 boards), 1,083 partial and 4,841 unverified. The grouped Goal remains active.
 
+Latest continuation: Microchip MCP23018-E/SP and Digi-Key MCP23018-E/SP-ND now have separate exact open-drain PDIP-28 profiles from DS20002103. Focused device verification passed 2/2; actual load, pull-up and thermal conditions remain topology-dependent. Latest audit: 6,104 searchable, 1,265 source-backed, 182 fully verified (174 devices, 8 boards), 1,083 partial and 4,839 unverified. The grouped Goal remains active.
+
 
 ## Release integration follow-up
 

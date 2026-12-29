@@ -526,3 +526,7 @@ Seven additional Adafruit variants—Feather RP2040 DVI, RFM, SCORPIO, ThinkInk,
 ### MCP23017 breakout guide batch
 
 The exact Adafruit MCP23017 STEMMA QT artwork variant now has a source-bound board profile from the official pinout guide. VCC, ground, I²C, reset, address straps, interrupt outputs and all 16 GPIO aliases are exposed; silicon absolute limits and board thermal/current capacity remain unknown. Focused module verification passed 5/5. Latest audit: 6,104 searchable, 1,263 source-backed, 180 fully verified (172 devices and 8 boards), 1,083 partial and 4,841 unverified.
+
+### MCP23018 exact-device batch
+
+Microchip `MCP23018-E/SP` and Digi-Key `MCP23018-E/SP-ND` now have separate exact PDIP-28 profiles from Microchip DS20002103. The profiles distinguish MCP23018 open-drain outputs from MCP23017, bind all 28 terminals, and expose the 1.8–5.5 V rail, I²C pins, address and reset roles. Focused device verification passed 2/2. Latest audit: 6,104 searchable, 1,265 source-backed, 182 fully verified (174 devices and 8 boards), 1,083 partial and 4,839 unverified.
