@@ -111,4 +111,4 @@ The exact Adafruit MCP23017 STEMMA QT board variant now has official pinout evid
 
 ### MCP23018 exact-device batch
 
-Microchip `MCP23018-E/SP` and its Digi-Key `-ND` supplier alias now bind the exact open-drain PDIP-28 pinout and DS20002103 operating limits. Focused device verification passed 2/2. Latest audit: 6,104 searchable records, 1,265 source-backed profiles, 182 fully verified (174 devices and 8 boards), 1,083 partial and 4,839 unverified.
+Microchip `MCP23018-E/SP` and its Digi-Key `-ND` supplier alias now bind the exact open-drain PDIP-28 pinout and DS20002103 operating limits. Focused device verification passed 2/2; the full device regression suite passed 63/63. Latest audit: 6,104 searchable records, 1,265 source-backed profiles, 182 fully verified (174 devices and 8 boards), 1,083 partial and 4,839 unverified.
