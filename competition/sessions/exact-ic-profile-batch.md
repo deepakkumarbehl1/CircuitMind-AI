@@ -92,3 +92,7 @@ The two exact supplier-suffix records `MCP23017-E/SO-ND` and `MCP23017-E/SP-ND` 
 ### Seeed XIAO RP2040 board evidence continuation
 
 The exact source-backed `XIAO RP2040` registry variant now receives conservative board-guide evidence from the [Seeed XIAO RP2040 documentation](https://wiki.seeedstudio.com/XIAO-RP2040/). D0–D10, 3V3, GND and 5V header aliases are retained with their documented board roles, and the 3.0–3.6 V 3V3 rail is exposed to CircuitGuard. GPIO numbers, board absolute limits, total current, thermal capacity and 5V/VBUS direction remain explicitly unknown; the profile is intentionally `partial`, not promoted to verified. Focused module evidence passed 1/1. Latest audit: 6,104 searchable records, 1,249 source-backed profiles, 180 fully verified (172 devices and 8 boards), 1,069 partial and 4,855 unverified.
+
+### RP2040 board guide batch
+
+Official board-guide evidence is now attached to three additional exact variants: Arduino `NANO RP2040 CONNECT with headers`, Adafruit `QT Py RP2040` and Adafruit `Feather RP2040`. Their source-labelled rails, interface aliases and 3.0–3.6 V 3V3 guidance are visible to CircuitGuard. GPIO-number maps, board-level absolute limits, total current, thermal capacity and power-state-dependent VIN/VUSB behavior remain unknown where the guide or imported artwork does not prove them. Focused module verification passed 2/2 tests. Latest audit: 6,104 searchable records, 1,252 source-backed profiles, 180 fully verified (172 devices and 8 boards), 1,072 partial and 4,852 unverified.

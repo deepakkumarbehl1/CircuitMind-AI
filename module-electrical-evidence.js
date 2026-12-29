@@ -58,6 +58,27 @@
   notes:['The RP2040 uses 3.3 V I/O; do not connect 5 V directly to GPIO.','D0–D10 aliases are retained without assigning undocumented GPIO numbers.','5V/VBUS behavior depends on USB and external-power state; treat it as conditional until the board power path is proven.'],
   unknownFields:['exact GPIO number for each Dn alias','board-level absolute limits','total board current and regulator thermal capacity','physical PCB revision and assembled connector proof']
  }
+ guides['02_Arduino-nano-rp2040-tht_1']={
+  name:'Arduino NANO RP2040 CONNECT with headers',source:'https://docs.arduino.cc/hardware/nano-rp2040-connect',
+  pins:{TX:'UART transmit alias',RX:'UART receive alias','RESET-3':'Reset input','GND-4':'Power and logic ground',D2:'Digital header alias D2',D3:'Digital header alias D3',D4:'Digital header alias D4',D5:'Digital header alias D5',D6:'Digital header alias D6',D7:'Digital header alias D7',D8:'Digital header alias D8',D9:'Digital header alias D9',D10:'Digital header alias D10',D11:'Digital header alias D11',D12:'Digital header alias D12',D13:'Digital header alias D13','+3V3':'Regulated 3.3 V rail',AREF:'Analog reference alias',D14:'Analog/digital alias D14',D15:'Analog/digital alias D15',D16:'Analog/digital alias D16',D17:'Analog/digital alias D17',D18:'Analog/digital alias D18',D19:'Analog/digital alias D19',D20:'Analog/digital alias D20',D27:'Digital alias D27','+5V':'USB/5 V rail; power-state dependent','RESET-28':'Reset input','GND-29':'Power and logic ground',VIN:'External input; range depends on the board power path'},
+  voltage:[3.3,3.3],interfaces:['GPIO','ADC','I2C','SPI','UART'],rails:[{pin:'+3V3',ground:'GND-4',minimum:3.0,maximum:3.6}],
+  notes:['RP2040 I/O is 3.3 V logic; do not connect 5 V directly to GPIO.','Arduino D-number aliases are retained without inventing RP2040 GPIO mappings.','VIN and +5V behavior depends on the documented power path and source state.'],
+  unknownFields:['exact RP2040 GPIO mapping for each alias','board-level absolute limits','total board current and regulator thermal capacity','physical PCB revision and assembled connector proof']
+ }
+ guides['adafruit_0ccad07846e4bb0c62737f85b3b43472_1']={
+  name:'Adafruit QT Py RP2040',source:'https://learn.adafruit.com/adafruit-qt-py-rp2040/pinouts',
+  pins:{'+3V3':'Regulated 3.3 V rail','+5V':'USB/5 V rail; power-state dependent',A0:'Analog alias A0',A1:'Analog alias A1',A2:'Analog alias A2',A3:'Analog alias A3',SDA:'I2C data alias',SCL:'I2C clock alias',TX:'UART transmit alias',MOSI:'SPI data-out alias',MISO:'SPI data-in alias',SCK:'SPI clock alias',RX:'UART receive alias',SDA1:'Secondary I2C data alias',SCL1:'Secondary I2C clock alias',GND:'Power and logic ground'},
+  voltage:[3.3,3.3],interfaces:['GPIO','ADC','I2C','SPI','UART'],rails:[{pin:'+3V3',ground:'GND',minimum:3.0,maximum:3.6}],
+  notes:['RP2040 I/O is 3.3 V logic; do not connect 5 V directly to GPIO.','Aliases are source-labelled; exact GPIO-number allocation remains unproven for this imported artwork.'],
+  unknownFields:['exact GPIO number for each alias','board-level absolute limits','total board current and regulator thermal capacity','physical PCB revision and assembled connector proof']
+ }
+ guides['adafruit_2a47ed913053991b1303ab3b531a4430_1']={
+  name:'Adafruit Feather RP2040',source:'https://learn.adafruit.com/adafruit-feather-rp2040/pinouts',
+  pins:{'+3V3':'Regulated 3.3 V rail',VBAT:'Battery input/output alias',VUSB:'USB 5 V rail', '!RESET':'Reset input',A0:'Analog alias A0',A1:'Analog alias A1',A2:'Analog alias A2',A3:'Analog alias A3',D24:'Digital alias D24',D25:'Digital alias D25',SCK:'SPI clock alias',MOSI:'SPI data-out alias',MISO:'SPI data-in alias',RX:'UART receive alias',TX:'UART transmit alias',D4:'Digital alias D4',EN:'Enable input',D13:'Digital alias D13',D12:'Digital alias D12',D11:'Digital alias D11',D10:'Digital alias D10',D9:'Digital alias D9',D6:'Digital alias D6',D5:'Digital alias D5',SCL:'I2C clock alias',SDA:'I2C data alias',GND:'Power and logic ground'},
+  voltage:[3.3,3.3],interfaces:['GPIO','ADC','I2C','SPI','UART'],rails:[{pin:'+3V3',ground:'GND',minimum:3.0,maximum:3.6}],
+  notes:['RP2040 I/O is 3.3 V logic; do not connect 5 V directly to GPIO.','VBAT/VUSB and enable behavior depend on the board power state and fitted circuitry.'],
+  unknownFields:['exact GPIO number for each alias','board-level absolute limits','total board current and regulator thermal capacity','physical PCB revision and assembled connector proof']
+ }
  const reverseFeather='adafruit_b2adbcfe96d0f97ca6979475a8838735_1'
  guides[reverseFeather]={
   name:'Adafruit ESP32-S3 Reverse TFT Feather',
@@ -95,6 +116,9 @@
   'adafruit_f744bdce577b81d3e9eea180f60030cf_7':['637fd60a98d158d65ae7c8cf974fbe1321771f564ac55e2d5b1386df50dbefee',['5a8d8a897eebc08d','53fa540294d5e58e']],
   'adafruit_b5f9951570be0e9678775cd7193acf99_1':['d796365a05f9021f031576eae39d9601805a40baa6781b46cada178ee500a604',['29f9526c1401a2f4','5a0871103fe504b2']]
   ,'prefix007_40002d857c44d9a7280d910cc59ea5ea_10':['1583f5874d64653e7b0af47583991eacee0f733586649c1d524b64837dad198a',['0cdbff9356e062c3']]
+  ,'02_Arduino-nano-rp2040-tht_1':['1f85b69fbd6c767f26b11a0b4aebb953b0b05a7f38e7adcf03afde38543b8a9c',['8cc11b2ff06c7a99']]
+  ,'adafruit_0ccad07846e4bb0c62737f85b3b43472_1':['56d5a34dc44e974f745a0627f6fe1b21c3d80165fc03266f0d95368dc0da5aca',['14000133e569ad6f']]
+  ,'adafruit_2a47ed913053991b1303ab3b531a4430_1':['d2dfa2695c178b497bc3eefe9667a7d3e66a384037e8b667f612c2e044d4530a',['2caf701d75d72f87']]
  }
  // The EYESPI board is a passive display connector breakout. The attached
  // display determines the supply limits, so no independent voltage range is assigned.

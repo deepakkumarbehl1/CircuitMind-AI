@@ -722,6 +722,8 @@ Latest batch: `MCP23017-E/SO-ND` and `MCP23017-E/SP-ND` are verified as exact Di
 
 Latest continuation: Seeed `XIAO RP2040` now has conservative source-backed board-guide evidence for D0–D10, 3V3, GND and 5V aliases from the official Seeed documentation. Focused module evidence passed 1/1. Because the documentation does not prove every GPIO number, board absolute limit, total-current, thermal or VBUS-direction field, this profile remains partial by design. Latest audit: 6,104 searchable, 1,249 source-backed, 180 fully verified (172 devices, 8 boards), 1,069 partial and 4,855 unverified. The grouped Goal remains active.
 
+Latest RP2040 batch: Arduino Nano RP2040 Connect, Adafruit QT Py RP2040 and Adafruit Feather RP2040 now have conservative source-backed board-guide evidence. Focused module verification passed 2/2. The profiles remain partial because undocumented GPIO-number mappings and complete board power/thermal limits are not fabricated. Latest audit: 6,104 searchable, 1,252 source-backed, 180 fully verified (172 devices, 8 boards), 1,072 partial and 4,852 unverified. The grouped Goal remains active.
+
 
 ## Release integration follow-up
 
