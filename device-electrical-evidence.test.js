@@ -642,3 +642,6 @@ test('TI flip-flop batch binds exact SN74LS74AN and CD4013BE pinouts',()=>{
 test('Microchip ATTINY45-20PU binds the shared AVR DIP-8 pinout',()=>{
  const p=registry().search('ATTINY45-20PU').find(p=>p.id==='physical:a7571aac461d319a4aa5');assert.ok(p);const e=evidenceFor(p);assert.equal(e.status,'verified');assert.equal(e.identity,'ATTINY45-20PU');assert.equal(e.packagePinout.matchedPins,8);assert.equal(e.fields.pinFunctions.value[p.pads.find(q=>q.number==='4').id],'GND');assert.equal(e.fields.pinFunctions.value[p.pads.find(q=>q.number==='8').id].startsWith('VCC'),true);assert.match(e.source,/ATtiny25-ATtiny45-ATtiny85_Datasheet\.pdf/)
 })
+test('TI HC sequential-logic batch binds exact DIP pinouts and rails',()=>{
+ for(const [name,id,pin] of [['SN74HC595N','physical:a3b2579fbc283c7b1e7b','QB'],['SN74HC74N','physical:d66c094079c88a168185','1~CLR'],['SN74HC164N','physical:4c453e7ae84b54eec554','A']]){const p=registry().search(name).find(p=>p.id===id);assert.ok(p);const e=evidenceFor(p);assert.equal(e.status,'verified');assert.equal(e.identity,name);assert.equal(e.packagePinout.matchedPins,p.pads.length);assert.equal(e.fields.pinFunctions.value[p.pads.find(q=>q.number==='1').id],pin);assert.equal(e.supplyRails[0].minimum,2);assert.equal(e.supplyRails[0].maximum,6);assert.match(e.source,/sn74hc(595|74|164)\.pdf/)}
+})

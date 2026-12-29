@@ -714,6 +714,8 @@ Latest continuation: four TI LM386 order codes plus SN74LS74AN and CD4013BE are 
 
 Latest continuation: Microchip ATTINY45-20PU PDIP-8 is source-verified using the shared ATtiny25/45/85 mapping. Focused verification is 58/58; the browser profile passed review, persistence and zero page errors. Latest audit: 6,104 searchable, 1,246 source-backed, 158 fully verified (150 devices, 8 boards), 1,088 partial and 4,858 unverified, with 171 package pinout matches. Continue grouped authoritative verification.
 
+Audit reconciliation restored 20 valid sequential-logic reviews by preserving the legacy fallback to `signature` when no separate runtime signature exists. Corrected audit: 6,104 searchable, 1,246 source-backed, 178 fully verified (170 devices, 8 boards), 1,068 partial and 4,858 unverified, with 171 package pinout matches. The TI HC sequential browser batch passed review and persistence. Continue grouped authoritative verification.
+
 
 ## Release integration follow-up
 
