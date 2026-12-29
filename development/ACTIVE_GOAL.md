@@ -732,7 +732,7 @@ Latest continuation: the Adafruit MCP23017 STEMMA QT exact board variant now has
 
 Latest continuation: Microchip MCP23018-E/SP and Digi-Key MCP23018-E/SP-ND now have separate exact open-drain PDIP-28 profiles from DS20002103. Focused device verification passed 2/2 and the full device regression suite passed 63/63; actual load, pull-up and thermal conditions remain topology-dependent. Latest audit: 6,104 searchable, 1,265 source-backed, 182 fully verified (174 devices, 8 boards), 1,083 partial and 4,839 unverified. The grouped Goal remains active.
 
-Latest continuation: MCP23008-E/P-ND now binds the exact Microchip MCP23008-E/P PDIP-18 profile as a supplier alias. Focused alias verification passed 2/2; no silicon identity was inferred from the suffix. Latest audit: 6,104 searchable, 1,266 source-backed, 183 fully verified (175 devices, 8 boards), 1,083 partial and 4,838 unverified. The grouped Goal remains active.
+Latest continuation: MCP23008-E/P-ND now binds the exact Microchip MCP23008-E/P PDIP-18 profile as a supplier alias. Focused alias verification passed 2/2 and the full device regression suite passed 64/64; no silicon identity was inferred from the suffix. Latest audit: 6,104 searchable, 1,266 source-backed, 183 fully verified (175 devices, 8 boards), 1,083 partial and 4,838 unverified. The grouped Goal remains active.
 
 
 ## Release integration follow-up
