@@ -748,6 +748,8 @@ Latest grouped continuation: `MCP1700T-3302E/TT` and `MCP1700T3302ETTCT-ND` now 
 
 Latest grouped continuation: `TL431CLPM` now binds the exact TI TL431 TO-92 shunt-reference profile, including REF/A/K pin mapping and current/voltage limits. Focused verification passed 1/1; the full device regression suite passed 72/72. Latest audit: 6,104 searchable, 1,284 source-backed, 200 fully verified (192 devices, 8 boards), 1,084 partial and 4,820 unverified. Browser acceptance remains pending under the unchanged startup/loopback blocker. The grouped Goal remains active.
 
+Latest grouped continuation: `TL431AQDBZR,215` now binds the distinct Nexperia TL431 SOT-23-3 profile, preserving K/REF/A pin mapping and source attribution. Focused verification passed 1/1; the full device regression suite passed 73/73. Latest audit: 6,104 searchable, 1,284 source-backed, 201 fully verified (193 devices, 8 boards), 1,083 partial and 4,820 unverified. Browser acceptance remains pending under the unchanged startup/loopback blocker. The grouped Goal remains active.
+
 
 ## Release integration follow-up
 

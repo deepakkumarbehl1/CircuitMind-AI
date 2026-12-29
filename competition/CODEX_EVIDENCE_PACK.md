@@ -555,6 +555,8 @@ Microchip `MCP23018-E/SP` and Digi-Key `MCP23018-E/SP-ND` now have separate exac
 
 `TL431CLPM` now binds the exact TI TL431 TO-92 profile. REF/A/K are mapped to physical pins 1/2/3, with source-backed shunt voltage, cathode-current, absolute-limit, thermal and supporting-resistor evidence. Focused verification passed 1/1; the full device regression suite passed 72/72. Latest audit: 6,104 searchable records, 1,284 source-backed profiles, 200 fully verified (192 devices and 8 boards), 1,084 partial and 4,820 unverified. Browser acceptance remains pending under the previously recorded startup/loopback blocker.
 
+`TL431AQDBZR,215` now binds a separate Nexperia SOT-23-3 profile from the Nexperia TL431 family datasheet. K/REF/A are mapped to pins 1/2/3, with source-backed shunt limits and current-limiting/feedback requirements. Focused verification passed 1/1; the full device regression suite passed 73/73. Latest audit: 6,104 searchable records, 1,284 source-backed profiles, 201 fully verified (193 devices and 8 boards), 1,083 partial and 4,820 unverified. Browser acceptance remains pending under the previously recorded startup/loopback blocker.
+
 ### ATtiny85 and LM386 supplier-alias evidence
 
 `ATTINY85-20PU-ND`, `ATTINY85-20SU-ND` and `LM386MX-1/NOPBCT-ND` now bind their exact Microchip/TI package profiles through the reusable alias path. Focused alias verification passed 4/4; the full device regression suite passed 66/66. Latest audit: 6,104 searchable, 1,269 source-backed, 185 fully verified (177 devices and 8 boards), 1,084 partial and 4,835 unverified.

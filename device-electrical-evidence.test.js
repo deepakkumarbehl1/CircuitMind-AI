@@ -698,3 +698,6 @@ test('Microchip MCP1700 and ATtiny84 Digi-Key aliases retain exact package evide
 test('TI TL431CLPM binds the exact TO-92 shunt-reference pinout and limits',()=>{
  const p=registry().search('TL431CLPM').find(p=>p.id==='physical:9e4b3868c477ff09e801');assert.ok(p);const e=evidenceFor(p);assert.equal(e.status,'verified');assert.equal(e.identity,'TL431CLPM');assert.equal(e.packagePinout.matchedPins,3);assert.equal(e.fields.pinFunctions.value[p.pads.find(q=>q.number==='1').id],'REF');assert.equal(e.fields.pinFunctions.value[p.pads.find(q=>q.number==='2').id],'A');assert.equal(e.fields.pinFunctions.value[p.pads.find(q=>q.number==='3').id],'K');assert.equal(e.supplyRails[0].maximum,36);assert.match(e.source,/tl431\.pdf/)
 })
+test('Nexperia TL431AQDBZR,215 binds the exact SOT-23 shunt-reference pinout',()=>{
+ const p=registry().search('TL431AQDBZR,215').find(p=>p.id==='physical:7323cdb9efc52ae91eb2');assert.ok(p);const e=evidenceFor(p);assert.equal(e.status,'verified');assert.equal(e.identity,p.name);assert.equal(e.packagePinout.matchedPins,3);assert.equal(e.fields.pinFunctions.value['1'],'K');assert.equal(e.fields.pinFunctions.value['2'],'REF');assert.equal(e.fields.pinFunctions.value['3'],'A');assert.equal(e.supplyRails[0].maximum,36);assert.match(e.source,/assets\.nexperia\.com\/documents\/data-sheet\/TL431\.pdf/)
+})
