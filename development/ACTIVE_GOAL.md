@@ -756,6 +756,8 @@ Latest grouped continuation: the TI `SN74LVC1G04DBVR`, `SN74LVC1G07DBVR`, `SN74L
 
 Latest grouped continuation: four additional TI SN74LVC1G Schmitt/supplier-package variants now reuse the generic SOT-23-5 adapter. Focused verification passed 4/4; the full device regression suite passed 76/76. Latest audit: 6,104 searchable, 1,293 source-backed, 210 fully verified (202 devices, 8 boards), 1,083 partial and 4,811 unverified. Browser acceptance remains pending under the unchanged startup/loopback blocker. The grouped Goal remains active.
 
+Latest grouped continuation: two TI SC-70-5 SN74LVC1G variants now pass the narrow-pitch geometry and electrical evidence checks. Focused verification passed 2/2; the full device regression suite passed 77/77. Latest audit: 6,104 searchable, 1,295 source-backed, 212 fully verified (204 devices, 8 boards), 1,083 partial and 4,809 unverified. Browser acceptance remains pending under the unchanged startup/loopback blocker. The grouped Goal remains active.
+
 
 ## Release integration follow-up
 
