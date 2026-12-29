@@ -740,6 +740,8 @@ Latest grouped continuation: `MCP3008-I/P-ND` now binds the exact Microchip MCP3
 
 Latest grouped continuation: MCP6002-I/P-ND and MCP6004-I/P-ND now reuse exact Microchip DS20001733L amplifier profiles, while five ATmega328-family Digi-Key aliases reuse their exact verified order-code profiles and package mappings. Focused verification passed 5/5; the full device regression suite passed 69/69. Latest audit: 6,104 searchable, 1,277 source-backed, 193 fully verified (185 devices, 8 boards), 1,084 partial and 4,827 unverified. ATMEGA328-AU-ND remains explicitly unverified because no exact verified base order-code profile is available. Browser acceptance remains pending under the unchanged startup/loopback blocker. The grouped Goal remains active.
 
+Latest grouped continuation: MCP6001T-I/OT and MCP6001T-I/OTCT-ND now bind the exact Microchip DS20001733L SOT-23-5 single-amplifier profile. The generic staggered-five geometry check was corrected to validate the row midpoint. Focused verification passed 1/1; the full device regression suite passed 70/70. Latest audit: 6,104 searchable, 1,279 source-backed, 195 fully verified (187 devices, 8 boards), 1,084 partial and 4,825 unverified. Browser acceptance remains pending under the unchanged startup/loopback blocker. The grouped Goal remains active.
+
 
 ## Release integration follow-up
 

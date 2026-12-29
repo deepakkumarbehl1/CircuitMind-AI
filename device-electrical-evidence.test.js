@@ -495,6 +495,10 @@ test('Microchip MCP600 Digi-Key aliases retain exact amplifier packages',()=>{
  for(const [name,id,pin] of [['MCP6002-I/P-ND','physical:eee63060353eed50ce6f','VDD'],['MCP6004-I/P-ND','physical:6d16244b56e70c9ba805','VDD']]){const p=registry().search(name).find(p=>p.id===id);assert.ok(p);const e=evidenceFor(p);assert.equal(e.status,'verified');assert.equal(e.identity,name);assert.equal(e.packagePinout.matchedPins,p.pads.length);assert.equal(e.fields.pinFunctions.value[p.pads.find(q=>q.number==='8'&&p.pads.length===8||q.number==='4'&&p.pads.length===14).id],pin);assert.match(e.source,/DS20001733L\.pdf/);assert.match(e.conditions[0],/supplier ordering alias/)}
 })
 
+test('Microchip MCP6001 SOT-23-5 and Digi-Key alias bind exact single-amplifier pinout',()=>{
+ for(const [name,id] of [['MCP6001T-I/OT','physical:b74074c1a7a3c257b77c'],['MCP6001T-I/OTCT-ND','physical:8c490636e8176dc4f481']]){const p=registry().search(name).find(p=>p.id===id);assert.ok(p);const e=evidenceFor(p);assert.equal(e.status,'verified');assert.equal(e.identity,name);assert.equal(e.packagePinout.matchedPins,5);assert.equal(e.fields.pinFunctions.value[p.pads.find(q=>q.number==='5').id],'VDD');assert.equal(e.fields.pinFunctions.value[p.pads.find(q=>q.number==='2').id],'VSS');assert.match(e.source,/DS20001733L\.pdf/);if(name.endsWith('-ND'))assert.match(e.conditions[0],/supplier ordering alias/)}
+})
+
 test('Microchip MCP3008 binds the exact ADC package and SPI interface',()=>{
  const p=registry().search('MCP3008-I/P').find(p=>p.id==='physical:4e4378813ed654563017')
  assert.ok(p)
