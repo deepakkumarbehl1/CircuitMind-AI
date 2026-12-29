@@ -702,6 +702,8 @@ The MCP23017 package batch now also verifies the exact SOIC-28 MCP23017-E/SO foo
 
 Latest package batch: Microchip ATTINY85-20PU DIP-8 and ATTINY85-20SU SOIC-8 are source-verified with exact PB0–PB5, VCC/GND, USI, ADC and PWM mappings. Focused tests are 51/51; the browser batch passed both variants with persistence and zero page errors. Latest audit: 6,104 searchable, 1,233 source-backed, 165 fully verified (157 devices, 8 boards), 1,068 partial and 4,871 unverified, with 158 package pinout matches. Continue grouped authoritative verification; the remaining queue is still explicitly unverified.
 
+Latest continuation: Microchip MCP23008-E/P PDIP-18 is source-verified from DS21919E, including eight GPIO, I²C, address, reset, interrupt and VDD/VSS mappings. Focused tests are 52/52; the browser profile passed review, persistence and zero page errors. Latest audit: 6,104 searchable, 1,234 source-backed, 166 fully verified (158 devices, 8 boards), 1,068 partial and 4,870 unverified, with 159 package pinout matches. The broader electrical queue remains active.
+
 
 ## Release integration follow-up
 

@@ -605,6 +605,9 @@ test('Microchip MCP23017-E/SO binds the exact SOIC-28 GPIO and I2C pinout',()=>{
 test('Microchip ATtiny85 package batch binds exact DIP and SOIC pinouts',()=>{
  for(const [name,id] of [['ATTINY85-20PU','physical:4109d37cd337d002606b'],['ATTINY85-20SU','physical:5bf6a481d84d0e19839a']]){const p=registry().search(name).find(p=>p.id===id);assert.ok(p);const e=evidenceFor(p);assert.equal(e.status,'verified');assert.equal(e.identity,name);assert.equal(e.packagePinout.matchedPins,8);assert.equal(e.fields.pinFunctions.value[p.pads.find(q=>q.number==='4').id],'GND');assert.equal(e.fields.pinFunctions.value[p.pads.find(q=>q.number==='8').id].startsWith('VCC'),true);assert.match(e.source,/ATtiny25-ATtiny45-ATtiny85_Datasheet\.pdf/)}
 })
+test('Microchip MCP23008-E/P binds the exact DIP-18 GPIO and I2C pinout',()=>{
+ const p=registry().search('MCP23008-E/P').find(p=>p.id==='physical:097e1ae70d2362ca2f3d');assert.ok(p);const e=evidenceFor(p);assert.equal(e.status,'verified');assert.equal(e.identity,'MCP23008-E/P');assert.equal(e.packagePinout.matchedPins,18);assert.equal(e.fields.pinFunctions.value[p.pads.find(q=>q.number==='18').id],'VDD');assert.equal(e.fields.pinFunctions.value[p.pads.find(q=>q.number==='9').id],'VSS');assert.equal(e.i2cPins.sdaId,p.pads.find(q=>q.number==='2').id);assert.equal(e.i2cPins.sclId,p.pads.find(q=>q.number==='1').id);assert.match(e.source,/21919e\.pdf/)
+})
 
 test('TI ULN2003ADR binds the exact SOIC-16 sink-driver package',()=>{
  const p=registry().search('ULN2003ADR').find(p=>p.id==='physical:7369a43a265bb1ef1ae4')
