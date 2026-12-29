@@ -470,3 +470,7 @@ Microchip `MCP23017-E/SP` PDIP-28 is now source-verified from the official MCP23
 ### MCP23017 package continuation — exact SOIC-28 variant
 
 The exact Microchip `MCP23017-E/SO` SOIC-28 order code is now source-verified from the same official datasheet. Its GPIO, VDD/VSS, serial, address, reset and interrupt mappings are tied to the SOIC footprint signature, with measured 1.27 mm pitch and 9.4 mm row spacing validated separately from the DIP package. Focused verification passed 50/50; the dedicated browser batch passed both MCP23017 package variants with persistence, ten review checks each and zero page errors. Latest audit: 6,104 searchable records, 1,231 source-backed profiles, 163 fully verified (155 devices and 8 boards), 1,068 partial, 4,873 unverified and 156 package pinout matches.
+
+### ATtiny85 exact-package continuation
+
+Microchip `ATTINY85-20PU` DIP-8 and `ATTINY85-20SU` SOIC-8 are now source-verified from the official ATtiny25/45/85 datasheet. PB0–PB5 multifunction roles, VCC/GND, USI, ADC and PWM constraints are bound to each exact package signature with separate measured geometry. Focused verification passed 51/51; the dedicated browser batch passed both variants with ten review checks each, save/reload persistence and zero page errors. Latest audit: 6,104 searchable records, 1,233 source-backed profiles, 165 fully verified (157 devices and 8 boards), 1,068 partial, 4,871 unverified and 158 package pinout matches.

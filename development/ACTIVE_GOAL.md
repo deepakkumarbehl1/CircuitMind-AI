@@ -700,6 +700,8 @@ Latest continuation: Microchip MCP23017-E/SP PDIP-28 is verified from the offici
 
 The MCP23017 package batch now also verifies the exact SOIC-28 MCP23017-E/SO footprint with measured package geometry. Focused tests are 50/50; the browser batch passed both package variants with persistence and zero page errors. Latest audit: 6,104 searchable, 1,231 source-backed, 163 fully verified (155 devices, 8 boards), 1,068 partial and 4,873 unverified, with 156 package pinout matches. The broader electrical queue remains active.
 
+Latest package batch: Microchip ATTINY85-20PU DIP-8 and ATTINY85-20SU SOIC-8 are source-verified with exact PB0–PB5, VCC/GND, USI, ADC and PWM mappings. Focused tests are 51/51; the browser batch passed both variants with persistence and zero page errors. Latest audit: 6,104 searchable, 1,233 source-backed, 165 fully verified (157 devices, 8 boards), 1,068 partial and 4,871 unverified, with 158 package pinout matches. Continue grouped authoritative verification; the remaining queue is still explicitly unverified.
+
 
 ## Release integration follow-up
 
