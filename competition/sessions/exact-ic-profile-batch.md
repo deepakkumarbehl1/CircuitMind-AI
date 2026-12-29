@@ -26,6 +26,10 @@ The exact `MCP23008-E/P` PDIP-18 order code is now source-verified from Microchi
 
 The exact SparkFun/KiCad `ATtiny84A-SS` SO-14 order code is now source-verified from Microchip DS40002269A. Its PA/PB multifunction pins, TWI/I²C, ADC, PWM, VCC and GND are mapped to the exact SO-14 footprint with measured 1.27 mm pitch and 5.6 mm row spacing. Focused verification passed 53/53. `node tools/browser-attiny84-so-profile.cjs` passed the inspector review, ten checks, save/reload persistence and zero page errors. Latest audit: 6,104 searchable records, 1,235 source-backed profiles, 167 fully verified (159 devices and 8 boards), 1,068 partial, 4,869 unverified and 160 package pinout matches.
 
+### TI 555 timer batch
+
+The exact TI `TLC555CDR` SOIC-8, `TLC555CP` PDIP-8 and `LM555CN/NOPB` PDIP-8 order codes are now source-verified. TRIG, THRES, DISCH, OUT, RESET/CONT, VDD/GND, supply ranges and timer-specific topology guidance are bound through one reusable configuration-driven path. Focused verification passed 54/54. `node tools/browser-timer555-batch.cjs` passed all three profiles with ten review checks each, save/reload persistence and zero page errors. Latest audit: 6,104 searchable records, 1,238 source-backed profiles, 170 fully verified (162 devices and 8 boards), 1,068 partial, 4,866 unverified and 163 package pinout matches.
+
 This batch adds source-backed electrical reviews for three exact KiCad-derived package variants through the shared manufacturer-review path.
 
 | Component | Exact variant | Source | Review scope |

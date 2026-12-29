@@ -706,6 +706,8 @@ Latest continuation: Microchip MCP23008-E/P PDIP-18 is source-verified from DS21
 
 Latest continuation: ATtiny84A-SS SO-14 is source-verified from DS40002269A with exact PA/PB multifunction, TWI/I²C, ADC, PWM, VCC and GND mappings. Focused tests are 53/53; the browser profile passed review, persistence and zero page errors. Latest audit: 6,104 searchable, 1,235 source-backed, 167 fully verified (159 devices, 8 boards), 1,068 partial and 4,869 unverified, with 160 package pinout matches. Continue grouped authoritative verification; the remaining queue is active.
 
+Latest grouped timer batch: TI TLC555CDR SOIC-8, TLC555CP PDIP-8 and LM555CN/NOPB PDIP-8 are source-verified through one reusable timer path. Focused tests are 54/54; the browser batch passed all three profiles with persistence, ten checks each and zero page errors. Latest audit: 6,104 searchable, 1,238 source-backed, 170 fully verified (162 devices, 8 boards), 1,068 partial and 4,866 unverified, with 163 package pinout matches. The broader electrical queue remains active.
+
 
 ## Release integration follow-up
 

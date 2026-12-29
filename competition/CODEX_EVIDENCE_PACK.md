@@ -482,3 +482,7 @@ Microchip `MCP23008-E/P` PDIP-18 is now source-verified from DS21919E. Its eight
 ### ATtiny84A exact SOIC continuation
 
 The exact `ATtiny84A-SS` SO-14 variant is now source-verified from Microchip DS40002269A. Its PA/PB multifunction pins, TWI/I²C, ADC, PWM, VCC and GND are tied to the exact SO-14 footprint, including measured geometry. Focused verification passed 53/53; the dedicated browser profile passed ten review checks, save/reload persistence and zero page errors. Latest audit: 6,104 searchable records, 1,235 source-backed profiles, 167 fully verified (159 devices and 8 boards), 1,068 partial, 4,869 unverified and 160 package pinout matches.
+
+### TI 555 timer exact-profile continuation
+
+TI `TLC555CDR` SOIC-8, `TLC555CP` PDIP-8 and `LM555CN/NOPB` PDIP-8 are now source-verified through one configuration-driven timer path. Exact timer pin mappings, supply ranges and topology-dependent timing/output guidance are bound to their package signatures and integrated with CircuitGuard. Focused verification passed 54/54; the browser batch passed all three profiles with ten review checks each, save/reload persistence and zero page errors. Latest audit: 6,104 searchable records, 1,238 source-backed profiles, 170 fully verified (162 devices and 8 boards), 1,068 partial, 4,866 unverified and 163 package pinout matches.

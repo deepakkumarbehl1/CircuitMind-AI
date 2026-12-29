@@ -611,6 +611,9 @@ test('Microchip MCP23008-E/P binds the exact DIP-18 GPIO and I2C pinout',()=>{
 test('Microchip ATtiny84A-SS binds the exact SO-14 multifunction pinout',()=>{
  const p=registry().search('ATtiny84A-SS').find(p=>p.id==='physical:9bd90e521599940f2f77');assert.ok(p);const e=evidenceFor(p);assert.equal(e.status,'verified');assert.equal(e.identity,'ATtiny84A-SS');assert.equal(e.packagePinout.matchedPins,14);assert.equal(e.fields.pinFunctions.value[p.pads.find(q=>q.number==='1').id],'VCC');assert.equal(e.fields.pinFunctions.value[p.pads.find(q=>q.number==='14').id],'GND');assert.equal(e.i2cPins.sdaId,p.pads.find(q=>q.number==='7').id);assert.equal(e.i2cPins.sclId,p.pads.find(q=>q.number==='9').id);assert.match(e.source,/DS40002269A\.pdf/)
 })
+test('TI 555 timer batch binds exact SOIC and DIP pinouts and rails',()=>{
+ for(const [name,id,source] of [['TLC555CDR','physical:8b0e3c159ec85b651140','tlc555'],['TLC555CP','physical:6ee84e54423f4c237f2e','tlc555'],['LM555CN/NOPB','physical:8d1b79b8e6cd8a49fa68','lm555']]){const p=registry().search(name).find(p=>p.id===id);assert.ok(p);const e=evidenceFor(p);assert.equal(e.status,'verified');assert.equal(e.identity,name);assert.equal(e.packagePinout.matchedPins,8);assert.equal(e.fields.pinFunctions.value[p.pads.find(q=>q.number==='1').id],'GND');assert.equal(e.fields.pinFunctions.value[p.pads.find(q=>q.number==='8').id],'VDD');assert.match(e.source,new RegExp(source+'\\.pdf'))}
+})
 
 test('TI ULN2003ADR binds the exact SOIC-16 sink-driver package',()=>{
  const p=registry().search('ULN2003ADR').find(p=>p.id==='physical:7369a43a265bb1ef1ae4')
