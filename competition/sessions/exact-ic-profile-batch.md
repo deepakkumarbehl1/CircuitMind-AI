@@ -104,3 +104,7 @@ Conservative source-backed guide evidence now also covers Adafruit `ItsyBitsy RP
 ### RP2040 feature-board guide batch
 
 Seven additional exact Adafruit variants—Feather RP2040 DVI, RFM, SCORPIO, ThinkInk, USB Host, RP2040 CAN Bus Feather and RP2040 Prop-Maker Feather—now have conservative official-guide evidence bound to their individual artwork and terminal signatures. Focused module verification passed 4/4. Latest audit: 6,104 searchable records, 1,262 source-backed profiles, 180 fully verified (172 devices and 8 boards), 1,082 partial and 4,842 unverified.
+
+### MCP23017 breakout guide batch
+
+The exact Adafruit MCP23017 STEMMA QT board variant now has official pinout evidence bound to its artwork and terminal signature. Focused module verification passed 5/5. Latest audit: 6,104 searchable records, 1,263 source-backed profiles, 180 fully verified (172 devices and 8 boards), 1,083 partial and 4,841 unverified.

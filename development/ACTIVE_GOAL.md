@@ -728,6 +728,8 @@ Latest continuation: Adafruit ItsyBitsy RP2040, MacroPad RP2040 and Feather RP20
 
 Latest continuation: seven additional Adafruit RP2040 feature boards (DVI, RFM, SCORPIO, ThinkInk, USB Host, CAN Bus Feather and Prop-Maker Feather) now have exact artwork-bound guide evidence. Focused module verification passed 4/4; unknown GPIO maps and board-level current/thermal limits remain conservative. Latest audit: 6,104 searchable, 1,262 source-backed, 180 fully verified (172 devices, 8 boards), 1,082 partial and 4,842 unverified. The grouped Goal remains active.
 
+Latest continuation: the Adafruit MCP23017 STEMMA QT exact board variant now has source-bound VCC, ground, I²C, reset, address, interrupt and GPIO alias evidence. Focused module verification passed 5/5; chip absolute limits and board-level current/thermal limits remain unknown. Latest audit: 6,104 searchable, 1,263 source-backed, 180 fully verified (172 devices, 8 boards), 1,083 partial and 4,841 unverified. The grouped Goal remains active.
+
 
 ## Release integration follow-up
 

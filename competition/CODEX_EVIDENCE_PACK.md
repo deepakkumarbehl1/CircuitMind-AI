@@ -522,3 +522,7 @@ Adafruit `ItsyBitsy RP2040`, `MacroPad RP2040` and `Feather RP2040 Adalogger` no
 ### RP2040 feature-board guide batch
 
 Seven additional Adafruit variants—Feather RP2040 DVI, RFM, SCORPIO, ThinkInk, USB Host, RP2040 CAN Bus Feather and RP2040 Prop-Maker Feather—now carry exact artwork-bound manufacturer guide evidence. Their documented rails, exposed interfaces and board-specific terminals are recorded; GPIO-number allocation, assembled-board limits, current and thermal capacity remain explicitly unknown. Focused module verification passed 4/4. Latest audit: 6,104 searchable, 1,262 source-backed, 180 fully verified (172 devices and 8 boards), 1,082 partial and 4,842 unverified.
+
+### MCP23017 breakout guide batch
+
+The exact Adafruit MCP23017 STEMMA QT artwork variant now has a source-bound board profile from the official pinout guide. VCC, ground, I²C, reset, address straps, interrupt outputs and all 16 GPIO aliases are exposed; silicon absolute limits and board thermal/current capacity remain unknown. Focused module verification passed 5/5. Latest audit: 6,104 searchable, 1,263 source-backed, 180 fully verified (172 devices and 8 boards), 1,083 partial and 4,841 unverified.

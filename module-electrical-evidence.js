@@ -130,6 +130,11 @@
   pins:{'+3V3':'Regulated 3.3 V rail',VBAT:'Battery rail alias',VBUS:'USB 5 V rail','!RESET':'Reset input',A0:'Analog alias A0',A1:'Analog alias A1',A2:'Analog alias A2',A3:'Analog alias A3',D24:'Digital alias D24',D25:'Digital alias D25',RX:'UART receive alias',TX:'UART transmit alias',SCK:'SPI clock alias',MOSI:'SPI data-out alias',MISO:'SPI data-in alias',SCL:'I2C clock alias',SDA:'I2C data alias',D4:'Digital alias D4',EN:'Enable input',D13:'Digital alias D13',D12:'Digital alias D12',D11:'Digital alias D11',D10:'Digital alias D10',D9:'Digital alias D9',D6:'Digital alias D6',D5:'Digital alias D5','V+':'Accessory power path',SERVO:'Servo output',PIXELOUT:'NeoPixel output',BUTTON:'Button input','VO-':'Accessory ground','VO+':'Accessory power output',GND:'Power and logic ground'},
   voltage:[3.3,3.3],interfaces:['GPIO','ADC','I2C','SPI','UART','NeoPixel','Servo'],rails:[{pin:'+3V3',ground:'GND',minimum:3.0,maximum:3.6}],notes:['RP2040 I/O is 3.3 V logic; accessory power and servo/LED loads require separate load analysis.'],unknownFields:['exact GPIO number for each alias','board-level absolute limits','total board current and regulator thermal capacity','physical PCB revision and assembled connector proof']
  }
+ guides['adafruit_1785a3c881d97ffeb0e00bdcf6a15125_1']={
+  name:'Adafruit MCP23017 STEMMA QT',source:'https://learn.adafruit.com/adafruit-mcp23017-i2c-gpio-expander/pinouts',
+  pins:{VCC:'Board supply input',SCL:'I2C clock',SDA:'I2C data',RESET:'Active-low reset',GPA0:'GPIO bank A bit 0',GPA1:'GPIO bank A bit 1',GPA2:'GPIO bank A bit 2',GPA3:'GPIO bank A bit 3',GPA4:'GPIO bank A bit 4',GPA5:'GPIO bank A bit 5',GPA6:'GPIO bank A bit 6',GPA7:'GPIO bank A bit 7',INTA:'Interrupt output A',INTB:'Interrupt output B',A0:'I2C address select A0',A1:'I2C address select A1',A2:'I2C address select A2',GPB0:'GPIO bank B bit 0',GPB1:'GPIO bank B bit 1',GPB2:'GPIO bank B bit 2',GPB3:'GPIO bank B bit 3',GPB4:'GPIO bank B bit 4',GPB5:'GPIO bank B bit 5',GPB6:'GPIO bank B bit 6',GPB7:'GPIO bank B bit 7',GND:'Power and logic ground'},
+  voltage:[3,5],interfaces:['I2C','GPIO'],rails:[{pin:'VCC',ground:'GND',minimum:3.0,maximum:5.0}],i2cPins:{sda:'SDA',scl:'SCL'},notes:['The breakout guide documents a 3–5 V board supply range; compare the actual controller logic rail and GPIO loading.','A0–A2 select the I2C address and RESET is active low.'],unknownFields:['exact MCP23017 silicon revision','absolute input/output current for the fitted device','board-level thermal capacity','physical PCB revision and assembled connector proof']
+ }
  const reverseFeather='adafruit_b2adbcfe96d0f97ca6979475a8838735_1'
  guides[reverseFeather]={
   name:'Adafruit ESP32-S3 Reverse TFT Feather',
@@ -180,6 +185,7 @@
   ,'Adafruit-_214888a4373858c2f9798b1457512ba0_1':['198e84a4443b1b0f8df9dd00223bc2e6d4fa7e1e1dede1be3fbaa6bdd0395777',['9ae1a148634f0594']]
   ,'Adafruit-_9717a59afd19139c5ea56e300b5db820_1':['c9df025fd28d34c6ccee0372cdd9339f9faf2325eaffe6bedb4f640ec4693a69',['d8ec409b8855a167']]
   ,'Adafruit-_8d517f586cf8ed7766063452ac3d04bb_1':['9e1f153930258c39d74022b59c38980966cd0cc78da3a0802fe69735865518a3',['4c5f02cdd59e0377']]
+  ,'adafruit_1785a3c881d97ffeb0e00bdcf6a15125_1':['71cc8a954e73e2db804bc986bf9a84f70165b6ed48269cc5b1bdfe2ac2cf4e01',['904ee988ee2d82b8']]
  }
  // The EYESPI board is a passive display connector breakout. The attached
  // display determines the supply limits, so no independent voltage range is assigned.
