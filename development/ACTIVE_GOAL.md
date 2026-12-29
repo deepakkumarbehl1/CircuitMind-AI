@@ -708,6 +708,8 @@ Latest continuation: ATtiny84A-SS SO-14 is source-verified from DS40002269A with
 
 Latest grouped timer batch: TI TLC555CDR SOIC-8, TLC555CP PDIP-8 and LM555CN/NOPB PDIP-8 are source-verified through one reusable timer path. Focused tests are 54/54; the browser batch passed all three profiles with persistence, ten checks each and zero page errors. Latest audit: 6,104 searchable, 1,238 source-backed, 170 fully verified (162 devices, 8 boards), 1,068 partial and 4,866 unverified, with 163 package pinout matches. The broader electrical queue remains active.
 
+Latest continuation: TI SN74LS04N PDIP-14 is source-verified with six inverter channels, VCC/GND and exact package geometry. Focused tests are 55/55; the browser profile passed review, persistence and zero page errors. Latest audit: 6,104 searchable, 1,239 source-backed, 171 fully verified (163 devices, 8 boards), 1,068 partial and 4,865 unverified, with 164 package pinout matches. Continue grouped authoritative verification.
+
 
 ## Release integration follow-up
 

@@ -30,6 +30,10 @@ The exact SparkFun/KiCad `ATtiny84A-SS` SO-14 order code is now source-verified 
 
 The exact TI `TLC555CDR` SOIC-8, `TLC555CP` PDIP-8 and `LM555CN/NOPB` PDIP-8 order codes are now source-verified. TRIG, THRES, DISCH, OUT, RESET/CONT, VDD/GND, supply ranges and timer-specific topology guidance are bound through one reusable configuration-driven path. Focused verification passed 54/54. `node tools/browser-timer555-batch.cjs` passed all three profiles with ten review checks each, save/reload persistence and zero page errors. Latest audit: 6,104 searchable records, 1,238 source-backed profiles, 170 fully verified (162 devices and 8 boards), 1,068 partial, 4,866 unverified and 163 package pinout matches.
 
+### TI SN74LS04 continuation
+
+The exact TI `SN74LS04N` PDIP-14 order code is now source-verified from the official SN74LS04 datasheet. Six inverter channels, VCC/GND, TTL supply limits and exact package geometry are bound through the same reusable logic review path. Focused verification passed 55/55. `node tools/browser-sn74ls04-profile.cjs` passed the inspector review, ten checks, save/reload persistence and zero page errors. Latest audit: 6,104 searchable records, 1,239 source-backed profiles, 171 fully verified (163 devices and 8 boards), 1,068 partial, 4,865 unverified and 164 package pinout matches.
+
 This batch adds source-backed electrical reviews for three exact KiCad-derived package variants through the shared manufacturer-review path.
 
 | Component | Exact variant | Source | Review scope |

@@ -486,3 +486,7 @@ The exact `ATtiny84A-SS` SO-14 variant is now source-verified from Microchip DS4
 ### TI 555 timer exact-profile continuation
 
 TI `TLC555CDR` SOIC-8, `TLC555CP` PDIP-8 and `LM555CN/NOPB` PDIP-8 are now source-verified through one configuration-driven timer path. Exact timer pin mappings, supply ranges and topology-dependent timing/output guidance are bound to their package signatures and integrated with CircuitGuard. Focused verification passed 54/54; the browser batch passed all three profiles with ten review checks each, save/reload persistence and zero page errors. Latest audit: 6,104 searchable records, 1,238 source-backed profiles, 170 fully verified (162 devices and 8 boards), 1,068 partial, 4,866 unverified and 163 package pinout matches.
+
+### SN74LS04 exact-profile continuation
+
+TI `SN74LS04N` PDIP-14 is now source-verified from the official SN74LS04 datasheet. Six inverter channels, VCC/GND, TTL supply limits and exact package geometry are bound through the reusable logic path and integrated with CircuitGuard. Focused verification passed 55/55; the dedicated browser profile passed ten review checks, save/reload persistence and zero page errors. Latest audit: 6,104 searchable records, 1,239 source-backed profiles, 171 fully verified (163 devices and 8 boards), 1,068 partial, 4,865 unverified and 164 package pinout matches.
