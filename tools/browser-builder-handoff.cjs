@@ -46,6 +46,13 @@ async function main(){
     await page.locator('#builderPlanComponents input[type=checkbox]:not(:disabled)').first().check();
     await page.locator('#placeBuilderPlan').click();
     await page.waitForFunction(name=>window.CircuitMindStudio?.getProject()?.name===name&&window.CircuitMindStudio.getCircuit().loads.length===2,'Builder BME280 transfer test');
+    await page.waitForFunction(()=>document.querySelectorAll('#map [data-part]').length===2,{timeout:10000});
+    await page.evaluate(async()=>{
+      const urls=[...new Set([...document.querySelectorAll('#map image[data-artwork-image]')].map(image=>image.getAttribute('href')).filter(Boolean))];
+      await Promise.all(urls.map(src=>new Promise((resolve,reject)=>{const image=new Image();image.onload=()=>resolve();image.onerror=()=>reject(Error(`Component artwork did not decode: ${src}`));image.src=src;})));
+      await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
+    });
+    await page.waitForFunction(()=>[...document.querySelectorAll('#map image[data-artwork-image]')].length===2&&[...document.querySelectorAll('#map image[data-artwork-image]')].every(image=>image.dataset.artworkLoaded==='true'),{timeout:10000});
     const imported=await page.evaluate(()=>{
       const project=window.CircuitMindStudio.getProject(),circuit=window.CircuitMindStudio.getCircuit();
       return {name:project.name,loads:circuit.loads.map(item=>({profile:item.profile,variant:item.variant,definition:item.definition?.name,asset:item.definition?.asset})),wires:circuit.wires.length,plan:project.builderPlan||circuit.builderPlan,dirty:window.CircuitMindStudio.isDirty()};
@@ -58,7 +65,10 @@ async function main(){
     assert.equal(imported.plan.unplacedComponents[0].name,'Unidentified camera module');
     assert.equal(imported.plan.budgetSelection.amount,5000);
     assert.equal(await page.locator('main').getAttribute('data-route'),'Architect');
+    await page.getByRole('button',{name:'Close component library'}).click();
+    await page.waitForFunction(()=>document.querySelector('#library')?.open===false||document.querySelector('#workspaceFrame')?.dataset.library==='closed');
     await page.screenshot({path:path.join(out,'builder-exact-variant-import.png'),fullPage:true});
+    await page.locator('#map').screenshot({path:path.join(out,'builder-handoff-canvas.png')});
     const persistence=await page.evaluate(()=>({saved:window.CircuitMindStudio.save(),status:document.getElementById('status')?.textContent,localStorageAvailable:(()=>{try{localStorage.setItem('__builder_test','1');localStorage.removeItem('__builder_test');return true}catch{return false}})(),stored:!!localStorage.cmWorkspace}));
     assert.equal(persistence.saved,true,`Studio could not persist the imported project: ${JSON.stringify(persistence)}`);
     await page.reload({waitUntil:'domcontentloaded'});
@@ -86,7 +96,8 @@ async function main(){
     assert.ok(mobileLayout.dialog.width<=mobileLayout.viewport,`Mobile handoff dialog exceeded the viewport: ${JSON.stringify(mobileLayout)}`);
     await mobile.close();
     assert.deepEqual(errors,[]);
-    const report={status:'passed',target,imported,persisted,mobileLayout,errors,screenshot:path.join(out,'builder-exact-variant-import.png')};
+    const canvasState=await page.evaluate(()=>{const map=document.getElementById('map'),svg=map?.querySelector('svg'),parts=[...document.querySelectorAll('#map [data-part]')];return{map:map?.getBoundingClientRect().toJSON(),mapStyle:map&&{display:getComputedStyle(map).display,visibility:getComputedStyle(map).visibility,opacity:getComputedStyle(map).opacity,overflow:getComputedStyle(map).overflow},svg:svg?.getBoundingClientRect().toJSON(),svgStyle:svg&&{display:getComputedStyle(svg).display,visibility:getComputedStyle(svg).visibility,opacity:getComputedStyle(svg).opacity,background:getComputedStyle(svg).backgroundColor},viewBox:svg?.getAttribute('viewBox'),images:[...document.querySelectorAll('#map image')].map(image=>({href:image.getAttribute('href'),display:getComputedStyle(image).display,visibility:getComputedStyle(image).visibility,opacity:getComputedStyle(image).opacity,rect:image.getBoundingClientRect().toJSON()})),parts:parts.map(node=>({rect:node.getBoundingClientRect().toJSON(),transform:node.getAttribute('transform'),display:getComputedStyle(node).display,visibility:getComputedStyle(node).visibility,opacity:getComputedStyle(node).opacity,text:node.textContent.trim().slice(0,80),markup:node.innerHTML.slice(0,300)}))}});
+    const report={status:'passed',target,imported,persisted,mobileLayout,canvasParts:await page.locator('#map [data-part]').count(),canvasState,errors,screenshot:path.join(out,'builder-exact-variant-import.png')};
     fs.writeFileSync(path.join(out,'browser.json'),JSON.stringify(report,null,2)+'\n');
     console.log(JSON.stringify(report,null,2));
   }finally{
