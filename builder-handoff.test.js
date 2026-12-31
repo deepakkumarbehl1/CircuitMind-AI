@@ -52,6 +52,17 @@ test('placement builds a new exact-profile project with requested quantity and n
   assert.equal(project.builderPlan.unplacedComponents.length,0);
 });
 
+test('explicitly excluded hardware survives handoff validation and imported project metadata',()=>{
+  const board=profile('physical:p4','P4 board v1','ESP32-P4 Board','controller');
+  const library=fakeLibrary([board]);
+  const parts={peripheral:item=>({name:item.name,profile:item.id,variant:item.variant,definition:item}),ports:item=>item.pads.map((pad,index)=>index)};
+  const plan=handoff.validatePayload({format:'circuitmind-builder-handoff',version:1,project:{title:'P4 prototype',originalRequest:'ESP32-P4 not ESP32-S3 with one sensor',components:[{name:'ESP32-P4 Board',model:'ESP32-P4',category:'controller',quantity:1}],excludedRequests:[{name:'ESP32-S3 controller board',model:'ESP32-S3',requestedText:'ESP32-S3',reason:'Explicitly excluded by the user request.'}]}});
+  assert.deepEqual(plan.excludedRequests,[{name:'ESP32-S3 controller board',model:'ESP32-S3',requestedText:'ESP32-S3',reason:'Explicitly excluded by the user request.'}]);
+  const project=handoff.buildProject(plan,{0:{id:board.id,variant:board.variant}},library,parts);
+  assert.deepEqual(project.builderPlan.excludedRequests,plan.excludedRequests);
+  assert.equal(project.circuits[0].loads.some(item=>item.definition.name.includes('ESP32-S3')),false);
+});
+
 test('unselected and unavailable Builder groups remain in the imported project metadata',()=>{
   const sensor=profile('physical:sensor','Sensor v1','Temperature Sensor');
   const library=fakeLibrary([sensor]);

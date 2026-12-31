@@ -56,6 +56,12 @@
       assumptions: Array.isArray(project.assumptions) ? project.assumptions.slice(0, 40).map(value => cleanText(value, 500)) : [],
       risks: Array.isArray(project.risks) ? project.risks.slice(0, 40).map(value => cleanText(value, 500)) : [],
       unresolved: Array.isArray(project.unresolved) ? project.unresolved.slice(0, 40).map(value => cleanText(typeof value === 'string' ? value : value?.name || value?.text || '', 500)).filter(Boolean) : [],
+      excludedRequests: Array.isArray(project.excludedRequests) ? project.excludedRequests.slice(0, 40).map(item => ({
+        name: cleanText(typeof item === 'string' ? item : item?.name, 160),
+        model: cleanText(typeof item === 'object' && item ? item.model : '', 120),
+        requestedText: cleanText(typeof item === 'object' && item ? item.requestedText : item, 240),
+        reason: cleanText(typeof item === 'object' && item ? item.reason : 'Explicitly excluded by the user request.', 240)
+      })).filter(item => item.name || item.requestedText) : [],
       discovery: boundedMetadata(project.discovery || []),
       components
     };
@@ -130,6 +136,7 @@
         assumptions: plan.assumptions,
         risks: plan.risks,
         unresolved: plan.unresolved,
+        excludedRequests: plan.excludedRequests,
         discovery: plan.discovery,
         componentGroups,
         unplacedComponents: componentGroups.filter(group => !group.placed),
