@@ -220,3 +220,5 @@ The previous assistant response and the current thread’s prior prompts are par
 [Combined electrical profile batch replay](sessions/electrical-profile-batch-2026-12-14.md) records nine profiles replayed together, including the new NCP1117ST33T3G SOT-223 tabbed regulator. Nine package audits and 90 browser checks passed with persistence and zero errors; live coverage is 80 verified profiles (72 devices, 8 boards).
 
 [Onsemi BJT profile batch](sessions/bjt-profile-batch.md) records five exact 2N3904/BC337 variants, package audits, browser persistence and source-backed current/voltage/thermal fields. It raises the live audit to 85 verified profiles (77 devices, 8 boards).
+
+[Builder draft to Circuit Studio handoff](sessions/builder-draft-handoff-2026-12-31.md) records the isolated draft's 96-test and 780-plan browser evidence, the main site's exact-variant JSON receiver, actual BME280 placement/save/reload verification, the corrected static-server allowlist issue, retained unknown groups and budget, and the limits around wiring, category-wide matching and live microphone input.

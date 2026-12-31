@@ -362,8 +362,8 @@ test('all reviewed variants expose bound, source-backed profiles and reject iden
   for(const p of page.items)if(p.libraryElectricalEvidence)found.push(p)
   if(offset+500>=page.total)break
  }
- assert.equal(found.length,57)
- assert.equal(new Set(found.map(p=>p.variant)).size,57)
+ assert.equal(found.length,72)
+ assert.equal(new Set(found.map(p=>p.variant)).size,72)
  assert.equal(found.filter(p=>p.libraryElectricalEvidence.status==='verified').length,8)
  for(const p of found){
   const e=p.libraryElectricalEvidence
@@ -374,7 +374,7 @@ test('all reviewed variants expose bound, source-backed profiles and reject iden
    assert.equal(e.verification.checks.identity.result,'verified')
    assert.ok(Object.values(e.verification.checks).every(check=>['verified','not-applicable'].includes(check.result)&&check.source))
   }else assert.equal(e.status,'partial')
-  assert.match(e.source,/^https:\/\/learn\.adafruit\.com\//)
+  assert.match(e.source,/^https:\/\/[^\s/]+\//)
   if(e.fields.operatingVoltage)assert.ok(e.fields.operatingVoltage.normalized.minimum<=e.fields.operatingVoltage.normalized.maximum)
   else assert.ok(e.supplyRails.length>0||e.fields.controllerGpios||e.fields.passThrough||e.fields.measurementRange||e.fields.boardSupply)
   assert.equal(Object.keys(e.fields.pinFunctions.value).length,p.pads.length)

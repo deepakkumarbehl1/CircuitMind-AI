@@ -1,0 +1,97 @@
+const fs=require('node:fs');
+const path=require('node:path');
+const net=require('node:net');
+const assert=require('node:assert/strict');
+const {chromium}=require('playwright');
+
+async function main(){
+  const out=process.env.CIRCUITMIND_EVIDENCE_DIR||path.join(process.cwd(),'.review','builder-handoff');
+  fs.mkdirSync(out,{recursive:true});
+  const reserve=net.createServer();
+  await new Promise((resolve,reject)=>reserve.once('error',reject).listen(0,'127.0.0.1',resolve));
+  const port=reserve.address().port;
+  await new Promise(resolve=>reserve.close(resolve));
+  process.env.CIRCUITMIND_HOST=`127.0.0.1:${port}`;
+  const server=require('../server')('');
+  await new Promise((resolve,reject)=>server.once('error',reject).listen(port,'127.0.0.1',resolve));
+  let browser;
+  const errors=[];
+  try{
+    browser=await chromium.launch(process.env.CHROME_PATH?{executablePath:process.env.CHROME_PATH}:{channel:'chrome'});
+    const page=await browser.newPage({viewport:{width:1366,height:850}});
+    page.setDefaultTimeout(60000);
+    page.on('pageerror',error=>errors.push(error.message));
+    page.on('response',response=>{if(response.status()>=400)errors.push(`${response.status()} ${new URL(response.url()).pathname}`)});
+    await page.goto(`http://127.0.0.1:${port}/`,{waitUntil:'domcontentloaded'});
+    await page.waitForFunction(()=>document.documentElement.dataset.startup==='ready');
+    await page.locator('#nav [data-go="Architect"]').click();
+    await page.waitForFunction(()=>!document.querySelector('#Studio').hidden);
+    await page.waitForTimeout(150);
+    const triggerState=await page.evaluate(()=>{const button=document.querySelector('#openBuilderPlan'),host=document.querySelector('#studioQuickActions');return{route:document.querySelector('main')?.dataset.route,button:button&&{parent:button.parentElement?.id||button.parentElement?.className,display:getComputedStyle(button).display,visibility:getComputedStyle(button).visibility,rect:button.getBoundingClientRect().toJSON()},host:host&&{display:getComputedStyle(host).display,rect:host.getBoundingClientRect().toJSON()},startup:document.documentElement.dataset.startup}});
+    if(!triggerState.button||triggerState.button.display==='none'||triggerState.button.rect.width===0)throw Error(`Builder handoff trigger did not mount visibly: ${JSON.stringify(triggerState)}`);
+    await page.evaluate(()=>window.loadCircuitMindCatalog());
+    const target=await page.evaluate(()=>{
+      const library=window.CircuitMindPhysicalLibrary;
+      const candidates=library.search('Adafruit BME280',{limit:30});
+      const selected=candidates.find(item=>/Adafruit BME280/i.test(item.name)&&item.profileKind!=='footprint-template');
+      if(!selected)throw Error('No exact physical BME280 profile was available for the handoff fixture.');
+      return {id:selected.id,variant:selected.variant,name:selected.name,pads:selected.pads.length};
+    });
+    const handoff={format:'circuitmind-builder-handoff',version:1,draftOnly:true,project:{title:'Builder BME280 transfer test',originalRequest:'add two exact BME280 sensors and a camera module',architecture:'Two BME280 sensors; wiring intentionally left for Studio review.',budgetSelection:{amount:5000,currency:'INR',tier:'beginner'},assumptions:[],risks:[],unresolved:['Exact camera module variant remains unknown.'],components:[{name:'BME280 sensor',displayName:target.name,model:'BME280',category:'sensor',quantity:2,requested:true,status:'requested-needs-verification',profileId:target.id,variant:target.variant,description:'Exact physical profile selected in Circuit Studio.'},{name:'Unidentified camera module',model:'',category:'camera',quantity:1,requested:true,status:'needs-selection',description:'No exact model was confirmed.'}]}};
+    await page.locator('#builderPlanFile').setInputFiles({name:'builder-plan.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(handoff))});
+    await page.locator('#builderPlanDialog[open]').waitFor();
+    const variantSelect=page.getByLabel(`Exact physical variant for ${target.name}`);
+    assert.ok(await variantSelect.locator('option').count()>=2,'The exact physical variant picker must contain the exact registry profile.');
+    await variantSelect.selectOption(`${target.id}\n${target.variant}`);
+    await page.locator('#builderPlanComponents input[type=checkbox]:not(:disabled)').first().check();
+    await page.locator('#placeBuilderPlan').click();
+    await page.waitForFunction(name=>window.CircuitMindStudio?.getProject()?.name===name&&window.CircuitMindStudio.getCircuit().loads.length===2,'Builder BME280 transfer test');
+    const imported=await page.evaluate(()=>{
+      const project=window.CircuitMindStudio.getProject(),circuit=window.CircuitMindStudio.getCircuit();
+      return {name:project.name,loads:circuit.loads.map(item=>({profile:item.profile,variant:item.variant,definition:item.definition?.name,asset:item.definition?.asset})),wires:circuit.wires.length,plan:project.builderPlan||circuit.builderPlan,dirty:window.CircuitMindStudio.isDirty()};
+    });
+    assert.equal(imported.loads.length,2);
+    assert.ok(imported.loads.every(item=>item.profile===target.id&&item.variant===target.variant),'Both placed loads must use the exact selected registry variant.');
+    assert.equal(imported.wires,0,'Conceptual Builder wires must not become physical connections.');
+    assert.match(imported.plan.wiringStatus,/unwired/);
+    assert.equal(imported.plan.componentGroups.length,2);
+    assert.equal(imported.plan.unplacedComponents[0].name,'Unidentified camera module');
+    assert.equal(imported.plan.budgetSelection.amount,5000);
+    assert.equal(await page.locator('main').getAttribute('data-route'),'Architect');
+    await page.screenshot({path:path.join(out,'builder-exact-variant-import.png'),fullPage:true});
+    const persistence=await page.evaluate(()=>({saved:window.CircuitMindStudio.save(),status:document.getElementById('status')?.textContent,localStorageAvailable:(()=>{try{localStorage.setItem('__builder_test','1');localStorage.removeItem('__builder_test');return true}catch{return false}})(),stored:!!localStorage.cmWorkspace}));
+    assert.equal(persistence.saved,true,`Studio could not persist the imported project: ${JSON.stringify(persistence)}`);
+    await page.reload({waitUntil:'domcontentloaded'});
+    await page.waitForFunction(()=>document.documentElement.dataset.startup==='ready');
+    const persisted=await page.evaluate(()=>({name:window.CircuitMindStudio.getProject().name,loads:window.CircuitMindStudio.getCircuit().loads.map(item=>({profile:item.profile,variant:item.variant})),wires:window.CircuitMindStudio.getCircuit().wires.length,unplaced:window.CircuitMindStudio.getProject().builderPlan.unplacedComponents,budget:window.CircuitMindStudio.getProject().builderPlan.budgetSelection}));
+    assert.equal(persisted.name,'Builder BME280 transfer test');
+    assert.equal(persisted.loads.length,2);
+    assert.ok(persisted.loads.every(item=>item.profile===target.id&&item.variant===target.variant));
+    assert.equal(persisted.wires,0);
+    assert.equal(persisted.unplaced[0].name,'Unidentified camera module');
+    assert.equal(persisted.budget.amount,5000);
+    assert.deepEqual(errors,[]);
+    const mobile=await browser.newPage({viewport:{width:390,height:844}});
+    mobile.setDefaultTimeout(30000);
+    mobile.on('pageerror',error=>errors.push(`mobile: ${error.message}`));
+    await mobile.goto(`http://127.0.0.1:${port}/#Architect`,{waitUntil:'domcontentloaded'});
+    await mobile.waitForFunction(()=>document.documentElement.dataset.startup==='ready');
+    await mobile.waitForFunction(()=>document.querySelector('main')?.dataset.route==='Architect');
+    await mobile.locator('#openBuilderPlan').waitFor({state:'visible'});
+    await mobile.locator('#openBuilderPlan').click();
+    await mobile.locator('#builderPlanFile').setInputFiles({name:'builder-plan.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(handoff))});
+    await mobile.locator('#builderPlanDialog[open]').waitFor();
+    const mobileLayout=await mobile.evaluate(()=>({viewport:innerWidth,document:document.documentElement.scrollWidth,dialog:document.getElementById('builderPlanDialog').getBoundingClientRect().toJSON()}));
+    assert.ok(mobileLayout.document<=mobileLayout.viewport,`Mobile handoff overflowed horizontally: ${JSON.stringify(mobileLayout)}`);
+    assert.ok(mobileLayout.dialog.width<=mobileLayout.viewport,`Mobile handoff dialog exceeded the viewport: ${JSON.stringify(mobileLayout)}`);
+    await mobile.close();
+    assert.deepEqual(errors,[]);
+    const report={status:'passed',target,imported,persisted,mobileLayout,errors,screenshot:path.join(out,'builder-exact-variant-import.png')};
+    fs.writeFileSync(path.join(out,'browser.json'),JSON.stringify(report,null,2)+'\n');
+    console.log(JSON.stringify(report,null,2));
+  }finally{
+    if(browser)await browser.close();
+    await new Promise(resolve=>server.close(resolve));
+  }
+}
+main().catch(error=>{console.error(error.stack||error);process.exitCode=1});

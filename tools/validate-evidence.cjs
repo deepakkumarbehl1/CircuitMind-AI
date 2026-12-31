@@ -62,8 +62,10 @@ for (const [rel, text] of files) {
   }
 }
 
-// Verify every explicit full/short commit reference in the canonical pack.
-for (const sha of (master.match(/\b[0-9a-f]{7,40}\b/gi) || []).filter((value) => /[a-f]/i.test(value))) {
+// Check hashes used as commit/checkpoint references. Scanning every hex-like
+// token also mistakes IC order codes and datasheet document numbers for SHAs.
+const commitReferences = [...master.matchAll(/\b(?:commit|checkpoint)\s+`?([0-9a-f]{7,40})`?/gi)].map((match) => match[1]);
+for (const sha of commitReferences) {
   try { execFileSync('git', ['cat-file', '-e', `${sha}^{commit}`], { cwd: root, stdio: 'ignore' }); }
   catch { failures.push(`commit reference is not present in Git: ${sha}`); }
 }

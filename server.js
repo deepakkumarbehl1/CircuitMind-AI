@@ -78,6 +78,8 @@ for(const layout of require('./board-layouts.js')){
 files.set('/source-pin-repairs.js','source-pin-repairs.js')
 files.set('/workspace-polish.css','workspace-polish.css')
 files.set('/workspace-polish.js','workspace-polish.js')
+files.set('/builder-handoff.js','builder-handoff.js')
+files.set('/builder-handoff.css','builder-handoff.css')
 for(const file of ['prebuilt-studio.js','prebuilt-articles.js','prebuilt-studio-ui.js','prebuilt-studio.css'])files.set('/'+file,file)
 files.set('/source-internal-buses.js','source-internal-buses.js')
 files.set('/source-label-repairs.js','source-label-repairs.js')
