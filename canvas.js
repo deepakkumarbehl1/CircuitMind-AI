@@ -264,14 +264,22 @@ if($('resetView'))$('resetView').onclick=resetView
 map.addEventListener('wheel',e=>{e.preventDefault();zoom(e.deltaY>0?1.12:.89255,e.clientX,e.clientY)},{passive:false})
 function labelPlan(p,zoomScale){
  const counts=new Map(),numberCounts=new Map()
+ const terminalReference=pin=>{
+  const documented=String(pin.number??'').trim()
+  const documentConnector=documented.match(/^connector(\d+)$/i)
+  if(documentConnector)return 'conn.'+documentConnector[1]
+  if(documented)return 'pin '+documented
+  const id=String(pin.id??'unknown'),connector=id.match(/^connector(\d+)$/i)
+  return connector?'conn.'+connector[1]:'ID '+id
+ }
  for(const pin of p.pads){
-  const name=String(pin.label||pin.id),number=String(pin.number||pin.id).replace(/^connector(\d+)$/i,'$1'),key=name+'|'+number
+  const name=String(pin.label||pin.id),reference=terminalReference(pin),key=name+'|'+reference
   counts.set(name,(counts.get(name)||0)+1);numberCounts.set(key,(numberCounts.get(key)||0)+1)
  }
  const displayName=pin=>{
-  const raw=String(pin.label||pin.id),name=globalThis.CircuitMindPinLabel?.format(raw).text||raw,number=String(pin.number||pin.id).replace(/^connector(\d+)$/i,'$1')
+  const raw=String(pin.label||pin.id),name=globalThis.CircuitMindPinLabel?.format(raw).text||raw,reference=terminalReference(pin)
   if(counts.get(raw)<2)return null
-  return name+' ['+number+(numberCounts.get(raw+'|'+number)>1?' · '+pin.id:'')+']'
+  return name+' ['+reference+(numberCounts.get(raw+'|'+reference)>1?' · ID '+pin.id:'')+']'
  }
  const sides=new Map(p.pads.map(pin=>[pin.id,pin.x<p.w/2?'left':'right']))
  // Headers along a horizontal edge keep their left-to-right order. This
@@ -694,7 +702,8 @@ window.CircuitMindSpotlightTerminal=(i,pad)=>{
  group.append(make('rect',{x,y,width,height,rx:4/scale,fill:'#183445',stroke:'#e75838','stroke-width':1/scale}))
  const label=make('text',{x:x+8/scale,y:y+17/scale,'font-size':font,fill:'#fff','font-family':'monospace'})
  if(formatted?.activeLow)label.setAttribute('text-decoration','overline')
- const detail=make('title',{});detail.textContent=name+(formatted?.activeLow?' · active low':'')+' · source label '+pin.label+' · source ID '+pin.id;group.append(detail);label.textContent=name;group.append(label);svg.append(group)
+ const connectorId=String(pin.id||'').match(/^connector\d+$/i)||String(pin.number||'').match(/^connector\d+$/i)
+ const detail=make('title',{});detail.textContent=name+(formatted?.activeLow?' · active low':'')+' · source label '+pin.label+' · source ID '+pin.id+(connectorId?' · connector identifier, not a manufacturer pin number':'');group.append(detail);label.textContent=name;group.append(label);svg.append(group)
 }
 window.CircuitMindLocateTerminal=(i,pad)=>{
  const point=terminalWorld({i,pad})

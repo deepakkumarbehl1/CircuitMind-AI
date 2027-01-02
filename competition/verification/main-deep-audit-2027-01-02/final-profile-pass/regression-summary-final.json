@@ -1,0 +1,61 @@
+{
+  "command": "npm test",
+  "exitCode": 0,
+  "tests": 669,
+  "passed": 669,
+  "failed": 0,
+  "cancelled": 0,
+  "skipped": 0,
+  "durationMilliseconds": 483459,
+  "focused": {
+    "catalogCanvasAndSearchIndex": {
+      "command": "node --test tools/catalog.test.cjs tools/canvas-labels.test.cjs tools/search-index-audit.test.cjs",
+      "tests": 21,
+      "passed": 21,
+      "failed": 0,
+      "durationMilliseconds": 13869
+    },
+    "acceptanceGates": {
+      "command": "node tools/verify-acceptance-gates.cjs",
+      "gates": 133,
+      "embeddedChecks": 41,
+      "exitCode": 0
+    },
+    "registryAudit": {
+      "command": "node tools/audit-studio-registry.cjs competition/verification/main-deep-audit-2027-01-02/final-profile-pass/registry-audit-rerun.json competition/verification/main-deep-audit-2027-01-02/final-profile-pass/registry-quality-rerun.jsonl",
+      "elapsedMilliseconds": 46381,
+      "indexedDefinitions": 11656,
+      "exactVariantIndexMatches": 11656,
+      "validTerminalMappings": 11656,
+      "localArtworkFiles": 11226,
+      "uniqueArtworkPaths": 8786,
+      "hashVerified": 8783,
+      "legacySourceAddressed": 2,
+      "structuralIssues": 0
+    }
+  },
+  "electricalCoverage": {
+    "searchablePhysicalDefinitions": 6104,
+    "sourceBackedProfiles": 1299,
+    "strictlyVerified": 213,
+    "partial": 1086,
+    "unverified": 4805
+  },
+  "browserEvidence": {
+    "fiveDiverseComponentFlows": "search, placement, pin mapping, mouse wiring and save/reload passed",
+    "legacyPartialInspectorProfiles": 3,
+    "xiaoRp2040": "search, placement, 14 terminals, mouse wiring and reload passed; profile remains partial",
+    "mcp23017": "MCP23017-E/SP and MCP23017-E/SO each passed 10 inspector checks and persisted after reload",
+    "canvasWidthPixels": {
+      "before": 874,
+      "expanded": 1154
+    },
+    "pageErrors": 0
+  },
+  "electricalPromotionReview": {
+    "additionalProfilesPromoted": 0,
+    "reason": "Five partial board variants have incomplete pinned PCB terminal-location coverage; LM339DT retains conflicting evidence and a land-pattern review.",
+    "report": "electrical-profile-promotion-review.json"
+  },
+  "scopeNote": "Registry-wide integrity and exact search-index inclusion are exhaustive. Browser interaction is representative rather than a manual placement of every definition. Electrical unknowns remain explicit; this is not universal electrical certification."
+}

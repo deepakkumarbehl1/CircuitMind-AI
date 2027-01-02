@@ -359,7 +359,9 @@ test('all reviewed variants expose bound, source-backed profiles and reject iden
  const w=registry(),lib=w.CircuitMindPhysicalLibrary,found=[]
  for(let offset=0;;offset+=500){
   const page=lib.page('',{offset,limit:500})
-  for(const p of page.items)if(p.libraryElectricalEvidence)found.push(p)
+  // Catalog-level legacy references are intentionally exposed as partial
+  // evidence too; this contract counts only exact module-resolver profiles.
+  for(const p of page.items)if(p.libraryElectricalEvidence&&w.CircuitMindModuleEvidence?.evidenceFor(p))found.push(p)
   if(offset+500>=page.total)break
  }
  assert.equal(found.length,72)

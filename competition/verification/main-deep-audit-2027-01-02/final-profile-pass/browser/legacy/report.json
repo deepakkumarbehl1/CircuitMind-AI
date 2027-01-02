@@ -1,0 +1,43 @@
+{
+  "results": [],
+  "legacyInspector": [
+    {
+      "id": "physical:adafruit_b1b54e5f689",
+      "name": "Adafruit DRV8833 DC/Stepper Motor Driver",
+      "variant": "adafruit_b1b54e5f6895d87deb7c46483fddee77_7",
+      "status": "partial",
+      "source": "https://learn.adafruit.com/adafruit-drv8833-dc-stepper-motor-driver-breakout-board",
+      "unknownFields": [
+        "normalized operating and absolute limits",
+        "pin-specific functions and electrical roles",
+        "rating conditions and revision-specific limits"
+      ]
+    },
+    {
+      "id": "physical:14451_14450_sfe_moto",
+      "name": "SparkFun Motor Driver TB6612FNG (v11)",
+      "variant": "14451_14450_sfe_motor_driver-dual_TB6612FNG_v11_a9fe8c0da826b571b6170fd748e9b43b_1",
+      "status": "partial",
+      "source": "https://www.sparkfun.com/sparkfun-motor-driver-dual-tb6612fng-1a.html",
+      "unknownFields": [
+        "normalized operating and absolute limits",
+        "pin-specific functions and electrical roles",
+        "rating conditions and revision-specific limits"
+      ]
+    },
+    {
+      "id": "physical:adafruit_54b7c7a1cac",
+      "name": "Adafruit BQ24074 Solar-DC-USB Lipo Charger",
+      "variant": "adafruit_54b7c7a1cacd597f30ab648b8b355876_1",
+      "status": "partial",
+      "source": "https://learn.adafruit.com/adafruit-bq24074-universal-usb-dc-solar-charger-breakout",
+      "unknownFields": [
+        "normalized operating and absolute limits",
+        "pin-specific functions and electrical roles",
+        "rating conditions and revision-specific limits"
+      ]
+    }
+  ],
+  "errors": [],
+  "scope": "Source coordinates and actual mouse wiring; not independent manufacturer certification"
+}

@@ -90,7 +90,6 @@
    const next=Math.round(clamp(value,config.min,config.max))
    if(config.kind==='inspector'){
     document.documentElement.style.setProperty('--inspector-rail-width',next+'px');
-    frame.style.setProperty('grid-template-columns','minmax(0,1fr) '+next+'px','important');
     control.setAttribute('aria-valuenow',String(next));write('cmInspectorRailWidth',next)
    }else{
     rail.style.width=next+'px';control.setAttribute('aria-valuenow',String(next));write('cmComponentRailWidth',next)

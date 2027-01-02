@@ -8,23 +8,25 @@ Generated from the current main checkout with:
 node tools/audit-electrical-coverage.cjs
 ```
 
-Current measured counts:
+Current measured counts (fresh run on 2027-01-02 from the audited main checkout):
 
 | Measure | Count |
 | --- | ---: |
 | Searchable physical records | 6,104 |
-| Source-backed exact variants | 1,216 |
-| Fully verified manufacturer-device profiles | 136 |
+| Source-backed exact variants | 1,299 |
+| Fully verified manufacturer-device profiles | 205 |
 | Fully verified manufacturer-board profiles | 8 |
-| Fully verified profiles (device + board) | 144 |
-| Partial source-backed profiles | 1,072 |
-| Unverified records | 4,888 |
+| Fully verified profiles (device + board) | 213 |
+| Partial source-backed profiles | 1,086 |
+| Unverified records | 4,805 |
 
 “Source-backed” means at least one profile field has a traceable HTTPS source. “Fully verified” additionally requires exact identity and revision, complete documented checks, manufacturer evidence, matching pin signatures and physical package or PCB proof. The eight board profiles are exact Adafruit breakout variants with pinned PCB revisions and terminal geometry; their IC absolute limits, total board current and thermal behavior remain explicitly unknown where the source does not publish them. Unknown fields remain unknown; no supplier listing or generic footprint is promoted to verified status.
 
 The older counts of 3, 37, 54 or 59 partial profiles in dated session records are preserved historical snapshots. They are not contradictory runtime results; they were produced before the current merged registry and manufacturer-review queue.
 
-The complete current queue is generated in `.review/electrical-coverage-current/` (ignored runtime evidence). The committed reproducible baseline is [`competition/verification/electrical-profile-coverage-2026-12-27/coverage.json`](../competition/verification/electrical-profile-coverage-2026-12-27/coverage.json).
+The full measured profile list and queue snapshot for the latest audit are retained at [`competition/verification/main-deep-audit-2027-01-02/final-profile-pass/electrical/coverage.json`](../competition/verification/main-deep-audit-2027-01-02/final-profile-pass/electrical/coverage.json) and `verification-queue.jsonl` beside it. The earlier 2027-01-02 and committed 2026-12-27 reports remain historical snapshots.
+
+The production catalog now resolves electrical evidence only for the current search page, records whether the registry-wide scan has actually checked every physical definition, and exposes source-backed partial profiles through the same evidence object used by the inspector and CircuitGuard. The final registry audit checked all 6,104 physical definitions and found 1,299 source-backed profiles. Three exact legacy references (Adafruit DRV8833, SparkFun TB6612FNG and Adafruit BQ24074) were added as partial profiles with their existing manufacturer URLs; their unnormalized ranges are not used as numeric safety limits. This increased partial profiles from 1,083 to 1,086 and did not change the 213 strict verified count.
 
 The latest incremental batch verifies the exact TI TLV70018DCKR SC70 and Microchip MCP1700-3302E/TO TO-92 variants using their manufacturer datasheets, package geometry and runtime CircuitGuard rail checks. The older committed baseline remains a dated snapshot. See [batch evidence](../competition/sessions/ti-microchip-regulator-profile-batch.md).
 

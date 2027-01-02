@@ -1,0 +1,24 @@
+{
+  "reviewedAt": "2027-01-02",
+  "purpose": "Determine whether locally available partial profiles can be safely promoted without inventing package/PCB pin locations or resolving conflicting manufacturer evidence by assumption.",
+  "registryCoverage": {
+    "sourceBacked": 1299,
+    "verified": 213,
+    "partial": 1086,
+    "unverified": 4805
+  },
+  "reviewedBoardCandidates": [
+    { "name": "Adafruit AHT20 Temperature and Humidity Sensor", "documentedTerminalLabelsMatched": 12, "terminalCount": 12, "boardPositionMatched": 4, "locationUnverifiedNetMatches": 8 },
+    { "name": "Adafruit DS3231 STEMMA QT", "documentedTerminalLabelsMatched": 16, "terminalCount": 16, "boardPositionMatched": 8, "locationUnverifiedNetMatches": 8 },
+    { "name": "Adafruit ESP32-S3 Reverse TFT Feather", "documentedTerminalLabelsMatched": 34, "terminalCount": 34, "boardPositionMatched": 28, "locationUnverifiedNetMatches": 6 },
+    { "name": "Adafruit INA219", "documentedTerminalLabelsMatched": 16, "terminalCount": 16, "boardPositionMatched": 6, "locationUnverifiedNetMatches": 10 },
+    { "name": "Adafruit PCF8523 STEMMA QT", "documentedTerminalLabelsMatched": 13, "terminalCount": 13, "boardPositionMatched": 5, "locationUnverifiedNetMatches": 8 }
+  ],
+  "otherReviewedCandidate": {
+    "name": "LM339DT",
+    "blockers": ["electrical-review-incomplete", "conflicting-evidence", "package-land-pattern-review"],
+    "promotion": "withheld"
+  },
+  "decision": "No additional strict profiles were promoted. The five board candidates have manufacturer source-backed pin labels but only a subset of terminal locations confirmed against the pinned PCB evidence. LM339DT has conflicting evidence and a package land-pattern review outstanding. The remaining queue also contains thousands of records without source-backed electrical profiles or exact manufacturer package/physical proof.",
+  "policy": "Do not treat a correct name or pin label as proof of physical terminal location, complete limits or safe circuit behavior. Keep partial and unknown fields visible until their required sources and checks are complete."
+}

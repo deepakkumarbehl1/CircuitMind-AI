@@ -31,6 +31,21 @@ test('repeated logical pin numbers retain distinct physical terminal labels',()=
  assert.notEqual(labels.get('P1').text,labels.get('P2').text)
  assert.match(labels.get('P1').text,/P1/)
 })
+test('connector identifiers are not shown as physical package pin numbers',()=>{
+ const source=fs.readFileSync('canvas.js','utf8'),context={}
+ vm.createContext(context)
+ vm.runInContext(source.slice(source.indexOf('function labelPlan('),source.indexOf('function canvasLabelPlans(')),context)
+ const plan=vm.runInContext('labelPlan',context)
+ const pads=[{id:'connector128',number:'connector128',label:'VCC',x:0,y:10},{id:'connector129',number:'connector129',label:'VCC',x:0,y:30}]
+ const labels=plan({w:100,h:100,pads},1)
+ assert.equal(labels.get('connector128').text,'VCC [conn.128]')
+ assert.equal(labels.get('connector129').text,'VCC [conn.129]')
+ const numbered=plan({w:100,h:100,pads:[
+  {id:'P1',number:'17',label:'GND',x:0,y:10},{id:'P2',number:'17',label:'GND',x:0,y:30}
+ ]},1)
+ assert.equal(numbered.get('P1').text,'GND [pin 17 · ID P1]')
+ assert.equal(numbered.get('P2').text,'GND [pin 17 · ID P2]')
+})
 test('dense headers keep labels on the physical connector side', () => {
   const source = fs.readFileSync('canvas.js', 'utf8'), context = {}
   vm.createContext(context)

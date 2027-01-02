@@ -2,13 +2,16 @@ const test=require('node:test'),assert=require('node:assert/strict'),fs=require(
 const {evidenceFor}=require('./device-electrical-evidence')
 const {summarize,verificationWorkItem}=require('./tools/audit-electrical-coverage.cjs')
 const {studioSafetyTopology,inspectElectricalSafety}=require('./electrical-safety')
+let cachedRegistry
 function registry(){
+ if(cachedRegistry)return cachedRegistry
  const c={window:{addEventListener(){}},document:{getElementById(){return null}}};vm.createContext(c)
  for(const f of ['pin-agreement-signature.js','coreLibrary.js','adafruitLibrary.js','kicadPackageLibrary.js','imported-library.js',
   'electrical-profiles.js','module-electrical-evidence.js','device-electrical-evidence.js','board-pin-evidence.js','board-layouts.js',
   'board-pullups.js','source-pin-repairs.js','source-internal-buses.js','source-label-repairs.js','package-art-evidence.js',
   'package-art-manifest.js','shared-module-art-manifest.js','reference-modules.js','catalog.js'])vm.runInContext(fs.readFileSync(f,'utf8'),c,{filename:f})
- return c.window.CircuitMindPhysicalLibrary
+ cachedRegistry=c.window.CircuitMindPhysicalLibrary
+ return cachedRegistry
 }
 const lib=registry(),devices=lib.search('ATmega328P').filter(p=>p.libraryElectricalEvidence?.packagePinout&&!/-ND$/.test(p.name))
 

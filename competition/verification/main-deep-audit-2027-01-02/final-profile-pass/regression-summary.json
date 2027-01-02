@@ -1,0 +1,57 @@
+{
+  "command": "npm test",
+  "exitCode": 0,
+  "tests": 668,
+  "passed": 668,
+  "failed": 0,
+  "cancelled": 0,
+  "skipped": 0,
+  "durationMilliseconds": 491478,
+  "focused": [
+    {
+      "passed": 78,
+      "durationMilliseconds": 13734,
+      "tests": 78,
+      "failed": 0,
+      "command": "node --test device-electrical-evidence.test.js"
+    },
+    {
+      "passed": 28,
+      "durationMilliseconds": 261857,
+      "tests": 28,
+      "failed": 0,
+      "command": "node --test module-electrical-evidence.test.js"
+    },
+    {
+      "failed": 0,
+      "embeddedChecks": 41,
+      "gates": 133,
+      "command": "node tools/verify-acceptance-gates.cjs"
+    }
+  ],
+  "note": "An earlier full-suite attempt exposed evidence-loss on visible-page refresh and an assertion that counted three newly surfaced legacy partial profiles as module-resolver profiles. Both were corrected before this successful final full run.",
+  "browserPostFix": {
+    "profiles": 3,
+    "errors": 0,
+    "report": "browser/post-fix/report.json"
+  },
+  "targetedBrowser": {
+    "rp2040": {
+      "errors": 0,
+      "electricalStatus": "partial",
+      "report": "browser/rp2040/report.json",
+      "interactiveFlow": "search, placement, 14 pin labels, mouse wiring, reload",
+      "variant": "XIAO RP2040"
+    },
+    "mcp23017": {
+      "checksPerVariant": 10,
+      "persisted": true,
+      "errors": 0,
+      "variants": [
+        "MCP23017-E/SP",
+        "MCP23017-E/SO"
+      ],
+      "report": "browser/mcp23017/report.json"
+    }
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "catalogDocumented": 1299,
+  "independentSourceBacked": 1299,
+  "overlap": 1299,
+  "bridgedLegacyProfiles": [
+    {
+      "status": "partial",
+      "name": "Adafruit BQ24074 Solar-DC-USB Lipo Charger",
+      "id": "physical:adafruit_54b7c7a1cac",
+      "source": "https://learn.adafruit.com/adafruit-bq24074-universal-usb-dc-solar-charger-breakout"
+    },
+    {
+      "status": "partial",
+      "name": "Adafruit DRV8833 DC/Stepper Motor Driver",
+      "id": "physical:adafruit_b1b54e5f689",
+      "source": "https://learn.adafruit.com/adafruit-drv8833-dc-stepper-motor-driver-breakout-board"
+    },
+    {
+      "status": "partial",
+      "name": "SparkFun Motor Driver TB6612FNG (v11)",
+      "id": "physical:14451_14450_sfe_moto",
+      "source": "https://www.sparkfun.com/sparkfun-motor-driver-dual-tb6612fng-1a.html"
+    }
+  ],
+  "note": "The catalog and independent source-backed audit now reconcile at 1,299. These three exact legacy references are included as partial inspector evidence and are not promoted to verified profiles."
+}

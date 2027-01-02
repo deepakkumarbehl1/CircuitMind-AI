@@ -1,0 +1,169 @@
+{
+  "results": [
+    {
+      "query": "XL6009",
+      "id": "reference:xl6009-flying-fish",
+      "name": "XL6009 Flying Fish boost module",
+      "variant": "Flying Fish XL6009E1 illustrated variant",
+      "artwork": "illustrated-provisional",
+      "terminalCount": 4,
+      "renderedLabels": [
+        "IN+",
+        "IN-",
+        "OUT+",
+        "OUT-"
+      ],
+      "physicalCoordinatesMatch": true,
+      "mouseWireAndReload": true,
+      "canvasExpansion": {
+        "before": 874,
+        "expanded": 1154,
+        "gain": 280
+      }
+    },
+    {
+      "query": "OLED",
+      "id": "physical:adafruit_60542663bce:v7ea843a8994bbad4",
+      "name": "OLED Monochrome 128x32 I2C",
+      "variant": "adafruit_60542663bce230ec7006806d5c50bc86_1",
+      "artwork": "source-backed-physical-artwork",
+      "terminalCount": 6,
+      "renderedLabels": [
+        "VIN",
+        "3.3V",
+        "RESET",
+        "SDA",
+        "SCL",
+        "GND"
+      ],
+      "physicalCoordinatesMatch": true,
+      "mouseWireAndReload": true
+    },
+    {
+      "query": "LED matrix",
+      "id": "physical:73187e572e0b6021f47a",
+      "name": "LED Matrix - Serial Interface - Red/Green/Blue",
+      "variant": "RGB_matrix_v25",
+      "artwork": "source-backed-physical-artwork",
+      "terminalCount": 12,
+      "renderedLabels": [
+        "VCC [conn.128]",
+        "VCC [conn.129]",
+        "SCK [conn.130]",
+        "CS [conn.131]",
+        "MISO",
+        "GND [conn.133]",
+        "GND [conn.134]",
+        "MOSI",
+        "CS [conn.136]",
+        "SCK [conn.137]",
+        "VCC [conn.138]",
+        "VCC [conn.139]"
+      ],
+      "physicalCoordinatesMatch": true,
+      "mouseWireAndReload": true
+    },
+    {
+      "query": "ESP32",
+      "id": "physical:adafruit_b2adbcfe96d",
+      "name": "Adafruit ESP32-S3 Reverse TFT Feather",
+      "variant": "adafruit_b2adbcfe96d0f97ca6979475a8838735_1",
+      "artwork": "source-backed-physical-artwork",
+      "terminalCount": 34,
+      "renderedLabels": [
+        "3.3V [conn.37]",
+        "3.3V [conn.38]",
+        "VBAT [conn.40]",
+        "VBAT [conn.72]",
+        "VBUS",
+        "VSENSOR",
+        "TXD0",
+        "TX",
+        "RX",
+        "MISO",
+        "MOSI",
+        "SCK",
+        "A5",
+        "A4",
+        "A3",
+        "A2",
+        "A1",
+        "A0",
+        "RESET",
+        "SDA [conn.7]",
+        "SDA [conn.51]",
+        "SCL [conn.50]",
+        "SCL [conn.8]",
+        "D5",
+        "D6",
+        "D9",
+        "D10",
+        "D11",
+        "D12",
+        "D13",
+        "EN",
+        "GND [conn.36]",
+        "GND [conn.5]",
+        "GND [conn.71]"
+      ],
+      "physicalCoordinatesMatch": true,
+      "mouseWireAndReload": true
+    },
+    {
+      "query": "HC-SR04",
+      "id": "physical:d8f1f3a1ef3d990af2c8",
+      "name": "HC-SR04 Ultrasonic Distance Sensor",
+      "variant": "hc-sr0489a24442a28f4051a3a8757dd4825d87",
+      "artwork": "source-backed-physical-artwork",
+      "terminalCount": 4,
+      "renderedLabels": [
+        "VCC",
+        "TRIG",
+        "ECHO",
+        "GND"
+      ],
+      "physicalCoordinatesMatch": true,
+      "mouseWireAndReload": true
+    }
+  ],
+  "errors": [],
+  "scope": "Source coordinates and actual mouse wiring; not independent manufacturer certification; three exact legacy electrical references were inspected in the real Studio inspector as partial evidence.",
+  "legacyInspector": [
+    {
+      "id": "physical:adafruit_b1b54e5f689",
+      "name": "Adafruit DRV8833 DC/Stepper Motor Driver",
+      "variant": "adafruit_b1b54e5f6895d87deb7c46483fddee77_7",
+      "status": "partial",
+      "source": "https://learn.adafruit.com/adafruit-drv8833-dc-stepper-motor-driver-breakout-board",
+      "unknownFields": [
+        "normalized operating and absolute limits",
+        "pin-specific functions and electrical roles",
+        "rating conditions and revision-specific limits"
+      ]
+    },
+    {
+      "id": "physical:14451_14450_sfe_moto",
+      "name": "SparkFun Motor Driver TB6612FNG (v11)",
+      "variant": "14451_14450_sfe_motor_driver-dual_TB6612FNG_v11_a9fe8c0da826b571b6170fd748e9b43b_1",
+      "status": "partial",
+      "source": "https://www.sparkfun.com/sparkfun-motor-driver-dual-tb6612fng-1a.html",
+      "unknownFields": [
+        "normalized operating and absolute limits",
+        "pin-specific functions and electrical roles",
+        "rating conditions and revision-specific limits"
+      ]
+    },
+    {
+      "id": "physical:adafruit_54b7c7a1cac",
+      "name": "Adafruit BQ24074 Solar-DC-USB Lipo Charger",
+      "variant": "adafruit_54b7c7a1cacd597f30ab648b8b355876_1",
+      "status": "partial",
+      "source": "https://learn.adafruit.com/adafruit-bq24074-universal-usb-dc-solar-charger-breakout",
+      "unknownFields": [
+        "normalized operating and absolute limits",
+        "pin-specific functions and electrical roles",
+        "rating conditions and revision-specific limits"
+      ]
+    }
+  ]
+}

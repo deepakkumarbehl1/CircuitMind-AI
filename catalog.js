@@ -329,11 +329,105 @@
   if(resultCache.size>64)resultCache.delete(resultCache.keys().next().value)
   return result
  }
- const refreshProfileEvidence=p=>{const deviceEvidence=window.CircuitMindDeviceEvidence?.evidenceFor(p),moduleEvidence=window.CircuitMindModuleEvidence?.evidenceFor(p),e=deviceEvidence?.verification?.reviewed?deviceEvidence:(moduleEvidence||deviceEvidence);if(e&&deviceEvidence?.verification?.reviewed){p.libraryElectricalEvidence=e;p.documentedElectricalProfile=e;p.electricalProfileKey=p.variant}return p}
- const page=(query,options={})=>{const offset=Math.max(0,Number(options.offset)||0),limit=Math.max(0,Math.min(500,Number(options.limit)||120)),matches=matching(query,options);matches.forEach(refreshProfileEvidence);return {items:matches.slice(offset,offset+limit),total:matches.length}}
+ const checkedElectricalDefinitions=new Set(),resolvedElectricalDefinitions=new Set(),verifiedElectricalKeys=new Set(searchProfiles.filter(p=>p.documentedElectricalProfile?.source).map(p=>p.electricalProfileKey||p.variant))
+ const legacyReferenceEvidence=p=>{
+  const reference=p.documentedElectricalProfile,source=String(reference?.source||'')
+  if(!p.electricalProfileKey||!/^https:\/\//i.test(source)||reference.confidence!=='source-backed')return null
+  const fields={}
+  for(const key of ['operatingVoltage','logicVoltage','current','interfaces','supportingComponents']){
+   const raw=reference[key]
+   if(raw===undefined||raw===null)continue
+   const value=typeof raw==='object'&&!Array.isArray(raw)?raw.value:raw
+   if(value===undefined||value===null||value==='')continue
+   const fieldSource=typeof raw==='object'&&!Array.isArray(raw)&&/^https:\/\//i.test(String(raw.source||''))?raw.source:source
+   fields[key]={value,source:fieldSource,status:'source-backed',condition:'Legacy reference profile; detailed page-level conditions and normalized limits are not available.'}
+  }
+  if(!Object.keys(fields).length)return null
+  return {identity:p.name,variant:p.variant,componentKind:p.profileKind||'unknown',status:'partial',confidence:'source-backed-partial',source,sources:[...new Set(Object.values(fields).map(field=>field.source))],fields,unknownFields:['normalized operating and absolute limits','pin-specific functions and electrical roles','rating conditions and revision-specific limits'],conditions:['Legacy reference data is visible for review only; unnormalized text is not treated as an operating limit.'],conflicts:[]}
+ }
+ const refreshProfileEvidence=p=>{
+  if(p.profileKind==='footprint-template')return p
+  const deviceResolver=window.CircuitMindDeviceEvidence?.evidenceFor,moduleResolver=window.CircuitMindModuleEvidence?.evidenceFor
+  if(typeof deviceResolver!=='function'&&typeof moduleResolver!=='function')return p
+  const deviceEvidence=typeof deviceResolver==='function'?deviceResolver(p):null
+  const moduleEvidence=typeof moduleResolver==='function'?moduleResolver(p):null
+  const deviceVerified=deviceEvidence?.verification?.reviewed===true
+  const resolvedEvidence=deviceVerified?deviceEvidence:(moduleEvidence||deviceEvidence||legacyReferenceEvidence(p))
+  const previousEvidence=p.libraryElectricalEvidence
+  // The eager registry pass attaches exact board-netlist, pull-up, regulator
+  // and other source enrichments to the profile. A page refresh can resolve a
+  // simpler module/device record; retain the exact-row enrichments it omits.
+  const sameExactProfile=previousEvidence?.source&&
+   (!previousEvidence.variant||previousEvidence.variant===p.variant)&&
+   (!previousEvidence.identity||previousEvidence.identity===p.name)
+  const evidence=sameExactProfile&&resolvedEvidence?.source?{
+   ...previousEvidence,...resolvedEvidence,
+   fields:{...(previousEvidence.fields||{}),...(resolvedEvidence.fields||{})},
+   sources:[...new Set([...(previousEvidence.sources||[]),previousEvidence.source,...(resolvedEvidence.sources||[]),resolvedEvidence.source].filter(Boolean))],
+   conditions:[...new Set([...(previousEvidence.conditions||[]),...(resolvedEvidence.conditions||[])])],
+   unknownFields:[...new Set([...(previousEvidence.unknownFields||[]),...(resolvedEvidence.unknownFields||[])])]
+  }:resolvedEvidence
+  const identity=p.id||p.variant
+  checkedElectricalDefinitions.add(identity)
+  if(evidence?.source)resolvedElectricalDefinitions.add(identity)
+  counts.electricalEvidenceCheckedDefinitions=checkedElectricalDefinitions.size
+  counts.electricalEvidenceResolvedProfiles=resolvedElectricalDefinitions.size
+  counts.sourceBackedElectricalDefinitions=resolvedElectricalDefinitions.size
+  counts.electricalEvidenceScanComplete=checkedElectricalDefinitions.size>=counts.electricalEvidenceCandidateDefinitions
+  if(evidence?.source){
+   p.libraryElectricalEvidence=evidence
+   p.electricalProfileKey=p.electricalProfileKey||p.variant
+   if(deviceVerified){
+    if(!p.documentedElectricalProfile?.source)counts.electricallyDocumentedDefinitions++
+    p.documentedElectricalProfile=evidence
+    const key=p.electricalProfileKey||p.variant
+    if(!verifiedElectricalKeys.has(key)){verifiedElectricalKeys.add(key);counts.distinctDocumentedElectricalProfiles++}
+   }
+  }
+  return p
+ }
+ const page=(query,options={})=>{
+  const offset=Math.max(0,Number(options.offset)||0),limit=Math.max(0,Math.min(500,Number(options.limit)||120)),matches=matching(query,options)
+  const items=matches.slice(offset,offset+limit)
+  // Resolve source evidence only for records returned to this page. Enriching
+  // every match made a first-page request scan thousands of off-screen rows.
+  items.forEach(refreshProfileEvidence)
+  return {items,total:matches.length}
+ }
  const search=(query,options={})=>page(query,options).items
  const counts={}
- const refreshCounts=()=>Object.assign(counts,{sourceDefinitions:rows.length,importedDefinitions:profiles.length,rejectedDefinitions:profiles.filter(p=>!validTerminals(p)).length,searchIndexedDefinitions:searchProfiles.filter(p=>p.profileKind!=='footprint-template').length,allIndexedDefinitions:searchProfiles.length,footprintTemplateDefinitions:searchProfiles.filter(p=>p.profileKind==='footprint-template').length,searchablePhysicalDefinitions:searchProfiles.filter(p=>p.profileKind!=='footprint-template'&&validTerminals(p)).length,validPhysicalGraphics:searchProfiles.filter(p=>p.profileKind!=='footprint-template'&&validGraphics(p)).length,allValidPhysicalGraphics:searchProfiles.filter(validGraphics).length,validTerminalMappings:searchProfiles.filter(p=>p.profileKind!=='footprint-template'&&validTerminals(p)).length,allValidTerminalMappings:searchProfiles.filter(validTerminals).length,placementEligibleDefinitions:searchProfiles.filter(p=>p.profileKind!=='footprint-template'&&validTerminals(p)).length,allPlacementEligibleDefinitions:searchProfiles.filter(validTerminals).length,electricallyDocumentedDefinitions:searchProfiles.filter(p=>p.documentedElectricalProfile?.source).length,distinctDocumentedElectricalProfiles:new Set(searchProfiles.map(p=>p.electricalProfileKey).filter(Boolean)).size,sourceIllustrationDefinitions:searchProfiles.filter(p=>p.assetStatus==='source-backed-illustration').length,generatedPackageDefinitions:searchProfiles.filter(p=>p.profileKind!=='footprint-template'&&p.assetStatus==='generated-package').length,sharedModuleArtworkDefinitions:searchProfiles.filter(p=>p.assetStatus==='source-shared-module-artwork').length,sharedPackageArtworkDefinitions:searchProfiles.filter(p=>p.assetStatus==='source-package-adapter').length,sourceArtworkDefinitions:searchProfiles.filter(p=>p.assetStatus==='source-backed-physical-artwork').length,manufacturerPcbLayoutDefinitions:searchProfiles.filter(p=>p.boardLayoutEvidence).length,uniqueComponentVariants:searchProfiles.filter(p=>p.profileKind!=='footprint-template').length,uniquePhysicalArtwork:new Set(searchProfiles.filter(p=>p.profileKind!=='footprint-template').map(p=>p.asset).filter(Boolean)).size,allUniqueArtwork:new Set(searchProfiles.map(p=>p.asset).filter(Boolean)).size,ambiguousArtworkDefinitions:searchProfiles.filter(p=>p.assetStatus==='ambiguous-source-artwork').length})
+ const refreshCounts=()=>{
+  searchProfiles.forEach(p=>{if(p.libraryElectricalEvidence?.source)resolvedElectricalDefinitions.add(p.id||p.variant)})
+  return Object.assign(counts,{
+  sourceDefinitions:rows.length,importedDefinitions:profiles.length,rejectedDefinitions:profiles.filter(p=>!validTerminals(p)).length,
+  searchIndexedDefinitions:searchProfiles.filter(p=>p.profileKind!=='footprint-template').length,allIndexedDefinitions:searchProfiles.length,
+  footprintTemplateDefinitions:searchProfiles.filter(p=>p.profileKind==='footprint-template').length,
+  searchablePhysicalDefinitions:searchProfiles.filter(p=>p.profileKind!=='footprint-template'&&validTerminals(p)).length,
+  validPhysicalGraphics:searchProfiles.filter(p=>p.profileKind!=='footprint-template'&&validGraphics(p)).length,
+  allValidPhysicalGraphics:searchProfiles.filter(validGraphics).length,
+  validTerminalMappings:searchProfiles.filter(p=>p.profileKind!=='footprint-template'&&validTerminals(p)).length,
+  allValidTerminalMappings:searchProfiles.filter(validTerminals).length,
+  placementEligibleDefinitions:searchProfiles.filter(p=>p.profileKind!=='footprint-template'&&validTerminals(p)).length,
+  allPlacementEligibleDefinitions:searchProfiles.filter(validTerminals).length,
+  electricallyDocumentedDefinitions:searchProfiles.filter(p=>p.documentedElectricalProfile?.source).length,
+  distinctDocumentedElectricalProfiles:new Set(searchProfiles.map(p=>p.electricalProfileKey).filter(Boolean)).size,
+  electricalEvidenceCandidateDefinitions:searchProfiles.filter(p=>p.profileKind!=='footprint-template').length,
+  electricalEvidenceCheckedDefinitions:checkedElectricalDefinitions.size,
+  electricalEvidenceResolvedProfiles:resolvedElectricalDefinitions.size,
+  sourceBackedElectricalDefinitions:resolvedElectricalDefinitions.size,
+  electricalEvidenceScanComplete:checkedElectricalDefinitions.size>=searchProfiles.filter(p=>p.profileKind!=='footprint-template').length,
+  sourceIllustrationDefinitions:searchProfiles.filter(p=>p.assetStatus==='source-backed-illustration').length,
+  generatedPackageDefinitions:searchProfiles.filter(p=>p.profileKind!=='footprint-template'&&p.assetStatus==='generated-package').length,
+  sharedModuleArtworkDefinitions:searchProfiles.filter(p=>p.assetStatus==='source-shared-module-artwork').length,
+  sharedPackageArtworkDefinitions:searchProfiles.filter(p=>p.assetStatus==='source-package-adapter').length,
+  sourceArtworkDefinitions:searchProfiles.filter(p=>p.assetStatus==='source-backed-physical-artwork').length,
+  manufacturerPcbLayoutDefinitions:searchProfiles.filter(p=>p.boardLayoutEvidence).length,
+  uniqueComponentVariants:searchProfiles.filter(p=>p.profileKind!=='footprint-template').length,
+  uniquePhysicalArtwork:new Set(searchProfiles.filter(p=>p.profileKind!=='footprint-template').map(p=>p.asset).filter(Boolean)).size,
+  allUniqueArtwork:new Set(searchProfiles.map(p=>p.asset).filter(Boolean)).size,
+  ambiguousArtworkDefinitions:searchProfiles.filter(p=>p.assetStatus==='ambiguous-source-artwork').length
+  })
+ }
  refreshCounts()
  const normalizeRegistration=raw=>{
   if(!raw||typeof raw!=='object')throw Error('Invalid discovered component')

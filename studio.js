@@ -263,7 +263,7 @@ function constructIdeShell(){
  }
  if(header&&!document.getElementById('studioQuickActions')){
   const quick=document.createElement('div');quick.id='studioQuickActions';quick.className='studio-quick-actions'
-  quick.innerHTML='<button id="studioAdd" class="primary" type="button">＋ Add component</button><button id="studioUndo" type="button" aria-label="Undo">↶</button><span class="studio-themes" role="group" aria-label="Theme"><button type="button" data-studio-theme="Soft Ivory">Light</button><button type="button" data-studio-theme="Midnight Black">Dark</button><button type="button" data-studio-theme="Nature Green">Nature</button></span><button type="button" data-studio-route="Simulate">Simulate</button><button type="button" data-studio-route="Code">Code</button><button type="button" data-studio-route="Review">Review</button>'
+  quick.innerHTML='<button id="studioAdd" class="primary" type="button">＋ Add component</button><button id="studioUndo" type="button" aria-label="Undo">↶</button><button id="studioCanvasExpand" type="button" aria-pressed="false">Widen canvas</button><span class="studio-themes" role="group" aria-label="Theme"><button type="button" data-studio-theme="Soft Ivory">Light</button><button type="button" data-studio-theme="Midnight Black">Dark</button><button type="button" data-studio-theme="Nature Green">Nature</button></span><button type="button" data-studio-route="Simulate">Simulate</button><button type="button" data-studio-route="Code">Code</button><button type="button" data-studio-route="Review">Review</button>'
   header.append(quick)
   quick.querySelector('#studioAdd')?.addEventListener('click',()=>document.getElementById('add')?.click())
   quick.querySelector('#studioUndo')?.addEventListener('click',()=>document.getElementById('undo')?.click())
@@ -330,7 +330,7 @@ function initializeFloatingInstrument(){
 }
 window.addEventListener('load',()=>setTimeout(initializeFloatingInstrument,0))
 const $=id=>document.getElementById(id)
-function setupShellControls(){const main=document.querySelector('main'),inspector=$('toggleInspector'),size=$('panelSize');if(!main||!inspector)return;inspector.onclick=()=>{const collapsed=main.dataset.inspector==='collapsed';main.dataset.inspector=collapsed?'open':'collapsed';inspector.setAttribute('aria-pressed',String(!collapsed))};if(size)size.oninput=()=>main.style.setProperty('--inspector-width',size.value+'px')}
+function setupShellControls(){const main=document.querySelector('main'),inspector=$('toggleInspector'),size=$('panelSize'),canvasExpand=$('studioCanvasExpand');if(!main||!inspector)return;inspector.onclick=()=>{const collapsed=main.dataset.inspector==='collapsed';main.dataset.inspector=collapsed?'open':'collapsed';inspector.setAttribute('aria-pressed',String(!collapsed))};if(size)size.oninput=()=>main.style.setProperty('--inspector-width',size.value+'px');if(canvasExpand){const sync=()=>{const wide=main.dataset.inspector==='collapsed',label=wide?'Show inspector':'Widen canvas';canvasExpand.textContent=label;canvasExpand.setAttribute('aria-label',label);canvasExpand.title=label;canvasExpand.setAttribute('aria-pressed',String(wide))};canvasExpand.onclick=()=>inspector.click();new MutationObserver(sync).observe(main,{attributes:true,attributeFilter:['data-inspector']});sync()}}
 window.addEventListener('load',()=>setTimeout(setupShellControls,0))
 function setupDialogFocusManagement(){
  if(typeof MutationObserver!=='function')return

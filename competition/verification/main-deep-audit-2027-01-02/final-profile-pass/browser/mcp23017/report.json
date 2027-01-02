@@ -1,0 +1,9 @@
+{
+  "profiles": [
+    "MCP23017-E/SP",
+    "MCP23017-E/SO"
+  ],
+  "checksPerProfile": 10,
+  "persisted": true,
+  "errors": []
+}

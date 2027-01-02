@@ -167,6 +167,53 @@ test('paginated search reports one cached result set and invalidates after regis
  assert.equal(library.count('fixture'),1)
 })
 
+test('electrical evidence resolves lazily for visible records and updates verified coverage',()=>{
+ const context={window:{addEventListener(){}},document:{getElementById(){return null}},coreLibrary:[],adafruitLibrary:[],kicadPackageLibrary:[],importedLibrary:[]}
+ vm.createContext(context);vm.runInContext(fs.readFileSync('catalog.js','utf8'),context)
+ const library=context.window.CircuitMindPhysicalLibrary,base={source:'https://fixture.invalid/profile',sourceName:'Fixture',license:'CC BY-SA 3.0',asset:'/assets/components/profile.svg',pads:[{id:'1',label:'VCC',x:1,y:1}]}
+ for(const letter of ['A','B','C'])library.register({...base,id:`fixture:profile-${letter.toLowerCase()}`,name:`Fixture Profile ${letter}`,variant:`Fixture Profile ${letter} v1`})
+ library.register({...base,id:'fixture:profile-d',name:'Fixture Profile D',variant:'Fixture Profile D v1',libraryElectricalEvidence:{source:'https://maker.invalid/profile-d',status:'partial'}})
+ const deviceCalls=[],moduleCalls=[]
+ context.window.CircuitMindDeviceEvidence={evidenceFor(profile){deviceCalls.push(profile.variant);return profile.variant.endsWith('B v1')?{source:'https://maker.invalid/profile-b',verification:{reviewed:true}}:null}}
+ context.window.CircuitMindModuleEvidence={evidenceFor(profile){moduleCalls.push(profile.variant);return profile.variant.endsWith('A v1')?{source:'https://maker.invalid/profile-a',status:'partial'}:null}}
+ const first=library.page('Fixture Profile',{offset:0,limit:1})
+ assert.equal(first.total,4)
+ assert.equal(first.items.length,1)
+ assert.equal(deviceCalls.length,1,'only the visible page item is resolved')
+ assert.equal(moduleCalls.length,1,'module evidence is checked only for the visible item')
+ assert.equal(first.items[0].libraryElectricalEvidence.status,'partial')
+ assert.equal(first.items[0].documentedElectricalProfile,undefined,'partial evidence is not promoted to verified')
+ assert.equal(library.stats.electricalEvidenceCheckedDefinitions,1)
+ assert.equal(library.stats.electricalEvidenceResolvedProfiles,2,'pre-attached and newly resolved source evidence both count')
+ assert.equal(library.stats.sourceBackedElectricalDefinitions,2)
+ assert.equal(library.stats.electricalEvidenceScanComplete,false)
+ library.page('Fixture Profile',{offset:1,limit:3})
+ assert.equal(library.stats.electricalEvidenceCheckedDefinitions,4)
+ assert.equal(library.stats.electricalEvidenceResolvedProfiles,3)
+ assert.equal(library.stats.sourceBackedElectricalDefinitions,3)
+ assert.equal(library.stats.electricalEvidenceScanComplete,true)
+ assert.equal(library.stats.electricallyDocumentedDefinitions,1)
+ assert.equal(library.stats.distinctDocumentedElectricalProfiles,1)
+})
+
+test('exact legacy manufacturer references become partial evidence without normalized safety claims',()=>{
+ const context={window:{addEventListener(){}},document:{getElementById(){return null}},coreLibrary:[],adafruitLibrary:[],kicadPackageLibrary:[],importedLibrary:[]}
+ vm.createContext(context);vm.runInContext(fs.readFileSync('catalog.js','utf8'),context)
+ context.window.CircuitMindDeviceEvidence={evidenceFor(){return null}}
+ context.window.CircuitMindModuleEvidence={evidenceFor(){return null}}
+ const library=context.window.CircuitMindPhysicalLibrary,profile={id:'fixture:legacy-profile',name:'Fixture motor driver',variant:'fixture-motor-driver-v1',electricalProfileKey:'fixture-motor-driver-v1',source:'https://maker.invalid/board',sourceName:'Fixture',license:'CC BY-SA 3.0',asset:'/assets/components/driver.svg',pads:[{id:'1',label:'VM',x:1,y:1}],documentedElectricalProfile:{variant:'Fixture motor driver v1',source:'https://maker.invalid/board',confidence:'source-backed',operatingVoltage:{value:'4.5–12 V',source:'Manufacturer board guide'},current:{value:'load dependent',source:'Manufacturer board guide'},supportingComponents:['common ground']}}
+ library.register(profile)
+ const resolved=library.page('Fixture motor driver',{limit:1}).items[0]
+ assert.equal(resolved.libraryElectricalEvidence.status,'partial')
+ assert.equal(resolved.libraryElectricalEvidence.source,'https://maker.invalid/board')
+ assert.equal(resolved.libraryElectricalEvidence.fields.operatingVoltage.value,'4.5–12 V')
+ assert.equal(resolved.libraryElectricalEvidence.fields.operatingVoltage.source,'https://maker.invalid/board')
+ assert.equal(resolved.libraryElectricalEvidence.fields.operatingVoltage.normalized,undefined,'human-readable ranges are not promoted to numerical safety limits')
+ assert.notEqual(resolved.documentedElectricalProfile.verification?.reviewed,true,'legacy evidence is not promoted to verified')
+ assert.ok(resolved.libraryElectricalEvidence.unknownFields.includes('normalized operating and absolute limits'))
+ assert.equal(library.stats.sourceBackedElectricalDefinitions,1)
+})
+
 test('bulk registration validates once, deduplicates variants and invalid batches atomically',()=>{
  const context={window:{addEventListener(){}},document:{getElementById(){return null}},coreLibrary:[],adafruitLibrary:[],kicadPackageLibrary:[],importedLibrary:[]}
  vm.createContext(context);vm.runInContext(fs.readFileSync('catalog.js','utf8'),context)

@@ -1,10 +1,13 @@
 // Audit the same registry and search API used by Circuit Studio.
 const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),crypto=require('node:crypto')
 const {reviewDefinition}=require('./registry-quality-review.cjs')
+const {exactVariantIsIndexed}=require('./search-index-audit.cjs')
 const root=path.resolve(__dirname,'..'),context={window:{addEventListener(){}},document:{getElementById(){return null}}}
 vm.createContext(context)
 for(const file of ['pin-agreement-signature.js','coreLibrary.js','adafruitLibrary.js','kicadPackageLibrary.js','imported-library.js',
- 'electrical-profiles.js','module-electrical-evidence.js','board-pin-evidence.js','source-pin-repairs.js','source-internal-buses.js','source-label-repairs.js','package-art-evidence.js','package-art-manifest.js','shared-module-art-manifest.js','reference-modules.js','catalog.js'])vm.runInContext(fs.readFileSync(path.join(root,file),'utf8'),context,{filename:file})
+ 'electrical-profiles.js','module-electrical-evidence.js','device-electrical-evidence.js','board-pin-evidence.js','board-power-paths.js','board-layouts.js','board-pullups.js',
+ 'manufacturer-drawing-geometry.js','drawing-projection.js','source-pin-repairs.js','source-internal-buses.js','source-label-repairs.js','package-art-evidence.js',
+ 'package-art-manifest.js','shared-module-art-manifest.js','source-backed-profile-fallback.js','reference-modules.js','catalog.js'])vm.runInContext(fs.readFileSync(path.join(root,file),'utf8'),context,{filename:file})
 const library=context.window.CircuitMindPhysicalLibrary,items=[]
 for(let offset=0;offset<library.stats.allIndexedDefinitions;offset+=500)items.push(...library.page('',{offset,limit:500,includeTemplates:true}).items)
 const issues=[],ids=new Set(),assets=new Set(),statuses={},kinds={},pinEvidence={named:0,numberOnly:0,unknownRole:0,componentNamed:0,componentNumberOnly:0,componentUnknownRole:0,coincidentPositionDefinitions:0,componentCoincidentPositionDefinitions:0},start=Date.now()
@@ -50,7 +53,12 @@ for(const p of items){
   if(!fs.existsSync(file))issues.push({id:p.id,reason:'missing artwork'})
   else{localArtwork++;assets.add(p.asset)}
  }
- if(library.search(p.variant,{limit:500,includeTemplates:true}).some(found=>found.id===p.id&&found.variant===p.variant))searchVerified++
+ // `matching()` includes a result when the normalized query occurs in this
+ // exact indexed text. The variant itself is the query, so check that
+ // predicate directly for every record instead of re-running a full ranked
+ // scan and sort thousands of times. Real-browser tests separately verify
+ // that representative identities appear as visible Studio results.
+ if(exactVariantIsIndexed(p))searchVerified++
  else issues.push({id:p.id,reason:'variant not found through Studio search'})
 }
 for(const asset of assets){
@@ -71,7 +79,8 @@ for(const p of items.filter(p=>p.profileKind!=='footprint-template')){
  if(p.boardPinEvidence)boardEvidenceDefinitions++
  if(p.documentedElectricalProfile?.source)documentedElectricalDefinitions++
 }
-const report={scope:'Production registry and search API; geometry and file checks do not verify manufacturer pinouts.',
+const report={scope:'Production registry and search-index inclusion predicate; geometry and file checks do not verify manufacturer pinouts.',
+ searchVerification:'All exact variant strings were checked against the same normalized indexed-text fields and substring predicate used by catalog.js. Ranked result ordering and interaction are covered separately by real-browser acceptance cases.',
  componentSources,componentKinds,boardEvidenceDefinitions,documentedElectricalDefinitions,
  stats:{...library.stats},searchableItems:items.length,distinctIds:ids.size,searchVerified,terminalMappings,localArtwork,
  uniqueArtworkPaths:assets.size,hashVerified,legacySourceAddressed,statuses,kinds,pinEvidence,reviewCounts,qualityLimits:{quarantinedArtworkDefinitions:statuses['ambiguous-source-artwork']||0,manufacturerPinoutVerification:'Not established by this structural audit',coincidentPositions:'Review required; repeated physical pads can be legitimate'},elapsedMs:Date.now()-start,issues}
